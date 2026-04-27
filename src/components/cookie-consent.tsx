@@ -238,12 +238,19 @@ export function CookieConsentBanner() {
             <p className="text-[12px] text-white/45 leading-relaxed">
               We use cookies to improve your experience. View our{" "}
               <Link
+                href="/cookies"
+                className="text-white/70 hover:text-white underline underline-offset-2 decoration-white/25 hover:decoration-white/60 transition-all"
+              >
+                Cookie Policy
+              </Link>
+              ,{" "}
+              <Link
                 href="/privacy"
                 className="text-white/70 hover:text-white underline underline-offset-2 decoration-white/25 hover:decoration-white/60 transition-all"
               >
                 Privacy Policy
-              </Link>{" "}
-              and{" "}
+              </Link>
+              , and{" "}
               <Link
                 href="/gdpr"
                 className="text-white/70 hover:text-white underline underline-offset-2 decoration-white/25 hover:decoration-white/60 transition-all"
