@@ -318,7 +318,8 @@ export default function PricingPage() {
             </p>
             <div className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 text-green-500 text-sm font-medium px-4 py-1.5 rounded-full mb-8">
               <Check className="w-3.5 h-3.5 shrink-0" />
-              Every new account gets 1 month free · capped at 90 minutes
+              Every new account gets 1 month free
+              <span className="text-xs font-normal opacity-60">· capped at 90 min</span>
             </div>
 
             {/* Billing Toggle */}
@@ -599,7 +600,7 @@ export default function PricingPage() {
               </Link>
             </div>
             <p className="text-sm text-muted-foreground mt-6">
-              No credit card required · 1 month free (capped at 90 min) · Cancel anytime
+              No credit card required · 1 month free · Cancel anytime <span className="text-xs opacity-60">(Trial capped at 90 min)</span>
             </p>
           </motion.div>
         </div>
