@@ -382,7 +382,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </div>
             
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
-              <span className="flex items-center gap-1 text-primary font-semibold"><Check className="w-4 h-4 text-green-500" /> 1st month free · capped at 90 min</span>
+              <span className="flex items-center gap-1"><Check className="w-4 h-4 text-green-500" /><span className="text-primary font-semibold">1 month free</span><span className="text-muted-foreground text-xs font-normal">(capped at 90 min)</span></span>
               <span className="flex items-center gap-1"><Check className="w-4 h-4 text-green-500" /> Setup in 5 minutes</span>
               <span className="flex items-center gap-1"><Check className="w-4 h-4 text-green-500" /> No credit card required</span>
             </div>
@@ -1531,11 +1531,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Start with a <span className="text-primary font-semibold">1st month free</span> — capped at 90 minutes, no credit card required. Scale as you grow.
+              Start with a <span className="text-primary font-semibold">1 month free</span>, no credit card required. Scale as you grow.
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-4 inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary">
               <Check className="w-4 h-4 text-green-500" />
-              Every new account gets 1 month free · capped at 90 minutes
+              Every new account gets 1 month free
+              <span className="text-xs font-normal text-primary/60">· capped at 90 min</span>
             </motion.div>
           </motion.div>
 
@@ -1563,7 +1564,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 price: pricing.payg.price,
                 period: pricing.payg.period,
                 description: "No commitment, pay per use",
-                features: [`1st month free (capped at 90 min)`, `Pay ${pricing.payg.overageLabel} after trial`, "3 AI agents", "2 concurrent calls", "1 free phone number", "Basic analytics", "Email support", "Quote, Invoice & Appointment Automation"],
+                features: [`1 month free`, `Pay ${pricing.payg.overageLabel} after trial`, "3 AI agents", "2 concurrent calls", "1 free phone number", "Basic analytics", "Email support", "Quote, Invoice & Appointment Automation"],
                 popular: false,
               },
               {
@@ -1898,7 +1899,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </div>
             
             <p className="text-sm text-muted-foreground mt-4">
-              1st month free · capped at 90 minutes · No credit card required.
+              1 month free · No credit card required. <span className="text-xs opacity-60">(Trial capped at 90 min)</span>
             </p>
           </motion.div>
         </div>
