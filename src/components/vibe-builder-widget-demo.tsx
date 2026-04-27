@@ -806,6 +806,7 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
     setErrorMsg(null);
     setTextInput("");
     setShowSignupModal(false);
+    setBuildAnim(null); // Always clear build animation overlay on close
     if (buildAnimStallRef.current) { clearTimeout(buildAnimStallRef.current); buildAnimStallRef.current = null; }
     if (finalSpeechPollRef.current) { clearInterval(finalSpeechPollRef.current); finalSpeechPollRef.current = null; }
     fakeCompletionCorrectedRef.current = false;
@@ -1077,6 +1078,8 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
     ws.onerror = () => {
       if (stateRef.current !== "done") {
         updateState("error");
+        setBuildAnim(null); // Clear animation overlay on connection error
+        if (buildAnimStallRef.current) { clearTimeout(buildAnimStallRef.current); buildAnimStallRef.current = null; }
         // Fast failure (< 800ms) almost always means HTTP 429 rate limit rejection
         const isLikelyRateLimit = Date.now() - wsOpenTime < 800;
         if (isLikelyRateLimit) {
@@ -1092,6 +1095,9 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
 
     ws.onclose = (e) => {
       if (stateRef.current === "done" || stateRef.current === "error" || stateRef.current === "idle") return;
+      // Always clear build animation when the connection drops — regardless of close code.
+      setBuildAnim(null);
+      if (buildAnimStallRef.current) { clearTimeout(buildAnimStallRef.current); buildAnimStallRef.current = null; }
       if (e.code === 1000 || e.code === 1001) { disconnect(); updateState("idle"); }
       else if (e.code === 1006 && Date.now() - wsOpenTime < 800) {
         // 1006 abnormal closure within 800ms = rate limit at HTTP level
