@@ -257,7 +257,6 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
-  const autoConnectPendingRef = useRef(false);
 
   const [isVerifying, setIsVerifying] = useState(false);
   const turnstileRef = useRef<HTMLDivElement>(null);
@@ -396,17 +395,18 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     return () => { if (callTimerRef.current) { clearTimeout(callTimerRef.current); callTimerRef.current = null; } };
   }, [isConnected, disconnect]);
 
-  // Auto-connect when a new custom agent is ready from the vibe builder
-  useEffect(() => {
-    if (!customAgentId || !autoConnectPendingRef.current) return;
-    autoConnectPendingRef.current = false;
-    const t = setTimeout(() => { handleMicClick(); }, 700);
-    return () => clearTimeout(t);
-  }, [customAgentId, handleMicClick]);
+  // Keep a stable ref to handleMicClick so the auto-connect timer always calls
+  // the latest version without needing handleMicClick in the dependency array.
+  const handleMicClickRef = useRef(handleMicClick);
+  useEffect(() => { handleMicClickRef.current = handleMicClick; }, [handleMicClick]);
 
-  // Mark auto-connect pending when a new customAgentId arrives
+  // Auto-connect when a new custom agent is ready from the vibe builder.
+  // Depends only on customAgentId so there is no race between "set flag" and
+  // "check flag" effects — we act on the change in a single effect.
   useEffect(() => {
-    if (customAgentId) { autoConnectPendingRef.current = true; }
+    if (!customAgentId) return;
+    const t = setTimeout(() => { handleMicClickRef.current(); }, 700);
+    return () => clearTimeout(t);
   }, [customAgentId]);
 
   const getStateText = () => {
@@ -525,8 +525,8 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
             {/* Right: Voice */}
             <div className="p-8 md:p-10 flex flex-col">
               <div className="flex-1 flex flex-col items-center justify-center gap-8">
-                {isCustomMode ? (
-                  /* Custom mode — personalized agent preview */
+                {isCustomMode && !customAgentId ? (
+                  /* Custom mode — waiting to build, show pre-build state */
                   <div className="flex flex-col items-center gap-6 text-center">
                     <div className="relative">
                       <div className="w-28 h-28 rounded-full bg-gradient-to-br from-violet-900/50 to-fuchsia-900/40 border border-violet-500/30 flex items-center justify-center">
