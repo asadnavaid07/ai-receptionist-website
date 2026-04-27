@@ -19,7 +19,7 @@ const sections: PolicySection[] = [
     content: [
       {
         heading: "Who We Are",
-        text: "Callacy AI ('Callacy AI', 'we', 'us', or 'our') is an Australian technology company headquartered in Sydney, New South Wales, Australia. We operate an AI-powered voice agent platform that enables businesses to automate inbound and outbound phone calls using artificial intelligence. This Privacy Policy applies to all services, websites, and software provided by Callacy AI (collectively, the 'Platform' or 'Services')."
+        text: "Callacy AI ('Callacy AI', 'we', 'us', or 'our') is a global technology company. We operate an AI-powered voice agent platform that enables businesses to automate inbound and outbound phone calls using artificial intelligence. This Privacy Policy applies to all services, websites, and software provided by Callacy AI (collectively, the 'Platform' or 'Services')."
       },
       {
         heading: "Scope of This Policy",
@@ -27,7 +27,7 @@ const sections: PolicySection[] = [
       },
       {
         heading: "Applicable Law",
-        text: "Callacy AI complies with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs). Where our Business Customers serve users in the European Economic Area or United Kingdom, we acknowledge our obligations as a data processor under the General Data Protection Regulation (GDPR) and UK GDPR respectively. Where applicable, we also comply with the California Consumer Privacy Act (CCPA) as amended by the California Privacy Rights Act (CPRA). Nothing in this Policy limits the rights of individuals under applicable privacy law."
+        text: "Callacy AI operates globally and complies with applicable privacy laws across the jurisdictions in which we serve customers. This includes the General Data Protection Regulation (GDPR) and UK GDPR for users in the European Economic Area and United Kingdom, the California Consumer Privacy Act (CCPA) as amended by the California Privacy Rights Act (CPRA) for California residents, and equivalent privacy legislation in other jurisdictions where required. Nothing in this Policy limits the rights of individuals under applicable privacy law."
       },
       {
         heading: "Data Controller vs. Data Processor",
@@ -40,7 +40,7 @@ const sections: PolicySection[] = [
     content: [
       {
         heading: "Account & Registration Information",
-        text: "When a Business Customer creates an account, we collect: full name; business name and ABN/ACN (where applicable); email address; phone number; billing address; and payment information (processed and tokenised via Stripe — we do not store raw card details). For agency accounts that manage multiple clients, we may also collect information about client sub-accounts created on the Platform."
+        text: "When a Business Customer creates an account, we collect: full name; business name and business registration number (where applicable); email address; phone number; billing address; and payment information (processed and tokenised via Stripe — we do not store raw card details). For agency accounts that manage multiple clients, we may also collect information about client sub-accounts created on the Platform."
       },
       {
         heading: "Call Data & Voice Interactions",
@@ -77,7 +77,7 @@ const sections: PolicySection[] = [
       },
       {
         heading: "Communications",
-        text: "We may contact Business Customers for: account and billing notifications; security alerts; product updates and release notes; and — with your consent — marketing communications about new features or plans. You may withdraw consent to marketing communications at any time by clicking 'Unsubscribe' in any email or contacting privacy@callacy.com. We comply with the Spam Act 2003 (Cth) and CAN-SPAM Act."
+        text: "We may contact Business Customers for: account and billing notifications; security alerts; product updates and release notes; and — with your consent — marketing communications about new features or plans. You may withdraw consent to marketing communications at any time by clicking 'Unsubscribe' in any email or contacting privacy@callacy.com. We comply with applicable anti-spam legislation including the CAN-SPAM Act and equivalent laws in other jurisdictions."
       },
       {
         heading: "Legal & Compliance",
@@ -94,7 +94,7 @@ const sections: PolicySection[] = [
     content: [
       {
         heading: "Call Recording Consent — Business Customer Obligation",
-        text: "Recording telephone calls is regulated under the Telecommunications (Interception and Access) Act 1979 (Cth), state and territory listening device legislation (including the Surveillance Devices Act 2004 (Cth)), and equivalent laws in other jurisdictions. Business Customers are solely responsible for: obtaining all required consents from callers before or at the commencement of any recorded call; providing legally required disclosures (e.g., 'This call may be recorded'); configuring call recording in compliance with all applicable laws in each jurisdiction where they operate; and ensuring their privacy policy or caller disclosures reference any AI voice processing."
+        text: "Recording telephone calls is regulated under the laws of each jurisdiction in which calls are made or received. Business Customers are solely responsible for: obtaining all required consents from callers before or at the commencement of any recorded call; providing legally required disclosures (e.g., 'This call may be recorded'); configuring call recording in compliance with all applicable laws in each jurisdiction where they operate; and ensuring their privacy policy or caller disclosures reference any AI voice processing."
       },
       {
         heading: "How We Process Call Audio",
@@ -140,7 +140,7 @@ const sections: PolicySection[] = [
     content: [
       {
         heading: "Cross-Border Processing",
-        text: "Callacy AI is headquartered in Sydney, Australia. To operate the Platform, personal information may be transferred to and processed in countries outside Australia, including but not limited to the United States. When transferring personal information outside Australia, Callacy AI takes reasonable steps to ensure that overseas recipients handle personal information in a manner consistent with the Australian Privacy Principles, in accordance with Australian Privacy Principle 8."
+        text: "Callacy AI operates globally and may transfer and process personal information across different countries. To operate the Platform, personal information may be transferred to and processed in countries including the United States and other jurisdictions where our sub-processors and infrastructure providers are located. Callacy AI takes reasonable steps to ensure that recipients in other countries handle personal information consistently with this Privacy Policy and applicable law."
       },
       {
         heading: "GDPR Transfers",
@@ -161,7 +161,7 @@ const sections: PolicySection[] = [
       },
       {
         heading: "Retention — Business Customer Data",
-        text: "Account and billing information is retained for the duration of the subscription and for seven (7) years thereafter, to comply with applicable tax and accounting obligations under the Income Tax Assessment Act 1997 (Cth). Usage logs and platform configuration data are retained for the duration of the subscription plus thirty (30) days following account closure."
+        text: "Account and billing information is retained for the duration of the subscription and for seven (7) years thereafter, to comply with applicable tax and accounting obligations under the laws of the relevant jurisdiction. Usage logs and platform configuration data are retained for the duration of the subscription plus thirty (30) days following account closure."
       },
       {
         heading: "Retention — Call Data",
@@ -194,7 +194,7 @@ const sections: PolicySection[] = [
       },
       {
         heading: "No Absolute Guarantee",
-        text: "Despite our security measures, no method of electronic storage or transmission is 100% secure. Callacy AI will notify affected Business Customers and relevant regulatory authorities promptly in the event of a data breach that is likely to result in serious harm, in accordance with the Notifiable Data Breaches (NDB) scheme under Part IIIC of the Privacy Act 1988 (Cth) and, where applicable, GDPR Article 33/34."
+        text: "Despite our security measures, no method of electronic storage or transmission is 100% secure. Callacy AI will notify affected Business Customers and relevant regulatory authorities promptly in the event of a data breach likely to result in serious harm, in accordance with applicable breach notification laws including GDPR Article 33/34 and equivalent legislation in other jurisdictions."
       },
     ]
   },
@@ -203,15 +203,15 @@ const sections: PolicySection[] = [
     content: [
       {
         heading: "Our Obligations",
-        text: "Under the Notifiable Data Breaches scheme (NDB), Callacy AI is required to notify the Australian Information Commissioner and affected individuals where a data breach is likely to result in serious harm. We maintain a documented Incident Response Plan that governs detection, containment, assessment, and notification of data breaches."
+        text: "Callacy AI maintains a documented Incident Response Plan that governs detection, containment, assessment, and notification of data breaches. We are committed to meeting our obligations under applicable breach notification laws worldwide, including GDPR, CCPA, and equivalent legislation."
       },
       {
         heading: "Notification Timeline",
-        text: "Upon becoming aware of an eligible data breach, Callacy AI will: (a) notify affected Business Customers as soon as reasonably practicable and in any case within seventy-two (72) hours of becoming aware of the breach; (b) notify the Office of the Australian Information Commissioner (OAIC) within thirty (30) days of becoming aware of a suspected eligible data breach; and (c) where required under GDPR or other applicable law, notify the relevant supervisory authority within the prescribed timeframe."
+        text: "Upon becoming aware of an eligible data breach, Callacy AI will: (a) notify affected Business Customers as soon as reasonably practicable and in any case within seventy-two (72) hours of becoming aware of the breach; and (b) where required under GDPR, applicable US state laws, or other applicable law, notify the relevant supervisory authority within the prescribed timeframe."
       },
       {
         heading: "Business Customer Notification Obligations",
-        text: "Business Customers who are notified by Callacy AI of a data breach affecting their callers or end users may themselves have independent notification obligations under the NDB scheme, GDPR, or other applicable law. Business Customers are solely responsible for complying with their own notification obligations."
+        text: "Business Customers who are notified by Callacy AI of a data breach affecting their callers or end users may themselves have independent notification obligations under GDPR, applicable US state laws, or other applicable law. Business Customers are solely responsible for complying with their own notification obligations."
       },
     ]
   },
@@ -219,8 +219,8 @@ const sections: PolicySection[] = [
     icon: Bell, title: "Your Privacy Rights", color: "from-pink-500 to-rose-500",
     content: [
       {
-        heading: "Australian Privacy Principles (All Users)",
-        text: "Under the Privacy Act 1988 (Cth), you have the right to: access personal information Callacy AI holds about you (APP 12); request correction of inaccurate, incomplete, or out-of-date information (APP 13); know why a request for access or correction is declined and how to complain about that decision; and make a complaint to the Office of the Australian Information Commissioner (OAIC) if you believe your privacy rights have been breached."
+        heading: "General Privacy Rights (All Users)",
+        text: "Regardless of your location, you have the right to: access personal information Callacy AI holds about you; request correction of inaccurate, incomplete, or out-of-date information; know why a request for access or correction is declined and how to complain about that decision; and lodge a complaint with a relevant privacy or data protection authority if you believe your privacy rights have been breached."
       },
       {
         heading: "GDPR Rights (EEA & UK Users)",
@@ -275,7 +275,7 @@ const sections: PolicySection[] = [
     content: [
       {
         heading: "Marketing Emails",
-        text: "We send marketing emails only to Business Customers who have opted in to receive them. We comply with the Spam Act 2003 (Cth), which requires that all commercial electronic messages include a functional unsubscribe mechanism. You may opt out at any time by clicking 'Unsubscribe' in any marketing email or contacting privacy@callacy.com."
+        text: "We send marketing emails only to Business Customers who have opted in to receive them. All commercial electronic messages include a functional unsubscribe mechanism as required by applicable anti-spam laws. You may opt out at any time by clicking 'Unsubscribe' in any marketing email or contacting privacy@callacy.com."
       },
       {
         heading: "Transactional Communications",
@@ -283,7 +283,7 @@ const sections: PolicySection[] = [
       },
       {
         heading: "Telemarketing",
-        text: "Callacy AI does not conduct unsolicited telemarketing calls to Business Customers or individuals. Business Customers are responsible for ensuring that any outbound calling campaigns configured on the Platform comply with the Do Not Call Register Act 2006 (Cth), the Telecommunications (Telemarketing and Research Calls) Industry Standard, the US TCPA, and all other applicable telemarketing laws in each jurisdiction where they operate."
+        text: "Callacy AI does not conduct unsolicited telemarketing calls to Business Customers or individuals. Business Customers are responsible for ensuring that any outbound calling campaigns configured on the Platform comply with applicable telemarketing laws in each jurisdiction where they operate, including the US TCPA, UK PECR, and equivalent legislation worldwide."
       },
     ]
   },
@@ -318,8 +318,8 @@ const sections: PolicySection[] = [
 export default function Privacy() {
   return (
     <PublicPageLayout
-      title="Privacy Policy – Callacy AI | Australian Privacy Act Compliant"
-      description="Callacy AI's comprehensive Privacy Policy. Compliant with the Australian Privacy Act 1988, GDPR, and CCPA. Learn how we collect, use, store, and protect your data. Last updated April 2026."
+      title="Privacy Policy – Callacy AI | Global Privacy Compliance"
+      description="Callacy AI's comprehensive Privacy Policy. Compliant with GDPR, UK GDPR, CCPA, and privacy laws worldwide. Learn how we collect, use, store, and protect your data. Last updated April 2026."
     >
       {/* ── Hero ── */}
       <section aria-label="Privacy Policy" className="relative py-24 px-4">
@@ -334,7 +334,7 @@ export default function Privacy() {
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Policy</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-              Callacy AI is committed to protecting your privacy. This policy explains how we collect, use, store, and protect personal information in compliance with the Australian Privacy Act 1988 (Cth), the Australian Privacy Principles (APPs), GDPR, and CCPA.
+              Callacy AI is committed to protecting your privacy. This policy explains how we collect, use, store, and protect personal information in compliance with GDPR, UK GDPR, CCPA, and applicable privacy laws worldwide.
             </motion.p>
             <motion.p variants={fadeInUp} className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               By using the Callacy AI Platform, you acknowledge that you have read and understood this Privacy Policy.
@@ -405,11 +405,11 @@ export default function Privacy() {
             <div className="p-6 space-y-5">
               <div>
                 <h3 className="font-semibold mb-1.5 text-foreground">Internal Complaints Process</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">If you believe Callacy AI has breached the Australian Privacy Principles or any other applicable privacy law, you may submit a written complaint to our Data Protection Officer at <a href="mailto:privacy@callacy.com" className="text-primary hover:underline">privacy@callacy.com</a>. Please include: your full name and contact details; a clear description of the alleged privacy breach; and any relevant dates or reference numbers. We will acknowledge receipt within five (5) business days and provide a substantive response within thirty (30) days. If we require additional time, we will notify you and explain the delay.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">If you believe Callacy AI has breached any applicable privacy law, you may submit a written complaint to our Data Protection Officer at <a href="mailto:privacy@callacy.com" className="text-primary hover:underline">privacy@callacy.com</a>. Please include: your full name and contact details; a clear description of the alleged privacy breach; and any relevant dates or reference numbers. We will acknowledge receipt within five (5) business days and provide a substantive response within thirty (30) days. If we require additional time, we will notify you and explain the delay.</p>
               </div>
               <div>
-                <h3 className="font-semibold mb-1.5 text-foreground">External Complaints — OAIC</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">If you are not satisfied with our response to your complaint, you may lodge a complaint with the Office of the Australian Information Commissioner (OAIC) at www.oaic.gov.au or by calling 1300 363 992. EEA and UK users may also contact their local data protection supervisory authority. California residents may contact the California Privacy Protection Agency (CPPA).</p>
+                <h3 className="font-semibold mb-1.5 text-foreground">External Complaints — Regulators</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">If you are not satisfied with our response to your complaint, you may lodge a complaint with your local data protection or privacy authority. EEA and UK users may contact their local supervisory authority under GDPR. California residents may contact the California Privacy Protection Agency (CPPA). Residents of other jurisdictions may contact the relevant authority in their country.</p>
               </div>
             </div>
           </motion.div>
@@ -426,7 +426,6 @@ export default function Privacy() {
                 </p>
                 <div className="text-sm space-y-1 text-muted-foreground">
                   <p><strong className="text-foreground">Email:</strong> <a href="mailto:privacy@callacy.com" className="text-primary hover:underline">privacy@callacy.com</a></p>
-                  <p><strong className="text-foreground">Postal:</strong> Data Protection Officer, Callacy AI, Level 27, 1 O'Connell Street, Sydney NSW 2000, Australia</p>
                   <p><strong className="text-foreground">Response time:</strong> Within 5 business days for acknowledgment; 30 days for substantive response</p>
                 </div>
               </div>
@@ -437,7 +436,7 @@ export default function Privacy() {
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}
             className="text-center py-4">
             <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              This Privacy Policy is governed by the laws of New South Wales, Australia. Any dispute arising from this Policy is subject to the exclusive jurisdiction of the courts of New South Wales, without prejudice to your rights to lodge a complaint with a relevant supervisory authority in your jurisdiction. This Privacy Policy was last updated on 13 April 2026 and supersedes all prior versions.
+              This Privacy Policy was last updated on 27 April 2026 and supersedes all prior versions. Nothing in this Policy limits your rights to lodge a complaint with a relevant supervisory authority in your jurisdiction.
             </p>
           </motion.div>
         </div>
