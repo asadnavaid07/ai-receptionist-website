@@ -1,156 +1,290 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { X, Cookie } from "lucide-react";
+import { Shield, ChevronUp, ChevronDown, Lock } from "lucide-react";
 
 const CONSENT_KEY = "callacy_cookie_consent";
-const CONSENT_VERSION = "1";
+const CONSENT_VERSION = "2";
 
-type ConsentValue = "accepted" | "declined";
+type ConsentState = {
+  analytics: boolean;
+  functional: boolean;
+};
 
-function getStoredConsent(): ConsentValue | null {
+interface ConsentRecord {
+  version: string;
+  ts: number;
+  state: ConsentState;
+}
+
+const OFF: ConsentState = { analytics: false, functional: false };
+const ALL: ConsentState = { analytics: true, functional: true };
+
+function getStoredConsent(): ConsentRecord | null {
   try {
     const raw = localStorage.getItem(CONSENT_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed.version !== CONSENT_VERSION) return null;
-    return parsed.value as ConsentValue;
+    const rec = JSON.parse(raw) as ConsentRecord;
+    if (rec.version !== CONSENT_VERSION) return null;
+    return rec;
   } catch {
     return null;
   }
 }
 
-function storeConsent(value: ConsentValue) {
-  localStorage.setItem(CONSENT_KEY, JSON.stringify({ value, version: CONSENT_VERSION, ts: Date.now() }));
+function storeConsent(state: ConsentState) {
+  try {
+    localStorage.setItem(
+      CONSENT_KEY,
+      JSON.stringify({ state, version: CONSENT_VERSION, ts: Date.now() })
+    );
+  } catch {}
 }
+
+const CATEGORIES: {
+  id: keyof ConsentState | "essential";
+  label: string;
+  description: string;
+  locked: boolean;
+}[] = [
+  {
+    id: "essential",
+    label: "Essential",
+    description:
+      "Required for the site to function — region detection, security tokens, and your consent record. These cannot be disabled.",
+    locked: true,
+  },
+  {
+    id: "analytics",
+    label: "Analytics",
+    description:
+      "Help us understand how visitors use the site (page views, session duration). No personal data is sold or shared with advertisers.",
+    locked: false,
+  },
+  {
+    id: "functional",
+    label: "Functional",
+    description:
+      "Remember your preferences such as language, region, and display settings across visits.",
+    locked: false,
+  },
+];
 
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
-  const [showDetails, setShowDetails] = useState(false);
+  const [showPrefs, setShowPrefs] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [draft, setDraft] = useState<ConsentState>(OFF);
 
   useEffect(() => {
-    const stored = getStoredConsent();
-    if (!stored) {
-      const timer = setTimeout(() => setVisible(true), 800);
-      return () => clearTimeout(timer);
+    if (!getStoredConsent()) {
+      const t = setTimeout(() => setVisible(true), 800);
+      return () => clearTimeout(t);
     }
   }, []);
 
-  function accept() {
-    storeConsent("accepted");
-    setVisible(false);
-  }
-
-  function decline() {
-    storeConsent("declined");
-    setVisible(false);
-  }
+  const dismiss = (state: ConsentState) => {
+    storeConsent(state);
+    setLeaving(true);
+    setTimeout(() => setVisible(false), 350);
+  };
 
   if (!visible) return null;
 
   return (
     <div
-      role="dialog"
+      role="region"
       aria-label="Cookie consent"
-      aria-modal="false"
-      className="fixed bottom-0 left-0 right-0 z-[9999] p-3 sm:p-4"
+      className="fixed bottom-0 left-0 right-0 z-[9000]"
+      style={{
+        transform: leaving ? "translateY(100%)" : "translateY(0)",
+        opacity: leaving ? 0 : 1,
+        transition: "transform 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.35s ease",
+      }}
     >
-      <div className="max-w-4xl mx-auto bg-background/95 backdrop-blur-xl border border-border/60 rounded-2xl shadow-2xl shadow-black/20 overflow-hidden">
-        <div className="p-4 sm:p-5">
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center shrink-0 mt-0.5">
-              <Cookie className="w-4 h-4 text-white" />
+      {/* Preferences panel */}
+      {showPrefs && (
+        <div
+          className="px-4 py-5"
+          style={{
+            background: "rgba(8,8,22,0.99)",
+            borderTop: "1px solid rgba(255,255,255,0.07)",
+          }}
+        >
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[13px] font-semibold text-white">
+                Manage Cookie Preferences
+              </span>
+              <button
+                onClick={() => setShowPrefs(false)}
+                aria-label="Close preferences"
+                className="text-white/35 hover:text-white/65 transition-colors"
+              >
+                <ChevronDown className="w-4 h-4" />
+              </button>
             </div>
 
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-foreground mb-1">
-                We use cookies on this site
-              </p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                We use strictly necessary cookies to make our site work (e.g. remembering your region) and security cookies for bot protection via Cloudflare Turnstile.
-                No advertising or tracking cookies are used.{" "}
-                <button
-                  onClick={() => setShowDetails(v => !v)}
-                  className="underline text-foreground hover:text-primary transition-colors"
-                >
-                  {showDetails ? "Hide details" : "See details"}
-                </button>
-              </p>
+            <div className="space-y-0 mb-5 rounded-xl overflow-hidden border border-white/[0.07]">
+              {CATEGORIES.map((cat, i) => {
+                const isOn =
+                  cat.locked ||
+                  (cat.id !== "essential" && draft[cat.id as keyof ConsentState]);
+                return (
+                  <div
+                    key={cat.id}
+                    className={`flex items-start gap-4 px-4 py-3.5 ${
+                      i < CATEGORIES.length - 1 ? "border-b border-white/[0.06]" : ""
+                    }`}
+                    style={{ background: "rgba(255,255,255,0.02)" }}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <span className="text-[13px] font-medium text-white">
+                          {cat.label}
+                        </span>
+                        {cat.locked && (
+                          <span className="inline-flex items-center gap-1 text-[10px] text-white/30 uppercase tracking-wide">
+                            <Lock className="w-2.5 h-2.5" />
+                            Always on
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[12px] text-white/40 leading-relaxed">
+                        {cat.description}
+                      </p>
+                    </div>
 
-              {showDetails && (
-                <div className="mt-3 rounded-xl border border-border/50 overflow-hidden text-xs">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="bg-muted/40">
-                        <th className="text-left px-3 py-2 font-medium text-foreground">Cookie</th>
-                        <th className="text-left px-3 py-2 font-medium text-foreground">Purpose</th>
-                        <th className="text-left px-3 py-2 font-medium text-foreground">Duration</th>
-                        <th className="text-left px-3 py-2 font-medium text-foreground">Type</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border/30">
-                      <tr>
-                        <td className="px-3 py-2 font-mono text-muted-foreground">callacy_geo</td>
-                        <td className="px-3 py-2 text-muted-foreground">Remembers your region so you see localised pricing on return visits</td>
-                        <td className="px-3 py-2 text-muted-foreground">1 year</td>
-                        <td className="px-3 py-2"><span className="px-1.5 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400 font-medium">Strictly necessary</span></td>
-                      </tr>
-                      <tr>
-                        <td className="px-3 py-2 font-mono text-muted-foreground">cf_clearance / _cf_bm</td>
-                        <td className="px-3 py-2 text-muted-foreground">Cloudflare Turnstile — prevents bots from abusing the free demo</td>
-                        <td className="px-3 py-2 text-muted-foreground">Session / 30 min</td>
-                        <td className="px-3 py-2"><span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium">Security</span></td>
-                      </tr>
-                      <tr>
-                        <td className="px-3 py-2 font-mono text-muted-foreground">callacy_cookie_consent</td>
-                        <td className="px-3 py-2 text-muted-foreground">Stores your cookie preference (localStorage, not transmitted to servers)</td>
-                        <td className="px-3 py-2 text-muted-foreground">Persistent</td>
-                        <td className="px-3 py-2"><span className="px-1.5 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400 font-medium">Strictly necessary</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              )}
-
-              <p className="text-xs text-muted-foreground mt-2">
-                Read our{" "}
-                <Link href="/privacy" className="underline text-foreground hover:text-primary transition-colors">
-                  Privacy Policy
-                </Link>{" "}
-                and{" "}
-                <Link href="/gdpr" className="underline text-foreground hover:text-primary transition-colors">
-                  GDPR Statement
-                </Link>.
-              </p>
+                    {cat.locked ? (
+                      <div
+                        className="flex-shrink-0 mt-0.5 w-10 h-[22px] rounded-full flex items-center justify-end pr-[3px] cursor-not-allowed"
+                        style={{ background: "rgba(220,38,38,0.3)" }}
+                      >
+                        <div className="w-4 h-4 rounded-full bg-red-400/50" />
+                      </div>
+                    ) : (
+                      <button
+                        role="switch"
+                        aria-checked={isOn}
+                        aria-label={`${isOn ? "Disable" : "Enable"} ${cat.label} cookies`}
+                        onClick={() =>
+                          setDraft((prev) => ({
+                            ...prev,
+                            [cat.id]: !prev[cat.id as keyof ConsentState],
+                          }))
+                        }
+                        className="flex-shrink-0 mt-0.5"
+                      >
+                        <div
+                          className="w-10 h-[22px] rounded-full transition-all duration-200 flex items-center"
+                          style={{
+                            background: isOn
+                              ? "linear-gradient(135deg,#dc2626,#e11d48)"
+                              : "rgba(255,255,255,0.1)",
+                            padding: "3px",
+                            justifyContent: isOn ? "flex-end" : "flex-start",
+                          }}
+                        >
+                          <div className="w-4 h-4 rounded-full bg-white shadow" />
+                        </div>
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
-            <button
-              onClick={decline}
-              aria-label="Dismiss"
-              className="shrink-0 text-muted-foreground hover:text-foreground transition-colors mt-0.5"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => dismiss(draft)}
+                className="px-4 py-1.5 rounded-lg text-[12px] font-semibold text-white transition-all active:scale-[0.97]"
+                style={{
+                  background: "linear-gradient(135deg,#dc2626 0%,#e11d48 100%)",
+                  boxShadow: "0 3px 10px -2px rgba(220,38,38,0.4)",
+                }}
+              >
+                Save preferences
+              </button>
+              <button
+                onClick={() => dismiss(ALL)}
+                className="px-4 py-1.5 rounded-lg text-[12px] font-medium text-white/50 hover:text-white/80 hover:bg-white/5 transition-all border border-white/10 hover:border-white/20"
+              >
+                Accept all
+              </button>
+              <button
+                onClick={() => dismiss(OFF)}
+                className="px-4 py-1.5 rounded-lg text-[12px] font-medium text-white/35 hover:text-white/60 hover:bg-white/5 transition-all"
+              >
+                Reject non-essential
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Main bar */}
+      <div
+        className="px-4 py-3"
+        style={{
+          background: "rgba(7,7,18,0.97)",
+          borderTop: "1px solid rgba(255,255,255,0.06)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          boxShadow: "0 -8px 40px -8px rgba(0,0,0,0.65)",
+        }}
+      >
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-0">
+          <div className="flex items-center gap-2.5 flex-1 min-w-0">
+            <Shield className="w-3.5 h-3.5 text-red-400/80 flex-shrink-0" />
+            <p className="text-[12px] text-white/45 leading-relaxed">
+              We use cookies to improve your experience. View our{" "}
+              <Link
+                href="/privacy"
+                className="text-white/70 hover:text-white underline underline-offset-2 decoration-white/25 hover:decoration-white/60 transition-all"
+              >
+                Privacy Policy
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/gdpr"
+                className="text-white/70 hover:text-white underline underline-offset-2 decoration-white/25 hover:decoration-white/60 transition-all"
+              >
+                GDPR Statement
+              </Link>
+              .
+            </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-2 mt-4 sm:justify-end">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={decline}
-              className="text-xs"
-              data-testid="cookie-decline"
+          <div className="flex items-center gap-1.5 flex-shrink-0 pl-6 sm:pl-8">
+            <button
+              onClick={() => setShowPrefs((p) => !p)}
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11.5px] font-medium text-white/40 hover:text-white/65 hover:bg-white/[0.05] transition-all"
+              aria-expanded={showPrefs}
             >
-              Decline Non-Essential
-            </Button>
-            <Button
-              size="sm"
-              onClick={accept}
-              className="bg-gradient-to-r from-red-700 to-red-800 hover:opacity-90 text-xs"
-              data-testid="cookie-accept"
+              Manage
+              {showPrefs ? (
+                <ChevronDown className="w-3 h-3" />
+              ) : (
+                <ChevronUp className="w-3 h-3" />
+              )}
+            </button>
+
+            <button
+              onClick={() => dismiss(OFF)}
+              className="px-3 py-1.5 rounded-lg text-[11.5px] font-medium text-white/45 hover:text-white/70 border border-white/10 hover:border-white/25 hover:bg-white/[0.04] transition-all"
             >
-              Accept All Cookies
-            </Button>
+              Reject non-essential
+            </button>
+
+            <button
+              onClick={() => dismiss(ALL)}
+              className="px-4 py-1.5 rounded-lg text-[11.5px] font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98]"
+              style={{
+                background: "linear-gradient(135deg,#dc2626 0%,#e11d48 100%)",
+                boxShadow: "0 3px 10px -2px rgba(220,38,38,0.35)",
+              }}
+            >
+              Accept all
+            </button>
           </div>
         </div>
       </div>
