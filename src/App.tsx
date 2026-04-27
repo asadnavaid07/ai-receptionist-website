@@ -12,6 +12,7 @@ import PrivacyPage from "@/pages/privacy";
 import TermsPage from "@/pages/terms";
 import SecurityPage from "@/pages/security";
 import GDPRPage from "@/pages/gdpr";
+import CookiesPage from "@/pages/cookies";
 import DocsPage from "@/pages/docs";
 import Blog from "@/pages/blog";
 import VoiceWorkflowAutomation from "@/pages/voice-workflow-automation";
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="/terms" component={TermsPage} />
         <Route path="/security" component={SecurityPage} />
         <Route path="/gdpr" component={GDPRPage} />
+        <Route path="/cookies" component={CookiesPage} />
         <Route path="/docs" component={DocsPage} />
         <Route path="/blog" component={Blog} />
         <Route
