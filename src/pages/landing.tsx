@@ -399,7 +399,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             <ConversationDemo
               ref={demoRef}
               onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
-              customAgentId={customAgent?.demoToken}
+              customDemoToken={customAgent?.demoToken}
             />
           </motion.div>
         </div>
