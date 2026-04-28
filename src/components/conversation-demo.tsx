@@ -365,6 +365,23 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     }
   }, [error]);
 
+  // Overlay: show through connecting + live, hide exactly when first audio fires
+  const firstAudioFiredRef = useRef(false);
+  const [overlayVisible, setOverlayVisible] = useState(false);
+  useEffect(() => {
+    if (isVerifying || state === 'connecting') {
+      firstAudioFiredRef.current = false;
+      setOverlayVisible(true);
+    } else if (state === 'speaking' && !firstAudioFiredRef.current) {
+      firstAudioFiredRef.current = true;
+      setOverlayVisible(false);
+    } else if (state === 'idle' || state === 'error') {
+      setOverlayVisible(false);
+      firstAudioFiredRef.current = false;
+    }
+    // state === 'live' && !firstAudioFiredRef.current → keep overlay visible
+  }, [isVerifying, state]);
+
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
 
   const handleSelectAgent = useCallback((id: DemoScenario) => {
@@ -667,84 +684,111 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
       )}
 
       <AnimatePresence>
-        {(state === 'connecting' || isVerifying) && (
+        {overlayVisible && (
           <motion.div
             key="connecting-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden"
-            style={{ background: 'rgba(2, 4, 18, 0.9)' }}
+            exit={{ opacity: 0, transition: { duration: 0.45 } }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
+            style={{ background: '#05080f' }}
           >
-            <div className="absolute inset-0 backdrop-blur-sm" />
-
+            {/* Ambient glow */}
             <motion.div
-              className="absolute w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%)' }}
-              animate={{ scale: [1, 1.3, 1], x: [-40, 40, -40], y: [-20, 20, -20] }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            <motion.div
-              className="absolute w-[500px] h-[500px] rounded-full blur-3xl pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(192,38,211,0.15) 0%, transparent 70%)' }}
-              animate={{ scale: [1.2, 0.85, 1.2], x: [30, -30, 30], y: [30, -30, 30] }}
-              transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+              className="absolute pointer-events-none rounded-full"
+              style={{
+                width: '80vmax', height: '80vmax',
+                top: '50%', left: '50%',
+                transform: 'translate(-50%, -50%)',
+                background: 'radial-gradient(circle, rgba(109,40,217,0.2) 0%, rgba(109,40,217,0.05) 45%, transparent 70%)',
+              }}
+              animate={{ scale: [0.9, 1.1, 0.9] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
             />
 
-            <div className="relative z-10 flex flex-col items-center gap-10">
+            <div className="relative z-10 flex flex-col items-center gap-7 px-6 text-center">
+              {/* Logo */}
+              <motion.div
+                className="flex items-center gap-2.5"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+              >
+                <img src="/logo.png" alt="Callacy AI" className="w-9 h-9 rounded-xl object-contain" />
+                <span className="text-2xl font-bold bg-gradient-to-r from-violet-400 to-rose-400 bg-clip-text text-transparent">
+                  Callacy AI
+                </span>
+              </motion.div>
+
+              {/* Spinning ring + audio bars */}
               <div className="relative flex items-center justify-center">
-                {[0, 1, 2, 3].map((i) => (
+                {[0, 1].map((i) => (
                   <motion.div
                     key={i}
                     className="absolute rounded-full"
-                    style={{
-                      width: 112 + i * 68,
-                      height: 112 + i * 68,
-                      border: '1px solid',
-                      borderColor: `rgba(167,139,250,${0.30 - i * 0.06})`,
-                    }}
-                    animate={{ scale: [0.88, 1.18, 0.88], opacity: [0.6, 0, 0.6] }}
-                    transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.38, ease: 'easeOut' }}
+                    style={{ width: 200 + i * 62, height: 200 + i * 62, border: '1px solid rgba(139,92,246,0.15)' }}
+                    animate={{ scale: [1, 1.13, 1], opacity: [0.45, 0, 0.45] }}
+                    transition={{ duration: 3.2, repeat: Infinity, delay: i * 1.0, ease: 'easeOut' }}
                   />
                 ))}
-                <motion.div
-                  className="relative w-28 h-28 rounded-full flex items-center justify-center"
-                  style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #c026d3 50%, #e11d48 100%)' }}
-                  animate={{
-                    scale: [1, 1.06, 1],
-                    boxShadow: [
-                      '0 0 40px rgba(124,58,237,0.55)',
-                      '0 0 75px rgba(192,38,211,0.75)',
-                      '0 0 40px rgba(124,58,237,0.55)',
-                    ],
-                  }}
-                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <div className="absolute inset-0 rounded-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 60%)' }} />
-                  <div className="flex items-end gap-[3px] h-10 relative z-10">
-                    {[5, 12, 20, 28, 20, 12, 5].map((baseH, i) => (
-                      <motion.div
-                        key={i}
-                        className="w-[3px] rounded-full bg-white"
-                        animate={{ height: [baseH * 0.45, baseH + 6, baseH * 0.45] }}
-                        transition={{ duration: 0.5 + i * 0.07, repeat: Infinity, ease: 'easeInOut', delay: i * 0.09 }}
-                      />
-                    ))}
+                <div className="relative w-44 h-44 flex items-center justify-center">
+                  <motion.div
+                    className="absolute inset-0 rounded-full"
+                    style={{ background: 'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 200deg, rgba(109,40,217,0.3) 230deg, rgba(124,58,237,0.7) 260deg, rgba(139,92,246,0.95) 285deg, rgba(192,38,211,1) 305deg, rgba(225,29,72,0.85) 325deg, rgba(225,29,72,0.3) 345deg, transparent 360deg)' }}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+                  />
+                  <motion.div
+                    className="absolute rounded-full"
+                    style={{ inset: '-6px', background: 'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 200deg, rgba(109,40,217,0.12) 230deg, rgba(124,58,237,0.3) 260deg, rgba(139,92,246,0.45) 285deg, rgba(192,38,211,0.5) 305deg, rgba(225,29,72,0.35) 325deg, transparent 355deg, transparent 360deg)', filter: 'blur(10px)' }}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+                  />
+                  <div className="absolute rounded-full" style={{ inset: '4px', background: '#05080f' }} />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="flex items-end gap-[3.5px]" style={{ height: 48 }}>
+                      {[6, 14, 22, 32, 40, 32, 22, 14, 6].map((peak, i) => (
+                        <motion.div
+                          key={i}
+                          className="rounded-full"
+                          style={{ width: 3, background: 'linear-gradient(to top, rgba(124,58,237,0.85), rgba(192,38,211,0.9))' }}
+                          animate={{ height: [peak * 0.3, peak, peak * 0.3] }}
+                          transition={{ duration: 0.55 + i * 0.055, repeat: Infinity, ease: 'easeInOut', delay: i * 0.07 }}
+                        />
+                      ))}
+                    </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
 
-              <div className="text-center px-6">
-                <p className="text-white text-2xl font-bold tracking-tight mb-2">Connecting…</p>
-                <motion.p
-                  className="text-slate-400 text-sm font-medium"
-                  animate={{ opacity: [0.45, 1, 0.45] }}
-                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  Starting your AI voice session
-                </motion.p>
-              </div>
+              {/* Status + marketing */}
+              <motion.div
+                className="flex flex-col items-center gap-3 max-w-[280px]"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
+              >
+                <p className="text-white text-[1.15rem] font-semibold tracking-tight flex items-baseline justify-center gap-px">
+                  <span>Connecting your call</span>
+                  {[0, 1, 2].map((i) => (
+                    <motion.span key={i} animate={{ opacity: [0, 1, 0] }}
+                      transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.28, ease: 'easeInOut' }}>.</motion.span>
+                  ))}
+                </p>
+                <div className="w-8 h-px bg-white/10" />
+                <p className="text-slate-300 text-[13px] font-medium leading-relaxed">
+                  World's first AI call agents with{' '}
+                  <span className="text-violet-400 font-semibold">sub-300ms response</span>
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 mt-0.5">
+                  {['Human-like voice', 'Always on', 'Zero wait time'].map((feat) => (
+                    <span key={feat} className="text-[10px] text-slate-500 border border-white/[0.08] rounded-full px-2.5 py-1 font-medium tracking-wide">
+                      {feat}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         )}
