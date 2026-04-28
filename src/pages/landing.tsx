@@ -1988,4 +1988,4 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       />
     </div>
   );
-}
+} 
