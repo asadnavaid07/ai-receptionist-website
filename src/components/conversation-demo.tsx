@@ -416,7 +416,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     if (!customDemoToken && !customAgentId) return;
     // Ensure the mic button is visible before auto-connecting (extra guard for mobile).
     document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const t = setTimeout(() => { handleMicClickRef.current(); }, 700);
+    const t = setTimeout(() => { handleMicClickRef.current(); }, 350);
     return () => clearTimeout(t);
   }, [customDemoToken, customAgentId]);
 
