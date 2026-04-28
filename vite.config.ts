@@ -12,5 +12,16 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react":   ["react", "react-dom"],
+          "vendor-motion":  ["framer-motion"],
+          "vendor-ui":      ["@radix-ui/react-accordion", "@radix-ui/react-dialog", "@radix-ui/react-tabs", "@radix-ui/react-tooltip"],
+          "vendor-icons":   ["lucide-react", "react-icons"],
+          "vendor-router":  ["wouter"],
+        },
+      },
+    },
   },
 });
