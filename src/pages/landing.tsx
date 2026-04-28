@@ -274,6 +274,22 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     };
   }, []);
 
+  // Prevent mobile pull-to-refresh while vibe builder is open, animation is running, or demo call is active
+  useEffect(() => {
+    let lockCount = 0;
+    const applyLock = () => { document.body.style.overscrollBehavior = 'none'; };
+    const removeLock = () => { document.body.style.overscrollBehavior = ''; };
+    const onLock = () => { lockCount++; applyLock(); };
+    const onUnlock = () => { lockCount = Math.max(0, lockCount - 1); if (lockCount === 0) removeLock(); };
+    window.addEventListener('callacy:scrollLock', onLock);
+    window.addEventListener('callacy:scrollUnlock', onUnlock);
+    return () => {
+      window.removeEventListener('callacy:scrollLock', onLock);
+      window.removeEventListener('callacy:scrollUnlock', onUnlock);
+      removeLock();
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Navigation */}
@@ -1988,4 +2004,4 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       />
     </div>
   );
-} 
+}
