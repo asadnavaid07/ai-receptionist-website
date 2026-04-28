@@ -1,79 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+    <!-- Primary SEO -->
+    <title>Callacy AI – AI Phone Agents for Business | Inbound & Outbound Call Automation</title>
+    <meta name="description" content="Callacy AI delivers intelligent AI phone agents that handle inbound and outbound calls 24/7. Book appointments, qualify leads, and automate follow-ups — no scripts, no IVRs. First month free." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://callacy.com/" />
 
-:root {
-  --brand-primary: #dc2626;
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(220 15% 15%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(220 15% 15%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(220 15% 15%);
-  --primary: hsl(0 72% 51%);
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(30 15% 96%);
-  --secondary-foreground: hsl(220 15% 15%);
-  --muted: hsl(30 10% 96%);
-  --muted-foreground: hsl(220 10% 45%);
-  --accent: hsl(25 95% 95%);
-  --accent-foreground: hsl(25 90% 45%);
-  --destructive: hsl(0 84% 60%);
-  --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(30 10% 90%);
-  --input: hsl(30 10% 98%);
-  --ring: hsl(0 72% 51%);
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
-  --radius: 1.3rem;
-  --glass-bg: hsla(0, 0%, 100%, 0.85);
-  --glass-border: hsla(0, 0%, 0%, 0.08);
-}
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://callacy.com/" />
+    <meta property="og:site_name" content="Callacy AI" />
+    <meta property="og:title" content="Callacy AI – AI Phone Agents for Business | Inbound & Outbound Call Automation" />
+    <meta property="og:description" content="Intelligent AI phone agents that handle inbound and outbound calls 24/7. Book appointments, qualify leads, automate follow-ups. First month free — no credit card required." />
+    <meta property="og:image" content="https://callacy.com/logo.png" />
 
-.dark {
-  --background: hsl(220 15% 5%);
-  --foreground: hsl(0 0% 95%);
-  --card: hsl(220 15% 8%);
-  --card-foreground: hsl(0 0% 95%);
-  --popover: hsl(220 15% 5%);
-  --popover-foreground: hsl(0 0% 95%);
-  --primary: hsl(0 72% 55%);
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(220 10% 15%);
-  --secondary-foreground: hsl(0 0% 95%);
-  --muted: hsl(220 10% 15%);
-  --muted-foreground: hsl(220 10% 60%);
-  --accent: hsl(25 80% 15%);
-  --accent-foreground: hsl(25 95% 60%);
-  --destructive: hsl(0 84% 60%);
-  --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(220 10% 18%);
-  --input: hsl(220 10% 12%);
-  --ring: hsl(0 72% 51%);
-  --glass-bg: hsla(220, 15%, 10%, 0.85);
-  --glass-border: hsla(0, 0%, 100%, 0.08);
-}
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Callacy AI – AI Phone Agents for Business" />
+    <meta name="twitter:description" content="Intelligent AI phone agents that handle inbound and outbound calls 24/7. Book appointments, qualify leads, automate follow-ups. First month free." />
+    <meta name="twitter:image" content="https://callacy.com/logo.png" />
 
-@layer base {
-  * { @apply border-border; }
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-    font-family: var(--font-sans);
-  }
-}
+    <!-- Structured data: Organization + WebSite + SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://callacy.com/#organization",
+          "name": "Callacy AI",
+          "url": "https://callacy.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://callacy.com/logo.png",
+            "width": 488,
+            "height": 475
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "url": "https://callacy.com/contact"
+          },
+          "sameAs": [
+            "https://twitter.com/callacyai",
+            "https://linkedin.com/company/callacy"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://callacy.com/#website",
+          "url": "https://callacy.com",
+          "name": "Callacy AI",
+          "description": "AI phone agents for inbound and outbound business call automation",
+          "publisher": { "@id": "https://callacy.com/#organization" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://callacy.com/#product",
+          "name": "Callacy AI Phone Agents",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Intelligent AI voice agents that handle inbound and outbound calls 24/7. Book appointments, qualify leads, process quotes, and escalate to humans when needed.",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Pay As You Go",
+              "price": "0.25",
+              "priceCurrency": "USD",
+              "description": "Per-minute billing, no monthly commitment"
+            },
+            {
+              "@type": "Offer",
+              "name": "Starter",
+              "price": "89",
+              "priceCurrency": "USD",
+              "description": "89 USD per month, includes 200 minutes"
+            },
+            {
+              "@type": "Offer",
+              "name": "Professional",
+              "price": "249",
+              "priceCurrency": "USD",
+              "description": "249 USD per month, includes 600 minutes"
+            }
+          ],
+          "publisher": { "@id": "https://callacy.com/#organization" }
+        }
+      ]
+    }
+    </script>
 
-@layer utilities {
-  .glassmorphism {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border);
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-  .animate-float { animation: float 3s ease-in-out infinite; }
-}
+    <!-- Google Fonts: preconnect then load Inter + Orbitron non-blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" />
+    </noscript>
+
+    <!-- Cloudflare Turnstile — async/deferred, only activated by components that need it -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
