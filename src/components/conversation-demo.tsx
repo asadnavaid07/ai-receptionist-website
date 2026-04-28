@@ -455,7 +455,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
           <div className="relative grid md:grid-cols-2 gap-0">
             {/* Left: Agent Selector */}
-            <div className="p-8 md:p-10 flex flex-col justify-center border-r border-white/5">
+            <div className="p-4 sm:p-8 md:p-10 flex flex-col justify-center md:border-r border-white/5 min-w-0 overflow-hidden">
               <div className="flex items-center gap-2 mb-5">
                 <motion.div className="w-3 h-3 rounded-full bg-red-500"
                   animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }} transition={{ duration: 2, repeat: Infinity }} />
@@ -495,18 +495,21 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
               {/* Description / URL input */}
               {isCustomMode ? (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-900/20 to-fuchsia-900/10 border border-violet-500/20">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-900/20 to-fuchsia-900/10 border border-violet-500/20 overflow-hidden">
                   <p className="text-white font-semibold text-xs mb-0.5">Your Business</p>
                   <p className="text-slate-400 text-[11px] mb-3">Enter your website and we'll build a personalized AI agent for you.</p>
                   <div className="flex gap-2">
-                    <input
-                      type="url"
-                      value={customUrl}
-                      onChange={e => setCustomUrl(e.target.value)}
-                      placeholder="https://yourbusiness.com"
-                      className="flex-1 bg-white/[0.06] border border-white/[0.12] rounded-lg px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/60 transition-colors"
-                      style={{ fontSize: '16px' }}
-                    />
+                    {/* Wrapper div forces flex item to shrink — plain <input> can resist min-w-0 on iOS Safari */}
+                    <div className="flex-1 min-w-0 overflow-hidden">
+                      <input
+                        type="url"
+                        value={customUrl}
+                        onChange={e => setCustomUrl(e.target.value)}
+                        placeholder="https://yourbusiness.com"
+                        className="w-full bg-white/[0.06] border border-white/[0.12] rounded-lg px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/60 transition-colors"
+                        style={{ fontSize: '16px' }}
+                      />
+                    </div>
                     <button
                       disabled={!customUrl.trim()}
                       onClick={() => {
@@ -515,7 +518,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
                         (document.activeElement as HTMLElement)?.blur();
                         onBuildWebsite(url);
                       }}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-lg shadow-violet-900/40"
+                      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-lg shadow-violet-900/40"
                       style={{ touchAction: 'manipulation' }}
                     >
                       <Sparkles className="w-3 h-3" />
@@ -538,7 +541,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
             </div>
 
             {/* Right: Voice */}
-            <div className="p-8 md:p-10 flex flex-col">
+            <div className="p-4 sm:p-8 md:p-10 flex flex-col">
               <div className="flex-1 flex flex-col items-center justify-center gap-8">
                 {isCustomMode && !customDemoToken && !customAgentId ? (
                   /* Custom mode — waiting to build, show pre-build state */
