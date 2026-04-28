@@ -30,6 +30,7 @@ interface TranscriptMessage {
 interface UseLiveVoiceOptions {
   scenario?: string;
   agentId?: string;
+  demoToken?: string;
   onTranscript?: (message: TranscriptMessage) => void;
   onStateChange?: (state: ConversationState) => void;
 }
@@ -76,7 +77,7 @@ function pcm16Base64ToFloat32(base64: string): Float32Array {
   return float32;
 }
 
-function useLiveVoiceConversation({ scenario = 'receptionist', agentId, onTranscript, onStateChange }: UseLiveVoiceOptions) {
+function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToken, onTranscript, onStateChange }: UseLiveVoiceOptions) {
   const [state, setState] = useState<ConversationState>('idle');
   const [error, setError] = useState<string | null>(null);
 
@@ -165,9 +166,16 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, onTransc
       if (playCtx.state !== 'running') await playCtx.resume();
 
       // Always connect to app.callacy.com — this is the Cloudflare Pages public site
-      const wsParams = agentId
-        ? `agentId=${encodeURIComponent(agentId)}`
-        : `scenario=${encodeURIComponent(scenario)}`;
+      // demoToken takes priority (Vibe Builder custom agent) — sent as demoToken= so the server's
+      // ephemeral token lookup fires. agentId= is for whitelisted DB agents. scenario= is the fallback.
+      let wsParams: string;
+      if (demoToken) {
+        wsParams = `demoToken=${encodeURIComponent(demoToken)}`;
+      } else if (agentId) {
+        wsParams = `agentId=${encodeURIComponent(agentId)}`;
+      } else {
+        wsParams = `scenario=${encodeURIComponent(scenario)}`;
+      }
       const tsParam = turnstileToken ? `&ts=${encodeURIComponent(turnstileToken)}` : '';
       const ws = new WebSocket(`${APP_WS_BASE}/api/gemini-live?${wsParams}${tsParam}`);
       wsRef.current = ws;
@@ -226,7 +234,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, onTransc
       updateState('error');
       cleanup();
     }
-  }, [scenario, agentId, onTranscript, updateState, cleanup, clearAudioQueue, playChunk, scheduleStateRestore]);
+  }, [scenario, agentId, demoToken, onTranscript, updateState, cleanup, clearAudioQueue, playChunk, scheduleStateRestore]);
 
   const disconnect = useCallback(() => { cleanup(); updateState('idle'); setError(null); }, [cleanup, updateState]);
   useEffect(() => () => { cleanup(); }, [cleanup]);
@@ -250,9 +258,10 @@ export interface ConversationDemoHandle {
 interface ConversationDemoProps {
   onBuildWebsite?: (url: string) => void;
   customAgentId?: string;
+  customDemoToken?: string;
 }
 
-export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationDemoProps>(function ConversationDemoInner({ onBuildWebsite, customAgentId }, ref) {
+export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationDemoProps>(function ConversationDemoInner({ onBuildWebsite, customAgentId, customDemoToken }, ref) {
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
@@ -335,6 +344,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   const { state, error, connect, disconnect, isConnected } = useLiveVoiceConversation({
     scenario: selectedScenario,
     agentId: customAgentId,
+    demoToken: customDemoToken,
   });
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
 
@@ -401,13 +411,12 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   useEffect(() => { handleMicClickRef.current = handleMicClick; }, [handleMicClick]);
 
   // Auto-connect when a new custom agent is ready from the vibe builder.
-  // Depends only on customAgentId so there is no race between "set flag" and
-  // "check flag" effects — we act on the change in a single effect.
+  // Fires on either customDemoToken (Vibe Builder ephemeral agent) or customAgentId (whitelisted DB agent).
   useEffect(() => {
-    if (!customAgentId) return;
+    if (!customDemoToken && !customAgentId) return;
     const t = setTimeout(() => { handleMicClickRef.current(); }, 700);
     return () => clearTimeout(t);
-  }, [customAgentId]);
+  }, [customDemoToken, customAgentId]);
 
   const getStateText = () => {
     switch (state) {
@@ -525,7 +534,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
             {/* Right: Voice */}
             <div className="p-8 md:p-10 flex flex-col">
               <div className="flex-1 flex flex-col items-center justify-center gap-8">
-                {isCustomMode && !customAgentId ? (
+                {isCustomMode && !customDemoToken && !customAgentId ? (
                   /* Custom mode — waiting to build, show pre-build state */
                   <div className="flex flex-col items-center gap-6 text-center">
                     <div className="relative">
@@ -592,11 +601,20 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
                           </motion.div>
                         : <Mic className="w-10 h-10 relative z-10" />}
                     </motion.button>
-                    <div className="text-center">
-                      <p className="text-slate-300 font-medium">
-                        {isConnected ? 'Tap to end call' : (state === 'connecting' || isVerifying) ? 'Connecting...' : 'Tap to start'}
-                      </p>
-                      <p className="text-xs text-slate-500 mt-1">{getStateText()}</p>
+                    <div className="text-center max-w-[220px]">
+                      {state === 'error' && error ? (
+                        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-left">
+                          <AlertCircle className="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5" />
+                          <p className="text-xs text-red-300 leading-relaxed">{error}</p>
+                        </div>
+                      ) : (
+                        <>
+                          <p className="text-slate-300 font-medium">
+                            {isConnected ? 'Tap to end call' : (state === 'connecting' || isVerifying) ? 'Connecting...' : 'Tap to start'}
+                          </p>
+                          <p className="text-xs text-slate-500 mt-1">{getStateText()}</p>
+                        </>
+                      )}
                     </div>
                   </div>
                   </>
