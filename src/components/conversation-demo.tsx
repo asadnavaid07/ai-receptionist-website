@@ -219,18 +219,30 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
             if (stateRef.current === 'speaking') updateState('live');
             return;
           }
-          if (msg.type === 'error') { setError((msg.message as string) || 'Connection error'); updateState('error'); cleanup(); }
+          if (msg.type === 'error') {
+            const raw = (msg.message as string) || '';
+            const safe = /quota|rate.?limit|limit|exceeded/i.test(raw) ? 'Too many requests — please try again in a moment.' : 'Voice agent unavailable — please try again.';
+            setError(safe); updateState('error'); cleanup();
+          }
         } catch (e) { console.error('[LiveVoice] parse error', e); }
       };
 
-      ws.onerror = () => { setError('Connection failed — please check your microphone and try again'); updateState('error'); cleanup(); };
+      const wsConnectTime = Date.now();
+      ws.onerror = () => {
+        const elapsed = Date.now() - wsConnectTime;
+        const msg = elapsed < 900 ? 'Too many requests — please try again in a moment.' : 'Voice connection failed — please try again.';
+        setError(msg); updateState('error'); cleanup();
+      };
       ws.onclose = () => {
-        if (stateRef.current === 'connecting') { setError('Could not connect to AI service — please try again'); updateState('error'); cleanup(); }
+        if (stateRef.current === 'connecting') { setError('Voice agent unavailable — please try again.'); updateState('error'); cleanup(); }
         else if (stateRef.current !== 'idle' && stateRef.current !== 'error') { cleanup(); updateState('idle'); }
       };
     } catch (err) {
       console.error('[LiveVoice] connect error', err);
-      setError(err instanceof Error ? err.message : 'Microphone access denied');
+      const name = err instanceof Error ? (err as Error).name : '';
+      if (name === 'NotAllowedError') setError('Microphone permission denied — please allow mic access and try again.');
+      else if (name === 'NotFoundError') setError('No microphone found — please connect one and try again.');
+      else setError('Could not access microphone — please try again.');
       updateState('error');
       cleanup();
     }
