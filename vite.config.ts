@@ -17,7 +17,7 @@ export default defineConfig({
         manualChunks: {
           "vendor-react":   ["react", "react-dom"],
           "vendor-motion":  ["framer-motion"],
-          "vendor-ui":      ["@radix-ui/react-accordion", "@radix-ui/react-dialog", "@radix-ui/react-tabs", "@radix-ui/react-tooltip"],
+          "vendor-ui":      ["@radix-ui/react-accordion", "@radix-ui/react-tabs", "@radix-ui/react-select", "@radix-ui/react-toast", "@radix-ui/react-scroll-area"],
           "vendor-icons":   ["lucide-react", "react-icons"],
           "vendor-router":  ["wouter"],
         },
