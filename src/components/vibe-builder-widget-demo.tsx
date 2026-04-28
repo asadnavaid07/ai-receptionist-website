@@ -1047,29 +1047,23 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
 
           // Auto-trigger call (if the landing page has wired up onCallAgent)
           if (builtToken && onCallAgent) {
-            // Wait for Vibe Builder's short final phrase to finish playing,
-            // then close and trigger the custom agent — no overlap.
+            // Poll every 150ms until the farewell phrase finishes, then switch immediately.
+            // endTime > 0 guard means we don't fire before Gemini starts streaming.
             const MAX_WAIT_MS = 9000;
             const pollStarted = Date.now();
-
-            // 1s delay — gives Gemini time to start streaming its final phrase.
-            setTimeout(() => {
-              if (finalSpeechPollRef.current) return; // already triggered
-              finalSpeechPollRef.current = setInterval(() => {
-                const ctx = playbackCtxRef.current;
-                const endTime = nextStartRef.current;
-                const elapsed = Date.now() - pollStarted;
-                const audioDone = !!(ctx && endTime > 0 && ctx.currentTime >= endTime - 0.1);
-                const timedOut = elapsed >= MAX_WAIT_MS;
-                if (audioDone || timedOut) {
-                  if (finalSpeechPollRef.current) { clearInterval(finalSpeechPollRef.current); finalSpeechPollRef.current = null; }
-                  // Close Vibe Builder first (stops its audio), then connect the custom agent.
-                  // The ~600ms Gemini setup latency acts as a natural breath between speakers.
-                  handleClose();
-                  setTimeout(() => onCallAgent(builtToken, builtName), 100);
-                }
-              }, 300);
-            }, 1000);
+            if (finalSpeechPollRef.current) return;
+            finalSpeechPollRef.current = setInterval(() => {
+              const ctx = playbackCtxRef.current;
+              const endTime = nextStartRef.current;
+              const elapsed = Date.now() - pollStarted;
+              const audioDone = !!(ctx && endTime > 0 && ctx.currentTime >= endTime - 0.1);
+              const timedOut = elapsed >= MAX_WAIT_MS;
+              if (audioDone || timedOut) {
+                if (finalSpeechPollRef.current) { clearInterval(finalSpeechPollRef.current); finalSpeechPollRef.current = null; }
+                handleClose();
+                onCallAgent(builtToken, builtName);
+              }
+            }, 150);
           }
         }
 
