@@ -524,9 +524,9 @@ function BuildAnimation2({ state }: { state: BuildAnimState }) {
           </div>
 
         </div>
-        </div> {/* end centering wrapper */}
-      </div> {/* end scrollable container */}
-    </div> {/* end outer fixed overlay */}
+        </div>
+      </div>
+    </div>
   );
 }
 
