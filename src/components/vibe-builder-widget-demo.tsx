@@ -892,9 +892,12 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
               ws.send(JSON.stringify({ type: "audio", data: b64 }));
             };
             setTimeout(() => textInputRef.current?.focus(), 200);
-          } catch {
+          } catch (micErr) {
             updateState("error");
-            setErrorMsg("Microphone access denied. You can still type your responses below.");
+            const mName = micErr instanceof Error ? (micErr as Error).name : '';
+            if (mName === 'NotAllowedError') setErrorMsg("Microphone permission denied — please allow mic access and try again. You can also type your responses below.");
+            else if (mName === 'NotFoundError') setErrorMsg("No microphone found — please connect one. You can also type your responses below.");
+            else setErrorMsg("Could not access microphone. You can still type your responses below.");
           }
 
           // pendingWebsiteRef was already consumed in the WS URL (?website=…)
