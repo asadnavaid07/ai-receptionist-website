@@ -1982,7 +1982,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           // Scroll to the demo section — use 'start' so it's predictable on mobile.
           // Small delay lets the vibe builder fade finish before we scroll.
           setTimeout(() => {
-            document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 200);
         }}
       />
