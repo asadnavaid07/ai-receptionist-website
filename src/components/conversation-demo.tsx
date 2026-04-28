@@ -414,6 +414,8 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   // Fires on either customDemoToken (Vibe Builder ephemeral agent) or customAgentId (whitelisted DB agent).
   useEffect(() => {
     if (!customDemoToken && !customAgentId) return;
+    // Ensure the mic button is visible before auto-connecting (extra guard for mobile).
+    document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const t = setTimeout(() => { handleMicClickRef.current(); }, 700);
     return () => clearTimeout(t);
   }, [customDemoToken, customAgentId]);
@@ -502,15 +504,19 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
                       value={customUrl}
                       onChange={e => setCustomUrl(e.target.value)}
                       placeholder="https://yourbusiness.com"
-                      className="flex-1 bg-white/[0.06] border border-white/[0.12] rounded-lg px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/60 transition-colors"
+                      className="flex-1 bg-white/[0.06] border border-white/[0.12] rounded-lg px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/60 transition-colors"
+                      style={{ fontSize: '16px' }}
                     />
                     <button
                       disabled={!customUrl.trim()}
                       onClick={() => {
                         const url = customUrl.trim();
-                        if (url && onBuildWebsite) onBuildWebsite(url);
+                        if (!url || !onBuildWebsite) return;
+                        (document.activeElement as HTMLElement)?.blur();
+                        onBuildWebsite(url);
                       }}
                       className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-lg shadow-violet-900/40"
+                      style={{ touchAction: 'manipulation' }}
                     >
                       <Sparkles className="w-3 h-3" />
                       Build
