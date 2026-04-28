@@ -391,6 +391,12 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     window.dispatchEvent(new Event(isConnected ? "callacy:vibeActive" : "callacy:vibeIdle"));
   }, [isConnected]);
 
+  // Prevent pull-to-refresh while a demo call is in progress
+  useEffect(() => {
+    window.dispatchEvent(new Event(isConnected ? "callacy:scrollLock" : "callacy:scrollUnlock"));
+    return () => { window.dispatchEvent(new Event("callacy:scrollUnlock")); };
+  }, [isConnected]);
+
   // 2-minute demo call cutoff — ends the call and triggers the promo popup
   const callTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
