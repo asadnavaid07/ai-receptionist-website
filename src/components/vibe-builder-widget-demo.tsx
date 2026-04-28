@@ -594,6 +594,13 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
     }
   }, []);
 
+  // Prevent pull-to-refresh while vibe builder is open or build animation is running
+  useEffect(() => {
+    const shouldLock = isOpen || !!buildAnim;
+    window.dispatchEvent(new Event(shouldLock ? "callacy:scrollLock" : "callacy:scrollUnlock"));
+    return () => { window.dispatchEvent(new Event("callacy:scrollUnlock")); };
+  }, [isOpen, buildAnim]);
+
   // ─── 3-minute vibe builder cap — force agent creation when time is up ────────
   useEffect(() => {
     // Reset fired flag when session returns to idle so the next session gets a fresh timer
