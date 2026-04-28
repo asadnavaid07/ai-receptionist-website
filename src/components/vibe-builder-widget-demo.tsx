@@ -295,22 +295,26 @@ function BuildAnimation2({ state }: { state: BuildAnimState }) {
       <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 70% 55% at 50% 45%, rgba(168,85,247,0.08) 0%, rgba(239,68,68,0.07) 45%, transparent 72%)" }} />
       <div className="absolute inset-0 opacity-[0.18]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.14) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
 
-      <div className="relative z-10 w-full flex items-start justify-center vb-no-scroll"
-        style={{ maxHeight: "100dvh", overflowY: "auto", padding: "16px" }}>
+      {/* Scrollable area — full height, block layout so sticky header works correctly */}
+      <div className="relative z-10 w-full vb-no-scroll"
+        style={{ height: "100dvh", overflowY: "auto", overscrollBehavior: "contain" }}>
 
-        <div style={{ position: "absolute", top: 18, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, zIndex: 20, pointerEvents: "none" }}>
-          <img src="/logo.png" alt="Callacy" style={{ width: 54, height: 54, borderRadius: 14, objectFit: "cover" }} />
+        {/* Sticky header — sticks to top of the scroll container on tall-content / small screens */}
+        <div style={{ position: "sticky", top: 0, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, paddingTop: 14, paddingBottom: 10, paddingLeft: 16, paddingRight: 16, background: "linear-gradient(to bottom, #020009 80%, transparent)" }}>
+          <img src="/logo.png" alt="Callacy" style={{ width: 44, height: 44, borderRadius: 12, objectFit: "cover" }} />
           <div style={{ textAlign: "center" }}>
-            <div style={{ fontSize: 17, fontWeight: 800, color: "rgba(255,255,255,0.92)", letterSpacing: "-0.02em", lineHeight: 1.15 }}>
+            <div style={{ fontSize: 15, fontWeight: 800, color: "rgba(255,255,255,0.92)", letterSpacing: "-0.02em", lineHeight: 1.15 }}>
               Callacy Smart Agent Builder
             </div>
-            <div style={{ marginTop: 5, fontSize: 11, color: "rgba(255,255,255,0.38)", fontStyle: "italic", letterSpacing: "0.01em" }}>
+            <div style={{ marginTop: 4, fontSize: 10, color: "rgba(255,255,255,0.38)", fontStyle: "italic", letterSpacing: "0.01em" }}>
               The world's first voice AI agent builder — just speak, and your agent is live in minutes.
             </div>
           </div>
         </div>
 
-        <div className="w-full flex flex-col md:flex-row gap-4" style={{ maxWidth: 920, marginTop: 130 }}>
+        {/* Content — centred horizontally, scrolls under the sticky header */}
+        <div style={{ display: "flex", justifyContent: "center", padding: "0 16px 24px" }}>
+        <div className="w-full flex flex-col md:flex-row gap-4" style={{ maxWidth: 920 }}>
 
           <div className="flex flex-col gap-3" style={{ flex: "1 1 0", minWidth: 0 }}>
             <div style={{
@@ -520,8 +524,9 @@ function BuildAnimation2({ state }: { state: BuildAnimState }) {
           </div>
 
         </div>
-      </div>
-    </div>
+        </div> {/* end centering wrapper */}
+      </div> {/* end scrollable container */}
+    </div> {/* end outer fixed overlay */}
   );
 }
 
