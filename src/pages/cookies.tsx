@@ -8,7 +8,6 @@ import {
   Mail,
   Shield,
   RefreshCw,
-  Flag,
   Lock,
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
@@ -61,10 +60,10 @@ const cookieSections = [
 const jurisdictions = [
   {
     region: "European Union & UK — GDPR / UK GDPR",
-    accentClass: "text-blue-400",
-    borderClass: "border-blue-500/20",
-    bgClass: "bg-blue-500/5",
-    dotClass: "bg-blue-400",
+    accentClass: "text-blue-600 dark:text-blue-400",
+    borderClass: "border-blue-200 dark:border-blue-500/20",
+    bgClass: "bg-blue-50 dark:bg-blue-500/5",
+    dotClass: "bg-blue-500 dark:bg-blue-400",
     rights: [
       "Right to be informed about how your data is used",
       "Right of access to your personal data",
@@ -79,10 +78,10 @@ const jurisdictions = [
   },
   {
     region: "United States — CCPA / CPRA (California)",
-    accentClass: "text-red-400",
-    borderClass: "border-red-500/20",
-    bgClass: "bg-red-500/5",
-    dotClass: "bg-red-400",
+    accentClass: "text-red-600 dark:text-red-400",
+    borderClass: "border-red-200 dark:border-red-500/20",
+    bgClass: "bg-red-50 dark:bg-red-500/5",
+    dotClass: "bg-red-500 dark:bg-red-400",
     rights: [
       "Right to know what personal information is collected",
       "Right to delete personal information",
@@ -95,10 +94,10 @@ const jurisdictions = [
   },
   {
     region: "Australia — Privacy Act 1988 / Australian Privacy Principles",
-    accentClass: "text-yellow-400",
-    borderClass: "border-yellow-500/20",
-    bgClass: "bg-yellow-500/5",
-    dotClass: "bg-yellow-400",
+    accentClass: "text-yellow-700 dark:text-yellow-400",
+    borderClass: "border-yellow-200 dark:border-yellow-500/20",
+    bgClass: "bg-yellow-50 dark:bg-yellow-500/5",
+    dotClass: "bg-yellow-500 dark:bg-yellow-400",
     rights: [
       "Right to know why information is collected and how it will be used",
       "Right to access your personal information",
@@ -106,14 +105,14 @@ const jurisdictions = [
       "Right to complain about a breach of the Australian Privacy Principles",
       "Right to anonymity or pseudonymity where practicable",
     ],
-    note: "As an Australian company, Callacy AI is subject to the Privacy Act 1988 (Cth). Complaints may be directed to the Office of the Australian Information Commissioner (OAIC).",
+    note: "Complaints may be directed to the Office of the Australian Information Commissioner (OAIC).",
   },
   {
     region: "New Zealand — Privacy Act 2020",
-    accentClass: "text-green-400",
-    borderClass: "border-green-500/20",
-    bgClass: "bg-green-500/5",
-    dotClass: "bg-green-400",
+    accentClass: "text-green-700 dark:text-green-400",
+    borderClass: "border-green-200 dark:border-green-500/20",
+    bgClass: "bg-green-50 dark:bg-green-500/5",
+    dotClass: "bg-green-500 dark:bg-green-400",
     rights: [
       "Right to know that personal information is being collected",
       "Right to access your personal information",
@@ -125,10 +124,10 @@ const jurisdictions = [
   },
   {
     region: "Canada — PIPEDA / Bill C-27",
-    accentClass: "text-orange-400",
-    borderClass: "border-orange-500/20",
-    bgClass: "bg-orange-500/5",
-    dotClass: "bg-orange-400",
+    accentClass: "text-orange-700 dark:text-orange-400",
+    borderClass: "border-orange-200 dark:border-orange-500/20",
+    bgClass: "bg-orange-50 dark:bg-orange-500/5",
+    dotClass: "bg-orange-500 dark:bg-orange-400",
     rights: [
       "Right to know about the collection, use, and disclosure of your information",
       "Right of access to your personal information",
@@ -177,31 +176,31 @@ export default function CookiesPage() {
 
         {/* Header */}
         <motion.div {...fadeInUp} className="mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 mb-6">
-            <Cookie className="w-3.5 h-3.5 text-red-400" />
-            <span className="text-xs font-semibold text-red-400 uppercase tracking-wide">Cookie Policy</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/40 mb-6">
+            <Cookie className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
+            <span className="text-xs font-semibold text-red-600 dark:text-red-400 uppercase tracking-wide">Cookie Policy</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 leading-tight">
             How We Use Cookies
           </h1>
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-muted-foreground">
             Last updated: <time dateTime="2026-04-27">27 April 2026</time>
           </p>
         </motion.div>
 
         {/* Intro */}
         <motion.section {...fadeInUp} className="mb-12">
-          <p className="text-[15px] text-white/60 leading-relaxed mb-4">
+          <p className="text-[15px] text-muted-foreground leading-relaxed mb-4">
             Callacy AI ("we", "us", "our") uses cookies and similar local-storage technologies on{" "}
-            <strong className="text-white/90">callacy.com</strong> and its subdomains. This policy explains
+            <strong className="text-foreground">callacy.com</strong> and its subdomains. This policy explains
             what each cookie does, why we use it, and how you can control or withdraw your consent.
           </p>
-          <p className="text-[15px] text-white/60 leading-relaxed">
+          <p className="text-[15px] text-muted-foreground leading-relaxed">
             Cookies are small files placed on your device when you visit a website. We use both browser
             cookies (sent with every HTTP request) and{" "}
-            <code className="text-[13px] bg-white/8 px-1.5 py-0.5 rounded text-white/80">localStorage</code>{" "}
+            <code className="text-[13px] bg-muted px-1.5 py-0.5 rounded">localStorage</code>{" "}
             entries (stored only in your browser). Your consent choices are stored in{" "}
-            <code className="text-[13px] bg-white/8 px-1.5 py-0.5 rounded text-white/80">localStorage</code>{" "}
+            <code className="text-[13px] bg-muted px-1.5 py-0.5 rounded">localStorage</code>{" "}
             so they are available instantly on your next visit without a network round-trip.
           </p>
         </motion.section>
@@ -211,44 +210,38 @@ export default function CookiesPage() {
           {cookieSections.map(({ icon: Icon, label, alwaysOn, description, cookies }) => (
             <motion.section key={label} {...fadeInUp}>
               <div className="flex items-center gap-3 mb-3">
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ background: "rgba(220,38,38,0.12)", border: "1px solid rgba(220,38,38,0.2)" }}
-                >
-                  <Icon className="w-4 h-4 text-red-400" />
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/40 flex-shrink-0">
+                  <Icon className="w-4 h-4 text-red-600 dark:text-red-400" />
                 </div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-semibold text-white">{label}</h2>
+                  <h2 className="text-lg font-semibold text-foreground">{label}</h2>
                   {alwaysOn ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-white/40 uppercase tracking-wide border border-white/10 rounded-full px-2 py-0.5">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wide border border-border rounded-full px-2 py-0.5">
                       <Lock className="w-2.5 h-2.5" /> Always on
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-green-400 uppercase tracking-wide border border-green-500/20 rounded-full px-2 py-0.5">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-green-700 dark:text-green-400 uppercase tracking-wide border border-green-200 dark:border-green-800 rounded-full px-2 py-0.5">
                       Consent required
                     </span>
                   )}
                 </div>
               </div>
-              <p className="text-[13.5px] text-white/50 mb-4 leading-relaxed pl-11">{description}</p>
-              <div className="rounded-xl border border-white/[0.07] overflow-hidden">
+              <p className="text-[13.5px] text-muted-foreground mb-4 leading-relaxed pl-11">{description}</p>
+              <div className="rounded-xl border border-border/60 overflow-hidden">
                 <table className="w-full text-[13px]" role="table" aria-label={`${label} cookies`}>
                   <thead>
-                    <tr style={{ background: "rgba(255,255,255,0.03)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                      <th className="text-left px-4 py-2.5 font-semibold text-white/50 w-[38%]">Cookie / key</th>
-                      <th className="text-left px-4 py-2.5 font-semibold text-white/50">Purpose</th>
-                      <th className="text-left px-4 py-2.5 font-semibold text-white/50 w-[18%] whitespace-nowrap">Duration</th>
+                    <tr className="bg-muted/40 border-b border-border/60">
+                      <th className="text-left px-4 py-2.5 font-semibold text-foreground/70 w-[38%]">Cookie / key</th>
+                      <th className="text-left px-4 py-2.5 font-semibold text-foreground/70">Purpose</th>
+                      <th className="text-left px-4 py-2.5 font-semibold text-foreground/70 w-[18%] whitespace-nowrap">Duration</th>
                     </tr>
                   </thead>
                   <tbody>
                     {cookies.map((c, i) => (
-                      <tr
-                        key={c.name}
-                        style={i < cookies.length - 1 ? { borderBottom: "1px solid rgba(255,255,255,0.05)" } : {}}
-                      >
-                        <td className="px-4 py-3 font-mono text-[11.5px] text-red-400 align-top break-all">{c.name}</td>
-                        <td className="px-4 py-3 text-white/50 leading-relaxed align-top">{c.purpose}</td>
-                        <td className="px-4 py-3 text-white/50 align-top whitespace-nowrap">{c.duration}</td>
+                      <tr key={c.name} className={i < cookies.length - 1 ? "border-b border-border/40" : ""}>
+                        <td className="px-4 py-3 font-mono text-[11.5px] text-red-600 dark:text-red-400 align-top break-all">{c.name}</td>
+                        <td className="px-4 py-3 text-muted-foreground leading-relaxed align-top">{c.purpose}</td>
+                        <td className="px-4 py-3 text-muted-foreground align-top whitespace-nowrap">{c.duration}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -260,8 +253,8 @@ export default function CookiesPage() {
 
         {/* Your choices */}
         <motion.section {...fadeInUp} className="mb-14">
-          <h2 className="text-xl font-semibold text-white mb-4">Your Choices</h2>
-          <div className="text-[14px] text-white/55 leading-relaxed space-y-3 mb-6">
+          <h2 className="text-xl font-semibold text-foreground mb-4">Your Choices</h2>
+          <div className="text-[14px] text-muted-foreground leading-relaxed space-y-3 mb-6">
             <p>
               When you first visit Callacy AI, a consent banner lets you accept all cookies, reject
               non-essential cookies, or choose individual categories via the "Manage" panel. Only essential
@@ -278,7 +271,7 @@ export default function CookiesPage() {
                 href="https://tools.google.com/dlpage/gaoptout"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity"
+                className="text-red-600 dark:text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity"
               >
                 Google Analytics Opt-out Browser Add-on
               </a>
@@ -291,15 +284,15 @@ export default function CookiesPage() {
         {/* Per-jurisdiction rights */}
         <motion.section {...fadeInUp} className="mb-14">
           <div className="flex items-center gap-2 mb-6">
-            <Shield className="w-5 h-5 text-red-400" />
-            <h2 className="text-xl font-semibold text-white">Your Rights by Country</h2>
+            <Shield className="w-5 h-5 text-red-600 dark:text-red-400" />
+            <h2 className="text-xl font-semibold text-foreground">Your Rights by Country</h2>
           </div>
-          <p className="text-[14px] text-white/55 mb-6 leading-relaxed">
+          <p className="text-[14px] text-muted-foreground mb-6 leading-relaxed">
             Depending on where you are located, you have specific legal rights regarding your personal data.
             To exercise any of these rights, contact us at{" "}
             <a
               href="mailto:privacy@callacy.com"
-              className="text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity"
+              className="text-red-600 dark:text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity"
             >
               privacy@callacy.com
             </a>
@@ -320,13 +313,13 @@ export default function CookiesPage() {
                 <div className="px-5 pb-4 pt-1">
                   <ul className="space-y-1.5 mb-3">
                     {rights.map((r) => (
-                      <li key={r} className="flex items-start gap-2 text-[13px] text-white/50">
+                      <li key={r} className="flex items-start gap-2 text-[13px] text-muted-foreground">
                         <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotClass}`} />
                         {r}
                       </li>
                     ))}
                   </ul>
-                  <p className="text-[12.5px] text-white/40 italic border-t border-white/[0.07] pt-3 leading-relaxed">
+                  <p className="text-[12.5px] text-muted-foreground italic border-t border-border/40 pt-3 leading-relaxed">
                     {note}
                   </p>
                 </div>
@@ -337,15 +330,15 @@ export default function CookiesPage() {
 
         {/* Related policies */}
         <motion.section {...fadeInUp} className="mb-10">
-          <h2 className="text-xl font-semibold text-white mb-3">Related Policies</h2>
-          <p className="text-[14px] text-white/55 leading-relaxed">
+          <h2 className="text-xl font-semibold text-foreground mb-3">Related Policies</h2>
+          <p className="text-[14px] text-muted-foreground leading-relaxed">
             For full details on how we collect and process personal data, including call recordings, CRM
             data, and AI processing, see our{" "}
-            <a href="/privacy" className="text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity">
+            <a href="/privacy" className="text-red-600 dark:text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity">
               Privacy Policy
             </a>{" "}
             and our{" "}
-            <a href="/gdpr" className="text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity">
+            <a href="/gdpr" className="text-red-600 dark:text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity">
               GDPR Compliance
             </a>{" "}
             page.
@@ -355,23 +348,19 @@ export default function CookiesPage() {
         {/* Contact */}
         <motion.section
           {...fadeInUp}
-          className="rounded-2xl p-6"
-          style={{ border: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)" }}
+          className="rounded-2xl border border-border/60 bg-muted/20 p-6"
         >
           <div className="flex items-start gap-3">
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(220,38,38,0.12)", border: "1px solid rgba(220,38,38,0.2)" }}
-            >
-              <Mail className="w-4 h-4 text-red-400" />
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/40 flex-shrink-0">
+              <Mail className="w-4 h-4 text-red-600 dark:text-red-400" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-white mb-1">Privacy Team</h2>
-              <p className="text-[13.5px] text-white/50 leading-relaxed">
+              <h2 className="text-base font-semibold text-foreground mb-1">Privacy Team</h2>
+              <p className="text-[13.5px] text-muted-foreground leading-relaxed">
                 Questions, data access requests, or complaints — contact us at{" "}
                 <a
                   href="mailto:privacy@callacy.com"
-                  className="text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity"
+                  className="text-red-600 dark:text-red-400 underline underline-offset-2 hover:opacity-80 transition-opacity"
                 >
                   privacy@callacy.com
                 </a>
