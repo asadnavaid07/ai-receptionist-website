@@ -358,6 +358,13 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     agentId: customAgentId,
     demoToken: customDemoToken,
   });
+
+  useEffect(() => {
+    if (error && error.includes('Too many requests')) {
+      setShowRateLimitModal(true);
+    }
+  }, [error]);
+
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
 
   const handleSelectAgent = useCallback((id: DemoScenario) => {
@@ -387,8 +394,8 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     if (token) {
       connect(token);
     } else {
-      console.error('[Demo] Turnstile did not return a token');
-      connect(undefined);
+      resetTurnstile();
+      return;
     }
   }, [isConnected, connect, disconnect, getTurnstileToken, resetTurnstile]);
 
@@ -658,6 +665,90 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
           onClose={() => setShowRateLimitModal(false)}
         />
       )}
+
+      <AnimatePresence>
+        {(state === 'connecting' || isVerifying) && (
+          <motion.div
+            key="connecting-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden"
+            style={{ background: 'rgba(2, 4, 18, 0.9)' }}
+          >
+            <div className="absolute inset-0 backdrop-blur-sm" />
+
+            <motion.div
+              className="absolute w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none"
+              style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%)' }}
+              animate={{ scale: [1, 1.3, 1], x: [-40, 40, -40], y: [-20, 20, -20] }}
+              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <motion.div
+              className="absolute w-[500px] h-[500px] rounded-full blur-3xl pointer-events-none"
+              style={{ background: 'radial-gradient(circle, rgba(192,38,211,0.15) 0%, transparent 70%)' }}
+              animate={{ scale: [1.2, 0.85, 1.2], x: [30, -30, 30], y: [30, -30, 30] }}
+              transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+            />
+
+            <div className="relative z-10 flex flex-col items-center gap-10">
+              <div className="relative flex items-center justify-center">
+                {[0, 1, 2, 3].map((i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute rounded-full"
+                    style={{
+                      width: 112 + i * 68,
+                      height: 112 + i * 68,
+                      border: '1px solid',
+                      borderColor: `rgba(167,139,250,${0.30 - i * 0.06})`,
+                    }}
+                    animate={{ scale: [0.88, 1.18, 0.88], opacity: [0.6, 0, 0.6] }}
+                    transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.38, ease: 'easeOut' }}
+                  />
+                ))}
+                <motion.div
+                  className="relative w-28 h-28 rounded-full flex items-center justify-center"
+                  style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #c026d3 50%, #e11d48 100%)' }}
+                  animate={{
+                    scale: [1, 1.06, 1],
+                    boxShadow: [
+                      '0 0 40px rgba(124,58,237,0.55)',
+                      '0 0 75px rgba(192,38,211,0.75)',
+                      '0 0 40px rgba(124,58,237,0.55)',
+                    ],
+                  }}
+                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  <div className="absolute inset-0 rounded-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 60%)' }} />
+                  <div className="flex items-end gap-[3px] h-10 relative z-10">
+                    {[5, 12, 20, 28, 20, 12, 5].map((baseH, i) => (
+                      <motion.div
+                        key={i}
+                        className="w-[3px] rounded-full bg-white"
+                        animate={{ height: [baseH * 0.45, baseH + 6, baseH * 0.45] }}
+                        transition={{ duration: 0.5 + i * 0.07, repeat: Infinity, ease: 'easeInOut', delay: i * 0.09 }}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+
+              <div className="text-center px-6">
+                <p className="text-white text-2xl font-bold tracking-tight mb-2">Connecting…</p>
+                <motion.p
+                  className="text-slate-400 text-sm font-medium"
+                  animate={{ opacity: [0.45, 1, 0.45] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  Starting your AI voice session
+                </motion.p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 });
