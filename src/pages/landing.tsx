@@ -346,7 +346,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div>
-                   <span className="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-600 text-sm font-bold mb-8 sm:mb-8 md:mb-8">
+                   <span className="inline-flex items-center gap-2 mt-1 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-600 text-sm font-bold mb-8">
               <Zap className="w-4 h-4" />
               REVOLUTIONARY AI BREAKTHROUGH
             </span>
