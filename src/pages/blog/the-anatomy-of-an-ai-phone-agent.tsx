@@ -25,7 +25,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               <p className="text-lg text-muted-foreground max-w-4xl mx-auto mb-8">
                 When someone calls a business today, they expect fast answers, minimal waiting time, and clear resolutions. 
                 Traditional phone systems struggle to meet those expectations, especially during peak hours. 
-                This is where the concept of an AI phone agent changes the entire model of customer communication.
+                This is where the concept of an <strong className="font-bold">AI phone agent</strong> changes the entire model of customer communication.
               </p>
               
               <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -53,7 +53,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               </p>
               
               <p className="text-lg text-muted-foreground mb-6">
-                In more practical terms, an AI voice agent or intelligent phone AI acts like a virtual employee who can handle inbound and outbound calls without human intervention. 
+                In more practical terms, an AI voice agent or <strong className="font-bold">intelligent phone AI</strong> acts like a virtual employee who can handle inbound and outbound calls without human intervention. 
                 Businesses deploy them through an AI call automation platform, AI receptionist software, or AI call handling software to manage high volumes of calls efficiently while maintaining a natural customer experience.
               </p>
               
@@ -134,16 +134,17 @@ export default function TheAnatomyOfAIPhoneAgent() {
               </h2>
               
               <p className="text-lg text-muted-foreground mb-8">
-                Although modern systems like AI phone agents are complex, they can be simplified into five core components that form the foundation of intelligent behavior.
+                Although modern systems like <strong className="font-bold"> AI phone agents</strong> are complex, they can be simplified into five core components that form the foundation of intelligent behavior.
               </p>
               
               <div className="mb-12">
-                <img 
-                  src="/ai-agent-anatomy-diagram.png" 
-                  alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"
-                  title="AI Agent Anatomy - 5 Core Components"
+                 <img 
+                  src="/ai-voice-agent-core-layers.png" 
+                  alt="AI Voice Agent Core Layers Diagram showing Speech-to-Text, Natural Language Understanding, Response Generation & Knowledge Base, and Text-to-Speech layers"
+                  title="AI Voice Agent Core Layers - System Architecture"
                   className="w-full rounded-2xl shadow-xl"
                 />
+               
                 <p className="text-sm text-muted-foreground mt-4 text-center">
                   The 5 core components of an AI Agent system, illustrating how data flows through perception to action
                 </p>
@@ -418,10 +419,11 @@ export default function TheAnatomyOfAIPhoneAgent() {
               </h2>
               
               <div className="mb-12">
-                <img 
-                  src="/ai-voice-agent-core-layers.png" 
-                  alt="AI Voice Agent Core Layers Diagram showing Speech-to-Text, Natural Language Understanding, Response Generation & Knowledge Base, and Text-to-Speech layers"
-                  title="AI Voice Agent Core Layers - System Architecture"
+               
+                 <img 
+                  src="/ai-agent-anatomy-diagram.png" 
+                  alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"
+                  title="AI Agent Anatomy - 5 Core Components"
                   className="w-full rounded-2xl shadow-xl"
                 />
                 <p className="text-sm text-muted-foreground mt-4 text-center">
@@ -448,7 +450,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                   </div>
                 </div>
                 <p className="text-lg text-muted-foreground mb-4">
-                  At the foundation of any AI phone agent is the ability to hear and understand spoken language. 
+                  At the foundation of any <strong className="font-bold"> AI phone agent </strong> is the ability to hear and understand spoken language. 
                   This is handled by Automatic Speech Recognition (ASR).
                 </p>
                 <p className="text-lg text-muted-foreground mb-4">
@@ -536,7 +538,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                   It decides whether the system should ask a follow-up question, provide an answer, confirm information, or escalate to a human agent.
                 </p>
                 <p className="text-lg text-muted-foreground">
-                  This is what keeps conversations natural and structured. Without this layer, an AI phone agent would respond randomly or lose track of conversation flow.
+                  This is what keeps conversations natural and structured. Without this layer, an <strong className="font-bold"> AI phone agent </strong> would respond randomly or lose track of conversation flow.
                 </p>
               </motion.div>
 
@@ -759,7 +761,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               </p>
               
               <p className="text-lg text-muted-foreground mb-6">
-                Modern businesses adopting AI voice agents, AI receptionist software, and automated phone systems are not just replacing human labor — 
+                Modern businesses adopting <strong className="font-bold">AI voice agents</strong>, AI receptionist software, and automated phone systems are not just replacing human labor — 
                 they are redesigning how communication flows at scale.
               </p>
               

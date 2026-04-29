@@ -1,17 +1,37 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown, GraduationCap, ShoppingCart, Scale, Plane, UtensilsCrossed, Car, Heart, Users, Globe, Wrench, Search, Shield } from "lucide-react";
 
 const APP_BASE = "https://app.callacy.com";
 
 export default function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [location] = useLocation();
 
   const navLinks = [
-    { name: "Features", href: location === "/" ? "#features" : "/#features", isAnchor: true },
-    { name: "Pricing", href: "/pricing", isAnchor: false },
+    { name: "Workflows", href: location === "/" ? "#workflows" : "/#workflows", isAnchor: true },
+    { name: "How It Works", href: location === "/" ? "#nl-workflow" : "/#nl-workflow", isAnchor: true },
+    { name: "Pricing", href: location === "/" ? "#pricing" : "/pricing", isAnchor: true },
+    { 
+      name: "Services", 
+      isDropdown: true,
+      items: [
+        { name: "Education Agent", href: "/services/education-agent", icon: GraduationCap },
+        { name: "E-commerce Agent", href: "/services/e-commerce-agent", icon: ShoppingCart },
+        { name: "Legal Agent", href: "/services/legal-agent", icon: Scale },
+        { name: "Travel Agent", href: "/services/travel-agent", icon: Plane },
+        { name: "Food & Dining Agent", href: "/services/food-dining-agent", icon: UtensilsCrossed },
+        { name: "Automotive Agent", href: "/services/automotive-agent", icon: Car },
+        { name: "Fitness & Wellness Agent", href: "/services/fitness-wellness-agent", icon: Heart },
+        { name: "Job Search Agent", href: "/services/job-search-agent", icon: Users },
+        { name: "Government Services Agent", href: "/services/government-services-agent", icon: Globe },
+        { name: "Home Services Agent", href: "/services/home-services-agent", icon: Wrench },
+        { name: "Market Research Agent", href: "/services/market-research-agent", icon: Search },
+        { name: "Security Agent", href: "/services/security-agent", icon: Shield },
+      ]
+    },
     { name: "Blog", href: "/blog", isAnchor: false },
     { name: "Docs", href: "/docs", isAnchor: false },
   ];
@@ -38,21 +58,47 @@ export default function PublicHeader() {
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) =>
-              link.isAnchor && location === "/" ? (
+            {navLinks.map((link) => {
+              if (link.isDropdown) {
+                return (
+                  <div key={link.name} className="relative">
+                    <button
+                      onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+                      className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.name}
+                      <ChevronDown className={`w-4 h-4 transition-transform ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {servicesDropdownOpen && (
+                      <div className="absolute top-full left-0 mt-2 w-48 bg-background border border-border rounded-lg shadow-lg overflow-hidden z-50">
+                        {link.items?.map((item) => (
+                          <Link key={item.name} href={item.href}>
+                            <span className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer">
+                              {item.icon && <item.icon className="w-4 h-4" />}
+                              {item.name}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+              
+              return link.isAnchor && location === "/" ? (
                 <a key={link.name} href={link.href}
                   onClick={(e) => { e.preventDefault(); handleAnchorClick(link.href.replace("/#", "#")); }}
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   {link.name}
                 </a>
               ) : (
-                <Link key={link.name} href={link.isAnchor ? "/#features" : link.href}>
+                <Link key={link.name} href={link.isAnchor ? "/#features" : (link.href || "#")}>
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                     {link.name}
                   </span>
                 </Link>
-              )
-            )}
+              );
+            })}
           </div>
 
           <div className="hidden md:flex items-center gap-4">
@@ -73,22 +119,51 @@ export default function PublicHeader() {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-border/50">
             <div className="flex flex-col gap-4">
-              {navLinks.map((link) =>
-                link.isAnchor && location === "/" ? (
+              {navLinks.map((link) => {
+                if (link.isDropdown) {
+                  return (
+                    <div key={link.name} className="flex flex-col">
+                      <button
+                        onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+                        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-2 text-left"
+                      >
+                        {link.name}
+                        <ChevronDown className={`w-4 h-4 transition-transform ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      {servicesDropdownOpen && (
+                        <div className="flex flex-col pl-4 gap-1">
+                          {link.items?.map((item) => (
+                            <Link key={item.name} href={item.href}>
+                              <span 
+                                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-2 block cursor-pointer"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                {item.icon && <item.icon className="w-4 h-4" />}
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+                
+                return link.isAnchor && location === "/" ? (
                   <a key={link.name} href={link.href}
                     onClick={(e) => { e.preventDefault(); handleAnchorClick(link.href.replace("/#", "#")); }}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-2">
                     {link.name}
                   </a>
                 ) : (
-                  <Link key={link.name} href={link.isAnchor ? "/#features" : link.href}>
+                  <Link key={link.name} href={link.isAnchor ? "/#features" : (link.href || "#")}>
                     <span className="text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-2 block cursor-pointer"
                       onClick={() => setMobileMenuOpen(false)}>
                       {link.name}
                     </span>
                   </Link>
-                )
-              )}
+                );
+              })}
               <div className="flex flex-col gap-2 pt-4 border-t border-border/50">
                 <a href={`${APP_BASE}/login`}>
                   <Button variant="outline" className="w-full" onClick={() => setMobileMenuOpen(false)}>Sign In</Button>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import PublicHeader from "@/components/layout/public-header";
 import { 
   Phone, 
   ArrowRight, 
@@ -256,38 +257,7 @@ export default function Blog() {
         <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-violet-500/5 rounded-full blur-3xl" />
       </div>
 
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/">
-              <div className="flex items-center gap-2 cursor-pointer">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center shadow-lg shadow-red-900/25">
-                  <Phone className="w-4 h-4 text-white" />
-                </div>
-                <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-                  Callacy AI
-                </span>
-              </div>
-            </Link>
-            <div className="hidden md:flex items-center gap-8">
-              <Link href="/#workflows" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Workflows</Link>
-              <Link href="/#pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</Link>
-              <Link href="/blog" className="text-sm text-foreground font-medium transition-colors">Blog</Link>
-              <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Docs</Link>
-            </div>
-            <div className="flex items-center gap-3">
-              <a href="https://app.callacy.com/login" target="_blank" rel="noopener noreferrer">
-                <Button variant="ghost" size="sm">Log In</Button>
-              </a>
-              <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                <Button size="sm" className="bg-gradient-to-r from-red-700 to-red-800 hover:opacity-90 shadow-lg shadow-red-900/25">
-                  Start Free Trial
-                </Button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <PublicHeader />
 
       <main className="relative pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -54,6 +54,7 @@ import {
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import { ConversationDemo, ConversationDemoHandle } from "@/components/conversation-demo";
 import { VibeBuilderWidgetDemo, VibeBuilderWidgetDemoHandle } from "@/components/vibe-builder-widget-demo";
+import PublicHeader from "@/components/layout/public-header";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -292,52 +293,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      {/* Navigation */}
-      <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 glassmorphism border-b border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="Callacy logo" title="Callacy logo" width="36" height="36" fetchPriority="high" decoding="sync" className="w-9 h-9 rounded-xl object-cover" sizes="(max-width: 768px) 36px, 36px" />
-              <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-                Callacy
-              </span>
-            </div>
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#workflows" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-features">Workflows</a>
-              <a href="#nl-workflow" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-how-it-works">How It Works</a>
-              <a href="#pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-pricing">Pricing</a>
-              <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-blog">Blog</Link>
-              <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-docs">Docs</Link>
-            </div>
-            <div className="flex items-center gap-2 sm:gap-4">
-              {window.location.hostname === 'callacy.com' ? (
-                <a href="https://app.callacy.com/login" className="hidden sm:block">
-                  <Button variant="ghost" data-testid="button-login">Log In</Button>
-                </a>
-              ) : (
-                <a href="https://app.callacy.com/login" className="hidden sm:block">
-                  <Button variant="ghost" data-testid="button-login">Log In</Button>
-                </a>
-              )}
-              {window.location.hostname === 'callacy.com' ? (
-                <a href="https://app.callacy.com/signup">
-                  <Button className="bg-gradient-to-r from-red-700 to-red-800 hover:opacity-90 text-sm px-3 sm:px-4" data-testid="button-signup">
-                    <span className="sm:hidden">Start Free</span>
-                    <span className="hidden sm:inline">Start Free Trial</span>
-                  </Button>
-                </a>
-              ) : (
-                <a href="https://app.callacy.com/signup">
-                  <Button className="bg-gradient-to-r from-red-700 to-red-800 hover:opacity-90 text-sm px-3 sm:px-4" data-testid="button-signup">
-                    <span className="sm:hidden">Start Free</span>
-                    <span className="hidden sm:inline">Start Free Trial</span>
-                  </Button>
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </nav>
+      <PublicHeader />
 
       <main id="main-content">
       {/* Hero Section */}
@@ -1922,10 +1878,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 AI-powered voice agents that transform your business communications.
               </p>
               <div className="flex gap-4">
-                <a href="https://twitter.com/callacyai" aria-label="Callacy AI on Twitter" rel="noopener noreferrer" target="_blank" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-twitter">
+                <a href="https://x.com/callacyofficial?s=21" aria-label="Callacy AI on Twitter" rel="noopener noreferrer" target="_blank" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-twitter">
                   <FaTwitter className="w-5 h-5" aria-hidden="true" />
                 </a>
-                <a href="https://www.linkedin.com/company/callacy" aria-label="Callacy AI on LinkedIn" rel="noopener noreferrer" target="_blank" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-linkedin">
+                <a href="https://www.linkedin.com/company/callacyai/about/?viewAsMember=true " aria-label="Callacy AI on LinkedIn" rel="noopener noreferrer" target="_blank" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-linkedin">
                   <FaLinkedin className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a href="https://github.com/callacyai" aria-label="Callacy AI on GitHub" rel="noopener noreferrer" target="_blank" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-github">
