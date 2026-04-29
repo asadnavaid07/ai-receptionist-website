@@ -139,11 +139,12 @@ export default function TheAnatomyOfAIPhoneAgent() {
               
               <div className="mb-12">
                  <img 
-                  src="/ai-voice-agent-core-layers.png" 
-                  alt="AI Voice Agent Core Layers Diagram showing Speech-to-Text, Natural Language Understanding, Response Generation & Knowledge Base, and Text-to-Speech layers"
-                  title="AI Voice Agent Core Layers - System Architecture"
+                  src="/ai-agent-anatomy-diagram.png" 
+                  alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"
+                  title="AI Agent Anatomy - 5 Core Components"
                   className="w-full rounded-2xl shadow-xl"
                 />
+                
                
                 <p className="text-sm text-muted-foreground mt-4 text-center">
                   The 5 core components of an AI Agent system, illustrating how data flows through perception to action
@@ -419,13 +420,13 @@ export default function TheAnatomyOfAIPhoneAgent() {
               </h2>
               
               <div className="mb-12">
-               
-                 <img 
-                  src="/ai-agent-anatomy-diagram.png" 
-                  alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"
-                  title="AI Agent Anatomy - 5 Core Components"
+                  <img 
+                  src="/ai-voice-agent-core-layers.png" 
+                  alt="AI Voice Agent Core Layers Diagram showing Speech-to-Text, Natural Language Understanding, Response Generation & Knowledge Base, and Text-to-Speech layers"
+                  title="AI Voice Agent Core Layers - System Architecture"
                   className="w-full rounded-2xl shadow-xl"
                 />
+                
                 <p className="text-sm text-muted-foreground mt-4 text-center">
                   The CORE LAYERS of an AI Voice Agent system, showing the flow from speech input through processing to response generation
                 </p>
