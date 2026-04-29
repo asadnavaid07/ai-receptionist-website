@@ -297,7 +297,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="Callacy logo" width="36" height="36" fetchPriority="high" className="w-9 h-9 rounded-xl object-cover" />
+              <img src="/logo.png" alt="Callacy logo" title="Callacy logo" width="36" height="36" fetchPriority="high" decoding="sync" className="w-9 h-9 rounded-xl object-cover" />
               <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Callacy
               </span>
@@ -344,22 +344,18 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       <section id="hero" aria-label="Callacy AI – AI Phone Agent Platform for Business" className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-red-700/10 via-red-800/5 to-background" />
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-rose-600/20 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-rose-600/20 rounded-full blur-3xl" />
         </div>
         
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-600 text-sm font-bold mb-8 animate-pulse">
+          <div>
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-600 text-sm font-bold mb-8">
               <Zap className="w-4 h-4" />
               REVOLUTIONARY AI BREAKTHROUGH
             </span>
             
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6" style={{ fontFamily: "'Orbitron', sans-serif" }}>
+             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6 orbitron-font" style={{ fontFamily: "'Orbitron', sans-serif !important" }}>
               <span className="block">The World's First Truly</span>
               <span className="block bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
                 Intelligent
@@ -402,14 +398,14 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               <span className="flex items-center gap-1"><Check className="w-4 h-4 text-green-500" /> Setup in 5 minutes</span>
               <span className="flex items-center gap-1"><Check className="w-4 h-4 text-green-500" /> No credit card required</span>
             </div>
-          </motion.div>
+          </div>
           
           {/* Live AI Demo directly in hero */}
           <motion.div
             id="demo-section"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.3 }}
             className="mt-12 w-full"
           >
             <ConversationDemo
@@ -507,7 +503,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.1 * i }}
+                  transition={{ delay: Math.min(0.1 * i, 0.2) }}
                   whileHover={{ scale: 1.02, y: -2 }}
                   className="group relative p-5 rounded-2xl bg-white dark:bg-white/5 backdrop-blur-sm border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-sm hover:shadow-md transition-all duration-300"
                 >
@@ -729,15 +725,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           {/* ── How it works — Redesigned ── */}
           <div className="mb-24">
             {/* Section header */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
+            <div className="text-center mb-16">
               <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-3">How it works</p>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground">From idea to autopilot in <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">4 steps</span></h3>
-            </motion.div>
+            </div>
 
             {/* Steps grid */}
             <motion.div
@@ -1367,12 +1358,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             variants={staggerContainer}
             className="text-center mb-16"
           >
-            <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4 text-slate-900 dark:text-white">
+            <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4 text-slate-900 dark:text-white">
               Built for{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Every Industry
               </span>
-            </motion.h2>
+            </motion.h3>
             <motion.p variants={fadeInUp} className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
               See how autonomous AI agents deliver measurable business value across industries
             </motion.p>
@@ -1540,12 +1531,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             variants={staggerContainer}
             className="text-center mb-16"
           >
-            <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
+            <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
               Simple,{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Transparent Pricing
               </span>
-            </motion.h2>
+            </motion.h3>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Start with a <span className="text-primary font-semibold">1 month free</span>, no credit card required. Scale as you grow.
             </motion.p>
@@ -1674,12 +1665,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               <Star className="w-4 h-4 fill-current" />
               Trusted by 500+ Businesses
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h3 className="text-3xl sm:text-4xl font-bold mb-4">
               Real Results from{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Real Businesses
               </span>
-            </h2>
+            </h3>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Join hundreds of businesses already transforming their customer communications.
             </p>
@@ -1801,12 +1792,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-700/10 border border-red-700/20 text-red-700 dark:text-red-400 text-sm font-medium mb-5">
               <span>Got Questions?</span>
             </motion.div>
-            <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
+            <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
               Frequently Asked{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Questions
               </span>
-            </motion.h2>
+            </motion.h3>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Everything you need to know about Callacy's AI calling, automation, and business features.
             </motion.p>
@@ -1886,12 +1877,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h3 className="text-3xl sm:text-4xl font-bold mb-4">
               Ready to Transform Your{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Phone Calls?
               </span>
-            </h2>
+            </h3>
             <p className="text-lg text-muted-foreground mb-8">
               Join thousands of businesses already using Callacy AI to automate their phone communications.
             </p>
@@ -1929,7 +1920,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           <div className="grid md:grid-cols-4 gap-8 mb-12">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <img src="/logo.png" alt="Callacy AI logo" width="36" height="36" loading="lazy" className="w-9 h-9 rounded-xl object-cover" />
+                <img src="/logo.png" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="w-9 h-9 rounded-xl object-cover" />
                 <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                   Callacy AI
                 </span>
