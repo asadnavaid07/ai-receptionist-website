@@ -195,6 +195,14 @@ const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Features",
     readTime: "6 min"
+  },{
+  slug: "/blog/the-anatomy-of-an-ai-phone-agent",
+  title:"The Anatomy of an AI Phone Agent: A Complete Overview",
+  excerpt: "Discover how AI phone agents work, from voice recognition to natural language processing.",
+  icon: Mic,
+  color: "from-blue-500 to-indigo-500",
+  category: "Features",
+  readTime: "8 min"
   }
 ];
 

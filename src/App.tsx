@@ -36,6 +36,7 @@ const AICallRouting             = lazy(() => import("@/pages/blog/ai-call-routin
 const AppointmentSchedulingAI   = lazy(() => import("@/pages/blog/appointment-scheduling-ai"));
 const LiveHumanCallJumpIn       = lazy(() => import("@/pages/blog/live-human-call-jump-in"));
 const SmartVoicemailFallback    = lazy(() => import("@/pages/blog/smart-voicemail-fallback"));
+const TheAnatomyOfAIPhoneAgent  = lazy(() => import("@/pages/blog/the-anatomy-of-an-ai-phone-agent"));
 
 function NotFound() {
   return (
@@ -98,6 +99,7 @@ export default function App() {
           <Route path="/blog/appointment-scheduling-ai" component={AppointmentSchedulingAI} />
           <Route path="/blog/live-human-call-jump-in" component={LiveHumanCallJumpIn} />
           <Route path="/blog/smart-voicemail-fallback" component={SmartVoicemailFallback} />
+          <Route path="/blog/the-anatomy-of-an-ai-phone-agent" component={TheAnatomyOfAIPhoneAgent} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
