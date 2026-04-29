@@ -297,7 +297,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="Callacy logo" title="Callacy logo" width="36" height="36" fetchPriority="high" decoding="sync" className="w-9 h-9 rounded-xl object-cover" />
+              <img src="/logo.png" alt="Callacy logo" title="Callacy logo" width="36" height="36" fetchPriority="high" decoding="sync" className="w-9 h-9 rounded-xl object-cover" sizes="(max-width: 768px) 36px, 36px" />
               <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Callacy
               </span>
@@ -355,7 +355,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               REVOLUTIONARY AI BREAKTHROUGH
             </span>
             
-             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6 orbitron-font" style={{ fontFamily: "'Orbitron', sans-serif !important" }}>
+             <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight mb-4 sm:mb-6 orbitron-font" style={{ fontFamily: "'Orbitron', sans-serif !important" }}>
               <span className="block">The World's First Truly</span>
               <span className="block bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
                 Intelligent
@@ -405,7 +405,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             id="demo-section"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: window.innerWidth < 768 ? 0.1 : 0.3 }}
             className="mt-12 w-full"
           >
             <ConversationDemo
