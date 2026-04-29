@@ -343,18 +343,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       {/* Hero Section */}
       <section id="hero" aria-label="Callacy AI – AI Phone Agent Platform for Business" className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-red-700/10 via-red-800/5 to-background" />
-        <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-rose-600/20 rounded-full blur-3xl" />
-        </div>
         
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div>
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-600 text-sm font-bold mb-8">
-              <Zap className="w-4 h-4" />
-              REVOLUTIONARY AI BREAKTHROUGH
-            </span>
-            
+                        
              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight mb-4 sm:mb-6 orbitron-font" style={{ fontFamily: "'Orbitron', sans-serif !important" }}>
               <span className="block">The World's First Truly</span>
               <span className="block bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
@@ -364,11 +356,11 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </h1>
             
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-4">
-              Callacy goes beyond answering calls. It understands intent, takes action, and turns conversations into real business outcomes — automatically. The leading AI phone agent platform.
+              AI that understands intent, takes action, and drives real business outcomes.
             </p>
             
             <p className="text-sm sm:text-base text-muted-foreground max-w-3xl mx-auto mb-10">
-              Handle inbound and outbound calls 24/7 with our AI call automation platform. Book appointments, qualify leads, escalate issues, and notify your team — with Voice AI for businesses that converts at <span className="text-primary font-bold">12x higher rates</span> than human agents, without scripts or rigid IVRs. The AI phone answering service and AI receptionist alternative you've been waiting for.
+              24/7 AI calls that book appointments, qualify leads, and scale your business. <span className="text-primary font-bold">12x higher conversion</span> than human agents.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
@@ -401,11 +393,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           </div>
           
           {/* Live AI Demo directly in hero */}
-          <motion.div
+          <div
             id="demo-section"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: window.innerWidth < 768 ? 0.1 : 0.3 }}
             className="mt-12 w-full"
           >
             <ConversationDemo
@@ -413,7 +402,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
               customDemoToken={customAgent?.demoToken}
             />
-          </motion.div>
+          </div>
         </div>
       </section>
 
