@@ -346,7 +346,11 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div>
-                        
+                   <span className="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-600 text-sm font-bold mb-8 sm:mb-8 md:mb-8">
+              <Zap className="w-4 h-4" />
+              REVOLUTIONARY AI BREAKTHROUGH
+            </span>
+            
              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight mb-4 sm:mb-6 orbitron-font" style={{ fontFamily: "'Orbitron', sans-serif !important" }}>
               <span className="block">The World's First Truly</span>
               <span className="block bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
@@ -356,11 +360,11 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </h1>
             
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-4">
-              AI that understands intent, takes action, and drives real business outcomes.
+              Callacy goes beyond answering calls. It understands intent, takes action, and turns conversations into real business outcomes — automatically. The leading AI phone agent platform.
             </p>
             
             <p className="text-sm sm:text-base text-muted-foreground max-w-3xl mx-auto mb-10">
-              24/7 AI calls that book appointments, qualify leads, and scale your business. <span className="text-primary font-bold">12x higher conversion</span> than human agents.
+              Handle inbound and outbound calls 24/7 with our AI call automation platform. Book appointments, qualify leads, escalate issues, and notify your team — with Voice AI for businesses that converts at <span className="text-primary font-bold">12x higher rates</span> than human agents, without scripts or rigid IVRs. The AI phone answering service and AI receptionist alternative you've been waiting for.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">

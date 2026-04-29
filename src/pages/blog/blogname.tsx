@@ -4,12 +4,19 @@ import { ArrowRight, Check } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 
 export default function BlogPostTemplate() {
+    //   WRITE ARTICLE SCHEMA HERE 
+
   return (
     <>
+
+       {/* ADD SEO TAGS HERE */}
+
       <title>Blog Post Title | Callacy AI</title>
       <meta name="description" content="Blog post description" />
       <link rel="canonical" href="https://callacy.com/blog/blogname" />
       
+
+       {/* Dont write under it */}
       <div className="min-h-screen bg-background text-foreground">
         <PublicHeader />
 
