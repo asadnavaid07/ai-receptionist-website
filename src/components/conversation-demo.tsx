@@ -278,6 +278,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
+  const [showDemoEndedModal, setShowDemoEndedModal] = useState(false);
 
   const [isVerifying, setIsVerifying] = useState(false);
   const turnstileRef = useRef<HTMLDivElement>(null);
@@ -433,12 +434,13 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     return () => { window.dispatchEvent(new Event("callacy:scrollUnlock")); };
   }, [isConnected]);
 
-  // 2-minute demo call cutoff — ends the call and triggers the promo popup
+  // 2-minute demo call cutoff — ends the call and shows the signup promo
   const callTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     if (isConnected) {
       callTimerRef.current = setTimeout(() => {
         disconnect();
+        setShowDemoEndedModal(true);
         window.dispatchEvent(new Event("callacy:demoLimitReached"));
       }, 2 * 60 * 1000);
     } else {
@@ -680,6 +682,14 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
         <DemoSignupModal
           isRateLimit={true}
           onClose={() => setShowRateLimitModal(false)}
+        />
+      )}
+
+      {showDemoEndedModal && (
+        <DemoSignupModal
+          agentName={activeAgent?.business ?? null}
+          isRateLimit={true}
+          onClose={() => setShowDemoEndedModal(false)}
         />
       )}
 
