@@ -204,6 +204,15 @@ const blogPosts = [
   color: "from-blue-500 to-indigo-500",
   category: "Features",
   readTime: "8 min"
+  },
+  {
+    slug: "/blog/how-ai-phone-agents-handle-multiple-calls",
+    title: "How AI Phone Agents Handle Multiple Calls at the Same Time",
+    excerpt: "Discover the technology behind AI phone agents that can handle thousands of simultaneous conversations using cloud infrastructure and auto-scaling.",
+    icon: Users,
+    color: "from-violet-500 to-purple-500",
+    category: "Features",
+    readTime: "12 min"
   }
 ];
 
