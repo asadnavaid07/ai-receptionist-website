@@ -45,13 +45,13 @@ export default function PublicHeader() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50" data-testid="public-header">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white  border-b border-border/50" data-testid="public-header">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
               <img src="/logo.png" alt="Callacy AI" className="w-8 h-8 rounded-lg object-contain" />
-              <span className="text-xl font-bold bg-gradient-to-r from-primary to-rose-500 bg-clip-text text-transparent">
+              <span className="text-xl font-semibold bg-gradient-to-r from-primary to-rose-500 bg-clip-text text-transparent">
                 Callacy AI
               </span>
             </div>
@@ -61,26 +61,30 @@ export default function PublicHeader() {
             {navLinks.map((link) => {
               if (link.isDropdown) {
                 return (
-                  <div key={link.name} className="relative">
+                  <div 
+                    key={link.name} 
+                    className="relative group"
+                    onMouseEnter={() => setServicesDropdownOpen(true)}
+                    onMouseLeave={() => setServicesDropdownOpen(false)}
+                  >
                     <button
-                      onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                      className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="flex items-center gap-1 text-md text-black hover:text-foreground transition-colors"
                     >
                       {link.name}
                       <ChevronDown className={`w-4 h-4 transition-transform ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
                     </button>
-                    {servicesDropdownOpen && (
-                      <div className="absolute top-full left-0 mt-2 w-48 bg-background border border-border rounded-lg shadow-lg overflow-hidden z-50">
-                        {link.items?.map((item) => (
-                          <Link key={item.name} href={item.href}>
-                            <span className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer">
-                              {item.icon && <item.icon className="w-4 h-4" />}
-                              {item.name}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    )}
+                    <div className={`absolute top-full left-0 mt-2 w-48 bg-background border border-border rounded-lg shadow-lg overflow-hidden z-50 transition-all duration-200 ${
+                      servicesDropdownOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
+                    }`}>
+                      {link.items?.map((item) => (
+                        <Link key={item.name} href={item.href}>
+                          <span className="flex items-center gap-2 px-4 py-2 text-md text-black hover:text-foreground hover:bg-muted transition-colors cursor-pointer block">
+                            {item.icon && <item.icon className="w-4 h-4" />}
+                            {item.name}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 );
               }
@@ -88,12 +92,12 @@ export default function PublicHeader() {
               return link.isAnchor && location === "/" ? (
                 <a key={link.name} href={link.href}
                   onClick={(e) => { e.preventDefault(); handleAnchorClick(link.href.replace("/#", "#")); }}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  className="text-md text-black hover:text-foreground transition-colors">
                   {link.name}
                 </a>
               ) : (
                 <Link key={link.name} href={link.isAnchor ? "/#features" : (link.href || "#")}>
-                  <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                  <span className="text-md text-black hover:text-foreground transition-colors cursor-pointer">
                     {link.name}
                   </span>
                 </Link>
@@ -125,7 +129,7 @@ export default function PublicHeader() {
                     <div key={link.name} className="flex flex-col">
                       <button
                         onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-2 text-left"
+                        className="flex items-center gap-1 text-sm md:text-md text-muted-foreground hover:text-foreground transition-colors px-2 py-2 text-left"
                       >
                         {link.name}
                         <ChevronDown className={`w-4 h-4 transition-transform ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
