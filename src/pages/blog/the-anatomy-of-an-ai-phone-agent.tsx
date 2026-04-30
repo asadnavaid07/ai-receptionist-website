@@ -21,7 +21,12 @@ export default function TheAnatomyOfAIPhoneAgent() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
                 The Anatomy of an AI Phone Agent: A Complete Overview
               </h1>
-              
+               <img 
+                  src="/ai-agent-anatomy-diagram.png" 
+                  alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"
+                  title="AI Agent Anatomy - 5 Core Components"
+                  className="w-full rounded-2xl shadow-xl"
+                />
               <p className="text-lg text-muted-foreground max-w-4xl mx-auto mb-8">
                 When someone calls a business today, they expect fast answers, minimal waiting time, and clear resolutions. 
                 Traditional phone systems struggle to meet those expectations, especially during peak hours. 
@@ -138,12 +143,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               </p>
               
               <div className="mb-12">
-                 <img 
-                  src="/ai-agent-anatomy-diagram.png" 
-                  alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"
-                  title="AI Agent Anatomy - 5 Core Components"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+                
                 
                
                 <p className="text-sm text-muted-foreground mt-4 text-center">
