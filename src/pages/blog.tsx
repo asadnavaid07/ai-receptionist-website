@@ -213,6 +213,15 @@ const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Features",
     readTime: "12 min"
+  },
+  {
+    slug: "/blog/ai-receptionist",
+    title: "What Is an AI Receptionist and Why Is It a Game Changer",
+    excerpt: "Discover how AI receptionists transform business communication with 24/7 call handling, automated booking, and cost-effective customer service.",
+    icon: Headphones,
+    color: "from-purple-500 to-violet-500",
+    category: "Solutions",
+    readTime: "8 min"
   }
 ];
 
