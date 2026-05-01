@@ -624,11 +624,29 @@ export default function StopOutboundCallsSpamBlog() {
               </p>
 
               <ol className="space-y-3 mb-8 text-muted-foreground">
-                <li><strong>1. Warm up new numbers slowly</strong> - Don't start with high volume immediately.</li>
-                <li><strong>2. Use multiple verified caller IDs</strong> - Rotate responsibly across campaigns.</li>
-                <li><strong>3. Focus on engagement, not volume</strong> - Quality interactions matter more than quantity.</li>
-                <li><strong>4. Monitor spam reports weekly</strong> - Adjust campaigns based on feedback.</li>
-                <li><strong>5. Use AI-driven call pacing</strong> - Let the system decide timing, not humans manually.</li>
+                <div>
+
+                <li className="mb-0 mt-0 font-bold">Warm up new numbers slowly.</li>
+                <p className="mb-0 mt-0"> Don't start with high volume immediately</p>
+                </ div>
+                <div>
+                <li className="mb-0 mt-0 font-bold">Use multiple verified caller IDs</li>
+                <p className="mb-0 mt-0"> Rotate responsibly across campaigns.</p></div>
+                <div>
+
+                <li className="mb-0 mt-0 font-bold"> Focus on engagement, not Volume</li>
+                <p className="mb-0 mt-0"> Quality interactions matter more than quantity.</p>
+                </div>
+                <div>
+
+                <li className="mb-0 mt-0 font-bold"> Monitor spam reports weekly</li>
+                <p className="mb-0 mt-0"> Adjust campaigns based on feedback.</p>
+                </div>
+                <div>
+
+                <li className="mb-0 mt-0 font-bold">Use AI-driven call pacing</li>
+                <p className="mb-0 mt-0"> Let the system decide timing, not humans manually.</p>
+                </div>
               </ol>
 
               <h2 className="text-3xl font-bold text-foreground mb-6">The Future of Outbound Calling Is AI-Driven</h2>
@@ -660,7 +678,7 @@ export default function StopOutboundCallsSpamBlog() {
               </p>
 
               <p className="text-muted-foreground leading-relaxed mb-8">
-                <strong>modern AI phone agents </strong>and structured voice workflows can help rebuild trust with carriers, improve engagement rates, and scale outbound campaigns safely.
+                <strong>Modern AI phone agents </strong>and structured voice workflows can help rebuild trust with carriers, improve engagement rates, and scale outbound campaigns safely.
               </p>
 
               <p className="text-muted-foreground leading-relaxed mb-8">
