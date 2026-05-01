@@ -231,6 +231,15 @@ const blogPosts = [
     color: "from-red-500 to-orange-500",
     category: "Solutions",
     readTime: "12 min"
+  },
+  {
+    slug: "/blog/agentic-ai-handling-calls-without-human-help",
+    title: "Agentic AI Is Here and It Is Handling Calls Without Human Help",
+    excerpt: "Discover how agentic AI is revolutionizing call handling in 2026. Learn about autonomous AI phone agents that can reason through complex problems and execute multi-step workflows without human intervention.",
+    icon: Headphones,
+    color: "from-purple-500 to-violet-500",
+    category: "Technology",
+    readTime: "12 min"
   }
 ];
 
@@ -241,7 +250,8 @@ const categories = [
   { name: "Partners", icon: Shield },
   { name: "Comparison", icon: Scale },
   { name: "Industry", icon: Building2 },
-  { name: "Features", icon: Mic }
+  { name: "Features", icon: Mic },
+  { name: "Technology", icon: Headphones }
 ];
 
 const categoryColors: Record<string, string> = {
@@ -250,7 +260,8 @@ const categoryColors: Record<string, string> = {
   "Partners": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
   "Comparison": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   "Industry": "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
-  "Features": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20"
+  "Features": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
+  "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
 };
 
 export default function Blog() {
