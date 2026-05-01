@@ -222,6 +222,15 @@ const blogPosts = [
     color: "from-purple-500 to-violet-500",
     category: "Solutions",
     readTime: "8 min"
+  },
+  {
+    slug: "/blog/stop-outbound-calls-spam-ai-phone-agents",
+    title: "How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents",
+    excerpt: "Learn how to prevent outbound calls from being labeled as spam using AI phone agents. Discover proven strategies for voice workflow automation and compliant calling systems.",
+    icon: Shield,
+    color: "from-red-500 to-orange-500",
+    category: "Solutions",
+    readTime: "12 min"
   }
 ];
 
@@ -374,7 +383,7 @@ export default function Blog() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
             >
               {regularPosts.map((post, i) => (
                 <motion.div
@@ -384,18 +393,16 @@ export default function Blog() {
                   transition={{ delay: i * 0.05 }}
                 >
                   <Link href={post.slug}>
-                    <article className="group h-full relative overflow-hidden rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 hover:border-primary/30 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1">
+                    <article className="group h-full relative overflow-hidden rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 hover:border-primary/30 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 flex flex-col">
                       <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${post.color} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                      <div className="p-6 flex flex-col h-full">
-                        <div className="flex items-start justify-between gap-4 mb-4">
+                      <div className="p-6 flex flex-col flex-1 h-full">
+                        <div className="flex items-center justify-between gap-4 mb-4">
                           <div className={`flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${post.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                             <post.icon className="w-6 h-6 text-white" />
                           </div>
-                          <div className="flex flex-col items-end gap-2">
-                            <span className={`px-2.5 py-1 rounded-full text-xs font-medium border ${categoryColors[post.category]}`}>
-                              {post.category}
-                            </span>
-                          </div>
+                          <span className={`px-2.5 py-1 rounded-full text-xs font-medium border ${categoryColors[post.category]}`}>
+                            {post.category}
+                          </span>
                         </div>
                         <h2 className="text-lg font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                           {post.title}
