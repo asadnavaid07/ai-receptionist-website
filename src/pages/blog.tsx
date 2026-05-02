@@ -240,6 +240,15 @@ const blogPosts = [
     color: "from-purple-500 to-violet-500",
     category: "Technology",
     readTime: "12 min"
+  },
+  {
+    slug: "/blog/ai-phone-agents-ultimate-guide-scaling-business-calls",
+    title: "AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel",
+    excerpt: "Discover how AI phone agents help businesses scale communication without sacrificing the human touch. Learn about inbound/outbound campaigns, voice workflow automation, and implementation strategies.",
+    icon: Headphones,
+    color: "from-blue-500 to-cyan-500",
+    category: "Guide",
+    readTime: "15 min"
   }
 ];
 
@@ -251,7 +260,8 @@ const categories = [
   { name: "Comparison", icon: Scale },
   { name: "Industry", icon: Building2 },
   { name: "Features", icon: Mic },
-  { name: "Technology", icon: Headphones }
+  { name: "Technology", icon: Headphones },
+  { name: "Guide", icon: ArrowRight }
 ];
 
 const categoryColors: Record<string, string> = {
@@ -261,7 +271,8 @@ const categoryColors: Record<string, string> = {
   "Comparison": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   "Industry": "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
   "Features": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
-  "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
+  "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+  "Guide": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
 };
 
 export default function Blog() {

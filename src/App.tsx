@@ -41,6 +41,7 @@ const HowAIPhoneAgentsHandleMultipleCalls = lazy(() => import("@/pages/blog/how-
 const AIReceptionist = lazy(() => import("@/pages/blog/ai-receptionist"));
 const StopOutboundCallsSpam = lazy(() => import("@/pages/blog/stop-outbound-calls-spam-ai-phone-agents"));
 const AgenticAIHandlingCalls = lazy(() => import("@/pages/blog/agentic-ai-handling-calls-without-human-help"));
+const AIPhoneAgentsUltimateGuide = lazy(() => import("@/pages/blog/ai-phone-agents-ultimate-guide-scaling-business-calls"));
 
 function NotFound() {
   return (
@@ -108,6 +109,7 @@ export default function App() {
           <Route path="/blog/ai-receptionist" component={AIReceptionist} />
           <Route path="/blog/stop-outbound-calls-spam-ai-phone-agents" component={StopOutboundCallsSpam} />
           <Route path="/blog/agentic-ai-handling-calls-without-human-help" component={AgenticAIHandlingCalls} />
+          <Route path="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" component={AIPhoneAgentsUltimateGuide} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
