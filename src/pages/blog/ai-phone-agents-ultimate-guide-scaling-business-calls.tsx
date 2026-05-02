@@ -208,7 +208,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <h2>Why Some <strong>AI phone agents </strong>Feel Robotic (And How to Avoid That)</h2>
               
-              <p>One of the biggest concerns businesses have is losing the human touch. And honestly, that concern is valid.</p>
+              <p>One of the biggest concerns <strong>businesses have is losing the human touch.</strong>. And honestly, that concern is valid.</p>
               
               <p>Poorly designed AI systems do feel robotic. They interrupt, misunderstand, and frustrate users.</p>
               
@@ -228,7 +228,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <p>There's a larger opportunity in offering these capabilities as a service.</p>
               
-              <p>A White-Label AI Calling Platform allows agencies and SaaS companies to provide AI call handling under their own brand. This means they can deliver advanced communication solutions to clients without building the technology themselves.</p>
+              <p>A <strong>White-Label AI Calling Platform </strong>allows agencies and SaaS companies to provide AI call handling under their own brand. This means they can deliver advanced communication solutions to clients without building the technology themselves.</p>
               
               <p>This model is especially valuable for marketing agencies, CRM providers, and service-based platforms. They can integrate AI calling into their existing offerings and create new revenue streams.</p>
               
