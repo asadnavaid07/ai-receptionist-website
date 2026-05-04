@@ -267,6 +267,16 @@ const blogPosts = [
     color: "from-green-500 to-teal-500",
     category: "Industry",
     readTime: "15 min"
+  },
+  {
+    slug: "/blog/types-of-ai-agents-and-how-to-choose",
+    title: "What Types of AI Agents Exist and How to Select the Right One for Your Business",
+    excerpt: "Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication.",
+    icon: TrendingUp,
+    color: "from-red-500 to-rose-500",
+    category: "Industry",
+    readTime: "12 min",
+    
   }
 ];
 
@@ -301,7 +311,7 @@ export default function Blog() {
     : blogPosts.filter(post => post.category === activeCategory);
   
   const featuredPost = blogPosts.find(post => post.featured);
-  const regularPosts = filteredPosts.filter(post => !post.featured || activeCategory !== "All");
+  const regularPosts = filteredPosts.filter(post => !post.featured);
 
   return (
     <>
