@@ -258,6 +258,15 @@ const blogPosts = [
     color: "from-blue-500 to-violet-500",
     category: "Comparison",
     readTime: "12 min"
+  },
+  {
+    slug: "/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai",
+    title: "How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI",
+    excerpt: "Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI. Learn about AI phone agent platforms, voice workflow automation, and real-world applications.",
+    icon: Calendar,
+    color: "from-green-500 to-teal-500",
+    category: "Industry",
+    readTime: "15 min"
   }
 ];
 
