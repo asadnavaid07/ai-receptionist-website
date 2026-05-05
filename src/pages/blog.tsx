@@ -276,6 +276,16 @@ const blogPosts = [
     color: "from-red-500 to-rose-500",
     category: "Industry",
     readTime: "12 min",
+    featured: true
+  },
+  {
+    slug: "/blog/how-voice-ai-powers-smarter-call-management-for-receptionists",
+    title: "How Voice AI Improves Call Management for Receptionists Now",
+    excerpt: "Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI",
+    icon: Phone,
+    color: "from-blue-500 via-purple-500 to-indigo-500",
+    category: "Technology",
+    readTime: "15 min",
     
   }
 ];
