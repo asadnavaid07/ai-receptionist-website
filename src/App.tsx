@@ -46,6 +46,7 @@ const AIReceptionistsVsHumanEmployees = lazy(() => import("@/pages/blog/ai-recep
 const HealthcareLegalRealEstateAutomateAppointments = lazy(() => import("@/pages/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai"));
 const TypesOfAIAgentsAndHowToChoose = lazy(() => import("@/pages/blog/types-of-ai-agents-and-how-to-choose"));
 const HowVoiceAIPowersSmarterCallManagementForReceptionists = lazy(() => import("@/pages/blog/how-voice-ai-powers-smarter-call-management-for-receptionists"));
+const AIAgentsInModernCustomerSupport = lazy(() => import("@/pages/blog/ai-agents-in-modern-customer-support"));
 
 function NotFound() {
   return (
@@ -118,6 +119,7 @@ export default function App() {
           <Route path="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" component={HealthcareLegalRealEstateAutomateAppointments} />
           <Route path="/blog/types-of-ai-agents-and-how-to-choose" component={TypesOfAIAgentsAndHowToChoose} />
           <Route path="/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" component={HowVoiceAIPowersSmarterCallManagementForReceptionists} />
+          <Route path="/blog/ai-agents-in-modern-customer-support" component={AIAgentsInModernCustomerSupport} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>

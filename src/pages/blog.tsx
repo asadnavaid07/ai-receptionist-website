@@ -287,6 +287,16 @@ const blogPosts = [
     category: "Technology",
     readTime: "15 min",
     
+  },
+  {
+    slug: "/blog/ai-agents-in-modern-customer-support",
+    title: "The Role of AI Agents in Modern Customer Support",
+    excerpt: "Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next.",
+    icon: Headphones,
+    color: "from-purple-500 to-violet-500",
+   category: "Technology",
+    readTime: "15 min",
+   
   }
 ];
 
