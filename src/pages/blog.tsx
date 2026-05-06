@@ -18,6 +18,7 @@ import {
   Users,
   Mic,
   Building2,
+  DollarSign,
   Route,
   Calendar,
   Sparkles,
@@ -286,6 +287,16 @@ const blogPosts = [
     color: "from-blue-500 via-purple-500 to-indigo-500",
     category: "Technology",
     readTime: "15 min",
+    
+  },
+  {
+    slug: "/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies",
+    title: "$50K vs $97: Real AI Voice Agent Math for Agencies",
+    excerpt: "Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit.",
+    icon: DollarSign,
+    color: "from-green-500 via-emerald-500 to-blue-500",
+    category: "Business",
+    readTime: "25 min",
     
   },
   {
