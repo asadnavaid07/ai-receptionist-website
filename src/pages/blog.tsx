@@ -308,6 +308,15 @@ const blogPosts = [
    category: "Technology",
     readTime: "15 min",
    
+  },
+  {
+    slug: "/blog/ai-call-monitoring-quality-call-automation-platforms",
+    title: "How AI Call Monitoring Ensures Quality in Call Automation Platforms",
+    excerpt: "Discover how AI call monitoring drives quality, compliance, and customer trust in modern call automation platforms. Real examples, tips, and what to look for.",
+    icon: Headphones,
+    color: "from-indigo-500 to-purple-500",
+    category: "Technology",
+    readTime: "18 min"
   }
 ];
 

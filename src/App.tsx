@@ -48,6 +48,7 @@ const TypesOfAIAgentsAndHowToChoose = lazy(() => import("@/pages/blog/types-of-a
 const HowVoiceAIPowersSmarterCallManagementForReceptionists = lazy(() => import("@/pages/blog/how-voice-ai-powers-smarter-call-management-for-receptionists"));
 const FiftyKCustomBuildOr97WhiteLabel = lazy(() => import("@/pages/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies"));
 const AIAgentsInModernCustomerSupport = lazy(() => import("@/pages/blog/ai-agents-in-modern-customer-support"));
+const AICallMonitoringQualityCallAutomationPlatforms = lazy(() => import("@/pages/blog/ai-call-monitoring-quality-call-automation-platforms"));
 
 function NotFound() {
   return (
@@ -122,6 +123,7 @@ export default function App() {
           <Route path="/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" component={HowVoiceAIPowersSmarterCallManagementForReceptionists} />
           <Route path="/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" component={FiftyKCustomBuildOr97WhiteLabel} />
           <Route path="/blog/ai-agents-in-modern-customer-support" component={AIAgentsInModernCustomerSupport} />
+          <Route path="/blog/ai-call-monitoring-quality-call-automation-platforms" component={AICallMonitoringQualityCallAutomationPlatforms} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
