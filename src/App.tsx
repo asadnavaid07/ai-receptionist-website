@@ -49,6 +49,7 @@ const HowVoiceAIPowersSmarterCallManagementForReceptionists = lazy(() => import(
 const FiftyKCustomBuildOr97WhiteLabel = lazy(() => import("@/pages/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies"));
 const AIAgentsInModernCustomerSupport = lazy(() => import("@/pages/blog/ai-agents-in-modern-customer-support"));
 const AICallMonitoringQualityCallAutomationPlatforms = lazy(() => import("@/pages/blog/ai-call-monitoring-quality-call-automation-platforms"));
+const CallacyAIIntelligentPhoneWorkflows = lazy(() => import("@/pages/blog/callacy-ai-intelligent-phone-workflows"));
 
 function NotFound() {
   return (
@@ -124,6 +125,7 @@ export default function App() {
           <Route path="/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" component={FiftyKCustomBuildOr97WhiteLabel} />
           <Route path="/blog/ai-agents-in-modern-customer-support" component={AIAgentsInModernCustomerSupport} />
           <Route path="/blog/ai-call-monitoring-quality-call-automation-platforms" component={AICallMonitoringQualityCallAutomationPlatforms} />
+          <Route path="/blog/callacy-ai-intelligent-phone-workflows" component={CallacyAIIntelligentPhoneWorkflows} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
