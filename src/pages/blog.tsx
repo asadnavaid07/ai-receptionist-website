@@ -317,6 +317,15 @@ const blogPosts = [
     color: "from-indigo-500 to-purple-500",
     category: "Technology",
     readTime: "18 min"
+  },
+  {
+    slug: "/blog/callacy-ai-intelligent-phone-workflows",
+    title: "How Callacy-AI Call Systems Manage Intelligent Phone Workflows",
+    excerpt: "Explore how Callacy-AI call systems manage smart phone workflows, handle conversations 24/7, qualify leads instantly, and cut repetitive front-desk work.",
+    icon: Phone,
+    color: "from-red-500 to-rose-500",
+    category: "Technology",
+    readTime: "15 min"
   }
 ];
 
