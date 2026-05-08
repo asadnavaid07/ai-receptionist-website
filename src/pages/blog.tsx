@@ -326,6 +326,15 @@ const blogPosts = [
     color: "from-red-500 to-rose-500",
     category: "Technology",
     readTime: "15 min"
+  },
+  {
+    slug: "/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026",
+    title: "The Ultimate White Label Voice AI Checklist: 25 Features Agencies Must Demand in 2026",
+    excerpt: "Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools.",
+     icon: Phone,
+    color: "from-green-500 via-emerald-500 to-blue-500",
+   category: "Technology",
+    readTime: "25 min"
   }
 ];
 

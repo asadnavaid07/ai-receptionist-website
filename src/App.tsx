@@ -50,6 +50,7 @@ const FiftyKCustomBuildOr97WhiteLabel = lazy(() => import("@/pages/blog/50k-cust
 const AIAgentsInModernCustomerSupport = lazy(() => import("@/pages/blog/ai-agents-in-modern-customer-support"));
 const AICallMonitoringQualityCallAutomationPlatforms = lazy(() => import("@/pages/blog/ai-call-monitoring-quality-call-automation-platforms"));
 const CallacyAIIntelligentPhoneWorkflows = lazy(() => import("@/pages/blog/callacy-ai-intelligent-phone-workflows"));
+const TheUltimateWhiteLabelVoiceAIChecklist = lazy(() => import("@/pages/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026"));
 
 function NotFound() {
   return (
@@ -126,6 +127,7 @@ export default function App() {
           <Route path="/blog/ai-agents-in-modern-customer-support" component={AIAgentsInModernCustomerSupport} />
           <Route path="/blog/ai-call-monitoring-quality-call-automation-platforms" component={AICallMonitoringQualityCallAutomationPlatforms} />
           <Route path="/blog/callacy-ai-intelligent-phone-workflows" component={CallacyAIIntelligentPhoneWorkflows} />
+          <Route path="/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" component={TheUltimateWhiteLabelVoiceAIChecklist} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
