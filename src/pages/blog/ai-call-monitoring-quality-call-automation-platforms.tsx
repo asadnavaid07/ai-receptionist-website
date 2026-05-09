@@ -1,15 +1,13 @@
 import PublicHeader from '@/components/layout/public-header';
-import React from 'react';
-import { Helmet } from 'react-helmet-async';
 
 const BlogPost = () => {
   return (
     <>
-      <Helmet>
-        <title>How AI Call Monitoring Ensures Quality in Call Automation Platforms</title>
-        <meta name="description" content="Discover how AI call monitoring drives quality, compliance, and customer trust in modern call automation platforms. Real examples, tips, and what to look for." />
-        <link rel="canonical" href="/blog/ai-call-monitoring-quality-call-automation-platforms" />
-      </Helmet>
+      <title>How AI Call Monitoring Ensures Quality in Call Automation Platforms</title>
+      <meta name="description" content="Discover how AI call monitoring drives quality, compliance, and customer trust in modern call automation platforms. Real examples, tips, and what to look for." />
+      <link rel="canonical" href="https://callacy.com/blog/ai-call-monitoring-quality-call-automation-platforms" />
+      <meta property="og:title" content="How AI Call Monitoring Ensures Quality in Call Automation Platforms" />
+      <meta property="og:type" content="article" />
       
       <article className="max-w-4xl mx-auto px-4 py-12 prose prose-lg prose-gray mt-10 dark:prose-invert">
         <h1>How AI Call Monitoring Ensures Quality in Call Automation Platforms</h1>

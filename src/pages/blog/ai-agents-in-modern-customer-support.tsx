@@ -1,15 +1,13 @@
 import PublicHeader from '@/components/layout/public-header';
-import React from 'react';
-import { Helmet } from 'react-helmet-async';
 
 const BlogPost = () => {
   return (
     <>
-      <Helmet>
-        <title>The Role of AI Agents in Modern Customer Support</title>
-        <meta name="description" content="Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next." />
-        <link rel="canonical" href="/blog/ai-agents-in-modern-customer-support" />
-      </Helmet>
+      <title>The Role of AI Agents in Modern Customer Support</title>
+      <meta name="description" content="Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next." />
+      <link rel="canonical" href="https://callacy.com/blog/ai-agents-in-modern-customer-support" />
+      <meta property="og:title" content="The Role of AI Agents in Modern Customer Support" />
+      <meta property="og:type" content="article" />
       
       <article className="max-w-4xl mt-[4rem] mx-auto px-4 py-12 prose prose-lg prose-gray dark:prose-invert">
         <h1>What Role <strong>AI agents play in modern customer support</strong></h1>

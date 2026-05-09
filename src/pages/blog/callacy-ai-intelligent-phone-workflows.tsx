@@ -1,15 +1,13 @@
 import PublicHeader from '@/components/layout/public-header';
-import React from 'react';
-import { Helmet } from 'react-helmet-async';
 
 const BlogPost = () => {
   return (
     <>
-      <Helmet>
-        <title>Callacy-AI: Managing Intelligent Phone Workflows</title>
-        <meta name="description" content="Explore how Callacy-AI call systems manage smart phone workflows, handle conversations 24/7, qualify leads instantly, and cut repetitive front-desk work." />
-        <link rel="canonical" href="/blog/callacy-ai-intelligent-phone-workflows" />
-      </Helmet>
+      <title>Callacy-AI: Managing Intelligent Phone Workflows</title>
+      <meta name="description" content="Explore how Callacy-AI call systems manage smart phone workflows, handle conversations 24/7, qualify leads instantly, and cut repetitive front-desk work." />
+      <link rel="canonical" href="https://callacy.com/blog/callacy-ai-intelligent-phone-workflows" />
+      <meta property="og:title" content="Callacy-AI: Managing Intelligent Phone Workflows" />
+      <meta property="og:type" content="article" />
      <PublicHeader/>
       <article className="max-w-4xl mt-[4rem] mx-auto px-4 py-12 prose prose-lg prose-gray dark:prose-invert">
         <h1>How <strong>Callacy-AI Call Systems</strong> Manage <strong>Intelligent Phone Workflows</strong></h1>

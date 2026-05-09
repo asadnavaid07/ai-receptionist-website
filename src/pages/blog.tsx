@@ -335,6 +335,15 @@ const blogPosts = [
     color: "from-green-500 via-emerald-500 to-blue-500",
    category: "Technology",
     readTime: "25 min"
+  },
+  {
+    slug: "/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook",
+    title: "How to Sell AI Voice Agents to Local Businesses: A Complete 2026 Playbook",
+    excerpt: "A complete playbook for selling AI voice agents to local businesses in 2026. Learn proven strategies, objection handling, pricing models, and how to close faster.",
+    icon: TrendingUp,
+    color: "from-red-500 via-rose-500 to-orange-500",
+    category: "Business",
+    readTime: "20 min"
   }
 ];
 
