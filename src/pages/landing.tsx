@@ -56,16 +56,7 @@ import { ConversationDemo, ConversationDemoHandle } from "@/components/conversat
 import { VibeBuilderWidgetDemo, VibeBuilderWidgetDemoHandle } from "@/components/vibe-builder-widget-demo";
 import PublicHeader from "@/components/layout/public-header";
 import HeroComponent from "@/components/Hero";
-import IndustryTemplates from "@/components/IndustryTemplate";
-import JustDescribeit from "@/components/JustDescribeIt"; 
-import FromIdeaToProduction from "@/components/FromIdeaToProduction";
-import  CompaignSection from "@/components/CompaignSection";
-import BuiltForEveryIndustry from "@/components/BuiltForEveryIndustry";
-import PricingSection from "@/components/PricingSection";
-import TestimonialSection from "@/components/TestimonialSection";
-import FAQSection from "@/components/FAQSection";
-import HowItWorks from "@/components/HowItWorks";
-import ConversationToAction from "@/components/ConversationToAction";
+
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
