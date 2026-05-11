@@ -18,6 +18,7 @@ import {
   Workflow
 } from "lucide-react";
 import { useSEO } from "@/lib/seo";
+import PublicHeader from "@/components/layout/public-header";
 
 export default function WhiteLabelAiCalling() {
   useSEO({
@@ -32,6 +33,7 @@ export default function WhiteLabelAiCalling() {
       <meta name="description" content="Launch your own white-label AI calling platform. Resell AI call agents with full control, billing, and branding." />
       
       <div className="min-h-screen bg-background text-foreground">
+           <PublicHeader />
         {/* Hero Section */}
         <section className="relative pt-24 pb-16 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-cyan-600/5 to-background" />

@@ -344,6 +344,15 @@ const blogPosts = [
     color: "from-red-500 via-rose-500 to-orange-500",
     category: "Business",
     readTime: "20 min"
+  },
+  {
+    slug: "/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared",
+    title: "Answering Service Cost vs AI Phone Agents 2026 Pricing Compared",
+    excerpt: "Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI.",
+    icon: DollarSign,
+    color: "from-blue-500 via-indigo-500 to-violet-500",
+    category: "Business",
+    readTime: "18 min"
   }
 ];
 

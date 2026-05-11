@@ -18,6 +18,7 @@ import {
   BarChart3
 } from "lucide-react";
 import { useSEO } from "@/lib/seo";
+import PublicHeader from "@/components/layout/public-header";
 
 export default function VoiceWorkflowAutomation() {
   useSEO({
@@ -32,6 +33,7 @@ export default function VoiceWorkflowAutomation() {
       <meta name="description" content="Automate phone calls with AI that understands intent and triggers workflows. Callacy turns conversations into actions, not just responses." />
       
       <div className="min-h-screen bg-background text-foreground">
+           <PublicHeader />
         {/* Hero Section */}
         <section className="relative pt-24 pb-16 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-rose-600/5 to-background" />

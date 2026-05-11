@@ -17,6 +17,7 @@ import {
   Workflow
 } from "lucide-react";
 import { useSEO } from "@/lib/seo";
+import PublicHeader from "@/components/layout/public-header";
 
 export default function MissedCallAutomation() {
   useSEO({
@@ -31,6 +32,7 @@ export default function MissedCallAutomation() {
       <meta name="description" content="Never miss another call. Callacy automatically answers missed calls with AI and lets humans take over anytime." />
       
       <div className="min-h-screen bg-background text-foreground">
+           <PublicHeader />
         {/* Hero Section */}
         <section className="relative pt-24 pb-16 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-violet-600/5 to-background" />
