@@ -13,8 +13,6 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 // import Microphone from './diamond-mic';
-import Particles from "@tsparticles/react";
-import { loadSlim } from "@tsparticles/slim";
 import { APP_BASE, APP_WS_BASE } from "@/lib/api";
 import { DemoSignupModal } from "./demo-signup-modal";
 
@@ -271,15 +269,6 @@ interface HeroComponentProps {
 }
 
 const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroComponentProps) => {
-  const [init, setInit] = useState(false);
-
-  useEffect(() => {
-    const initParticles = async () => {
-      await loadSlim(window.tsParticles);
-      setInit(true);
-    };
-    initParticles();
-  }, []);
 
   // Demo state
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
@@ -459,8 +448,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
   const leftBars  = [18, 40, 70, 105, 130, 96, 62, 30, 14, 10, 17, 130, 96, 62, 30, 14, 10, 17, 10, 40];
   const rightBars = [14, 30, 62, 96, 130, 130, 96, 62, 30, 14, 10, 17, 105, 70, 40, 18, 30, 40, 17];
 
-  if (!init) return null;
-
+  
   return (
     <>
       {/* ── Top Hero ── */}

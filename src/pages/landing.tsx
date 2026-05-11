@@ -297,17 +297,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <PublicHeader />
      <HeroComponent onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)} />
-     {/* <ConversationToAction />
 
-     <JustDescribeit/>
-     <HowItWorks/>
-     <IndustryTemplates/>
-     <CompaignSection/>
-     <FromIdeaToProduction/>
-     <BuiltForEveryIndustry/>
-     <PricingSection/>
-     <TestimonialSection/>
-     <FAQSection/> */}
       <main id="main-content">
       {/* Hero Section */}
       <section id="hero" aria-label="Callacy AI – AI Phone Agent Platform for Business" className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
