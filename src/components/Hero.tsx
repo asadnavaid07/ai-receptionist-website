@@ -294,16 +294,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
   const tokenResolveRef = useRef<((token: string) => void) | null>(null);
     const videoRef = useRef(null);
 
-  const handlePlay = () => {
-    videoRef.current?.play();
-  };
- const handleToggle = () => {
-  if (videoRef.current.paused) {
-    videoRef.current.play();
-  } else {
-    videoRef.current.pause();
-  }
-};
+
   const initTurnstile = useCallback(() => {
     if (!TURNSTILE_SITE_KEY || !window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
     try {
@@ -529,7 +520,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                         (document.activeElement as HTMLElement)?.blur();
                         onBuildWebsite(url);
                       }}
-                   className="rounded-xl bg-gradient-to-b text-white bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-7 xl:py-4 text-[14px] sm:text-[12px] md:text-base lg:text-lg font-semibold shadow-[0_0_25px_rgba(255,0,0,0.2)] transition hover:scale-105">
+                   className="rounded-xl bg-gradient-to-b text-white bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-7 xl:py-4 text-[14px] sm:text-[12px] md:text-base lg:text-xl font-semibold shadow-[0_0_25px_rgba(255,0,0,0.2)] transition hover:scale-105">
   Launch AI Agent →
 </button>
                 </div>
@@ -579,7 +570,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                   <img src="/Hero/mess.png" alt="phone" className="relative z-10 w-[120px] lg:w-full lg:max-w-[180px] lg:h-[180px] rounded-full object-cover" />
                 </motion.div>
               </div>
-              <div className="inline-flex items-center gap-4 absolute top-[60%] z-20 rounded-2xl bg-[#F6E2E2]/20 border-[2px] border-[#F59191] md:px-7 md:py-4 ">
+              <div className="inline-flex items-center gap-4 absolute top-[67%] z-20 rounded-2xl bg-[#F6E2E2]/20 border-[2px] border-[#F59191] md:px-7 md:py-4 ">
                 <div className="text-6xl text-red-200"><img src='/Hero/star.png' alt='star' className='max-w-[100px]'/></div>
                 <div>
                   <h3 className="text-[12px] md:text-[17px] font-semibold ">AI Receptionist</h3>
