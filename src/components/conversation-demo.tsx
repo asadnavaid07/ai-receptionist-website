@@ -255,7 +255,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
 }
 
 const DEMO_AGENTS = [
-  { id: 'callacy',        emoji: '🤖', label: 'Callacy',   business: 'Callacy AI Platform', description: 'Ask our own AI receptionist about the platform, features, and how it works for your business.' },
+  { id: 'callacy',        emoji: '🤖', label: 'Callacy',   business: 'Callacy AI Platform', description: 'Ask anything about the platform, the features, or how it would work for your business' },
   { id: 'plumbing',       emoji: '🔧', label: 'Plumbing',  business: "Mike's Plumbing",     description: 'Book a job or report an emergency with a 24/7 plumbing response agent.' },
   { id: 'dentist',        emoji: '🦷', label: 'Dental',    business: 'Bright Smile Dental', description: 'Book appointments and ask about treatments. Warm and reassuring tone for nervous patients.' },
   { id: 'car_dealership', emoji: '🚗', label: 'Car Sales', business: 'Apex Motors',         description: 'Book test drives, handle service bookings, trade-in enquiries, and finance questions.' },
@@ -503,13 +503,13 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
               <div className="flex items-center gap-2 mb-5">
                 <motion.div className="w-3 h-3 rounded-full bg-red-500"
                   animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }} transition={{ duration: 2, repeat: Infinity }} />
-                <span className="text-sm text-red-400 font-medium">Live Demo — Real AI Voice</span>
+                <h2 className="text-sm text-red-400 font-medium">Don't Take Our Word For It. Talk to It.</h2>
               </div>
               <h3 className="text-3xl md:text-4xl font-bold text-white mb-2 leading-tight">
                 Try It{" "}
                 <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
               </h3>
-              <p className="text-slate-400 text-sm mb-5">Pick an industry, tap the mic, and have a real conversation.</p>
+              <p className="text-slate-400 text-sm mb-5">Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything.</p>
               <div className="grid grid-cols-4 gap-1.5 mb-3">
                 {DEMO_AGENTS.map((agent) => (
                   <button key={agent.id} onClick={() => handleSelectAgent(agent.id)}
@@ -530,7 +530,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className={`text-xs font-semibold leading-tight ${isCustomMode ? 'text-white' : 'text-slate-300'}`}>Try with your own website</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">Get a personalized agent built for your business</p>
+                  <p className="text-[10px] text-slate-500 mt-0.5">Get a personalized agent built around your business in under three minutes.</p>
                 </div>
                 {isCustomMode && (
                   <span className="text-[9px] font-bold text-violet-400 bg-violet-500/15 border border-violet-500/30 px-2 py-0.5 rounded-full flex-shrink-0">CUSTOM</span>
