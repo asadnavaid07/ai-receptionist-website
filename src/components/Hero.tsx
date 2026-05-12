@@ -475,14 +475,14 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
       {/* Heading */}
       <div className="relative z-10">
 
-        <h1 className="text-[2.1rem] md:text-4xl lg:text-[54px] 2xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+        <h1 className="text-[2.1rem] md:text-4xl lg:text-[58px] 2xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
           World’s First{" "}
           <span className="text-[#D21323]">
             Intelligent
           </span>
         </h1>
 
-        <h2 className="text-[2.1rem] md:text-4xl lg:text-[54px] 2xl:text-[54px] xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
+        <h2 className="text-[2.1rem] md:text-4xl lg:text-[58px] 2xl:text-[58px] xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
           Phone AI That Thinks
           <br />
           Speaks & Acts.
@@ -492,7 +492,9 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
         <p className="mt-3 text-[16px] sm:text-[16px] lg:text-[18px] 2xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
           Handles inbound & outbound calls, books appointments,
           qualifies leads, escalates issues and automates business workflows
-         
+          <span className="font-bold text-[#D21323]">
+            {" "} 24/7.
+          </span>
         </p>
 
                 <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
