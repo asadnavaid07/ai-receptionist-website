@@ -574,7 +574,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
           </div>
         </div>
 
-        <div className="w-full max-w-7xl bg-white z-40 absolute top-[95%] md:top-[100%] lg:top-[100%]  xl:top-[85%]">
+        <div className="w-full max-w-7xl bg-white lg:bg-transparent z-40 absolute top-[95%] md:top-[100%] lg:top-[90%] xl:top-[85%]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-1 xl:mx-0 lg:mx-2 xl:gap-4 md:grid-cols-4">
             {cards.map((card, index) => (
               <div key={index} className="flex w-[90%] md:w-[100%] lg:w-full  xl:w-full mx-auto items-center gap-5 rounded-2xl  bg-[#FFFFFF] border-[2.05px] border-[#F59191] px-2 py-2 md:px-2 md:py-2 xl:px-6 xl:py-6 ">
