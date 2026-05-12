@@ -21,6 +21,8 @@ const VoiceWorkflowAutomation   = lazy(() => import("@/pages/voice-workflow-auto
 const MissedCallAutomation      = lazy(() => import("@/pages/missed-call-automation"));
 const WhiteLabelAiCalling       = lazy(() => import("@/pages/white-label-ai-calling"));
 const IndustriesPage             = lazy(() => import("@/pages/industries"));
+const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
+const NewLandingPage             = lazy(() => import("@/pages/new-landing"));
 const CallacyVsRetellAI         = lazy(() => import("@/pages/blog/callacy-vs-retell-ai"));
 const CallacyVsBlandAI          = lazy(() => import("@/pages/blog/callacy-vs-bland-ai"));
 const CallacyVsVapi             = lazy(() => import("@/pages/blog/callacy-vs-vapi"));
@@ -54,7 +56,7 @@ const CallacyAIIntelligentPhoneWorkflows = lazy(() => import("@/pages/blog/calla
 const TheUltimateWhiteLabelVoiceAIChecklist = lazy(() => import("@/pages/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026"));
 const HowToSellAIVoiceAgents = lazy(() => import("@/pages/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook"));
 const AnsweringServiceCostVsAIPhoneAgents = lazy(() => import("@/pages/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared"));
-
+const NewLanding = lazy(() => import("@/pages/new-landing"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -97,10 +99,13 @@ export default function App() {
           <Route path="/cookies" component={CookiesPage} />
           <Route path="/docs" component={DocsPage} />
           <Route path="/blog" component={Blog} />
-          <Route path="/voice-workflow-automation" component={VoiceWorkflowAutomation} />
-          <Route path="/missed-call-automation" component={MissedCallAutomation} />
-          <Route path="/white-label-ai-calling" component={WhiteLabelAiCalling} />
+          <Route path="/new-landing" component={NewLanding} />
+          <Route path="/blog/voice-workflow-automation" component={VoiceWorkflowAutomation} />
+          <Route path="/blog/missed-call-automation" component={MissedCallAutomation} />
+          <Route path="/blog/white-label-ai-calling" component={WhiteLabelAiCalling} />
           <Route path="/industries" component={IndustriesPage} />
+          <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
+          <Route path="/industries/healthcare-agent" component={NewLandingPage} />
           <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
           <Route path="/blog/callacy-vs-bland-ai" component={CallacyVsBlandAI} />
           <Route path="/blog/callacy-vs-vapi" component={CallacyVsVapi} />
