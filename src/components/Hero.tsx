@@ -489,7 +489,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
         </h2>
 
         {/* Paragraph */}
-        <p className="mt-3 text-[17px] sm:text-[17px] lg:text-[18px] 2xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
+        <p className="mt-3 text-[15px] sm:text-[17px] lg:text-[18px] 2xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
           Handles inbound & outbound calls, books appointments,
           qualifies leads, escalates issues and automates business workflows
           <span className="font-bold text-[#D21323]">
