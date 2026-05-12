@@ -1,0 +1,49 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# ── AI / LLM crawlers — explicitly welcome ──────────────────────────────────
+# Allowing these bots means Callacy AI appears in ChatGPT, Claude,
+# Perplexity, and other AI-generated answers when users ask about
+# AI phone agents, voice automation, or call handling software.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://callacy.com/sitemap.xml
