@@ -346,7 +346,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </h2>
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-              Callacy doesn't just talk to callers. It listens, understands intent, and triggers real workflows across your business in real time. The AI call agent platform that handles AI inbound calls and AI outbound calls with intelligent AI call handling.
+              Callacy actually does something about what it hears. Every call gets understood in context, and the right action fires the moment it's needed. No human chasing required.
             </p>
           </motion.div>
 
