@@ -475,21 +475,21 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
       {/* Heading */}
       <div className="relative z-10">
 
-        <h1 className="text-[2.1rem] md:text-4xl lg:text-[54px] xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+        <h1 className="text-[2.1rem] md:text-4xl lg:text-[54px] 2xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
           World’s First{" "}
           <span className="text-[#D21323]">
             Intelligent
           </span>
         </h1>
 
-        <h2 className="text-[2.1rem] md:text-4xl lg:text-[54px] xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
+        <h2 className="text-[2.1rem] md:text-4xl lg:text-[54px] 2xl:text-[54px] xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
           Phone AI That Thinks
           <br />
           Speaks & Acts.
         </h2>
 
         {/* Paragraph */}
-        <p className="mt-2 text-[16px] sm:text-[15px] lg:text-[18px] xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
+        <p className="mt-3 text-[16px] sm:text-[16px] lg:text-[18px] 2xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
           Handles inbound & outbound calls, books appointments,
           qualifies leads, escalates issues and automates business workflows
           <span className="font-bold text-[#D21323]">
@@ -497,7 +497,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
           </span>
         </p>
 
-                <div className=" flex w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
+                <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
                   <input     type="url"
                         value={customUrl}
                         onChange={e => setCustomUrl(e.target.value)} placeholder="Enter your business website" className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-bold  placeholder:text-[#AFAFAF] outline-none" />
@@ -508,21 +508,21 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                         (document.activeElement as HTMLElement)?.blur();
                         onBuildWebsite(url);
                       }}
-                   className="rounded-xl bg-gradient-to-b text-white bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-7 xl:py-4 text-[14px] sm:text-[12px] md:text-base xl:text-xl font-semibold shadow-[0_0_25px_rgba(255,0,0,0.2)] transition hover:scale-105 whitespace-nowrap">
+                   className="rounded-xl bg-gradient-to-b text-white bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-[12px] xl:py-[12px] text-[14px] sm:text-[12px] md:text-base xl:text-xl font-semibold shadow-[0_0_25px_rgba(255,0,0,0.2)] transition hover:scale-105 whitespace-nowrap">
   Launch AI Agent →
 </button>
                 </div>
                 <p className="text-[10px] sm:text-[12px] font-bold lg:text-[15px] opacity-50 ">
                   In 3 minutes, experience the future of your business.
                 </p>
-                <div className="mt-2 flex items-center gap-3 text-base /80">
+                <div className="mt-2 mb-2 md:mb-0 flex items-center gap-3 text-base /80">
                   <div className="relative flex  items-center justify-center">
                     <img src='/Hero/people.png' alt='people' className=" w-[156px] h-full object-cover" />
                     <div className=' absolute left-[134px] bottom-[9px] rounded-full w-[45px] flex justify-center items-center font-bold text-white border-[#FFFFFF] border-[2px] text-sm h-[45px] bg-[#D21323]'>
                              10K+
                     </div>
                     <div className='ml-8 flex flex-col mb-auto  items-start'>
-                      <p className='text-sm'>Trusted By 10K+ Businesses</p>
+                      <p className='text-[13px] md:text-sm'>Trusted By 10K+ Businesses</p>
                       <div className='flex items-center  gap-1 '>
                         <img src='/Hero/Star 1.png' alt='logos' className=" w-[17px]  h-full object-cover" />
                          <img src='/Hero/Star 1.png' alt='logos' className=" w-[17px]  h-full object-cover" />
@@ -569,7 +569,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                 </div>
               </div>
               <img src='/Hero/Circle.png' alt='circle' className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[500px] xl:max-w-[497px] top-auto left-auto right-auto bottom-auto object-cover" />
-              <img src='/Hero/girl.png' alt='girl' className="w-[70%] xl:w-[75%] z-10 ml-0 md:ml-[45px] max-w-[500px] h-full object-contain" />
+              <img src='/Hero/girl.png' alt='girl' className="w-[66%] 2xl:w-[75%] z-10 ml-0 md:ml-[45px] max-w-[500px] h-full object-contain" />
             </div>
           </div>
         </div>
