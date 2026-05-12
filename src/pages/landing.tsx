@@ -195,7 +195,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
     document.title = isCountryPage
       ? countryConfig!.pageTitle
-      : "Callacy AI – AI Phone Agents for Business | Inbound & Outbound Call Automation";
+      : "AI Receptionist for Businesses | Human-Like Voice AI | Callacy";
 
     const setMeta = (name: string, content: string, property = false) => {
       const attr = property ? "property" : "name";
@@ -210,7 +210,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
     const desc = isCountryPage
       ? countryConfig!.metaDescription
-      : "Callacy AI is the leading AI phone agent platform. Automate inbound and outbound calls 24/7 — book appointments, qualify leads, follow up, and escalate. No scripts. No IVRs. Just intelligent voice AI that converts.";
+      : "Callacy AI receptionist handles business calls with human-like voice AI, helping teams automate conversations, capture opportunities, and stay available 24/7.";
     setMeta("description", desc);
     setMeta("og:title", isCountryPage ? countryConfig!.pageTitle : "Callacy AI – AI Phone Agents for Business | Call Automation Platform", true);
     setMeta("og:description", isCountryPage ? countryConfig!.ogDescription : "Automate inbound and outbound calls 24/7. Book appointments, qualify leads, and convert callers with AI that understands intent and takes real action — no scripts, no IVRs.", true);
