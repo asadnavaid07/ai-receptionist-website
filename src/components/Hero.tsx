@@ -455,7 +455,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
       <div className='flex h-full relative  px-4 sm:px-6 lg:px-8 xl:px-0 justify-center max-w-7xl mx-auto mb-[4rem] mt-[5rem]'>
       
         
-        <div className="grid md:grid-cols-1 lg:grid-cols-1 xl:grid-cols-2 max-w-7xl w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 max-w-7xl w-full">
           <div className="flex">
     <div className="flex flex-col justify-start items-start mt-8 md:mt-[2rem]">
 
@@ -497,10 +497,10 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
           </span>
         </p>
 
-                <div className="mt-2 flex w-[90%] items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-2 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
+                <div className="mt-2 flex w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-2 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
                   <input     type="url"
                         value={customUrl}
-                        onChange={e => setCustomUrl(e.target.value)} placeholder="Enter your business website" className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] lg:text-[21px] font-bold  placeholder:text-[#AFAFAF] outline-none" />
+                        onChange={e => setCustomUrl(e.target.value)} placeholder="Enter your business website" className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-bold  placeholder:text-[#AFAFAF] outline-none" />
                   <button   disabled={!customUrl.trim()}
                       onClick={() => {
                         const url = customUrl.trim();
@@ -508,7 +508,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                         (document.activeElement as HTMLElement)?.blur();
                         onBuildWebsite(url);
                       }}
-                   className="rounded-xl bg-gradient-to-b text-white bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-7 xl:py-4 text-[14px] sm:text-[12px] md:text-base lg:text-xl font-semibold shadow-[0_0_25px_rgba(255,0,0,0.2)] transition hover:scale-105">
+                   className="rounded-xl bg-gradient-to-b text-white bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-7 xl:py-4 text-[14px] sm:text-[12px] md:text-base xl:text-xl font-semibold shadow-[0_0_25px_rgba(255,0,0,0.2)] transition hover:scale-105 whitespace-nowrap">
   Launch AI Agent →
 </button>
                 </div>
@@ -541,8 +541,8 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
 
           <div className="flex items-start justify-center">
             <div className='relative flex justify-center items-start h-full w-full max-w-[640px]'>
-              <div className="absolute h-[120px] w-full w-[850px] overflow-hidden top-[43%]" />
-              <div className="flex top-[30%] w-full max-w-[505px] items-center justify-between gap-40 absolute z-20">
+              
+              <div className="flex top-[30%] w-full max-w-[505px] md:max-w-[367px] lg:max-w-[505px] items-center justify-between gap-40 absolute z-20">
                 <motion.div
                   className="relative ml-[20px] flex justify-center items-center w-[60px]  lg:w-full lg:max-w-[100px] lg:h-[100px] bg-white border-[#F59191] border-[1px] rounded-full"
                   animate={{ y: [0, -10, 0] }}
@@ -568,16 +568,16 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                   </div>
                 </div>
               </div>
-              <img src='/Hero/Circle.png' alt='circle' className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[500px] xl:max-w-[497px] left-[5%] md:left-[35px] md:top-[73px] lg:top-[0px]  lg:left-[13%] object-cover" />
+              <img src='/Hero/Circle.png' alt='circle' className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[500px] xl:max-w-[497px] top-auto left-auto right-auto bottom-auto object-cover" />
               <img src='/Hero/girl.png' alt='girl' className="w-[75%] z-10 ml-[45px] max-w-[500px] h-full object-contain" />
             </div>
           </div>
         </div>
 
-        <div className="w-full max-w-7xl bg-white z-40 absolute top-[95%] xl:top-[85%]">
-          <div className="grid grid-cols-1 md:grid-cols-2  gap-4 lg:grid-cols-4">
+        <div className="w-full max-w-7xl bg-white z-40 absolute top-[95%] md:top-[100%] lg:top-[100%]  xl:top-[85%]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-1 xl:mx-0 lg:mx-2 xl:gap-4 md:grid-cols-4">
             {cards.map((card, index) => (
-              <div key={index} className="flex w-[80%] md:w-full mx-auto items-center gap-5 rounded-2xl  bg-[#FFFFFF] border-[2.05px] border-[#F59191] px-2 py-2 md:px-2 md:py-2 xl:px-6 xl:py-6 ">
+              <div key={index} className="flex w-[90%] md:w-[100%] lg:w-full  xl:w-full mx-auto items-center gap-5 rounded-2xl  bg-[#FFFFFF] border-[2.05px] border-[#F59191] px-2 py-2 md:px-2 md:py-2 xl:px-6 xl:py-6 ">
                 <div>
                 <div className={`flex md:w-10 md:h-10 lg:h-16 lg:w-16 shrink-0 items-center justify-center border-[2.05px] border-[#F59191]  bg-[#FFFFFF] rounded-sm font-black text-[#D21323]  ${index === 0 ? "text-xl" : "text-4xl"}`}>
                   <img src={`/Hero/${card.icon}`} alt={card.title} className=" xl:h-[124px] w-[50px] lg:max-w-[129px] object-contain" />

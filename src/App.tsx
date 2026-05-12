@@ -20,6 +20,7 @@ const Blog                      = lazy(() => import("@/pages/blog"));
 const VoiceWorkflowAutomation   = lazy(() => import("@/pages/voice-workflow-automation"));
 const MissedCallAutomation      = lazy(() => import("@/pages/missed-call-automation"));
 const WhiteLabelAiCalling       = lazy(() => import("@/pages/white-label-ai-calling"));
+const IndustriesPage             = lazy(() => import("@/pages/industries"));
 const CallacyVsRetellAI         = lazy(() => import("@/pages/blog/callacy-vs-retell-ai"));
 const CallacyVsBlandAI          = lazy(() => import("@/pages/blog/callacy-vs-bland-ai"));
 const CallacyVsVapi             = lazy(() => import("@/pages/blog/callacy-vs-vapi"));
@@ -99,6 +100,7 @@ export default function App() {
           <Route path="/voice-workflow-automation" component={VoiceWorkflowAutomation} />
           <Route path="/missed-call-automation" component={MissedCallAutomation} />
           <Route path="/white-label-ai-calling" component={WhiteLabelAiCalling} />
+          <Route path="/industries" component={IndustriesPage} />
           <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
           <Route path="/blog/callacy-vs-bland-ai" component={CallacyVsBlandAI} />
           <Route path="/blog/callacy-vs-vapi" component={CallacyVsVapi} />

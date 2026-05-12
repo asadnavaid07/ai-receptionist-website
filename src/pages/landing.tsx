@@ -300,7 +300,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
       <main id="main-content">
       {/* Hero Section */}
-      <section id="hero" aria-label="Callacy AI – AI Phone Agent Platform for Business" className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+      <section id="hero" aria-label="Callacy AI – AI Phone Agent Platform for Business" className="relative  flex items-center justify-center pt-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-red-700/10 via-red-800/5 to-background" />
         
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -309,7 +309,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           {/* Live AI Demo directly in hero */}
           <div
             id="demo-section"
-            className="mt-12 w-full"
+            className="mt-60 md:mt-12 w-full"
           >
             <ConversationDemo
               ref={demoRef}
