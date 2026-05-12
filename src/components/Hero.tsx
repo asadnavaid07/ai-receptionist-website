@@ -439,10 +439,10 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
   const waveformBars = Array.from({ length: 40 }, (_, i) => i);
 
   const cards = [
-    { icon: "45.png",img:'/logo4.png', title: "24/7 Availability",  text: "Never miss a call, day or night." },
-    { icon: "43.png",   title: "Instant Response",    text: "Answers in seconds, not minutes." },
-    { icon: "42.png",   title: "Smart Bookings",       text: "Books appointments directly on your calendar." },
-    { icon: "41.png",   title: "Close More Deals",     text: "Qualifies leads and closes more deals." },
+    { icon: "4 .png",img:'/logo4.png', title: "24/7 Availability",  text: "Never miss a call, day or night." },
+    { icon: "1 .png",   title: "Instant Response",    text: "Answers in seconds, not minutes." },
+    { icon: "3 .png",   title: "Smart Bookings",       text: "Books appointments directly on your calendar." },
+    { icon: "2 .png",   title: "Close More Deals",     text: "Qualifies leads and closes more deals." },
   ];
 
   const leftBars  = [18, 40, 70, 105, 130, 96, 62, 30, 14, 10, 17, 130, 96, 62, 30, 14, 10, 17, 10, 40];
@@ -475,21 +475,21 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
       {/* Heading */}
       <div className="relative z-10">
 
-        <h1 className="text-4xl md:text-4xl xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+        <h1 className="text-[2.1rem] md:text-4xl lg:text-[54px] xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
           World’s First{" "}
           <span className="text-[#D21323]">
             Intelligent
           </span>
         </h1>
 
-        <h2 className="text-4xl md:text-4xl xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
+        <h2 className="text-[2.1rem] md:text-4xl lg:text-[54px] xl:text-6xl font-black leading-tight tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
           Phone AI That Thinks
           <br />
           Speaks & Acts.
         </h2>
 
         {/* Paragraph */}
-        <p className="mt-4 text-[16px] sm:text-[16px] lg:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
+        <p className="mt-2 text-[16px] sm:text-[15px] lg:text-[18px] xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
           Handles inbound & outbound calls, books appointments,
           qualifies leads, escalates issues and automates business workflows
           <span className="font-bold text-[#D21323]">
@@ -497,7 +497,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
           </span>
         </p>
 
-                <div className="mt-2 flex w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-2 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
+                <div className=" flex w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
                   <input     type="url"
                         value={customUrl}
                         onChange={e => setCustomUrl(e.target.value)} placeholder="Enter your business website" className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-bold  placeholder:text-[#AFAFAF] outline-none" />
@@ -555,7 +555,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                   animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <img src="/Hero/mess.png" alt="phone" className="relative z-10 w-[120px] lg:w-full lg:max-w-[180px] lg:h-[180px] rounded-full object-cover" />
+                  <img src="/Hero/mess3.png" alt="phone" className="relative z-10 w-auto lg:w-full lg:max-w-[180px] lg:h-[180px] rounded-full object-contain" />
                 </motion.div>
               </div>
               <div className="inline-flex items-center gap-4 absolute top-[67%] z-20 rounded-2xl bg-[#F6E2E2]/20 border-[2px] border-[#F59191] md:px-7 md:py-4 ">
@@ -569,24 +569,24 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                 </div>
               </div>
               <img src='/Hero/Circle.png' alt='circle' className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[500px] xl:max-w-[497px] top-auto left-auto right-auto bottom-auto object-cover" />
-              <img src='/Hero/girl.png' alt='girl' className="w-[75%] z-10 ml-[45px] max-w-[500px] h-full object-contain" />
+              <img src='/Hero/girl.png' alt='girl' className="w-[70%] xl:w-[75%] z-10 ml-0 md:ml-[45px] max-w-[500px] h-full object-contain" />
             </div>
           </div>
         </div>
 
-        <div className="w-full max-w-7xl bg-white lg:bg-transparent z-40 absolute top-[95%] md:top-[100%] lg:top-[90%] xl:top-[85%]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-1 xl:mx-0 lg:mx-2 xl:gap-4 md:grid-cols-4">
+        <div className="w-full max-w-7xl bg-white lg:bg-transparent  pb-3 md:pl-0 md:pr-0 md:pb-0 z-40 absolute top-[95%] md:top-[100%] lg:top-[90%] xl:top-[85%]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 xl:mx-0 lg:mx-2 xl:gap-4 md:grid-cols-4">
             {cards.map((card, index) => (
-              <div key={index} className="flex w-[90%] md:w-[100%] lg:w-full  xl:w-full mx-auto items-center gap-5 rounded-2xl  bg-[#FFFFFF] border-[2.05px] border-[#F59191] px-2 py-2 md:px-2 md:py-2 xl:px-6 xl:py-6 ">
+              <div key={index} className="flex w-[90%] md:w-[100%] lg:w-full  xl:w-full mx-auto items-center gap-5 rounded-2xl  bg-[#FFFFFF] border-[2.05px] border-[#F59191] px-2 py-2 md:px-2 md:py-2 xl:px-3 xl:py-3 ">
                 <div>
-                <div className={`flex md:w-10 md:h-10 lg:h-16 lg:w-16 shrink-0 items-center justify-center border-[2.05px] border-[#F59191]  bg-[#FFFFFF] rounded-sm font-black text-[#D21323]  ${index === 0 ? "text-xl" : "text-4xl"}`}>
-                  <img src={`/Hero/${card.icon}`} alt={card.title} className=" xl:h-[124px] w-[50px] lg:max-w-[129px] object-contain" />
+                <div className={`flex w-[64px] h-[64px] md:w-10 md:h-10 lg:h-16 lg:w-16 shrink-0 items-center justify-center border-[2.05px] border-[#F59191]  bg-[#FFFFFF] rounded-sm font-black text-[#D21323]  ${index === 0 ? "text-xl" : "text-4xl"}`}>
+                  <img src={`/Hero/${card.icon}`} alt={card.title} className="max-w-[40px] xl:h-[124px] w-[70px] md:w-[200px] lg:max-w-[55px] object-contain" />
                   </div>
                   <div className='bg-[#F30415] h-[2px] w-[80%] mt-[2px] md:mt-[10px] mx-auto'></div>
                   </div>
                 <div>
-                  <h3 className="text-md lg:text-xl font-bold ">{card.title}</h3>
-                  <p className="text-sm ">{card.text}</p>
+                  <h3 className="text-[20px] lg:text-xl leading-[21px] font-bold ">{card.title}</h3>
+                  <p className="text-md  ">{card.text}</p>
                 </div>
               </div>
             ))}

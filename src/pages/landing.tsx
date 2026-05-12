@@ -309,7 +309,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           {/* Live AI Demo directly in hero */}
           <div
             id="demo-section"
-            className="mt-60 md:mt-12 w-full"
+            className="mt-80 md:mt-12 w-full"
           >
             <ConversationDemo
               ref={demoRef}

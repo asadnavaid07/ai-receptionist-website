@@ -136,7 +136,7 @@ export default function PublicHeader() {
                       <ChevronDown className={`w-4 h-4 ${isOpen ? "rotate-180" : ""}`} />
                     </button>
 
-                    <div className={`absolute top-full left-0 mt-2 w-56 bg-white border rounded-lg shadow-lg transition ${
+                    <div className={`absolute top-full left-0  w-56 bg-white border rounded-lg shadow-lg transition ${
                       isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
                     }`}>
 

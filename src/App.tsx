@@ -100,9 +100,7 @@ export default function App() {
           <Route path="/docs" component={DocsPage} />
           <Route path="/blog" component={Blog} />
           <Route path="/new-landing" component={NewLanding} />
-          <Route path="/blog/voice-workflow-automation" component={VoiceWorkflowAutomation} />
-          <Route path="/blog/missed-call-automation" component={MissedCallAutomation} />
-          <Route path="/blog/white-label-ai-calling" component={WhiteLabelAiCalling} />
+       
           <Route path="/industries" component={IndustriesPage} />
           <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/healthcare-agent" component={NewLandingPage} />
