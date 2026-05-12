@@ -271,7 +271,76 @@ export default function NewLanding() {
         </section>
 
         {/* AI vs Traditional Comparison */}
+       
+
+        {/* Hero Section with Bottleneck */}
         <section className="py-20 bg-white text-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
+              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+                Healthcare Calls Shouldn't Slow Down Your Team
+              </h1>
+            </motion.div>
+
+            {/* Problem Cards Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {bottleneckCards.map((card, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
+                    <card.icon className="w-6 h-6 text-red-500" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
+                  <p className="text-gray-600">{card.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+          
+          <section className="py-20 bg-white text-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Business Needs</h2>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {businessNeeds.map((need, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 rounded-2xl"
+                >
+                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                    <need.icon className="w-6 h-6 text-red-500" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
+                  <p className="text-gray-600 text-sm">{need.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -363,43 +432,6 @@ export default function NewLanding() {
             </div>
           </div>
         </section>
-
-        {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white text-black">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-16"
-            >
-              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
-                Healthcare Calls Shouldn't Slow Down Your Team
-              </h1>
-            </motion.div>
-
-            {/* Problem Cards Grid */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bottleneckCards.map((card, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
-                >
-                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
-                    <card.icon className="w-6 h-6 text-red-500" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Automated Call Flow */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -409,22 +441,26 @@ export default function NewLanding() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Your AI Healthcare Receptionist Handles Calls Like Your Best Staff Member</h2>
+             
             </motion.div>
 
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-              >
+              > <h2 className="text-3xl sm:text-5xl font-bold mb-4">
+                <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI Healthcare Receptionist Handles Calls Like Your Best Staff Member</span>
+              </h2>
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                       <Check className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold mb-2">Natural conversation flow</h3>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-blue-600 font-medium">Natural conversation flow</span>
+                      </h3>
                       <p className="text-gray-600">Patients speak naturally while AI understands context and medical terminology</p>
                     </div>
                   </div>
@@ -433,7 +469,9 @@ export default function NewLanding() {
                       <Check className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold mb-2">Intelligent routing</h3>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-purple-600 font-medium">Intelligent routing</span>
+                      </h3>
                       <p className="text-gray-600">Automatically directs calls to the right department or staff member</p>
                     </div>
                   </div>
@@ -442,7 +480,9 @@ export default function NewLanding() {
                       <Check className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold mb-2">Seamless integration</h3>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-green-600 font-medium">Seamless integration</span>
+                      </h3>
                       <p className="text-gray-600">Connects with your existing practice management system</p>
                     </div>
                   </div>
@@ -453,15 +493,19 @@ export default function NewLanding() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200"
+                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
               >
-                <h3 className="text-xl font-bold text-center mb-8">Automated Call Flow</h3>
+                <h3 className="text-xl font-bold text-center mb-8">
+                  <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
+                </h3>
                 <div className="space-y-6">
                   <div className="text-center">
                     <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
-                    <h4 className="font-semibold text-lg mb-2">Incoming Call</h4>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-blue-600 font-medium">Incoming Call</span>
+                    </h4>
                     <p className="text-gray-600 text-sm">Patient calls your practice number</p>
                   </div>
                   
@@ -473,7 +517,9 @@ export default function NewLanding() {
                     <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
-                    <h4 className="font-semibold text-lg mb-2">AI Logic</h4>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-purple-600 font-medium">AI Logic</span>
+                    </h4>
                     <p className="text-gray-600 text-sm">AI processes intent and determines action</p>
                   </div>
                   
@@ -485,7 +531,9 @@ export default function NewLanding() {
                     <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
-                    <h4 className="font-semibold text-lg mb-2">Outcome</h4>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-green-600 font-medium">Outcome</span>
+                    </h4>
                     <p className="text-gray-600 text-sm">Appointment booked, message taken, or call routed</p>
                   </div>
                 </div>
@@ -558,37 +606,7 @@ export default function NewLanding() {
         </section>
 
         {/* Everything Your Business Needs */}
-        <section className="py-20 bg-white text-black">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everythin Your Business Needs</h2>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businessNeeds.map((need, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl"
-                >
-                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
-                    <need.icon className="w-6 h-6 text-red-500" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 text-sm">{need.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+      
 
         {/* Integrations Section */}
         <section className="py-20 bg-white text-black">
