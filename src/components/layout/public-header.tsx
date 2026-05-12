@@ -67,7 +67,7 @@ export default function PublicHeader() {
       name: "Industries",
       isDropdown: true,
       items: [
-        { name: "Healthcare", href: "/services/healthcare-agent", icon: Stethoscope },
+        { name: "Healthcare", href: "/industries/healthcare-agent", icon: Stethoscope },
         { name: "Real Estate", href: "/services/real-estate-agent", icon: Building2 },
         { name: "Financial Services", href: "/services/financial-services-agent", icon: Landmark },
         { name: "Legal", href: "/services/legal-agent", icon: Scale },
