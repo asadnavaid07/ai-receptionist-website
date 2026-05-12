@@ -181,10 +181,10 @@ export default function NewLanding() {
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
-                AI Receptionist for Healthcare Businesses
+                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Healthcare Businesses</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-                Transform your healthcare practice with 24/7 AI-powered call handling. Never miss a patient call again with intelligent, HIPAA-compliant automation.
+                Transform your healthcare practice with <span className="text-blue-600 font-medium">24/7 AI-powered</span> call handling. <span className="text-purple-600 font-medium">Never miss a patient call</span> again with intelligent, HIPAA-compliant automation.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -208,24 +208,36 @@ export default function NewLanding() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">24/7 Availability</div>
-                <p className="text-gray-600">Never miss patient calls</p>
+                <div className="text-3xl font-bold text-black mb-2">
+                <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Availability</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-green-600 font-medium">Never miss patient calls</span>
+                </p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">0.2s Latency</div>
-                <p className="text-gray-600">Instant response time</p>
+                <div className="text-3xl font-bold text-black mb-2">
+                <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Latency</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-yellow-600 font-medium">Instant response time</span>
+                </p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">98% Accuracy</div>
-                <p className="text-gray-600">Reliable call handling</p>
+                <div className="text-3xl font-bold text-black mb-2">
+                <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-green-600 font-medium">Reliable call handling</span>
+                </p>
               </motion.div>
             </div>
           </div>
@@ -267,7 +279,9 @@ export default function NewLanding() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">AI Receptionist vs Traditional Reception Team</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
+              </h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -281,28 +295,30 @@ export default function NewLanding() {
                   <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-green-700">Callacy AI</h3>
+                  <h3 className="text-2xl font-bold text-green-700">
+                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Callacy AI</span>
+                </h3>
                 </div>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">24/7 Unlimited Capacity</span>
+                    <span className="text-green-600 font-medium">24/7 Unlimited Capacity</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">Instant Pickup (&lt; 1 sec)</span>
+                    <span className="text-green-600 font-medium">Instant Pickup (&lt; 1 sec)</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">100% Scalable</span>
+                    <span className="text-green-600 font-medium">100% Scalable</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">No Sick Days / Leave</span>
+                    <span className="text-green-600 font-medium">No Sick Days / Leave</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">90% Cost Reduction</span>
+                    <span className="text-green-600 font-medium">90% Cost Reduction</span>
                   </div>
                 </div>
               </motion.div>
@@ -317,28 +333,30 @@ export default function NewLanding() {
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700">Traditional Team</h3>
+                  <h3 className="text-2xl font-bold text-red-700">
+                  <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Traditional Team</span>
+                </h3>
                 </div>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-gray-700">Business Hours Only</span>
+                    <span className="text-red-600 font-medium">Business Hours Only</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-gray-700">Hold Times &amp; Busy Tones</span>
+                    <span className="text-red-600 font-medium">Hold Times &amp; Busy Tones</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-gray-700">Limited to Staff Count</span>
+                    <span className="text-red-600 font-medium">Limited to Staff Count</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-gray-700">Staff Turnover &amp; Leave</span>
+                    <span className="text-red-600 font-medium">Staff Turnover &amp; Leave</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-gray-700">High Monthly Salary</span>
+                    <span className="text-red-600 font-medium">High Monthly Salary</span>
                   </div>
                 </div>
               </motion.div>
