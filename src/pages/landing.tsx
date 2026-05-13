@@ -1857,9 +1857,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             <nav aria-label="Product navigation">
               <h4 className="font-semibold mb-4">Product</h4>
               <ul className="space-y-2" role="list">
-                <li><Link href="/voice-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Voice Workflow Automation</Link></li>
-                <li><Link href="/missed-call-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Missed Call Automation</Link></li>
-                <li><Link href="/white-label-ai-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors">White Label AI Calling</Link></li>
+                <li>Voice Workflow Automation</li>
+                <li>Missed Call Automation</li>
+                <li>White Label AI Calling</li>
                 <li><a href="#pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-pricing">Pricing</a></li>
                 <li><Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-api">API Docs</Link></li>
               </ul>

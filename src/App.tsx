@@ -23,25 +23,25 @@ const WhiteLabelAiCalling       = lazy(() => import("@/pages/white-label-ai-call
 const IndustriesPage             = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
 const NewLandingPage             = lazy(() => import("@/pages/new-landing"));
-const CallacyVsRetellAI         = lazy(() => import("@/pages/blog/callacy-vs-retell-ai"));
-const CallacyVsBlandAI          = lazy(() => import("@/pages/blog/callacy-vs-bland-ai"));
-const CallacyVsVapi             = lazy(() => import("@/pages/blog/callacy-vs-vapi"));
-const CallacyVsSynthflow        = lazy(() => import("@/pages/blog/callacy-vs-synthflow"));
-const AIPhoneAgentForTradies    = lazy(() => import("@/pages/blog/ai-phone-agent-for-tradies"));
-const AIPhoneAgentForHealthcare = lazy(() => import("@/pages/blog/ai-phone-agent-for-healthcare"));
-const AIPhoneAgentForLawFirms   = lazy(() => import("@/pages/blog/ai-phone-agent-for-law-firms"));
-const AIPhoneAgentForEcommerce  = lazy(() => import("@/pages/blog/ai-phone-agent-for-ecommerce"));
-const AICallEscalation          = lazy(() => import("@/pages/blog/ai-call-escalation"));
-const HumanTakeover             = lazy(() => import("@/pages/blog/human-takeover"));
-const VoiceBasedAutomation      = lazy(() => import("@/pages/blog/voice-based-automation"));
-const WhiteLabelCalling         = lazy(() => import("@/pages/blog/white-label-calling"));
+// const CallacyVsRetellAI         = lazy(() => import("@/pages/blog/callacy-vs-retell-ai"));
+// const CallacyVsBlandAI          = lazy(() => import("@/pages/blog/callacy-vs-bland-ai"));
+// const CallacyVsVapi             = lazy(() => import("@/pages/blog/callacy-vs-vapi"));
+// const CallacyVsSynthflow        = lazy(() => import("@/pages/blog/callacy-vs-synthflow"));
+// const AIPhoneAgentForTradies    = lazy(() => import("@/pages/blog/ai-phone-agent-for-tradies"));
+// const AIPhoneAgentForHealthcare = lazy(() => import("@/pages/blog/ai-phone-agent-for-healthcare"));
+// const AIPhoneAgentForLawFirms   = lazy(() => import("@/pages/blog/ai-phone-agent-for-law-firms"));
+// const AIPhoneAgentForEcommerce  = lazy(() => import("@/pages/blog/ai-phone-agent-for-ecommerce"));
+// const AICallEscalation          = lazy(() => import("@/pages/blog/ai-call-escalation"));
+// const HumanTakeover             = lazy(() => import("@/pages/blog/human-takeover"));
+// const VoiceBasedAutomation      = lazy(() => import("@/pages/blog/voice-based-automation"));
+// const WhiteLabelCalling         = lazy(() => import("@/pages/blog/white-label-calling"));
 const AICallRouting             = lazy(() => import("@/pages/blog/ai-call-routing"));
 const AppointmentSchedulingAI   = lazy(() => import("@/pages/blog/appointment-scheduling-ai"));
 const LiveHumanCallJumpIn       = lazy(() => import("@/pages/blog/live-human-call-jump-in"));
-const SmartVoicemailFallback    = lazy(() => import("@/pages/blog/smart-voicemail-fallback"));
+// const SmartVoicemailFallback    = lazy(() => import("@/pages/blog/smart-voicemail-fallback"));
 const TheAnatomyOfAIPhoneAgent  = lazy(() => import("@/pages/blog/the-anatomy-of-an-ai-phone-agent"));
 const HowAIPhoneAgentsHandleMultipleCalls = lazy(() => import("@/pages/blog/how-ai-phone-agents-handle-multiple-calls"));
-const AIReceptionist = lazy(() => import("@/pages/blog/ai-receptionist"));
+// const AIReceptionist = lazy(() => import("@/pages/blog/ai-receptionist"));
 const StopOutboundCallsSpam = lazy(() => import("@/pages/blog/stop-outbound-calls-spam-ai-phone-agents"));
 const AgenticAIHandlingCalls = lazy(() => import("@/pages/blog/agentic-ai-handling-calls-without-human-help"));
 const AIPhoneAgentsUltimateGuide = lazy(() => import("@/pages/blog/ai-phone-agents-ultimate-guide-scaling-business-calls"));
@@ -104,7 +104,7 @@ export default function App() {
           <Route path="/industries" component={IndustriesPage} />
           <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/healthcare-agent" component={NewLandingPage} />
-          <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
+          {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
           <Route path="/blog/callacy-vs-bland-ai" component={CallacyVsBlandAI} />
           <Route path="/blog/callacy-vs-vapi" component={CallacyVsVapi} />
           <Route path="/blog/callacy-vs-synthflow" component={CallacyVsSynthflow} />
@@ -115,14 +115,14 @@ export default function App() {
           <Route path="/blog/ai-call-escalation" component={AICallEscalation} />
           <Route path="/blog/human-takeover" component={HumanTakeover} />
           <Route path="/blog/voice-based-automation" component={VoiceBasedAutomation} />
-          <Route path="/blog/white-label-calling" component={WhiteLabelCalling} />
+          <Route path="/blog/white-label-calling" component={WhiteLabelCalling} /> */}
           <Route path="/blog/ai-call-routing" component={AICallRouting} />
           <Route path="/blog/appointment-scheduling-ai" component={AppointmentSchedulingAI} />
           <Route path="/blog/live-human-call-jump-in" component={LiveHumanCallJumpIn} />
-          <Route path="/blog/smart-voicemail-fallback" component={SmartVoicemailFallback} />
+          {/* <Route path="/blog/smart-voicemail-fallback" component={SmartVoicemailFallback} /> */}
           <Route path="/blog/the-anatomy-of-an-ai-phone-agent" component={TheAnatomyOfAIPhoneAgent} />
           <Route path="/blog/how-ai-phone-agents-handle-multiple-calls" component={HowAIPhoneAgentsHandleMultipleCalls} />
-          <Route path="/blog/ai-receptionist" component={AIReceptionist} />
+          {/* <Route path="/blog/ai-receptionist" component={AIReceptionist} /> */}
           <Route path="/blog/stop-outbound-calls-spam-ai-phone-agents" component={StopOutboundCallsSpam} />
           <Route path="/blog/agentic-ai-handling-calls-without-human-help" component={AgenticAIHandlingCalls} />
           <Route path="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" component={AIPhoneAgentsUltimateGuide} />
