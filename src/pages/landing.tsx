@@ -296,7 +296,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <PublicHeader />
+      <div className='w-full bg-pink-100'>
+        
      <HeroComponent onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)} />
+      </div>
 
       <main id="main-content">
       {/* Hero Section */}
@@ -540,7 +543,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               <h2 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-foreground leading-[1.08] mb-6">
                 Just{" "}
                 <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-                  Describe It.
+                  Describe It
                 </span>
                 <br />Callacy  Does the Rest.
               </h2>
@@ -596,7 +599,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 <div className="px-6 pt-5 pb-4">
                   <p className="text-xs text-slate-500 font-mono uppercase tracking-widest mb-3">Your instruction</p>
                   <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-light">
-                    "Every Monday at 9 AM, call all leads from last week who didn't book. Remind them of our offer, and if they're interested, book them in. If no one picks up, send a follow-up SMS two hours later."
+                    "Every Monday at 9 AM, call all leads from last week who didn't book. Remind them of our offer, and if they're interested, book them in. If no one picks up, send a follow-up SMS two hours later"
                   </p>
                 </div>
 
@@ -787,7 +790,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               Industry-Ready Templates
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Ready-Made Flows for the Way Your .{" "}
+            Ready-Made Flows for the Way Your{" "}
               <span className="bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
                Business Actually Works
               </span>
@@ -1445,9 +1448,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             className="text-center mb-16"
           >
             <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
-              Honest Pricing.{" "}
+              Honest Pricing{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-                No Per-Minute Surprises.
+                No Per-Minute Surprises
               </span>
             </motion.h3>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">

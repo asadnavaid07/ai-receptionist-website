@@ -1,0 +1,69 @@
+/**
+ * Single source of truth for all public routes.
+ * Add a new entry here → sitemap auto-updates on next build.
+ */
+
+export interface RouteConfig {
+  path: string;
+  priority?: number;        // 0.0 – 1.0 (default 0.5)
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+}
+
+export const SITE_URL = "https://callacy.com";
+
+export const routes: RouteConfig[] = [
+  // Core
+  { path: "/",                           priority: 1.0, changefreq: "weekly"  },
+ 
+  { path: "/industries",                 priority: 0.9, changefreq: "weekly"  },
+  { path: "/docs",                       priority: 0.7, changefreq: "weekly"  },
+  { path: "/blog",                       priority: 0.9, changefreq: "daily"   },
+
+  // Solutions
+  { path: "/solutions",                         priority: 0.9, changefreq: "weekly" },
+  { path: "/solutions/ai-phone-answering",      priority: 0.9, changefreq: "weekly" },
+  { path: "/solutions/ai-outbound-calling",     priority: 0.9, changefreq: "weekly" },
+  { path: "/solutions/ai-lead-qualification",   priority: 0.9, changefreq: "weekly" },
+  { path: "/solutions/ai-call-center",          priority: 0.9, changefreq: "weekly" },
+  { path: "/solutions/ai-virtual-receptionist", priority: 0.9, changefreq: "weekly" },
+  { path: "/solutions/ai-appointment-scheduling", priority: 0.9, changefreq: "weekly" },
+
+  // Industries
+  { path: "/industries/healthcare",      priority: 0.8, changefreq: "weekly"  },
+  { path: "/industries/legal",           priority: 0.8, changefreq: "weekly"  },
+  { path: "/industries/real-estate",     priority: 0.8, changefreq: "weekly"  },
+  { path: "/industries/home-services",   priority: 0.8, changefreq: "weekly"  },
+  { path: "/industries/automotive",      priority: 0.8, changefreq: "weekly"  },
+  { path: "/industries/education",       priority: 0.8, changefreq: "weekly"  },
+  { path: "/industries/hospitality",     priority: 0.8, changefreq: "weekly"  },
+  { path: "/industries/recruitment",     priority: 0.8, changefreq: "weekly"  },
+
+
+  // Blog posts
+  { path: "/blog/ai-call-routing",                                                                       priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/appointment-scheduling-ai",                                                             priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/live-human-call-jump-in",                                                               priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/the-anatomy-of-an-ai-phone-agent",                                                     priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/how-ai-phone-agents-handle-multiple-calls",                                             priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/stop-outbound-calls-spam-ai-phone-agents",                                              priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/agentic-ai-handling-calls-without-human-help",                                          priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/ai-phone-agents-ultimate-guide-scaling-business-calls",                                 priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/ai-receptionists-vs-human-employees-business-growth",                                   priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai",                         priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/types-of-ai-agents-and-how-to-choose",                                                  priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/how-voice-ai-powers-smarter-call-management-for-receptionists",                         priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies",          priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/ai-agents-in-modern-customer-support",                                                  priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/ai-call-monitoring-quality-call-automation-platforms",                                  priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/callacy-ai-intelligent-phone-workflows",                                                priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026",  priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook",             priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared",                      priority: 0.7, changefreq: "monthly" },
+
+  // Legal (low priority, search engines still index)
+  { path: "/privacy",                    priority: 0.3, changefreq: "yearly"  },
+  { path: "/terms",                      priority: 0.3, changefreq: "yearly"  },
+  { path: "/security",                   priority: 0.3, changefreq: "yearly"  },
+  { path: "/gdpr",                       priority: 0.3, changefreq: "yearly"  },
+  { path: "/cookies",                    priority: 0.3, changefreq: "yearly"  },
+];

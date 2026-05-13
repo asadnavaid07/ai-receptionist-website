@@ -23,6 +23,8 @@ const WhiteLabelAiCalling       = lazy(() => import("@/pages/white-label-ai-call
 const IndustriesPage             = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
 const NewLandingPage             = lazy(() => import("@/pages/new-landing"));
+const SolutionPage                = lazy(() => import("@/pages/Solution"));
+const AIPhoneAnsweringPage        = lazy(() => import("@/pages/solutions/ai-phone-answering"));
 // const CallacyVsRetellAI         = lazy(() => import("@/pages/blog/callacy-vs-retell-ai"));
 // const CallacyVsBlandAI          = lazy(() => import("@/pages/blog/callacy-vs-bland-ai"));
 // const CallacyVsVapi             = lazy(() => import("@/pages/blog/callacy-vs-vapi"));
@@ -100,7 +102,8 @@ export default function App() {
           <Route path="/docs" component={DocsPage} />
           <Route path="/blog" component={Blog} />
           <Route path="/new-landing" component={NewLanding} />
-       
+          <Route path="/solutions" component={SolutionPage} />
+          <Route path="/solutions/ai-phone-answering" component={AIPhoneAnsweringPage} />
           <Route path="/industries" component={IndustriesPage} />
           <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/healthcare-agent" component={NewLandingPage} />

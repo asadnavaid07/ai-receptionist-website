@@ -452,7 +452,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
   return (
     <>
       {/* ── Top Hero ── */}
-      <div className='flex h-full relative  px-4 sm:px-6 lg:px-8 xl:px-0 justify-center max-w-7xl mx-auto mb-[4rem] mt-[5rem]'>
+      <div className='flex   h-full relative  px-4 sm:px-6 lg:px-8 xl:px-0 justify-center max-w-7xl mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]'>
       
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 max-w-7xl w-full">
@@ -493,7 +493,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
           Handles inbound & outbound calls, books appointments,
           qualifies leads, escalates issues and automates business workflows
           <span className="font-bold text-[#D21323]">
-            {" "} 24/7.
+            {" "} 24/7
           </span>
         </p>
 
