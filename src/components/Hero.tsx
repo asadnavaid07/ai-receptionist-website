@@ -485,7 +485,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
         <h2 className="text-[2.4rem] leading-[40px] md:text-4xl lg:text-[58px] 2xl:text-[58px] xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
           Phone AI That Thinks
           <br />
-          Speaks & Acts.
+          Speaks & Acts
         </h2>
 
         {/* Paragraph */}
