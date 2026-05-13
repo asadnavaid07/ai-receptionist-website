@@ -579,7 +579,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
             {cards.map((card, index) => (
               <div key={index} className="flex w-[90%] md:w-[100%] lg:w-full  xl:w-full mx-auto items-center gap-5 rounded-2xl  bg-[#FFFFFF] border-[2.05px] border-[#F59191] px-2 py-2 md:px-2 md:py-2 xl:px-3 xl:py-3 ">
                 <div>
-                <div className={`flex w-[64px] h-[64px] md:w-10 md:h-10 lg:h-16 lg:w-16 shrink-0 items-center justify-center border-[2.05px] border-[#F59191]  bg-[#FFFFFF] rounded-sm font-black text-[#D21323]  ${index === 0 ? "text-xl" : "text-4xl"}`}>
+                <div className={`flex w-[64px] h-[64px] md:w-10 md:h-10 lg:h-16 lg:w-16 shrink-0 items-center justify-center border-[2.05px] border-[#F59191]  bg-[#F6E2E2] rounded-sm font-black text-[#D21323]  ${index === 0 ? "text-xl" : "text-4xl"}`}>
                   <img src={`/Hero/${card.icon}`} alt={card.title} className="max-w-[40px] xl:h-[124px] w-[70px] md:w-[200px] lg:max-w-[55px] object-contain" />
                   </div>
                   <div className='bg-[#F30415] h-[2px] w-[80%] mt-[2px] md:mt-[10px] mx-auto'></div>
