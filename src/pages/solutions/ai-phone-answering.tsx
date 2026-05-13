@@ -164,8 +164,8 @@ export default function AIPhoneAnsweringPage() {
 
           {/* ─── HERO ─── */}
           <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-            <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+            <div className="flex flex-col items-center text-center">
+              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl w-full">
                 <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/20 bg-rose-500/5 px-3 py-1 text-xs font-semibold text-rose-600 mb-6 uppercase tracking-wider">
                   <Phone size={14} />
                   AI Voice Solution
@@ -177,10 +177,10 @@ export default function AIPhoneAnsweringPage() {
                   </span>{" "}
                   Again
                 </h1>
-                <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-lg">
+                <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
                   Turn your phones into clinical-grade efficiency machines. Our AI answers every call instantly, qualifies leads, and schedules appointments — 24/7, at a fraction of the cost.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 mb-10">
+                <div className="flex flex-col sm:flex-row gap-4 mb-10 justify-center">
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-gradient-to-r from-rose-600 to-primary px-8 py-4 text-sm font-bold text-white shadow-lg shadow-rose-500/25 transition-all hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2">
                     Start Free Trial
                     <ArrowRight size={16} />
@@ -189,120 +189,11 @@ export default function AIPhoneAnsweringPage() {
                     Book Demo
                   </a>
                 </div>
-                <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground font-medium">
+                <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground font-medium justify-center">
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> 24/7 Availability</div>
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> CRM Integrations</div>
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> No Setup Fee</div>
                 </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative hidden lg:block"
-              >
-                <div className="rounded-3xl overflow-hidden shadow-2xl border border-border/60 bg-white dark:bg-slate-800">
-                  <div className="bg-slate-100 dark:bg-slate-900 p-4 border-b border-border/50 flex items-center gap-2">
-                    <div className="flex gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                    </div>
-                    <div className="mx-auto text-[10px] text-muted-foreground font-mono bg-slate-200 dark:bg-slate-700 px-3 py-1 rounded-full uppercase tracking-wider">
-                      Live Call Dashboard
-                    </div>
-                  </div>
-                  <div className="p-8 space-y-5 bg-slate-50 dark:bg-slate-800/50">
-                    {/* Active call indicator */}
-                    <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50 dark:border-rose-900 dark:bg-rose-950/30">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider">Live Call</span>
-                        </div>
-                        <span className="text-xs text-muted-foreground font-mono">02:14</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-full bg-gradient-to-br from-rose-500 to-primary flex items-center justify-center flex-shrink-0">
-                          <Mic2 size={14} className="text-white" />
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-foreground">Inbound — Healthcare Inquiry</div>
-                          <div className="text-xs text-muted-foreground">Appointment booking in progress</div>
-                        </div>
-                      </div>
-                      <div className="mt-3 flex items-end gap-0.5 h-8">
-                        {[...Array(28)].map((_, i) => (
-                          <motion.div
-                            key={i}
-                            animate={{ height: [4, Math.random() * 24 + 6, 4] }}
-                            transition={{ duration: 0.7, repeat: Infinity, delay: i * 0.05, ease: "easeInOut" }}
-                            className="flex-1 bg-rose-400 rounded-full opacity-70"
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Stats row */}
-                    <div className="grid grid-cols-3 gap-3">
-                      {[
-                        { label: "Calls Today", value: "847", color: "text-violet-600" },
-                        { label: "Avg Handle", value: "1m 42s", color: "text-blue-600" },
-                        { label: "Booked", value: "93%", color: "text-emerald-600" },
-                      ].map((s, i) => (
-                        <div key={i} className="p-3 rounded-xl border border-border/50 bg-white dark:bg-slate-700 text-center">
-                          <div className={`text-lg font-bold ${s.color}`}>{s.value}</div>
-                          <div className="text-[10px] text-muted-foreground font-medium">{s.label}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Recent calls */}
-                    <div className="space-y-2">
-                      {[
-                        { name: "Sarah M.", action: "Appointment Booked", time: "2m ago", color: "text-emerald-500" },
-                        { name: "James T.", action: "Lead Qualified", time: "5m ago", color: "text-blue-500" },
-                        { name: "Anna K.", action: "Transferred to Team", time: "8m ago", color: "text-violet-500" },
-                      ].map((call, i) => (
-                        <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-border/40 bg-white dark:bg-slate-700">
-                          <div className="flex items-center gap-2">
-                            <div className="h-7 w-7 rounded-full bg-slate-200 dark:bg-slate-600 flex items-center justify-center text-xs font-bold text-foreground">
-                              {call.name[0]}
-                            </div>
-                            <div>
-                              <div className="text-xs font-bold text-foreground">{call.name}</div>
-                              <div className={`text-[10px] font-medium ${call.color}`}>{call.action}</div>
-                            </div>
-                          </div>
-                          <span className="text-[10px] text-muted-foreground">{call.time}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating badges */}
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -right-6 top-1/4 p-4 rounded-2xl bg-white dark:bg-slate-800 border border-border/60 shadow-xl"
-                >
-                  <div className="flex items-center gap-2">
-                    <BarChart3 className="text-emerald-500" size={18} />
-                    <span className="text-xs font-bold text-foreground">ROI UP 42%</span>
-                  </div>
-                </motion.div>
-                <motion.div
-                  animate={{ y: [0, 15, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute -left-8 bottom-1/4 p-4 rounded-2xl bg-white dark:bg-slate-800 border border-border/60 shadow-xl"
-                >
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="text-violet-500" size={18} />
-                    <span className="text-xs font-bold text-foreground">Enterprise Ready</span>
-                  </div>
-                </motion.div>
               </motion.div>
             </div>
           </section>
