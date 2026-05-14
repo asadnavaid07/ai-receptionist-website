@@ -259,7 +259,7 @@ const BlogPost = () => {
         <h3>What's the difference between a chatbot and an AI agent?</h3>
         <p>A chatbot follows rules and decision trees. An AI agent understands natural conversation, takes action across multiple systems, learns from interactions, and handles voice as well as text. Chatbots are good for narrow FAQ use cases. AI agents are built for full task completion across complex customer journeys.</p>
       </article>
-      <PublicFooterr/>
+      <PublicFooter/>
     </>
   );
 };

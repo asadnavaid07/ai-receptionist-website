@@ -101,7 +101,7 @@ export default function App() {
           <Route path="/cookies" component={CookiesPage} />
           <Route path="/docs" component={DocsPage} />
           <Route path="/blog" component={Blog} />
-          <Route path="/new-landing" component={NewLanding} />
+          {/* <Route path="/new-landing" component={NewLanding} /> */}
           <Route path="/solutions" component={SolutionPage} />
           <Route path="/solutions/ai-phone-answering" component={AIPhoneAnsweringPage} />
           <Route path="/industries" component={IndustriesPage} />
