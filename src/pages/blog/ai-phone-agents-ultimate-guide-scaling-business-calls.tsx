@@ -186,9 +186,9 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <p><strong>AI phone agents </strong>handle this environment extremely well.</p>
               
-              <p>They can manage bookings with appointment scheduling AI, answer common questions, provide order updates, and handle <Link href="/blog/ai-call-routing" className="text-primary hover:underline font-medium">AI call routing</Link> intelligently. Because they <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls at once</Link>, they remove one of the biggest friction points in customer experience: waiting.</p>
+              <p>They can manage bookings with appointment scheduling AI, answer common questions, provide order updates, and handle AI call routing intelligently. Because they <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls at once</Link>, they remove one of the biggest friction points in customer experience: waiting.</p>
               
-              <p>Imagine a service-based business receiving hundreds of calls per day. Instead of hiring multiple receptionists, an <Link href="/blog/ai-receptionist" className="text-primary hover:underline font-medium">AI receptionist</Link> handles the majority of requests automatically. Only the calls that truly require human attention are forwarded.</p>
+              <p>Imagine a service-based business receiving hundreds of calls per day. Instead of hiring multiple receptionists, an AI receptionist handles the majority of requests automatically. Only the calls that truly require human attention are forwarded.</p>
               
               <p>The result is faster service, lower operational pressure, and a more consistent experience for customers.</p>
               

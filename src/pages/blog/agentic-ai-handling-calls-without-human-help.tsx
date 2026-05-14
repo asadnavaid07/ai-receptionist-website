@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import TableOfContents from "@/components/blog/TableOfContents";
+import PublicFooter from "@/components/layout/public-footer";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -151,7 +152,7 @@ export default function AgenticAIHandlingCalls() {
               
               <h3>2. Voice-Workflow-Automation</h3>
               
-              <p>This is the "connective tissue" of modern call handling. Voice workflow automation allows the AI to trigger actions across your entire tech stack — the backbone of <Link href="/blog/voice-based-automation" className="text-primary hover:underline font-medium">voice-based automation</Link> at scale. If an <strong>outbound campaign</strong> identifies a high-intent lead in Australia, the AI doesn't just take a note; it can use <Link href="/blog/ai-call-routing" className="text-primary hover:underline font-medium">AI call routing</Link> to transfer the call to a specialist in Sydney or use appointment scheduling AI to book a meeting directly onto their Google Calendar.</p>
+              <p>This is the "connective tissue" of modern call handling. Voice workflow automation allows the AI to trigger actions across your entire tech stack — the backbone of <Link href="/blog/voice-based-automation" className="text-primary hover:underline font-medium">voice-based automation</Link> at scale. If an <strong>outbound campaign</strong> identifies a high-intent lead in Australia, the AI doesn't just take a note; it can use AI call routing to transfer the call to a specialist in Sydney or use appointment scheduling AI to book a meeting directly onto their Google Calendar.</p>
               
               <h3>3. Deep Integrations</h3>
               
@@ -315,7 +316,7 @@ export default function AgenticAIHandlingCalls() {
                   Transform Your Business Calls Today
                 </h2>
                 <p className="text-white/80 text-lg mb-8 max-w-xl mx-auto">
-                  Join thousands of businesses using <Link href="/blog/ai-receptionist" className="text-primary hover:underline font-medium">AI receptionists</Link> to capture every opportunity and deliver exceptional customer service.
+                  Join thousands of businesses using AI receptionists to capture every opportunity and deliver exceptional customer service.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -335,25 +336,7 @@ export default function AgenticAIHandlingCalls() {
           </div>
         </main>
 
-        <footer className="relative border-t border-slate-200 dark:border-slate-800 py-12 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-gradient-to-br from-primary to-rose-600 flex items-center justify-center">
-                  <Phone className="w-3 h-3 text-white" />
-                </div>
-                <span className="text-sm font-medium text-muted-foreground">
-                  &copy; {new Date().getFullYear()} Callacy AI. All rights reserved.
-                </span>
-              </div>
-              <div className="flex items-center gap-6 text-sm text-muted-foreground">
-                <Link href="/docs" className="hover:text-foreground transition-colors">Documentation</Link>
-                <Link href="/#pricing" className="hover:text-foreground transition-colors">Pricing</Link>
-                <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <PublicFooter/>
         <TableOfContents />
       </div>
     </>

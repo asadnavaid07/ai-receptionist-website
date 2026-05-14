@@ -167,7 +167,7 @@ export default function StopOutboundCallsSpamBlog() {
                 </div>
                 <div className="flex gap-4">
                   <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-red-600">4</div>
-                  <div><strong>Non-Human Calling Patterns</strong><br/>Modern <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline">AI phone agents</Link> and voice workflow automation change this.</div>
+                  <div><strong>Non-Human Calling Patterns</strong><br/>Modern <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">AI phone agents handling multiple calls</Link> and voice workflow automation change this.</div>
                 </div>
               </div>
             </motion.div>
@@ -218,7 +218,7 @@ export default function StopOutboundCallsSpamBlog() {
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none space-y-8">
               <h2>Industry-Specific Applications</h2>
               <h3>Healthcare: Appointment Reminders Without Spam Flags</h3>
-              <p>Using <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline">AI phone agents</Link> with intelligent spacing and HIPAA-compliant workflows.</p>
+              <p>Using <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">AI phone agents</Link> with intelligent spacing and HIPAA-compliant workflows.</p>
 
               <h3>Real Estate: High-Volume Lead Follow-Up</h3>
               <p>Voice workflow automation for personalized, relevant outreach.</p>
@@ -274,7 +274,7 @@ export default function StopOutboundCallsSpamBlog() {
               <h2>Conclusion: How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents</h2>
               <p>Getting outbound calls flagged as spam is no longer just a telecom issue — it’s a direct business performance problem.</p>
               <p>The key takeaway is simple: modern spam filters look at behavior, trust, and engagement.</p>
-              <p>This is exactly where <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline">AI phone agents</Link> and voice workflow automation change the game.</p>
+              <p>This is exactly where <Link href="/blog/traditional-systems-vs-callacy-ai-solutions" className="text-primary hover:underline font-medium">AI phone agents</Link> and voice workflow automation change the game.</p>
               <p>When your calls sound human, behave intelligently and respect engagement signals, carriers stop treating them like spam — and customers start answering again. See how Callacy vs Bland AI compares when it comes to spam prevention and call quality.</p>
             </motion.div>
 

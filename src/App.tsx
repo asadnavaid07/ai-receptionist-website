@@ -17,9 +17,7 @@ const GDPRPage                  = lazy(() => import("@/pages/gdpr"));
 const CookiesPage               = lazy(() => import("@/pages/cookies"));
 const DocsPage                  = lazy(() => import("@/pages/docs"));
 const Blog                      = lazy(() => import("@/pages/blog"));
-const VoiceWorkflowAutomation   = lazy(() => import("@/pages/voice-workflow-automation"));
-const MissedCallAutomation      = lazy(() => import("@/pages/missed-call-automation"));
-const WhiteLabelAiCalling       = lazy(() => import("@/pages/white-label-ai-calling"));
+
 const IndustriesPage             = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
 const NewLandingPage             = lazy(() => import("@/pages/ServicesType"));
@@ -37,9 +35,9 @@ const AIPhoneAnsweringPage        = lazy(() => import("@/pages/solutions/ai-phon
 // const HumanTakeover             = lazy(() => import("@/pages/blog/human-takeover"));
 // const VoiceBasedAutomation      = lazy(() => import("@/pages/blog/voice-based-automation"));
 // const WhiteLabelCalling         = lazy(() => import("@/pages/blog/white-label-calling"));
-const AICallRouting             = lazy(() => import("@/pages/blog/ai-call-routing"));
-const AppointmentSchedulingAI   = lazy(() => import("@/pages/blog/appointment-scheduling-ai"));
-const LiveHumanCallJumpIn       = lazy(() => import("@/pages/blog/live-human-call-jump-in"));
+// const AICallRouting             = lazy(() => import("@/pages/blog/ai-call-routing"));
+// const AppointmentSchedulingAI   = lazy(() => import("@/pages/blog/appointment-scheduling-ai"));
+// const LiveHumanCallJumpIn       = lazy(() => import("@/pages/blog/live-human-call-jump-in"));
 // const SmartVoicemailFallback    = lazy(() => import("@/pages/blog/smart-voicemail-fallback"));
 const TheAnatomyOfAIPhoneAgent  = lazy(() => import("@/pages/blog/the-anatomy-of-an-ai-phone-agent"));
 const HowAIPhoneAgentsHandleMultipleCalls = lazy(() => import("@/pages/blog/how-ai-phone-agents-handle-multiple-calls"));
@@ -121,9 +119,9 @@ export default function App() {
           <Route path="/blog/human-takeover" component={HumanTakeover} />
           <Route path="/blog/voice-based-automation" component={VoiceBasedAutomation} />
           <Route path="/blog/white-label-calling" component={WhiteLabelCalling} /> */}
-          <Route path="/blog/ai-call-routing" component={AICallRouting} />
+          {/* <Route path="/blog/ai-call-routing" component={AICallRouting} />
           <Route path="/blog/appointment-scheduling-ai" component={AppointmentSchedulingAI} />
-          <Route path="/blog/live-human-call-jump-in" component={LiveHumanCallJumpIn} />
+          <Route path="/blog/live-human-call-jump-in" component={LiveHumanCallJumpIn} /> */}
           {/* <Route path="/blog/smart-voicemail-fallback" component={SmartVoicemailFallback} /> */}
           <Route path="/blog/the-anatomy-of-an-ai-phone-agent" component={TheAnatomyOfAIPhoneAgent} />
           <Route path="/blog/how-ai-phone-agents-handle-multiple-calls" component={HowAIPhoneAgentsHandleMultipleCalls} />

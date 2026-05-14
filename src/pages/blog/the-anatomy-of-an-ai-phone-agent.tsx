@@ -534,7 +534,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                   It acts like a decision engine that determines what happens next.
                 </p>
                 <p className="text-lg text-muted-foreground">
-                  It decides whether the system should ask a follow-up question, provide an answer, confirm information, or escalate to a human agent. This logic is at the heart of <Link href="/blog/ai-call-routing" className="text-primary hover:underline font-medium">AI call routing</Link> — directing each conversation to the right outcome.
+                  It decides whether the system should ask a follow-up question, provide an answer, confirm information, or escalate to a human agent. This logic is at the heart of AI call routing — directing each conversation to the right outcome.
                 </p>
                 <p className="text-lg text-muted-foreground">
                   This is what keeps conversations natural and structured. Without this layer, an <strong className="font-bold"> AI phone agent </strong> would respond randomly or lose track of conversation flow.
