@@ -2,6 +2,7 @@ import PublicHeader from '@/components/layout/public-header';
 import { useEffect } from 'react';
 import { Calendar, Clock, TrendingUp } from 'lucide-react';
 import { Link } from 'wouter';
+import PublicFooter from '@/components/layout/public-footer';
 
 export default function TypesOfAIAgentsBlog() {
   useEffect(() => {
@@ -258,6 +259,7 @@ export default function TypesOfAIAgentsBlog() {
         </p>
           </article>
         </div>
+       <PublicFooter/>        
       </main>
     </>
   );
