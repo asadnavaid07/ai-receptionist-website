@@ -59,6 +59,7 @@ const TheUltimateWhiteLabelVoiceAIChecklist = lazy(() => import("@/pages/blog/th
 const HowToSellAIVoiceAgents = lazy(() => import("@/pages/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook"));
 const AnsweringServiceCostVsAIPhoneAgents = lazy(() => import("@/pages/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared"));
 const TraditionalSystemsVsCallacyAI = lazy(() => import("@/pages/blog/traditional-systems-vs-callacy-ai-solutions"));
+const HowToBuildAIReceptionists = lazy(() => import("@/pages/blog/how-to-build-ai-receptionists"));
 const ServicesType = lazy(() => import("@/pages/ServicesType"));
 function NotFound() {
   return (
@@ -142,6 +143,7 @@ export default function App() {
           <Route path="/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" component={HowToSellAIVoiceAgents} />
           <Route path="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" component={AnsweringServiceCostVsAIPhoneAgents} />
           <Route path="/blog/traditional-systems-vs-callacy-ai-solutions" component={TraditionalSystemsVsCallacyAI} />
+          <Route path="/blog/how-to-build-ai-receptionists" component={HowToBuildAIReceptionists} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>

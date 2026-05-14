@@ -185,6 +185,15 @@ const blogPosts = [
     color: "from-blue-500 via-cyan-500 to-teal-500",
     category: "Comparison",
     readTime: "18 min"
+  },
+  {
+    slug: "/blog/how-to-build-ai-receptionists",
+    title: "How to Build AI Receptionists",
+    excerpt: "Learn how to build AI receptionists step by step. Discover tools, features, costs, and best practices to launch a smart AI answering service for your business.",
+    icon: Headphones,
+    color: "from-violet-500 via-purple-500 to-pink-500",
+    category: "Guide",
+    readTime: "15 min"
   }
 ];
 
