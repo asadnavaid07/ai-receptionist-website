@@ -143,23 +143,43 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
 }
 
 function FAQSection() {
-  const faqs = [
-    { question: "What AI voice solutions does Callacy offer?", answer: "Callacy provides a comprehensive suite of AI voice agents for inbound phone answering, outbound sales calling, lead qualification, appointment scheduling, and full-scale call center automation." },
-    { question: "What is AI phone answering?", answer: "AI phone answering uses advanced voice agents to handle inbound calls 24/7. It can respond to inquiries, book appointments, and capture lead information without any human intervention." },
-    { question: "How does AI outbound calling work?", answer: "Our agents use low-latency AI models to conduct natural-sounding outbound calls for lead follow-ups, re-engagement campaigns, and cold outreach, automatically logging all conversation data to your CRM." },
-    { question: "Can AI qualify leads?", answer: "Yes. Callacy agents are designed to screen leads based on your specific qualification criteria (BANT, etc.), and can live-transfer high-value leads directly to your sales team." },
-    { question: "Can AI replace a call center?", answer: "While it can handle high volumes of repetitive inquiries and basic tasks, we view it as a 'force multiplier.' It handles 80% of routine traffic, allowing your human agents to focus on complex resolutions." },
-    { question: "Does Callacy integrate with CRM systems?", answer: "Absolutely. We offer native integrations with HubSpot, Salesforce, GoHighLevel, and Zapier to ensure your conversation data flows directly into your existing workflows." },
-    { question: "Can AI transfer calls to humans?", answer: "Yes, our 'Smart Transfer' feature detects when a caller needs human assistance or meets specific criteria, and instantly routes the call with a full context brief to the correct department." },
-    { question: "How quickly can I get started?", answer: "Most businesses can have their first AI agent live in under 15 minutes. Our intuitive 'Prompt-to-Agent' builder makes configuration as simple as writing a text message." },
+ const faqs = [
+    {
+      question: "What are AI voice solutions?",
+      answer: "AI voice solutions are intelligent systems that use voice AI to handle real business conversations, from answering calls to qualifying leads and supporting customers. They replace manual call workflows with always-on, scalable automation."
+    },
+    {
+      question: "How are AI voice solutions different from traditional IVR systems?",
+      answer: "Traditional IVR forces callers through rigid menus and pre-recorded prompts. AI voice solutions understand natural speech, hold genuine two-way conversations, and complete tasks end to end without keypad navigation."
+    },
+    {
+      question: "Are Callacy's AI voice solutions suitable for enterprise use?",
+      answer: "Yes. Our platform is built for enterprise-scale operations with low-latency performance, multilingual support, deep analytics, and secure integrations across your existing business stack."
+    },
+    {
+      question: "Can AI voice solutions integrate with my existing tools?",
+      answer: "Yes. Callacy connects with leading CRM, telephony, and communication platforms through native integrations and APIs, so call data flows automatically into your existing workflows."
+    },
+    {
+      question: "How quickly can I deploy an AI voice solution?",
+      answer: "Most businesses go live within a few days. After connecting your workflows and configuring your agent, you can begin handling real calls almost immediately without long implementation cycles."
+    },
+    {
+      question: "Do AI voice solutions replace human agents entirely?",
+      answer: "No, they augment your team. Callacy handles repetitive and high-volume conversations automatically, while smart routing transfers complex or sensitive cases to your human agents when needed."
+    },
+    {
+      question: "Are AI voice solutions secure and compliant?",
+      answer: "Yes. Callacy is built with enterprise-grade security standards, encrypted call handling, and configurable compliance controls to meet the requirements of regulated industries."
+    }
   ];
 
   return (
     <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900/50">
       <div className="mx-auto max-w-3xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mb-4">Common Questions</h2>
-          <p className="text-muted-foreground">Everything you need to know about our AI voice solutions.</p>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mb-4">Frequently Asked Questions About AI Voice Solutions</h2>
+         
         </div>
         <div className="space-y-2">
           {faqs.map((faq, idx) => (
@@ -179,24 +199,80 @@ export default function IndustriesPage() {
     canonical: "https://callacy.com/industries",
   });
 
-  const industryCards = [
-    { title: "AI for Healthcare", description: "HIPAA-compliant AI voice agents handling patient intake, appointment booking, prescription refill requests, and after-hours emergency routing.", icon: Stethoscope, href: "/industries/healthcare", gradient: "from-rose-500 to-pink-600" },
-    { title: "AI for Legal", description: "Automate client intake, case status updates, consultation scheduling, and lead qualification for law firms of any size.", icon: Briefcase, href: "/industries/legal", gradient: "from-violet-500 to-purple-600" },
-    { title: "AI for Real Estate", description: "Qualify buyer and seller leads, schedule property viewings, and follow up on listings 24/7 without missing a single inquiry.", icon: Building2, href: "/industries/real-estate", gradient: "from-blue-500 to-indigo-600" },
-    { title: "AI for Home Services", description: "Handle inbound service requests, dispatch jobs, confirm appointments, and follow up on quotes automatically for trades and contractors.", icon: Wrench, href: "/industries/home-services", gradient: "from-emerald-500 to-teal-600" },
-    { title: "AI for Automotive", description: "Manage service bookings, test drive scheduling, trade-in inquiries, and parts department calls with intelligent AI voice agents.", icon: Car, href: "/industries/automotive", gradient: "from-orange-500 to-amber-600" },
-    { title: "AI for Education", description: "Automate student enrolment inquiries, course information, fee reminders, and parent communication for schools and training providers.", icon: GraduationCap, href: "/industries/education", gradient: "from-cyan-500 to-sky-600" },
-    { title: "AI for Hospitality", description: "Handle reservations, room service requests, concierge queries, and guest follow-ups across hotels, restaurants, and venues.", icon: Waves, href: "/industries/hospitality", gradient: "from-fuchsia-500 to-pink-600" },
-    { title: "AI for Recruitment", description: "Screen candidates, schedule interviews, answer job-seeker questions, and send hiring updates at scale with AI-powered voice agents.", icon: Users, href: "/industries/recruitment", gradient: "from-yellow-500 to-orange-600" },
-  ];
+  const industryCards =[
+  {
+    title: "Real Estate",
+    description:
+      "Capture buyer and seller inquiries instantly, qualify leads, schedule property viewings, and follow up automatically so no opportunity slips through.",
+    icon: Building2,
+    href: "/industries/real-estate",
+    gradient: "from-blue-500 to-indigo-600",
+  },
+  {
+    title: "Healthcare",
+    description:
+      "Support patient communication with intelligent voice automation for appointment requests, inquiry handling, follow-ups, and routing urgent calls.",
+    icon: Stethoscope,
+    href: "/industries/healthcare",
+    gradient: "from-rose-500 to-pink-600",
+  },
+  {
+    title: "Legal",
+    description:
+      "Handle client intake conversations professionally, collect initial case details, schedule consultations, and keep communication flowing.",
+    icon: Briefcase,
+    href: "/industries/legal",
+    gradient: "from-violet-500 to-purple-600",
+  },
+  {
+    title: "Home Services",
+    description:
+      "Manage service requests, quote inquiries, appointment confirmations, and dispatch coordination for trades and service businesses.",
+    icon: Wrench,
+    href: "/industries/home-services",
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    title: "Automotive",
+    description:
+      "Assist with service bookings, test drive requests, customer inquiries, trade-in interest, and parts-related calls while maintaining experience.",
+    icon: Car,
+    href: "/industries/automotive",
+    gradient: "from-orange-500 to-amber-600",
+  },
+  {
+    title: "Education",
+    description:
+      "Help manage student inquiries, admissions communication, program information requests, parent calls, and administrative follow-ups.",
+    icon: GraduationCap,
+    href: "/industries/education",
+    gradient: "from-cyan-500 to-sky-600",
+  },
+  {
+    title: "Hospitality",
+    description:
+      "Improve guest communication by automating reservations, booking inquiries, service requests, confirmations, and common front-desk conversations.",
+    icon: Waves,
+    href: "/industries/hospitality",
+    gradient: "from-fuchsia-500 to-pink-600",
+  },
+  {
+    title: "Recruitment",
+    description:
+      "Streamline hiring workflows with AI voice conversations that help screen applicants, answer candidate questions, and schedule interviews.",
+    icon: Users,
+    href: "/industries/recruitment",
+    gradient: "from-yellow-500 to-orange-600",
+  },
+];
 
   const features = [
-    { title: "Human-like Voice", description: "Low-latency, natural sounding neural voices with emotional intelligence.", icon: Mic2, color: "text-rose-500", bg: "bg-rose-500/10" },
-    { title: "24/7 Availability", description: "Global scale without the need for overnight shifting or local staffing.", icon: Clock, color: "text-violet-500", bg: "bg-violet-500/10" },
-    { title: "Smart Routing", description: "Intelligent handoff to human agents when complex situations arise.", icon: Workflow, color: "text-blue-500", bg: "bg-blue-500/10" },
-    { title: "CRM Sync", description: "Bi-directional integration with your existing sales and marketing stack.", icon: Database, color: "text-emerald-500", bg: "bg-emerald-500/10" },
-    { title: "Multilingual", description: "Native-level fluency in over 80 languages and regional dialects.", icon: Globe, color: "text-orange-500", bg: "bg-orange-500/10" },
-    { title: "Deep Analytics", description: "Automatic transcripts, sentiment analysis, and conversion tracking.", icon: BarChart3, color: "text-cyan-500", bg: "bg-cyan-500/10" },
+    { title: "Human-Like Voice Conversations", description: "Natural, responsive AI voice interactions designed to feel smooth, conversational, and professional across inbound and outbound calls.", icon: Mic2, color: "text-rose-500", bg: "bg-rose-500/10" },
+    { title: "Always Available", description: "Your business stays responsive day and night, including weekends, holidays, and peak inquiry periods.", icon: Clock, color: "text-violet-500", bg: "bg-violet-500/10" },
+    { title: "Intelligent Call Routing", description: "When a human needs to step in, Callacy routes conversations seamlessly to the right person or department..", icon: Workflow, color: "text-blue-500", bg: "bg-blue-500/10" },
+    { title: "CRM Connectivity", description: "Keep customer interactions in sync in real time across your preferred CRM, sales, and operational tools.", icon: Database, color: "text-emerald-500", bg: "bg-emerald-500/10" },
+    { title: "Multilingual Communication", description: "Support customers, leads, and teams across regions with voice agents capable of handling conversations in multiple languages.", icon: Globe, color: "text-orange-500", bg: "bg-orange-500/10" },
+    { title: "Actionable Analytics", description: "Access conversation insights, transcripts, trends, performance metrics, and customer interaction visibility in one place.", icon: BarChart3, color: "text-cyan-500", bg: "bg-cyan-500/10" },
   ];
 
   const industries = [
@@ -211,10 +287,10 @@ export default function IndustriesPage() {
   ];
 
   const steps = [
-    { step: "01", title: "Connect Workflows", desc: "Integrate Callacy with your CRM and communication channels via API or native apps.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
-    { step: "02", title: "Configure Agents", desc: "Define the agent's personality, goal, and knowledge base using our intuitive designer.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
-    { step: "03", title: "Automate Conversations", desc: "Launch your agents to handle inbound queries or initiate outbound outreach campaigns.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
-    { step: "04", title: "Capture Outcomes", desc: "Review conversation data, sentiment, and outcomes instantly logged back to your CRM.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
+    { step: "01", title: "Connect Your Systems", desc: "Integrate your CRM, communication tools, workflows, and customer data sources to keep conversations connected.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
+    { step: "02", title: "Configure Your AI Agent", desc: "Define your business goals, conversation flows, knowledge base, escalation logic, and preferred customer experience.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
+    { step: "03", title: "Launch Automated Conversations", desc: "Handle incoming calls, outbound outreach, bookings, qualification, routing, and support interactions automatically.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
+    { step: "04", title: "Monitor and Optimize", desc: "Track performance, review conversations, improve workflows, and refine outcomes using real-time analytics.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
   ];
 
   return (
@@ -251,26 +327,25 @@ export default function IndustriesPage() {
                   Now Enterprise Ready
                 </div>
                 <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
-                  AI Voice Solutions Built for{" "}
+                AI Voice Automation Built for {" "}
                   <span className="bg-gradient-to-r from-rose-500 via-primary to-orange-500 bg-clip-text text-transparent">
-                    Every Industry
+                   Industry-Specific Workflows
                   </span>
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-lg">
-                  Purpose-built AI phone agents for healthcare, legal, real estate, home services, automotive, education, hospitality, and recruitment — trained for your industry from day one.
+                  Every business handles conversations differently. That’s why Callacy delivers AI voice solutions designed to adapt to industry-specific workflows, customer expectations, and operational needs.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 mb-10">
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-gradient-to-r from-rose-600 to-primary px-8 py-4 text-sm font-bold text-white shadow-lg shadow-primary/25 transition-all hover:scale-105 active:scale-95 text-center">
                     Start Free Trial
                   </a>
-                  <a href="/Book-Demo" className="rounded-full border border-border px-8 py-4 text-sm font-bold text-foreground transition-all hover:bg-slate-50 dark:hover:bg-slate-800 text-center">
-                    Book Demo
-                  </a>
+                 
                 </div>
                 <div className="flex flex-wrap gap-x-8 gap-y-4 text-sm text-muted-foreground font-medium">
-                  <div className="flex items-center gap-2"><Zap size={16} className="text-rose-500" /> 24/7 Automation</div>
+                  <div className="flex items-center gap-2"><Zap size={16} className="text-rose-500" /> 24/7 Call Handling</div>
                   <div className="flex items-center gap-2"><Workflow size={16} className="text-violet-500" /> CRM Integrations</div>
                   <div className="flex items-center gap-2"><Users size={16} className="text-blue-500" /> Human Handoff</div>
+                       <div className="flex items-center gap-2"><Workflow size={16} className="text-violet-500" /> 80+ Languages</div>
                 </div>
               </motion.div>
 
@@ -363,13 +438,13 @@ export default function IndustriesPage() {
                   Our Industries
                 </span>
                 <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl mb-4">
-                  AI Voice Agents for{" "}
+                  AI Voice Solutions for {" "}
                   <span className="bg-gradient-to-r from-violet-500 to-purple-600 bg-clip-text text-transparent">
                     Every Industry
                   </span>
                 </h2>
                 <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                  Purpose-built AI phone agents tailored to the specific terminology, workflows, and compliance requirements of your industry.
+             Callacy AI voice platform is built for industries, helping businesses automate conversations with context, speed, and consistency.
                 </p>
               </div>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -396,11 +471,12 @@ export default function IndustriesPage() {
                   Why Callacy
                 </span>
                 <h2 className="text-3xl font-bold tracking-tight text-foreground mb-2">
-                  Why Industries Choose{" "}
+                  Why Industry Teams Choose {" "}
                   <span className="bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent">
-                    Callacy AI
+                    Callacy
                   </span>
                 </h2>
+                <p>Callacy helps organizations modernize communication without sacrificing customer experience.</p>
                 <div className="h-1 w-24 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full mt-4" />
               </div>
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -479,14 +555,18 @@ export default function IndustriesPage() {
               </div>
               <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
                 {[
-                  { label: "Patient Appointment Booking", color: "text-rose-500 bg-rose-500/10" },
-                  { label: "Legal Client Intake", color: "text-violet-500 bg-violet-500/10" },
-                  { label: "Property Lead Qualification", color: "text-blue-500 bg-blue-500/10" },
-                  { label: "Trade Job Dispatching", color: "text-emerald-500 bg-emerald-500/10" },
-                  { label: "Service Centre Booking", color: "text-orange-500 bg-orange-500/10" },
-                  { label: "Student Enrolment Calls", color: "text-cyan-500 bg-cyan-500/10" },
-                  { label: "Hotel Reservation Handling", color: "text-fuchsia-500 bg-fuchsia-500/10" },
-                  { label: "Candidate Screening Calls", color: "text-yellow-600 bg-yellow-500/10" },
+                  { label: "Appointment Scheduling", color: "text-rose-500 bg-rose-500/10" },
+                  { label: "Lead Qualification", color: "text-violet-500 bg-violet-500/10" },
+                  { label: "Customer Inquiry Handling", color: "text-blue-500 bg-blue-500/10" },
+                  { label: "Service Dispatch Coordination", color: "text-emerald-500 bg-emerald-500/10" },
+                  { label: "Booking Management", color: "text-orange-500 bg-orange-500/10" },
+                  { label: "Consultation Scheduling", color: "text-cyan-500 bg-cyan-500/10" },
+                  { label: "Candidate Screening", color: "text-fuchsia-500 bg-fuchsia-500/10" },
+                  { label: "Follow-Up Calls", color: "text-yellow-600 bg-yellow-500/10" },
+                    { label: "After-Hours Call Handling", color: "text-yellow-600 bg-yellow-500/10" },
+                      { label: "Internal Call Routing", color: "text-yellow-600 bg-yellow-500/10" },
+                        { label: "FAQ Automation", color: "text-yellow-600 bg-yellow-500/10" },
+                          { label: "Customer Status Updates", color: "text-yellow-600 bg-yellow-500/10" },
                 ].map((item, idx) => (
                   <div
                     key={idx}
@@ -503,7 +583,7 @@ export default function IndustriesPage() {
           </section>
 
           {/* Industries cross-linking */}
-          <section className="py-32 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+          {/* <section className="py-32 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "40px 40px" }} />
             <div className="mx-auto max-w-7xl relative z-10">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
@@ -541,10 +621,10 @@ export default function IndustriesPage() {
                 ))}
               </div>
             </div>
-          </section>
+          </section> */}
 
           {/* Comparison Section */}
-          <section className="py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          {/* <section className="py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="text-center mb-4">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-sm font-medium mb-4">
                 Comparison
@@ -558,7 +638,7 @@ export default function IndustriesPage() {
               <p className="mt-4 text-muted-foreground">See how modern AI compares to standard telephony and staffing models.</p>
             </div>
             <ComparisonTable />
-          </section>
+          </section> */}
 
           {/* FAQ Section */}
           <FAQSection />
