@@ -1,6 +1,7 @@
 import PublicHeader from '@/components/layout/public-header';
 import { useEffect } from 'react';
 import { Calendar, Clock, TrendingUp, Phone, Users, Zap } from 'lucide-react';
+import PublicFooter from '@/components/layout/public-footer';
 
 export default function VoiceAICallManagementBlog() {
   useEffect(() => {
@@ -519,6 +520,7 @@ export default function VoiceAICallManagementBlog() {
 
           </article>
         </div>
+        <PublicFooter/>
       </main>
     </>
   );
