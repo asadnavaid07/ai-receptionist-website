@@ -16,6 +16,7 @@ import {
   Activity
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -331,6 +332,7 @@ export default function AIPhoneAgentForHealthcare() {
             </a>
           </div>
         </section>
+        <PublicFooter/>
       </div>
     </>
   );

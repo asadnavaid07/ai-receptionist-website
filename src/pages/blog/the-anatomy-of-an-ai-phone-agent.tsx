@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Brain, Mic, Phone, Shield, Zap, Cpu, Database, Globe, Clock, Users, Volume2, MessageSquare, Settings, Bot, UserCheck } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 export default function TheAnatomyOfAIPhoneAgent() {
   return (
@@ -806,6 +807,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
             </motion.div>
           </div>
         </section>
+        <PublicFooter/>
       </div>
     </>
   );

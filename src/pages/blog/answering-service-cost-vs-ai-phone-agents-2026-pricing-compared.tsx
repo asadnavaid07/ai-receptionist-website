@@ -1,3 +1,4 @@
+import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from 'wouter';
 const BlogPost = () => {
@@ -349,6 +350,7 @@ const BlogPost = () => {
         <h3>6. Is voice AI safe for regulated industries like healthcare and finance?</h3>
         <p>Yes, leading providers offer HIPAA-compliant, GDPR-ready, and SOC 2-certified voice AI systems built specifically for healthcare, financial, and legal use cases.</p>
       </article>
+      <PublicFooter/>
     </>
   );
 };

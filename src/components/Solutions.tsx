@@ -30,6 +30,7 @@ import {
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
+import PublicFooter from "./layout/public-footer";
 
 /* ─── Inline SolutionCard ─── */
 interface SolutionCardProps {
@@ -588,7 +589,7 @@ export default function IndustriesPage() {
         </main>
 
         {/* Footer */}
-        <footer className="py-16 border-t border-border/50 mt-4">
+        {/* <footer className="py-16 border-t border-border/50 mt-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-4 gap-8 mb-12">
               <div>
@@ -637,7 +638,8 @@ export default function IndustriesPage() {
               <p className="text-sm text-muted-foreground">© 2026 Callacy AI. All rights reserved.</p>
             </div>
           </div>
-        </footer>
+        </footer> */}
+        <PublicFooter/>
       </div>
     </>
   );

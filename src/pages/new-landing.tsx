@@ -26,6 +26,7 @@ import {
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -704,8 +705,7 @@ export default function NewLanding() {
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
-                Stop Missing Valuable Calls
-              </h1>
+Stop Missing Valuable Calls    </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
                 Every missed call is a missed opportunity. Our AI receptionist ensures you never lose a patient to poor phone service again.
               </p>
@@ -740,7 +740,7 @@ export default function NewLanding() {
             </motion.div>
           </div>
         </section>
-
+          <PublicFooter/>
         {/* CTA Section */}
        
       </div>

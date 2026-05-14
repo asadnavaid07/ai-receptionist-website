@@ -81,14 +81,14 @@ export default function PublicHeader() {
         { name: "Security", href: "/services/security-agent", icon: Shield },
       ],
     },
+    { name: "About Us", href: "/about" },
     {
       name: "Pricing",
-      href: location === "/" ? "#pricing" : "/pricing",
-      isAnchor: true,
+      href:"/pricing",
+    
     },
     { name: "Docs", href: "/docs" },
     { name: "Blog", href: "/blog" },
-    { name: "Book Demo", href: "/Book-Demo" },
   ];
 
   const handleAnchorClick = (href: string) => {

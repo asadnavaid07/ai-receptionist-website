@@ -1,3 +1,4 @@
+import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from "wouter";
 const BlogPost = () => {
@@ -407,6 +408,7 @@ const BlogPost = () => {
         
         <p>Any business handling more than a few dozen calls per day usually benefits. Smaller teams get the most value from compliance protection and script improvement. Larger teams gain from trend analysis and coaching at scale. Reseller and white-label businesses benefit from being able to monitor across multiple client accounts efficiently with a single dashboard.</p>
       </article>
+      <PublicFooter/>
     </>
   );
 };

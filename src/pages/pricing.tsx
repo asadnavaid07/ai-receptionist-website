@@ -20,8 +20,28 @@ import {
   Sparkles,
   ArrowRight,
   HelpCircle,
+  Clock,
+  Shield,
+  TrendingUp,
+  Users,
+  Globe,
+  Gift,
+  Calendar,
+  MessageSquare,
+  Webhook,
+  GitBranch,
+  Plug,
+  Star,
+  Landmark,
+  CheckCircle2,
+  Headphones,
+  BellRing,
+  Ticket,
+  Brain,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -37,123 +57,104 @@ const staggerContainer = {
   },
 };
 
-interface PricingTier {
-  name: string;
-  price: string;
-  period: string;
-  description: string;
-  features: string[];
-  highlighted?: boolean;
-  cta: string;
-  icon: any;
-  gradient: string;
-}
+const benefits = [
+  {
+    icon: Clock,
+    title: "24/7 Availability",
+    description: "Never miss a call again. Your AI agent answers every call, day or night, weekends and holidays included.",
+    color: "from-blue-500 to-cyan-500",
+  },
+  {
+    icon: TrendingUp,
+    title: "Scale Instantly",
+    description: "Handle 1 call or 1,000 calls simultaneously. No hiring, no training, no overhead.",
+    color: "from-green-500 to-emerald-500",
+  },
+  {
+    icon: Shield,
+    title: "Enterprise Security",
+    description: "AES-256 encryption, HIPAA compliance options, and full data control. Your data stays yours.",
+    color: "from-purple-500 to-violet-500",
+  },
+  {
+    icon: Globe,
+    title: "Global Reach",
+    description: "Support callers in multiple languages and regions. One platform, worldwide coverage.",
+    color: "from-orange-500 to-red-500",
+  },
+];
 
-const pricingTiers: PricingTier[] = [
+const useCases = [
   {
-    name: "Pay As You Go",
-    price: "$0.25",
-    period: "/min",
-    description: "No monthly commitment. Pay only for what you use.",
-    icon: Zap,
-    gradient: "from-blue-500 to-cyan-500",
-    cta: "Get Started",
-    features: [
-      "No included minutes — pay per use",
-      "3 AI agents",
-      "2 concurrent calls",
-      "$0.25 per minute",
-      "1 free phone number included",
-      "Basic analytics dashboard",
-      "Standard voice quality",
-      "Email support",
-      "API access",
-      "Call recordings",
-      "Quote Automation",
-      "Invoice Automation",
-      "Appointment Booking",
-    ],
-  },
-  {
-    name: "Starter",
-    price: "$89",
-    period: "/month",
-    description: "Perfect for small businesses getting started with AI voice agents.",
     icon: Phone,
-    gradient: "from-red-500 to-rose-600",
-    cta: "Start Free Trial",
-    features: [
-      "500 minutes per month",
-      "3 AI agents",
-      "2 concurrent calls",
-      "1 free phone number included",
-      "2 NL Workflow Automations/month",
-      "Basic analytics dashboard",
-      "Standard voice quality",
-      "Email support",
-      "API access",
-      "Call recordings",
-      "Quote Automation",
-      "Invoice Automation",
-      "Appointment Booking",
-    ],
+    title: "Missed Call Recovery",
+    description: "Automatically call back missed leads within minutes, increasing conversion rates by up to 40%.",
   },
   {
-    name: "Professional",
-    price: "$249",
-    period: "/month",
-    description: "For growing businesses that need more power and flexibility.",
-    icon: Sparkles,
-    gradient: "from-rose-500 to-pink-500",
-    highlighted: true,
-    cta: "Start Free Trial",
-    features: [
-      "1,800 minutes per month",
-      "10 AI agents",
-      "5 concurrent calls",
-      "1 free phone number included",
-      "5 NL Workflow Automations/month",
-      "Advanced analytics & reporting",
-      "HD voice quality",
-      "Priority email & chat support",
-      "Full API access",
-      "Call recordings & transcripts",
-      "Custom agent personalities",
-      "Webhook integrations",
-      "CRM integrations",
-      "Quote Automation",
-      "Invoice Automation",
-      "Appointment Booking",
-    ],
+    icon: Calendar,
+    title: "Appointment Booking",
+    description: "Book, reschedule, and cancel appointments during live calls with real-time calendar sync.",
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "Tailored solutions for large organizations with complex needs.",
-    icon: Building2,
-    gradient: "from-orange-500 to-red-500",
-    cta: "Contact Sales",
-    features: [
-      "Unlimited minutes",
-      "Unlimited AI agents",
-      "Unlimited concurrent calls",
-      "1 free phone number included",
-      "Unlimited NL Workflow Automations",
-      "Enterprise analytics suite",
-      "Ultra HD voice quality",
-      "Dedicated account manager",
-      "24/7 phone support",
-      "White-label solution",
-      "Custom integrations",
-      "SLA guarantees",
-      "On-premise deployment option",
-      "Advanced security features",
-      "Custom training & onboarding",
-      "Quote Automation",
-      "Invoice Automation",
-      "Appointment Booking",
-    ],
+    icon: MessageSquare,
+    title: "Lead Qualification",
+    description: "Qualify leads using natural conversation, then route hot prospects to your sales team instantly.",
+  },
+  {
+    icon: Headphones,
+    title: "Customer Support",
+    description: "Handle common inquiries, troubleshoot issues, and escalate complex cases to humans seamlessly.",
+  },
+];
+
+const pricingFaqs = [
+  {
+    question: "How does the free trial work?",
+    answer: "Every new account gets 1 month free, capped at 90 minutes. No credit card required. You'll get full access to all features. After the trial, choose a plan that fits your needs or continue on Pay As You Go."
+  },
+  {
+    question: "What counts as a minute?",
+    answer: "Minutes are counted based on actual call duration for both inbound and outbound calls. Calls are rounded up to the nearest minute. Unused monthly minutes don't roll over, but Pay As You Go lets you pay only for what you use."
+  },
+  {
+    question: "Can I change plans at any time?",
+    answer: "Yes! Upgrade or downgrade anytime. Upgrades take effect immediately with prorated billing. Downgrades take effect at your next billing cycle. No lock-in contracts."
+  },
+  {
+    question: "What happens if I exceed my minutes?",
+    answer: "If you exceed your monthly minutes, calls continue working with overage fees: Starter at $0.12/min, Professional at $0.10/min. We notify you at 80% and 100% of your limit. Pay As You Go has no overage—you pay per minute."
+  },
+  {
+    question: "Do you offer annual billing?",
+    answer: "Yes! Annual billing saves you 17% (equivalent to 2 months free). Pay upfront for the year and lock in your rate. Contact sales for annual enterprise plans."
+  },
+  {
+    question: "What integrations are included?",
+    answer: "Professional and Enterprise plans include CRM integrations (Salesforce, HubSpot, Zoho), calendar sync (Google, Outlook), and webhook support for custom workflows. Enterprise supports custom integrations."
+  },
+  {
+    question: "Is there a setup fee?",
+    answer: "No setup fees for Pay As You Go, Starter, and Professional plans. Enterprise plans may have a one-time setup fee depending on customization, often waived with annual contracts."
+  },
+  {
+    question: "What kind of support is included?",
+    answer: "Pay As You Go and Starter include email support. Professional includes priority email and chat support. Enterprise includes a dedicated account manager and 24/7 phone support with guaranteed response times."
+  },
+  {
+    question: "Can I keep my existing phone number?",
+    answer: "Yes! Port your existing number to Callacy or get a new local or toll-free number included with every plan. The process takes 1-2 weeks for porting."
+  },
+  {
+    question: "How natural does the AI voice sound?",
+    answer: "Most callers don't realize they're speaking to AI for the first minute or two, and many never do. Our voice engine uses state-of-the-art TTS with natural intonation, pauses, and emotional range."
+  },
+  {
+    question: "What is NL Workflow Automation?",
+    answer: "Natural Language Workflow Automation lets you describe business processes in plain English—like 'Call all leads from last week every Monday at 9 AM'—and Callacy compiles it into a live, executable workflow. No coding required."
+  },
+  {
+    question: "Do you offer white-label for agencies?",
+    answer: "Yes! Enterprise plans include full white-label capabilities. Rebrand the platform with your logo, manage multiple client accounts from one dashboard, set custom pricing, and resell under your brand."
   },
 ];
 
@@ -181,41 +182,6 @@ const comparisonFeatures = [
   { name: "On-Premise Option", payg: false, starter: false, professional: false, enterprise: true },
 ];
 
-const pricingFaqs = [
-  {
-    question: "How does the free trial work?",
-    answer: "Start with a 14-day free trial on any plan. No credit card required. You'll get full access to all features of your chosen plan. At the end of the trial, you can subscribe to continue or downgrade to a lower tier."
-  },
-  {
-    question: "What counts as a minute?",
-    answer: "Minutes are counted based on actual call duration. Both inbound and outbound calls count towards your monthly limit. Calls are rounded up to the nearest minute. Unused minutes do not roll over to the next month."
-  },
-  {
-    question: "Can I change plans at any time?",
-    answer: "Yes! You can upgrade or downgrade your plan at any time. When upgrading, the new plan takes effect immediately and you'll be charged a prorated amount. When downgrading, the change takes effect at the start of your next billing cycle."
-  },
-  {
-    question: "What happens if I exceed my minutes?",
-    answer: "If you exceed your monthly minutes, calls will continue to work but you'll be charged overage fees. Starter: $0.12/min, Professional: $0.10/min. We'll notify you at 80% and 100% of your limit. Pay As You Go and Enterprise customers have no overage fees — PAYG is billed per minute and Enterprise has unlimited minutes."
-  },
-  {
-    question: "Do you offer annual billing?",
-    answer: "Yes! Annual billing gives you 1 month free (8% discount). Pay upfront for the year and save significantly. Contact our sales team for annual billing options."
-  },
-  {
-    question: "What integrations are included?",
-    answer: "Professional and Enterprise plans include integrations with popular CRMs (Salesforce, HubSpot, Zoho), calendars (Google, Outlook), and webhook support for custom integrations. Enterprise plans can request custom integrations."
-  },
-  {
-    question: "Is there a setup fee?",
-    answer: "No setup fees for Pay As You Go, Starter, and Professional plans. Enterprise plans may have a one-time setup fee depending on customization requirements, but this is waived with annual contracts."
-  },
-  {
-    question: "What kind of support is included?",
-    answer: "Pay As You Go and Starter include email support (48-hour response). Professional includes priority email and chat support (4-hour response). Enterprise includes a dedicated account manager and 24/7 phone support with guaranteed response times."
-  },
-];
-
 function FeatureCell({ value }: { value: boolean | string }) {
   if (typeof value === "boolean") {
     return value ? (
@@ -224,7 +190,7 @@ function FeatureCell({ value }: { value: boolean | string }) {
       <X className="h-5 w-5 text-gray-600 mx-auto" />
     );
   }
-  return <span className="text-gray-300">{value}</span>;
+  return <span className="text-foreground">{value}</span>;
 }
 
 function getCountryFromUrl(): CountryPricingConfig {
@@ -234,7 +200,6 @@ function getCountryFromUrl(): CountryPricingConfig {
 }
 
 export default function PricingPage() {
-  const [billingPeriod, setBillingPeriod] = useState<"monthly" | "annual">("monthly");
   const [countryConfig, setCountryConfig] = useState<CountryPricingConfig>(() => getCountryFromUrl());
 
   useEffect(() => {
@@ -247,51 +212,12 @@ export default function PricingPage() {
     canonical: "https://callacy.com/pricing",
   });
 
-  const tiers = pricingTiers.map(tier => {
-    if (tier.name === "Pay As You Go") {
-      return { ...tier, price: countryConfig.payg.price, period: countryConfig.payg.period };
-    }
-    if (tier.name === "Starter") {
-      return { ...tier, price: countryConfig.starter.price, period: countryConfig.starter.period };
-    }
-    if (tier.name === "Professional") {
-      return { ...tier, price: countryConfig.professional.price, period: countryConfig.professional.period };
-    }
-    return tier;
-  });
+  const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glassmorphism border-b border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-2" data-testid="link-home">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-rose-600 flex items-center justify-center">
-                <Phone className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-primary to-rose-500 bg-clip-text text-transparent">
-                Callacy AI
-              </span>
-            </Link>
-            <div className="hidden md:flex items-center gap-8">
-              <Link href="/#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-features">Features</Link>
-              <Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-docs">API Docs</Link>
-              <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-about">About</Link>
-            </div>
-            <div className="flex items-center gap-4">
-              <a href="https://app.callacy.com/login" target="_blank" rel="noopener noreferrer">
-                <Button variant="ghost" data-testid="button-login">Log In</Button>
-              </a>
-              <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                <Button className="bg-gradient-to-r from-primary to-rose-600 hover:opacity-90" data-testid="button-signup">
-                  Start Free Trial
-                </Button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <PublicHeader/>
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 relative overflow-hidden">
@@ -307,146 +233,125 @@ export default function PricingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
+            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
+              <Gift className="w-4 h-4" />
+              Every new account gets 1 month free
+            </motion.div>
             <h1 className="text-4xl sm:text-5xl font-bold mb-6" data-testid="pricing-title">
-              Simple, Transparent{" "}
-              <span className="bg-gradient-to-r from-primary via-rose-500 to-pink-500 bg-clip-text text-transparent">
-                Pricing
+              Honest Pricing{" "}
+              <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
+                No Per-Minute Surprises
               </span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-4">
-              Your first month is free — no credit card required. Scale as you grow.
+              Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).
             </p>
-            <div className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 text-green-500 text-sm font-medium px-4 py-1.5 rounded-full mb-8">
-              <Check className="w-3.5 h-3.5 shrink-0" />
+            <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary mb-8">
+              <Check className="w-4 h-4 text-green-500" />
               Every new account gets 1 month free
-              <span className="text-xs font-normal opacity-60">· capped at 90 min</span>
-            </div>
-
-            {/* Billing Toggle */}
-            <div className="inline-flex items-center gap-4 bg-card/50 border border-border rounded-full p-1 mb-12">
-              <button
-                onClick={() => setBillingPeriod("monthly")}
-                className={cn(
-                  "px-6 py-2 rounded-full text-sm font-medium transition-all",
-                  billingPeriod === "monthly"
-                    ? "bg-primary text-white"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                data-testid="button-monthly"
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setBillingPeriod("annual")}
-                className={cn(
-                  "px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2",
-                  billingPeriod === "annual"
-                    ? "bg-primary text-white"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                data-testid="button-annual"
-              >
-                Annual
-                <span className="text-xs bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">
-                  Save 17%
-                </span>
-              </button>
+              <span className="text-xs font-normal text-primary/60">· capped at 90 min</span>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Pricing Cards */}
-      <section className="pb-24 -mt-8">
+      {/* Benefits Section */}
+     
+
+      {/* Use Cases Section */}
+     
+
+      {/* Pricing Cards Section - From Landing Page */}
+      <section id="pricing" aria-label="Callacy AI Pricing Plans" className="py-1 bg-card/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+         
+
+          {countryConfig && (
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <span className="text-sm text-muted-foreground">
+                Prices shown in <span className="font-semibold text-foreground">{countryConfig.currency}</span> · {countryConfig.taxNote}
+              </span>
+              <span className="text-xs bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full font-medium">
+                {countryConfig.countryName}
+              </span>
+            </div>
+          )}
+
           <motion.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
           >
-            {countryConfig.country !== "us" && (
-              <div className="col-span-full flex items-center justify-center gap-2 mb-4">
-                <span className="text-sm text-muted-foreground">
-                  Prices shown in <span className="font-semibold text-foreground">{countryConfig.currency}</span> · {countryConfig.taxNote}
-                </span>
-                <span className="text-xs bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full font-medium">
-                  {countryConfig.countryName}
-                </span>
-              </div>
-            )}
-            {tiers.map((tier, index) => (
-              <motion.div key={tier.name} variants={fadeInUp}>
-                <Card 
-                  className={cn(
-                    "h-full relative overflow-hidden transition-all duration-300",
-                    tier.highlighted 
-                      ? "bg-gradient-to-b from-primary/10 to-card border-primary/50 scale-105 shadow-xl shadow-primary/20" 
-                      : "bg-card/50 border-border/50 hover:border-primary/30"
-                  )}
-                  data-testid={`card-pricing-${tier.name.toLowerCase()}`}
-                >
-                  {tier.highlighted && (
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-rose-500 to-pink-500" />
-                  )}
-                  <CardHeader className="pb-4">
-                    <div className={cn(
-                      "w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center mb-4",
-                      tier.gradient
-                    )}>
-                      <tier.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <CardTitle className="text-2xl">{tier.name}</CardTitle>
-                    <div className="flex items-baseline gap-1 mt-2">
-                      <span className="text-4xl font-bold">
-                        {tier.price === "Custom" ? tier.price : (
-                          billingPeriod === "annual" && tier.name === "Starter"
-                            ? countryConfig.starter.annualMonthly
-                            : billingPeriod === "annual" && tier.name === "Professional"
-                            ? countryConfig.professional.annualMonthly
-                            : tier.price
-                        )}
+            {[
+              {
+                name: "Pay As You Go",
+                price: pricing.payg.price,
+                period: pricing.payg.period,
+                description: "For occasional use, no commitment.",
+                features: [`1 month free`, `Pay ${pricing.payg.overageLabel} after trial`, "3 AI agents", "2 concurrent calls", "1 free phone number", "Basic analytics", "Email support", "Quote, Invoice & Appointment Automation"],
+                popular: false,
+              },
+              {
+                name: "Starter",
+                price: pricing.starter.price,
+                period: pricing.starter.period,
+                description: "For small businesses that miss too many calls.",
+                features: ["500 minutes/month", "3 AI agents", "2 concurrent calls", "1 free phone number", "2 NL Workflow Automations/month", "Basic analytics", "Email support", `${pricing.starter.overageRate} overage`, "Quote, Invoice & Appointment Automation"],
+                popular: false,
+              },
+              {
+                name: "Professional",
+                price: pricing.professional.price,
+                period: pricing.professional.period,
+                description: "For growing teams handling real call volume.",
+                features: ["1,800 minutes/month", "10 AI agents", "5 concurrent calls", "1 free phone number", "5 NL Workflow Automations/month", "Advanced analytics", "Priority support", "CRM integrations", `${pricing.professional.overageRate} overage`, "Quote, Invoice & Appointment Automation"],
+                popular: true,
+              },
+              {
+                name: "Enterprise",
+                price: "Custom",
+                period: "",
+                description: "For organizations that need everything, unlimited.",
+                features: ["Unlimited minutes", "Unlimited agents", "Unlimited concurrent calls", "1 free phone number", "Unlimited NL Workflow Automations", "White-label option", "Dedicated support", "SLA guarantee", "Quote, Invoice & Appointment Automation"],
+                popular: false,
+              },
+            ].map((plan, index) => (
+              <motion.div key={index} variants={fadeInUp}>
+                <Card className={`h-full relative ${plan.popular ? "border-primary bg-primary/5" : "bg-card/50 border-border/50"}`}>
+                  {plan.popular && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                      <span className="bg-gradient-to-r from-red-700 to-red-800 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                        Most Popular
                       </span>
-                      {tier.period && (
-                        <span className="text-muted-foreground">{tier.period}</span>
-                      )}
                     </div>
-                    {billingPeriod === "annual" && tier.name === "Starter" && (
-                      <p className="text-sm text-green-400 mt-1">
-                        Billed {countryConfig.starter.annualTotal}/year
-                      </p>
-                    )}
-                    {billingPeriod === "annual" && tier.name === "Professional" && (
-                      <p className="text-sm text-green-400 mt-1">
-                        Billed {countryConfig.professional.annualTotal}/year
-                      </p>
-                    )}
-                    <CardDescription className="mt-3">{tier.description}</CardDescription>
+                  )}
+                  <CardHeader className="text-center pb-4">
+                    <CardTitle className="text-xl">{plan.name}</CardTitle>
+                    <CardDescription>{plan.description}</CardDescription>
+                    <div className="mt-4">
+                      <span className="text-4xl font-bold">{plan.price}</span>
+                      <span className="text-muted-foreground">{plan.period}</span>
+                    </div>
                   </CardHeader>
                   <CardContent>
-                    <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                      <Button 
-                        className={cn(
-                          "w-full mb-6",
-                          tier.highlighted 
-                            ? "bg-gradient-to-r from-primary to-rose-600 hover:opacity-90" 
-                            : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                        )}
-                        data-testid={`button-cta-${tier.name.toLowerCase()}`}
-                      >
-                        {tier.cta}
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </Button>
-                    </a>
-                    <ul className="space-y-3">
-                      {tier.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-start gap-3">
-                          <Check className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
-                          <span className="text-sm text-muted-foreground">{feature}</span>
+                    <ul className="space-y-3 mb-6">
+                      {plan.features.map((feature, i) => (
+                        <li key={i} className="flex items-center gap-2">
+                          <Check className="w-4 h-4 text-primary" />
+                          <span className="text-sm">{feature}</span>
                         </li>
                       ))}
                     </ul>
+                    <Button
+                      className={`w-full ${plan.popular ? "bg-gradient-to-r from-red-700 to-red-800 hover:opacity-90" : ""}`}
+                      variant={plan.popular ? "default" : "outline"}
+                      data-testid={`button-pricing-${plan.name.toLowerCase()}`}
+                      onClick={() => { window.location.href = "https://app.callacy.com/signup"; }}
+                    >
+                      Get Started
+                    </Button>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -607,26 +512,7 @@ export default function PricingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-rose-600 flex items-center justify-center">
-                <Phone className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-bold">Callacy AI</span>
-            </div>
-            <div className="flex items-center gap-6 text-sm text-muted-foreground">
-              <Link href="/docs" className="hover:text-foreground transition-colors">API Docs</Link>
-              <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
-              <a href="mailto:support@callacy.ai" className="hover:text-foreground transition-colors">Contact</a>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              © 2026 Callacy AI. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter/>
     </div>
   );
 }

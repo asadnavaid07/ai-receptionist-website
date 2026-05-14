@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock, Users, TrendingUp, Shield, Phone, CheckCircle, AlertTriangle, Brain, Zap } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -307,6 +308,7 @@ export default function StopOutboundCallsSpamBlog() {
             </p>
           </motion.div>
         </motion.div>
+        <PublicFooter/>
       </main>
     </div>
   );

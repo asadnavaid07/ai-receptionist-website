@@ -30,6 +30,7 @@ import {
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
+import PublicFooter from "./layout/public-footer";
 
 /* ─── Inline SolutionCard ─── */
 interface SolutionCardProps {
@@ -589,56 +590,7 @@ export default function IndustriesPage() {
         </main>
 
         {/* Footer */}
-        <footer className="py-16 border-t border-border/50 mt-4">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-4 gap-8 mb-12">
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <img src="/logo.png" alt="Callacy AI" className="w-9 h-9 rounded-xl object-cover" />
-                  <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Callacy AI</span>
-                </div>
-                <p className="text-sm text-muted-foreground mb-4">AI-powered voice agents that transform your business communications.</p>
-                <div className="flex gap-4">
-                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors"><FaTwitter className="w-5 h-5" /></a>
-                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors"><FaLinkedin className="w-5 h-5" /></a>
-                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors"><FaGithub className="w-5 h-5" /></a>
-                </div>
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground mb-4">Product</h4>
-                <ul className="space-y-2">
-                  <li><Link href="/voice-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Voice Workflow Automation</Link></li>
-                  <li><Link href="/missed-call-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Missed Call Automation</Link></li>
-                  <li><Link href="/white-label-ai-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors">White Label AI Calling</Link></li>
-                  <li><Link href="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</Link></li>
-                  <li><Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">API Docs</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground mb-4">Company</h4>
-                <ul className="space-y-2">
-                  <li><Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">About</Link></li>
-                  <li><Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</Link></li>
-                  <li><Link href="/careers" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Careers</Link></li>
-                  <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground mb-4">Legal</h4>
-                <ul className="space-y-2">
-                  <li><Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</Link></li>
-                  <li><Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Terms of Service</Link></li>
-                  <li><Link href="/security" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Security</Link></li>
-                  <li><Link href="/gdpr" className="text-sm text-muted-foreground hover:text-foreground transition-colors">GDPR</Link></li>
-                  <li><Link href="/cookies" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Cookie Policy</Link></li>
-                </ul>
-              </div>
-            </div>
-            <div className="border-t border-border/50 pt-8 text-center">
-              <p className="text-sm text-muted-foreground">© 2026 Callacy AI. All rights reserved.</p>
-            </div>
-          </div>
-        </footer>
+        <PublicFooter/>
       </div>
     </>
   );

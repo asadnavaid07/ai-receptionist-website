@@ -18,6 +18,7 @@ import {
   BarChart3
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -92,9 +93,8 @@ export default function AIReceptionist() {
                 </span>{" "}
                 for Modern Businesses
               </h1>
-              
-      
             </motion.div>
+
             <div className="my-8">
               <img 
                 src="/BlogPictures/What-Is-an-AI-Receptionist.png" 
@@ -102,6 +102,7 @@ export default function AIReceptionist() {
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
             </div>
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -109,60 +110,61 @@ export default function AIReceptionist() {
               className="prose prose-lg max-w-none dark:prose-invert"
             >
               <h2>Introduction</h2>
-               <p className="text-lg  leading-relaxed">
-                A customer calls your business.  
-              </p> <p className="text-lg  ">
-              No one picks up.</p>
-
-               <p className="text-lg  leading-relaxed"> They wait a few seconds…</p>
-                <p className="text-lg   leading-relaxed">then hang up and call your competitor.</p>
-                 <p className="text-lg  leading-relaxed"> That's it — you just lost a potential sale, maybe even a long-term customer, without even knowing it happened.</p>
-              <p>This isn't rare. It happens every single day across small businesses, agencies, clinics, and service companies. Missed calls, delayed responses, or overwhelmed staff quietly cost businesses thousands in lost opportunities.</p>
-              <p>Now here's the shift: instead of hiring more staff or stretching your team thin, many businesses are turning to a smarter solution — an <strong>AI receptionist</strong>.</p>
-              <p>But what exactly is it? And why are so many companies starting to rely on it? Let's break it down in the simplest way possible.</p>
+              <p className="text-lg leading-relaxed">
+                A customer calls your business.
+              </p>
+              <p className="text-lg">No one picks up.</p>
+              <p className="text-lg leading-relaxed">They wait a few seconds then hang up and call your competitor.</p>
+              <p className="text-lg leading-relaxed">That’s it — you just lost a potential sale, maybe even a long-term customer, without even knowing it happened.</p>
+              <p>This isn’t rare. It happens every single day across small businesses, agencies, clinics, and service companies. Missed calls, delayed responses, or overwhelmed staff quietly cost businesses thousands in lost opportunities.</p>
+              <p>Now here’s the shift: instead of hiring more staff or stretching your team thin, many businesses are turning to a smarter solution — an <strong>AI receptionist</strong>.</p>
+              <p>But what exactly is it? And why are so many companies starting to rely on it? Let’s break it down in the simplest way possible.</p>
 
               <h2>What Is an AI Receptionist?</h2>
-              <img src="/BlogPictures/What-Is-an-AI-Receptionist-2.jpg" alt="What Is an AI Receptionist?" className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"/>
-              <p>Imagine a smart virtual assistant that handles your business calls, interacts with customers, and manages routine tasks—just like a human receptionist, but with superpowers. That's an AI receptionist.</p>
-              <p>This isn't just an answering machine. It's an intelligent system powered by artificial intelligence, capable of understanding and responding to natural language. It can hold conversations, answer questions, and even perform actions based on what your callers need.</p>
-              <p>The key difference? An AI receptionist works tirelessly, 24/7, without breaks, sick days, or getting overwhelmed. It ensures every call is answered instantly, no matter the volume, and can handle multiple conversations simultaneously without missing a beat.</p>
-              <p><strong>Instead of calls going unanswered or pilling up, an AI receptionist can:</strong></p>
+              <img 
+                src="/BlogPictures/What-Is-an-AI-Receptionist-2.jpg" 
+                alt="What Is an AI Receptionist?" 
+                className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
+              />
+              <p>An AI receptionist is a smart virtual assistant that answers your business calls, talks to customers, and handles basic tasks just like a human receptionist would.</p>
+              <p>The difference? It works 24/7, never gets tired, and responds instantly.</p>
+              <p>Instead of calls going unanswered or piling up, an AI receptionist can:</p>
               <ul>
                 <li>Answer incoming calls</li>
-                <li>Book appointments</li>
+                <li><Link href="/blog/appointment-scheduling-ai" className="text-primary hover:underline">Book appointments</Link></li>
                 <li>Respond to common questions</li>
                 <li>Take messages</li>
-                <li>Route calls to the right person</li>
+                <li><Link href="/blog/ai-call-routing" className="text-primary hover:underline">Route calls to the right person</Link></li>
               </ul>
-              <p>And it does all of this in real-time, often sounding natural enough that customers don't even realize they're talking to AI.</p>
+              <p>And it does all of this in real-time, often sounding natural enough that customers don’t even realize they’re talking to AI.</p>
 
               <h2>The Hidden Cost of Missed Calls</h2>
-              <p>Here's a truth most business owners don't want to face: missed calls are silently killing your revenue. And you probably don't even know how much you're losing.</p>
-              <p>Think about it. Every unanswered call isn't just one missed opportunity—it's a ripple effect of losses:</p>
+              <p>Most businesses underestimate how much they lose from missed call automation.</p>
+              <p>It’s not just one missed opportunity — it adds up quickly:</p>
               <ul>
-                <li>A potential customer couldn't reach you</li>
-                <li>An urgent inquiry didn't get answered</li>
+                <li>A potential customer couldn’t reach you</li>
+                <li>An urgent inquiry went unanswered</li>
                 <li>A booking was never made</li>
-                <li>A lead chose a competitor </li>
+                <li>A lead chose a competitor instead</li>
               </ul>
               <p>Today’s customers expect fast, instant responses. If they don’t get it from you, they’ll get it somewhere else.</p>
               <p>And here’s the real problem: you usually don’t even know how many opportunities you’ve lost.</p>
+              <p>That’s where an AI receptionist changes the game by making sure no call goes unanswered.</p>
 
-              <h2>How an AI Receptionist Works?</h2>
+              <h2>How an AI Receptionist Works</h2>
               <p>Let’s keep this simple.</p>
+              <p>Here’s what happens when someone calls your business:</p>
               <ol>
-                <li>The call comes in.</li>
-                <li>The  answers 
-<strong>AI receptionist</strong> immediately.</li>
+                <li>The call comes in</li>
+                <li>The AI receptionist answers immediately.</li>
                 <li>It understands what the caller is saying.</li>
-                <li>It responds naturally (like a human conversation).
-</li>
-                <li>It takes action — booking, answering, or routing</li>
+                <li>It responds naturally (like a human conversation)</li>
+                <li>It takes action — booking, answering or routing.</li>
               </ol>
               <p>For example:</p>
               <ul>
                 <li>A customer wants to book an appointment → it schedules it.</li>
-                <li>Someone asks about your services → it gives instant answers</li>
+                <li>Someone asks about your services → it gives instant answers.</li>
                 <li>A serious inquiry → it forwards the call to your team.</li>
               </ul>
               <p>All of this happens in seconds, without delays or confusion.</p>
@@ -175,14 +177,13 @@ export default function AIReceptionist() {
               <p>No waiting, no missed calls, no voicemail frustration.</p>
               
               <h3>2. Book Appointments Automatically</h3>
-              <p>Business hours, pricing, services — all answered instantly.</p>
+              <p>Customers can schedule without needing a human to step in.</p>
               
               <h3>3. Handle Frequently Asked Questions</h3>
-              <p>Business hours, pricing, services — all answered instantly.</p>
+              <p>Business hours, pricing, and services all answered instantly.</p>
               
               <h3>4. Capture and Qualify Leads</h3>
-              <p>Collect names, numbers, and details so your team can follow up properly.
-</p>
+              <p>Collect names, numbers, and details so your team can follow up properly.</p>
               
               <h3>5. Route Calls Smartly</h3>
               <p>Directs calls to the right person or department when needed.</p>
@@ -191,7 +192,7 @@ export default function AIReceptionist() {
               <p>Even if no one is available, nothing gets lost.</p>
 
               <h2>Why Traditional Reception Is Falling Behind</h2>
-              <p>Let's be honest—human receptionists work great, but they come with built-in limitations that become more obvious as your business grows:</p>
+              <p>Hiring a human receptionist works but it comes with limitations:</p>
               <ul>
                 <li>Fixed working hours</li>
                 <li>High salary and training costs</li>
@@ -200,12 +201,16 @@ export default function AIReceptionist() {
                 <li>Human errors and missed information</li>
               </ul>
               <p>As businesses grow, these limitations become more obvious.</p>
-<p>You either hire more staff… or you find a smarter system.</p>
+              <p>You either hire more staff or you find a smarter system.</p>
 
               <h2>Why AI Receptionists Are a Game Changer</h2>
-              <img src="/BlogPictures/What-Is-an-AI-Receptionist-3.jpg" alt="AI Receptionist" className="w-full h-auto rounded-lg my-4"/>
+              <img 
+                src="/BlogPictures/What-Is-an-AI-Receptionist-3.jpg" 
+                alt="AI Receptionist" 
+                className="w-full h-auto rounded-lg my-4"
+              />
               <p>This is why businesses are switching.</p>
-              <p> An <strong>AI receptionist</strong> doesn't just replace tasks — it removes common bottlenecks completely.</p>
+              <p>An AI receptionist doesn’t just replace tasks — it removes common bottlenecks completely.</p>
               
               <div className="grid md:grid-cols-2 gap-6 my-8">
                 <div className="flex items-start gap-4 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-rose-500/5 border border-primary/10">
@@ -259,10 +264,10 @@ export default function AIReceptionist() {
                 </div>
               </div>
               
-              <p>This isn't just about convenience — it directly impacts revenue and customer experience.</p>
+              <p>This isn’t just about convenience — it directly impacts revenue and customer experience.</p>
 
               <h2>AI Receptionist vs Human Receptionist</h2>
-              <p>Let's be clear — this is not about replacing humans completely. It's about using AI where it makes sense.</p>
+              <p>Let’s be clear — this is not about replacing humans completely. It’s about using AI where it makes sense.</p>
               
               <div className="overflow-x-auto my-8">
                 <table className="w-full border-collapse">
@@ -306,10 +311,10 @@ export default function AIReceptionist() {
               <p>The best setup? Use AI for repetitive tasks and let your team focus on high-value work.</p>
 
               <h2>Real-World Use Cases</h2>
-              <p>AI receptionists are already being used across different industries:</p>
+              <p>The best AI receptionist software is already being used across different industries:</p>
               
               <h3>Local Service Businesses</h3>
-              <p>Plumbing, HVAC, cleaning — capturing every lead matters.</p>
+              <p>Plumbing, HVAC and cleaning — capturing every lead matters.</p>
               
               <h3>Healthcare Clinics</h3>
               <p>Booking appointments and answering patient queries quickly.</p>
@@ -320,37 +325,38 @@ export default function AIReceptionist() {
               <h3>Agencies & Small Teams</h3>
               <p>Managing high call volume without hiring extra staff.</p>
               
-              <p>In each case, the goal is the same: don't miss opportunities.</p>
+              <p>In each case, the goal is the same: don’t miss opportunities.</p>
 
               <h2>ROI: Is an AI Receptionist Actually Worth It?</h2>
-              <p>Let's keep this simple. If your business:</p>
+              <p>Let’s keep this simple.</p>
+              <p>If your business:</p>
               <ul>
                 <li>Misses calls</li>
                 <li>Gets frequent inquiries</li>
                 <li>Struggles with response time</li>
               </ul>
-              <p>Then yes — it's worth it.</p>
+              <p>Then yes — it’s worth it.</p>
               <p>Because:</p>
               <ul>
                 <li>More answered calls = more leads</li>
                 <li>Faster responses = higher conversion rates</li>
                 <li>Less manual work = more focus on growth</li>
               </ul>
-              <p>It's not just about saving money — it's about making more.</p>
+              <p>It’s not just about saving money — it’s about making more.</p>
 
               <h2>Common Myths About AI Receptionists</h2>
               
-              <h3>"It Sounds Robotic"</h3>
+              <h3>It Sounds Robotic</h3>
               <p>Modern AI sounds surprisingly natural and conversational.</p>
               
-              <h3>"Customers Don't Like AI"</h3>
+              <h3>Customers Don’t Like AI</h3>
               <p>Customers care more about quick and helpful responses than who (or what) is answering.</p>
               
-              <h3>"It's Too Expensive"</h3>
-              <p>Compared to hiring staff, it's often much more affordable.</p>
+              <h3>It’s Too Expensive</h3>
+              <p>Compared to hiring staff, it’s often much more affordable.</p>
 
               <h2>How to Get Started Without Overcomplicating It</h2>
-              <p>You don't need to overhaul your entire system. Start simple:</p>
+              <p>You don’t need to overhaul your entire system. Start simple:</p>
               <ol>
                 <li>Identify where you miss calls or lose leads</li>
                 <li>Choose a solution that fits your needs</li>
@@ -364,7 +370,7 @@ export default function AIReceptionist() {
               <h3>What does an AI receptionist do?</h3>
               <p>It answers calls, handles customer queries, books appointments, and routes calls automatically.</p>
               
-              <h3>Can <strong>AI receptionists</strong> replace humans?</h3>
+              <h3>Can AI receptionists replace humans?</h3>
               <p>Not entirely — they handle repetitive tasks while humans focus on complex interactions.</p>
               
               <h3>Is it expensive?</h3>
@@ -374,12 +380,12 @@ export default function AIReceptionist() {
               <p>Yes, especially if you want to capture every lead without increasing costs.</p>
               
               <h3>Does it work 24/7?</h3>
-              <p>Yes, that's one of its biggest advantages.</p>
+              <p>Yes, that’s one of its biggest advantages.</p>
 
               <h2>Conclusion</h2>
-              <p>The way businesses handle calls is changing fast. Customers don't wait anymore. They expect instant answers, quick bookings, and smooth communication — every single time they reach out. And if they don't get that from you, they'll move on without a second thought.</p>
-              <p>That's the real shift.</p>
-              <p>An <strong>AI receptionist </strong> isn't just about saving time or reducing costs. It's about capturing every opportunity, delivering a better customer experience, and building a system that works for you even when you're not available.</p>
+              <p>The way businesses handle calls is changing fast. Customers don’t wait anymore. They expect instant answers, quick bookings, and smooth communication — every single time they reach out. And if they don’t get that from you, they’ll move on without a second thought.</p>
+              <p>That’s the real shift.</p>
+              <p>An AI receptionist isn’t just about saving time or reducing costs. It’s about capturing every opportunity, delivering a better customer experience, and building a system that works for you even when you’re not available.</p>
               <p>Think about it:</p>
               <ul>
                 <li>Every call gets answered</li>
@@ -387,12 +393,13 @@ export default function AIReceptionist() {
                 <li>Every customer gets a response — instantly</li>
               </ul>
               <p>No gaps. No missed chances.</p>
-              <p>And the businesses that understand this early? They don't just keep up — they move ahead.</p>
-              <p>This isn't about replacing people. It's about removing the small, everyday inefficiencies that quietly hold your business back, so your team can focus on what actually drives growth.</p>
-              <p>Because in today's world, growth doesn't just come from working harder — it comes from building smarter systems.</p>
+              <p>And the businesses that understand this early? They don’t just keep up — they move ahead.</p>
+              <p>This isn’t about replacing people. It’s about removing the small, everyday inefficiencies that quietly hold your business back, so your team can focus on what actually drives growth.</p>
+              <p>Because in today’s world, growth doesn’t just come from working harder — it comes from building smarter systems.</p>
               <p>And an AI receptionist is one of the simplest, most powerful upgrades you can make right now.</p>
             </motion.div>
 
+            {/* CTA Section */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -430,25 +437,7 @@ export default function AIReceptionist() {
           </div>
         </main>
 
-        <footer className="relative border-t border-slate-200 dark:border-slate-800 py-12 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-gradient-to-br from-primary to-rose-600 flex items-center justify-center">
-                  <Phone className="w-3 h-3 text-white" />
-                </div>
-                <span className="text-sm font-medium text-muted-foreground">
-                  &copy; {new Date().getFullYear()} Callacy AI. All rights reserved.
-                </span>
-              </div>
-              <div className="flex items-center gap-6 text-sm text-muted-foreground">
-                <Link href="/docs" className="hover:text-foreground transition-colors">Documentation</Link>
-                <Link href="/#pricing" className="hover:text-foreground transition-colors">Pricing</Link>
-                <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
-              </div>
-            </div>
-          </div>
-        </footer>
+       <PublicFooter/>
       </div>
     </>
   );

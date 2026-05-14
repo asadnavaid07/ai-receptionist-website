@@ -20,6 +20,7 @@ import {
   HandHeart
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -276,6 +277,7 @@ export default function LiveHumanCallJumpIn() {
             </motion.div>
           </div>
         </section>
+        <PublicFooter/>
       </div>
     </>
   );

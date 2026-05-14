@@ -19,6 +19,7 @@ import {
   Cpu,
   Cloud
 } from "lucide-react";
+import PublicFooter from "@/components/layout/public-footer";
 
 export default function HowAIPhoneAgentsHandleMultipleCalls() {
   return (
@@ -70,7 +71,11 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
                 How AI Phone Agents Handle Multiple Calls at the Same Time
               </h1>
-               
+                <img 
+                src="/BlogPictures/how-ai-phone-agents-handle-multiple-calls.png" 
+                alt="how-ai-phone-agents-handle-multiple-calls"
+                className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
+              />
               <p className="text-lg text-muted-foreground mb-4 leading-relaxed">
                 Discover the technology behind AI phone agents that can handle thousands of simultaneous conversations without breaking a sweat.
               </p>
@@ -82,61 +87,65 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               transition={{ delay: 0.1 }}
               className="prose prose-lg max-w-none dark:prose-invert"
             >
-              <p className="text-lg leading-relaxed ">
-                Imagine a Monday morning at a bank, a hospital, or a busy e-commerce support line. Hundreds of customers are trying to call at the same timesome are angry, some are confused, and some just need quick help.
+              <p className="text-lg leading-relaxed">
+                Imagine a Monday morning at a bank, a hospital, or a busy e-commerce support line. Hundreds of customers are trying to call at once — some are angry, some are confused, and some just need quick help.
               </p>
 
-              <p className="text-lg leading-relaxed ">
-                In a traditional setup, this immediately creates a bottleneck.
+              <p className="text-lg leading-relaxed">
+                In a traditional setup, this creates an immediate bottleneck.
               </p>
 
-              <p className="text-lg leading-relaxed ">
-                Human agents can only handle one call at a time. Even the best-trained receptionist or support executive cannot split their attention between multiple conversations. As a result:
+              <p className="text-lg leading-relaxed">
+                Human agents can only attend to one call at a time. Even skilled staff can't divide their attention so:
               </p>
 
               <ul className="list-disc pl-6 space-y-3 mb-4">
-                <li className="text-lg">Customers are placed in long queues</li>
+                <li className="text-lg">Customers are placed in long queues.</li>
                 <li className="text-lg">Hold times increase</li>
-                <li className="text-lg">Businesses lose leads and sales</li>
-                <li className="text-lg">Customer satisfaction drops sharply</li>
+                <li className="text-lg">Businesses lose leads and sales.</li>
+                <li className="text-lg">Customer satisfaction drops sharply.</li>
               </ul>
 
               <p className="text-lg leading-relaxed mb-4">
-                This limitation is not about skillit's about biology and time. A human brain can only actively focus on one conversation at a moment.
+                Businesses that rely solely on human staff constantly struggle with missed call automation gaps — losing potential revenue every time a call goes unanswered.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                Now compare that with an AI phone agent.
+                This limitation is not about skill — it's about biology and time. A human brain can only actively focus on one conversation at a time.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                Unlike humans, an AI phone agent does not experience fatigue, distraction, or time limitations in the same way. It can handle multiple conversations simultaneously, scale instantly, and respond in real time without delay.
+                Now, let's compare this to the experience with an AI phone agent.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                This is the foundation of modern systems like an AI call automation platform, AI receptionist software, and AI answering service, which are transforming how businesses manage customer communication.
+                Unlike humans, an AI phone agent does not experience fatigue, distraction, or time limitations in the same way. It can handle multiple conversations simultaneously, scale instantly, and respond in real time.
               </p>
 
-              <p className="text-lg leading-relaxed ">
-                So the real question is:
+              <p className="text-lg leading-relaxed mb-4">
+                This is the foundation of modern systems such as AI call-automation platforms, AI receptionist software, and AI answering services, which are transforming how businesses manage customer communication.
               </p>
 
-              <p className="text-lg leading-relaxed ">
+              <p className="text-lg leading-relaxed">
+                With this comparison in mind, the central question becomes:
+              </p>
+
+              <p className="text-lg leading-relaxed">
                 How exactly does an AI phone agent handle multiple calls at the same time?
               </p>
 
-              <p className="text-lg leading-relaxed ">
-                Let's break it down.
+              <p className="text-lg leading-relaxed">
+                To answer this, let's break down the mechanics.
               </p>
 
               <h2 className="text-3xl font-bold mb-6 mt-12">Can an AI Receptionist Take Multiple Calls at Once?</h2>
 
               <p className="text-lg leading-relaxed mb-4">
-                Yes and this is one of the biggest advantages of using an <strong> AI receptionist software</strong>.
+                Yes — and this is one of the biggest advantages of using an <Link href="/blog/ai-receptionist" className="text-primary hover:underline font-medium">AI receptionist</Link> software.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                A traditional receptionist is physically limited to one conversation at a time. But an AI receptionist works differently. It is not a single "person" sitting behind a desk. Instead, it is a software system that can create multiple independent instances of itself.
+                A traditional receptionist is physically limited to one conversation at a time. But an AI receptionist works differently. It is not a single "person" sitting behind a desk. Instead, it is a software system that can create multiple independent instances.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
@@ -149,12 +158,12 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
 
               <ul className="list-disc pl-6 space-y-3 mb-4">
                 <li className="text-lg">Each caller gets their own dedicated AI instance.</li>
-                <li className="text-lg">Conversations do not overlap <strong>I answering service</strong>.</li>
-                <li className="text-lg">No caller has to wait for another to finish</li>
+                <li className="text-lg">Conversations do not overlap. <strong>AI answering service.</strong></li>
+                <li className="text-lg">No caller has to wait for another to finish.</li>
               </ul>
 
               <p className="text-lg leading-relaxed mb-4">
-                This is why businesses using a voice AI assistant or can operate 24/7 without queues, even during peak hours.
+                This is why businesses using a voice AI assistant can operate 24/7 without queues, even during peak hours.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
@@ -162,17 +171,17 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               </p>
 
               <p className="text-lg leading-relaxed mb-12">
-                An AI receptionist doesn't "handle calls one by one"it handles them all at once.
+                An AI receptionist doesn't handle calls sequentially — it manages them all at once.
               </p>
 
-              <h2 className="text-3xl font-bold mb-6 mt-12">How Do You Handle Multiple Calls Simultaneously?</h2>
+              <h2 className="text-3xl font-bold mb-6 mt-12">Let's explore how multiple calls are managed at once</h2>
 
               <p className="text-lg leading-relaxed mb-4">
                 To understand this, you need to look under the hood of an AI phone agent system.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                It's not magicit's architecture.
+                It's not magic — it's architecture.
               </p>
 
               <div className="bg-gradient-to-r from-primary/10 to-rose-500/10 rounded-2xl p-6 mb-4">
@@ -189,12 +198,12 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   Instead of relying on fixed hardware (like traditional call centers), the system can:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg">Create new computing resources in seconds</li>
-                  <li className="text-lg">Expand capacity during peak traffic</li>
-                  <li className="text-lg">Reduce resources when demand is low</li>
+                  <li className="text-lg">Create new computing resources in seconds.</li>
+                  <li className="text-lg">Expand capacity during peak traffic.</li>
+                  <li className="text-lg">Reduce resources when demand is low.</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
-                  So when a surge of calls happens, the system simply expands.
+                  If calls surge, the system expands as needed.
                 </p>
               </div>
 
@@ -217,10 +226,10 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   <li className="text-lg">Tracks its own user data</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
-                  So if 1,000 people call at the same time, the system creates 1,000 independent AI instances.
+                  So if 1,000 people call at once, the system creates 1,000 independent AI instances.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
-                  Each one operates like a fully trained receptionist focused on a single caller.
+                  Each one operates as a fully trained receptionist focused on a single caller.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
                   This is what makes an intelligent phone AI so powerful compared to human teams.
@@ -232,7 +241,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
                     <Router className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold">3. Load Balancing The Traffic Controller</h3>
+                  <h3 className="text-xl font-bold">3. Load Balancing — The Traffic Controller</h3>
                 </div>
                 <p className="text-lg leading-relaxed">
                   A load balancer sits at the front of the system.
@@ -242,14 +251,14 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
                   <li className="text-lg">Receive incoming calls</li>
-                  <li className="text-lg">Distribute them across available AI instances</li>
-                  <li className="text-lg">Prevent overload on any single server</li>
+                  <li className="text-lg">Distribute them across available AI instances.</li>
+                  <li className="text-lg">Prevent overload on any single server.</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
-                  You can think of it as an air traffic controller directing incoming flights to different runways.
+                  You can think of it as an air traffic controller directing incoming flights to different runways. This is essentially <Link href="/blog/ai-call-routing" className="text-primary hover:underline font-medium">AI call routing</Link> at scale.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
-                  Without load balancing, even an advanced AI call handling software system could become unstable under pressure.
+                  Without load balancing, even an advanced AI call-handling system could become unstable under pressure.
                 </p>
               </div>
 
@@ -267,15 +276,15 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   This means:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg">Each call is independent</li>
-                  <li className="text-lg">The system does not rely on shared memory between calls</li>
-                  <li className="text-lg">Context is stored per conversation only</li>
+                  <li className="text-lg">Each call is independent.</li>
+                  <li className="text-lg">The system does not rely on shared memory between calls.</li>
+                  <li className="text-lg">Context is stored per conversation only.</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
-                  This design is what allows thousands of calls to run simultaneously without interference.
+                  This design enables thousands of calls to run simultaneously without interference.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
-                  Each conversation is isolatedlike sealed containers running in parallel.
+                  Each conversation is isolated — like sealed containers running in parallel.
                 </p>
               </div>
 
@@ -299,10 +308,10 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   <li className="text-lg">Account details</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
-                  So while each caller speaks to a separate AI phone agent, they are all accessing the same "brain of information."
+                  So while each caller speaks to a separate AI phone agent, they are all accessing the same brain of information.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
-                  This ensures consistency across all conversations.
+                  This keeps conversations consistent across all callers.
                 </p>
               </div>
 
@@ -311,7 +320,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center">
                     <TrendingUp className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold">6. Auto-Scaling Expanding in Real Time</h3>
+                  <h3 className="text-xl font-bold">6. Auto-Scaling — Expanding in Real Time</h3>
                 </div>
                 <p className="text-lg leading-relaxed">
                   One of the most powerful features of an <strong>automated phone system</strong> is auto-scaling.
@@ -320,19 +329,19 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   This means:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg">If call volume increases system adds more AI instances</li>
-                  <li className="text-lg">If call volume decreases system reduces resources</li>
-                  <li className="text-lg">No manual intervention is needed.</li>
+                  <li className="text-lg">If call volume increases → system adds more AI instances.</li>
+                  <li className="text-lg">If call volume decreases → system reduces resources.</li>
+                  <li className="text-lg">No manual help is needed.</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
-                  This elasticity is why businesses prefer an AI call automation platform over traditional call centers.
+                  This elasticity is why businesses prefer an AI call automation platform — combined with voice workflow automation — over traditional call centers.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
                   You only use (and pay for) what you need.
                 </p>
               </div>
 
-              <h2 className="text-3xl font-bold mb-6 mt-12">What Is the 30% Rule in AI?</h2>
+              <h2 className="text-3xl font-bold mb-6 mt-12">What is the 30% Rule in AI?</h2>
 
               <p className="text-lg leading-relaxed mb-4">
                 The "30% rule" in AI systems is not a universal scientific law, but it is often used as an operational guideline in system design and workload management.
@@ -342,7 +351,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                 In the context of <strong>AI phone agents</strong> and AI call handling software, it generally refers to one of the following principles:
               </p>
 
-              <div className="bg-gradient-to-r from-isndigo-500/10 to-blue-500/10 rounded-2xl p-6 mb-4">
+              <div className="bg-gradient-to-r from-indigo-500/10 to-blue-500/10 rounded-2xl p-6 mb-4">
                 <h3 className="text-xl font-bold mb-4">1. Capacity Buffer Rule</h3>
                 <p className="text-lg leading-relaxed">
                   Systems are often designed so that only around 70% of maximum capacity is actively used, leaving 30% as a buffer.
@@ -357,9 +366,9 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   That extra 30% ensures:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg">Sudden spikes in calls can be handled smoothly</li>
-                  <li className="text-lg">No system overload occurs</li>
-                  <li className="text-lg">User experience remains consistent</li>
+                  <li className="text-lg">Sudden spikes in calls can be handled smoothly.</li>
+                  <li className="text-lg">No system overload occurs.</li>
+                  <li className="text-lg">User experience remains consistent.</li>
                 </ul>
               </div>
 
@@ -387,21 +396,21 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   In hybrid setups, the "30% rule" can also mean:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg">AI handles ~70% of calls</li>
+                  <li className="text-lg">AI handles ~70% of calls.</li>
                   <li className="text-lg">~30% are escalated to human agents</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
                   This ensures that complex or sensitive queries are still handled by humans while routine tasks are managed by an AI voice assistant.
                 </p>
-                <p className="text-lg leading-relaxed mt-4 ">
-                   In short, the 30% rule is about balancebetween load, performance, and reliability
+                <p className="text-lg leading-relaxed mt-4">
+                  In short, the 30% rule balances load, performance, and reliability.
                 </p>
               </div>
 
               <h2 className="text-3xl font-bold mb-6 mt-12">How to Make Multiple AI Agents Work Together</h2>
 
               <p className="text-lg leading-relaxed mb-4">
-                One of the most advanced capabilities of modern <strong>AI phone agents</strong> is collaboration between multiple AI systems.
+                One of the most advanced capabilities of modern <strong>AI phone agents</strong> is their ability to collaborate with multiple AI systems.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
@@ -417,7 +426,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   <li className="text-lg">Billing AI agent</li>
                   <li className="text-lg">Technical support AI agent</li>
                   <li className="text-lg">Sales AI agent</li>
-                  <li className="text-lg">Scheduling AI agent</li>
+                  <li className="text-lg">appointment scheduling AI</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
                   Each agent has a specific role inside the AI call automation platform.
@@ -441,8 +450,8 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   For example:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg">"I want to reset my password" Technical AI agent</li>
-                  <li className="text-lg">"I want to upgrade my plan" Sales AI agent</li>
+                  <li className="text-lg">"I want to reset my password." → Technical AI agent.</li>
+                  <li className="text-lg">"I want to upgrade my plan." → Sales AI agent.</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
                   This improves speed and accuracy.
@@ -460,22 +469,22 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   <li className="text-lg">Transaction data</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
-                  This ensures the user doesn't have to repeat themselves when switching between agents.
+                  This way, users don't repeat themselves between agents.
                 </p>
               </div>
 
               <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-2xl p-6 mb-4">
                 <h3 className="text-xl font-bold mb-4">4. Seamless Handoffs Between Agents</h3>
                 <p className="text-lg leading-relaxed">
-                  In advanced <strong>AI receptionist software</strong>, transitions between agents are invisible to the user.
+                  In advanced <strong>AI receptionist software</strong> transitions between agents are invisible to the user.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
                   The caller simply experiences:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg"><strong>One smooth conversation</strong></li>
-                  <li className="text-lg"><strong>No repetition</strong></li>
-                  <li className="text-lg"><strong>No delay</strong></li>
+                  <li className="text-lg">One smooth conversation</li>
+                  <li className="text-lg">No repetition</li>
+                  <li className="text-lg">No delay</li>
                 </ul>
                 <p className="text-lg leading-relaxed mt-4">
                   Behind the scenes, multiple AI systems may be collaborating in real time.
@@ -491,10 +500,13 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   When needed, the system can:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li className="text-lg">Transfer calls to a human</li>
-                  <li className="text-lg">Provide full conversation history instantly</li>
-                  <li className="text-lg">Suggest responses to human agents</li>
+                  <li className="text-lg">Transfer calls to a human.</li>
+                  <li className="text-lg">Provide full conversation history instantly.</li>
+                  <li className="text-lg">Suggest responses to human agents.</li>
                 </ul>
+                <p className="text-lg leading-relaxed mt-4">
+                  For calls that can't be transferred instantly, a <Link href="/blog/smart-voicemail-fallback" className="text-primary hover:underline font-medium">smart voicemail fallback</Link> ensures no message is ever lost.
+                </p>
                 <p className="text-lg leading-relaxed mt-4">
                   This hybrid approach is often the most powerful use case of an AI answering service.
                 </p>
@@ -507,7 +519,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                An AI phone agent does not scale like a human workforce.
+                An AI phone agent does not scale as well as a human workforce.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
@@ -525,26 +537,38 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                 This is why businesses are rapidly adopting intelligent phone AI systems across industries like:
               </p>
 
-              <ul className="list-disc pl-6 space-y-3 mb-12">
-                <li className="text-lg">E-commerce</li>
+              <ul className="list-disc pl-6 space-y-3 mb-4">
+                <li className="text-lg"><Link href="/blog/ai-phone-agent-for-ecommerce" className="text-primary hover:underline font-medium">AI phone agent for ecommerce</Link></li>
                 <li className="text-lg">Healthcare</li>
                 <li className="text-lg">Banking</li>
                 <li className="text-lg">Real estate</li>
                 <li className="text-lg">Customer support</li>
               </ul>
 
+              <p className="text-lg leading-relaxed mb-12">
+                The rise of <Link href="/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">AI agents in modern customer support</Link> has accelerated adoption across all of these sectors.
+              </p>
+
               <h2 className="text-3xl font-bold mb-6 mt-12">Conclusion</h2>
 
               <p className="text-lg leading-relaxed mb-4">
-                Handling multiple calls simultaneously is where AI fundamentally outperforms traditional call centers.
+                Handling multiple calls simultaneously is where AI significantly outperforms traditional call centers.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                A human receptionist can only manage one conversation at a time. But an AI phone agent, powered by cloud infrastructure, instance-based architecture, load balancing, and auto-scaling systems, can handle thousands of simultaneous calls without breaking a sweat.
+                A human receptionist can only manage one conversation at a time. An AI phone agent, powered by cloud infrastructure, instance-based architecture, load balancing, and auto-scaling systems, can handle thousands of simultaneous calls.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                When combined with multi-agent systems, shared databases, and intelligent routing, an AI voice agent becomes more than just a chatbotit becomes a fully scalable communication infrastructure.
+                When combined with multi-agent systems, shared databases, and intelligent routing, an AI voice agent becomes more than just a chatbot — it becomes a fully scalable communication infrastructure.
+              </p>
+
+              <p className="text-lg leading-relaxed mb-4">
+                Curious about cost? Read our breakdown on <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link> to see how the numbers compare.
+              </p>
+
+              <p className="text-lg leading-relaxed mb-4">
+                For everything you need to know about getting started, check out the complete <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.
               </p>
             </motion.div>
 
@@ -585,25 +609,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
           </div>
         </main>
 
-        <footer className="relative border-t border-slate-200 dark:border-slate-800 py-12 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-gradient-to-br from-primary to-rose-600 flex items-center justify-center">
-                  <Phone className="w-3 h-3 text-white" />
-                </div>
-                <span className="text-sm font-medium text-muted-foreground">
-                  &copy; {new Date().getFullYear()} Callacy AI. All rights reserved.
-                </span>
-              </div>
-              <div className="flex items-center gap-6 text-sm text-muted-foreground">
-                <Link href="/docs" className="hover:text-foreground transition-colors">Documentation</Link>
-                <Link href="/#pricing" className="hover:text-foreground transition-colors">Pricing</Link>
-                <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <PublicFooter/>
       </div>
     </>
   );

@@ -10,6 +10,7 @@ import {
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
+import PublicFooter from "@/components/layout/public-footer";
 
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
@@ -493,7 +494,7 @@ export default function AIPhoneAnsweringPage() {
         </main>
 
         {/* ─── FOOTER ─── */}
-        <footer className="py-16 border-t border-border/50">
+        {/* <footer className="py-16 border-t border-border/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-4 gap-8 mb-12">
               <div>
@@ -540,7 +541,8 @@ export default function AIPhoneAnsweringPage() {
               <p className="text-sm text-muted-foreground">© 2026 Callacy AI. All rights reserved.</p>
             </div>
           </div>
-        </footer>
+        </footer> */}
+        <PublicFooter/>
       </div>
     </>
   );
