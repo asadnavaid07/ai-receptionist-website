@@ -14,11 +14,11 @@ const staticRoutes = [
   "/contact",
   "/pricing",
   "/industries",
-  "/services",
   "/blog",
   "/privacy-policy",
   "/terms",
   "/cookies",
+  
 ];
 
 function getBlogRoutes() {

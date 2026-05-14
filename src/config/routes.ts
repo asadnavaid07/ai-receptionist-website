@@ -18,7 +18,8 @@ export const routes: RouteConfig[] = [
   { path: "/industries",                 priority: 0.9, changefreq: "weekly"  },
   { path: "/docs",                       priority: 0.7, changefreq: "weekly"  },
   { path: "/blog",                       priority: 0.9, changefreq: "daily"   },
-
+  {path: "/about",                     priority: 0.8, changefreq: "daily"  },
+  {path: "/pricing",                     priority: 0.8, changefreq: "daily"  },
   // Solutions
   { path: "/solutions",                         priority: 0.9, changefreq: "weekly" },
   { path: "/solutions/ai-phone-answering",      priority: 0.9, changefreq: "weekly" },
@@ -27,7 +28,7 @@ export const routes: RouteConfig[] = [
   { path: "/solutions/ai-call-center",          priority: 0.9, changefreq: "weekly" },
   { path: "/solutions/ai-virtual-receptionist", priority: 0.9, changefreq: "weekly" },
   { path: "/solutions/ai-appointment-scheduling", priority: 0.9, changefreq: "weekly" },
-
+  
   // Industries
   { path: "/industries/healthcare",      priority: 0.8, changefreq: "weekly"  },
   { path: "/industries/legal",           priority: 0.8, changefreq: "weekly"  },
