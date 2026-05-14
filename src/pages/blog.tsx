@@ -176,6 +176,15 @@ const blogPosts = [
     color: "from-blue-500 via-indigo-500 to-violet-500",
     category: "Business",
     readTime: "18 min"
+  },
+  {
+    slug: "/blog/traditional-systems-vs-callacy-ai-solutions",
+    title: "Traditional Systems vs Callacy AI Solutions",
+    excerpt: "Compare Traditional Systems vs Callacy AI Solutions to see how AI receptionist and AI answering services improve support, scalability, lead capture, and efficiency worldwide.",
+    icon: Scale,
+    color: "from-blue-500 via-cyan-500 to-teal-500",
+    category: "Comparison",
+    readTime: "18 min"
   }
 ];
 
