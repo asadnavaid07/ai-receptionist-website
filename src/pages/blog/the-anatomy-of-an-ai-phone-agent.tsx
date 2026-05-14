@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Brain, Mic, Phone, Shield, Zap, Cpu, Database, Globe, Clock, Users, Volume2, MessageSquare, Settings, Bot, UserCheck } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import TableOfContents from "@/components/blog/TableOfContents";
 
 export default function TheAnatomyOfAIPhoneAgent() {
   return (
@@ -14,13 +15,13 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* Hero Section */}
         <section className="relative pt-24 pb-16 overflow-hidden">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl lg:text-4xl font-bold mb-6">
                 The Anatomy of an AI Phone Agent: A Complete Overview
               </h1>
                <img 
@@ -29,30 +30,25 @@ export default function TheAnatomyOfAIPhoneAgent() {
                   title="AI Agent Anatomy - 5 Core Components"
                   className="w-full rounded-2xl shadow-xl"
                 />
-              <p className="text-lg text-muted-foreground max-w-4xl mx-auto mb-8">
-                When someone calls a business today, they expect fast answers, minimal waiting time, and clear resolutions. 
-                Traditional phone systems struggle to meet those expectations, especially during peak hours. 
-                This is where the concept of an <strong className="font-bold">AI phone agent</strong> changes the entire model of customer communication.
-              </p>
+            
               
-              <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-gradient-to-r from-red-700 to-red-800 hover:opacity-90 text-lg px-8 py-6">
-                  Try AI Phone Agent
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
+            
             </motion.div>
           </div>
         </section>
 
         {/* Introduction */}
         <section className="py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-            >
+            >   <p className="text-lg text-muted-foreground  mb-8">
+                When someone calls a business today, they expect fast answers, minimal waiting time, and clear resolutions. 
+                Traditional phone systems struggle to meet those expectations, especially during peak hours. 
+                This is where the concept of an <strong className="font-bold">AI phone agent</strong> changes the entire model of customer communication.
+              </p>
               <p className="text-lg text-muted-foreground mb-6">
                 An AI phone agent is not just an upgraded IVR system or a basic automated menu. 
                 It is a complete conversational system powered by multiple layers of artificial intelligence that work together in real time. 
@@ -74,7 +70,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* Core Structure Section */}
         <section className="py-16 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +125,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* 5 Core Components */}
         <section className="py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -250,7 +246,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* 7 Types of AI Agents */}
         <section className="py-16 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -316,7 +312,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* 4 Pillars Section */}
         <section className="py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -410,7 +406,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* Technical Components */}
         <section className="py-16 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -660,7 +656,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* Bonus Section */}
         <section className="py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -747,7 +743,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
 
         {/* Conclusion */}
         <section className="py-16 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -807,6 +803,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
             </motion.div>
           </div>
         </section>
+        <TableOfContents />
         <PublicFooter/>
       </div>
     </>

@@ -27,6 +27,17 @@ import {
 
 const blogPosts = [
   {
+    slug: "/blog/stop-outbound-calls-spam-ai-phone-agents",
+    title: "How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents",
+    excerpt: "Learn how to prevent outbound calls from being labeled as spam using AI phone agents. Discover proven strategies for voice workflow automation and compliant calling systems.",
+    icon: Shield,
+    color: "from-red-500 to-orange-500",
+    category: "Solutions",
+    readTime: "12 min",
+     featured: true
+
+  },
+  {
   slug: "/blog/the-anatomy-of-an-ai-phone-agent",
   title:"The Anatomy of an AI Phone Agent: A Complete Overview",
   excerpt: "Discover how AI phone agents work, from voice recognition to natural language processing.",
@@ -45,15 +56,6 @@ const blogPosts = [
     readTime: "12 min"
   },
 
-  {
-    slug: "/blog/stop-outbound-calls-spam-ai-phone-agents",
-    title: "How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents",
-    excerpt: "Learn how to prevent outbound calls from being labeled as spam using AI phone agents. Discover proven strategies for voice workflow automation and compliant calling systems.",
-    icon: Shield,
-    color: "from-red-500 to-orange-500",
-    category: "Solutions",
-    readTime: "12 min"
-  },
   {
     slug: "/blog/agentic-ai-handling-calls-without-human-help",
     title: "Agentic AI Is Here and It Is Handling Calls Without Human Help",
@@ -98,7 +100,7 @@ const blogPosts = [
     color: "from-red-500 to-rose-500",
     category: "Industry",
     readTime: "12 min",
-    featured: true
+   
   },
   {
     slug: "/blog/how-voice-ai-powers-smarter-call-management-for-receptionists",

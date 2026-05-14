@@ -18,6 +18,7 @@ import {
   BarChart3
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
+import TableOfContents from "@/components/blog/TableOfContents";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -353,6 +354,7 @@ export default function AgenticAIHandlingCalls() {
             </div>
           </div>
         </footer>
+        <TableOfContents />
       </div>
     </>
   );

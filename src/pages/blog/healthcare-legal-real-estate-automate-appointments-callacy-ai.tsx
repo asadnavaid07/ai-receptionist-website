@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import TableOfContents from "@/components/blog/TableOfContents";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -549,6 +550,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
           </div>
         </main>
 
+       <TableOfContents />
        <PublicFooter/>
       </div>
     </>

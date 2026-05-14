@@ -1,4 +1,5 @@
 import PublicFooter from '@/components/layout/public-footer';
+import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from "wouter";
 const BlogPost = () => {
@@ -355,6 +356,7 @@ const BlogPost = () => {
         <h3>6. How long does it take to set up an industry-specific AI phone workflow?</h3>
         <p>A focused, single-use-case workflow can often be live within a few days to a couple of weeks. More <Link href='/blogs/ai-call-escalation'>complex</Link> multi-workflow setups take longer but can be rolled out in stages.</p>
       </article>
+      <TableOfContents />
       <PublicFooter/>
     </>
   );

@@ -1,4 +1,5 @@
 import PublicHeader from '@/components/layout/public-header';
+import TableOfContents from "@/components/blog/TableOfContents";
 import { useEffect } from 'react';
 import { Calendar, Clock, TrendingUp, DollarSign, Calculator, Zap, Users } from 'lucide-react';
 
@@ -746,6 +747,7 @@ export default function AIVoiceAgentMathBlog() {
 
           </article>
         </div>
+      <TableOfContents />
       </main>
     </>
   );

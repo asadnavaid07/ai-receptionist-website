@@ -20,6 +20,7 @@ import {
   Cloud
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
+import TableOfContents from "@/components/blog/TableOfContents";
 
 export default function HowAIPhoneAgentsHandleMultipleCalls() {
   return (
@@ -609,6 +610,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
           </div>
         </main>
 
+        <TableOfContents />
         <PublicFooter/>
       </div>
     </>
