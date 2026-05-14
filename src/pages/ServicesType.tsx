@@ -27,16 +27,19 @@ import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-
+import { useParams } from "wouter";
 export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-
+const { slug } = useParams();
   useSEO({
     title: "AI Phone Agents for Healthcare | Callacy AI",
     description: "Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care with HIPAA-compliant AI calling.",
     canonical: "https://callacy.com/industries/healthcare",
   });
-
+ const formattedSlug = slug
+  ?.split("-")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
   const bottleneckCards = [
     {
       icon: Clock,
@@ -173,7 +176,7 @@ export default function NewLanding() {
         <div className="min-h-screen bg-white text-black">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-10 bg-white text-black">
+        <section className="py-20 mt-16 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -181,8 +184,8 @@ export default function NewLanding() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Healthcare Businesses</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for {formattedSlug}</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
                 Transform your healthcare practice with <span className="text-blue-600 font-medium">24/7 AI-powered</span> call handling. <span className="text-purple-600 font-medium">Never miss a patient call</span> again with intelligent, HIPAA-compliant automation.
@@ -194,11 +197,7 @@ export default function NewLanding() {
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </a>
-                <a href="https://app.callacy.com/demo" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
-                    Book Live Demo
-                  </Button>
-                </a>
+              
               </div>
             </motion.div>
 
@@ -245,7 +244,7 @@ export default function NewLanding() {
         </section>
 
         {/* Trust Header */}
-        <section className="py-6   border-b border-gray-200">
+        {/* <section className="py-6   border-b border-gray-200">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-6">
               <p className="text-sm text-gray-600">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
@@ -269,7 +268,7 @@ export default function NewLanding() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* AI vs Traditional Comparison */}
        

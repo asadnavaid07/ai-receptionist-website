@@ -22,7 +22,7 @@ const MissedCallAutomation      = lazy(() => import("@/pages/missed-call-automat
 const WhiteLabelAiCalling       = lazy(() => import("@/pages/white-label-ai-calling"));
 const IndustriesPage             = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
-const NewLandingPage             = lazy(() => import("@/pages/new-landing"));
+const NewLandingPage             = lazy(() => import("@/pages/ServicesType"));
 const SolutionPage                = lazy(() => import("@/pages/Solution"));
 const AIPhoneAnsweringPage        = lazy(() => import("@/pages/solutions/ai-phone-answering"));
 // const CallacyVsRetellAI         = lazy(() => import("@/pages/blog/callacy-vs-retell-ai"));
@@ -58,7 +58,7 @@ const CallacyAIIntelligentPhoneWorkflows = lazy(() => import("@/pages/blog/calla
 const TheUltimateWhiteLabelVoiceAIChecklist = lazy(() => import("@/pages/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026"));
 const HowToSellAIVoiceAgents = lazy(() => import("@/pages/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook"));
 const AnsweringServiceCostVsAIPhoneAgents = lazy(() => import("@/pages/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared"));
-const NewLanding = lazy(() => import("@/pages/new-landing"));
+const ServicesType = lazy(() => import("@/pages/ServicesType"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -103,10 +103,10 @@ export default function App() {
           <Route path="/blog" component={Blog} />
           {/* <Route path="/new-landing" component={NewLanding} /> */}
           <Route path="/solutions" component={SolutionPage} />
-          <Route path="/solutions/ai-phone-answering" component={AIPhoneAnsweringPage} />
+          <Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
           <Route path="/industries" component={IndustriesPage} />
-          <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
-          <Route path="/industries/healthcare-agent" component={NewLandingPage} />
+          {/* <Route path="/industries/healthcare" component={HealthcareIndustryPage} /> */}
+          <Route path="/industries/:slug" component={ServicesType} />
           {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
           <Route path="/blog/callacy-vs-bland-ai" component={CallacyVsBlandAI} />
           <Route path="/blog/callacy-vs-vapi" component={CallacyVsVapi} />

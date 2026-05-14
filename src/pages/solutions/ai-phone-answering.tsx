@@ -11,7 +11,7 @@ import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
-
+import { useParams } from "wouter";
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
   return (
@@ -83,7 +83,7 @@ function FAQItem({ question, answer, isOpen, onToggle }: { question: string; ans
 /* ─── Main Page ─── */
 export default function AIPhoneAnsweringPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
+ const { slug } = useParams();
   useSEO({
     title: "AI Phone Answering — Never Miss a Business Call | Callacy AI",
     description: "Turn your phones into clinical-grade efficiency machines. Our AI answers every call instantly, qualifies leads, and schedules appointments—24/7.",
@@ -159,7 +159,7 @@ export default function AIPhoneAnsweringPage() {
               <ChevronRight size={12} />
               <li><a href="/industries" className="hover:text-foreground transition-colors">Solutions</a></li>
               <ChevronRight size={12} />
-              <li className="text-foreground">AI Phone Answering</li>
+              <li className="text-foreground">{slug}</li>
             </ol>
           </nav>
 
@@ -186,9 +186,9 @@ export default function AIPhoneAnsweringPage() {
                     Start Free Trial
                     <ArrowRight size={16} />
                   </a>
-                  <a href="/Book-Demo" className="rounded-full border border-border px-8 py-4 text-sm font-bold text-foreground transition-all hover:bg-slate-50 dark:hover:bg-slate-800 text-center">
+                  {/* <a href="/Book-Demo" className="rounded-full border border-border px-8 py-4 text-sm font-bold text-foreground transition-all hover:bg-slate-50 dark:hover:bg-slate-800 text-center">
                     Book Demo
-                  </a>
+                  </a> */}
                 </div>
                 <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground font-medium justify-center">
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> 24/7 Availability</div>
