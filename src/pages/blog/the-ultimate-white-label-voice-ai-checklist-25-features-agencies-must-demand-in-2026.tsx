@@ -1,3 +1,4 @@
+import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from 'wouter';
 
@@ -148,6 +149,7 @@ export default function BlogPost() {
             <p><strong>Should an AI phone agent always disclose that it is AI?</strong> In some regions disclosure is legally required when asked, and in all regions transparent disclosure tends to build long-term trust. The platform should make configurable disclosure simple without breaking conversation flow.</p>
           </article>
         </div>
+        <PublicFooter/>
       </main>
     </>
   );
