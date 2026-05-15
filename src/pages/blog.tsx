@@ -195,7 +195,16 @@ const blogPosts = [
     color: "from-violet-500 via-purple-500 to-pink-500",
     category: "Guide",
     readTime: "15 min"
-  }
+  },
+  {
+    slug: "/blog/how-to-learn-ai-workflow-automation",
+    title: "How to Learn AI Workflow Automation",
+    excerpt: "Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in this complete beginner's guide",
+    icon: Headphones,
+    color: "from-purple-500 to-violet-500",
+    category: "Technology",
+    readTime: "12 min"
+  },
 ];
 
 const categories = [

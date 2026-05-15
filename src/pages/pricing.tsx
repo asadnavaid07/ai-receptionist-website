@@ -199,12 +199,12 @@ function getCountryFromUrl(): CountryPricingConfig {
   return code && COUNTRY_CONFIGS[code] ? COUNTRY_CONFIGS[code] : COUNTRY_CONFIGS.us;
 }
 
-export default function PricingPage() {
-  const [countryConfig, setCountryConfig] = useState<CountryPricingConfig>(() => getCountryFromUrl());
+export default function PricingPage({ countryConfig }: { countryConfig?: CountryPricingConfig } = {}) {
+  // const [countryConfig, setCountryConfig] = useState<CountryPricingConfig>(() => getCountryFromUrl());
 
-  useEffect(() => {
-    setCountryConfig(getCountryFromUrl());
-  }, []);
+  // useEffect(() => {
+  //   setCountryConfig(getCountryFromUrl());
+  // }, []);
 
   useSEO({
     title: "Pricing | Callacy AI Phone Agent Plans",

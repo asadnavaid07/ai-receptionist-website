@@ -60,7 +60,9 @@ const TraditionalSystemsVsCallacyAI = lazy(() => import("@/pages/blog/traditiona
 const HowToBuildAIReceptionists = lazy(() => import("@/pages/blog/how-to-build-ai-receptionists"));
 const ServicesType = lazy(() => import("@/pages/ServicesType"));
 const RealEsate = lazy(() => import("@/pages/industries/realstate"));
-const Automotive =lazy(()=>import("@/pages/industries/automotive"))
+const Automotive =lazy(()=>import("@/pages/industries/automotive"));
+const HowtoLearnAIWorkflowAutomation=lazy(()=>import("@/pages/blog/how-to-learn-ai-workflow-automation.tsx"))
+
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -92,7 +94,14 @@ export default function App() {
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/nz">{() => <Landing countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
           <Route path="/ca">{() => <Landing countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
-          <Route path="/pricing" component={PricingPage} />
+            <Route path="pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
+          <Route path="pricing/au">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
+            <Route path="pricing/us">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
+              <Route path="pricing/uk">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
+                <Route path="pricing/nz">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
+                  <Route path="pricing/ca">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
+          {/* <Route path="/pricing" component={PricingPage} /> */}
+            {/* <Route path="/ca">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route> */}
           <Route path="/about" component={AboutPage} />
           <Route path="/careers" component={CareersPage} />
           <Route path="/contact" component={ContactPage} />
@@ -144,6 +153,7 @@ export default function App() {
           <Route path="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" component={AnsweringServiceCostVsAIPhoneAgents} />
           <Route path="/blog/traditional-systems-vs-callacy-ai-solutions" component={TraditionalSystemsVsCallacyAI} />
           <Route path="/blog/how-to-build-ai-receptionists" component={HowToBuildAIReceptionists} />
+          <Route path="/blog/how-to-learn-ai-workflow-automation" component={HowtoLearnAIWorkflowAutomation}/>
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/real-estate" component={RealEsate} />
