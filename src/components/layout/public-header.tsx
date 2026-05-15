@@ -75,7 +75,7 @@ export default function PublicHeader() {
         { name: "E-commerce & Retail", href: "/industry/e-commerce", icon: ShoppingCart },
         { name: "Hospitality & Travel", href: "/industry/hospitality-travel", icon: Plane },
         { name: "Home Services", href: "/industry/home-services", icon: Wrench },
-        { name: "Automotive", href: "/industry/automotive", icon: Car },
+        { name: "Automotive", href: "/industries/automotive", icon: Car },
         { name: "Recruitment & HR", href: "/industry/recruitment-hr", icon: Users },
         { name: "Government", href: "/industry/government-services", icon: Globe },
         { name: "Security", href: "/industry/security", icon: Shield },

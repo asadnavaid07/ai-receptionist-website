@@ -60,6 +60,7 @@ const TraditionalSystemsVsCallacyAI = lazy(() => import("@/pages/blog/traditiona
 const HowToBuildAIReceptionists = lazy(() => import("@/pages/blog/how-to-build-ai-receptionists"));
 const ServicesType = lazy(() => import("@/pages/ServicesType"));
 const RealEsate = lazy(() => import("@/pages/industries/realstate"));
+const Automotive =lazy(()=>import("@/pages/industries/automotive"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -146,6 +147,7 @@ export default function App() {
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/real-estate" component={RealEsate} />
+           <Route path="/industries/automotive" component={Automotive} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
