@@ -419,7 +419,7 @@ export default function AIReceptionistsVsHumanEmployees() {
                 <li>Voice intelligence engines</li>
                 <li>Real-time conversation processing</li>
                 <li>CRM synchronization</li>
-                <li>AI-driven call routing/li>
+                <li>AI-driven call routing</li>
                 <li>White-label AI calling platform options for agencies</li>
               </ul>
               
