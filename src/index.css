@@ -4,6 +4,26 @@
 
 @tailwind utilities;
 
+/* CSS replacements for Framer Motion infinite animations */
+@keyframes _pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+@keyframes _pulse-scaley {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.2); }
+}
+@keyframes _pulse-shadow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+  50% { box-shadow: 0 0 0 8px rgba(59,130,246,0.2); }
+}
+._anim-pulse-scale   { animation: _pulse-scale  2s ease-in-out infinite; will-change: transform; }
+._anim-pulse-scale-2 { animation: _pulse-scale  2s ease-in-out 0.5s infinite; will-change: transform; }
+._anim-pulse-scale-3 { animation: _pulse-scale  2s ease-in-out 1s   infinite; will-change: transform; }
+._anim-pulse-scale-4 { animation: _pulse-scale  2s ease-in-out 1.5s infinite; will-change: transform; }
+._anim-scaley        { animation: _pulse-scaley 1.5s ease-in-out infinite; will-change: transform; }
+._anim-shadow        { animation: _pulse-shadow 2s ease-in-out infinite; }
+
 
 
 :root {

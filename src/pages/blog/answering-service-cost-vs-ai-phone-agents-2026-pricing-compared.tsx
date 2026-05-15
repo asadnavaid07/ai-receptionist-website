@@ -35,7 +35,7 @@ const BlogPost = () => {
         <PublicHeader />
         <h1>Answering Service Cost vs AI Phone Agents 2026 Pricing Compared</h1>
   <img 
-                src="/BlogPictures/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared.png" 
+                src="/BlogPictures/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared.webp" 
                 alt="answering-service-cost-vs-ai-phone-agents-2026-pricing-compared "
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
@@ -232,7 +232,7 @@ const BlogPost = () => {
 
         <h2>When a Human Answering Service Still Makes Sense</h2>
          <img 
-                src="/BlogPictures/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared-2.png" 
+                src="/BlogPictures/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared-2.webp" 
                 alt="answering-service-cost-vs-ai-phone-agents-2026-pricing-compared "
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

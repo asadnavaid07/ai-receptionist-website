@@ -40,7 +40,7 @@ export default function TraditionalSystemsVsCallacyAI() {
                 Traditional Systems vs Callacy AI Solutions
               </h1>
               <img
-                src="/BlogPictures/traditional-systems-vs-callacy-ai-solutions.png"
+                src="/BlogPictures/traditional-systems-vs-callacy-ai-solutions.webp"
                 alt="Traditional Systems vs Callacy AI Solutions"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
@@ -200,7 +200,7 @@ export default function TraditionalSystemsVsCallacyAI() {
 
             <h3>How Callacy AI Works</h3>
             <img
-              src="/BlogPictures/traditional-systems-vs-callacy-ai-solutions-2.png"
+              src="/BlogPictures/traditional-systems-vs-callacy-ai-solutions-2.webp"
               alt="Traditional Systems vs Callacy AI Solutions"
               className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
             />

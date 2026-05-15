@@ -80,7 +80,7 @@ export default function HowToSellAIVoiceAgents() {
               </h1>
             </motion.div>
             <img 
-                    src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls.png" 
+                    src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls.webp" 
                     alt="how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook"
                   title="how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook"
                   className="w-full rounded-2xl shadow-xl"
@@ -181,7 +181,7 @@ export default function HowToSellAIVoiceAgents() {
 
               <h2>White Label Voice AI: The Hidden Lever Most Resellers Miss</h2>
               <img 
-                  src="/BlogPictures/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook-2.png" 
+                  src="/BlogPictures/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook-2.webp" 
                   alt="how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook"
                   title="how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook"
                   className="w-full rounded-2xl shadow-xl"

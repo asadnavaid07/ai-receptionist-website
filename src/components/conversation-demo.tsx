@@ -725,7 +725,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 }}
               >
-                <img src="/logo.png" alt="Callacy AI" className="w-9 h-9 rounded-xl object-contain" />
+                <img src="/logo.webp" alt="Callacy AI" className="w-9 h-9 rounded-xl object-contain" />
                 <span className="text-2xl font-bold bg-gradient-to-r from-violet-400 to-rose-400 bg-clip-text text-transparent">
                   Callacy AI
                 </span>

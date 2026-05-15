@@ -439,10 +439,10 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
   const waveformBars = Array.from({ length: 40 }, (_, i) => i);
 
   const cards = [
-    { icon: "4 .png",img:'/logo4.png', title: "24/7 Availability",  text: "Never miss a call, day or night." },
-    { icon: "1 .png",   title: "Instant Response",    text: "Answers in seconds, not minutes." },
-    { icon: "3 .png",   title: "Smart Bookings",       text: "Books appointments directly on your calendar." },
-    { icon: "2 .png",   title: "Close More Deals",     text: "Qualifies leads and closes more deals." },
+    { icon: "4 .webp", img:'/logo4.webp', title: "24/7 Availability",  text: "Never miss a call, day or night." },
+    { icon: "1 .webp",   title: "Instant Response",    text: "Answers in seconds, not minutes." },
+    { icon: "3 .webp",   title: "Smart Bookings",       text: "Books appointments directly on your calendar." },
+    { icon: "2 .webp",   title: "Close More Deals",     text: "Qualifies leads and closes more deals." },
   ];
 
   const leftBars  = [18, 40, 70, 105, 130, 96, 62, 30, 14, 10, 17, 130, 96, 62, 30, 14, 10, 17, 10, 40];
@@ -451,6 +451,12 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
   
   return (
     <>
+      <style>{`
+        @keyframes _hf1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes _hf2{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+        ._hfa{animation:_hf1 2.2s ease-in-out infinite;will-change:transform}
+        ._hfb{animation:_hf2 2.6s ease-in-out infinite;will-change:transform}
+      `}</style>
       {/* ── Top Hero ── */}
       <div className='flex   h-full relative  px-4 sm:px-6 lg:px-8 xl:px-0 justify-center max-w-7xl mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]'>
       
@@ -463,7 +469,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
       <div className="bg-[#F5CFCF] flex justify-center items-center text-[12px] sm:text-[14px] md:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] mb-3 max-w-fit">
         <span className="spark">
           <img
-            src="/Hero/star.png"
+            src="/Hero/star.webp"
             alt="star"
             className="w-[20px] h-[20px] sm:w-[25px] sm:h-[25px]"
           />
@@ -517,18 +523,18 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                 </p>
                 <div className="mt-4 mb-4 md:mt-2 md:mb-2 md:mb-0 flex items-center gap-3 text-base /80">
                   <div className="relative flex  items-center justify-center">
-                    <img src='/Hero/people.png' alt='people' className=" w-[156px] h-full object-cover" />
+                    <img src='/Hero/people.webp' alt='people' loading="lazy" className=" w-[156px] h-full object-cover" />
                     <div className=' absolute left-[134px] bottom-[9px] rounded-full w-[45px] flex justify-center items-center font-bold text-white border-[#FFFFFF] border-[2px] text-sm h-[45px] bg-[#D21323]'>
                              10K+
                     </div>
                     <div className='ml-8 flex flex-col mb-auto  items-start'>
                       <p className='text-[13px] md:text-sm'>Trusted By 10K+ Businesses</p>
                       <div className='flex items-center  gap-1 '>
-                        <img src='/Hero/Star 1.png' alt='logos' className=" w-[17px]  h-full object-cover" />
-                         <img src='/Hero/Star 1.png' alt='logos' className=" w-[17px]  h-full object-cover" />
-                          <img src='/Hero/Star 1.png' alt='logos' className=" w-[17px]  h-full object-cover" />
-                           <img src='/Hero/Star 1.png' alt='logos' className=" w-[17px]  h-full object-cover" />
-                            <img src='/Hero/Star 1.png' alt='logos' className=" w-[17px]  h-full object-cover" />
+                        <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
+                         <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
+                          <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
+                           <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
+                            <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
                             <p className='font-bold text-[15px] ml-3'>4.9/5</p>
                       </div>
                     </div>
@@ -543,23 +549,15 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
             <div className='relative flex justify-center items-start h-full w-full max-w-[640px]'>
               
               <div className="flex top-[30%] w-full max-w-[505px] md:max-w-[367px] lg:max-w-[505px] items-center justify-between gap-40 absolute z-20">
-                <motion.div
-                  className="relative ml-[20px] flex justify-center items-center w-[60px]  lg:w-full lg:max-w-[100px] lg:h-[100px] bg-white border-[#F59191] border-[1px] rounded-full"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <img src="/Hero/phone3.png" alt="phone" className="relative z-10 w-[60px] lg:w-full lg:max-w-[80px] lg:h-[80px] rounded-full object-cover" />
-                </motion.div>
-                <motion.div
-                  className="relative flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px] bg-white border-[#F59191] border-[1px] rounded-full"
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <img src="/Hero/mess3.png" alt="phone" className="relative z-10 w-auto lg:w-full lg:max-w-[180px] lg:h-[180px] rounded-full object-contain" />
-                </motion.div>
+                <div className="_hfa relative ml-[20px] flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px] bg-white border-[#F59191] border-[1px] rounded-full">
+                  <img src="/Hero/phone3.webp" alt="phone" loading="lazy" className="relative z-10 w-[60px] lg:w-full lg:max-w-[80px] lg:h-[80px] rounded-full object-cover" />
+                </div>
+                <div className="_hfb relative flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px] bg-white border-[#F59191] border-[1px] rounded-full">
+                  <img src="/Hero/mess3.webp" alt="phone" loading="lazy" className="relative z-10 w-auto lg:w-full lg:max-w-[180px] lg:h-[180px] rounded-full object-contain" />
+                </div>
               </div>
               <div className="inline-flex items-center gap-4 absolute top-[67%] z-20 rounded-2xl bg-[#F6E2E2]/20 border-[2px] border-[#F59191] md:px-7 md:py-4 ">
-                <div className="text-6xl text-red-200"><img src='/Hero/star.png' alt='star' className='max-w-[100px]'/></div>
+                <div className="text-6xl text-red-200"><img src='/Hero/star.webp' alt='star' className='max-w-[100px]'/></div>
                 <div>
                   <h3 className="text-[12px] md:text-[17px] font-semibold ">AI Receptionist</h3>
                   <div className="mt-1 flex items-center gap-2">
@@ -568,8 +566,8 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
                   </div>
                 </div>
               </div>
-              <img src='/Hero/Circle.png' alt='circle' className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[500px] xl:max-w-[497px] top-auto lg:left-[12%] 2xl:left-auto right-auto bottom-auto object-cover" />
-              <img src='/Hero/girl.png' alt='girl' className="w-[66%] 2xl:w-[75%] z-10 ml-0 md:ml-[45px] max-w-[500px] h-full object-contain" />
+              <img src='/Hero/Circle.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[500px] xl:max-w-[497px] top-auto lg:left-[12%] 2xl:left-auto right-auto bottom-auto object-cover" />
+              <img src='/Hero/girl.webp' alt='girl' fetchPriority="high" loading="eager" decoding="sync" width="500" height="600" className="w-[66%] 2xl:w-[75%] z-10 ml-0 md:ml-[45px] max-w-[500px] h-full object-contain" />
             </div>
           </div>
         </div>
@@ -612,7 +610,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
             />
             <div className="relative z-10 flex flex-col items-center gap-7 px-6 text-center">
               <motion.div className="flex items-center gap-2.5" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 }}>
-                <img src="/logo.png" alt="Callacy AI" className="w-9 h-9 rounded-xl object-contain" />
+                <img src="/logo.webp" alt="Callacy AI" className="w-9 h-9 rounded-xl object-contain" />
                 <span className="text-2xl font-bold bg-gradient-to-r from-red-400 to-white bg-clip-text text-transparent">Callacy AI</span>
               </motion.div>
               <div className="relative flex items-center justify-center">

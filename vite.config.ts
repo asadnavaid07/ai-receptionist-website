@@ -9,4 +9,18 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    target: "esnext",
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react":  ["react", "react-dom"],
+          "vendor-motion": ["framer-motion"],
+          "vendor-icons":  ["lucide-react", "react-icons"],
+          "vendor-router": ["wouter"],
+        },
+      },
+    },
+  },
 });

@@ -10,23 +10,26 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap"></noscript>
+<link rel="preload" as="image" href="/Hero/girl.webp" fetchpriority="high" type="image/webp">
+<link rel="preload" as="image" href="/Hero/Circle.webp" type="image/webp">
 
     <style>
+      /* Critical above-fold CSS */
+      *,::before,::after{box-sizing:border-box}
+      body{margin:0;font-family:system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+      #root{min-height:100vh}
       @media (max-width: 768px) {
-        body { font-family: system-ui, -apple-system, sans-serif; }
-        .font-extrabold { font-weight: 800; }
-        .text-transparent { -webkit-text-fill-color: transparent; }
-        .bg-clip-text { background-clip: text; -webkit-background-clip: text; }
-        .animate-pulse { animation: none !important; }
-        .blur-3xl { filter: blur(1rem) !important; }
+        .font-extrabold{font-weight:800}
+        .text-transparent{-webkit-text-fill-color:transparent}
+        .bg-clip-text{background-clip:text;-webkit-background-clip:text}
+        .animate-pulse{animation:none!important}
+        .blur-3xl{filter:blur(1rem)!important}
       }
-      /* Critical CSS for mobile LCP */
-      .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-      .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-      .text-base { font-size: 1rem; line-height: 1.5rem; }
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>AI Receptionist for Businesses | Human-Like Voice AI | Callacy</title>
@@ -39,6 +42,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://callacy.com/logo.png" />
     <link rel="canonical" href="https://callacy.com" />
+    <link rel="dns-prefetch" href="https://app.callacy.com">
+    <link rel="preconnect" href="https://app.callacy.com" crossorigin>
     <!-- Cloudflare Turnstile -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>

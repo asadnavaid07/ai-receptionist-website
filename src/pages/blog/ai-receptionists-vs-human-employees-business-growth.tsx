@@ -98,7 +98,7 @@ export default function AIReceptionistsVsHumanEmployees() {
                 </span>
               </h1>
                <img 
-                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees.png" 
+                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees.webp" 
                   alt="AI Receptionists vs Human Employees comparison"
                   title="AI Receptionists vs Human Employees Business Growth"
                   className="w-full rounded-2xl shadow-xl"
@@ -165,7 +165,7 @@ export default function AIReceptionistsVsHumanEmployees() {
               
               <h2>AI receptionist vs Human Employees: A Real Business Comparison</h2>
                <img 
-                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees-2.png" 
+                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees-2.webp" 
                   alt="AI Receptionists vs Human Employees comparison"
                   title="AI Receptionists vs Human Employees Business Growth"
                   className="w-full rounded-2xl shadow-xl"
@@ -408,7 +408,7 @@ export default function AIReceptionistsVsHumanEmployees() {
               
               <h2>How <Link href='/blogs/ai-agents-in-modern-customer-support'>AI phone agent</Link> Platforms Are Changing Business Growth</h2>
                <img 
-                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees-3.png" 
+                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees-3.webp" 
                   alt="AI Receptionists vs Human Employees comparison"
                   title="AI Receptionists vs Human Employees Business Growth"
                   className="w-full rounded-2xl shadow-xl"
@@ -419,7 +419,7 @@ export default function AIReceptionistsVsHumanEmployees() {
                 <li>Voice intelligence engines</li>
                 <li>Real-time conversation processing</li>
                 <li>CRM synchronization</li>
-                <li><Link href="/blog/ai-call-routing" className="text-primary hover:underline font-medium"> AI-driven call routing</Link></li>
+                <li>AI-driven call routing/li>
                 <li>White-label AI calling platform options for agencies</li>
               </ul>
               

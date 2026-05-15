@@ -73,7 +73,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                 How AI Phone Agents Handle Multiple Calls at the Same Time
               </h1>
                 <img 
-                src="/BlogPictures/how-ai-phone-agents-handle-multiple-calls.png" 
+                src="/BlogPictures/how-ai-phone-agents-handle-multiple-calls.webp" 
                 alt="how-ai-phone-agents-handle-multiple-calls"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

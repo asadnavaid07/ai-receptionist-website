@@ -104,7 +104,7 @@ export default function VoiceAICallManagementBlog() {
               </div>
             </div>
           <img 
-                src="/BlogPictures/How-Voice-AI-Powers-Smarter-Call-Management-for-Receptionists.png" 
+                src="/BlogPictures/How-Voice-AI-Powers-Smarter-Call-Management-for-Receptionists.webp" 
                 alt="how-voice-ai-powers-smarter-call-management-for-receptionists"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
@@ -399,7 +399,7 @@ export default function VoiceAICallManagementBlog() {
 
             <h2>Common Mistakes Businesses Make When Implementing Voice AI</h2>
             <img 
-                src="/BlogPictures/How-Voice-AI-Powers-Smarter-Call-Management-for-Receptionists-2.png" 
+                src="/BlogPictures/How-Voice-AI-Powers-Smarter-Call-Management-for-Receptionists-2.webp" 
                 alt="how-voice-ai-powers-smarter-call-management-for-receptionists"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

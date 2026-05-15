@@ -61,7 +61,7 @@ export default function BlogPost() {
             </div>
             
             <img 
-              src="/BlogPictures/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026.png" 
+              src="/BlogPictures/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026.webp" 
               alt="The Ultimate White Label Voice AI Checklist"
               className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 mb-8"
             />
@@ -119,7 +119,7 @@ export default function BlogPost() {
             
             <h2>How to Use This White Label Voice AI Checklist</h2>
             <img 
-              src="/BlogPictures/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026-2.png" 
+              src="/BlogPictures/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026-2.webp" 
               alt="The Ultimate White Label Voice AI Checklist"
               className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 mb-8"
             />

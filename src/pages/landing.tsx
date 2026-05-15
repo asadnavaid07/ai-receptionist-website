@@ -851,22 +851,14 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 {/* Flow Nodes */}
                 <div className="space-y-4">
                   {/* Start Node */}
-                  <motion.div
-                    animate={{ boxShadow: ["0 0 0 0 rgba(59, 130, 246, 0)", "0 0 0 8px rgba(59, 130, 246, 0.2)", "0 0 0 0 rgba(59, 130, 246, 0)"] }}
-                    transition={{ repeat: Infinity, duration: 2 }}
-                    className="flex items-center gap-3 p-3 bg-gradient-to-r from-red-700 to-red-800 rounded-xl text-white"
-                  >
+                  <div className="_anim-shadow flex items-center gap-3 p-3 bg-gradient-to-r from-red-700 to-red-800 rounded-xl text-white">
                     <Play className="w-5 h-5" />
                     <span className="font-medium">Incoming Call</span>
                     <span className="ml-auto text-xs bg-white/20 px-2 py-1 rounded">Trigger</span>
-                  </motion.div>
+                  </div>
 
                   <div className="flex justify-center">
-                    <motion.div
-                      animate={{ scaleY: [1, 1.2, 1] }}
-                      transition={{ repeat: Infinity, duration: 1.5 }}
-                      className="w-0.5 h-6 bg-gradient-to-b from-red-700 to-red-800"
-                    />
+                    <div className="_anim-scaley w-0.5 h-6 bg-gradient-to-b from-red-700 to-red-800" />
                   </div>
 
                   {/* AI Response Node */}
@@ -1094,13 +1086,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               
               {/* Timeline Node */}
               <div className="relative z-10 order-1 md:order-2">
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
-                  className="w-16 h-16 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900"
-                >
+                <div className="_anim-pulse-scale w-16 h-16 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900">
                   <span className="text-2xl font-bold text-white">1</span>
-                </motion.div>
+                </div>
               </div>
               
               <div className="flex-1 order-3 hidden md:block" />
@@ -1118,13 +1106,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               
               {/* Timeline Node */}
               <div className="relative z-10">
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 2, delay: 0.5 }}
-                  className="w-16 h-16 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900"
-                >
+                <div className="_anim-pulse-scale-2 w-16 h-16 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900">
                   <span className="text-2xl font-bold text-white">2</span>
-                </motion.div>
+                </div>
               </div>
               
               <div className="flex-1">
@@ -1178,13 +1162,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               
               {/* Timeline Node */}
               <div className="relative z-10 order-1 md:order-2">
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 2, delay: 1 }}
-                  className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900"
-                >
+                <div className="_anim-pulse-scale-3 w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900">
                   <span className="text-2xl font-bold text-white">3</span>
-                </motion.div>
+                </div>
               </div>
               
               <div className="flex-1 order-3 hidden md:block" />
@@ -1202,13 +1182,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               
               {/* Timeline Node */}
               <div className="relative z-10">
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 2, delay: 1.5 }}
-                  className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900"
-                >
+                <div className="_anim-pulse-scale-4 w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-900">
                   <span className="text-2xl font-bold text-white">4</span>
-                </motion.div>
+                </div>
               </div>
               
               <div className="flex-1">

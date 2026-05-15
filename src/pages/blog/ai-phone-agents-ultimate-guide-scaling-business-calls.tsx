@@ -94,7 +94,7 @@ export default function AIPhoneAgentsUltimateGuide() {
                 </span>
               </h1>
                <img 
-                  src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls.png" 
+                  src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls.webp" 
                   alt="ai-phone-agents-ultimate-guide-scaling-business-calls"
                   title="ai-phone-agents-ultimate-guide-scaling-business-calls"
                   className="w-full rounded-2xl shadow-xl"
@@ -157,7 +157,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <h2>How <strong>AI phone agents </strong>Work in a Real Business Environment</h2>
                <img 
-                  src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls-2.png" 
+                  src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls-2.webp" 
                   alt="ai-phone-agents-ultimate-guide-scaling-business-calls-2"
                   title="ai-phone-agents-ultimate-guide-scaling-business-calls"
                   className="w-full rounded-2xl shadow-xl"
@@ -276,7 +276,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <h2>The Future of AI Phone Agents</h2>
                <img 
-                  src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls-3.png" 
+                  src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls-3.webp" 
                   alt="ai-phone-agents-ultimate-guide-scaling-business-calls-3"
                   title="ai-phone-agents-ultimate-guide-scaling-business-calls-3"
                   className="w-full rounded-2xl shadow-xl"

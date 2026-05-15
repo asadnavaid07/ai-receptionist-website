@@ -103,7 +103,7 @@ export default function AIVoiceAgentMathBlog() {
               </div>
             </div>
                <img 
-                src="/BlogPictures/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies.png" 
+                src="/BlogPictures/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies.webp" 
                 alt="50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

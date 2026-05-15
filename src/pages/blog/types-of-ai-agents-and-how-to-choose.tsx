@@ -90,7 +90,7 @@ export default function TypesOfAIAgentsBlog() {
               </div>
             </div>
          <img 
-                src="/BlogPictures/types-of-ai-agents-and-how-to-choose.png" 
+                src="/BlogPictures/types-of-ai-agents-and-how-to-choose.webp" 
                 alt="types-of-ai-agents-and-how-to-choose"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
@@ -138,7 +138,7 @@ export default function TypesOfAIAgentsBlog() {
           In most modern setups, AI phone agents are also connected to scheduling systems, allowing them to book appointments automatically without human intervention.
         </p>
  <img 
-                src="/BlogPictures/types-of-ai-agents-and-how-to-choose-2.png" 
+                src="/BlogPictures/types-of-ai-agents-and-how-to-choose-2.webp" 
                 alt="types-of-ai-agents-and-how-to-choose"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

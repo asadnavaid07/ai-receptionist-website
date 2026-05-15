@@ -276,9 +276,9 @@ export default function IndustriesPage() {
                   Now Enterprise Ready
                 </div>
                 <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
-                  AI Voice Solutions Built for{" "}
+                  AI Voice Automation Built for{" "} 
                   <span className="bg-gradient-to-r from-rose-500 via-primary to-orange-500 bg-clip-text text-transparent">
-                    Every Industry
+                   Industry-Specific Workflows
                   </span>
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-lg">
@@ -640,7 +640,7 @@ export default function IndustriesPage() {
             <div className="grid md:grid-cols-4 gap-8 mb-12">
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <img src="/logo.png" alt="Callacy AI" className="w-9 h-9 rounded-xl object-cover" />
+                  <img src="/logo.webp" alt="Callacy AI" className="w-9 h-9 rounded-xl object-cover" />
                   <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Callacy AI</span>
                 </div>
                 <p className="text-sm text-muted-foreground mb-4">AI-powered voice agents that transform your business communications.</p>

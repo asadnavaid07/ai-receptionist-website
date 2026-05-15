@@ -40,7 +40,7 @@ export default function HowToBuildAIReceptionists() {
                 How to Build AI Receptionists
               </h1>
               <img
-                src="/BlogPictures/how-to-build-ai-receptionists.png"
+                src="/BlogPictures/how-to-build-ai-receptionists.webp"
                 alt="How to Build AI Receptionists"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

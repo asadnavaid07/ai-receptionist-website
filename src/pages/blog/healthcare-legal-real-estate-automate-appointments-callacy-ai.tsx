@@ -100,7 +100,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
                 </span>
               </h1>
                <img 
-                  src="/BlogPictures/healthcare-legal-real-estate-automate-appointments-callacy-ai.png" 
+                  src="/BlogPictures/healthcare-legal-real-estate-automate-appointments-callacy-ai.webp" 
                   alt="Healthcare Legal Real Estate Automate Appointments"
                   title="How Healthcare Legal and Real Estate Businesses Automate Appointments With Callacy AI"
                   className="w-full rounded-2xl shadow-xl"
@@ -170,7 +170,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               
               <h2>How AI receptionist Handle Real-World Appointment Scheduling</h2>
                 <img 
-                  src="/BlogPictures/healthcare-legal-real-estate-automate-appointments-callacy-ai-4.png" 
+                  src="/BlogPictures/healthcare-legal-real-estate-automate-appointments-callacy-ai-4.webp" 
                   alt="How AI Receptionists Handle Real-World Appointment Scheduling"
                   title="How AI Receptionists Handle Real-World Appointment Scheduling"
                   className="w-full rounded-2xl shadow-xl"
@@ -336,7 +336,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               
               <h2>Inbound and Outbound Campaign Automation</h2>
                 <img 
-                  src="/BlogPictures/healthcare-legal-real-estate-automate-appointments-callacy-ai-3.png" 
+                  src="/BlogPictures/healthcare-legal-real-estate-automate-appointments-callacy-ai-3.webp" 
                   alt="Inbound and Outbound Campaign Automation"
                   title="Inbound and Outbound Campaign Automation"
                   className="w-full rounded-2xl shadow-xl"

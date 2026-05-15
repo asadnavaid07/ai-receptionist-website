@@ -14,7 +14,7 @@ const BlogPost = () => {
       <article className="max-w-4xl mt-[4rem] mx-auto px-4 py-12 prose prose-lg prose-gray dark:prose-invert">
         <h1>How <strong>Callacy-AI Call Systems</strong> Manage <strong>Intelligent Phone Workflows</strong></h1>
 <img 
-                src="/BlogPictures/callacy-ai-intelligent-phone-workflows.png" 
+                src="/BlogPictures/callacy-ai-intelligent-phone-workflows.webp" 
                 alt="callacy-ai-intelligent-phone-workflows"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
@@ -229,7 +229,7 @@ const BlogPost = () => {
 
         <h2>Setting Up Intelligent Phone Workflows: A Practical Roadmap</h2>
 <img 
-                src="/BlogPictures/callacy-ai-intelligent-phone-workflows-2.png" 
+                src="/BlogPictures/callacy-ai-intelligent-phone-workflows-2.webp" 
                 alt="callacy-ai-intelligent-phone-workflows"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

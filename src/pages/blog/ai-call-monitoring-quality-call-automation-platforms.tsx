@@ -15,7 +15,7 @@ const BlogPost = () => {
         <h1>How AI Call Monitoring Ensures Quality in Call Automation Platforms</h1>
          <PublicHeader/>
            <img 
-                  src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms.png" 
+                  src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms.webp" 
                   alt="AI Call Monitoring Ensures Quality in Call Automation Platforms"
                   title="AI Call Monitoring Ensures Quality in Call Automation Platforms"
                   className="w-full rounded-2xl shadow-xl"
@@ -76,7 +76,7 @@ const BlogPost = () => {
         
         <h2>Why Quality Slips in Call Automation Platforms (And How Monitoring Catches It)</h2>
           <img 
-                  src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms-2.png" 
+                  src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms-2.webp" 
                   alt="ai-call-monitoring-quality-call-automation-platforms"
                   title="ai-call-monitoring-quality-call-automation-platforms"
                   className="w-full rounded-2xl shadow-xl"
@@ -258,7 +258,7 @@ const BlogPost = () => {
         
         <h2>How to Choose the Right AI Call Monitoring Setup</h2>
           <img 
-                  src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms-3.png" 
+                  src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms-3.webp" 
                   alt="AI Call Monitoring Ensures Quality in Call Automation Platforms"
                   title="AI Call Monitoring Ensures Quality in Call Automation Platforms"
                   className="w-full rounded-2xl shadow-xl"

@@ -16,7 +16,7 @@ const BlogPost = () => {
         <h1>What Role <strong>AI agents play in modern customer support</strong></h1>
         <PublicHeader/>
         <img 
-                src="/BlogPictures/callacy-ai-intelligent-phone-workflows.png" 
+                src="/BlogPictures/callacy-ai-intelligent-phone-workflows.webp" 
                 alt="callacy-ai-intelligent-phone-workflows"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

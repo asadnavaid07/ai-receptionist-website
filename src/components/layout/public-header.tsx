@@ -110,7 +110,7 @@ export default function PublicHeader() {
           {/* LOGO */}
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
-              <img src="/logo.png" className="w-8 h-8" />
+              <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
               <span className="text-xl font-semibold">
                 Callacy AI
               </span>

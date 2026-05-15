@@ -94,7 +94,7 @@ export default function AgenticAIHandlingCalls() {
                 </span>
               </h1>
               <img 
-                src="/BlogPictures/Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help.png" 
+                src="/BlogPictures/Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help.webp" 
                 alt="Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
@@ -132,7 +132,7 @@ export default function AgenticAIHandlingCalls() {
               
               <h2>How AI Phone Agent Platforms Work</h2>
               <img 
-                src="/BlogPictures/Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help-2.png" 
+                src="/BlogPictures/Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help-2.webp" 
                 alt="Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
@@ -234,7 +234,7 @@ export default function AgenticAIHandlingCalls() {
               
               <h2>5 Common Mistakes to Avoid When Deploying AI Agents</h2>
               <img 
-                src="/BlogPictures/Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help.png" 
+                src="/BlogPictures/Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help.webp" 
                 alt="Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

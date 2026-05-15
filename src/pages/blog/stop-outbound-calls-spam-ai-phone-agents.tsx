@@ -122,7 +122,7 @@ export default function StopOutboundCallsSpamBlog() {
               </div>
             </div>
             <img 
-              src="/BlogPictures/stop-outbound-calls-spam-ai-phone-agents.png" 
+              src="/BlogPictures/stop-outbound-calls-spam-ai-phone-agents.webp" 
               alt="How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents"
               className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
             />
@@ -175,7 +175,7 @@ export default function StopOutboundCallsSpamBlog() {
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
               <h2>How AI Phone Agents Help Prevent Spam Labeling</h2>
               <img 
-                src="/BlogPictures/stop-outbound-calls-spam-ai-phone-agents-2.png" 
+                src="/BlogPictures/stop-outbound-calls-spam-ai-phone-agents-2.webp" 
                 alt="AI Phone Agents preventing spam"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 my-6"
               />
