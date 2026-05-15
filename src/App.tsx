@@ -59,6 +59,7 @@ const AnsweringServiceCostVsAIPhoneAgents = lazy(() => import("@/pages/blog/answ
 const TraditionalSystemsVsCallacyAI = lazy(() => import("@/pages/blog/traditional-systems-vs-callacy-ai-solutions"));
 const HowToBuildAIReceptionists = lazy(() => import("@/pages/blog/how-to-build-ai-receptionists"));
 const ServicesType = lazy(() => import("@/pages/ServicesType"));
+const RealEsate = lazy(() => import("@/pages/industries/realstate"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -106,7 +107,7 @@ export default function App() {
           <Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
           <Route path="/industries" component={IndustriesPage} />
           {/* <Route path="/industries/healthcare" component={HealthcareIndustryPage} /> */}
-          <Route path="/industries/:slug" component={ServicesType} />
+          <Route path="/industry/:slug" component={ServicesType} />
           {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
           <Route path="/blog/callacy-vs-bland-ai" component={CallacyVsBlandAI} />
           <Route path="/blog/callacy-vs-vapi" component={CallacyVsVapi} />
@@ -142,6 +143,9 @@ export default function App() {
           <Route path="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" component={AnsweringServiceCostVsAIPhoneAgents} />
           <Route path="/blog/traditional-systems-vs-callacy-ai-solutions" component={TraditionalSystemsVsCallacyAI} />
           <Route path="/blog/how-to-build-ai-receptionists" component={HowToBuildAIReceptionists} />
+           {/* Industries */}
+           <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
+          <Route path="/industries/real-estate" component={RealEsate} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
