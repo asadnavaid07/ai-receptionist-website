@@ -426,7 +426,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
          
           <div
             id="demo-section"
-            className={isUS ? "w-full" : "mt-80 md:mt-12 w-full"}
+            className={isUS ? "w-full mt-80 md:mt-12" : "mt-80 md:mt-12 w-full"}
           >
             <ConversationDemo
               ref={demoRef}
