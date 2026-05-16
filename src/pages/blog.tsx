@@ -197,6 +197,15 @@ const blogPosts = [
     readTime: "15 min"
   },
   {
+    slug: "/blog/how-ai-receptionists-help-hospitals-urgent-care-centers",
+    title: "How AI Receptionists Can Help Hospitals and Urgent Care Centers",
+    excerpt: "See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support.",
+    icon: Stethoscope,
+    color: "from-teal-500 to-cyan-500",
+    category: "Industry",
+    readTime: "18 min"
+  },
+  {
     slug: "/blog/how-to-learn-ai-workflow-automation",
     title: "How to Learn AI Workflow Automation",
     excerpt: "Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in this complete beginner's guide",
@@ -204,6 +213,14 @@ const blogPosts = [
     color: "from-purple-500 to-violet-500",
     category: "Technology",
     readTime: "12 min"
+  }, {
+    slug: "/blog/how-ai-receptionists-help-hospitals-urgent-care-centers",
+    title: "Smarter Patient Communication With AI Receptionists",
+    excerpt: "See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support.",
+    icon: Headphones,
+    color: "from-purple-500 to-violet-500",
+    category: "Technology",
+    readTime: "10 min"
   },
 ];
 

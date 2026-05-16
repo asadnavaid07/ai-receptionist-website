@@ -58,6 +58,7 @@ const HowToSellAIVoiceAgents = lazy(() => import("@/pages/blog/how-to-sell-ai-vo
 const AnsweringServiceCostVsAIPhoneAgents = lazy(() => import("@/pages/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared"));
 const TraditionalSystemsVsCallacyAI = lazy(() => import("@/pages/blog/traditional-systems-vs-callacy-ai-solutions"));
 const HowToBuildAIReceptionists = lazy(() => import("@/pages/blog/how-to-build-ai-receptionists"));
+const HowAIReceptionistsHelpHospitals = lazy(() => import("@/pages/blog/how-ai-receptionists-help-hospitals-urgent-care-centers"));
 const ServicesType = lazy(() => import("@/pages/ServicesType"));
 const RealEsate = lazy(() => import("@/pages/industries/realstate"));
 const Automotive =lazy(()=>import("@/pages/industries/automotive"));
@@ -153,6 +154,7 @@ export default function App() {
           <Route path="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" component={AnsweringServiceCostVsAIPhoneAgents} />
           <Route path="/blog/traditional-systems-vs-callacy-ai-solutions" component={TraditionalSystemsVsCallacyAI} />
           <Route path="/blog/how-to-build-ai-receptionists" component={HowToBuildAIReceptionists} />
+          <Route path="/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" component={HowAIReceptionistsHelpHospitals} />
           <Route path="/blog/how-to-learn-ai-workflow-automation" component={HowtoLearnAIWorkflowAutomation}/>
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
