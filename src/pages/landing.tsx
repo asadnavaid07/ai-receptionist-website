@@ -179,9 +179,114 @@ const FAQ_CATEGORIES = [
     ],
   },
 ];
-
+const usFAQ_CATEGORIES = [
+  {
+    label: "AI Calling",
+    icon: "📞",
+    items: [
+      {
+        question: "How does Callacy handle incoming calls?",
+        answer: "Every call is answered by a natural-sounding voice agent on the first ring. It works out what the caller actually needs, gathers the right details, books appointments, answers common questions, and only brings in a human when the situation genuinely calls for it. No hold music. No IVR maze.",
+      },
+      {
+        question: "How natural does the voice actually sound?",
+        answer: "Natural enough that most callers do not ask. The voices are built on real conversational patterns, not scripted, not robotic. You can hear it yourself in the demo above before committing to anything.",
+      },
+      {
+        question: "What happens if the AI cannot handle something?",
+        answer: "It escalates cleanly. Callacy is built to recognize when a conversation needs a human and to transfer the call live with full context, so your team is never starting from scratch.",
+      },
+      {
+        question: "Can a human jump into a live call?",
+        answer: "Yes, at any point. Your team can monitor active calls and step in whenever they choose. The caller never experiences a disruption.",
+      },
+      {
+        question: "Can I keep my existing phone number?",
+        answer: "Yes. Port your current number across in minutes, or use the free number included with every plan.",
+      },
+    ],
+  },
+  {
+    label: "Automation",
+    icon: "⚙️",
+    items: [
+      {
+        question: "What is the Automation Engine?",
+        answer: "The Callacy Automation Engine is an event-driven workflow system that runs actions automatically based on triggers. When a call ends, a form is submitted, or a condition is met, the engine fires rules — sending follow-ups, updating records, triggering outbound calls, and more — without any manual effort.",
+      },
+      {
+        question: "What is Custom Workflow Automation?",
+        answer: "Custom Workflow Automation lets you build multi-step business workflows using natural language. Just describe what you want — 'Call all leads from last week every Monday at 9 AM, then send a follow-up SMS if no answer' — and Callacy compiles it into a live, executable workflow. No coding required.",
+      },
+      {
+        question: "How does the Smart Prompt Generator work?",
+        answer: "The Smart Prompt Generator analyses your business type, industry, and goals, then auto-generates a fully structured AI agent prompt for you. It uses a 9-section architecture covering persona, tasks, tone, escalation rules, and more — so your agent is production-ready out of the box.",
+      },
+      {
+        question: "Can workflows be scheduled to run automatically?",
+        answer: "Yes. Callacy's NL Workflow Scheduler supports one-time scheduled runs and recurring schedules (daily, weekdays, weekly, monthly) with full timezone support. Workflows fire automatically in the background — no manual triggering needed.",
+      },
+      {
+        question: "What is the AI Business Assistant?",
+        answer: "The AI Business Assistant is a chat-based interface inside your dashboard that helps you set up and manage your business using plain language. Ask it to create agents, configure workflows, update pricing, draft prompts, or pull reports — it handles the work for you using tool-calling AI.",
+      },
+    ],
+  },
+  {
+    label: "Business Features",
+    icon: "💼",
+    items: [
+      {
+        question: "How does Automated Appointment Booking work?",
+        answer: "Callacy's AI agent can book, reschedule, and cancel appointments during live phone calls. It checks real-time availability, confirms slots with callers verbally, and syncs directly to your calendar — no human needed. Callers simply say when they're available and the AI handles the rest.",
+      },
+      {
+        question: "What is the Quote Automation feature?",
+        answer: "Quote Automation lets your AI agent generate accurate price quotes during a call. The agent gathers job details from the caller, applies your pricing rules, and delivers a quote verbally — or sends it via SMS or email immediately after the call. Quotes can be approved, revised, or converted to invoices automatically.",
+      },
+      {
+        question: "How does Invoice Automation work?",
+        answer: "Callacy can automatically generate and send invoices after a job is completed, a quote is accepted, or a trigger condition is met. Invoices are created from your pricing rules, branded with your business details, and dispatched via email with a payment link — reducing manual admin to zero.",
+      },
+      {
+        question: "What is the Pricing Engine?",
+        answer: "The Pricing Engine stores your service rates, labour costs, and business rules in a structured format your AI agent can access in real time during calls. It supports tiered pricing, conditional rates, add-ons, and discounts — so your AI always quotes accurately based on your actual pricing.",
+      },
+      {
+        question: "Can Callacy handle CRM and customer management?",
+        answer: "Yes. Callacy includes a built-in CRM that tracks every customer interaction, call history, quotes, invoices, and appointments. Customer records are created and updated automatically from call data, so your team always has full context without manual data entry.",
+      },
+    ],
+  },
+  {
+    label: "Pricing & Setup",
+    icon: "🚀",
+    items: [
+      {
+        question: "How long does setup take?",
+        answer: "Most businesses are up and running within 30 minutes. Create your AI agent using the Smart Prompt Generator, connect your phone number, and configure your workflows. Templates for common industries speed up the process even further.",
+      },
+      {
+        question: "Is there a free trial?",
+        answer: "Yes. Every new account starts with free trial minutes so you can experience Callacy's full call quality before committing. No credit card required to start.",
+      },
+      {
+        question: "How does billing work for calls?",
+        answer: "Callacy uses a minute-first billing model. You're charged per minute of actual call time. Subscription plans include a monthly minute allocation, and additional minutes are billed at a per-minute rate. There are no setup fees or per-call charges on top.",
+      },
+      {
+        question: "Is my data secure?",
+        answer: "Absolutely. We use enterprise-grade AES-256-GCM encryption for all stored credentials, and all calls and transcripts are secured in transit and at rest. HIPAA-compliant options are available for healthcare providers. You have full control over data retention policies.",
+      },
+      {
+        question: "Do you support white-label and agency accounts?",
+        answer: "Yes. Callacy is built for agencies. You can white-label the entire platform with your own branding, manage multiple client accounts from a single dashboard, set custom pricing for your clients, and offer the full Callacy feature set under your own brand.",
+      },
+    ],
+  },
+];
 const FAQ_ITEMS = FAQ_CATEGORIES.flatMap(cat => cat.items);
-
+const USFAQ_ITEMS = usFAQ_CATEGORIES.flatMap(cat => cat.items);
 export default function Landing({ countryConfig }: { countryConfig?: CountryPricingConfig } = {}) {
   const [email, setEmail] = useState("");
   const [activeFaqCategory, setActiveFaqCategory] = useState(0);
@@ -190,6 +295,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   const [customAgent, setCustomAgent] = useState<{ demoToken: string; agentName: string } | null>(null);
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
+  const isUS = countryConfig?.country === 'us';
 
   useEffect(() => {
     const isCountryPage = !!countryConfig;
@@ -299,7 +405,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       <PublicHeader />
       <div className='w-full bg-pink-100/20'>
         
-     <HeroComponent onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)} />
+     <HeroComponent
+          onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
+          countryConfig={countryConfig}
+          eyebrow={isUS ? "Our AI receptionist is always Ready" : undefined}
+          headline={isUS ? "The AI Receptionist Built to Answer Every Call, Win Every Lead, and Run Your Front Desk on Autopilot." : undefined}
+          description={isUS ? "AI receptionist that answers every call in a voice so natural your callers never think twice, and handles inbound calls, outbound follow-ups, appointment bookings, and automated business workflows without anyone lifting a finger." : undefined}
+        />
       </div>
 
       <main id="main-content">
@@ -311,9 +423,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         
           
           {/* Live AI Demo directly in hero */}
+         
           <div
             id="demo-section"
-            className="mt-80 md:mt-12 w-full"
+            className={isUS ? "w-full" : "mt-80 md:mt-12 w-full"}
           >
             <ConversationDemo
               ref={demoRef}
@@ -350,7 +463,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </h2>
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-              Callacy actually does something about what it hears. Every call gets understood in context, and the right action fires the moment it's needed. No human chasing required.
+              {isUS
+                ? "Callacy does not just listen. It acts. Every call is understood in full context, and the right response fires the moment it is needed. No one has to chase anything down. No one has to remember to follow up. The work is done while the call is still in progress."
+                : "Callacy actually does something about what it hears. Every call gets understood in context, and the right action fires the moment it's needed. No human chasing required."}
             </p>
           </motion.div>
 
@@ -367,50 +482,21 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </p>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[
-              { 
-    icon: AlertTriangle, 
-    trigger: "Hints at canceling", 
-    action: "Opens a ticket and pings a manager",
-    color: "from-amber-500 to-orange-500",
-    emoji: "🟠"
-  },
-  { 
-    icon: TrendingUp, 
-    trigger: "Sounds like a high-value lead", 
-    action: "Alerts the sales team instantly",
-    color: "from-green-500 to-emerald-500",
-    emoji: "🟢"
-  },
-  { 
-    icon: BellRing, 
-    trigger: "Gets frustrated or urgent", 
-    action: "Escalates the call right then and there",
-    color: "from-red-500 to-rose-500",
-    emoji: "🔴"
-  },
-  { 
-    icon: Calendar, 
-    trigger: "Wants to book something", 
-    action: "Drops the appointment straight into your calendar",
-    color: "from-blue-500 to-cyan-500",
-    emoji: "🔵"
-  },
-  { 
-    icon: Headphones, 
-    trigger: "Calls when no one's around", 
-    action: "Steps in seamlessly, a human can jump in any time",
-    color: "from-gray-400 to-gray-500",
-    emoji: "⚪"
-  },
-  { 
-    icon: Ticket, 
-    trigger: "Reports a problem", 
-    action: "Logs the details and sends a follow-up by SMS or email",
-    color: "from-purple-500 to-violet-500",
-    emoji: "🟣"
-  },
-              ].map((item, i) => (
+              {(isUS ? [
+                { icon: AlertTriangle, trigger: "Hints at canceling", action: "A ticket opens, and the right person on your team gets a heads-up before the call even ends.", color: "from-amber-500 to-orange-500", emoji: "🟠" },
+                { icon: TrendingUp, trigger: "Sounds like a high-value lead", action: "Your sales team gets an instant alert so they can step in at exactly the right moment.", color: "from-green-500 to-emerald-500", emoji: "🟢" },
+                { icon: BellRing, trigger: "Gets frustrated or urgent", action: "The call escalates live. A human takes over with full context, no awkward handoff.", color: "from-red-500 to-rose-500", emoji: "🔴" },
+                { icon: Calendar, trigger: "Wants to book something", action: "The appointment is added straight to your calendar. Confirmed, locked in, done.", color: "from-blue-500 to-cyan-500", emoji: "🔵" },
+                { icon: Headphones, trigger: "Calls when no one is around", action: "Callacy steps in seamlessly. A human can always jump in. It is just never required.", color: "from-gray-400 to-gray-500", emoji: "⚪" },
+                { icon: Ticket, trigger: "Reports a problem", action: "The details are logged, and a follow-up is automatically sent through the appropriate channel.", color: "from-purple-500 to-violet-500", emoji: "🟣" },
+              ] : [
+                { icon: AlertTriangle, trigger: "Hints at canceling", action: "Opens a ticket and pings a manager", color: "from-amber-500 to-orange-500", emoji: "🟠" },
+                { icon: TrendingUp, trigger: "Sounds like a high-value lead", action: "Alerts the sales team instantly", color: "from-green-500 to-emerald-500", emoji: "🟢" },
+                { icon: BellRing, trigger: "Gets frustrated or urgent", action: "Escalates the call right then and there", color: "from-red-500 to-rose-500", emoji: "🔴" },
+                { icon: Calendar, trigger: "Wants to book something", action: "Drops the appointment straight into your calendar", color: "from-blue-500 to-cyan-500", emoji: "🔵" },
+                { icon: Headphones, trigger: "Calls when no one's around", action: "Steps in seamlessly, a human can jump in any time", color: "from-gray-400 to-gray-500", emoji: "⚪" },
+                { icon: Ticket, trigger: "Reports a problem", action: "Logs the details and sends a follow-up by SMS or email", color: "from-purple-500 to-violet-500", emoji: "🟣" },
+              ]).map((item, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, y: 20 }}
@@ -447,7 +533,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             className="text-center"
           >
             <div className="inline-block p-6 rounded-2xl bg-gradient-to-r from-red-700/5 via-red-800/5 to-pink-500/5 dark:from-red-700/10 dark:via-red-800/10 dark:to-pink-500/10 border border-primary/20">
-              <p className="text-slate-500 dark:text-slate-400 text-lg mb-2">This isn't a chatbot bolted onto a phone line. It's an autonomous voice engine that runs your workflows while the call is still happening.</p>
+              <p className="text-slate-500 dark:text-slate-400 text-lg mb-2">{isUS ? "This is not a basic phone menu bolted onto a business line. It is a voice engine that runs your entire call workflow throughout the conversation." : "This isn't a chatbot bolted onto a phone line. It's an autonomous voice engine that runs your workflows while the call is still happening."}</p>
               <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                 Callacy is an{" "}
                 <span className="bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
@@ -473,7 +559,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="font-semibold group-hover:text-primary transition-colors">Voice Workflow Automation</h3>
                 </div>
-                <p className="text-sm text-muted-foreground">Turn ordinary phone calls into automated follow-throughs. Bookings, tickets, alerts, the lot.</p>
+                <p className="text-sm text-muted-foreground">{isUS ? "Turn every phone call into a complete, automatic follow-through. Bookings, tickets, and alerts are handled as soon as intent is detected." : "Turn ordinary phone calls into automated follow-throughs. Bookings, tickets, alerts, the lot."}</p>
                 <div className="mt-3 flex items-center text-sm text-primary font-medium">
                   Learn more <ArrowRight className="w-4 h-4 ml-1" />
                 </div>
@@ -487,7 +573,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="font-semibold group-hover:text-primary transition-colors">Missed Call Automation</h3>
                 </div>
-                <p className="text-sm text-muted-foreground">Human first, AI is always on standby. Nothing slips past midnight, weekends, or lunch breaks.</p>
+                <p className="text-sm text-muted-foreground">{isUS ? "Human first, always. When no one is available, Callacy steps in so nothing slips through on a weekend, after midnight, or over lunch." : "Human first, AI is always on standby. Nothing slips past midnight, weekends, or lunch breaks."}</p>
                 <div className="mt-3 flex items-center text-sm text-primary font-medium">
                   Learn more <ArrowRight className="w-4 h-4 ml-1" />
                 </div>
@@ -501,7 +587,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="font-semibold group-hover:text-primary transition-colors">White-Label AI Calling</h3>
                 </div>
-                <p className="text-sm text-muted-foreground">Spin up your own branded voice platform on top of ours, ready to resell.</p>
+                <p className="text-sm text-muted-foreground">{isUS ? "Launch your own branded voice platform built on top of ours. Ready to deploy, ready to resell." : "Spin up your own branded voice platform on top of ours, ready to resell."}</p>
                 <div className="mt-3 flex items-center text-sm text-primary font-medium">
                   Learn more <ArrowRight className="w-4 h-4 ml-1" />
                 </div>
@@ -550,7 +636,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </h2>
 
               <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
-               Type a workflow the way you'd explain it to a teammate over coffee. Callacy reads it, compiles it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real follow-ups.
+               {isUS?"Write a workflow the way you would explain it to a teammate over coffee. Callacy reads it, turns it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real results.":"   Type a workflow the way you'd explain it to a teammate over coffee. Callacy reads it, compiles it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real follow-ups."
+
+               }
+            
 
               </p>
 
@@ -654,8 +743,94 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             >
               {/* Desktop flow rail */}
               <div className="hidden lg:block absolute top-[28px] left-[calc(25%-12px)] right-[calc(25%-12px)] h-px bg-gradient-to-r from-blue-400 via-violet-400 via-amber-500 to-emerald-500 opacity-25 z-0" />
+   {isUS &&
+    [
+  {
+    step: "01",
+    icon: <MessageSquare className="w-6 h-6" />,
+    title: "Describe in Plain English",
+    desc: "Write your workflow as if you were explaining it to a colleague. No code, no diagrams. Just plain sentences that say exactly what you want to happen.",
+    gradient: "from-blue-500 to-indigo-600",
+    shadow: "shadow-blue-500/30",
+    glow: "group-hover:shadow-blue-500/20",
+    ring: "ring-blue-200 dark:ring-blue-900/60",
+    label: "bg-blue-50 dark:bg-blue-950/40 border-blue-200/80 dark:border-blue-800/50",
+    tag: "text-blue-600 dark:text-blue-400",
+  },
 
-              {[
+  {
+    step: "02",
+    icon: <Brain className="w-6 h-6" />,
+    title: "Callacy Compiles the Plan",
+    desc: "The system pulls out every task, timing, condition, and contact and stitches them into a structured automation in seconds.",
+    gradient: "from-violet-500 to-purple-600",
+    shadow: "shadow-violet-500/30",
+    glow: "group-hover:shadow-violet-500/20",
+    ring: "ring-violet-200 dark:ring-violet-900/60",
+    label: "bg-violet-50 dark:bg-violet-950/40 border-violet-200/80 dark:border-violet-800/50",
+    tag: "text-violet-600 dark:text-violet-400",
+  },
+
+  {
+    step: "03",
+    icon: <Clock className="w-6 h-6" />,
+    title: "Auto-Schedules and Runs",
+    desc: "Set it once. It runs on repeat, daily, weekly, or on a specific date, adjusted for whatever timezone your business operates in.",
+    gradient: "from-amber-500 to-orange-500",
+    shadow: "shadow-amber-500/30",
+    glow: "group-hover:shadow-amber-500/20",
+    ring: "ring-amber-200 dark:ring-amber-900/60",
+    label: "bg-amber-50 dark:bg-amber-950/40 border-amber-200/80 dark:border-amber-800/50",
+    tag: "text-amber-600 dark:text-amber-400",
+  },
+
+  {
+    step: "04",
+    icon: <Phone className="w-6 h-6" />,
+    title: "Real Calls, Real Actions",
+    desc: "Your agent makes outbound calls, locks in appointments, sends follow-ups, and keeps records up to date. Hands stay off the wheel.",
+    gradient: "from-emerald-500 to-teal-500",
+    shadow: "shadow-emerald-500/30",
+    glow: "group-hover:shadow-emerald-500/20",
+    ring: "ring-emerald-200 dark:ring-emerald-900/60",
+    label: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-800/50",
+    tag: "text-emerald-600 dark:text-emerald-400",
+  },
+].map((card, i) => (
+  <motion.div
+    key={i}
+    variants={fadeInUp}
+    className="relative flex flex-col items-center text-center group z-10 h-full"
+  >
+    {/* Big numbered badge */}
+    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${card.gradient} flex items-center justify-center text-white text-xl font-black mb-6 shadow-xl ${card.shadow} ring-4 ring-white dark:ring-slate-950 relative z-10 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-2xl`}>
+      {card.step}
+    </div>
+
+    {/* Card */}
+    <motion.div
+      whileHover={{ y: -6 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className={`w-full flex-1 rounded-2xl border p-6 ${card.label} shadow-md group-hover:shadow-xl ${card.glow} transition-all duration-300 overflow-hidden relative`}
+    >
+      {/* Faint ghost number */}
+      <span className={`absolute -bottom-3 -right-2 text-8xl font-black leading-none select-none opacity-[0.07] ${card.tag} pointer-events-none`}>
+        {card.step}
+      </span>
+
+      {/* Icon */}
+      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.gradient} flex items-center justify-center text-white mx-auto mb-4 shadow-lg relative z-10`}>
+        {card.icon}
+      </div>
+
+      <p className={`text-[10px] font-extrabold uppercase tracking-widest mb-2 ${card.tag}`}>Step {card.step}</p>
+      <h3 className="font-bold text-foreground text-base mb-2 leading-snug">{card.title}</h3>
+      <p className="text-muted-foreground text-sm leading-relaxed relative z-10">{card.desc}</p>
+    </motion.div>
+  </motion.div>
+))
+   }
+             {!isUS && [
                  {
     step: "01",
     icon: <MessageSquare className="w-6 h-6" />,
@@ -739,6 +914,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     <p className="text-muted-foreground text-sm leading-relaxed relative z-10">{card.desc}</p>
                   </motion.div>
                 </motion.div>
+             
               ))}
             </motion.div>
           </div>
@@ -750,7 +926,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             viewport={{ once: true }}
           >
             <ul role="list" aria-label="Natural Language Workflow Automation features" className="flex flex-wrap justify-center gap-3 list-none p-0 m-0">
-              {[
+              {!isUS && [
                 { icon: "📞", label: "Real outbound calls" },
                 { icon: "🔁", label: "Recurring schedules" },
                 { icon: "📅", label: "Calendar booking" },
@@ -762,6 +938,23 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 { icon: "✨", label: "Zero code required" },
                 { icon: "⚡", label: "Sub-60s compile" },
               ].map((tag) => (
+                <li key={tag.label} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-foreground/75 bg-white dark:bg-slate-900 border border-border hover:border-red-700/40 hover:text-red-700 shadow-sm transition-all duration-200">
+                  <span aria-hidden="true">{tag.icon}</span>
+                  {tag.label}
+                </li>
+              ))}
+               {isUS && [
+  { icon: "📞", label: "Real outbound calls" },
+  { icon: "🔁", label: "Recurring schedules" },
+  { icon: "📅", label: "Calendar booking" },
+  { icon: "💬", label: "Follow-up messaging" },
+  { icon: "🔍", label: "Lead filtering" },
+  { icon: "🔄", label: "CRM sync" },
+  { icon: "🧠", label: "Multi-step logic" },
+  { icon: "🌍", label: "Timezone aware" },
+  { icon: "✨", label: "Zero code required" },
+  { icon: "⚡", label: "Sub-60s compile" },
+].map((tag) => (
                 <li key={tag.label} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-foreground/75 bg-white dark:bg-slate-900 border border-border hover:border-red-700/40 hover:text-red-700 shadow-sm transition-all duration-200">
                   <span aria-hidden="true">{tag.icon}</span>
                   {tag.label}
@@ -797,7 +990,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Skip the blank page. Pick a template built around how real businesses take calls, then tweak it to sound like you. Live in minutes, not weeks.
+              {isUS
+                ? "Every template is built around how real businesses handle calls and is already configured for the conversations your callers actually have. Tweak the voice, adjust the logic, and go live in minutes."
+                : "Skip the blank page. Pick a template built around how real businesses take calls, then tweak it to sound like you. Live in minutes, not weeks."}
             </p>
           </motion.div>
 
@@ -810,9 +1005,27 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               viewport={{ once: true }}
               className="space-y-4"
             >
-              {[
+              {!isUS &&[
                 { icon: Calendar, title: "Appointment Booking", desc: "Smart scheduling with calendar sync", color: "from-red-500 to-red-600" },
                 { icon: Zap, title: "Lead Qualification", desc: "Score and route prospects instantly", color: "from-orange-500 to-amber-600" },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  whileHover={{ scale: 1.02, x: 5 }}
+                  className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
+                >
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
+                    <item.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">{item.title}</h4>
+                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+               {isUS && [
+                { icon: Calendar, title: "Appointment Booking", desc: "Smart scheduling with calendar sync", color: "from-red-500 to-red-600" },
+                { icon: Zap, title: "Lead Qualification", desc: "Score and route every prospect the moment they call", color: "from-orange-500 to-amber-600" },
               ].map((item, i) => (
                 <motion.div
                   key={i}
@@ -919,9 +1132,27 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               viewport={{ once: true }}
               className="space-y-4"
             >
-              {[
+              {!isUS && [
                 { icon: MessageSquare, title: "Customer Support", desc: "AI-powered issue resolution", color: "from-emerald-500 to-green-600" },
                 { icon: Shield, title: "Payment Recovery", desc: "Empathetic debt collection", color: "from-rose-700 to-red-800" },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  whileHover={{ scale: 1.02, x: -5 }}
+                  className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
+                >
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
+                    <item.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">{item.title}</h4>
+                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+                {isUS && [
+                { icon: MessageSquare, title: "Customer Support", desc: "Intelligent issue handling that resolves before it escalates", color: "from-emerald-500 to-green-600" },
+                { icon: Shield, title: "Payment Recovery", desc: " Sensitive, empathetic conversations that actually convert", color: "from-rose-700 to-red-800" },
               ].map((item, i) => (
                 <motion.div
                   key={i}
@@ -985,7 +1216,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="text-base">
-                    Seamlessly integrate Knowledgebase Q&A customer support with specific processes, eliminating queue time and achieving partial or complete automation of your most voluminous use cases.
+                    {isUS
+                      ? "Handle every incoming call with a knowledge-driven agent that resolves questions, follows your specific processes, and eliminates queue time. Partial or full automation of your highest-volume call types, without a single person placed on hold."
+                      : "Seamlessly integrate Knowledgebase Q&A customer support with specific processes, eliminating queue time and achieving partial or complete automation of your most voluminous use cases."}
                   </CardDescription>
                 </CardContent>
               </Card>
@@ -1001,7 +1234,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="text-base">
-                    End Robocalls. Take an automated, yet humanized and intelligent approach for SMS, chat and phone calling for always-on or specific campaigns.
+                    {isUS
+                      ? "Automated, intelligent, and genuinely human-sounding. Run re-engagement calls, follow-up sequences, and scheduled campaigns without a robocall in sight."
+                      : "End Robocalls. Take an automated, yet humanized and intelligent approach for SMS, chat and phone calling for always-on or specific campaigns."}
                   </CardDescription>
                 </CardContent>
               </Card>
@@ -1017,7 +1252,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="text-base">
-                    APIs are available to connect your IVR with our Virtual PBX, supporting any carrier, as well as text for SMS and WhatsApp.
+                    {isUS
+                      ? "Connect your existing phone setup through open APIs. Supports any carrier and provides follow-up messaging through the channels your customers already use."
+                      : "APIs are available to connect your IVR with our Virtual PBX, supporting any carrier, as well as text for SMS and WhatsApp."}
                   </CardDescription>
                 </CardContent>
               </Card>
@@ -1047,7 +1284,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Four simple steps to deploy your AI voice agent. No coding required.
+              {isUS ? "Four steps. No developers. No technical handoff. Just a working AI receptionist on your business line." : "Four simple steps to deploy your AI voice agent. No coding required."}
             </motion.p>
           </motion.div>
 
@@ -1074,7 +1311,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="text-2xl font-bold mb-2">1. Build Your Agent</h3>
                   <p className="text-muted-foreground mb-4">
-                    Start from an industry template, tune the personality, and pick a voice that fits the brand. Done.
+                    {isUS && "Start from an industry template, tune the personality, and select a voice that matches your brand. Done before you finish your first cup of coffee"
+}
+                    {!isUS &&
+
+                    "Start from an industry template, tune the personality, and pick a voice that fits the brand. Done."
+                    } 
                   </p>
                   <div className="flex flex-wrap gap-2 md:justify-end">
                     <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Industry Templates</span>
@@ -1121,7 +1363,11 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="text-2xl font-bold mb-2">2. Test Conversations</h3>
                   <p className="text-muted-foreground mb-4">
-                    Run real simulated calls through our testing suite. 30+ edge cases checked automatically, with live previews and voice samples.
+                    {isUS && "Run real simulated calls through 30+ edge cases, automatically checked. Live previews and voice samples so you know exactly what your callers will hear."}
+                    {!isUS &&
+
+                      "Run real simulated calls through our testing suite. 30+ edge cases checked automatically, with live previews and voice samples."
+                    }
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Live Preview</span>
@@ -1150,7 +1396,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="text-2xl font-bold mb-2">3. Deploy Everywhere</h3>
                   <p className="text-muted-foreground mb-4">
-                    One click to go live on phone, web, SMS, and API. Instant global availability.
+                    {isUS && "One click puts your agent live on your phone line, web presence, and API. Instant availability, no downtime, no redirect issues."
+
+                    }
+                    {!isUS &&
+
+                    "One click to go live on phone, web, SMS, and API. Instant global availability."
+                    }
                   </p>
                   <div className="flex flex-wrap gap-2 md:justify-end">
                     <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Phone Calls</span>
@@ -1197,7 +1449,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="text-2xl font-bold mb-2">4. Scale & Monitor</h3>
                   <p className="text-muted-foreground mb-4">
-                    Handle 10,000+ concurrent calls. Real-time dashboards, sentiment tracking, and AI-driven optimization tips as you grow.
+                  {isUS &&
+
+                    "Handle 10,000+ concurrent calls. Real-time dashboards, sentiment tracking, and AI-driven optimization tips as you grow."
+                    }
+                    {!isUS && "Handle thousands of concurrent calls. Watch sentiment scores, call summaries, and workflow outcomes in real time, with optimization tips that improve performance as you grow."
+ }
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Live Dashboard</span>
@@ -1258,7 +1515,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </motion.h3>
             <motion.p variants={fadeInUp} className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-              Different industries, different conversations, same intelligent voice underneath. See how Callacy adapts to your work environment.
+              {isUS ? "Different businesses run different conversations. Callacy adapts to each one. Same intelligent voice underneath, completely different behavior on top depending on the field." : "Different industries, different conversations, same intelligent voice underneath. See how Callacy adapts to your work environment."}
             </motion.p>
           </motion.div>
 
@@ -1274,7 +1531,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 icon: Stethoscope,
                 title: "Healthcare",
                 subtitle: "Patient Experience",
-                description: "Handles patient conversations end-to-end, from booking to follow-up, with HIPAA-compliant logging baked in.",
+                description: isUS ? "Manages patient scheduling, intake questions, and after-hours calls with HIPAA-compliant logging built in from the start. Patients get fast, professional answers. Your staff gets their time back." : "Handles patient conversations end-to-end, from booking to follow-up, with HIPAA-compliant logging baked in.",
                 color: "rose",
                 features: [
                   "Intelligent scheduling",
@@ -1287,7 +1544,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 icon: Building2,
                 title: "Real Estate",
                 subtitle: "Property Management",
-                description: "Qualifies leads, schedules showings, fields tenant requests — keeping your pipeline moving while you're in meetings.",
+                description: isUS ? "Qualifies buyer and seller leads the moment they call, books showings automatically, and handles tenant and maintenance requests while you are in meetings or out on site." : "Qualifies leads, schedules showings, fields tenant requests — keeping your pipeline moving while you're in meetings.",
                 color: "amber",
                 features: [
                   "Lead pre-qualification",
@@ -1300,7 +1557,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 icon: Landmark,
                 title: "Financial",
                 subtitle: "Lending & Services",
-                description: "Compliant conversations around inquiries, payments, and collections — with intelligent exception handling and full audit trails.",
+                description: isUS ? "Handles loan inquiries, payment reminders, and sensitive collections calls with intelligent exception routing and a complete audit trail on every conversation." : "Compliant conversations around inquiries, payments, and collections — with intelligent exception handling and full audit trails.",
                 color: "blue",
                 features: [
                   "Loan pre-screening",
@@ -1425,13 +1682,16 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             className="text-center mb-16"
           >
             <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
-              Honest Pricing{" "}
-              <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-                No Per-Minute Surprises
-              </span>
+              {isUS ? (
+                <>Start Free.{" "}<span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Scale Only When It Is Earning.</span></>
+              ) : (
+                <>Honest Pricing{" "}<span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">No Per-Minute Surprises</span></>
+              )}
             </motion.h3>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).
+              {isUS
+                ? "Every new account gets one full month free, capped at 90 minutes, with no credit card required. After that, pick the plan that fits your call volume. Predictable monthly rates, straightforward overage pricing, no hidden charges anywhere."
+                : <span>Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).</span>}
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-4 inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary">
               <Check className="w-4 h-4 text-green-500" />
@@ -1565,7 +1825,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </h3>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Join hundreds of businesses already transforming their customer communications.
+              {isUS ? "Hundreds of businesses have already made the switch. Here is what changed." : "Join hundreds of businesses already transforming their customer communications."}
             </p>
           </motion.div>
 
@@ -1703,7 +1963,21 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           >
             {/* Category Tabs */}
             <div className="flex flex-wrap justify-center gap-2 mb-10">
-              {FAQ_CATEGORIES.map((cat, idx) => (
+              {!isUS &&FAQ_CATEGORIES.map((cat, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveFaqCategory(idx)}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 border ${
+                    activeFaqCategory === idx
+                      ? "bg-gradient-to-r from-red-700 to-red-800 text-white border-transparent shadow-lg shadow-red-900/20"
+                      : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-red-700/40"
+                  }`}
+                >
+                  <span>{cat.icon}</span>
+                  {cat.label}
+                </button>
+              ))}
+               {isUS && usFAQ_CATEGORIES.map((cat, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActiveFaqCategory(idx)}
@@ -1777,7 +2051,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </h3>
             <p className="text-lg text-muted-foreground mb-8">
-              Thousands of businesses already have. Drop your email below, and we'll have your AI receptionist live in the time it takes to make a coffee.
+              {isUS
+                ? "Thousands of businesses have already answered that question. Your AI receptionist can be live before your next customer picks up the phone. No technical setup, no long-term contract, no missed opportunities waiting on the other end of the line."
+                : "Thousands of businesses already have. Drop your email below, and we'll have your AI receptionist live in the time it takes to make a coffee."}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">

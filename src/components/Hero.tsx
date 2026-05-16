@@ -15,6 +15,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // import Microphone from './diamond-mic';
 import { APP_BASE, APP_WS_BASE } from "@/lib/api";
 import { DemoSignupModal } from "./demo-signup-modal";
+import { type CountryPricingConfig } from "@/lib/country-pricing";
 
 declare global {
   interface Window {
@@ -262,13 +263,25 @@ const DEMO_AGENTS = [
 
 type DemoScenario = typeof DEMO_AGENTS[number]['id'];
 
+const COUNTRY_FLAGS: Record<string, string> = {
+  us: "🇺🇸",
+  uk: "🇬🇧",
+  au: "🇦🇺",
+  nz: "🇳🇿",
+  ca: "🇨🇦",
+};
+
 interface HeroComponentProps {
   onBuildWebsite?: (url: string) => void;
   customAgentId?: string;
   customDemoToken?: string;
+  countryConfig?: CountryPricingConfig;
+  eyebrow?: string;
+  headline?: string;
+  description?: string;
 }
 
-const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroComponentProps) => {
+const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, countryConfig, eyebrow, headline, description }: HeroComponentProps) => {
 
   // Demo state
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
@@ -468,39 +481,56 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken }: HeroC
       {/* Badge */}
       <div className="bg-[#F5CFCF] flex justify-center items-center text-[12px] sm:text-[14px] md:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] mb-3 max-w-fit">
         <span className="spark">
-          <img
-            src="/Hero/star.webp"
-            alt="star"
-            className="w-[20px] h-[20px] sm:w-[25px] sm:h-[25px]"
-          />
+          
+            <img
+              src="/Hero/star.webp"
+              alt="star"
+              className="w-[20px] h-[20px] sm:w-[25px] sm:h-[25px]"
+            />
+        
         </span>
-
-        <span>REVOLUTIONARY AI BREAKTHROUGH</span>
+        <span>
+          {eyebrow
+            ? eyebrow.toUpperCase()
+            : countryConfig
+              ? `OUR AI RECEPTIONIST IS ALWAYS READY `
+              : "REVOLUTIONARY AI BREAKTHROUGH"}
+        </span>
       </div>
 
       {/* Heading */}
       <div className="relative z-10">
 
-        <h1 className="text-[2.4rem] leading-[40px] md:text-4xl lg:text-[58px] 2xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
-          World’s First{" "}
-          <span className="text-[#D21323]">
-            Intelligent
-          </span>
-        </h1>
-
-        <h2 className="text-[2.4rem] leading-[40px] md:text-4xl lg:text-[58px] 2xl:text-[58px] xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
-          Phone AI That Thinks
-          <br />
-          Speaks & Acts
-        </h2>
+        {headline ? (
+          <h1 className="text-[2.2rem] leading-[38px] md:text-4xl lg:text-[52px] 2xl:text-5xl font-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+            {headline}
+          </h1>
+        ) : (
+          <>
+            <h1 className="text-[2.4rem] leading-[40px] md:text-4xl lg:text-[58px] 2xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+              World’s First{" "}
+              <span className="text-[#D21323]">
+                Intelligent
+              </span>
+            </h1>
+            <h2 className="text-[2.4rem] leading-[40px] md:text-4xl lg:text-[58px] 2xl:text-[58px] xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
+              Phone AI That Thinks
+              <br />
+              Speaks & Acts
+            </h2>
+          </>
+        )}
 
         {/* Paragraph */}
         <p className="mt-3 text-[15px] sm:text-[17px] lg:text-[18px] 2xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
-          Handles inbound & outbound calls, books appointments,
-          qualifies leads, escalates issues and automates business workflows
-          <span className="font-bold text-[#D21323]">
-            {" "} 24/7
-          </span>
+          {description ? description : (
+            <>
+              Handles inbound & outbound calls, books appointments,
+              qualifies leads, escalates issues and automates business workflows
+              <span className="font-bold text-[#D21323]"> 24/7</span>
+            </>
+          )}
+         
         </p>
 
                 <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">

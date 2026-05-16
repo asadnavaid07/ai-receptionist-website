@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { Switch, Route } from "wouter";
+import { lazy, Suspense, useEffect } from "react";
+import { Switch, Route, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { PromoPopupController } from "@/components/promo-popup";
 import { CookieConsentBanner } from "@/components/cookie-consent";
@@ -84,9 +84,36 @@ function PageLoader() {
   );
 }
 
+function GeoRedirect() {
+  const [location, navigate] = useLocation();
+
+  useEffect(() => {
+    // Only redirect on the root page; skip if already on any country or subpage route
+    if (location !== "/") return;
+
+    const cached = sessionStorage.getItem("callacy_geo");
+    if (cached) {
+      if (cached === "US") navigate("/us", { replace: true });
+      return;
+    }
+
+    fetch("https://ipapi.co/country/", { signal: AbortSignal.timeout(3000) })
+      .then((r) => r.text())
+      .then((country) => {
+        const code = country.trim();
+        sessionStorage.setItem("callacy_geo", code);
+        if (code === "US") navigate("/us", { replace: true });
+      })
+      .catch(() => { /* silently fail — show default page */ });
+  }, [location, navigate]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <>
+      <GeoRedirect />
       <Suspense fallback={<PageLoader />}>
         <Switch>
           <Route path="/">{() => <Landing />}</Route>

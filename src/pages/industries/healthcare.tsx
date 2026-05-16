@@ -190,7 +190,7 @@ const howItWorks = [
     <>
       <title>AI Phone Agents for Healthcare | Callacy AI</title>
       <meta name="description" content="Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care." />
-      
+       
       <PublicHeader />
         <div className="min-h-screen bg-white text-black">
         
