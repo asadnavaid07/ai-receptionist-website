@@ -409,7 +409,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
           countryConfig={countryConfig}
           eyebrow={isUS ? "Our AI receptionist is always Ready" : undefined}
-          headline={isUS ? "The AI Receptionist Built to Answer Every Call, Win Every Lead, and Run Your Front Desk on Autopilot." : undefined}
+          headline={isUS ? "The AI Receptionist That Answers Every Call Like a Human." : undefined}
           description={isUS ? "AI receptionist that answers every call in a voice so natural your callers never think twice, and handles inbound calls, outbound follow-ups, appointment bookings, and automated business workflows without anyone lifting a finger." : undefined}
         />
       </div>
