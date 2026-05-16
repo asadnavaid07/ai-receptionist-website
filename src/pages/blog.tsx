@@ -213,6 +213,15 @@ const blogPosts = [
     color: "from-purple-500 to-violet-500",
     category: "Technology",
     readTime: "12 min"
+  },
+  {
+    slug: "/blog/best-ai-receptionist-for-small-business",
+    title: "Best AI Receptionist for Small Business",
+    excerpt: "Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US.",
+    icon: Phone,
+    color: "from-blue-500 to-indigo-500",
+    category: "Guide",
+    readTime: "20 min"
   }, {
     slug: "/blog/how-ai-receptionists-help-hospitals-urgent-care-centers",
     title: "Smarter Patient Communication With AI Receptionists",
@@ -221,6 +230,15 @@ const blogPosts = [
     color: "from-purple-500 to-violet-500",
     category: "Technology",
     readTime: "10 min"
+  },
+  {
+    slug: "/blog/best-ai-phone-answering-service",
+    title: "Best AI Phone Answering Service in 2026",
+    excerpt: "Looking for the best AI phone answering service? Compare the top 9 tools with real pricing, features, and pros and cons to pick the right one for your business.",
+    icon: Phone,
+    color: "from-indigo-500 to-violet-500",
+    category: "Comparison",
+    readTime: "22 min"
   },
 ];
 
