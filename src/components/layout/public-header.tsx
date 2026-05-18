@@ -17,6 +17,14 @@ import {
   Globe,
   Wrench,
   Shield,
+  Smile,
+  Zap,
+  Home,
+  Lock,
+  Wind,
+  Droplets,
+  Sparkles,
+  UtensilsCrossed,
 } from "lucide-react";
 
 import { LucideIcon } from "lucide-react";
@@ -41,10 +49,44 @@ type NavLink = {
 
 /* ================= COMPONENT ================= */
 
+const globalIndustries: NavItem[] = [
+  { name: "Healthcare", href: "/industries/healthcare", icon: Stethoscope },
+  { name: "Real Estate", href: "/industries/real-estate", icon: Building2 },
+  { name: "Financial Services", href: "/industry/financial-services", icon: Landmark },
+  { name: "Legal", href: "/industry/legal", icon: Scale },
+  { name: "Education", href: "/industry/education", icon: GraduationCap },
+  { name: "E-commerce & Retail", href: "/industry/e-commerce", icon: ShoppingCart },
+  { name: "Hospitality & Travel", href: "/industry/hospitality-travel", icon: Plane },
+  { name: "Home Services", href: "/industry/home-services", icon: Wrench },
+  { name: "Automotive", href: "/industries/automotive", icon: Car },
+  { name: "Recruitment & HR", href: "/industry/recruitment-hr", icon: Users },
+  { name: "Government", href: "/industry/government-services", icon: Globe },
+  { name: "Security", href: "/industry/security", icon: Shield },
+];
+
+const usIndustries: NavItem[] = [
+  { name: "Healthcare", href: "/industries/healthcare", icon: Stethoscope },
+  { name: "Dental", href: "/industry/dental", icon: Smile },
+  { name: "Law Firm", href: "/industry/law-firm", icon: Scale },
+  { name: "Real Estate", href: "/industries/real-estate", icon: Building2 },
+  { name: "HVAC", href: "/industry/hvac", icon: Wind },
+  { name: "Plumbing", href: "/industry/plumbing", icon: Droplets },
+  { name: "Electricians", href: "/industry/electricians", icon: Zap },
+  { name: "Roofing", href: "/industry/roofing", icon: Home },
+  { name: "Locksmith", href: "/industry/locksmith", icon: Lock },
+  { name: "Automotive Repair", href: "/industries/automotive", icon: Car },
+  { name: "Insurance", href: "/industry/insurance", icon: Shield },
+  { name: "Salons & Spa", href: "/industry/salons-spa", icon: Sparkles },
+  { name: "Restaurants", href: "/industry/restaurants", icon: UtensilsCrossed },
+];
+
 export default function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [location] = useLocation();
+
+  const isUS = location === "/us" || location.startsWith("/us/");
+  const industries = isUS ? usIndustries : globalIndustries;
 
   const navLinks: NavLink[] = [
     {
@@ -66,26 +108,12 @@ export default function PublicHeader() {
     {
       name: "Industries",
       isDropdown: true,
-      items: [
-        { name: "Healthcare", href: "/industries/healthcare", icon: Stethoscope },
-        { name: "Real Estate", href: "/industries/real-estate", icon: Building2 },
-        { name: "Financial Services", href: "/industry/financial-services", icon: Landmark },
-        { name: "Legal", href: "/industry/legal", icon: Scale },
-        { name: "Education", href: "/industry/education", icon: GraduationCap },
-        { name: "E-commerce & Retail", href: "/industry/e-commerce", icon: ShoppingCart },
-        { name: "Hospitality & Travel", href: "/industry/hospitality-travel", icon: Plane },
-        { name: "Home Services", href: "/industry/home-services", icon: Wrench },
-        { name: "Automotive", href: "/industries/automotive", icon: Car },
-        { name: "Recruitment & HR", href: "/industry/recruitment-hr", icon: Users },
-        { name: "Government", href: "/industry/government-services", icon: Globe },
-        { name: "Security", href: "/industry/security", icon: Shield },
-      ],
+      items: industries,
     },
-    { name: "About Us", href: "/about" },
+    { name: "About Us", href: "/about" },{ name: "Contact Us", href: "/contact" },
     {
       name: "Pricing",
-      href:"/pricing",
-    
+      href: isUS ? "/pricing/us" : "/pricing",
     },
     { name: "Docs", href: "/docs" },
     { name: "Blog", href: "/blog" },
@@ -148,6 +176,14 @@ export default function PublicHeader() {
                           </span>
                         </Link>
                       ))}
+                      {link.name === "Industries" && (
+                        <Link href={isUS ? "/industries/us" : "/industries"}>
+                          <span className="flex items-center gap-2 px-4 py-2 border-t mt-1 text-primary font-medium hover:bg-primary/5 cursor-pointer">
+                            <Globe className="w-4 h-4" />
+                            View All Industries →
+                          </span>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 );
@@ -222,6 +258,14 @@ export default function PublicHeader() {
                             </span>
                           </Link>
                         ))}
+                        {link.name === "Industries" && (
+                          <Link href={isUS ? "/industries/us" : "/industries"}>
+                            <span className="flex gap-2 py-2 text-primary font-medium border-t mt-1 pt-2">
+                              <Globe className="w-4 h-4" />
+                              View All Industries →
+                            </span>
+                          </Link>
+                        )}
                       </div>
                     )}
                   </div>
