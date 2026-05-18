@@ -65,12 +65,12 @@ const globalIndustries: NavItem[] = [
 ];
 
 const usIndustries: NavItem[] = [
-  { name: "Healthcare", href: "/us/industry/healthcare", icon: Stethoscope },
+  { name: "Healthcare", href: "/us/industries/healthcare", icon: Stethoscope },
   { name: "Dental", href: "/us/industry/dental", icon: Smile },
   { name: "Law Firm", href: "/us/industry/law-firm", icon: Scale },
-  { name: "Real Estate", href: "/us/industry/real-estate", icon: Building2 },
+  { name: "Real Estate", href: "/us/industries/real-estate", icon: Building2 },
   { name: "HVAC", href: "/us/industry/hvac", icon: Wind },
-  { name: "Plumbing", href: "/us/industry/plumbing", icon: Droplets },
+  { name: "Plumbing", href: "/us/industries/plumbing", icon: Droplets },
   { name: "Electricians", href: "/us/industry/electricians", icon: Zap },
   { name: "Roofing", href: "/us/industry/roofing", icon: Home },
   { name: "Locksmith", href: "/us/industry/locksmith", icon: Lock },

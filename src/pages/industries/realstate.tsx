@@ -1,427 +1,339 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import {
-  Check,
+import { 
+  Phone, 
+  ArrowRight, 
+  Check, 
   Shield,
   Clock,
+  Calendar,
   HeadphonesIcon,
+  FileText,
   User,
   AlertTriangle,
   ChevronDown,
   ChevronUp,
+  PhoneCall,
+  Flag,
   Zap,
   CalendarCheck,
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  Lock,
-  Home,
-  TrendingUp,
+  ArrowDown
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-
-export default function RealEstatePage() {
+import { useParams } from "wouter";
+export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-
+const { slug } = useParams();
   useSEO({
-    title: "AI Receptionist for Real Estate | Callacy AI",
-    description:
-      "Callacy keeps your real estate business responsive around the clock, handling buyer inquiries, rental questions, and seller calls so your team stays focused on closing deals.",
-    canonical: "https://callacy.com/industries/real-estate",
+    title: "AI Phone Agents for Real State | Callacy AI",
+    description: "Every missed call is a missed listing, property viewing, or commission. Callacy AI receptionist handles buyer inquiries, rental questions, and seller calls 24/7, so your team can focus on closing deals instead of chasing phones. ",
+    canonical: "https://callacy.com/industries/realstate",
   });
+ const formattedSlug = slug
+  ?.split("-")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
+const bottleneckCards = [
+  {
+    icon: Clock,
+    title: "Missed after-hours calls",
+    description:
+      "Property buyers don’t follow a 9-to-5 schedule. AI answers every call instantly, whether it’s a weekend showing request or a late-night inquiry."
+  },
+  {
+    icon: Calendar,
+    title: "Manual viewing scheduling",
+    description:
+      "Stop wasting agent time on phone tags. AI syncs directly with your CRM and calendar to automatically book property viewings."
+  },
+  {
+    icon: Phone,
+    title: "Long hold times",
+    description:
+      "Serious buyers don’t wait; they call the next agent on their list. AI delivers zero-wait-time service, keeping leads engaged."
+  },
+  {
+    icon: FileText,
+    title: "Repetitive FAQ overload",
+    description:
+      "Automate answers about pricing, location, square footage, and amenities so your agents can focus on closing deals."
+  },
+  {
+    icon: User,
+    title: "Lead overload during peak hours",
+    description:
+      "When a new listing or open house triggers a flood of calls, AI handles the volume without dropping a single lead."
+  },
+  {
+    icon: AlertTriangle,
+    title: "Hot leads missed",
+    description:
+      "AI are instantly identified as serious buyers and urgent inquiries, then routed to the right agent."
+  }
+];
+const howItWorks = [
+  {
+    id: 1,
+    title: "AI answers every incoming call",
+    description:
+      "Zero hold time. Zero missed leads. Just a warm, professional greeting on the very first ring."
+  },
+  {
+    id: 2,
+    title: "Understands intent and speaks naturally",
+    description:
+      "Advanced conversational AI that feels human and confidently understands real estate terms like mortgage, listing, amenities, and closing."
+  },
+  {
+    id: 3,
+    title: "Books, routes, or resolves instantly",
+    description:
+      "Direct integration with your calendar and CRM for seamless operations and faster deal progression."
+  }
+];
 
-  const painPoints = [
-    {
-      icon: Clock,
-      title: "After-hours calls go to voicemail",
-      description:
-        "Home buyers shop on their own schedule: evenings, weekends, holidays. When your office is closed, Callacy is not. Each call gets a live, intelligent response, whether it is a Saturday night showing request or a Monday morning price inquiry.",
-    },
-    {
-      icon: CalendarCheck,
-      title: "Scheduling eats up agent time",
-      description:
-        "Back-and-forth phone tags to book a viewing is time no agent should be spending. Callacy connects directly with your calendar and CRM, locking in property viewings and open house slots without a single human touchpoint.",
-    },
-    {
-      icon: PhoneIncoming,
-      title: "Hold times drive buyers to competitors",
-      description:
-        "Serious buyers do not wait. If they hit a busy tone or a hold queue, they move on to the next listing. Callacy picks up instantly with zero hold time and zero lost leads.",
-    },
-    {
-      icon: MessageSquare,
-      title: "The same questions, answered a hundred times a day",
-      description:
-        "Pricing, square footage, parking, pet policies. Your agents field these questions constantly. Callacy handles it all automatically, so your team is only pulled in when it truly matters.",
-    },
-    {
-      icon: AlertCircle,
-      title: "Peak-hour call floods",
-      description:
-        "A new listing goes live. An open house gets announced. Suddenly, your phones are ringing off the hook. Callacy scales instantly with no dropped calls, no overwhelmed staff, and no leads slipping through the cracks.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Hot leads are getting lost in the shuffle",
-      description:
-        "Not every caller is browsing. Some are ready to make an offer today. Callacy flags urgent buyers and routes them to the right agent immediately so your highest-value leads always get first attention.",
-    },
-  ];
-
-  const features = [
-    {
-      icon: Clock,
-      title: "24/7 Call Answering",
-      description:
-        "Buyers, sellers, and tenants can reach your agency any time with no answering machine and no missed opportunities.",
-    },
-    {
-      icon: CalendarCheck,
-      title: "Viewing Scheduling",
-      description:
-        "Callacy functions as your AI appointment booking for property showings, syncing directly with your calendar so nothing gets double-booked or overlooked.",
-    },
-    {
-      icon: User,
-      title: "Intelligent Lead Qualification",
-      description:
-        "Captures buyer budget, move-in timeline, property preferences, and financing status, all before an agent gets involved.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Hot Lead Escalation",
-      description:
-        "Cash buyers and ready-to-close clients get flagged and routed immediately. No serious lead sits in a queue.",
-    },
-    {
-      icon: PhoneIncoming,
-      title: "Zero Wait Times",
-      description:
-        "No hold music. No 'please leave a message.' Just a fast, helpful response that keeps buyers engaged.",
-    },
-    {
-      icon: Shield,
-      title: "Secure Data Handling",
-      description:
-        "Enterprise-grade encryption protects every client interaction, listing detail, and transaction record.",
-    },
-  ];
-
-  const workflowItems = [
-    "Property viewing scheduling",
-    "New listing inquiries",
-    "Rental property questions",
-    "Buyer pre-qualification calls",
-    "Hot lead detection and routing",
-    "Follow-up reminders",
-    "Mortgage and financing FAQs",
-    "Commission and fee questions",
-    "Open house registrations",
-    "Tenant maintenance requests",
-  ];
+ const realEstateWorkflows = [
+  "Property viewing scheduling",
+  "New listing inquiries",
+  "Rental property questions",
+  "Buyer pre-qualification",
+  "Hot lead routing",
+  "Follow-up reminders",
+  "Mortgage and financing FAQs",
+  "Commission and fee inquiries",
+  "Open house registrations",
+  "Tenant maintenance requests"
+];
 
   const integrations = [
-    { name: "HubSpot", logo: "📊" },
-    { name: "Salesforce", logo: "☁️" },
-    { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "Zocdoc", logo: "📋" },
-    { name: "MLS Platforms", logo: "🏠" },
-  ];
+  { name: "HubSpot", logo: "📊" },
+  { name: "Salesforce", logo: "☁️" },
+  { name: "Google Calendar", logo: "📅" },
+  { name: "Zapier", logo: "⚡" },
+  { name: "Cliniko", logo: "🏥" },
+  { name: "Zocdoc", logo: "📋" }
+];
 
-  const faqs = [
-    {
-      question: "Can Callacy book viewings directly into our CRM?",
-      answer:
-        "Yes. Callacy integrates with your existing real estate CRM and calendar tools to automatically schedule property viewings, open house slots, and consultations with no manual entry required.",
-    },
-    {
-      question: "How are urgent buyers and hot leads handled?",
-      answer:
-        "Callacy listens for buying signals during every call, including urgency, financing readiness, and specific timelines. When it detects a high-intent caller, it flags the lead and routes them to the right agent in real time.",
-    },
-    {
-      question: "Is client information kept secure?",
-      answer:
-        "Absolutely. Callacy uses enterprise-grade encryption and is built to meet GDPR and HIPAA standards, keeping every client conversation and transaction detail fully protected.",
-    },
-    {
-      question: "How does it handle calls after business hours?",
-      answer:
-        "The same way it handles calls during the day: immediately and professionally. After-hours callers get a full response, not a voicemail.",
-    },
-    {
-      question: "Can calls be routed to specific agents?",
-      answer:
-        "Yes. You define routing rules by inquiry type, agent specialty, property type, or location, and Callacy automatically follows them.",
-    },
-  ];
+const faqs = [
+  {
+    question: "Can Callacy book viewings directly into our CRM?",
+    answer:
+      "Yes. Callacy integrates with popular real estate CRMs and calendar tools to schedule property viewings, open house registrations, and consultations directly into your system."
+  },
+  {
+    question: "How are hot leads and urgent buyers handled?",
+    answer:
+      "The AI detects tone, budget mentions, and urgency signals to identify ready-to-close leads, then instantly routes them to your top agent."
+  },
+  {
+    question: "Is client information secure?",
+    answer:
+      "Absolutely. Enterprise-grade encryption and secure data handling keep your clients' personal information and deal details fully protected."
+  },
+  {
+    question: "How does it handle after-hours calls?",
+    answer:
+      "The AI is available 24/7. Whether it's an 11 PM property inquiry or a Sunday morning rental question, every call is professionally handled and logged for follow-up."
+  },
+  {
+    question: "Can calls be routed to specific agents?",
+    answer:
+      "Yes. You can set rules based on location, property type, price range, or language preference so calls reach the right agent every time."
+  }
+];
+
+const businessNeeds = [
+  {
+    icon: Clock,
+    title: "24/7 Answering",
+    description:
+      "Round-the-clock availability for buyers, sellers, and tenants, no matter when they call."
+  },
+  {
+    icon: CalendarCheck,
+    title: "Viewing Scheduling",
+    description:
+      "Automated property viewing and open house booking directly into your CRM."
+  },
+  {
+    icon: MessageSquare,
+    title: "Intelligent Lead Qualification",
+    description:
+      "AI captures buyer budget, timeline, and preferences to pre-qualify leads on the call."
+  },
+  {
+    icon: Shield,
+    title: "Secure Data Handling",
+    description:
+      "Enterprise-grade security to protect client information and transaction details."
+  },
+  {
+    icon: PhoneIncoming,
+    title: "Zero Wait Times",
+    description:
+      "No more serious buyers hanging up because they were left on hold."
+  },
+  {
+    icon: AlertCircle,
+    title: "Hot Lead Detection",
+    description:
+      "Instant recognition and escalation of cash buyers or ready-to-close clients."
+  }
+];
 
   return (
     <>
-      <title>AI Receptionist for Real Estate | Callacy AI</title>
-      <meta
-        name="description"
-        content="Callacy keeps your real estate business responsive around the clock, handling buyer inquiries, rental questions, and seller calls so your team stays focused on closing deals."
-      />
-
+      <title>AI Phone Agents for Real Estate | Callacy AI</title>
+      <meta name="description" content="Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care." />
+      
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
-
-        {/* ── HERO ── */}
-        <section className="py-24 mt-16 bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="min-h-screen bg-white text-black">
+        
+        {/* Top Hero Section */}
+        <section className="py-20 mt-16 bg-white text-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
+              className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6 leading-tight">
-                AI Receptionist for{" "}
-                <span className="text-red-600">Real Estate</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Real Estate</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                Buyers make decisions fast, and they rarely call twice. Callacy keeps your real estate
-                business responsive around the clock, handling buyer inquiries, rental questions, and
-                seller calls so your team stays focused on what actually moves the needle: closing deals.
+              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              Every missed call is a missed listing, property viewing, or commission. Callacy AI receptionist handles buyer inquiries, rental questions, and seller calls 24/7, so your team can focus on closing deals instead of chasing phones. 
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white px-10 py-4 text-lg">
+                  <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-8 py-4">
                     Start Free Trial
+                    <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </a>
-              </div>
-              <div className="grid sm:grid-cols-3 gap-6 max-w-2xl mx-auto text-sm">
-                {[
-                  { label: "24/7 Availability", sub: "No inquiry goes unanswered, day or night" },
-                  { label: "0.2s Response Time", sub: "Fast enough to keep serious buyers on the line" },
-                  { label: "98% Accuracy", sub: "Dependable lead capture, every single call" },
-                ].map((stat, i) => (
-                  <div key={i} className="text-center">
-                    <p className="font-bold text-black text-lg">{stat.label}</p>
-                    <p className="text-gray-500 text-sm mt-1">{stat.sub}</p>
-                  </div>
-                ))}
+              
               </div>
             </motion.div>
+
+            {/* Statistics */}
+            <div className="grid md:grid-cols-3 gap-8 text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                <div className="text-3xl font-bold text-black mb-2">
+                <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Availability</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-green-600 font-medium">Never miss a property inquiry</span>
+                </p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                <div className="text-3xl font-bold text-black mb-2">
+                <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Latency</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-yellow-600 font-medium">  Instant response for serious buyers</span>
+                </p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                <div className="text-3xl font-bold text-black mb-2">
+                <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-green-600 font-medium">Reliable lead capture every time</span>
+                </p>
+              </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* ── PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50">
+        {/* Trust Header */}
+        {/* <section className="py-6   border-b border-gray-200">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-6">
+              <p className="text-sm text-gray-600">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
+            </div>
+            <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-green-500" />
+                <span>HIPAA Compliant</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Flag className="w-4 h-4 text-blue-500" />
+                <span>Australian Owned</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-yellow-500" />
+                <span>Sub-1s Latency</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <PhoneCall className="w-4 h-4 text-purple-500" />
+                <span>10k+ Daily Calls</span>
+              </div>
+            </div>
+          </div>
+        </section> */}
+
+        {/* AI vs Traditional Comparison */}
+       
+
+        {/* Hero Section with Bottleneck */}
+        <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl sm:text-5xl font-bold text-black mb-6">
-                Real Estate Calls Are Costing You More Than You Think
-              </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
-                The phone is still the fastest path to a deal in real estate. But between showings,
-                client meetings, and paperwork, nobody has time to answer every ring. Here is where
-                most agencies quietly bleed leads:
-              </p>
+              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+               Real Estate Calls Shouldn't Slow Down Your Deals
+              </h1>
+              {/* <p className="text-gray-600 max-w-2xl mx-auto">
+               Phone lines are the lifeline of any clinic, but they are also the biggest source of stress for your front desk. Here is where most practices lose patients and time:
+              </p> */}
             </motion.div>
 
+            {/* Problem Cards Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {painPoints.map((card, index) => (
+              {bottleneckCards.map((card, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-white p-6 border border-gray-200 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black">{card.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{card.description}</p>
+                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
+                  <p className="text-gray-600">{card.description}</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-
-        {/* ── FEATURE 1: ALWAYS AVAILABLE ── */}
-        <section className="bg-black text-white py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/answer-calls-anytime.jpg"
-                  alt="Always available for real estate calls"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Caller
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      Is the property on Maple Street still available?
-                    </p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 text-sm">
-                      It is! Would you like to schedule a viewing? I have openings tomorrow at 10 AM or 2 PM. Which works better for you?
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Always Available. Always Professional.
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Sending a caller to voicemail is not just inconvenient; it is also disrespectful. It
-                  signals that your agency is not ready. Callacy gives every caller a warm, knowledgeable
-                  response from the first ring, whether you are in a showing, on another call, or off for
-                  the weekend.
-                </p>
-                <p className="text-gray-400 text-lg leading-relaxed mt-4">
-                  As a reliable answering service for real estate, Callacy handles the front line of your
-                  communication so your team can focus on the relationships that lead to signed contracts.
-                </p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── FEATURE 2: ROUTINE CALLS ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Stop Losing Time on Routine Calls
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Winning a client often comes down to who picks up first and what they say next.
-                  Callacy's AI phone answering for real estate means callers never hit a dead end.
-                  Train your AI receptionist once with your listings, FAQs, and preferred tone, and
-                  it handles everything from there.
-                </p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/automate-routine-calls.jpg"
-                  alt="Stop losing time on routine calls"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Caller
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      What is the rental price for the 2-bedroom on Oak Ave?
-                    </p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 text-sm">
-                      That unit is listed at $2,400/month. Want me to book a showing for you this week?
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── FEATURE 3: TRANSCRIPTION ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/transcription-accuracy.jpg"
-                  alt="Message summaries that actually make sense"
-                  className="w-full h-72 object-cover rounded-2xl opacity-60"
-                />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Caller
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      We need to move in by the first of next month. Is that possible?
-                    </p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 text-sm">
-                      Understood. I will mark this as time-sensitive and have an agent follow up within the hour to confirm availability.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Message Summaries That Actually Make Sense
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Listening through voicemails after a long day is nobody's idea of a good time.
-                  Callacy captures the key details from every call, including caller name, inquiry type,
-                  and urgency level, then sends a clean, readable summary with a full recording attached.
-                </p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── FEATURES GRID ── */}
-        <section className="py-20 bg-white">
+          
+          <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -429,43 +341,39 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
-                Built Around How Real Estate Actually Works
-              </h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Real Estate Business Needs</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature, index) => (
+              {businessNeeds.map((need, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  className="p-6 border border-gray-200 rounded-2xl"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center mb-4">
-                    <feature.icon className="w-6 h-6 text-red-500" />
+                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                    <need.icon className="w-6 h-6 text-red-500" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
+                  <p className="text-gray-600 text-sm">{need.description}</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-
-        {/* ── COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+         <section className="py-20 bg-white text-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
-                Callacy vs. a Traditional Reception Team
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
               </h2>
             </motion.div>
 
@@ -480,21 +388,31 @@ export default function RealEstatePage() {
                   <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-green-700">Callacy AI</h3>
+                  <h3 className="text-2xl font-bold text-green-700">
+                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Callacy AI</span>
+                </h3>
                 </div>
                 <div className="space-y-4">
-                  {[
-                    "Available 24/7 — answers every inquiry, day or night",
-                    "Responds in under 1 second, no hold times ever",
-                    "Handles unlimited calls simultaneously during open days",
-                    "No sick days, no staff turnover, no missed leads",
-                    "Up to 90% less cost than a traditional reception team",
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-green-700 font-medium">{item}</span>
-                    </div>
-                  ))}
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">24/7 Unlimited Capacity</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">Instant Pickup (under 1 sec)</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">100% scalable as you grow</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">No sick days, no leave, no turnover</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">Up to 90% cost reduction</span>
+                  </div>
                 </div>
               </motion.div>
 
@@ -508,29 +426,148 @@ export default function RealEstatePage() {
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700">Traditional Team</h3>
+                  <h3 className="text-2xl font-bold text-red-700">
+                  <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Traditional Team</span>
+                </h3>
                 </div>
                 <div className="space-y-4">
-                  {[
-                    "Business hours only — leads go cold after 5 PM",
-                    "Hold times frustrate buyers who call multiple agents",
-                    "Call volume capped by the number of available staff",
-                    "Staff turnover means constant retraining and dropped leads",
-                    "High monthly salary, benefits, and overhead costs",
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-red-700 font-medium">{item}</span>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Limited to business hours</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Hold times and busy tones</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Limited to Staff Count</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Staff Turnover and Leave</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">High Monthly Salary</span>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+        {/* Automated Call Flow */}
+        <section className="py-20 bg-white text-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+             
+            </motion.div>
+
+            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              > <h2 className="text-3xl sm:text-5xl font-bold mb-4">
+                <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI Real Estate Receptionist Handles Calls Like Your Best Agent</span>
+              </h2>
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <Check className="w-4 h-4 text-white" />
                     </div>
-                  ))}
+                    <div>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-blue-600 font-medium">Natural conversation flow</span>
+                      </h3>
+                      <p className="text-gray-600">Buyers speak naturally while AI understands context and real estate terminology, from square footage and freehold to escrow and closing costs.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-purple-600 font-medium">Intelligent routing</span>
+                      </h3>
+                      <p className="text-gray-600"> Buying inquiries go to your sales agent, rentals to the leasing team, and maintenance issues to the property manager, all routed automatically.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-green-600 font-medium">Seamless integration</span>
+                      </h3>
+                      <p className="text-gray-600">connects directly with your existing CRM, MLS, and scheduling tools.</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+              >
+                <h3 className="text-xl font-bold text-center mb-8">
+                  <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
+                </h3>
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <PhoneIncoming className="w-10 h-10 text-white" />
+                    </div>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-blue-600 font-medium">Incoming Call</span>
+                    </h4>
+                    <p className="text-gray-600 text-sm">A buyer, seller, or tenant calls your agency.</p>
+                  </div>
+                  
+                  <div className="flex justify-center">
+                    <ArrowDown className="w-6 h-6 text-gray-400" />
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Zap className="w-10 h-10 text-white" />
+                    </div>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-purple-600 font-medium">AI Logic</span>
+                    </h4>
+                    <p className="text-gray-600 text-sm">AI processes intent and determines the right action, whether it's a viewing, listing inquiry, or routing request.</p>
+                  </div>
+                  
+                  <div className="flex justify-center">
+                    <ArrowDown className="w-6 h-6 text-gray-400" />
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <CalendarCheck className="w-10 h-10 text-white" />
+                    </div>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-green-600 font-medium">Outcome</span>
+                    </h4>
+                    <p className="text-gray-600 text-sm">Viewing scheduled, lead captured, or call routed to the right agent.</p>
+                  </div>
                 </div>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── HOW IT HANDLES CALLS ── */}
-        <section className="py-20 bg-white">
+        {/* How Callacy Works */}
+        <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -538,175 +575,65 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
-                Conversations That Sound Like Your Best Agent
-              </h2>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {[
-                {
-                  title: "Natural, context-aware dialogue",
-                  body: "Callacy understands real estate language, including square footage, freehold, escrow, closing costs, and HOA fees, so conversations flow naturally without the robotic back-and-forth buyers hate.",
-                  color: "text-blue-600",
-                },
-                {
-                  title: "Smart call routing",
-                  body: "Buying inquiries go to sales. Rental questions go to leasing. Maintenance requests go to the property manager. Callacy's AI call center for real estate logic automatically routes every call.",
-                  color: "text-purple-600",
-                },
-                {
-                  title: "Works with your existing stack",
-                  body: "Whether you are running HubSpot, Salesforce, or a custom MLS setup, Callacy connects cleanly. It is a true AI CRM platform for real estate agents, not another tool your team has to manage separately.",
-                  color: "text-green-600",
-                },
-                {
-                  title: "Workflow automation that removes the busywork",
-                  body: "From follow-up reminders to post-call summaries, Callacy's AI workflow automation for realtors keeps deals moving without anyone falling through the cracks.",
-                  color: "text-orange-600",
-                },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-4 p-6 border border-gray-200 rounded-2xl"
-                >
-                  <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <Check className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>{item.title}</h3>
-                    <p className="text-gray-600 leading-relaxed text-sm">{item.body}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── HOW A CALL BECOMES A DEAL ── */}
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
-                How a Call Becomes a Closed Deal
-              </h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  id: 1,
-                  title: "Answered on the first ring",
-                  description: "Zero hold time. Zero missed leads. A warm, professional greeting the moment the phone rings.",
-                },
-                {
-                  id: 2,
-                  title: "Intent understood. Response personalized.",
-                  description: "Callacy's conversational AI processes what the caller actually needs, whether it is a viewing request, price inquiry, or rental availability, and responds accordingly in plain English.",
-                },
-                {
-                  id: 3,
-                  title: "Action taken immediately",
-                  description: "Viewing booked. Lead captured. Call routed. Everything is logged in your CRM before the caller hangs up.",
-                },
-              ].map((step, index) => (
+              {howItWorks.map((step, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 }}
+                  transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-black">{step.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
+                  <p className="text-gray-600">{step.description}</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── WORKFLOW ITEMS ── */}
-        <section className="py-20 bg-white">
+        {/* Built for Real Healthcare Workflows */}
+        <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
-                What Callacy Handles for Your Agency
-              </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                This is not just AI customer support for real estate. It is a complete front-of-house
-                communication layer built for the pace of the property market.
-              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Healthcare Workflows</h2>
             </motion.div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {workflowItems.map((item, index) => (
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {realEstateWorkflows.map((workflow, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.06 }}
-                  className="p-4 border border-gray-200 rounded-xl hover:border-red-300 transition-colors"
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors"
                 >
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-3" />
-                  <p className="text-sm font-medium text-gray-800">{item}</p>
+                  <div className="w-2 h-2 bg-red-500 rounded-full mb-4"></div>
+                  <h3 className="font-medium">{workflow}</h3>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── PLATFORM CAPABILITIES ── */}
-        <section className="py-16 bg-black text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-2xl sm:text-3xl font-bold mb-6">
-                One Platform. Every Channel. Every Client.
-              </h2>
-              <p className="text-gray-400 text-lg leading-relaxed mb-4">
-                Beyond inbound calls, Callacy supports AI outbound calling for realtors with automated
-                follow-ups, lead re-engagement, and appointment reminders sent without your agents
-                lifting a finger. Combined with SMS and email touchpoints, it serves as a full AI
-                communication platform for realtors, keeping your pipeline warm at every stage.
-              </p>
-              <p className="text-gray-400 text-lg leading-relaxed mb-4">
-                For agencies managing multiple properties or locations, Callacy also works as an AI
-                receptionist for property management, handling tenant inquiries, maintenance
-                coordination, and lease-related questions across your entire portfolio.
-              </p>
-              <p className="text-gray-400 text-lg leading-relaxed">
-                Need a setup tailored to your team's exact workflow? Callacy's AI custom agents for
-                real estate can be trained on your specific listings, scripts, and routing rules so
-                every caller gets an experience that feels uniquely yours.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+        {/* Everything Your Business Needs */}
+      
 
-        {/* ── INTEGRATIONS ── */}
-        <section className="py-20 bg-white">
+        {/* Integrations Section */}
+        <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -714,9 +641,12 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
-                Integrates With the Tools You Already Use
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Works With Your Existing Tools
               </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Seamless integration with the software your healthcare clinic already uses.
+              </p>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -727,20 +657,20 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-400 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
-                  <div className="w-12 h-12 rounded-lg border border-gray-200 flex items-center justify-center text-2xl">
+                  <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
                   </div>
-                  <span className="font-medium text-black">{integration.name}</span>
+                  <span className="font-medium">{integration.name}</span>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── FAQ ── */}
-        <section className="py-20 bg-gray-50">
+        {/* FAQ Section */}
+        <section className="py-20 bg-white text-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -748,7 +678,7 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Frequently Asked Questions
               </h2>
             </motion.div>
@@ -760,25 +690,25 @@ export default function RealEstatePage() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden bg-white"
+                  transition={{ delay: index * 0.1 }}
+                  className="border border-gray-200 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 transition-colors"
                   >
-                    <h3 className="text-lg font-medium pr-4 text-black">{faq.question}</h3>
+                    <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-500" />
+                        <ChevronUp className="w-5 h-5 text-gray-600" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-500" />
+                        <ChevronDown className="w-5 h-5 text-gray-600" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -787,51 +717,49 @@ export default function RealEstatePage() {
           </div>
         </section>
 
-        {/* ── FINAL CTA ── */}
-        <section className="py-24 bg-red-600 text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Bottom Hero Section */}
+        <section className="py-20 bg-white text-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center"
             >
-              <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-                Your Next Serious Buyer Is One Call Away
-              </h2>
-              <p className="text-xl text-red-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Make sure someone is there to answer it. Callacy keeps your agency reachable,
-                responsive, and ready to convert, around the clock and without the overhead.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
+Stop Missing Valuable Real Estate Leads  </h1>
+              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+             Every missed call is a lost commission. Our AI receptionist ensures you never lose a serious buyer or seller to a competitor because of poor phone service. </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+              
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    className="bg-white text-red-600 hover:bg-gray-100 px-10 py-4 text-lg font-bold"
-                  >
+                  <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-red-100">
+              
+              <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4" />
+                  <Shield className="w-4 h-4 text-green-500" />
                   <span>GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Lock className="w-4 h-4" />
+                  <Shield className="w-4 h-4 text-blue-500" />
                   <span>HIPAA Ready</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <HeadphonesIcon className="w-4 h-4" />
+                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
                   <span>24/7 Support</span>
                 </div>
               </div>
             </motion.div>
           </div>
         </section>
-
-        <PublicFooter />
+          <PublicFooter/>
+        {/* CTA Section */}
+       
       </div>
     </>
   );
