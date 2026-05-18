@@ -65,26 +65,30 @@ const globalIndustries: NavItem[] = [
 ];
 
 const usIndustries: NavItem[] = [
-  { name: "Healthcare", href: "/industries/healthcare", icon: Stethoscope },
-  { name: "Dental", href: "/industry/dental", icon: Smile },
-  { name: "Law Firm", href: "/industry/law-firm", icon: Scale },
-  { name: "Real Estate", href: "/industries/real-estate", icon: Building2 },
-  { name: "HVAC", href: "/industry/hvac", icon: Wind },
-  { name: "Plumbing", href: "/industry/plumbing", icon: Droplets },
-  { name: "Electricians", href: "/industry/electricians", icon: Zap },
-  { name: "Roofing", href: "/industry/roofing", icon: Home },
-  { name: "Locksmith", href: "/industry/locksmith", icon: Lock },
-  { name: "Automotive Repair", href: "/industries/automotive", icon: Car },
-  { name: "Insurance", href: "/industry/insurance", icon: Shield },
-  { name: "Salons & Spa", href: "/industry/salons-spa", icon: Sparkles },
-  { name: "Restaurants", href: "/industry/restaurants", icon: UtensilsCrossed },
+  { name: "Healthcare", href: "/us/industry/healthcare", icon: Stethoscope },
+  { name: "Dental", href: "/us/industry/dental", icon: Smile },
+  { name: "Law Firm", href: "/us/industry/law-firm", icon: Scale },
+  { name: "Real Estate", href: "/us/industry/real-estate", icon: Building2 },
+  { name: "HVAC", href: "/us/industry/hvac", icon: Wind },
+  { name: "Plumbing", href: "/us/industry/plumbing", icon: Droplets },
+  { name: "Electricians", href: "/us/industry/electricians", icon: Zap },
+  { name: "Roofing", href: "/us/industry/roofing", icon: Home },
+  { name: "Locksmith", href: "/us/industry/locksmith", icon: Lock },
+  { name: "Automotive Repair", href: "/us/industry/automotive", icon: Car },
+  { name: "Insurance", href: "/us/industry/insurance", icon: Shield },
+  { name: "Salons & Spa", href: "/us/industry/salons-spa", icon: Sparkles },
+  { name: "Restaurants", href: "/us/industry/restaurants", icon: UtensilsCrossed },
 ];
 
-export default function PublicHeader() {
+export default function PublicHeader({
+  countryconfig,
+}: {
+  countryconfig?: any;
+}){
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [location] = useLocation();
-
+ 
   const isUS = location === "/us" || location.startsWith("/us/");
   const industries = isUS ? usIndustries : globalIndustries;
 
@@ -177,7 +181,7 @@ export default function PublicHeader() {
                         </Link>
                       ))}
                       {link.name === "Industries" && (
-                        <Link href={isUS ? "/industries/us" : "/industries"}>
+                        <Link href={countryconfig ? "/industries/us" : "/industries"}>
                           <span className="flex items-center gap-2 px-4 py-2 border-t mt-1 text-primary font-medium hover:bg-primary/5 cursor-pointer">
                             <Globe className="w-4 h-4" />
                             View All Industries →

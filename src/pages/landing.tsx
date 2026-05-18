@@ -406,8 +406,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <PublicHeader />
-      <div className='w-full bg-black'>
+      <PublicHeader countryconfig={countryConfig} />
+      <div className='w-full '>
         
      <HeroComponent
           onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
