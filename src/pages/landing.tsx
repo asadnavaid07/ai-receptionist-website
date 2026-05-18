@@ -57,6 +57,7 @@ import { VibeBuilderWidgetDemo, VibeBuilderWidgetDemoHandle } from "@/components
 import PublicHeader from "@/components/layout/public-header";
 import HeroComponent from "@/components/Hero";
 import PublicFooter from "@/components/layout/public-footer";
+// import TryItNow from "@/components/TryitNow";
 
 
 const fadeInUp = {
@@ -186,23 +187,26 @@ const usFAQ_CATEGORIES = [
     items: [
       {
         question: "How does Callacy handle incoming calls?",
-        answer: "Every call is answered by a natural-sounding voice agent on the first ring. It works out what the caller actually needs, gathers the right details, books appointments, answers common questions, and only brings in a human when the situation genuinely calls for it. No hold music. No IVR maze.",
+        answer: "The moment your line rings, Callacy picks up. It greets the caller in a natural voice, listens carefully, works out what they actually need, and takes the right action, booking, answering, routing, or escalating. There is no hold music, no press-one-for-this, no maze. Just a conversation that goes somewhere useful.",
       },
       {
         question: "How natural does the voice actually sound?",
-        answer: "Natural enough that most callers do not ask. The voices are built on real conversational patterns, not scripted, not robotic. You can hear it yourself in the demo above before committing to anything.",
+        answer: "Natural enough that most callers never think to ask. Callacy voices are built on real human speech patterns. The tone adjusts based on context. It responds the way a sharp, experienced receptionist would, not the way a recorded script reads. The fastest way to know is to use the live demo at the top of this page. You will hear it in under 30 seconds.",
       },
       {
         question: "What happens if the AI cannot handle something?",
-        answer: "It escalates cleanly. Callacy is built to recognize when a conversation needs a human and to transfer the call live with full context, so your team is never starting from scratch.",
+        answer: "It recognizes the limit and escalates cleanly. The call transfers to a live person on your team, with full context already shared, so nobody starts cold. The caller never experiences a jarring handoff or a moment of silence.",
       },
       {
         question: "Can a human jump into a live call?",
-        answer: "Yes, at any point. Your team can monitor active calls and step in whenever they choose. The caller never experiences a disruption.",
+        answer: " Yes, at any point. Your team can monitor active calls and step in whenever they want. The caller does not notice a thing. Callacy holds its position until someone takes over.",
       },
       {
         question: "Can I keep my existing phone number?",
-        answer: "Yes. Port your current number across in minutes, or use the free number included with every plan.",
+        answer: "Yes. Port your current business number across in a few minutes, or use the free number that comes with every plan. Either way, you are live and answering fast.",
+      },{
+        question: "Is this only for large businesses? ",
+        answer: "Not at all. Callacy works just as well for a solo operator running a handful of calls a day as it does for an enterprise team fielding thousands. The setup is the same. The price scales with your actual usage",
       },
     ],
   },
@@ -403,16 +407,19 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <PublicHeader />
-      <div className='w-full bg-pink-100/20'>
+      <div className='w-full bg-black'>
         
      <HeroComponent
           onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
           countryConfig={countryConfig}
           eyebrow={isUS ? "Our AI receptionist is always Ready" : undefined}
-          headline={isUS ? "The AI Receptionist That Answers Every Call Like a Human." : undefined}
-          description={isUS ? "AI receptionist that answers every call in a voice so natural your callers never think twice, and handles inbound calls, outbound follow-ups, appointment bookings, and automated business workflows without anyone lifting a finger." : undefined}
+          headline={isUS ? "The AI Receptionist That Answers Every Call Like a Human" : undefined}
+          description={isUS ? "Callacy is an AI receptionist that answers the moment your line rings, sounds exactly like the person your callers hoped to reach, and locks in the appointment before anyone has a reason to hang up." : undefined}
         />
       </div>
+      {/* <div className="w-full bg-black">
+        <TryItNow/>
+      </div> */}
 
       <main id="main-content">
       {/* Hero Section */}
@@ -429,6 +436,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             className={isUS ? "w-full mt-80 md:mt-12" : "mt-80 md:mt-12 w-full"}
           >
             <ConversationDemo
+            countryConfig={countryConfig}
               ref={demoRef}
               onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
               customDemoToken={customAgent?.demoToken}
@@ -464,7 +472,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </h2>
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
               {isUS
-                ? "Callacy does not just listen. It acts. Every call is understood in full context, and the right response fires the moment it is needed. No one has to chase anything down. No one has to remember to follow up. The work is done while the call is still in progress."
+                ? "Ordinary phone tools stop when the call ends. Callacy keeps going. Every call is processed in real context, the words, the tone, the intent, and the right action fires while the caller is still on the line. Nobody on your team has to chase anything down. Nobody has to remember to follow up. The work is already done before anyone hangs up."
                 : "Callacy actually does something about what it hears. Every call gets understood in context, and the right action fires the moment it's needed. No human chasing required."}
             </p>
           </motion.div>
@@ -559,7 +567,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="font-semibold group-hover:text-primary transition-colors">Voice Workflow Automation</h3>
                 </div>
-                <p className="text-sm text-muted-foreground">{isUS ? "Turn every phone call into a complete, automatic follow-through. Bookings, tickets, and alerts are handled as soon as intent is detected." : "Turn ordinary phone calls into automated follow-throughs. Bookings, tickets, alerts, the lot."}</p>
+                <p className="text-sm text-muted-foreground">{isUS ? "Every call automatically triggers the next action. Bookings, tickets, and alerts are all handled as soon as intent is clear." : "Turn ordinary phone calls into automated follow-throughs. Bookings, tickets, alerts, the lot."}</p>
                 <div className="mt-3 flex items-center text-sm text-primary font-medium">
                   Learn more <ArrowRight className="w-4 h-4 ml-1" />
                 </div>
@@ -573,7 +581,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="font-semibold group-hover:text-primary transition-colors">Missed Call Automation</h3>
                 </div>
-                <p className="text-sm text-muted-foreground">{isUS ? "Human first, always. When no one is available, Callacy steps in so nothing slips through on a weekend, after midnight, or over lunch." : "Human first, AI is always on standby. Nothing slips past midnight, weekends, or lunch breaks."}</p>
+                <p className="text-sm text-muted-foreground">{isUS ? "When your team is unavailable, your virtual receptionist steps in. Nothing slips past a weekend, midnight, or lunch break" : "Human first, AI is always on standby. Nothing slips past midnight, weekends, or lunch breaks."}</p>
                 <div className="mt-3 flex items-center text-sm text-primary font-medium">
                   Learn more <ArrowRight className="w-4 h-4 ml-1" />
                 </div>
@@ -636,7 +644,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </h2>
 
               <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
-               {isUS?"Write a workflow the way you would explain it to a teammate over coffee. Callacy reads it, turns it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real results.":"   Type a workflow the way you'd explain it to a teammate over coffee. Callacy reads it, compiles it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real follow-ups."
+               {isUS?"You already know what you want your business to do. Write it down the way you would explain it to a new hire over coffee. Callacy reads it, pulls out every step and condition, and compiles it into a real working automation in under 60 seconds. No flowcharts. No developers. No back-and-forth.":"   Type a workflow the way you'd explain it to a teammate over coffee. Callacy reads it, compiles it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real follow-ups."
 
                }
             
@@ -749,7 +757,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     step: "01",
     icon: <MessageSquare className="w-6 h-6" />,
     title: "Describe in Plain English",
-    desc: "Write your workflow as if you were explaining it to a colleague. No code, no diagrams. Just plain sentences that say exactly what you want to happen.",
+    desc: "Write your workflow like you are explaining it to someone on your team. No code, no diagrams, no technical knowledge needed. Just say what you want to happen and when.",
     gradient: "from-blue-500 to-indigo-600",
     shadow: "shadow-blue-500/30",
     glow: "group-hover:shadow-blue-500/20",
@@ -762,7 +770,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     step: "02",
     icon: <Brain className="w-6 h-6" />,
     title: "Callacy Compiles the Plan",
-    desc: "The system pulls out every task, timing, condition, and contact and stitches them into a structured automation in seconds.",
+    desc: "The system reads your instruction, extracts every task, timing, condition, and contact involved, and stitches it all into a structured automation in seconds.",
     gradient: "from-violet-500 to-purple-600",
     shadow: "shadow-violet-500/30",
     glow: "group-hover:shadow-violet-500/20",
@@ -775,7 +783,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     step: "03",
     icon: <Clock className="w-6 h-6" />,
     title: "Auto-Schedules and Runs",
-    desc: "Set it once. It runs on repeat, daily, weekly, or on a specific date, adjusted for whatever timezone your business operates in.",
+    desc: " One-time or recurring. Daily, weekly, or on a specific date. It runs on whatever schedule your business needs, adjusted automatically for your timezone.",
     gradient: "from-amber-500 to-orange-500",
     shadow: "shadow-amber-500/30",
     glow: "group-hover:shadow-amber-500/20",
@@ -788,7 +796,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     step: "04",
     icon: <Phone className="w-6 h-6" />,
     title: "Real Calls, Real Actions",
-    desc: "Your agent makes outbound calls, locks in appointments, sends follow-ups, and keeps records up to date. Hands stay off the wheel.",
+    desc: "Your agent places actual outbound calls, locks in appointments, sends follow-ups, and keeps your records current. Hands stay off the wheel the entire time.",
     gradient: "from-emerald-500 to-teal-500",
     shadow: "shadow-emerald-500/30",
     glow: "group-hover:shadow-emerald-500/20",
@@ -991,7 +999,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {isUS
-                ? "Every template is built around how real businesses handle calls and is already configured for the conversations your callers actually have. Tweak the voice, adjust the logic, and go live in minutes."
+                ? "No blank page, no guesswork. Every template here was built around how real businesses actually run their calls. Pick the one closest to your setup, adjust the voice to match your brand, and go live in minutes, not weeks.."
                 : "Skip the blank page. Pick a template built around how real businesses take calls, then tweak it to sound like you. Live in minutes, not weeks."}
             </p>
           </motion.div>
@@ -1217,7 +1225,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 <CardContent>
                   <CardDescription className="text-base">
                     {isUS
-                      ? "Handle every incoming call with a knowledge-driven agent that resolves questions, follows your specific processes, and eliminates queue time. Partial or full automation of your highest-volume call types, without a single person placed on hold."
+                      ? " Every incoming call gets handled by an agent who knows your business, answers your most common questions, follows your exact process, and only escalates what genuinely needs a person. Queue times go down. Resolution rates go up."
                       : "Seamlessly integrate Knowledgebase Q&A customer support with specific processes, eliminating queue time and achieving partial or complete automation of your most voluminous use cases."}
                   </CardDescription>
                 </CardContent>
@@ -1235,7 +1243,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 <CardContent>
                   <CardDescription className="text-base">
                     {isUS
-                      ? "Automated, intelligent, and genuinely human-sounding. Run re-engagement calls, follow-up sequences, and scheduled campaigns without a robocall in sight."
+                      ? "Callacy reaches out so your team does not have to. Re-engagement calls, appointment reminders, follow-up sequences, intelligent, natural-sounding, and completely automated. No robocalls. No scripts that feel like scripts."
                       : "End Robocalls. Take an automated, yet humanized and intelligent approach for SMS, chat and phone calling for always-on or specific campaigns."}
                   </CardDescription>
                 </CardContent>
@@ -1253,7 +1261,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 <CardContent>
                   <CardDescription className="text-base">
                     {isUS
-                      ? "Connect your existing phone setup through open APIs. Supports any carrier and provides follow-up messaging through the channels your customers already use."
+                      ? "Works with any carrier and plugs into the tools your team already uses, so nothing needs to be rebuilt from scratch."
                       : "APIs are available to connect your IVR with our Virtual PBX, supporting any carrier, as well as text for SMS and WhatsApp."}
                   </CardDescription>
                 </CardContent>
@@ -1284,7 +1292,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {isUS ? "Four steps. No developers. No technical handoff. Just a working AI receptionist on your business line." : "Four simple steps to deploy your AI voice agent. No coding required."}
+              {isUS ? " No IT team. No setup calls. No waiting. Four steps and your AI receptionist is live on your actual business phone line, whether you are a two-person shop or a company fielding thousands of calls a month." : "Four simple steps to deploy your AI voice agent. No coding required."}
             </motion.p>
           </motion.div>
 
@@ -1311,7 +1319,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="text-2xl font-bold mb-2">1. Build Your Agent</h3>
                   <p className="text-muted-foreground mb-4">
-                    {isUS && "Start from an industry template, tune the personality, and select a voice that matches your brand. Done before you finish your first cup of coffee"
+                    {isUS && "MIN Build Your Agent Choose an industry template or start with a blank canvas. Write the instructions in plain English, pick a voice that sounds like your brand, and tune the personality until it feels right. Done before the coffee is ready. Industry Templates Custom Prompts Voice Selection."
 }
                     {!isUS &&
 
@@ -1363,7 +1371,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="text-2xl font-bold mb-2">2. Test Conversations</h3>
                   <p className="text-muted-foreground mb-4">
-                    {isUS && "Run real simulated calls through 30+ edge cases, automatically checked. Live previews and voice samples so you know exactly what your callers will hear."}
+                    {isUS && "Have a real conversation with your agent before any customer does. Run through 30-plus edge cases automatically. Hear the voice. Check the responses. Only move forward when it sounds exactly right. Live Preview Edge Case Testing Voice Samples."}
                     {!isUS &&
 
                       "Run real simulated calls through our testing suite. 30+ edge cases checked automatically, with live previews and voice samples."
@@ -1396,7 +1404,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                   <h3 className="text-2xl font-bold mb-2">3. Deploy Everywhere</h3>
                   <p className="text-muted-foreground mb-4">
-                    {isUS && "One click puts your agent live on your phone line, web presence, and API. Instant availability, no downtime, no redirect issues."
+                    {isUS && "Your agent goes live on your phone line, web presence, and API connections simultaneously. Keep your existing number or use the free one included in your plan. Phone Calls Web Widget API"
 
                     }
                     {!isUS &&
@@ -1451,7 +1459,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   <p className="text-muted-foreground mb-4">
                   {isUS &&
 
-                    "Handle 10,000+ concurrent calls. Real-time dashboards, sentiment tracking, and AI-driven optimization tips as you grow."
+                    "Handle ten thousand concurrent calls without touching a single setting. Watch sentiment scores, call outcomes, and workflow completions in real time. The dashboard tells you what is working and where to improve. Live Dashboard Call Analytics Auto-Optimization"
                     }
                     {!isUS && "Handle thousands of concurrent calls. Watch sentiment scores, call summaries, and workflow outcomes in real time, with optimization tips that improve performance as you grow."
  }
@@ -1515,7 +1523,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </span>
             </motion.h3>
             <motion.p variants={fadeInUp} className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-              {isUS ? "Different businesses run different conversations. Callacy adapts to each one. Same intelligent voice underneath, completely different behavior on top depending on the field." : "Different industries, different conversations, same intelligent voice underneath. See how Callacy adapts to your work environment."}
+              {isUS ? "A patient calling about a prescription is not the same conversation as a homeowner calling about a leaking pipe at midnight. Callacy knows the difference. The voice, the tone, the questions it asks, and the way it routes every call, all of it configured around how your specific industry actually talks to people on the phone." : "Different industries, different conversations, same intelligent voice underneath. See how Callacy adapts to your work environment."}
             </motion.p>
           </motion.div>
 
@@ -1531,7 +1539,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 icon: Stethoscope,
                 title: "Healthcare",
                 subtitle: "Patient Experience",
-                description: isUS ? "Manages patient scheduling, intake questions, and after-hours calls with HIPAA-compliant logging built in from the start. Patients get fast, professional answers. Your staff gets their time back." : "Handles patient conversations end-to-end, from booking to follow-up, with HIPAA-compliant logging baked in.",
+                description: isUS ? "Patient Experience Callacy handles patient scheduling, answers intake questions, routes prescription refill requests, and covers every after-hours call with HIPAA-compliant logging built in as standard. Your front desk gets to focus on the patients standing right in front of them. Intelligent scheduling, patient intake triage, prescription refills, HIPAA-compliant logging." : "Handles patient conversations end-to-end, from booking to follow-up, with HIPAA-compliant logging baked in.",
                 color: "rose",
                 features: [
                   "Intelligent scheduling",
@@ -1544,7 +1552,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 icon: Building2,
                 title: "Real Estate",
                 subtitle: "Property Management",
-                description: isUS ? "Qualifies buyer and seller leads the moment they call, books showings automatically, and handles tenant and maintenance requests while you are in meetings or out on site." : "Qualifies leads, schedules showings, fields tenant requests — keeping your pipeline moving while you're in meetings.",
+                description: isUS ? "Property Management Qualifies every buyer and seller lead from the first ring, books property showings automatically, and handles tenant and maintenance requests while your agents are out on site or in meetings. No lead sits unanswered. Lead pre-qualification, Automated showings, Maintenance requests, Multi-property sync" : "Qualifies leads, schedules showings, fields tenant requests — keeping your pipeline moving while you're in meetings.",
                 color: "amber",
                 features: [
                   "Lead pre-qualification",
@@ -1557,7 +1565,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 icon: Landmark,
                 title: "Financial",
                 subtitle: "Lending & Services",
-                description: isUS ? "Handles loan inquiries, payment reminders, and sensitive collections calls with intelligent exception routing and a complete audit trail on every conversation." : "Compliant conversations around inquiries, payments, and collections — with intelligent exception handling and full audit trails.",
+                description: isUS ? "Lending and Services Manages loan inquiries, sends payment reminder calls, and handles sensitive collections conversations with the right tone, intelligent escalation built in, and a complete audit trail on every single call. Loan pre-screening, Payment reminders, Fraud alert checks, and complete audit trails." : "Compliant conversations around inquiries, payments, and collections — with intelligent exception handling and full audit trails.",
                 color: "blue",
                 features: [
                   "Loan pre-screening",
@@ -1690,7 +1698,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </motion.h3>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {isUS
-                ? "Every new account gets one full month free, capped at 90 minutes, with no credit card required. After that, pick the plan that fits your call volume. Predictable monthly rates, straightforward overage pricing, no hidden charges anywhere."
+                ? "Whether you are a small business owner tired of missing calls after hours or an enterprise team managing high call volumes across multiple locations, Callacy has a plan built around your actual needs. Every new account starts with one full month free, capped at 90 minutes, no credit card required. Flat monthly rates. Transparent overage pricing. No surprise charges at the end of the month."
                 : <span>Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).</span>}
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-4 inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary">
@@ -1844,7 +1852,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </div>
                 <div className="flex-1 text-center md:text-left">
                   <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
-                    "Callacy has completely changed how we handle patient calls. We don't lose appointment requests anymore, and the front desk can actually focus on the patients standing in front of them. It's basically a receptionist that never takes a break."
+                    {isUS &&  "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, and the front desk can finally focus on the people standing in front of them. It is basically a receptionist that never takes a break.” Dr. Sarah Chen, Medical Director, Wellness Medical Group, 40% increase in bookings"
+
+                    }
+                    {isUS && 
+
+                      "Callacy has completely changed how we handle patient calls. We don't lose appointment requests anymore, and the front desk can actually focus on the patients standing in front of them. It's basically a receptionist that never takes a break."
+                    }
                   </p>
                   <div className="flex items-center justify-center md:justify-start gap-4">
                     <div>
@@ -1996,7 +2010,21 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             {/* Active Category Questions */}
             <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
               <Accordion type="single" collapsible className="w-full" defaultValue="cat-item-0">
-                {FAQ_CATEGORIES[activeFaqCategory].items.map((faq, index) => (
+                {!isUS && FAQ_CATEGORIES[activeFaqCategory].items.map((faq, index) => (
+                  <AccordionItem
+                    key={index}
+                    value={`cat-item-${index}`}
+                    className="border-b border-border last:border-0"
+                  >
+                    <AccordionTrigger className="text-left hover:no-underline px-6 py-5 hover:bg-muted/30 transition-colors font-medium">
+                      {faq.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground px-6 pb-5 leading-relaxed">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+                {isUS && usFAQ_CATEGORIES[activeFaqCategory].items.map((faq, index) => (
                   <AccordionItem
                     key={index}
                     value={`cat-item-${index}`}
@@ -2052,7 +2080,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </h3>
             <p className="text-lg text-muted-foreground mb-8">
               {isUS
-                ? "Thousands of businesses have already answered that question. Your AI receptionist can be live before your next customer picks up the phone. No technical setup, no long-term contract, no missed opportunities waiting on the other end of the line."
+                ? "Every call your business misses today is a customer who made a quiet decision to try someone else. Callacy makes sure that does not happen tomorrow or any day after that. Set up your AI receptionist in the time it takes to make a coffee, hear the voice before you commit to anything, and go live the same day."
                 : "Thousands of businesses already have. Drop your email below, and we'll have your AI receptionist live in the time it takes to make a coffee."}
             </p>
             

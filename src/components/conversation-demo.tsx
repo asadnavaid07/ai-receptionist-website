@@ -271,9 +271,10 @@ interface ConversationDemoProps {
   onBuildWebsite?: (url: string) => void;
   customAgentId?: string;
   customDemoToken?: string;
+  countryConfig?:any;
 }
 
-export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationDemoProps>(function ConversationDemoInner({ onBuildWebsite, customAgentId, customDemoToken }, ref) {
+export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationDemoProps>(function ConversationDemoInner({ onBuildWebsite, customAgentId, customDemoToken, countryConfig }, ref) {
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
@@ -284,7 +285,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string>("");
   const tokenResolveRef = useRef<((token: string) => void) | null>(null);
-
+  console.log("countery",countryConfig)
   const initTurnstile = useCallback(() => {
     if (!TURNSTILE_SITE_KEY || !window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
     try {
@@ -509,7 +510,13 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
                 Try It{" "}
                 <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
               </h3>
-              <p className="text-slate-400 text-sm mb-5">Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything.</p>
+              <p className="text-slate-400 text-sm mb-5">
+                {countryConfig && 'People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself.'}
+               {!countryConfig &&
+  "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."
+}
+
+                </p>
               <div className="grid grid-cols-4 gap-1.5 mb-3">
                 {DEMO_AGENTS.map((agent) => (
                   <button key={agent.id} onClick={() => handleSelectAgent(agent.id)}
