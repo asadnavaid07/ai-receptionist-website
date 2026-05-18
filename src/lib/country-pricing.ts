@@ -54,11 +54,11 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
       period: "/month",
       overageRate: "$0.10/min",
     },
-    pageTitle: "AI Phone Agents for US Businesses | Callacy AI",
+    pageTitle: "Callacy | AI Receptionist for Every Business, 24/7",
     metaDescription:
-      "Callacy AI brings intelligent AI phone agents to US businesses. Handle inbound & outbound calls 24/7. Plans from $89/month. Start with 1st month free (capped at 90 min), no credit card required.",
+      " Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
     ogDescription:
-      "AI phone agents for US businesses. Plans from $89/month USD.",
+      "Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
   },
   uk: {
     country: "uk",

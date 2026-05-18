@@ -148,7 +148,7 @@ export default function App() {
           <Route path="/industries" component={IndustriesPage} />
 
           <Route path="/industries/us" component={IndustriesPage} />
-          {/* <Route path="/industries/healthcare" component={HealthcareIndustryPage} /> */}
+          <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industry/:slug" component={ServicesType} />
             <Route path="/us/industry/:slug" component={ServicesType} />
           {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
