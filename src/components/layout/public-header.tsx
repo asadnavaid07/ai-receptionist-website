@@ -69,7 +69,7 @@ const usIndustries: NavItem[] = [
   { name: "Dental", href: "/us/industry/dental", icon: Smile },
   { name: "Law Firm", href: "/us/industries/law-firm", icon: Scale },
   { name: "Real Estate", href: "/us/industries/real-estate", icon: Building2 },
-  { name: "HVAC", href: "/us/industry/hvac", icon: Wind },
+  { name: "HVAC", href: "/us/industries/hvac", icon: Wind },
   { name: "Plumbing", href: "/us/industries/plumbing", icon: Droplets },
   { name: "Electricians", href: "/us/industry/electricians", icon: Zap },
   { name: "Roofing", href: "/us/industry/roofing", icon: Home },

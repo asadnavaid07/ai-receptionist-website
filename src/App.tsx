@@ -71,6 +71,7 @@ const usrealestate = lazy(() => import("@/pages/usindustries/realestate"));
 const ushealthcare = lazy(() => import("@/pages/usindustries/healthcare"));
 const usplumbing = lazy(() => import("@/pages/usindustries/plumbing"));
 const uslaw = lazy(() => import("@/pages/usindustries/LawFirms"));
+const usHavc = lazy(() => import("@/pages/usindustries/Hvac"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -156,7 +157,8 @@ export default function App() {
           <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
             <Route path="/us/industries/healthcare" component={ushealthcare} />
               <Route path="/us/industries/plumbing" component={usplumbing} />
-                <Route path="us/industries/real-estate" component={usrealestate} />
+                <Route path="/us/industries/real-estate" component={usrealestate} />
+                 <Route path="/us/industries/hvac" component={usHavc } />
                       <Route path="us/industries/law-firm" component={uslaw} />
           <Route path="/industry/:slug" component={ServicesType} />
             <Route path="/us/industry/:slug" component={ServicesType} />
