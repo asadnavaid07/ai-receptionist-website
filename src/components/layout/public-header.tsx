@@ -78,7 +78,7 @@ const usIndustries: NavItem[] = [
   { name: "Automotive Repair", href: "/us/industry/automotive", icon: Car },
   { name: "Insurance", href: "/us/industry/insurance", icon: Shield },
   { name: "Salons & Spa", href: "/us/industry/salons-spa", icon: Sparkles },
-  { name: "Restaurants", href: "/us/industry/restaurants", icon: UtensilsCrossed },
+  { name: "Restaurants", href: "/us/industries/resturant", icon: UtensilsCrossed },
 ];
 
 export default function PublicHeader({
@@ -121,7 +121,7 @@ export default function PublicHeader({
       href: isUS ? "/pricing/us" : "/pricing",
     },
     { name: "Docs", href: "/docs" },
-    { name: "Blog", href: "/blog" },
+    { name: "Blog", href: isUS ? "/us/blog" : "/blog" },
   ];
 
   const handleAnchorClick = (href: string) => {

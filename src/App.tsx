@@ -73,6 +73,8 @@ const usplumbing = lazy(() => import("@/pages/usindustries/plumbing"));
 const uslaw = lazy(() => import("@/pages/usindustries/LawFirms"));
 const usHavc = lazy(() => import("@/pages/usindustries/Hvac"));
 const usEducation = lazy(() => import("@/pages/usindustries/education"));
+const usBlog = lazy(() => import("@/pages/usblog"));
+const resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -149,6 +151,7 @@ export default function App() {
           <Route path="/cookies" component={CookiesPage} />
           <Route path="/docs" component={DocsPage} />
           <Route path="/blog" component={Blog} />
+              <Route path="/us/blog" component={usBlog} />
           {/* <Route path="/new-landing" component={NewLanding} /> */}
           <Route path="/solutions" component={SolutionPage} />
           <Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
@@ -161,7 +164,8 @@ export default function App() {
               <Route path="/us/industries/plumbing" component={usplumbing} />
                 <Route path="/us/industries/real-estate" component={usrealestate} />
                  <Route path="/us/industries/hvac" component={usHavc } />
-                      <Route path="us/industries/law-firm" component={uslaw} />
+                      <Route path="/us/industries/law-firm" component={uslaw} />
+                      <Route path="/us/industries/resturant" component={resturant} />
           <Route path="/industry/:slug" component={ServicesType} />
             <Route path="/us/industry/:slug" component={ServicesType} />
           {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
@@ -204,7 +208,7 @@ export default function App() {
           <Route path="/blog/best-ai-receptionist-for-small-business" component={BestAIReceptionistForSmallBusiness} />
           <Route path="/blog/best-ai-phone-answering-service" component={BestAIPhoneAnsweringService} />
           <Route path="/blog/what-is-an-ai-voice-agent" component={WhatIsAnAIVoiceAgent} />
-          <Route path="/blog/best-ai-phone-call-agent-with-background-noise" component={BestAIPhoneCallAgentWithBackgroundNoise} />
+          <Route path="/us/blog/best-ai-phone-call-agent-with-background-noise" component={BestAIPhoneCallAgentWithBackgroundNoise} />
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/real-estate" component={RealEsate} />

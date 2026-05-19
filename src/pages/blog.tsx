@@ -240,6 +240,16 @@ const blogPosts = [
     category: "Comparison",
     readTime: "22 min"
   },
+  {
+    slug: "/blog/what-is-an-ai-voice-agent",
+    title: "What Is an AI Voice Agent?",
+    excerpt: "An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, what it costs, and the best platforms in 2026.",
+    icon: Mic,
+    color: "from-blue-500 to-cyan-500",
+    category: "Guide",
+    readTime: "20 min"
+  },
+ 
 ];
 
 const categories = [
