@@ -189,7 +189,7 @@ export default function RealEsate() {
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent capitalize">AI Receptionist for Education : NEVER MISS A STUDENT INQUIRY AGAIN</span>
+                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent capitalize">AI Receptionist for Education</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
                 Callacy is a 24/7 AI receptionist built for schools, colleges, and educational institutions. It handles every admissions call, appointment request, and parent inquiry automatically so your staff can focus on what matters.
