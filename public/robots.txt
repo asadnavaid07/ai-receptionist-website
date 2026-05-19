@@ -47,3 +47,4 @@ User-agent: Bytespider
 Allow: /
 
 Sitemap: https://callacy.com/sitemap.xml
+Sitemap: https://callacy.com/sitemap-us.xml

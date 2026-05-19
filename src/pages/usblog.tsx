@@ -29,6 +29,16 @@ import PublicFooter from "@/components/layout/public-footer";
 const blogPosts = [
  
   {
+    slug: "/us/blog/5-disadvantages-of-ai",
+    title: "What Are the 5 Disadvantages of AI?",
+    excerpt: "Discover the 5 biggest disadvantages of AI, from job loss and privacy risks to bias and high costs. Learn how to use AI responsibly in 2026.",
+    icon: Shield,
+    color: "from-orange-500 to-red-500",
+    category: "Guide",
+    readTime: "18 min",
+    featured: true,
+  },
+  {
     slug: "/us/blog/best-ai-phone-call-agent-with-background-noise",
     title: "Best AI Phone Call Agent With Background Noise",
     excerpt: "Discover the best AI phone call agent with background noise cancellation. Compare Retell AI, Vapi, PolyAI, Krisp, and more for crystal-clear business calls.",
@@ -36,7 +46,7 @@ const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Comparison",
     readTime: "18 min",
-    featured: true,
+    
   },
 ];
 

@@ -249,6 +249,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "20 min"
   },
+  {
+    slug: "/blog/what-is-ai-powered-scheduling-software",
+    title: "What is AI-Powered Scheduling Software?",
+    excerpt: "Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals.",
+    icon: Calendar,
+    color: "from-teal-500 to-emerald-500",
+    category: "Guide",
+    readTime: "15 min"
+  },
  
 ];
 
