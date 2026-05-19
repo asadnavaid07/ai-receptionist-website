@@ -29,6 +29,15 @@ import PublicFooter from "@/components/layout/public-footer";
 const blogPosts = [
  
   {
+    slug: "/us/blog/top-rated-ai-outbound-calling-software-for-business",
+    title: "Top-Rated AI Outbound Calling Software for Business (2026 Guide)",
+    excerpt: "Find the best AI outbound calling tools for automating sales conversations and boosting productivity. Compare Retell AI, Bland AI, Synthflow, and more.",
+    icon: Phone,
+    color: "from-blue-500 to-cyan-500",
+    category: "Guide",
+    readTime: "20 min",
+  },
+  {
     slug: "/us/blog/5-disadvantages-of-ai",
     title: "What Are the 5 Disadvantages of AI?",
     excerpt: "Discover the 5 biggest disadvantages of AI, from job loss and privacy risks to bias and high costs. Learn how to use AI responsibly in 2026.",
