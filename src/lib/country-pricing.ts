@@ -56,9 +56,9 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
     },
     pageTitle: "Callacy | AI Receptionist for Every Business, 24/7",
     metaDescription:
-      " Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
+      " Callacy is an affordable virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
     ogDescription:
-      "Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
+      "Callacy is an affordable virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
   },
   uk: {
     country: "uk",
