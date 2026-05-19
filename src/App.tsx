@@ -75,6 +75,9 @@ const usHavc = lazy(() => import("@/pages/usindustries/Hvac"));
 const usEducation = lazy(() => import("@/pages/usindustries/education"));
 const usBlog = lazy(() => import("@/pages/usblog"));
 const resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
+const locksmith =lazy(()=>import("@/pages/usindustries/Locksmith"));
+const uscontactus = lazy(()=>import("@/pages/uscontact"));
+const usaboutus = lazy(()=>import("@/pages/usabout"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -135,13 +138,15 @@ export default function App() {
           <Route path="/ca">{() => <Landing countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
             <Route path="pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="pricing/au">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
-            <Route path="pricing/us">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
+            <Route path="/us/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
               <Route path="pricing/uk">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
                 <Route path="pricing/nz">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
                   <Route path="pricing/ca">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
           {/* <Route path="/pricing" component={PricingPage} /> */}
             {/* <Route path="/ca">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route> */}
           <Route path="/about" component={AboutPage} />
+           <Route path="/us/about" component={usaboutus} />
+            <Route path="/us/contact-us" component={uscontactus} />
           <Route path="/careers" component={CareersPage} />
           <Route path="/contact" component={ContactPage} />
           <Route path="/privacy" component={PrivacyPage} />
@@ -166,6 +171,7 @@ export default function App() {
                  <Route path="/us/industries/hvac" component={usHavc } />
                       <Route path="/us/industries/law-firm" component={uslaw} />
                       <Route path="/us/industries/resturant" component={resturant} />
+                                            <Route path="/us/industries/locksmith" component={locksmith} />
           <Route path="/industry/:slug" component={ServicesType} />
             <Route path="/us/industry/:slug" component={ServicesType} />
           {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
