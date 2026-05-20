@@ -71,6 +71,9 @@ const WhatIsAIPoweredSchedulingSoftware = lazy(() => import("@/pages/blog/what-i
 const FiveDisadvantagesOfAI = lazy(() => import("@/pages/blog/5-disadvantages-of-ai"))
 const TopRatedAIOutboundCallingSoftware = lazy(() => import("@/pages/blog/top-rated-ai-outbound-calling-software-for-business"))
 const AICallAutomationInAustralia = lazy(() => import("@/pages/blog/ai-call-automation-in-australia"))
+const BestAIPhoneAgentServicesForSmallBusinesses = lazy(() => import("@/pages/blog/best-ai-phone-agent-services-for-small-businesses"))
+const WhatIsTheBestAIAnsweringService = lazy(() => import("@/pages/blog/what-is-the-best-ai-answering-service"))
+const usElectrician = lazy(() => import("@/pages/usindustries/electrician"))
 const usrealestate = lazy(() => import("@/pages/usindustries/realestate"));
 const ushealthcare = lazy(() => import("@/pages/usindustries/healthcare"));
 const usplumbing = lazy(() => import("@/pages/usindustries/plumbing"));
@@ -89,8 +92,7 @@ const usprivacy=lazy(()=>import("@/pages/privacyus"));
 const ussolutions=lazy(()=>import("@/pages/ussolutions"));
 const usauto =lazy(()=>import("@/pages/usindustries/Automotive"));
 const usspa=lazy(()=>import("@/pages/usindustries/salon"));
-const BestAIPhoneAgentServicesForSmallBusinesses = lazy(() => import("@/pages/blog/best-ai-phone-agent-services-for-small-businesses"));
-
+const uselectrician=lazy(()=>import("@/pages/usindustries/electrician"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -192,6 +194,7 @@ export default function App() {
                       <Route path="/us/industries/resturant" component={resturant} />
                       <Route path="/us/industries/automotive" component={usauto} />
                       <Route path="/us/industries/salon-and-spa" component={usspa} />
+                          <Route path="/us/industries/electrician" component={uselectrician} />
 
                                             <Route path="/us/industries/locksmith" component={locksmith} />
           <Route path="/industry/:slug" component={ServicesType} />
@@ -243,6 +246,8 @@ export default function App() {
           <Route path="/blog/ai-call-automation-in-australia" component={AICallAutomationInAustralia} />
           <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
           <Route path="/blog/best-ai-phone-agent-services-for-small-businesses" component={BestAIPhoneAgentServicesForSmallBusinesses} />
+          <Route path="/us/blog/what-is-the-best-ai-answering-service" component={WhatIsTheBestAIAnsweringService} />
+          <Route path="/us/industries/electrician" component={usElectrician} />
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/real-estate" component={RealEsate} />

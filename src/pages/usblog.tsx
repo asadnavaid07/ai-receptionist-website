@@ -29,6 +29,16 @@ import PublicFooter from "@/components/layout/public-footer";
 const blogPosts = [
  
   {
+    slug: "/us/blog/what-is-the-best-ai-answering-service",
+    title: "What Is the Best AI Answering Service?",
+    excerpt: "Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026.",
+    icon: Phone,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "22 min",
+    
+  },
+  {
     slug: "/us/blog/top-rated-ai-outbound-calling-software-for-business",
     title: "Top-Rated AI Outbound Calling Software for Business (2026 Guide)",
     excerpt: "Find the best AI outbound calling tools for automating sales conversations and boosting productivity. Compare Retell AI, Bland AI, Synthflow, and more.",
