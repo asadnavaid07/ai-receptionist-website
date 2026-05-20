@@ -87,6 +87,7 @@ const ussecurity=lazy(()=>import("@/pages/ussecurity"));
 const uscookies=lazy(()=>import("@/pages/uscookies"));
 const usprivacy=lazy(()=>import("@/pages/privacyus"));
 const ussolutions=lazy(()=>import("@/pages/ussolutions"));
+const usauto =lazy(()=>import("@/pages/usindustries/Automotive"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -185,6 +186,8 @@ export default function App() {
                  <Route path="/us/industries/hvac" component={usHavc } />
                       <Route path="/us/industries/law-firm" component={uslaw} />
                       <Route path="/us/industries/resturant" component={resturant} />
+                      <Route path="/us/industries/automotive" component={usauto} />
+
                                             <Route path="/us/industries/locksmith" component={locksmith} />
           <Route path="/industry/:slug" component={ServicesType} />
             <Route path="/us/industry/:slug" component={ServicesType} />

@@ -75,7 +75,7 @@ const usIndustries: NavItem[] = [
   { name: "Electricians", href: "/us/industry/electricians", icon: Zap },
   { name: "Roofing", href: "/us/industry/roofing", icon: Home },
   { name: "Locksmith", href: "/us/industries/locksmith", icon: Lock },
-  { name: "Automotive Repair", href: "/us/industry/automotive", icon: Car },
+  { name: "Automotive Repair", href: "/us/industries/automotive", icon: Car },
   { name: "Insurance", href: "/us/industry/insurance", icon: Shield },
   { name: "Salons & Spa", href: "/us/industry/salons-spa", icon: Sparkles },
   { name: "Restaurants", href: "/us/industries/resturant", icon: UtensilsCrossed },
