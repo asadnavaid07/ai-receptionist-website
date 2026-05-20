@@ -293,7 +293,7 @@ export default function ElectricianIndustry() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.jpg" alt="Answer calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.jpg" alt="Answer calls any time of day" className="w-full h-80 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
@@ -307,10 +307,7 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Tomorrow morning please.</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Done. Booked for tomorrow 9 AM. Confirmation sent!</p>
-                  </div>
+                 
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
@@ -326,7 +323,7 @@ export default function ElectricianIndustry() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate Routine Phone Calls,<br />Capture Critical Information</h2>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate Routine Phone Calls,Capture Critical Information</h2>
                 <p className="text-gray-400 text-lg leading-relaxed">Answering the phone is only the beginning. Your AI receptionist for electricians also qualifies every lead, detects urgency level, logs job type, and sends a full summary straight to your phone after every call. Electrical contractors who use a round-the-clock phone answering service consistently report booking more jobs without adding a single extra staff member. Your business runs at full capacity even when you are heads-down on a rewire.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
@@ -334,11 +331,23 @@ export default function ElectricianIndustry() {
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Hi, do you handle commercial panel upgrades in the downtown area?</p>
+                    <p className="text-white text-sm font-medium">Caller:James Whitfield</p>
                   </div>
                   <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Yes we do. Can I get your name and the property address to get you scheduled?</p>
+                    <p className="text-gray-900 text-sm">Request:	Panel inspection, tripping breaker</p>
+                  </div>
+                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                    <p className="text-white text-sm font-medium">Urgency:	High</p>
+                  </div>
+                   <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 text-sm">Slot:	Tomorrow 9 AM</p>
+                  </div>
+                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 text-sm">Booked: High Priority  </p>
                   </div>
                 </div>
               </motion.div>
@@ -353,13 +362,13 @@ export default function ElectricianIndustry() {
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
                 <img src="/USIndustriesFeatures/transcription-accuracy.jpg" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                     <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Sure, it is Marcus Reed, 412 Elmwood Avenue.</p>
+                    <p className="text-white text-sm font-medium">Hi, do you handle commercial panel upgrades in the downtown area?</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-yellow-500">
+                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Got it Marcus. What day works best for a site visit?</p>
+                    <p className="text-gray-900 text-sm">Yes we do. Can I get your name and the property address to get you scheduled?</p>
                   </div>
                 </div>
               </motion.div>
