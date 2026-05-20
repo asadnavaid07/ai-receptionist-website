@@ -28,6 +28,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 const blogPosts = [
   {
+    slug: "/us/blog/what-are-the-best-ai-voice-agents",
+    title: "What Are the Best AI Voice Agents",
+    excerpt: "Discover the best AI voice agents in 2026 for customer support, call automation, scheduling, and smarter business communication. Compare platforms, features, and US deployment guidance.",
+    icon: Mic,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "26 min",
+  },
+  {
     slug: "/us/blog/how-to-build-ai-voice-agent",
     title: "How to Build an AI Voice Agent",
     excerpt: "Learn how to build an AI voice agent step by step. From choosing your tech stack and training intents to deploying phone integrations and optimizing NLP — a complete 2026 guide.",

@@ -78,6 +78,7 @@ const WhatIsTheBestAIAnsweringService = lazy(() => import("@/pages/blog/what-is-
 const USBestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/us-best-ai-phone-answering-service"))
 const USBestAIReceptionistSmallBusiness = lazy(() => import("@/pages/blog/us-best-ai-receptionist-small-business"))
 const USHowToBuildAIVoiceAgent = lazy(() => import("@/pages/blog/us-how-to-build-ai-voice-agent"))
+const USWhatAreTheBestAIVoiceAgents = lazy(() => import("@/pages/blog/us-what-are-the-best-ai-voice-agents"))
 const usElectrician = lazy(() => import("@/pages/usindustries/electrician"))
 const usrealestate = lazy(() => import("@/pages/usindustries/realestate"));
 const ushealthcare = lazy(() => import("@/pages/usindustries/healthcare"));
@@ -257,6 +258,7 @@ export default function App() {
           <Route path="/us/blog/best-ai-phone-answering-service" component={USBestAIPhoneAnsweringService} />
           <Route path="/us/blog/best-ai-receptionist-small-business-in-2026" component={USBestAIReceptionistSmallBusiness} />
           <Route path="/us/blog/how-to-build-ai-voice-agent" component={USHowToBuildAIVoiceAgent} />
+          <Route path="/us/blog/what-are-the-best-ai-voice-agents" component={USWhatAreTheBestAIVoiceAgents} />
           <Route path="/us/industries/electrician" component={usElectrician} />
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
