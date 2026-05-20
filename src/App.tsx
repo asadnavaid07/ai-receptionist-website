@@ -70,6 +70,7 @@ const BestAIPhoneCallAgentWithBackgroundNoise = lazy(() => import("@/pages/blog/
 const WhatIsAIPoweredSchedulingSoftware = lazy(() => import("@/pages/blog/what-is-ai-powered-scheduling-software"))
 const FiveDisadvantagesOfAI = lazy(() => import("@/pages/blog/5-disadvantages-of-ai"))
 const TopRatedAIOutboundCallingSoftware = lazy(() => import("@/pages/blog/top-rated-ai-outbound-calling-software-for-business"))
+const AICallAutomationInAustralia = lazy(() => import("@/pages/blog/ai-call-automation-in-australia"))
 const usrealestate = lazy(() => import("@/pages/usindustries/realestate"));
 const ushealthcare = lazy(() => import("@/pages/usindustries/healthcare"));
 const usplumbing = lazy(() => import("@/pages/usindustries/plumbing"));
@@ -138,13 +139,13 @@ export default function App() {
       <GeoRedirect />
       <Suspense fallback={<PageLoader />}>
         <Switch>
-          <Route path="/">{() => <Landing />}</Route>
+          <Route path="/">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/us">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/uk">{() => <Landing countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/nz">{() => <Landing countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
           <Route path="/ca">{() => <Landing countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
-            <Route path="pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
+            <Route path="pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="pricing/au">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
             <Route path="/us/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
               <Route path="pricing/uk">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
@@ -230,6 +231,8 @@ export default function App() {
           <Route path="/us/blog/best-ai-phone-call-agent-with-background-noise" component={BestAIPhoneCallAgentWithBackgroundNoise} />
           <Route path="/blog/what-is-ai-powered-scheduling-software" component={WhatIsAIPoweredSchedulingSoftware} />
           <Route path="/us/blog/5-disadvantages-of-ai" component={FiveDisadvantagesOfAI} />
+          <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
+          <Route path="/blog/ai-call-automation-in-australia" component={AICallAutomationInAustralia} />
           <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />

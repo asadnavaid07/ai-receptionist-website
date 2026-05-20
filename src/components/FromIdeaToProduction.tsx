@@ -15,41 +15,46 @@ const GLOW_OUTER = "drop-shadow(0 0 1.5px rgba(220,38,38,0.7)) drop-shadow(0 0 1
 
 interface StepCard {
   badge: string;
-  icon: React.ElementType;
+  icon: any;
   title: string;
   desc: string;
   tags: string[];
   position: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  bgimage?: string;
 }
 
 const steps: StepCard[] = [
   {
     badge: "1 MIN",
-    icon: Bot,
+    icon: '/productionsection/icon1.png',
     title: "1. Build Your Agent",
     desc: "Select from industry-specific templates and customize your agent's personality and responses.",
     tags: ["Industry Templates", "Custom Prompt", "Voice Selection"],
     position: "top-left",
+     bgimage:'/productionsection/tl.png',
   },
   {
     badge: "INSTANT",
-    icon: MessageSquare,
+    icon: '/productionsection/icon2.png',
     title: "2. Test Conversations",
     desc: "Simulate real calls using our AI testing suite. Validate 30+ edge cases and scenarios.",
     tags: ["Live Preview", "Edge Case Testing", "Voice Samples"],
     position: "top-right",
+    bgimage:'/productionsection/tr.png',
   },
   {
     badge: "1 CLICK",
-    icon: Rocket,
+    icon: '/productionsection/icon3.png',
     title: "3. Deploy Everywhere",
     desc: "One click to go live on phones, web, SMS, and more. Instant global availability.",
     tags: ["Phone Calls", "Web Widget", "SMS & API"],
     position: "bottom-left",
+    bgimage:'/productionsection/bl.png',
   },
   {
     badge: "UNLIMITED",
-    icon: BarChart2,
+    bgimage:'/productionsection/br.png',
+    icon: '/productionsection/icon4.png',
     title: "4. Scale & Monitor",
     desc: "Handle 100,000+ concurrent calls. Real-time analytics, sentiment tracking, and AI-powered insights.",
     tags: ["Live Dashboard", "Call Analytics", "Auto-Optimization"],
@@ -111,112 +116,83 @@ export default function FromIdeaToProduction() {
           </p>
         </motion.div>
          <div
-  className="relative top-0 z-2 flex flex-col gap-20  w-full h-[900px]  bg-contain bg-center bg-no-repeat"
-  style={{
-    backgroundImage: "url('/bg3.png')",
-  }}
+  className="relative top-0 z-2 flex flex-col gap-20  w-full  bg-contain bg-center bg-no-repeat"
+  // style={{
+  //   backgroundImage: "url('/bg3.png')",
+  // }}
 >
-  <div  className="flex justify-center  items-center flex-col">
-  
-  <div className="flex w-[65%] mt-[36px] text-white justify-between items-start">
-    <p className="text-2xl font-bold">01</p>
-    <p className="text-2xl font-bold">02</p>
-  </div>
-  <div className="flex w-[65%] mt-[36px] text-white justify-between items-start">
-    {/* Step 01 badge + icon */}
-    <div className="flex justify-between w-[30%] items-center gap-2">
-      <div className="flex items-center ml-10 justify-center w-20 h-20 rounded-full" style={{ background: "rgba(180,0,0,0.25)", border: "1px solid rgba(220,38,38,0.5)" }}>
-        <Bot className="w-12 h-12 text-red-400" />
-      </div>
-      <span className="text-[14px] font-bold tracking-widest text-red-400 bg-red-950/40 border border-red-700/40 rounded-full px-2.5 py-0.5">
-        1 MIN
-      </span>
-    </div>
-    {/* Step 02 badge + icon */}
-    <div className="flex justify-between w-[30%] items-center gap-2">
-      <span className="text-[14px] font-bold tracking-widest text-red-400 bg-red-950/40 border border-red-700/40 rounded-full px-2.5 py-0.5">
-        INSTANT
-      </span>
-     <div className="flex items-center mr-10 justify-center w-20 h-20 rounded-full" style={{ background: "rgba(180,0,0,0.25)", border: "1px solid rgba(220,38,38,0.5)" }}>
-        <MessageSquare className="w-12 h-12 text-red-400" />
-      </div>
-    </div>
+    <div className="grid grid-cols-1  relative mx-auto md:grid-cols-2 gap-8">
+ <img
+    src="/productionsection/bg.png"
+    alt="Background"
+    className="absolute top-1/2 left-1/2 w-[60%] h-auto object-contain -translate-x-1/2 -translate-y-1/2"
+  />
+  {steps.map((step, index) => {
+    const Icon = step.icon;
 
-  </div>
-  
-  <div className="flex w-[65%] mt-4 text-white justify-between items-start gap-8">
-    {/* Step 01 content */}
-    <div className="flex flex-col gap-2 w-[45%]">
-      <h2 className="text-xl font-black text-white">1. Build Your Agent</h2>
-      <p className="text-gray-400 text-sm w-[80%] leading-relaxed">Select from industry-specific templates and customize your agent's personality and responses.</p>
-      <div className="flex flex-wrap gap-2 mt-1 w-[90%]">
-        {["Industry Templates", "Custom Prompt", "Voice Selection"].map((tag) => (
-          <span key={tag} className="text-xs px-2.5 py-1 rounded-sm border border-red-800/50 bg-red-950/30 text-gray-300">{tag}</span>
-        ))}
-      </div>
-    </div>
-    {/* Step 02 content */}
-    <div className="flex flex-col gap-2 w-[45%] items-center text-right">
-      <h2 className="text-xl font-black text-white">2. Test Conversations</h2>
-      <p className="text-gray-400 text-sm leading-relaxed w-[90%]">Simulate real calls using our AI testing suite. Validate 30+ edge cases and scenarios.</p>
-      <div className="flex flex-wrap gap-2 mt-1 justify-end w-[90%]">
-        {["Live Preview", "Edge Case Testing", "Voice Samples"].map((tag) => (
-          <span key={tag} className="text-xs px-2.5 py-1 rounded-sm border border-red-800/50 bg-red-950/30 text-gray-300">{tag}</span>
-        ))}
-      </div>
-    </div>
-  </div>
+    const isRightCard =
+      step.position === "top-right" || step.position === "bottom-right";
+
+    return (
+      <div
+        key={index}
+        className={`relative overflow-hidden bg-contain h-[600px] w-[80%] bg-no-repeat ${
+          isRightCard ? "pl-16" : ""
+        }`}
+        style={{
+          backgroundImage: `url(${step.bgimage})`,
+        }}
+      >
+        {/* Icon + Badge */}
+        <div className="flex mt-10 ml-28 w-[50%] justify-end items-center">
+          <div className="relative w-28 h-28 flex items-center justify-center mb-5">
+            <img
+              src="/productionsection/iconring.png"
+              alt="Icon Ring"
+              className="w-28 absolute h-28"
+            />
+            <img src={step.icon} alt={`${step.title} Icon`} className="w-16 h-16 relative" />
+          </div>
+
+         <div
+  className="
+    inline-block ml-auto mb-5
+    px-5 py-2
+    text-white text-sm font-semibold
+    rounded-[43.5px]
+    border-2 border-[#430606]
+    bg-[#090101]
+    shadow-[inset_0_10px_64.7px_6px_#340002,0_0_25.8px_rgba(255,0,0,0.23)]
+  "
+>
+  {step.badge}
 </div>
-<div className="flex justify-center mt-3 items-center flex-col">
+        </div>
 
-  <div className="flex w-[65%] mt-[36px] text-white justify-between items-start">
-    <p className="text-2xl font-bold">03</p>
-    <p className="text-2xl font-bold">04</p>
-  </div>
+        {/* Title */}
+        <h3 className="text-2xl ml-16 w-[50%] font-bold text-white mb-3">
+          {step.title}
+        </h3>
 
-  <div className="flex w-[65%] mt-[36px] text-white justify-between items-start">
-    {/* Step 03 badge + icon */}
-    <div className="flex justify-between w-[30%] items-center gap-2">
-      <div className="flex items-center ml-10 justify-center w-20 h-20 rounded-full" style={{ background: "rgba(180,0,0,0.25)", border: "1px solid rgba(220,38,38,0.5)" }}>
-        <Rocket className="w-12 h-12 text-red-400" />
-      </div>
-      <span className="text-[14px] font-bold tracking-widest text-red-400 bg-red-950/40 border border-red-700/40 rounded-full px-2.5 py-0.5">
-        1 CLICK
-      </span>
-    </div>
-    {/* Step 04 badge + icon */}
-    <div className="flex justify-between w-[30%] items-center gap-2">
-      <span className="text-[14px] font-bold tracking-widest text-red-400 bg-red-950/40 border border-red-700/40 rounded-full px-2.5 py-0.5">
-        UNLIMITED
-      </span>
-      <div className="flex items-center mr-10 justify-center w-20 h-20 rounded-full" style={{ background: "rgba(180,0,0,0.25)", border: "1px solid rgba(220,38,38,0.5)" }}>
-        <BarChart2 className="w-12 h-12 text-red-400" />
-      </div>
-    </div>
-  </div>
+        {/* Description */}
+        <p className={`text-gray-300 ml-16 ${isRightCard ? "w-[70%]" : "w-[50%]"} mb-6 leading-relaxed`}>
+          {step.desc}
+        </p>
 
-  <div className="flex w-[65%] mt-4 text-white justify-between items-start gap-8">
-    {/* Step 03 content */}
-    <div className="flex flex-col gap-2 w-[45%]">
-      <h2 className="text-xl font-black text-white">3. Deploy Everywhere</h2>
-      <p className="text-gray-400 text-sm w-[80%] leading-relaxed">One click to go live on phones, web, SMS, and more. Instant global availability.</p>
-      <div className="flex flex-wrap gap-2 mt-1 w-[90%]">
-        {["Phone Calls", "Web Widget", "SMS & API"].map((tag) => (
-          <span key={tag} className="text-xs px-2.5 py-1 rounded-sm border border-red-800/50 bg-red-950/30 text-gray-300">{tag}</span>
-        ))}
+        {/* Tags */}
+        <div className="flex w-[70%] ml-16 flex-wrap gap-3">
+          {step.tags.map((tag, tagIndex) => (
+            <span
+              key={tagIndex}
+              className="px-4 py-2 rounded-full border border-red-500/30 bg-black/30 text-sm text-white"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
       </div>
-    </div>
-    {/* Step 04 content */}
-    <div className="flex flex-col gap-2 w-[45%] items-center text-right">
-      <h2 className="text-xl font-black text-white">4. Scale & Monitor</h2>
-      <p className="text-gray-400 text-sm leading-relaxed w-[90%]">Handle 100,000+ concurrent calls. Real-time analytics, sentiment tracking, and AI-powered insights.</p>
-      <div className="flex flex-wrap gap-2 mt-1 justify-end w-[90%]">
-        {["Live Dashboard", "Call Analytics", "Auto-Optimization"].map((tag) => (
-          <span key={tag} className="text-xs px-2.5 py-1 rounded-sm border border-red-800/50 bg-red-950/30 text-gray-300">{tag}</span>
-        ))}
-      </div>
-    </div>
-  </div>
+    );
+  })}
 </div>
 </div>
         {/* 2×2 Grid with center logo */}

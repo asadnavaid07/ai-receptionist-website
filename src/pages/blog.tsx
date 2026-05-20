@@ -258,7 +258,16 @@ const blogPosts = [
     category: "Guide",
     readTime: "15 min"
   },
- 
+  {
+    slug: "/blog/ai-call-automation-in-australia",
+    title: "AI Call Automation in Australia",
+    excerpt: "Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026. From healthcare to real estate, discover how AI is transforming the way Australians do business.",
+    icon: Phone,
+    color: "from-green-500 to-emerald-500",
+    category: "Guide",
+    readTime: "18 min"
+  },
+
 ];
 
 const categories = [
