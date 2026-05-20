@@ -28,6 +28,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 const blogPosts = [
   {
+    slug: "/blog/top-ai-receptionist-sydney",
+    title: "Top AI Receptionist in Sydney",
+    excerpt: "Compare the top AI receptionists in Sydney for 2026. Discover the best AI voice agents, features, pricing, and solutions for Australian businesses.",
+    icon: Phone,
+    color: "from-blue-500 to-indigo-500",
+    category: "Guide",
+    readTime: "20 min",
+  },
+  {
     slug: "/blog/best-ai-receptionist-services-in-melbourne",
     title: "Best AI Receptionist Services in Melbourne",
     excerpt: "Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business.",
