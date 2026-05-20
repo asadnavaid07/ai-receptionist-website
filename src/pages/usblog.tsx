@@ -28,6 +28,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 const blogPosts = [
   {
+    slug: "/us/blog/best-ai-receptionist-small-business-in-2026",
+    title: "Best AI Receptionist for Small Business in 2026",
+    excerpt: "Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company.",
+    icon: Phone,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "24 min",
+  },
+  {
     slug: "/us/blog/best-ai-phone-answering-service",
     title: "Best AI Phone Answering Service",
     excerpt: "Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents.",
