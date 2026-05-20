@@ -77,7 +77,7 @@ const usIndustries: NavItem[] = [
   { name: "Locksmith", href: "/us/industries/locksmith", icon: Lock },
   { name: "Automotive Repair", href: "/us/industries/automotive", icon: Car },
   { name: "Insurance", href: "/us/industry/insurance", icon: Shield },
-  { name: "Salons & Spa", href: "/us/industry/salons-spa", icon: Sparkles },
+  { name: "Salons & Spa", href: "/us/industries/salon-and-spa", icon: Sparkles },
   { name: "Restaurants", href: "/us/industries/resturant", icon: UtensilsCrossed },
 ];
 const solutions: NavItem[]=[
@@ -138,7 +138,7 @@ export default function PublicHeader({
       name: "Pricing",
       href: isUS ? "/us/pricing/" : "/pricing",
     },
-    { name: "Docs", href: "/docs" },
+    { name: "Docs", href: isUS ? "/us/docs" : "docs" },
     { name: "Blog", href: isUS ? "/us/blog" : "/blog" },
   ];
 

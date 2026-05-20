@@ -88,6 +88,7 @@ const uscookies=lazy(()=>import("@/pages/uscookies"));
 const usprivacy=lazy(()=>import("@/pages/privacyus"));
 const ussolutions=lazy(()=>import("@/pages/ussolutions"));
 const usauto =lazy(()=>import("@/pages/usindustries/Automotive"));
+const usspa=lazy(()=>import("@/pages/usindustries/salon"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -168,6 +169,7 @@ export default function App() {
           <Route path="/gdpr" component={GDPRPage} />
           <Route path="/cookies" component={CookiesPage} />
           <Route path="/docs" component={DocsPage} />
+          <Route path="/us/docs" component={DocsPage} />
           <Route path="/blog" component={Blog} />
               <Route path="/us/blog" component={usBlog} />
           {/* <Route path="/new-landing" component={NewLanding} /> */}
@@ -187,6 +189,7 @@ export default function App() {
                       <Route path="/us/industries/law-firm" component={uslaw} />
                       <Route path="/us/industries/resturant" component={resturant} />
                       <Route path="/us/industries/automotive" component={usauto} />
+                      <Route path="/us/industries/salon-and-spa" component={usspa} />
 
                                             <Route path="/us/industries/locksmith" component={locksmith} />
           <Route path="/industry/:slug" component={ServicesType} />
