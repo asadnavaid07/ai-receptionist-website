@@ -28,6 +28,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 const blogPosts = [
   {
+    slug: "/us/blog/how-to-build-ai-voice-agent",
+    title: "How to Build an AI Voice Agent",
+    excerpt: "Learn how to build an AI voice agent step by step. From choosing your tech stack and training intents to deploying phone integrations and optimizing NLP — a complete 2026 guide.",
+    icon: Mic,
+    color: "from-blue-500 to-indigo-500",
+    category: "Technology",
+    readTime: "28 min",
+  },
+  {
     slug: "/us/blog/best-ai-receptionist-small-business-in-2026",
     title: "Best AI Receptionist for Small Business in 2026",
     excerpt: "Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company.",
