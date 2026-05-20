@@ -142,7 +142,7 @@ export default function PublicHeader({
         <div className="flex items-center justify-between h-20">
 
           {/* LOGO */}
-          <Link href="/">
+          <Link href={isUS ? "/us" : "/"}>
             <div className="flex items-center gap-2 cursor-pointer">
               <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
               <span className="text-xl font-semibold">
