@@ -72,6 +72,7 @@ const FiveDisadvantagesOfAI = lazy(() => import("@/pages/blog/5-disadvantages-of
 const TopRatedAIOutboundCallingSoftware = lazy(() => import("@/pages/blog/top-rated-ai-outbound-calling-software-for-business"))
 const AICallAutomationInAustralia = lazy(() => import("@/pages/blog/ai-call-automation-in-australia"))
 const BestAIPhoneAgentServicesForSmallBusinesses = lazy(() => import("@/pages/blog/best-ai-phone-agent-services-for-small-businesses"))
+const BestAIReceptionistServicesInMelbourne = lazy(() => import("@/pages/blog/best-ai-receptionist-services-in-melbourne"))
 const WhatIsTheBestAIAnsweringService = lazy(() => import("@/pages/blog/what-is-the-best-ai-answering-service"))
 const usElectrician = lazy(() => import("@/pages/usindustries/electrician"))
 const usrealestate = lazy(() => import("@/pages/usindustries/realestate"));
@@ -246,6 +247,7 @@ export default function App() {
           <Route path="/blog/ai-call-automation-in-australia" component={AICallAutomationInAustralia} />
           <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
           <Route path="/blog/best-ai-phone-agent-services-for-small-businesses" component={BestAIPhoneAgentServicesForSmallBusinesses} />
+          <Route path="/blog/best-ai-receptionist-services-in-melbourne" component={BestAIReceptionistServicesInMelbourne} />
           <Route path="/us/blog/what-is-the-best-ai-answering-service" component={WhatIsTheBestAIAnsweringService} />
           <Route path="/us/industries/electrician" component={usElectrician} />
            {/* Industries */}
