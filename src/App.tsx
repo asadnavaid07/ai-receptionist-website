@@ -81,6 +81,11 @@ const resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
 const locksmith =lazy(()=>import("@/pages/usindustries/Locksmith"));
 const uscontactus = lazy(()=>import("@/pages/uscontact"));
 const usaboutus = lazy(()=>import("@/pages/usabout"));
+const usgdpr=lazy(()=>import("@/pages/usgdpr"));
+const ussecurity=lazy(()=>import("@/pages/ussecurity"));
+const uscookies=lazy(()=>import("@/pages/uscookies"));
+const usprivacy=lazy(()=>import("@/pages/privacyus"));
+const ussolutions=lazy(()=>import("@/pages/ussolutions"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -152,7 +157,10 @@ export default function App() {
             <Route path="/us/contact-us" component={uscontactus} />
           <Route path="/careers" component={CareersPage} />
           <Route path="/contact" component={ContactPage} />
-          <Route path="/privacy" component={PrivacyPage} />
+            <Route path="/us/privacy" component={usprivacy} />
+            <Route path="/us/security" component={ussecurity} />
+            <Route path="/us/gdpr" component={usgdpr} />
+            <Route path="/us/cookies" component={uscookies} />
           <Route path="/terms" component={TermsPage} />
           <Route path="/security" component={SecurityPage} />
           <Route path="/gdpr" component={GDPRPage} />
@@ -162,7 +170,9 @@ export default function App() {
               <Route path="/us/blog" component={usBlog} />
           {/* <Route path="/new-landing" component={NewLanding} /> */}
           <Route path="/solutions" component={SolutionPage} />
-          <Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
+        
+          <Route path="/us/solutions/:slug" component={ussolutions} />
+<Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
           <Route path="/industries" component={IndustriesPage} />
 
           <Route path="/industries/us" component={IndustriesPage} />

@@ -80,7 +80,35 @@ const usIndustries: NavItem[] = [
   { name: "Salons & Spa", href: "/us/industry/salons-spa", icon: Sparkles },
   { name: "Restaurants", href: "/us/industries/resturant", icon: UtensilsCrossed },
 ];
-
+const solutions: NavItem[]=[
+   
+        { name: "Ai phone answering", href: "/solutions/ai-phone-answering" },
+        { name: "Ai Outbound calling", href: "/solutions/ai-outbound-calling" },
+        { name: "Ai Appointment booking", href: "/solutions/ai-appointment-booking" },
+        { name: "Ai lead qualification", href: "/solutions/ai-lead-qualification" },
+        { name: "Ai customer support", href: "/solutions/ai-customer-support" },
+        { name: "Ai workflow automation", href: "/solutions/ai-workflow-automation" },
+        { name: "Ai crm platform", href: "/solutions/ai-crm-platform" },
+        { name: "Ai call center", href: "/solutions/ai-call-center" },
+        { name: "Ai Custom agents", href: "/solutions/ai-custom-agents" },
+        { name: "Ai communication platform", href: "/solutions/ai-communication-platform" }
+      
+    
+]
+const usSolutions:NavItem[]=[
+ 
+        { name: "Ai phone answering", href: "/us/solutions/ai-phone-answering" },
+        { name: "Ai Outbound calling", href: "/us/solutions/ai-outbound-calling" },
+        { name: "Ai Appointment booking", href: "/us/solutions/ai-appointment-booking" },
+        { name: "Ai lead qualification", href: "/us/solutions/ai-lead-qualification" },
+        { name: "Ai customer support", href: "/us/solutions/ai-customer-support" },
+        { name: "Ai workflow automation", href: "/us/solutions/ai-workflow-automation" },
+        { name: "Ai crm platform", href: "/us/solutions/ai-crm-platform" },
+        { name: "Ai call center", href: "/us/solutions/ai-call-center" },
+        { name: "Ai Custom agents", href: "/us/solutions/ai-custom-agents" },
+        { name: "Ai communication platform", href: "/us/solutions/ai-communication-platform" },
+  
+]
 export default function PublicHeader({
   countryconfig,
 }: {
@@ -92,23 +120,12 @@ export default function PublicHeader({
  
   const isUS = location === "/us" || location.startsWith("/us/");
   const industries = isUS ? usIndustries : globalIndustries;
-
+  const solutionsList=isUS?usSolutions:solutions;
   const navLinks: NavLink[] = [
     {
       name: "Solutions",
       isDropdown: true,
-      items: [
-        { name: "Ai phone answering", href: "/solutions/ai-phone-answering" },
-        { name: "Ai Outbound calling", href: "/solutions/ai-outbound-calling" },
-        { name: "Ai Appointment booking", href: "/solutions/ai-appointment-booking" },
-        { name: "Ai lead qualification", href: "/solutions/ai-lead-qualification" },
-        { name: "Ai customer support", href: "/solutions/ai-customer-support" },
-        { name: "Ai workflow automation", href: "/solutions/ai-workflow-automation" },
-        { name: "Ai crm platform", href: "/solutions/ai-crm-platform" },
-        { name: "Ai call center", href: "/solutions/ai-call-center" },
-        { name: "Ai Custom agents", href: "/solutions/ai-custom-agents" },
-        { name: "Ai communication platform", href: "/solutions/ai-communication-platform" },
-      ],
+      items:solutionsList
     },
     {
       name: "Industries",

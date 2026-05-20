@@ -85,9 +85,9 @@ export default function AIPhoneAnsweringPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
  const { slug } = useParams();
   useSEO({
-    title: "AI Phone Answering — Never Miss a Business Call | Callacy AI",
+    title: `AI Phone Answering — Never Miss a ${slug} | Callacy AI`,
     description: "Turn your phones into clinical-grade efficiency machines. Our AI answers every call instantly, qualifies leads, and schedules appointments—24/7.",
-    canonical: "https://callacy.com/solutions/ai-phone-answering",
+    canonical: `https://callacy.com/solutions/${slug}`,
   });
 
   const painPoints = [
@@ -173,10 +173,7 @@ export default function AIPhoneAnsweringPage() {
                 </div>
                 <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
                   Never Miss a{" "}
-                  <span className="bg-gradient-to-r from-rose-500 via-primary to-orange-500 bg-clip-text text-transparent">
-                    Business Call
-                  </span>{" "}
-                  Again
+                  {slug?.replace(/-/g, " ")}
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
                   Turn your phones into clinical-grade efficiency machines. Our AI answers every call instantly, qualifies leads, and schedules appointments — 24/7, at a fraction of the cost.
