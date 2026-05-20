@@ -27,7 +27,15 @@ import {
 import PublicFooter from "@/components/layout/public-footer";
 
 const blogPosts = [
- 
+  {
+    slug: "/us/blog/best-ai-phone-answering-service",
+    title: "Best AI Phone Answering Service",
+    excerpt: "Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents.",
+    icon: Phone,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "22 min",
+  },
   {
     slug: "/us/blog/what-is-the-best-ai-answering-service",
     title: "What Is the Best AI Answering Service?",
