@@ -89,6 +89,8 @@ const usprivacy=lazy(()=>import("@/pages/privacyus"));
 const ussolutions=lazy(()=>import("@/pages/ussolutions"));
 const usauto =lazy(()=>import("@/pages/usindustries/Automotive"));
 const usspa=lazy(()=>import("@/pages/usindustries/salon"));
+const BestAIPhoneAgentServicesForSmallBusinesses = lazy(() => import("@/pages/blog/best-ai-phone-agent-services-for-small-businesses"));
+
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -240,6 +242,7 @@ export default function App() {
           <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
           <Route path="/blog/ai-call-automation-in-australia" component={AICallAutomationInAustralia} />
           <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
+          <Route path="/blog/best-ai-phone-agent-services-for-small-businesses" component={BestAIPhoneAgentServicesForSmallBusinesses} />
            {/* Industries */}
            <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
           <Route path="/industries/real-estate" component={RealEsate} />

@@ -266,6 +266,14 @@ const blogPosts = [
     color: "from-green-500 to-emerald-500",
     category: "Guide",
     readTime: "18 min"
+  },{
+    slug: "/blog/best-ai-phone-agent-services-for-small-businesses",
+    title: "Best AI Phone Agent Services for Small Businesses",
+    excerpt: "Compare the best AI phone agent services for small businesses in 2026. Find affordable, scalable platforms with CRM integration and 24/7 call automation.",
+    icon: Phone,
+    color: "from-green-500 to-emerald-500",
+    category: "Guide",
+    readTime: "18 min"
   },
 
 ];
