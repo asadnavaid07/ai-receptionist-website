@@ -102,6 +102,8 @@ const usspa=lazy(()=>import("@/pages/usindustries/salon"));
 const uselectrician=lazy(()=>import("@/pages/usindustries/electrician"));
 const USAIPhoneAnsweringPage=lazy(()=>import("@/pages/ussolutions/ai-phone-answering"));
 const UsAIOutboundPage=lazy(()=>import("@/pages/ussolutions/ai-outbound-calling"));
+const UsAIAppointmentBookingPage=lazy(()=>import("@/pages/ussolutions/ai-appointment-booking"));
+const uslead=lazy(()=>import("@/pages/ussolutions/ai-lead-qualification"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -189,6 +191,8 @@ export default function App() {
           <Route path="/solutions" component={SolutionPage} />
         <Route path="/us/solutions/ai-phone-answering" component={USAIPhoneAnsweringPage} />
         <Route path="/us/solutions/ai-outbound-calling" component={UsAIOutboundPage} />
+        <Route path="/us/solutions/ai-appointment-booking" component={UsAIAppointmentBookingPage} />
+                <Route path="/us/solutions/ai-lead-qualification" component={uslead} />
           <Route path="/us/solutions/:slug" component={ussolutions} />
 <Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
           <Route path="/industries" component={IndustriesPage} />
