@@ -1,8 +1,12 @@
 import { FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaTiktok, FaTwitter } from "react-icons/fa";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 
 export default function PublicFooter() {
+  const [location] = useLocation();
+  const isUS = location === "/us" || location.startsWith("/us/");
+  const p = (path: string) => isUS ? `/us${path}` : path;
+
     return (
      <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 border-t border-border/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -90,28 +94,28 @@ export default function PublicFooter() {
             <nav aria-label="Product navigation">
               <h4 className="font-semibold mb-4">Product</h4>
               <ul className="space-y-2" role="list">
-                <li><Link href="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-pricing">Pricing</Link></li>
-                <li><Link href="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-api">API Docs</Link></li>
+                <li><Link href={p("/pricing")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-pricing">Pricing</Link></li>
+                <li><Link href={p("/docs")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-api">API Docs</Link></li>
               </ul>
             </nav>
-            
+
             <nav aria-label="Company navigation">
               <h4 className="font-semibold mb-4">Company</h4>
               <ul className="space-y-2" role="list">
-                <li><Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-about">About</Link></li>
-                <li><Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-blog">Blog</Link></li>
-                 {/* <li><Link href="/careers" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-careers">Careers</Link></li> */}
-               <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
+                <li><Link href={p("/about")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-about">About</Link></li>
+                <li><Link href={p("/blog")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-blog">Blog</Link></li>
+                {/* <li><Link href={p("/careers")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-careers">Careers</Link></li> */}
+                <li><Link href={isUS ? "/us/contact-us" : "/contact"} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
               </ul>
             </nav>
-            
+
             <nav aria-label="Legal navigation">
               <h4 className="font-semibold mb-4">Legal</h4>
               <ul className="space-y-2" role="list">
-                <li><Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-privacy">Privacy Policy</Link></li>
-                <li><Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-terms">Terms of Service</Link></li>
-                <li><Link href="/security" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-security">Security</Link></li>
-                <li><Link href="/gdpr" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">GDPR</Link></li>
+                <li><Link href={p("/privacy")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-privacy">Privacy Policy</Link></li>
+                <li><Link href={p("/terms")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-terms">Terms of Service</Link></li>
+                <li><Link href={p("/security")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-security">Security</Link></li>
+                <li><Link href={p("/gdpr")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">GDPR</Link></li>
               </ul>
             </nav>
           </div>
