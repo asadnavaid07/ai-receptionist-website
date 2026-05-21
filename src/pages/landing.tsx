@@ -57,17 +57,7 @@ import { VibeBuilderWidgetDemo, VibeBuilderWidgetDemoHandle } from "@/components
 import PublicHeader from "@/components/layout/public-header";
 import HeroComponent from "@/components/Hero";
 import PublicFooter from "@/components/layout/public-footer";
-import TryItNow from "@/components/TryitNow";
-import ConversationAction from "@/components/ConversationAction";
-import JustDescribeIt from "@/components/JustDescribeit";
-import HowitWorks from "@/components/HowItWorks";
-import IndustryTemplate from "@/components/IndustryTemplate";
-import Compaign from "@/components/CompaignSection";
-import FromIdeaToProduction from "@/components/FromIdeaToProduction";
-import BuiltForEveryIndustries from "@/components/BuiltForEveryIndustry";
-import PricingSection from "@/components/PricingSection";
-import TestimonialsSection from "@/components/TestimonialSection";
-import FAQSection from "@/components/FAQSection";
+
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -425,33 +415,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           description={isUS ? "Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot." : undefined}
         />
       </div>
-      {/* <div className="w-full bg-black">
-        <TryItNow
-          description={isUS ? "People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself." : undefined}
-          rightColumn={isUS ? (
-            <ConversationDemo
-              countryConfig={countryConfig}
-              ref={demoRef}
-              onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
-              customDemoToken={customAgent?.demoToken}
-            />
-          ) : undefined}
-        />
-      </div> */}
-      {/* <div className='bg-black pt-10 w-full'>
-        <ConversationAction/>
-      </div> */}
-      {/* <JustDescribeIt/>
-      <HowitWorks />
-      <div className='w-full bg-black pt-20'>
-
-      <IndustryTemplate/></div> */}
-      {/* <Compaign/>
-      <FromIdeaToProduction/>
-      <BuiltForEveryIndustries/>
-      <PricingSection/>
-      <TestimonialsSection/>
-      <FAQSection/> */}
+     
+     
       <main id="main-content">
       {/* Hero Section */}
       <section id="hero" aria-label="Callacy AI – AI Phone Agent Platform for Business" className="relative  flex items-center justify-center pt-16 overflow-hidden">
