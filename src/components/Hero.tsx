@@ -10,12 +10,15 @@ import {
   AlertCircle,
   PhoneOff,
   Sparkles,
+  Globe,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 // import Microphone from './diamond-mic';
 import { APP_BASE, APP_WS_BASE } from "@/lib/api";
 import { DemoSignupModal } from "./demo-signup-modal";
 import { type CountryPricingConfig } from "@/lib/country-pricing";
+import WorldMapBackground from './WorldMapBackground';
+
 
 declare global {
   interface Window {
@@ -255,10 +258,10 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
 }
 
 const DEMO_AGENTS = [
-  { id: 'callacy',  img:'/callgirl-Photoroom.png' ,     emoji: '⚡', label: 'Callacy',  business: 'Callacy AI Platform', description: 'Ask our own AI receptionist about the platform, features, and how it works for your business.' },
-  { id: 'plumbing',  img:'/wrench.png' ,       emoji: '🪛', label: 'Plumbing', business: "Mike's Plumbing",     description: 'Book a job or report an emergency with a 24/7 plumbing response agent.' },
-  { id: 'dentist',   img:'/teeth.png' ,       emoji: '🦷', label: 'Dental',   business: 'Bright Smile Dental', description: 'Book appointments and ask about treatments. Warm and reassuring tone for nervous patients.' },
-  { id: 'car_dealership', img:'/car.png' ,  emoji: '🏎️', label: 'Auto',     business: 'Apex Motors',         description: 'Book test drives, handle service bookings, trade-in enquiries, and finance questions.' },
+  { id: 'callacy',  img:'/callgirl-Photoroom.webp' ,     emoji: '⚡', label: 'Callacy',  business: 'Callacy AI Platform', description: 'Ask our own AI receptionist about the platform, features, and how it works for your business.' },
+  { id: 'plumbing',  img:'/wrench.webp' ,       emoji: '🪛', label: 'Plumbing', business: "Mike's Plumbing",     description: 'Book a job or report an emergency with a 24/7 plumbing response agent.' },
+  { id: 'dentist',   img:'/teeth.webp' ,       emoji: '🦷', label: 'Dental',   business: 'Bright Smile Dental', description: 'Book appointments and ask about treatments. Warm and reassuring tone for nervous patients.' },
+  { id: 'car_dealership', img:'/car.webp' ,  emoji: '🏎️', label: 'Auto',     business: 'Apex Motors',         description: 'Book test drives, handle service bookings, trade-in enquiries, and finance questions.' },
 ] as const;
 
 type DemoScenario = typeof DEMO_AGENTS[number]['id'];
@@ -287,6 +290,36 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
+  const [typedPlaceholder, setTypedPlaceholder] = useState('');
+  useEffect(() => {
+    const phrases = [
+      'dentist.com',
+      'plumbingpros.com',
+      'hvacexperts.com',
+      'lawfirmnyc.com',
+      'realestatehub.com',
+      'Write your business name or website',
+    ];
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const current = phrases[phraseIdx];
+      if (!deleting) {
+        charIdx++;
+        setTypedPlaceholder(current.slice(0, charIdx));
+        if (charIdx === current.length) { deleting = true; timer = setTimeout(tick, 1800); return; }
+      } else {
+        charIdx--;
+        setTypedPlaceholder(current.slice(0, charIdx));
+        if (charIdx === 0) { deleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; timer = setTimeout(tick, 400); return; }
+      }
+      timer = setTimeout(tick, deleting ? 45 : 80);
+    };
+    timer = setTimeout(tick, 600);
+    return () => clearTimeout(timer);
+  }, []);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [showDemoEndedModal, setShowDemoEndedModal] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
@@ -452,10 +485,10 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
   const waveformBars = Array.from({ length: 40 }, (_, i) => i);
 
   const cards = [
-    { icon: "4 .webp", img:'/logo4.webp', title: "24/7 Availability",  text: "Never miss a call, day or night." },
-    { icon: "1 .webp",   title: "Instant Response",    text: "Answers in seconds, not minutes." },
-    { icon: "3 .webp",   title: "Smart Bookings",       text: "Books appointments directly on your calendar." },
-    { icon: "2 .webp",   title: "Close More Deals",     text: "Qualifies leads and closes more deals." },
+    { icon: "1icon.png", img:'/logo4.webp', title: "24/7 Availability",  text: "Never miss a call, day or night." },
+    { icon: "2icon.png",   title: "Instant Response",    text: "Answers in seconds, not minutes." },
+    { icon: "3icon.png",   title: "Smart Bookings",       text: "Books appointments directly on your calendar." },
+    { icon: "4icon.png",   title: "Close More Deals",     text: "Qualifies leads and closes more deals." },
   ];
 
   const leftBars  = [18, 40, 70, 105, 130, 96, 62, 30, 14, 10, 17, 130, 96, 62, 30, 14, 10, 17, 10, 40];
@@ -471,15 +504,17 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
         ._hfb{animation:_hf2 2.6s ease-in-out infinite;will-change:transform}
       `}</style>
       {/* ── Top Hero ── */}
-      <div className='flex   h-full relative  px-4 sm:px-6 lg:px-8 xl:px-0 justify-center max-w-7xl mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]'>
-      
+      <WorldMapBackground>
+ <div
+  className="flex lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left"
+>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 max-w-7xl w-full">
+        <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
           <div className="flex">
     <div className="flex flex-col justify-start items-start mt-8 md:mt-[2rem]">
 
       {/* Badge */}
-      <div className="bg-[#F5CFCF] flex justify-center items-center text-[12px] sm:text-[14px] md:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] mb-3 max-w-fit">
+     <div className="border-2 border-[#F5CFCF] flex justify-center items-center text-[12px] sm:text-[14px] md:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] mb-3 max-w-fit">
         <span className="spark">
           
             <img
@@ -502,18 +537,18 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
       <div className="relative z-10">
 
         {headline ? (
-          <h1 className="text-[2.2rem] leading-[38px] md:text-4xl lg:text-[52px] 2xl:text-5xl font-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+          <h1 className="text-[2.2rem]  leading-[40px] md:text-[40px] xl:text-[58px] font-bold 2xl:text-6xl text-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
             {headline}
           </h1>
         ) : (
           <>
-            <h1 className="text-[2.4rem] leading-[40px] md:text-4xl lg:text-[58px] 2xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+            <h1 className="text-[2.2rem] sm:text-[50px] text-black leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-7xl font-bold md:leading-[52px] tracking-tight">
               World’s First{" "}
-              <span className="text-[#D21323]">
+              <span className="]">
                 Intelligent
               </span>
             </h1>
-            <h2 className="text-[2.4rem] leading-[40px] md:text-4xl lg:text-[58px] 2xl:text-[58px] xl:text-6xl font-black md:leading-[52px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] mt-2">
+            <h2 className="text-[2.2rem] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-7xl xl:text-6xl font-bold md:leading-[52px] tracking-tight mt-2">
               Phone AI That Thinks
               <br />
               Speaks & Acts
@@ -522,7 +557,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
         )}
 
         {/* Paragraph */}
-        <p className="mt-3 text-[15px] sm:text-[17px] lg:text-[18px] 2xl:text-[20px] w-full md:w-[90%] leading-7 sm:leading-8">
+        <p className="mt-3 text-[15px] sm:text-[15px] md:text-[18px] lg:text-[21px] 2xl:text-[24px] text-black w-full md:w-[90%] leading-7 sm:leading-8">
           {description ? description : (
             <>
               Handles inbound & outbound calls, books appointments,
@@ -533,10 +568,11 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
          
         </p>
 
-                <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]  bg-[#F6E2E2] p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
+                   <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]   p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
+                  <Globe className="ml-2 shrink-0 w-5 h-5 text-[#AFAFAF]" />
                   <input     type="url"
                         value={customUrl}
-                        onChange={e => setCustomUrl(e.target.value)} placeholder="Enter your business website" className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-bold  placeholder:text-[#AFAFAF] outline-none" />
+                        onChange={e => setCustomUrl(e.target.value)} placeholder={typedPlaceholder} className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-normal placeholder:text-[#AFAFAF] outline-none" />
                   <button   disabled={!customUrl.trim()}
                       onClick={() => {
                         const url = customUrl.trim();
@@ -544,79 +580,196 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
                         (document.activeElement as HTMLElement)?.blur();
                         onBuildWebsite(url);
                       }}
-                   className="rounded-xl bg-gradient-to-b text-white bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-[12px] xl:py-[12px] text-[14px] sm:text-[12px] md:text-base xl:text-xl font-semibold shadow-[0_0_25px_rgba(255,0,0,0.2)] transition hover:scale-105 whitespace-nowrap">
-  Launch AI Agent →
+                   className="relative overflow-hidden rounded-xl bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-[12px] xl:py-[12px] text-[14px] sm:text-[12px] md:text-base xl:text-xl font-semibold text-white shadow-[0_0_25px_rgba(255,0,0,0.35)] transition hover:scale-105 whitespace-nowrap">
+  <motion.span
+    aria-hidden="true"
+    className="pointer-events-none absolute top-0 left-0 h-full w-1/3"
+    style={{ background: 'linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.45) 50%,transparent 100%)' }}
+    initial={{ skewX: -20 }}
+    animate={{ x: ['-150%', '400%'], skewX: -20 }}
+    transition={{ duration: 3.8, ease: 'easeInOut', repeat: Infinity, repeatDelay: 1.4 }}
+  />
+  <span className="relative z-10">Launch AI Agent →</span>
 </button>
                 </div>
-                <p className="text-[10px] sm:text-[12px] font-bold lg:text-[15px] opacity-50 ">
+                <p className="text-[10px] sm:text-[12px] text-[#5E5E5E]  lg:text-[17px] ">
                   In 3 minutes, experience the future of your business.
                 </p>
-                <div className="mt-4 mb-4 md:mt-2 md:mb-2 md:mb-0 flex items-center gap-3 text-base /80">
-                  <div className="relative flex  items-center justify-center">
-                    <img src='/Hero/people.webp' alt='people' loading="lazy" className=" w-[156px] h-full object-cover" />
-                    <div className=' absolute left-[134px] bottom-[9px] rounded-full w-[45px] flex justify-center items-center font-bold text-white border-[#FFFFFF] border-[2px] text-sm h-[45px] bg-[#D21323]'>
-                             10K+
-                    </div>
-                    <div className='ml-8 flex flex-col mb-auto  items-start'>
-                      <p className='text-[13px] md:text-sm'>Trusted By 10K+ Businesses</p>
-                      <div className='flex items-center  gap-1 '>
-                        <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
-                         <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
-                          <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
-                           <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
-                            <img src='/Hero/Star 1.webp' alt='logos' className=" w-[17px]  h-full object-cover" />
-                            <p className='font-bold text-[15px] ml-3'>4.9/5</p>
-                      </div>
-                    </div>
-                  </div>
-                 
-                </div>
+               <div className="mt-4 mb-4 md:mt-2 md:mb-0 flex flex-wrap items-center gap-3 md:gap-0 xl:gap-4 text-base">
+  {/* Trusted */}
+  <div className="flex items-center gap-3 min-w-[210px]">
+    <div className="relative shrink-0">
+      <img
+        src="/Hero/people.webp"
+        alt="people"
+        loading="lazy"
+        className="w-[90px] xl:w-[156px] h-auto object-contain"
+      />
+
+      <div className="
+        absolute -right-3 bottom-1
+        w-[32px] h-[32px]
+        sm:w-[38px] sm:h-[38px]
+        xl:w-[45px] xl:h-[45px]
+        rounded-full bg-[#D21323]
+        border-2 border-white
+        flex items-center justify-center
+        text-white font-bold
+        text-[10px] sm:text-xs xl:text-sm
+      ">
+        10K+
+      </div>
+    </div>
+
+    <div className="flex flex-col items-start">
+      <p className="text-[11px] xl:text-[13px] md:text-sm text-black">
+        Trusted By 10K+ Businesses
+      </p>
+
+      <div className="flex items-center gap-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <img
+            key={star}
+            src="/Hero/Star 1.webp"
+            alt="star"
+            className="w-[12px] sm:w-[15px] md:w-[17px] h-auto object-contain"
+          />
+        ))}
+
+        <p className="font-bold text-[12px] sm:text-[14px] md:text-[15px] text-black ml-2">
+          4.9/5
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {/* SOC 2 */}
+  <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
+    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black shrink-0" />
+    <div className="flex flex-col leading-tight">
+      <span className="text-[12px] xl:text-sm font-bold text-black">SOC 2</span>
+      <span className="text-[11px] xl:text-sm text-black/70">Compliant</span>
+    </div>
+  </div>
+
+  {/* GDPR */}
+  <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
+    <svg
+      className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </svg>
+
+    <div className="flex flex-col leading-tight">
+      <span className="text-[12px] xltext-sm font-bold text-black">GDPR</span>
+      <span className="text-[11px] xl:text-sm text-black/70">Compliant</span>
+    </div>
+  </div>
+</div>
               </div>
             </div>
           </div>
 
           <div className="flex items-start justify-center">
-            <div className='relative flex justify-center items-start h-full w-full max-w-[640px]'>
+            <div className='relative flex justify-center items-end lg:items-baseline  h-full w-full max-w-[640px]'>
               
-              <div className="flex top-[30%] w-full max-w-[505px] md:max-w-[367px] lg:max-w-[505px] items-center justify-between gap-40 absolute z-20">
-                <div className="_hfa relative ml-[20px] flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px] bg-white border-[#F59191] border-[1px] rounded-full">
-                  <img src="/Hero/phone3.webp" alt="phone" loading="lazy" className="relative z-10 w-[60px] lg:w-full lg:max-w-[80px] lg:h-[80px] rounded-full object-cover" />
+              {/* <div className="flex top-[24%] w-full max-w-[533px] md:max-w-[367px] lg:max-w-[505px] items-center justify-between gap-40 absolute z-20">
+                <div className="_hfa relative  flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px] rounded-full">
+                  <img src="/New/phone.svg" alt="phone" loading="lazy" className="relative z-10 w-[60px] lg:w-full lg:max-w-[90px] lg:h-[90px] rounded-full object-cover" />
                 </div>
-                <div className="_hfb relative flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px] bg-white border-[#F59191] border-[1px] rounded-full">
-                  <img src="/Hero/mess3.webp" alt="phone" loading="lazy" className="relative z-10 w-auto lg:w-full lg:max-w-[180px] lg:h-[180px] rounded-full object-contain" />
+                <div className="_hfb relative flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px]  rounded-full">
+                  <img src="/New/message.svg" alt="phone" loading="lazy" className="relative z-10 w-auto lg:w-full lg:max-w-[90px] lg:h-[90px] rounded-full object-contain" />
                 </div>
-              </div>
-              <div className="inline-flex items-center gap-4 absolute top-[67%] z-20 rounded-2xl bg-[#F6E2E2]/20 border-[2px] border-[#F59191] md:px-7 md:py-4 ">
-                <div className="text-6xl text-red-200"><img src='/Hero/star.webp' alt='star' className='max-w-[100px]'/></div>
-                <div>
-                  <h3 className="text-[12px] md:text-[17px] font-semibold ">AI Receptionist</h3>
-                  <div className="mt-1 flex items-center gap-2">
-                    <p className="text-[12px] md:text-[15px] font-medium text-emerald-400">Online & Ready</p>
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  </div>
-                </div>
-              </div>
-              <img src='/Hero/Circle.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[500px] xl:max-w-[497px] top-auto lg:left-[12%] 2xl:left-auto right-auto bottom-auto object-cover" />
-              <img src='/Hero/girl.webp' alt='girl' fetchPriority="high" loading="eager" decoding="sync" width="500" height="600" className="w-[66%] 2xl:w-[75%] z-10 ml-0 md:ml-[45px] max-w-[500px] h-full object-contain" />
+              </div> */}
+              <div
+  className="
+    inline-flex items-center gap-4 absolute top-[55%] z-20
+    rounded-2xl
+    border-white/20
+    border-[1.25px]
+    px-4 py-3 md:px-7 md:py-4
+  "
+  style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
+>
+  <div className="text-6xl text-red-200">
+    <img
+      src="/Hero/star.webp"
+      alt="star"
+      className="max-w-[70px] md:max-w-[100px]"
+    />
+  </div>
+
+  <div>
+    <h3 className="text-[12px] md:text-[20px]  text-white">
+      AI Receptionist
+    </h3>
+
+    <div className="mt-1 flex items-center gap-2">
+      <p className="text-[12px] md:text-[20px]  text-emerald-400">
+        Online & Ready
+      </p>
+      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+    </div>
+  </div>
+</div>       
+       {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
+              <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
+              <img src='/new32.webp' alt='girl' fetchPriority="high" loading="eager" decoding="sync" width="500" height="600" className="w-full md:w-[93%] xl:w-[83%] z-10    object-contain" />
             </div>
           </div>
         </div>
 
-        <div className="w-full max-w-7xl bg-white lg:bg-transparent  pb-3 md:pl-0 md:pr-0 md:pb-0 z-40 absolute top-[95%] md:top-[100%] lg:top-[90%] xl:top-[85%]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 xl:mx-0 lg:mx-2 xl:gap-4 md:grid-cols-4">
-            {cards.map((card, index) => (
-              <div key={index} className="flex w-[90%] md:w-[100%] lg:w-full  xl:w-full mx-auto items-center gap-5 rounded-2xl  bg-[#FFFFFF] border-[2.05px] border-[#F59191] px-2 py-2 md:px-2 md:py-2 xl:px-3 xl:py-3 ">
-                <div>
-                <div className={`flex w-[64px] h-[64px] md:w-10 md:h-10 lg:h-16 lg:w-16 shrink-0 items-center justify-center border-[2.05px] border-[#F59191]  bg-[#F6E2E2] rounded-sm font-black text-[#D21323]  ${index === 0 ? "text-xl" : "text-4xl"}`}>
-                  <img src={`/Hero/${card.icon}`} alt={card.title} className="max-w-[40px] xl:h-[124px] w-[70px] md:w-[200px] lg:max-w-[55px] object-contain" />
-                  </div>
-                  <div className='bg-[#F30415] h-[2px] w-[80%] mt-[2px] md:mt-[10px] mx-auto'></div>
-                  </div>
-                <div>
-                  <h3 className="text-[20px] lg:text-xl leading-[21px] font-bold ">{card.title}</h3>
-                  <p className="text-md  ">{card.text}</p>
-                </div>
-              </div>
+        {/* ─── Marquee ticker strip ─── */}
+        <div className="w-full z-40 absolute top-[90%]  lg:top-[75%] 2xl:top-[77%] overflow-hidden"
+          style={{  WebkitBackdropFilter: 'blur(14px)', }}>
+          <style>{`
+            @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+            .hero-marquee-track { animation: hero-marquee 35s linear infinite; will-change: transform; }
+            .hero-marquee-track:hover { animation-play-state: paused; }
+          `}</style>
+          <div className="hero-marquee-track flex items-center py-8" style={{ width: 'max-content' }}>
+            {[
+              { line1: "No Credit Card", line2: "Required" },
+              { line1: "Set-up in", line2: "60 Seconds" },
+              { line1: "Cancel", line2: "Anytime" },
+              { line1: "1 Month", line2: "Free Trial" },
+           
+             
+              { line1: "24/7 Live", line2: "Smart Answering" },
+              { line1: "Smart", line2: "Bookings" },
+              { line1: "Follow-Up", line2: "Automation" },
+              { line1: "More Customers", line2: "More Revenue" },
+              { line1: "Appointment", line2: "Booked" },
+              { line1: "Quote", line2: "Sent" },
+              { line1: "Missed Call", line2: "Recovered" },
+              { line1: "No Credit Card", line2: "Required" },
+              { line1: "Set-up in", line2: "60 Seconds" },
+              { line1: "Cancel", line2: "Anytime" },
+              { line1: "1 Month", line2: "Free Trial" },
+             
+             
+              { line1: "24/7 Live", line2: "Smart Answering" },
+              { line1: "Smart", line2: "Bookings" },
+              { line1: "Follow-Up", line2: "Automation" },
+              { line1: "More Customers", line2: "More Revenue" },
+              { line1: "Appointment", line2: "Booked" },
+              { line1: "Quote", line2: "Sent" },
+              { line1: "Missed Call", line2: "Recovered" },
+            ].map((item, i) => (
+              <span key={i} className="flex items-center text-white whitespace-nowrap">
+                <span className="flex flex-col leading-tight px-5 md:px-7">
+                  <span className="text-[20px] md:text-[24px] text-black">{item.line1} {item.line2}</span>
+                  {/* <span className="text-[12px] md:text-[24px] font-semibold text-black">{item.line2}</span> */}
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mx-1 select-none" />
+              </span>
             ))}
           </div>
         </div>
@@ -695,6 +848,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
           </motion.div>
         )}
       </AnimatePresence>
+      </WorldMapBackground>
     </>
   );
 };

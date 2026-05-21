@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 import {
   Menu,
   X,
@@ -133,13 +134,13 @@ export default function PublicHeader({
       items: industries,
     },
     { name: "About Us", href: isUS ? "/us/about" : "/about" },
-    { name: "Contact Us", href: isUS ? "/us/contact-us" : "/contact" },
     {
       name: "Pricing",
       href: isUS ? "/us/pricing/" : "/pricing",
     },
     { name: "Docs", href: isUS ? "/us/docs" : "docs" },
     { name: "Blog", href: isUS ? "/us/blog" : "/blog" },
+    { name: "Contact Us", href: isUS ? "/us/contact-us" : "/contact" },
   ];
 
   const handleAnchorClick = (href: string) => {
@@ -155,7 +156,7 @@ export default function PublicHeader({
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-0">
+      <div className="max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-0">
         <div className="flex items-center justify-between h-20">
 
           {/* LOGO */}
@@ -239,7 +240,16 @@ export default function PublicHeader({
               <Button variant="outline">Sign In</Button>
             </a>
             <a href={`${APP_BASE}/signup`}>
-              <Button>Get Started</Button>
+              <button className="relative overflow-hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-0 h-full w-14"
+                  style={{ background: 'rgba(255,255,255,0.35)', clipPath: 'polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)' }}
+                  animate={{ x: ['-3.5rem', '700%'] }}
+                  transition={{ duration: 3.8, ease: 'easeInOut', repeat: Infinity, repeatDelay: 1.4 }}
+                />
+                <span className="relative z-10">Get Started</span>
+              </button>
             </a>
           </div>
 
