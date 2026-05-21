@@ -83,12 +83,12 @@ const differentiators = [
 ];
 
 const industries = [
-  { icon: Wrench,    name: "HVAC",        desc: "Service scheduling, emergency dispatch, seasonal tune-up campaigns, quote requests, after-hours coverage" },
-  { icon: Home,      name: "Plumbing",    desc: "Emergency call handling, job booking, technician dispatch, quote follow-ups, weekend availability" },
-  { icon: Zap,       name: "Electrical",  desc: "Service requests, emergency dispatch, project estimates, permit inquiries, job scheduling" },
-  { icon: Stethoscope,name: "Dental",     desc: "New patient scheduling, appointment reminders, cancellation handling, insurance questions, after-hours intake" },
-  { icon: Building2, name: "Real Estate", desc: "Lead qualification, showing requests, property inquiries, buyer and seller follow-ups, open house scheduling" },
-  { icon: Key,       name: "Locksmith",   desc: "Emergency lockout response, key duplication requests, commercial lock inquiries, service area coverage" },
+  { icon: Wrench,      name: "HVAC",        slug: "/us/industries/hvac",        desc: "Service scheduling, emergency dispatch, seasonal tune-up campaigns, quote requests, after-hours coverage" },
+  { icon: Home,        name: "Plumbing",    slug: "/us/industries/plumbing",    desc: "Emergency call handling, job booking, technician dispatch, quote follow-ups, weekend availability" },
+  { icon: Zap,         name: "Electrical",  slug: "/us/industries/electrician", desc: "Service requests, emergency dispatch, project estimates, permit inquiries, job scheduling" },
+  { icon: Stethoscope, name: "Dental",      slug: "/us/industry/dental",        desc: "New patient scheduling, appointment reminders, cancellation handling, insurance questions, after-hours intake" },
+  { icon: Building2,   name: "Real Estate", slug: "/us/industries/real-estate", desc: "Lead qualification, showing requests, property inquiries, buyer and seller follow-ups, open house scheduling" },
+  { icon: Key,         name: "Locksmith",   slug: "/us/industries/locksmith",   desc: "Emergency lockout response, key duplication requests, commercial lock inquiries, service area coverage" },
 ];
 
 const testimonials = [
@@ -344,16 +344,18 @@ export default function About() {
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger}
             className="grid grid-cols-2 md:grid-cols-3 gap-5">
             {industries.map((ind) => (
-              <motion.div key={ind.name} variants={fadeInUp}
-                className="flex flex-col items-center text-center gap-3 p-6 bg-white/60 dark:bg-white/5 rounded-2xl border border-slate-200/50 dark:border-white/10 hover:shadow-md hover:border-red-200/50 transition-all group">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                  <ind.icon className="w-6 h-6 text-white" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground text-sm mb-1">{ind.name}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{ind.desc}</p>
-                </div>
-              </motion.div>
+              <Link key={ind.name} href={ind.slug}>
+                <motion.div variants={fadeInUp}
+                  className="flex flex-col items-center text-center gap-3 p-6 bg-white/60 dark:bg-white/5 rounded-2xl border border-slate-200/50 dark:border-white/10 hover:shadow-md hover:border-red-200/50 transition-all group cursor-pointer">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <ind.icon className="w-6 h-6 text-white" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">{ind.name}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{ind.desc}</p>
+                  </div>
+                </motion.div>
+              </Link>
             ))}
           </motion.div>
         </div>
