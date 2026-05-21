@@ -472,7 +472,7 @@ export default function TopAIReceptionistSydney() {
 
               {/* Table of Contents */}
               <aside className="hidden xl:block w-72 flex-shrink-0 sticky top-28 self-start">
-                <TableOfContents headings={headings} />
+                <TableOfContents  />
               </aside>
 
             </div>
