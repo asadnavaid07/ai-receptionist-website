@@ -24,7 +24,7 @@ export default function Contact() {
   const widgetIdRef = useRef<string>("");
 
   const initTurnstile = useCallback(() => {
-    if (!window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
+    if (!TURNSTILE_SITE_KEY || !window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
     widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
       sitekey: TURNSTILE_SITE_KEY,
       theme: "light",
@@ -35,6 +35,7 @@ export default function Contact() {
   }, []);
 
   useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return;
     if (window.turnstile) {
       initTurnstile();
     } else {
@@ -53,7 +54,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!turnstileToken) { setTurnstileError(true); return; }
+    if (TURNSTILE_SITE_KEY && !turnstileToken) { setTurnstileError(true); return; }
     setSubmitting(true);
     try {
       const res = await fetch("https://app.callacy.com/api/contact", {

@@ -53,23 +53,12 @@ function ChamferedCard({ children, className = "" }: { children: React.ReactNode
 export default function TestimonialsSection() {
   return (
     <section
-      className="relative w-full overflow-hidden py-20 bg-cover bg-center bg-no-repeat"
+      className="relative w-full overflow-hidden flex-col flex justify-center items-center py-20 bg-cover bg-center bg-no-repeat"
   style={{
     backgroundColor: "#070000",
-    backgroundImage: "url('/bg6.png')",
+    backgroundImage: "url('/Testiomonial/bg.webp')",
   }}>
-      {/* Background radial glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 35%, rgba(220,38,38,0.11) 0%, rgba(220,38,38,0.04) 45%, transparent 70%)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4">
-        {/* Header */}
-        <motion.div
+    <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -87,110 +76,185 @@ export default function TestimonialsSection() {
             Join hundreds of businesses already transforming their customer communications.
           </p>
         </motion.div>
+      {/* Background radial glow */}
+   <div className="relative w-[90%] max-w-7xl min-h-[162px] overflow-visible rounded-[14px] border border-[#c51b1b] bg-[#050100] px-8 py-7 shadow-[0_0_28px_4px_rgba(103,0,0,0.45),inset_12px_19px_70px_4px_rgba(121,19,19,0.55)]">
+  {/* background lines */}
+  <div className="absolute inset-0 overflow-hidden rounded-[14px] pointer-events-none">
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(255,0,0,0.35),transparent_28%),linear-gradient(135deg,rgba(255,0,0,0.12),transparent_45%)]" />
 
-        {/* Large featured card */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="mb-6"
-        >
-          <ChamferedCard className="p-8 md:p-10">
-            <div className="flex flex-col md:flex-row md:items-start gap-6">
-              {/* Left: avatar + info */}
-              <div className="flex flex-col items-center md:items-start gap-3 md:w-48 shrink-0">
-                <Avatar initials="SC" size="lg" />
-                <div className="text-center md:text-left">
-                  <p className="text-white font-bold text-sm">Dr. Sarah Chen</p>
-                  <p className="text-gray-500 text-xs leading-snug">Medical Director</p>
-                  <p className="text-red-400 text-xs">Wellness Medical Group</p>
-                </div>
-                <Stars />
-              </div>
+    <div className="absolute right-0 bottom-0 w-[45%] h-full opacity-40">
+      {Array.from({ length: 9 }).map((_, i) => (
+        <span
+          key={i}
+          className="absolute right-0 h-px w-full bg-gradient-to-l from-[#ff0000] to-transparent"
+          style={{
+            bottom: `${i * 12}px`,
+            transform: "rotate(-18deg)",
+            transformOrigin: "right",
+          }}
+        />
+      ))}
+    </div>
+  </div>
 
-              {/* Divider */}
-              <div className="hidden md:block w-px bg-red-900/40 self-stretch" />
+  {/* quote */}
+  <div className="absolute right-7 top-4 text-[#ff1a1a] text-4xl font-black leading-none">
+    ”
+  </div>
 
-              {/* Right: quote + badge */}
-              <div className="flex-1">
-                <div className="text-red-800/40 text-6xl leading-none font-serif mb-2 select-none">"</div>
-                <p className="text-gray-200 text-lg leading-relaxed font-medium">
-                  Callacy AI has transformed how we handle patient calls. We never miss an appointment request now,
-                  and our staff can focus on in-person care. It's like having a 24/7 receptionist that never takes
-                  a break.
-                </p>
-                <div className="mt-5">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-800/50 bg-red-950/40 text-red-300 text-sm font-semibold">
-                    📈 40% increase in bookings
-                  </span>
-                </div>
-              </div>
-            </div>
-          </ChamferedCard>
-        </motion.div>
+  <div className="relative z-10 flex items-center gap-7">
+    {/* avatar */}
+    <div className="relative flex h-[120px] w-[120px] shrink-0 items-center justify-center rounded-full bg-[#130000] border border-[#ff0000] shadow-[inset_0_0_30px_rgba(255,0,0,0.8),0_0_22px_rgba(255,0,0,0.65)]">
+      <div className="absolute inset-[5px] rounded-full bg-gradient-to-br from-[#ff1a1a] via-[#5d0000] to-[#050000]" />
+      <span className="relative z-10 text-white text-[24px] font-bold">
+        SC
+      </span>
+    </div>
 
-        {/* Two smaller cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Card 1 — Marcus Johnson */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <ChamferedCard className="p-7 h-full flex flex-col">
-              <div className="flex items-center gap-4 mb-4">
-                <Avatar initials="MJ" size="md" />
-                <div>
-                  <p className="text-white font-bold text-sm">Marcus Johnson</p>
-                  <p className="text-gray-500 text-xs">Broker, Premier Realty</p>
-                </div>
-                <Stars />
-              </div>
-              <div className="text-red-800/40 text-4xl leading-none font-serif mb-1 select-none">"</div>
-              <p className="text-gray-300 text-sm leading-relaxed flex-1">
-                Our lead response time went from hours to seconds. We've seen a 40% increase in booked showings
-                since implementing Callacy AI.
-              </p>
-              <div className="mt-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-800/50 bg-red-950/40 text-red-300 text-xs font-semibold">
-                  📈 40% more showings
-                </span>
-              </div>
-            </ChamferedCard>
-          </motion.div>
+    {/* red divider */}
+    <div className="h-[91px] w-px bg-[#ff0000]" />
 
-          {/* Card 2 — Linda Martinez */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <ChamferedCard className="p-7 h-full flex flex-col">
-              <div className="flex items-center gap-4 mb-4">
-                <Avatar initials="LM" size="md" />
-                <div>
-                  <p className="text-white font-bold text-sm">Linda Martinez</p>
-                  <p className="text-gray-500 text-xs">Owner, QuickFix Plumbing</p>
-                </div>
-                <Stars />
-              </div>
-              <div className="text-red-800/40 text-4xl leading-none font-serif mb-1 select-none">"</div>
-              <p className="text-gray-300 text-sm leading-relaxed flex-1">
-                The AI handles our after-hours calls perfectly. Emergency calls get routed immediately, and routine
-                inquiries are handled without waking anyone up.
-              </p>
-              <div className="mt-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-800/50 bg-red-950/40 text-red-300 text-xs font-semibold">
-                  🕐 24/7 coverage
-                </span>
-              </div>
-            </ChamferedCard>
-          </motion.div>
+    {/* content */}
+    <div className="flex-1 pr-14">
+      <p className="text-white text-[24px]  ">
+        Callacy AI has transformed how we handle patient calls. We never miss an appointment
+        
+        request now, and our staff can focus on in-person care. It's like having a 24/7
+        
+        receptionist that never takes a break."
+      </p>
+
+      <div className="mt-2 flex items-end gap-12">
+        <div>
+          <h4 className="text-white text-[18px] font-semibold">
+            Dr. Sarah Chen
+          </h4>
+          <p className="text-gray-400 text-[11px]">
+            Medical Director, Wellness Medical Group
+          </p>
+        </div>
+
+        <div className="text-[#ffc400] text-[17px] tracking-[2px]">
+          ★★★★★
         </div>
       </div>
+    </div>
+  </div>
+
+  {/* bottom badge */}
+  <div className="absolute left-1/2 bottom-[-16px] z-20 -translate-x-1/2">
+    <div className="relative bg-[#140000] border border-[#ff0000] px-10 py-2 text-white text-[12px] font-semibold shadow-[0_0_18px_rgba(255,0,0,0.45)] [clip-path:polygon(8%_0,92%_0,100%_50%,92%_100%,8%_100%,0_50%)]">
+      ↗&nbsp;&nbsp;40% increase in bookings
+    </div>
+  </div>
+
+</div>
+  <div className="grid grid-cols-1 mt-10 mx-auto max-w-7xl md:grid-cols-2 gap-5">
+<div className="relative w-[100%] overflow-hidden rounded-[10px] border border-[#c51b1b] bg-[#050100] px-4 py-5 shadow-[0_0_28px_4px_rgba(103,0,0,0.45),inset_12px_19px_70px_4px_rgba(121,19,19,0.45)]">
+  {/* background diagonal lines */}
+  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[10px]">
+    <div className="absolute left-[-40px] top-[-20px] h-[110px] w-[220px] rotate-[-35deg] border-t border-[#5e0000]" />
+    <div className="absolute right-[-20px] bottom-[-10px] h-[80px] w-[140px] opacity-70">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <span
+          key={i}
+          className="absolute h-px w-[120px] bg-gradient-to-r from-[#ff0000] to-transparent"
+          style={{
+            bottom: `${i * 8}px`,
+            right: 0,
+            transform: "rotate(-45deg)",
+          }}
+        />
+      ))}
+    </div>
+  </div>
+
+  <div className="relative z-10 flex items-start justify-between">
+    <div className="flex items-center gap-3">
+      {/* avatar */}
+      <div className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#ff2020] to-[#520000] text-white text-[13px] font-bold shadow-[0_0_18px_rgba(255,0,0,0.65)]">
+        MJ
+      </div>
+
+      <div>
+        <h4 className="text-white text-[16px] font-bold leading-tight">
+          Marcus Johnson
+        </h4>
+        <p className="text-gray-400 text-[14px] leading-tight">
+          Broker, Premier Realty
+        </p>
+      </div>
+    </div>
+
+    <div className="text-[#ffc400] text-[15px] tracking-[1px]">
+      ★★★★★
+    </div>
+  </div>
+
+  <p className="relative z-10 mt-6 text-white/90 text-[18px] leading-[18px] ">
+    Our lead response time went from hours to seconds. We've seen a 40%
+    increase in booked showings since implementing Callacy AI.
+  </p>
+
+  {/* bottom badge */}
+  <div className="relative z-10 mt-5 inline-flex items-center gap-2 rounded-full border border-[#ff0000] bg-[#260000] px-4 py-2 text-white text-[14px] font-semibold shadow-[0_0_14px_rgba(255,0,0,0.75),inset_0_0_16px_rgba(255,0,0,0.35)]">
+    <span className="text-[#ff3b3b]">↗</span>
+    40% more showings
+  </div>
+</div>
+<div className="relative w-[100%] overflow-hidden rounded-[10px] border border-[#c51b1b] bg-[#050100] px-4 py-5 shadow-[0_0_28px_4px_rgba(103,0,0,0.45),inset_12px_19px_70px_4px_rgba(121,19,19,0.45)]">
+  {/* background diagonal lines */}
+  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[10px]">
+    <div className="absolute left-[-40px] top-[-20px] h-[110px] w-[220px] rotate-[-35deg] border-t border-[#5e0000]" />
+    <div className="absolute right-[-20px] bottom-[-10px] h-[80px] w-[140px] opacity-70">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <span
+          key={i}
+          className="absolute h-px w-[120px] bg-gradient-to-r from-[#ff0000] to-transparent"
+          style={{
+            bottom: `${i * 8}px`,
+            right: 0,
+            transform: "rotate(-45deg)",
+          }}
+        />
+      ))}
+    </div>
+  </div>
+
+  <div className="relative z-10 flex items-start justify-between">
+    <div className="flex items-center gap-3">
+      {/* avatar */}
+      <div className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#ff2020] to-[#520000] text-white text-[13px] font-bold shadow-[0_0_18px_rgba(255,0,0,0.65)]">
+        MJ
+      </div>
+
+      <div>
+        <h4 className="text-white text-[16px] font-bold leading-tight">
+          Marcus Johnson
+        </h4>
+        <p className="text-gray-400 text-[14px] leading-tight">
+          Broker, Premier Realty
+        </p>
+      </div>
+    </div>
+
+    <div className="text-[#ffc400] text-[15px] tracking-[1px]">
+      ★★★★★
+    </div>
+  </div>
+
+  <p className="relative z-10 mt-6 text-white/90 text-[18px] leading-[18px] ">
+    Our lead response time went from hours to seconds. We've seen a 40%
+    increase in booked showings since implementing Callacy AI.
+  </p>
+
+  {/* bottom badge */}
+  <div className="relative z-10 mt-5 inline-flex items-center gap-2 rounded-full border border-[#ff0000] bg-[#260000] px-4 py-2 text-white text-[14px] font-semibold shadow-[0_0_14px_rgba(255,0,0,0.75),inset_0_0_16px_rgba(255,0,0,0.35)]">
+    <span className="text-[#ff3b3b]">↗</span>
+    40% more showings
+  </div>
+</div>
+  </div>
     </section>
   );
 }

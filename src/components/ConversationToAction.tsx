@@ -136,7 +136,7 @@ export default function ConversationToAction() {
           </p>
         </motion.div>
            <motion.img
-              src="/featuregirl3.png"
+              src="/featuregirl3.webp"
               alt="Callacy AI Agent"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}

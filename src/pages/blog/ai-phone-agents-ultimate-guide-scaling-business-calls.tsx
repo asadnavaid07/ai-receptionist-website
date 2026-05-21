@@ -30,8 +30,8 @@ const articleSchema = {
   "datePublished": "2025-05-02",
   "dateModified": "2025-05-02",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function AIPhoneAgentsUltimateGuide() {
@@ -44,11 +44,11 @@ export default function AIPhoneAgentsUltimateGuide() {
       <meta property="og:description" content="Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch." />
       <meta property="og:url" content="https://callacy.com/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel" />
       <meta name="twitter:description" content="Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

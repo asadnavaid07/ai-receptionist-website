@@ -12,8 +12,8 @@ const articleSchema = {
   "datePublished": "2026-05-08",
   "dateModified": "2026-05-08",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function BlogPost() {
@@ -26,11 +26,11 @@ export default function BlogPost() {
       <meta property="og:description" content="Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools." />
       <meta property="og:url" content="https://callacy.com/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="The Ultimate White Label Voice AI Checklist for 2026 Guide!" />
       <meta name="twitter:description" content="Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <PublicHeader />

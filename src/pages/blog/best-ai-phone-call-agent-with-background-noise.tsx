@@ -13,11 +13,11 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
       <meta property="og:description" content="Discover the best AI phone call agent with background noise cancellation. Compare Retell AI, Vapi, PolyAI, Krisp, and more for crystal-clear business calls." />
       <meta property="og:url" content="https://callacy.com/blog/best-ai-phone-call-agent-with-background-noise" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Best AI Phone Call Agent With Background Noise" />
       <meta name="twitter:description" content="Discover the best AI phone call agent with background noise cancellation. Compare Retell AI, Vapi, PolyAI, Krisp, and more for crystal-clear business calls." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -45,7 +45,7 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
                   </h1>
                 </div>
                  <img
-                  src="/BlogPictures/best-ai-phone-call-agent-with-background-noise.png"
+                  src="/BlogPictures/best-ai-phone-call-agent-with-background-noise.webp"
                   alt="Best AI Phone Answering Service in 2026"
                   title="Best AI Phone Answering Service in 2026"
                   className="w-full rounded-2xl shadow-xl"
@@ -227,7 +227,7 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
 
                 <h2 id="features">Features to Look for in an AI Phone Call Agent</h2>
                  <img
-                  src="/BlogPictures/best-ai-phone-call-agent-with-background-noise-2.png"
+                  src="/BlogPictures/best-ai-phone-call-agent-with-background-noise-2.webp"
                   alt="Best AI Phone Answering Service in 2026"
                   title="Best AI Phone Answering Service in 2026"
                   className="w-full rounded-2xl shadow-xl"

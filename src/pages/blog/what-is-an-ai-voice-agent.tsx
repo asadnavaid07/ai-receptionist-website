@@ -27,11 +27,11 @@ export default function WhatIsAnAIVoiceAgent() {
       <meta property="og:description" content="An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026." />
       <meta property="og:url" content="https://callacy.com/blog/what-is-an-ai-voice-agent" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="What Is an AI Voice Agent?" />
       <meta name="twitter:description" content="An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -231,7 +231,7 @@ export default function WhatIsAnAIVoiceAgent() {
 
                 <h2 id="benefits">Key Benefits of AI Voice Agents</h2>
                 <p> <img
-                  src="/BlogPictures/what-is-an-ai-voice-agent-2.png"
+                  src="/BlogPictures/what-is-an-ai-voice-agent-2.webp"
                   alt="What is an AI Voice Agent?"
                   title="What is an AI Voice Agent?"
                   className="w-full rounded-2xl shadow-xl"

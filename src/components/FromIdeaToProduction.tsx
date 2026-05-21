@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import {
   Bot,
   MessageSquare,
@@ -26,35 +26,35 @@ interface StepCard {
 const steps: StepCard[] = [
   {
     badge: "1 MIN",
-    icon: '/productionsection/icon1.png',
+    icon: '/productionsection/icon1.webp',
     title: "1. Build Your Agent",
     desc: "Select from industry-specific templates and customize your agent's personality and responses.",
     tags: ["Industry Templates", "Custom Prompt", "Voice Selection"],
     position: "top-left",
-     bgimage:'/productionsection/tl.png',
+     bgimage:'/productionsection/tl.webp',
   },
   {
     badge: "INSTANT",
-    icon: '/productionsection/icon2.png',
+    icon: '/productionsection/icon2.webp',
     title: "2. Test Conversations",
     desc: "Simulate real calls using our AI testing suite. Validate 30+ edge cases and scenarios.",
     tags: ["Live Preview", "Edge Case Testing", "Voice Samples"],
     position: "top-right",
-    bgimage:'/productionsection/tr.png',
+    bgimage:'/productionsection/tr.webp',
   },
   {
     badge: "1 CLICK",
-    icon: '/productionsection/icon3.png',
+    icon: '/productionsection/icon3.webp',
     title: "3. Deploy Everywhere",
     desc: "One click to go live on phones, web, SMS, and more. Instant global availability.",
     tags: ["Phone Calls", "Web Widget", "SMS & API"],
     position: "bottom-left",
-    bgimage:'/productionsection/bl.png',
+    bgimage:'/productionsection/bl.webp',
   },
   {
     badge: "UNLIMITED",
-    bgimage:'/productionsection/br.png',
-    icon: '/productionsection/icon4.png',
+    bgimage:'/productionsection/br.webp',
+    icon: '/productionsection/icon4.webp',
     title: "4. Scale & Monitor",
     desc: "Handle 100,000+ concurrent calls. Real-time analytics, sentiment tracking, and AI-powered insights.",
     tags: ["Live Dashboard", "Call Analytics", "Auto-Optimization"],
@@ -118,46 +118,36 @@ export default function FromIdeaToProduction() {
          <div
   className="relative top-0 z-2 flex flex-col gap-20  w-full  bg-contain bg-center bg-no-repeat"
   // style={{
-  //   backgroundImage: "url('/bg3.png')",
+  //   backgroundImage: "url('/bg3.webp')",
   // }}
 >
-    <div className="grid grid-cols-1  relative mx-auto md:grid-cols-2 gap-8">
- <img
-    src="/productionsection/bg.png"
+    <div className="max-w-6xl h-[950px]  relative  md:grid-cols-2 ">
+ <img loading="lazy"
+    src="/productionsection/asc.webp"
     alt="Background"
-    className="absolute top-1/2 left-1/2 w-[60%] h-auto object-contain -translate-x-1/2 -translate-y-1/2"
+    className="absolute left-[635px] top-[500px] w-[60%] h-auto object-contain -translate-x-1/2 -translate-y-1/2"
   />
-  {steps.map((step, index) => {
-    const Icon = step.icon;
-
-    const isRightCard =
-      step.position === "top-right" || step.position === "bottom-right";
-
-    return (
-      <div
-        key={index}
-        className={`relative overflow-hidden bg-contain h-[600px] w-[80%] bg-no-repeat ${
-          isRightCard ? "pl-16" : ""
-        }`}
-        style={{
-          backgroundImage: `url(${step.bgimage})`,
-        }}
-      >
+  <div
+        
+        className={`absolute left-[79px] overflow-hidden bg-contain  w-[500px] h-[450px] bg-no-repeat `}
+        
+      > 
+      <img loading="lazy" src={steps[0].bgimage} alt={`${steps[0].title} Background`} className="absolute inset-0 w-full h-full object-fill pointer-events-none" />
         {/* Icon + Badge */}
         <div className="flex mt-10 ml-28 w-[50%] justify-end items-center">
           <div className="relative w-28 h-28 flex items-center justify-center mb-5">
-            <img
-              src="/productionsection/iconring.png"
+            <img loading="lazy"
+              src="/productionsection/iconring.webp"
               alt="Icon Ring"
               className="w-28 absolute h-28"
             />
-            <img src={step.icon} alt={`${step.title} Icon`} className="w-16 h-16 relative" />
+            <img loading="lazy" src={steps[0].icon} alt={`${steps[0].title} Icon`} className="w-16 h-16 relative" />
           </div>
 
          <div
   className="
     inline-block ml-auto mb-5
-    px-5 py-2
+    px-5 py-2 relative z-10
     text-white text-sm font-semibold
     rounded-[43.5px]
     border-2 border-[#430606]
@@ -165,34 +155,194 @@ export default function FromIdeaToProduction() {
     shadow-[inset_0_10px_64.7px_6px_#340002,0_0_25.8px_rgba(255,0,0,0.23)]
   "
 >
-  {step.badge}
+  {steps[0].badge}
 </div>
         </div>
 
         {/* Title */}
-        <h3 className="text-2xl ml-16 w-[50%] font-bold text-white mb-3">
-          {step.title}
+        <h3 className="text-2xl relative z-10 ml-16 w-[50%] font-bold text-white mb-3">
+          {steps[0].title}
         </h3>
 
         {/* Description */}
-        <p className={`text-gray-300 ml-16 ${isRightCard ? "w-[70%]" : "w-[50%]"} mb-6 leading-relaxed`}>
-          {step.desc}
+        <p className={`text-gray-300 w-[60%] ml-16  mb-6 leading-relaxed relative z-10`}>
+          {steps[0].desc}
         </p>
 
         {/* Tags */}
-        <div className="flex w-[70%] ml-16 flex-wrap gap-3">
-          {step.tags.map((tag, tagIndex) => (
+        <div className="flex w-[70%] ml-16 flex-wrap relative z-10s gap-3">
+          {steps[0].tags.map((tag, tagIndex) => (
             <span
               key={tagIndex}
-              className="px-4 py-2 rounded-full border border-red-500/30 bg-black/30 text-sm text-white"
+              className="px-4 py-2 rounded-full border border-red-500/30 bg-black/30 text-[12px] text-white"
             >
               {tag}
             </span>
           ))}
         </div>
       </div>
-    );
-  })}
+      <div
+        
+        className={`absolute right-[-14px] overflow-hidden bg-contain  w-[500px] h-[450px] bg-no-repeat `}
+        
+      > 
+      <img loading="lazy" src={steps[1].bgimage} alt={`${steps[1].title} Background`} className="absolute inset-0 w-full h-full object-fill pointer-events-none" />
+        {/* Icon + Badge */}
+        <div className="flex mt-10 ml-32  justify-end items-center">
+          <div className="relative w-28 h-28 flex items-center justify-center mb-5">
+            <img loading="lazy"
+              src="/productionsection/iconring.webp"
+              alt="Icon Ring"
+              className="w-28 absolute h-28"
+            />
+            <img loading="lazy" src={steps[1].icon} alt={`${steps[1].title} Icon`} className="w-16 h-16 relative" />
+          </div>
+
+         <div
+  className="
+    inline-block ml-auto mr-24 mb-5
+    px-5 py-2 relative z-10
+    text-white text-sm font-semibold
+    rounded-[43.5px]
+    border-2 border-[#430606]
+    bg-[#090101]
+    shadow-[inset_0_10px_64.7px_6px_#340002,0_0_25.8px_rgba(255,0,0,0.23)]
+  "
+>
+  {steps[1].badge}
+</div>
+        </div>
+
+        {/* Title */}
+        <h3 className="text-2xl relative z-10 ml-32 w-[50%] font-bold text-white mb-3">
+          {steps[1].title}
+        </h3>
+
+        {/* Description */}
+        <p className={`text-gray-300 ml-32  mb-6 leading-relaxed relative z-10`}>
+          {steps[1].desc}
+        </p>
+
+        {/* Tags */}
+        <div className="flex w-[70%] ml-32 flex-wrap relative z-10s gap-3">
+          {steps[1].tags.map((tag, tagIndex) => (
+            <span
+              key={tagIndex}
+              className="px-4 py-2 rounded-full border border-red-500/30 bg-black/30 text-[12px] text-white"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div
+        
+        className={`absolute right-[-14px] overflow-hidden bg-contain bottom-[-32px]  w-[528px] h-[450px] bg-no-repeat `}
+        
+      > 
+      <img loading="lazy" src={steps[3].bgimage} alt={`${steps[3].title} Background`} className="absolute inset-0 w-full h-full object-fill pointer-events-none" />
+        {/* Icon + Badge */}
+        <div className="flex mt-10 ml-32  justify-betwen items-center">
+          <div className="relative w-28 h-28 flex items-center justify-center mb-5">
+            <img loading="lazy"
+              src="/productionsection/iconring.webp"
+              alt="Icon Ring"
+              className="w-28 absolute h-28"
+            />
+            <img loading="lazy" src={steps[3].icon} alt={`${steps[3].title} Icon`} className="w-16 h-16 relative" />
+          </div>
+
+         <div
+  className="
+    inline-block  mb-5
+    px-5 py-2 relative z-10
+    text-white text-sm font-semibold
+    rounded-[43.5px] ml-24
+    border-2 border-[#430606]
+    bg-[#090101]
+    shadow-[inset_0_10px_64.7px_6px_#340002,0_0_25.8px_rgba(255,0,0,0.23)]
+  "
+>
+  {steps[3].badge}
+</div>
+        </div>
+
+        {/* Title */}
+        <h3 className="text-2xl relative z-10 ml-32 w-[50%] font-bold text-white mb-3">
+          {steps[3].title}
+        </h3>
+
+        {/* Description */}
+        <p className={`text-gray-300  ml-32  w-[60%] mb-6 leading-relaxed relative z-10`}>
+          {steps[3].desc}
+        </p>
+
+        {/* Tags */}
+        <div className="flex w-[70%] ml-32 flex-wrap relative z-10s gap-3">
+          {steps[3].tags.map((tag, tagIndex) => (
+            <span
+              key={tagIndex}
+              className="px-4 py-2 rounded-full border border-red-500/30 bg-black/30 text-[12px] text-white"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+       <div
+        
+        className={`absolute left-[65px] bottom-[-36px] overflow-hidden bg-contain  w-[570px] h-[450px] bg-no-repeat `}
+        
+      > 
+      <img loading="lazy" src={steps[2].bgimage} alt={`${steps[2].title} Background`} className="absolute inset-0 w-full h-full object-fill pointer-events-none" />
+        {/* Icon + Badge */}
+        <div className="flex mt-10 ml-28 w-[45%] justify-end items-center">
+          <div className="relative w-28 h-28 flex items-center justify-center mb-5">
+            <img loading="lazy"
+              src="/productionsection/iconring.webp"
+              alt="Icon Ring"
+              className="w-28 absolute h-28"
+            />
+            <img loading="lazy" src={steps[2].icon} alt={`${steps[2].title} Icon`} className="w-16 h-16 relative" />
+          </div>
+
+         <div
+  className="
+    inline-block ml-auto mb-5
+    px-5 py-2 relative z-10
+    text-white text-sm font-semibold
+    rounded-[43.5px]
+    border-2 border-[#430606]
+    bg-[#090101]
+    shadow-[inset_0_10px_64.7px_6px_#340002,0_0_25.8px_rgba(255,0,0,0.23)]
+  "
+>
+  {steps[2].badge}
+</div>
+        </div>
+
+        {/* Title */}
+        <h3 className="text-2xl relative z-10 ml-16 w-[80%] font-bold text-white mb-3">
+          {steps[2].title}
+        </h3>
+
+        {/* Description */}
+        <p className={`text-gray-300 ml-16 w-[60%]   mb-6 leading-relaxed relative z-10`}>
+          {steps[2].desc}
+        </p>
+
+        {/* Tags */}
+        <div className="flex w-[70%] ml-16 flex-wrap relative z-10s gap-3">
+          {steps[2].tags.map((tag, tagIndex) => (
+            <span
+              key={tagIndex}
+              className="px-4 py-2 rounded-full border border-red-500/30 bg-black/30 text-[12px] text-white"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
 </div>
 </div>
         {/* 2×2 Grid with center logo */}

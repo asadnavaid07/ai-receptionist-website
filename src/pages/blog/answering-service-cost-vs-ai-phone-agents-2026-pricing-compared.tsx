@@ -25,7 +25,7 @@ const BlogPost = () => {
       <meta property="og:description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />
       <meta property="og:url" content="https://callacy.com/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Answering Service Cost vs AI Phone Agents in 2026" />
       <meta name="twitter:description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />

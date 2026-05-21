@@ -28,11 +28,11 @@ export default function WhatIsTheBestAIAnsweringService() {
       <meta property="og:description" content="Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026." />
       <meta property="og:url" content="https://callacy.com/us/blog/what-is-the-best-ai-answering-service" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="What Is the Best AI Answering Service?" />
       <meta name="twitter:description" content="Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -59,7 +59,7 @@ export default function WhatIsTheBestAIAnsweringService() {
                 </div>
 
                 <img
-                  src="/BlogPictures/what-is-the-best-ai-answering-service.png"
+                  src="/BlogPictures/what-is-the-best-ai-answering-service.webp"
                   alt="What Is the Best AI Answering Service?"
                   title="What Is the Best AI Answering Service?"
                   className="w-full rounded-2xl shadow-xl"
@@ -195,7 +195,7 @@ export default function WhatIsTheBestAIAnsweringService() {
 
                 <h2 id="top-platforms">Top AI Answering Services in 2026</h2>
                   <img
-                  src="/BlogPictures/what-is-the-best-ai-answering-service-2.png"
+                  src="/BlogPictures/what-is-the-best-ai-answering-service-2.webp"
                   alt="What Is the Best AI Answering Service?"
                   title="What Is the Best AI Answering Service?"
                   className="w-full rounded-2xl shadow-xl"

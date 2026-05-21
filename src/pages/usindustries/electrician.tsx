@@ -192,11 +192,11 @@ export default function ElectricianIndustry() {
       <meta property="og:description" content="Callacy's AI receptionist answers every call, books every job, and handles your electrical business front desk 24/7 so no paid contract ever gets missed." />
       <meta property="og:url" content="https://callacy.com/us/industries/electrician" />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="AI Receptionist for Electricians | Callacy" />
       <meta name="twitter:description" content="Callacy's AI receptionist answers every call, books every job, and handles your front desk 24/7." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
       <div className="min-h-screen bg-white text-black">
@@ -293,7 +293,7 @@ export default function ElectricianIndustry() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.jpg" alt="Answer calls any time of day" className="w-full h-80 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer calls any time of day" className="w-full h-80 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
@@ -327,7 +327,7 @@ export default function ElectricianIndustry() {
                 <p className="text-gray-400 text-lg leading-relaxed">Answering the phone is only the beginning. Your AI receptionist for electricians also qualifies every lead, detects urgency level, logs job type, and sends a full summary straight to your phone after every call. Electrical contractors who use a round-the-clock phone answering service consistently report booking more jobs without adding a single extra staff member. Your business runs at full capacity even when you are heads-down on a rewire.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.jpg" alt="Automate routine phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
@@ -360,7 +360,7 @@ export default function ElectricianIndustry() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.jpg" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                      <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>

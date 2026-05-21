@@ -31,8 +31,8 @@ const articleSchema = {
   "datePublished": "2025-02-15",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function WhiteLabelCalling() {
@@ -45,11 +45,11 @@ export default function WhiteLabelCalling() {
       <meta property="og:description" content="Launch your own branded AI calling platform. Callacy's white-label solution gives agencies full customization, unlimited sub-accounts, and built-in billing." />
       <meta property="og:url" content="https://callacy.com/blog/white-label-calling" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="White Label AI Calling Platform | Launch Your Own AI Agent | Callacy" />
       <meta name="twitter:description" content="Launch your own AI phone agent service under your brand. Full platform customization, unlimited clients, and built-in billing for agencies." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

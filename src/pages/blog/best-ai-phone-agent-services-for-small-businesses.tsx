@@ -28,11 +28,11 @@ export default function BestAIPhoneAgentServicesForSmallBusinesses() {
       <meta property="og:description" content="Compare the best AI phone agent services for small businesses in 2026. Find affordable, scalable platforms with CRM integration and 24/7 call automation." />
       <meta property="og:url" content="https://callacy.com/blog/best-ai-phone-agent-services-for-small-businesses" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Best AI Phone Agent Services for Small Businesses" />
       <meta name="twitter:description" content="Compare the best AI phone agent services for small businesses in 2026. Find affordable, scalable platforms with CRM integration and 24/7 call automation." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -61,7 +61,7 @@ export default function BestAIPhoneAgentServicesForSmallBusinesses() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-phone-agent-services-for-small-businesses-2.png"
+                  src="/BlogPictures/best-ai-phone-agent-services-for-small-businesses-2.webp"
                   alt="Best AI Phone Agent Services for Small Businesses"
                   title="Best AI Phone Agent Services for Small Businesses"
                   className="w-full rounded-2xl shadow-xl"
@@ -283,7 +283,7 @@ export default function BestAIPhoneAgentServicesForSmallBusinesses() {
                 {/* Section 7 */}
                 <h2 id="ai-vs-human">AI Phone Agents vs Human Receptionists</h2>
                   <img
-                  src="/BlogPictures/best-ai-phone-agent-services-for-small-businesses.png"
+                  src="/BlogPictures/best-ai-phone-agent-services-for-small-businesses.webp"
                   alt="Best AI Phone Agent Services for Small Businesses"
                   title="Best AI Phone Agent Services for Small Businesses"
                   className="w-full rounded-2xl shadow-xl"

@@ -31,8 +31,8 @@ const articleSchema = {
   "datePublished": "2025-02-25",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function SmartVoicemailFallback() {
@@ -45,11 +45,11 @@ export default function SmartVoicemailFallback() {
       <meta property="og:description" content="Turn missed calls into opportunities. Callacy's AI voice agent instantly greets callers, transcribes their message, and triggers follow-ups when your team can't answer." />
       <meta property="og:url" content="https://callacy.com/blog/smart-voicemail-fallback" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Smart Voicemail Fallback - Never Miss a Call | Callacy" />
       <meta name="twitter:description" content="Your AI receptionist answers, engages, and captures every missed call 24/7 — turning lost leads into real opportunities." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

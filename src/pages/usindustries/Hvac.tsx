@@ -298,7 +298,7 @@ export default function Hvac() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.jpg" alt="Answer every HVAC call day night or holiday" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every HVAC call day night or holiday" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
@@ -327,7 +327,7 @@ export default function Hvac() {
                 <p className="text-gray-400 text-lg leading-relaxed">Not every incoming call is an emergency, but every call deserves a professional response. From scheduling seasonal tune-ups to answering questions about service areas and warranty coverage, our HVAC virtual receptionist handles it all without pulling your team away from the job. Every conversation is logged, and every detail — system type, issue description, address, and preferred appointment window — is captured and sent directly to your team, ready for dispatch.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.jpg" alt="Automate routine HVAC phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine HVAC phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
@@ -348,7 +348,7 @@ export default function Hvac() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.jpg" alt="99.8% transcription accuracy for HVAC calls" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="99.8% transcription accuracy for HVAC calls" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>

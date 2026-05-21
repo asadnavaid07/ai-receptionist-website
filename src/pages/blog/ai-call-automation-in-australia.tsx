@@ -28,11 +28,11 @@ export default function AICallAutomationInAustralia() {
       <meta property="og:description" content="Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026." />
       <meta property="og:url" content="https://callacy.com/blog/ai-call-automation-in-australia" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="AI Call Automation in Australia" />
       <meta name="twitter:description" content="Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -61,7 +61,7 @@ export default function AICallAutomationInAustralia() {
                 </div>
 
                 <img
-                  src="/BlogPictures/ai-call-automation-in-australia.png"
+                  src="/BlogPictures/ai-call-automation-in-australia.webp"
                   alt="AI Call Automation in Australia"
                   title="AI Call Automation in Australia"
                   className="w-full rounded-2xl shadow-xl"
@@ -211,7 +211,7 @@ export default function AICallAutomationInAustralia() {
                 {/* Section 5 */}
                 <h2 id="privacy">How Does AI Ensure Data Privacy in Australia?</h2>
                   <img
-                  src="/BlogPictures/ai-call-automation-in-australia-2.png"
+                  src="/BlogPictures/ai-call-automation-in-australia-2.webp"
                   alt="AI Call Automation in Australia"
                   title="AI Call Automation in Australia"
                   className="w-full rounded-2xl shadow-xl"

@@ -28,11 +28,11 @@ export default function BestAIReceptionistServicesInMelbourne() {
       <meta property="og:description" content="Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business." />
       <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-services-in-melbourne" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Best AI Receptionist Services in Melbourne" />
       <meta name="twitter:description" content="Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -61,7 +61,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-receptionist-services-in-melbourne.png"
+                  src="/BlogPictures/best-ai-receptionist-services-in-melbourne.webp"
                   alt="Best AI Receptionist Services in Melbourne"
                   title="Best AI Receptionist Services in Melbourne"
                   className="w-full rounded-2xl shadow-xl"
@@ -289,7 +289,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                 {/* Section 7 */}
                 <h2 id="features-checklist">Features Melbourne Businesses Should Look For</h2>
                 <img
-                  src="/BlogPictures/best-ai-receptionist-services-in-melbourne-2.png"
+                  src="/BlogPictures/best-ai-receptionist-services-in-melbourne-2.webp"
                   alt="Best AI Receptionist Services in Melbourne"
                   title="Best AI Receptionist Services in Melbourne"
                   className="w-full rounded-2xl shadow-xl"

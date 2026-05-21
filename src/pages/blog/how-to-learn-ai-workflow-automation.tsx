@@ -32,8 +32,8 @@ const articleSchema = {
   "datePublished": "2026-01-15",
   "dateModified": "2026-01-15",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function HowToLearnAIWorkflowAutomation() {
@@ -46,11 +46,11 @@ export default function HowToLearnAIWorkflowAutomation() {
       <meta property="og:description" content="Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities." />
       <meta property="og:url" content="https://callacy.com/blog/how-to-learn-ai-workflow-automation" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="How to Learn AI Workflow Automation | Complete Beginner's Guide 2026" />
       <meta name="twitter:description" content="Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in AI workflow automation." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">
@@ -86,7 +86,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                 </span>
               </h1>
                <img 
-                    src="/BlogPictures/how-to-learn-ai-workflow-automation.png" 
+                    src="/BlogPictures/how-to-learn-ai-workflow-automation.webp" 
                     alt="how-to-learn-ai-workflow-automation"
                   title="how-to-learn-ai-workflow-automation"
                   className="w-full rounded-2xl shadow-xl"
@@ -330,7 +330,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                 Step-by-Step Learning Roadmap
               </h2>
                <img 
-                    src="/BlogPictures/how-to-learn-ai-workflow-automation-2.png" 
+                    src="/BlogPictures/how-to-learn-ai-workflow-automation-2.webp" 
                     alt="how-to-learn-ai-workflow-automation"
                   title="how-to-learn-ai-workflow-automation"
                   className="w-full rounded-2xl shadow-xl"

@@ -31,8 +31,8 @@ const articleSchema = {
   "datePublished": "2025-02-20",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function LiveHumanCallJumpIn() {
@@ -45,11 +45,11 @@ export default function LiveHumanCallJumpIn() {
       <meta property="og:description" content="Keep the human touch in every AI call. Seamlessly transfer customers from AI to live agents in real time whenever personal service is needed." />
       <meta property="og:url" content="https://callacy.com/blog/live-human-call-jump-in" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Live Human Call Jump-In - Seamless AI-to-Human Handoff | Callacy" />
       <meta name="twitter:description" content="Live agents can seamlessly join AI-handled calls in real time. No more customer frustration — human backup is always one click away." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

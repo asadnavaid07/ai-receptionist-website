@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(cat netlify.toml)",
+      "Bash(ls *.toml)",
+      "Bash(node scripts/generate-webp.mjs)"
+    ]
+  }
+}

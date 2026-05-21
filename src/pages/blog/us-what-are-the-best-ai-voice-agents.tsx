@@ -30,11 +30,11 @@ export default function USWhatAreTheBestAIVoiceAgents() {
       <meta property="og:description" content="Discover the best AI voice agents in 2026 for customer support, call automation, scheduling, and smarter business communication." />
       <meta property="og:url" content="https://callacy.com/us/blog/what-are-the-best-ai-voice-agents" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="What Are the Best AI Voice Agents" />
       <meta name="twitter:description" content="Discover the best AI voice agents in 2026 for customer support, call automation, scheduling, and smarter business communication." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -63,7 +63,7 @@ export default function USWhatAreTheBestAIVoiceAgents() {
                 </div>
 
                 <img
-                  src="/BlogPictures/what-are-the-best-ai-voice-agents.png"
+                  src="/BlogPictures/what-are-the-best-ai-voice-agents.webp"
                   alt="What Are the Best AI Voice Agents"
                   title="What Are the Best AI Voice Agents"
                   className="w-full rounded-2xl shadow-xl"
@@ -254,7 +254,7 @@ export default function USWhatAreTheBestAIVoiceAgents() {
                 {/* Section 9 */}
                 <h2 id="cloud-vs-custom">Comparing Cloud-Based vs Custom AI Voice Systems</h2>
                         <img
-                  src="/BlogPictures/what-are-the-best-ai-voice-agents-2.png"
+                  src="/BlogPictures/what-are-the-best-ai-voice-agents-2.webp"
                   alt="What Are the Best AI Voice Agents"
                   title="What Are the Best AI Voice Agents"
                   className="w-full rounded-2xl shadow-xl"

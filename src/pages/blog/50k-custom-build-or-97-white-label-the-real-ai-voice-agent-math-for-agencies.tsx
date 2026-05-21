@@ -61,11 +61,11 @@ export default function AIVoiceAgentMathBlog() {
       <meta property="og:description" content="Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit." />
       <meta property="og:url" content="https://callacy.com/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="$50K vs $97: Real AI Voice Agent Math for Agencies" />
       <meta name="twitter:description" content="Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       
       <PublicHeader />
       

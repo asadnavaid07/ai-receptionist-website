@@ -31,8 +31,8 @@ const articleSchema = {
   "datePublished": "2025-02-01",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function HumanTakeover() {
@@ -45,11 +45,11 @@ export default function HumanTakeover() {
       <meta property="og:description" content="Learn about Callacy's Human Takeover feature, allowing live agents to monitor and jump into ongoing AI-handled calls instantly. AI automation with a human safety net." />
       <meta property="og:url" content="https://callacy.com/blog/human-takeover" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy" />
       <meta name="twitter:description" content="Live agents can monitor and jump into AI-handled calls instantly. The perfect blend of automation efficiency and human empathy." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

@@ -148,56 +148,57 @@ function ChamferedCard({ children, className = "" }: { children: React.ReactNode
   );
 }
 
-function AccordionItem({
-  item,
-  isOpen,
-  onToggle,
-  index,
-}: {
-  item: FAQItem;
-  isOpen: boolean;
-  onToggle: () => void;
-  index: number;
-}) {
+function AccordionItem({ item, isOpen, onToggle }: any) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.07 }}
+    <div
+      className="
+        relative mb-5 overflow-hidden
+        min-h-[78px]
+        rounded-[10px]
+        border border-[#7a0000]
+        bg-[#050100]
+        px-8 py-6
+        shadow-[0_0_26px_rgba(160,0,0,0.25),inset_0_18px_65px_rgba(121,19,19,0.38)]
+      "
     >
-      <ChamferedCard className="mb-3">
-        <button
-          onClick={onToggle}
-          className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left"
-          aria-expanded={isOpen}
+      {/* top glow */}
+      <div className="absolute inset-x-0 top-0 h-[50px] bg-gradient-to-b from-[#7c0000]/45 to-transparent pointer-events-none" />
+
+      {/* left red line */}
+      <div className="absolute left-5 top-6 bottom-6 w-[2px] bg-[#ff0000]" />
+
+      <button
+        type="button"
+        onClick={onToggle}
+        className="relative z-10 flex w-full items-center justify-between gap-6 text-left pl-6"
+      >
+        <h3 className="text-white text-[20px] font-bold">
+          {item.q}
+        </h3>
+
+        <span
+          className={`text-[#ff1a1a] text-[24px] leading-none transition-transform duration-300 ${
+            isOpen ? "rotate-180" : ""
+          }`}
         >
-          <span className="text-white font-semibold text-sm md:text-base leading-snug">{item.q}</span>
-          <ChevronDown
-            className={`w-5 h-5 text-red-400 shrink-0 transition-transform duration-300 ${
-              isOpen ? "rotate-180" : ""
-            }`}
-          />
-        </button>
-        <AnimatePresence initial={false}>
-          {isOpen && (
-            <motion.div
-              key="content"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="overflow-hidden"
-            >
-              <div className="px-6 pb-5">
-                <div className="w-full h-px bg-red-900/40 mb-4" />
-                <p className="text-gray-400 text-sm leading-relaxed">{item.a}</p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </ChamferedCard>
-    </motion.div>
+          ⌄
+        </span>
+      </button>
+
+      <motion.div
+        initial={false}
+        animate={{
+          height: isOpen ? "auto" : 0,
+          opacity: isOpen ? 1 : 0,
+        }}
+        transition={{ duration: 0.3 }}
+        className="relative z-10 overflow-hidden"
+      >
+        <p className="pl-6 pt-5 text-[13px] md:text-[17px] leading-[27px] text-gray-300 max-w-[92%]">
+          {item.a}
+        </p>
+      </motion.div>
+    </div>
   );
 }
 
@@ -217,7 +218,7 @@ export default function FAQSection() {
       className="relative w-full overflow-hidden py-20 bg-cover bg-center bg-no-repeat"
   style={{
     backgroundColor: "#070000",
-    backgroundImage: "url('/Hero/bg8.png')",
+    backgroundImage: "url('/Faq/bg.webp')",
   }}>
       {/* Background radial glow */}
       <div
@@ -251,83 +252,121 @@ export default function FAQSection() {
 
         {/* Tab buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.1 }}
-          className="flex flex-wrap gap-2 justify-center mb-8"
-        >
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                  isActive
-                    ? "bg-red-600 text-white shadow-[0_0_16px_rgba(220,38,38,0.6)]"
-                    : "border border-red-900/50 bg-red-950/20 text-gray-400 hover:border-red-700/50 hover:text-gray-200"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </motion.div>
+  initial={{ opacity: 0, y: 16 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.45, delay: 0.1 }}
+  className="flex flex-wrap gap-3 justify-center mb-8"
+>
+  {tabs.map((tab) => {
+    const Icon = tab.icon;
+    const isActive = activeTab === tab.id;
+
+    return (
+      <button
+        key={tab.id}
+        onClick={() => handleTabChange(tab.id)}
+        className={`
+          inline-flex items-center gap-2
+          px-6 py-3
+          rounded-[14px]
+          text-[17px] font-semibold
+          border transition-all duration-300
+          ${
+            isActive
+              ? "bg-gradient-to-b from-red-500 to-[#8b0000] text-white border-[#ff2a2a] shadow-[0_0_18px_rgba(255,0,0,0.65),inset_0_0_18px_rgba(255,255,255,0.15)]"
+              : "bg-[#070000] text-white/80 border-[#7a0000] shadow-[inset_0_0_18px_rgba(255,0,0,0.15),0_0_10px_rgba(255,0,0,0.18)] hover:border-[#ff1a1a] hover:text-white"
+          }
+        `}
+      >
+        <Icon
+          className={`w-4 h-4 ${
+            isActive ? "text-[#ffd400]" : "text-white/70"
+          }`}
+        />
+        {tab.label}
+      </button>
+    );
+  })}
+</motion.div>
 
         {/* Accordion */}
         <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-          >
-            {currentFaqs.map((item, i) => (
-              <AccordionItem
-                key={`${activeTab}-${i}`}
-                item={item}
-                isOpen={openIndex === i}
-                onToggle={() => setOpenIndex(openIndex === i ? -1 : i)}
-                index={i}
-              />
-            ))}
-          </motion.div>
-        </AnimatePresence>
+  <motion.div
+    key={activeTab}
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -8 }}
+    transition={{ duration: 0.25 }}
+    className="space-y-5"
+  >
+    {currentFaqs.map((item, i) => (
+      <AccordionItem
+        key={`${activeTab}-${i}`}
+        item={item}
+        isOpen={openIndex === i}
+        onToggle={() => setOpenIndex(openIndex === i ? -1 : i)}
+        index={i}
+      />
+    ))}
+  </motion.div>
+</AnimatePresence>
 
         {/* Bottom stats bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-12"
-          style={{ filter: GLOW_OUTER }}
+       <motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.5, delay: 0.2 }}
+  className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5"
+>
+  {bottomStats.map((stat) => {
+    const Icon = stat.icon;
+
+    return (
+      <div
+        key={stat.label}
+        className="
+          relative h-[140px]
+          rounded-[8px]
+          border border-[#8b0000]
+          bg-[#090101]
+          overflow-hidden
+          flex flex-col items-center justify-center
+          shadow-[inset_0_18px_55px_rgba(121,0,0,0.48),0_0_18px_rgba(255,0,0,0.22)]
+        "
+      >
+        {/* top red glow */}
+        <div className="absolute inset-x-0 top-0 h-[65px] bg-gradient-to-b from-[#5d0000]/70 to-transparent pointer-events-none" />
+
+        {/* icon circle */}
+        <div
+          className="
+            relative z-10 mb-3
+            w-[42px] h-[42px]
+            rounded-full
+            flex items-center justify-center
+            bg-gradient-to-b from-[#ff1616] to-[#5c0000]
+            border border-[#ff2a2a]
+            shadow-[0_0_18px_rgba(255,0,0,0.65),inset_0_0_18px_rgba(255,255,255,0.16)]
+          "
         >
-          <div
-            style={{
-              clipPath: CLIP,
-              background: "linear-gradient(90deg, #140000 0%, #0a0000 50%, #140000 100%)",
-            }}
-            className="grid grid-cols-2 md:grid-cols-4 divide-x divide-red-900/40"
-          >
-            {bottomStats.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div key={stat.label} className="flex items-center justify-center gap-3 py-5 px-4">
-                  <Icon className="w-5 h-5 text-red-500 shrink-0" />
-                  <div className="text-center">
-                    <p className="text-white font-black text-xl leading-none">{stat.value}</p>
-                    <p className="text-gray-500 text-xs mt-1">{stat.label}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </motion.div>
+          <Icon className="w-5 h-5 text-white" />
+        </div>
+
+        {/* value */}
+        <p className="relative z-10 text-[#ff1010] font-black text-[28px] leading-none">
+          {stat.value}
+        </p>
+
+        {/* label */}
+        <p className="relative z-10 text-white text-[10px] mt-3">
+          {stat.label}
+        </p>
+      </div>
+    );
+  })}
+</motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import {
   Zap,
   Clock,
@@ -53,9 +53,9 @@ const workflowSteps = [
     icon: Phone,
     name: "Call",
     desc: "Outbound AI call — re-engagement",
-    color: "text-green-400",
-    iconBg: "bg-green-500/20",
-    iconColor: "text-green-400",
+    color: "text-red-400",
+    iconBg: "bg-red-500/20",
+    iconColor: "text-red-400",
   },
   {
     num: 4,
@@ -84,7 +84,7 @@ export default function JustDescribeIt() {
     <section
       className="relative w-full py-20 overflow-hidden"
       style={{
-  background:" url('/background6.png')",
+  background:" url('/background6.webp')",
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
@@ -134,24 +134,28 @@ export default function JustDescribeIt() {
             </p>
 
             {/* Feature pills */}
-           <div className="grid grid-cols-4 rounded-2xl overflow-hidden border border-red-500/10 bg-black/20">
+           <div className="grid grid-cols-4 rounded-2xl overflow-hidden ">
   {featurePills.map(({ icon: Icon, label, sub }, i) => (
     <div
       key={sub}
       className="
         flex items-center gap-3 px-4 py-3
-        border-r border-red-500/15 last:border-r-0
+        
       "
     >
-      <div
-        className="
-          flex h-10 w-10 shrink-0 items-center justify-center rounded-full
-          bg-red-950/35 border border-red-500/20
-          shadow-[0_0_16px_rgba(255,0,0,0.22)]
-        "
-      >
-        <Icon className="h-7 w-7 text-[#d21323]" strokeWidth={1.5} />
-      </div>
+     <div
+  className="
+    flex h-10 w-10 shrink-0 items-center justify-center rounded-full
+    bg-[#150000]
+    border border-[rgba(94,0,0,0.43)]
+    shadow-[0_0_7.2px_rgba(96,11,11,0.65)]
+  "
+>
+  <Icon
+    className="h-7 w-7 text-[#d21323]"
+    strokeWidth={1.5}
+  />
+</div>
 
       <div>
         <div className="text-[13px] font-bold leading-none text-white">
@@ -167,15 +171,25 @@ export default function JustDescribeIt() {
 
             {/* CTA */}
             <div className="flex flex-col col-span-8 gap-3">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-3  text-white rounded-xl w-[60%] border border-red-500/45 bg-gradient-to-r from-[#3a0000] via-[#190000] to-[#3a0000] px-8 py-3 shadow-[0_0_20px_rgba(255,0,0,0.32),inset_0_0_18px_rgba(255,0,0,0.15)]"
-                style={{ boxShadow: "0 0 24px rgba(220,38,38,0.4)" }}
-              >
-                Build Your First Workflow Free
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
+            <motion.button
+  whileHover={{ scale: 1.02 }}
+  whileTap={{ scale: 0.98 }}
+  className="
+    flex items-center gap-3
+    text-white
+    rounded-xl
+    w-[60%]
+    border border-red-500/45
+    
+    bg-[#FF0000]
+    px-8
+    py-3
+    shadow-[0_0_11.9px_rgba(255,0,0,1)]
+  "
+>
+  <span>Build Your First Workflow Free</span>
+  <ArrowRight className="w-4 h-4" />
+</motion.button>
               <div className="flex items-center gap-2 text-gray-500 text-sm">
                 <ShieldCheck className="w-4 h-4 text-gray-500" />
                 No credit card needed.
@@ -236,7 +250,8 @@ export default function JustDescribeIt() {
     </div>
 
     <div className="flex items-center justify-end gap-[3px] overflow-hidden">
-     <video autoPlay loop muted playsInline className=" mx-auto top-0 s w-full h-full object-cover z-0"> <source src="/waves.mp4" type="video/mp4" /> </video>
+      <img loading="lazy" src="/New/waves5.webp" srcSet="/New/waves5.webp 1x, /New/waves5-2x.webp 2x" width="294" height="165" className="w-full object-cover" />
+     {/* <video autoPlay loop muted playsInline className=" mx-auto top-0 s w-full h-full object-cover z-0"> <source src="/waves.mp4" type="video/mp4" /> </video> */}
     </div>
   </div>
 
@@ -257,10 +272,10 @@ export default function JustDescribeIt() {
         key={label}
         className="flex min-h-[82px] justify-start items-center gap-4 rounded-xl border border-red-500/25 bg-gradient-to-br from-[#320000]/80 to-[#090000]/90 px-5 shadow-[inset_0_0_22px_rgba(255,0,0,0.08)]"
       >
-        <Icon className="h-10 w-10 shrink-0 text-[#d21323]" strokeWidth={1.5}/>
+        <Icon className="h-12 w-12 shrink-0 text-[#d21323]" strokeWidth={1.5}/>
 
         <div>
-          <div className="text-[24px] font-extrabold leading-none text-white">
+          <div className="text-[23px] font-extrabold leading-none text-white">
             {value}
           </div>
           <div className="mt-2 text-[11px] font-medium text-white/55">
@@ -289,20 +304,29 @@ export default function JustDescribeIt() {
         >
           {/* Card header */}
           <div
-            className="flex items-center justify-between px-6 py-3 border-b border-red-900/25"
-            style={{ background: "rgba(0,0,0,0.3)" }}
+            className="flex items-center justify-between px-6 py-3 border-b border-red-900/20"
+            style={{ background: "rgba(0,0,0,0.2)" }}
           >
-            <span className="text-[#d21323] text-xs font-bold uppercase tracking-widest">
+            <span className="text-[#d21323] text-sm font-medium">
               Compiled Workflow — 5 Steps
             </span>
             <div className="flex items-center gap-1.5">
-              <div className="w-2 h-2 rounded-full bg-green" />
+              <span className="w-2 h-2 rounded-full bg-green-500 inline-block" />
               <span className="text-green-400 text-xs font-medium">All Systems Operational</span>
             </div>
           </div>
 
           {/* Steps */}
-          <div className="divide-y divide-red-900/20">
+          <div className="relative">
+            {/* Vertical connecting line — centered on the number circles (px-6=24px + half of w-7=14px = 38px) */}
+            <div
+              className="absolute top-0 bottom-0 w-px"
+              style={{
+                left: "38px",
+                background: "linear-gradient(to bottom, transparent, rgba(180,0,0,0.35) 15%, rgba(180,0,0,0.35) 85%, transparent)",
+              }}
+            />
+
             {workflowSteps.map((step, i) => (
               <motion.div
                 key={step.num}
@@ -310,34 +334,34 @@ export default function JustDescribeIt() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: i * 0.07 }}
-                className="flex items-center gap-4 px-6 py-4 
-bg-gradient-to-r from-[#220000] via-[#120000] to-black
-hover:from-[#0a0000] hover:via-[#180000] hover:to-black
-transition-all duration-300 cursor-pointer"
+                className="flex items-center gap-4 px-6 py-4 hover:bg-red-950/10 transition-colors duration-200 cursor-pointer"
               >
-                {/* Step number */}
+                {/* Step number circle — z-10 + solid bg so it sits above the line */}
                 <div
-                  className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-[#d21323] border border-red-800/50"
-                  style={{ background: "rgba(180,0,0,0.15)" }}
+                  className="relative z-10 flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-[#d21323] border border-red-800/50"
+                  style={{
+                    background: "rgba(18,0,0,0.95)",
+                    boxShadow: "0 0 8px rgba(180,0,0,0.4)",
+                  }}
                 >
                   {step.num}
                 </div>
 
                 {/* Icon */}
-                <div className={`flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${step.iconBg}`}>
+                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${step.iconBg}`}>
                   <step.icon className={`w-4 h-4 ${step.iconColor}`} />
                 </div>
 
                 {/* Name */}
-                <span className={`font-bold text-sm w-20 flex-shrink-0 ${step.color}`}>
+                <span className={`font-semibold text-sm w-16 flex-shrink-0 ${step.color}`}>
                   {step.name}
                 </span>
 
                 {/* Description */}
                 <span className="flex-1 text-gray-400 text-sm">{step.desc}</span>
 
-                {/* Active badge */}
-                <span className="flex-shrink-0 px-3 py-1 rounded-md text-xs font-semibold text-green-400 border border-green-700/40 bg-green-950/30">
+                {/* Active label */}
+                <span className="flex-shrink-0 text-xs font-medium text-green-400">
                   Active
                 </span>
 

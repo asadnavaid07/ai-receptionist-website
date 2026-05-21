@@ -31,8 +31,8 @@ const articleSchema = {
   "datePublished": "2025-02-10",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function VoiceBasedAutomation() {
@@ -45,11 +45,11 @@ export default function VoiceBasedAutomation() {
       <meta property="og:description" content="Callacy's AI agents don't just talk – they take action. From CRM updates to sending emails during a call, spoken requests trigger automated workflows that save time." />
       <meta property="og:url" content="https://callacy.com/blog/voice-based-automation" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Voice-Based Automation | Hands-Free Workflow via Callacy" />
       <meta name="twitter:description" content="AI agents that take real action during calls — book appointments, update CRMs, send emails, and more, all triggered by voice." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

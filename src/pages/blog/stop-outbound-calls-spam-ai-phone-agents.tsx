@@ -64,7 +64,7 @@ export default function StopOutboundCallsSpamBlog() {
       "publisher": {
         "@type": "Organization",
         "name": "Callacy AI",
-        "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" }
+        "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" }
       },
       "datePublished": "2026-05-01",
       "dateModified": "2026-05-01",

@@ -25,7 +25,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 The Anatomy of an AI Phone Agent: A Complete Overview
               </h1>
                <img 
-                  src="/ai-agent-anatomy-diagram.png" 
+                  src="/ai-agent-anatomy-diagram.webp" 
                   alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"
                   title="AI Agent Anatomy - 5 Core Components"
                   className="w-full rounded-2xl shadow-xl"
@@ -419,7 +419,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               
               <div className="mb-12">
                   <img 
-                  src="/ai-voice-agent-core-layers.png" 
+                  src="/ai-voice-agent-core-layers.webp" 
                   alt="AI Voice Agent Core Layers Diagram showing Speech-to-Text, Natural Language Understanding, Response Generation & Knowledge Base, and Text-to-Speech layers"
                   title="AI Voice Agent Core Layers - System Architecture"
                   className="w-full rounded-2xl shadow-xl"

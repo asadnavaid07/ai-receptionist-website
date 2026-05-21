@@ -48,11 +48,11 @@ export default function TypesOfAIAgentsBlog() {
       <meta property="og:description" content="Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication." />
       <meta property="og:url" content="https://callacy.com/blog/types-of-ai-agents-and-how-to-choose" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="What Types of AI Agents Exist and How to Select the Right One for Your Business" />
       <meta name="twitter:description" content="Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       
       <PublicHeader />
       

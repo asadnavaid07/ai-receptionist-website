@@ -28,11 +28,11 @@ export default function USBestAIReceptionistSmallBusiness() {
       <meta property="og:description" content="Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company." />
       <meta property="og:url" content="https://callacy.com/us/blog/best-ai-receptionist-small-business-in-2026" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Best AI Receptionist for Small Business 2026" />
       <meta name="twitter:description" content="Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -61,7 +61,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-receptionist-small-business-in-2026.png"
+                  src="/BlogPictures/best-ai-receptionist-small-business-in-2026.webp"
                   alt="Best AI Receptionist for Small Business in 2026"
                   title="Best AI Receptionist for Small Business in 2026"
                   className="w-full rounded-2xl shadow-xl"
@@ -202,7 +202,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 {/* Section 5 */}
                 <h2 id="ai-office-assistant">What Is the Best AI Office Assistant?</h2>
                  <img
-                  src="/BlogPictures/best-ai-receptionist-small-business-in-2026-2.png"
+                  src="/BlogPictures/best-ai-receptionist-small-business-in-2026-2.webp"
                   alt="Best AI Receptionist for Small Business in 2026"
                   title="Best AI Receptionist for Small Business in 2026"
                   className="w-full rounded-2xl shadow-xl"

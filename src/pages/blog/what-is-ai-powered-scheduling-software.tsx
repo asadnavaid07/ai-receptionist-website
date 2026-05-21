@@ -25,11 +25,11 @@ export default function WhatIsAIPoweredSchedulingSoftware() {
       <meta property="og:description" content="Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals." />
       <meta property="og:url" content="https://callacy.com/blog/what-is-ai-powered-scheduling-software" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="What is AI-Powered Scheduling Software?" />
       <meta name="twitter:description" content="Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -58,7 +58,7 @@ export default function WhatIsAIPoweredSchedulingSoftware() {
                 </div>
 
                 <img
-                  src="/BlogPictures/what-is-ai-powered-scheduling-software.png"
+                  src="/BlogPictures/what-is-ai-powered-scheduling-software.webp"
                   alt="What is AI-Powered Scheduling Software?"
                   title="What is AI-Powered Scheduling Software?"
                   className="w-full rounded-2xl shadow-xl"
@@ -173,7 +173,7 @@ export default function WhatIsAIPoweredSchedulingSoftware() {
                 {/* Section 5 */}
                 <h2 id="how-to-use">How to Use AI as a Scheduler</h2>
                 <img
-                  src="/BlogPictures/what-is-ai-powered-scheduling-software-2.png"
+                  src="/BlogPictures/what-is-ai-powered-scheduling-software-2.webp"
                   alt="What is AI-Powered Scheduling Software?"
                   title="What is AI-Powered Scheduling Software?"
                   className="w-full rounded-2xl shadow-xl"

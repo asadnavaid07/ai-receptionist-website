@@ -25,11 +25,11 @@ export default function BestAIPhoneAnsweringService() {
       <meta property="og:description" content="Looking for the best AI phone answering service? Compare the top 9 tools with real pricing, features, and pros and cons to pick the right one for your business." />
       <meta property="og:url" content="https://callacy.com/blog/best-ai-phone-answering-service" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Best AI Phone Answering Service in 2026" />
       <meta name="twitter:description" content="Looking for the best AI phone answering service? Compare the top 9 tools with real pricing, features, and pros and cons to pick the right one for your business." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -57,7 +57,7 @@ export default function BestAIPhoneAnsweringService() {
                   </h1>
                 </div>
                 <img
-                  src="/BlogPictures/best-ai-phone-answering-service.png"
+                  src="/BlogPictures/best-ai-phone-answering-service.webp"
                   alt="Best AI Phone Answering Service in 2026"
                   title="Best AI Phone Answering Service in 2026"
                   className="w-full rounded-2xl shadow-xl"
@@ -404,7 +404,7 @@ export default function BestAIPhoneAnsweringService() {
 
                 <h2 id="how-to-choose">How to Choose the Right AI Phone Answering Service</h2>
                 <img 
-                src="/BlogPictures/best-ai-phone-answering-service-2.png" 
+                src="/BlogPictures/best-ai-phone-answering-service-2.webp" 
                 alt="How to Choose the Right AI Phone Answering Service"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

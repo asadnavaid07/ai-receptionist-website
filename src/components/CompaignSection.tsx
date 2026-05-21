@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import {
   PhoneIncoming,
   PhoneOutgoing,
@@ -36,10 +36,10 @@ const cards = [
 ];
 
 const bottomFeatures = [
-  { icon: ShieldCheck, title: "Enterprise Ready",     desc: "Built for scale and mission-critical use." },
-  { icon: Zap,         title: "Fast & Reliable",      desc: "High performance you can count on." },
-  { icon: Lock,        title: "Secure & Compliant",   desc: "Bank-grade security and full compliance." },
-  { icon: Code2,       title: "Developer Friendly",   desc: "APIs and tools that developers love." },
+  { icon: "/inbound/1.webp", title: "Enterprise Ready",     desc: "Built for scale and mission-critical use." },
+  { icon: "/inbound/2.webp", title: "Fast & Reliable",      desc: "High performance you can count on." },
+  { icon: "/inbound/3.webp", title: "Secure & Compliant",   desc: "Bank-grade security and full compliance." },
+  { icon: "/inbound/4.webp", title: "Developer Friendly",   desc: "APIs and tools that developers love." },
 ];
 
 /* ── Concentric glow rings + icon core ── */
@@ -118,7 +118,7 @@ function CampaignCard({
           width: card.popular ? "110%" : "100%",
           height: card.popular ? 550 : 500,
           marginLeft: card.popular ? "-7.5%" : "0",
-          backgroundImage:card.popular?"url('/glowcard2.png')": "url('/card2.png')",
+          backgroundImage:card.popular?"url('/glowcard2.webp')": "url('/card2.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -139,10 +139,11 @@ function CampaignCard({
         {/* Card text content */}
      <div
   style={{ height: card.popular ? "316px" : "286px" }}
-  className="absolute bottom-0 left-0 right-0 px-6 pb-8 flex justify-between p-2 flex-col gap-3"
+  className="absolute bottom-0 left-0 right-0  px-8 pb-8 flex justify-between p-2 flex-col gap-3"
 >
          <div >
           <h3 className="text-white text-3xl font-bold">{card.title}</h3>
+          <div className="w-[100px] mt-6 h-[2px] bg-[#E5232F]"></div>
           <p className="text-gray-300 text-sm  mt-3 leading-relaxed">{card.desc}</p></div>
           <a href="#" className="inline-flex items-center gap-2 text-red-400 font-semibold text-md mt-1 hover:text-red-300 transition-colors">
             Explore Now <ArrowRight className="w-4 h-4" />
@@ -176,7 +177,7 @@ export default function CampaignsSection() {
     <section
       className="relative w-full overflow-hidden text-white"
       style={{
-        backgroundImage: "url('/background11.png')",
+        backgroundImage: "url('/background11.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -213,40 +214,37 @@ export default function CampaignsSection() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="relative z-10 mt-10 w-full pb-10 px-6"
       >
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div
-            className="flex items-center rounded-2xl overflow-hidden"
-            style={{
-              background: "linear-gradient(135deg, rgba(20,0,0,0.95) 0%, rgba(10,0,0,0.98) 100%)",
-              border: "1px solid rgba(180,0,0,0.35)",
-            }}
+            className="flex items-center rounded-2xl overflow-hidden border border-[#c51b1b]
+    bg-[#050100]
+    px-2 py-2
+    shadow-[0_0_28px_4px_rgba(103,0,0,0.45),inset_12px_19px_70px_4px_rgba(121,19,19,0.55)]"
+           
           >
             {bottomFeatures.map(({ icon: Icon, title, desc }, i) => (
               <div
                 key={title}
                 className="flex-1 flex items-center gap-4 py-5 px-6 relative"
-                style={i < bottomFeatures.length - 1 ? { borderRight: "1px solid rgba(180,0,0,0.25)" } : {}}
+                
               >
                 {/* Icon with concentric ring glow */}
-                <div className="relative flex-shrink-0 flex items-center justify-center" style={{ width: 52, height: 52 }}>
-                  {/* Outer ring */}
-                  <div className="absolute inset-0 rounded-full" style={{ border: "1px solid rgba(180,0,0,0.35)" }} />
-                  {/* Mid ring */}
-                  <div className="absolute rounded-full" style={{ inset: 7, border: "1px solid rgba(200,0,0,0.45)" }} />
-                  {/* Core */}
-                  <div
-                    className="absolute rounded-full flex items-center justify-center"
-                    style={{
-                      inset: 14,
-                      background: "rgba(140,0,0,0.5)",
-                      boxShadow: "0 0 12px rgba(200,0,0,0.5)",
-                    }}
-                  />
-                  <Icon className="relative z-10 w-5 h-5 text-red-400" />
-                </div>
+               <div className="relative flex items-center justify-center w-24 h-24">
+  <img loading="lazy"
+    src="/inbound/ring.webp"
+    alt="ring"
+    className="absolute w-24 h-24 animate-ping-slow object-contain"
+  />
+  
+  <img loading="lazy"
+    src={Icon}
+    alt={title}
+    className="relative z-10 w-10 h-10"
+  />
+</div>
                 <div>
-                  <p className="text-white font-bold text-sm">{title}</p>
-                  <p className="text-gray-400 text-xs mt-0.5 leading-snug">{desc}</p>
+                  <p className="text-white font-bold text-md">{title}</p>
+                  <p className="text-gray-400 text-sm mt-0.5 leading-snug">{desc}</p>
                 </div>
               </div>
             ))}

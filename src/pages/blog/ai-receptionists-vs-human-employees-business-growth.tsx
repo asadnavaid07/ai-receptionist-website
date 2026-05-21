@@ -34,8 +34,8 @@ const articleSchema = {
   "datePublished": "2025-05-02",
   "dateModified": "2025-05-02",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function AIReceptionistsVsHumanEmployees() {
@@ -48,11 +48,11 @@ export default function AIReceptionistsVsHumanEmployees() {
       <meta property="og:description" content="Compare AI receptionists and human employees for business growth. Learn about availability, cost efficiency, and customer experience." />
       <meta property="og:url" content="https://callacy.com/blog/ai-receptionists-vs-human-employees-business-growth" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="AI Receptionists vs Human Employees: Which Is More Effective for Business Growth?" />
       <meta name="twitter:description" content="Compare AI receptionists and human employees for business growth. Learn about availability, cost efficiency, and customer experience." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

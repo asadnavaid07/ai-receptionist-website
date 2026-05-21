@@ -263,7 +263,7 @@ export default function RealEstatePage() {
                 className="relative rounded-2xl overflow-hidden"
               >
                 <img
-                  src="/USIndustriesFeatures/answer-calls-anytime.jpg"
+                  src="/USIndustriesFeatures/answer-calls-anytime.webp"
                   alt="Always available for real estate calls"
                   className="w-full h-72 object-cover rounded-2xl opacity-70"
                 />
@@ -337,7 +337,7 @@ export default function RealEstatePage() {
                 className="relative rounded-2xl overflow-hidden"
               >
                 <img
-                  src="/USIndustriesFeatures/automate-routine-calls.jpg"
+                  src="/USIndustriesFeatures/automate-routine-calls.webp"
                   alt="Stop losing time on routine calls"
                   className="w-full h-72 object-cover rounded-2xl opacity-70"
                 />
@@ -377,7 +377,7 @@ export default function RealEstatePage() {
                 className="relative rounded-2xl overflow-hidden"
               >
                 <img
-                  src="/USIndustriesFeatures/transcription-accuracy.jpg"
+                  src="/USIndustriesFeatures/transcription-accuracy.webp"
                   alt="Message summaries that actually make sense"
                   className="w-full h-72 object-cover rounded-2xl opacity-60"
                 />

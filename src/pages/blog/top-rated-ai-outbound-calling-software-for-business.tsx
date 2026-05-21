@@ -29,11 +29,11 @@ export default function TopRatedAIOutboundCallingSoftware() {
       <meta property="og:description" content="Find the best AI outbound calling tools for automating sales conversations and boosting productivity." />
       <meta property="og:url" content="https://callacy.com/us/blog/top-rated-ai-outbound-calling-software-for-business" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Top-Rated AI Outbound Calling Software for Business (2026 Guide)" />
       <meta name="twitter:description" content="Find the best AI outbound calling tools for automating sales conversations and boosting productivity." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -62,7 +62,7 @@ export default function TopRatedAIOutboundCallingSoftware() {
                 </div>
 
                 <img
-                  src="/BlogPictures/top-rated-ai-outbound-calling-software-for-business.png"
+                  src="/BlogPictures/top-rated-ai-outbound-calling-software-for-business.webp"
                   alt="Top-Rated AI Outbound Calling Software for Business"
                   title="Top-Rated AI Outbound Calling Software for Business"
                   className="w-full rounded-2xl shadow-xl"
@@ -324,7 +324,7 @@ export default function TopRatedAIOutboundCallingSoftware() {
                 {/* Section 9 */}
                 <h2 id="best-practices">What Are Some Best Practices for Using AI in Outbound Calling?</h2>
                   <img
-                  src="/BlogPictures/top-rated-ai-outbound-calling-software-for-business-2.png"
+                  src="/BlogPictures/top-rated-ai-outbound-calling-software-for-business-2.webp"
                   alt="Top-Rated AI Outbound Calling Software for Business"
                   title="Top-Rated AI Outbound Calling Software for Business"
                   className="w-full rounded-2xl shadow-xl"

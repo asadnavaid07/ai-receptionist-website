@@ -30,11 +30,11 @@ export default function BestAIReceptionistForSmallBusiness() {
       <meta property="og:description" content="Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US." />
       <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Best AI Receptionist for Small Business" />
       <meta name="twitter:description" content="Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -62,7 +62,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   </h1>
                 </div>
                 <img
-                  src="/BlogPictures/best-ai-receptionist-for-small-business.png"
+                  src="/BlogPictures/best-ai-receptionist-for-small-business.webp"
                   alt="Best AI Receptionist for Small Business"
                   title="Best AI Receptionist for Small Business"
                   className="w-full rounded-2xl shadow-xl"
@@ -152,7 +152,7 @@ export default function BestAIReceptionistForSmallBusiness() {
 
                 <h2 id="features-that-matter">Features That Actually Matter — And the Ones That Are Just Marketing Glitter</h2>
                 <img 
-                src="/BlogPictures/best-ai-receptionist-for-small-business-2.png" 
+                src="/BlogPictures/best-ai-receptionist-for-small-business-2.webp" 
                 alt="best-ai-receptionist-for-small-business"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />

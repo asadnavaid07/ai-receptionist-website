@@ -13,11 +13,11 @@ export default function HowAIReceptionistsHelpHospitalsUrgentCareCenters() {
       <meta property="og:description" content="See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support." />
       <meta property="og:url" content="https://callacy.com/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="How AI Receptionists Can Help Hospitals and Urgent Care Centers" />
       <meta name="twitter:description" content="See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -45,7 +45,7 @@ export default function HowAIReceptionistsHelpHospitalsUrgentCareCenters() {
                   </h1>
                 </div>
                <img 
-                    src="/BlogPictures/how-ai-receptionists-help-hospitals-urgent-care-centers.png" 
+                    src="/BlogPictures/how-ai-receptionists-help-hospitals-urgent-care-centers.webp" 
                     alt="how-ai-receptionists-help-hospitals-urgent-care-centers"
                   title="how-ai-receptionists-help-hospitals-urgent-care-centers"
                   className="w-full rounded-2xl shadow-xl"

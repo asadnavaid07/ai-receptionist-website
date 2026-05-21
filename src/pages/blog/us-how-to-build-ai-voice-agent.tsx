@@ -32,11 +32,11 @@ export default function USHowToBuildAIVoiceAgent() {
       <meta property="og:description" content="Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations." />
       <meta property="og:url" content="https://callacy.com/us/blog/how-to-build-ai-voice-agent" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="How to Build an AI Voice Agent" />
       <meta name="twitter:description" content="Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -65,7 +65,7 @@ export default function USHowToBuildAIVoiceAgent() {
                 </div>
 
                 <img
-                  src="/BlogPictures/how-to-build-ai-voice-agent.png"
+                  src="/BlogPictures/how-to-build-ai-voice-agent.webp"
                   alt="How to Build an AI Voice Agent"
                   title="How to Build an AI Voice Agent"
                   className="w-full rounded-2xl shadow-xl"
@@ -248,7 +248,7 @@ export default function USHowToBuildAIVoiceAgent() {
                 {/* Section 8 */}
                 <h2 id="phone-systems">Connecting Your AI Voice Agent to Phone Systems</h2>
                  <img
-                  src="/BlogPictures/how-to-build-ai-voice-agent-2.png"
+                  src="/BlogPictures/how-to-build-ai-voice-agent-2.webp"
                   alt="How to Build an AI Voice Agent"
                   title="How to Build an AI Voice Agent"
                   className="w-full rounded-2xl shadow-xl"

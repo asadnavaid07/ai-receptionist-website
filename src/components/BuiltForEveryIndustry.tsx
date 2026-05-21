@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import {
   Stethoscope,
   Building2,
@@ -55,26 +55,93 @@ const featuredCards: FeaturedCard[] = [
 ];
 
 interface AgentCard {
-  icon: React.ElementType;
+  icon: string;
   title: string;
   desc: string;
 }
 
 const agentCards: AgentCard[] = [
-  { icon: GraduationCap, title: "Education Agent", desc: "Find courses, scholarships, career guidance" },
-  { icon: ShoppingCart, title: "E-commerce Agent", desc: "Product search, price comparison, order tracking" },
-  { icon: Gavel, title: "Legal Agent", desc: "Document drafting, lawyer consultation, compliance" },
-  { icon: Plane, title: "Travel Agent", desc: "Flight bookings, hotel reservations, itinerary planning" },
-  { icon: Utensils, title: "Food & Dining Agent", desc: "Restaurant bookings, meal planning, nutrition advice" },
-  { icon: Car, title: "Automotive Agent", desc: "Vehicle purchase, insurance, maintenance scheduling" },
-  { icon: Heart, title: "Fitness & Wellness Agent", desc: "Workout plans, diet tracking, wellness coaching" },
-  { icon: Briefcase, title: "Job Search Agent", desc: "Job matching, resume building, interview prep" },
-  { icon: Globe, title: "Government Services Agent", desc: "License renewals, document filing, benefit claims" },
-  { icon: Home, title: "Home Services Agent", desc: "Book repairs, technician dispatch, 24/7 emergency support" },
-  { icon: BarChart2, title: "Market Research Agent", desc: "Survey automation, data collection, insights analysis" },
-  { icon: Shield, title: "Security Agent", desc: "Threat monitoring, incident reporting, safety protocols" },
+  {
+    icon: "/industry/healthcare.webp",
+    title: "Healthcare Agent",
+    desc: "Appointment booking, symptom check, health guidance",
+  },
+  {
+    icon: "/industry/real-estate.webp",
+    title: "Real Estate Agent",
+    desc: "Property search, listings, price trends, dealer connect",
+  },
+  {
+    icon: "/industry/finance.webp",
+    title: "Finance Agent",
+    desc: "Investment advice, loan options, budgeting support",
+  },
+  {
+    icon: "/industry/home-service.webp",
+    title: "Home Services Agent",
+    desc: "Book repairs, technician dispatch, 24/7 emergency support",
+  },
+  {
+    icon: "/industry/education.webp",
+    title: "Education Agent",
+    desc: "Find courses, scholarships, career guidance",
+  },
+  {
+    icon: "/industry/ecommerce.webp",
+    title: "E-commerce Agent",
+    desc: "Product search, price comparison, order tracking",
+  },
+  {
+    icon: "/industry/legal.webp",
+    title: "Legal Agent",
+    desc: "Document drafting, lawyer consultation, compliance",
+  },
+  {
+    icon: "/industry/travel.webp",
+    title: "Travel Agent",
+    desc: "Flight bookings, hotel reservations, itinerary planning",
+  },
+  {
+    icon: "/industry/food.webp",
+    title: "Food & Dining Agent",
+    desc: "Restaurant bookings, meal planning, nutrition advice",
+  },
+  {
+    icon: "/industry/auto.webp",
+    title: "Automotive Agent",
+    desc: "Vehicle purchase, insurance, maintenance scheduling",
+  },
+  {
+    icon: "/industry/fitness.webp",
+    title: "Fitness & Wellness Agent",
+    desc: "Workout plans, diet tracking, wellness coaching",
+  },
+  {
+    icon: "/industry/job.webp",
+    title: "Job Search Agent",
+    desc: "Job matching, resume building, interview prep",
+  },
+  {
+    icon: "/industry/government.webp",
+    title: "Government Services Agent",
+    desc: "License renewals, document filing, benefit claims",
+  },
+  {
+    icon: "/industry/locksmith.webp",
+    title: "Locksmith Agent",
+    desc: "Lock installation, key replacement, 24/7 lockout help",
+  },
+  {
+    icon: "/industry/market.webp",
+    title: "Market Research Agent",
+    desc: "Survey automation, data collection, insights analysis",
+  },
+  {
+    icon: "/industry/security.webp",
+    title: "Security Agent",
+    desc: "Threat monitoring, incident reporting, safety protocols",
+  },
 ];
-
 function ChamferedCard({ children, className = "", strong = false }: { children: React.ReactNode; className?: string; strong?: boolean }) {
   return (
     <div style={{ filter: strong ? GLOW_OUTER_STRONG : GLOW_OUTER }}>
@@ -98,7 +165,7 @@ export default function BuiltForEveryIndustry() {
   className="relative w-full overflow-hidden py-20 bg-cover bg-center bg-no-repeat"
   style={{
     backgroundColor: "#070000",
-    backgroundImage: "url('/bg6.png')",
+    backgroundImage: "url('/bg6.webp')",
   }}
 >
       {/* Background radial glow */}
@@ -129,62 +196,7 @@ export default function BuiltForEveryIndustry() {
         </motion.div>
        
         {/* 3 Featured Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          {featuredCards.map((card, i) => {
-            const Icon = card.icon;
-            return (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.12 }}
-                style={{ cursor: "pointer" }}
-              >
-                <ChamferedCard className="p-7 flex flex-col min-h-[480px] transition-all duration-300 hover:bg-red-950/10">
-                  {/* Hex icon with concentric rings */}
-                  <div className="relative flex items-center justify-center mb-6" style={{ width: 100, height: 100 }}>
-                    <div className="absolute inset-0 rounded-full" style={{ border: "1px solid rgba(180,0,0,0.3)" }} />
-                    <div className="absolute rounded-full" style={{ inset: 12, border: "1px solid rgba(200,0,0,0.45)" }} />
-                    <div className="absolute rounded-full" style={{ inset: 24, border: "1px solid rgba(220,38,38,0.5)" }} />
-                    <div
-                      className="absolute"
-                      style={{
-                        inset: 30,
-                        background: "linear-gradient(135deg, rgba(140,0,0,0.95), rgba(60,0,0,0.98))",
-                        clipPath: "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
-                        boxShadow: "0 0 18px rgba(200,0,0,0.5)",
-                      }}
-                    />
-                    <Icon className="relative z-10 w-8 h-8 text-red-300" />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-white font-black text-3xl mb-1">{card.title}</h3>
-                  {/* Red subtitle */}
-                  <p className="text-red-500 text-md font-semibold mb-2">{card.subtitle}</p>
-                  {/* Red divider line */}
-                  <div className="w-8 h-0.5 bg-red-600 mb-4" />
-                  {/* Description */}
-                  <p className="text-gray-400 text-md leading-relaxed mb-6 flex-1">{card.desc}</p>
-                  {/* Tags 2-col grid */}
-                  <div className="grid grid-cols-2 gap-2">
-                    {card.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="border border-red-800/50 bg-red-950/30 text-gray-300 text-sm px-2.5 py-1.5 rounded-md text-center"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </ChamferedCard>
-              </motion.div>
-            );
-          })}
-        </div>
-
+      
         {/* 12 Agent Cards 4×3 grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {agentCards.map((agent, i) => {
@@ -199,26 +211,45 @@ export default function BuiltForEveryIndustry() {
                 transition={{ duration: 0.4, delay: i * 0.06 }}
                 style={{ cursor: "pointer" }}
               >
-                <div className="relative flex justify-center items-center w-[388px] h-[175px]  ">
+                <div className="relative flex justify-center items-center max-w-[400px] h-[175px]  ">
                   {/* inner border */}
-                  <img src="/scard.png" alt="Inner Border" className="absolute z-4 inset-0 w-full h-full object-cover pointer-events-none" />
-                 <div className='w-[56%] flex justify-center items-center relative z-5'>
-                   <div className="flex items-center gap-3 mb-2">
-                     <div
-                       className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center"
-                      //  style={{
-                      //    background: "rgba(140,0,0,0.25)",
-                      //    border: "1.5px solid rgba(220,38,38,0.6)",
-                      //    boxShadow: "0 0 10px rgba(200,0,0,0.3)",
-                      //  }}
-                     >
-                       <Icon className="w-8 h-8 text-white" />
-                     </div>
-                   </div>
-                   <div className="flex  ml-[2rem] flex-col justify-between">
-                     <h4 className="text-white font-bold text-sm leading-tight">{agent.title}</h4>
-                     <p className="text-gray-400 text-xs leading-relaxed w-[85%]">{agent.desc}</p>
+                  <img loading="lazy" src={Icon} alt={agent.title} className="absolute z-4 inset-0 w-full h-full object-fill pointer-events-none" />
+                 <div className='w-[90%] flex justify-center items-end relative z-5'>
+                   <div className="flex items-center ml-[7rem] gap-3 mb-2">
                      
+                   </div>
+                   <div className="flex   flex-col justify-between">
+                     <h4 className=" font-bold text-md leading-tight text-red-600">{agent.title}</h4>
+                     <h5 className="text-sm text-white mb-2">Agent</h5>
+                     <div className="h-[2px] w-[10px] bg-red-600"></div>
+                     <p className="text-white text-xs leading-relaxed w-[85%]">{agent.desc}</p>
+                     
+                   </div>
+                   <div className="flex items-end justify-end">
+                    <div 
+  className="
+    w-[30px] h-[30px]
+    rounded-full
+    flex items-center justify-center
+    bg-[#120000]
+    border-[1px]  mt-[100%] border-[#C20000]
+    shadow-[inset_0_4px_68.2px_7px_rgba(121,0,0,0.51),0_0_41.8px_4px_rgba(255,0,0,0.25)]
+  "
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    className="w-[14px] h-[14px]"
+  >
+    <path
+      d="M8 5L16 12L8 19"
+      stroke="white"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+</div>
                    </div>
                  </div>
                  

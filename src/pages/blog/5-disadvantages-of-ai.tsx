@@ -27,11 +27,11 @@ export default function FiveDisadvantagesOfAI() {
       <meta property="og:description" content="Discover the 5 biggest disadvantages of AI, from job loss and privacy risks to bias and high costs. Learn how to use AI responsibly in 2026." />
       <meta property="og:url" content="https://callacy.com/us/blog/5-disadvantages-of-ai" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="What Are the 5 Disadvantages of AI?" />
       <meta name="twitter:description" content="Discover the 5 biggest disadvantages of AI, from job loss and privacy risks to bias and high costs. Learn how to use AI responsibly in 2026." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -60,7 +60,7 @@ export default function FiveDisadvantagesOfAI() {
                 </div>
 
                 <img
-                  src="/BlogPictures/5-disadvantages-of-ai.png"
+                  src="/BlogPictures/5-disadvantages-of-ai.webp"
                   alt="What Are the 5 Disadvantages of AI?"
                   title="What Are the 5 Disadvantages of AI?"
                   className="w-full rounded-2xl shadow-xl"
@@ -181,7 +181,7 @@ export default function FiveDisadvantagesOfAI() {
                 {/* Section 4 */}
                 <h2 id="pros-and-cons">What Are the 5 Pros and 5 Cons of AI?</h2>
                 <img
-                  src="/BlogPictures/5-disadvantages-of-ai-2.png"
+                  src="/BlogPictures/5-disadvantages-of-ai-2.webp"
                   alt="What Are the 5 Disadvantages of AI?"
                   title="What Are the 5 Disadvantages of AI?"
                   className="w-full rounded-2xl shadow-xl"

@@ -29,11 +29,11 @@ export default function USBestAIPhoneAnsweringService() {
       <meta property="og:description" content="Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents." />
       <meta property="og:url" content="https://callacy.com/us/blog/best-ai-phone-answering-service" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Best AI Phone Answering Service" />
       <meta name="twitter:description" content="Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
         <PublicHeader />
@@ -62,7 +62,7 @@ export default function USBestAIPhoneAnsweringService() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-phone-answering-service-us.png"
+                  src="/BlogPictures/best-ai-phone-answering-service-us.webp"
                   alt="Best AI Phone Answering Service"
                   title="Best AI Phone Answering Service"
                   className="w-full rounded-2xl shadow-xl"

@@ -32,11 +32,11 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
       <meta property="og:description" content="Discover how AI phone agents can handle thousands of simultaneous calls using cloud infrastructure, instance-based architecture, and auto-scaling systems." />
       <meta property="og:url" content="https://callacy.com/blog/how-ai-phone-agents-handle-multiple-calls" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="How AI Phone Agents Handle Multiple Calls at the Same Time | Callacy" />
       <meta name="twitter:description" content="Discover how AI phone agents can handle thousands of simultaneous calls using cloud infrastructure, instance-based architecture, and auto-scaling systems." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

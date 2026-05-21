@@ -62,11 +62,11 @@ export default function VoiceAICallManagementBlog() {
       <meta property="og:description" content="Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI" />
       <meta property="og:url" content="https://callacy.com/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="How Voice AI Improves Call Management for Receptionists Now" />
       <meta name="twitter:description" content="Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI" />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       
       <PublicHeader />
       

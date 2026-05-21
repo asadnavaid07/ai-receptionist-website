@@ -32,8 +32,8 @@ const articleSchema = {
   "datePublished": "2025-01-11",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
-  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.png" } },
-  "image": "https://callacy.com/logo.png"
+  "publisher": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com", "logo": { "@type": "ImageObject", "url": "https://callacy.com/logo.webp" } },
+  "image": "https://callacy.com/logo.webp"
 };
 
 export default function AppointmentSchedulingAI() {
@@ -46,11 +46,11 @@ export default function AppointmentSchedulingAI() {
       <meta property="og:description" content="Callers can schedule, reschedule, or cancel appointments just by talking to Callacy's AI. Instant confirmations and calendar sync — no more phone tag." />
       <meta property="og:url" content="https://callacy.com/blog/appointment-scheduling-ai" />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.png" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy" />
       <meta name="twitter:description" content="Book, reschedule, or cancel appointments by voice. Callacy's AI handles scheduling 24/7 with instant calendar sync." />
-      <meta name="twitter:image" content="https://callacy.com/logo.png" />
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
       <div className="min-h-screen bg-background text-foreground">

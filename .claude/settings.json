@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-Content \"c:\\\\Users\\\\qmafa\\\\dermalactivesafdev\\\\Callacy\\\\src\\\\pages\\\\blog\\\\agentic-ai-handling-calls-without-human-help.tsx\")",
+      "Bash(Select-Object -Last 20)",
+      "Bash(node -e \"require\\('./node_modules/vite/dist/node/index.js'\\)\")",
+      "Bash(findstr /n \"VoiceWorkflow\\\\|MissedCall\\\\|WhiteLabelAi\\\\|NewLanding\")",
+      "Bash(sort -k5 -rn)",
+      "Bash(npm list *)",
+      "Bash(npm install *)"
+    ]
+  }
+}

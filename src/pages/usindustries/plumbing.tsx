@@ -308,7 +308,7 @@ export default function PlumbingPage() {
                 className="relative rounded-2xl overflow-hidden"
               >
                 <img
-                  src="/USIndustriesFeatures/answer-calls-anytime.jpg"
+                  src="/USIndustriesFeatures/answer-calls-anytime.webp"
                   alt="Answer calls any time of day"
                   className="w-full h-72 object-cover rounded-2xl opacity-70"
                 />
@@ -379,7 +379,7 @@ export default function PlumbingPage() {
                 className="relative rounded-2xl overflow-hidden"
               >
                 <img
-                  src="/USIndustriesFeatures/automate-routine-calls.jpg"
+                  src="/USIndustriesFeatures/automate-routine-calls.webp"
                   alt="Automate routine phone calls"
                   className="w-full h-72 object-cover rounded-2xl opacity-70"
                 />
@@ -419,7 +419,7 @@ export default function PlumbingPage() {
                 className="relative rounded-2xl overflow-hidden"
               >
                 <img
-                  src="/USIndustriesFeatures/transcription-accuracy.jpg"
+                  src="/USIndustriesFeatures/transcription-accuracy.webp"
                   alt="Take messages with 99.8% transcription accuracy"
                   className="w-full h-72 object-cover rounded-2xl opacity-60"
                 />
