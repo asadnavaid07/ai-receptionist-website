@@ -542,13 +542,13 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
           </h1>
         ) : (
           <>
-            <h1 className="text-[2.2rem] sm:text-[50px] text-black leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-7xl font-bold md:leading-[52px] tracking-tight">
+            <h1 className="text-[2.2rem] sm:text-[50px] text-black leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-6xl font-bold md:leading-[52px] tracking-tight">
               World’s First{" "}
               <span className="]">
                 Intelligent
               </span>
             </h1>
-            <h2 className="text-[2.2rem] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-7xl xl:text-6xl font-bold md:leading-[52px] tracking-tight mt-2">
+            <h2 className="text-[2.2rem] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-6xl xl:text-6xl font-bold md:leading-[52px] tracking-tight mt-2">
               Phone AI That Thinks
               <br />
               Speaks & Acts
