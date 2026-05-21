@@ -12,6 +12,7 @@ const CareersPage               = lazy(() => import("@/pages/careers"));
 const ContactPage               = lazy(() => import("@/pages/contact"));
 const PrivacyPage               = lazy(() => import("@/pages/privacy"));
 const TermsPage                 = lazy(() => import("@/pages/terms"));
+const USTermsPage                 = lazy(() => import("@/pages/usterms"));
 const SecurityPage              = lazy(() => import("@/pages/security"));
 const GDPRPage                  = lazy(() => import("@/pages/gdpr"));
 const CookiesPage               = lazy(() => import("@/pages/cookies"));
@@ -99,6 +100,8 @@ const ussolutions=lazy(()=>import("@/pages/ussolutions"));
 const usauto =lazy(()=>import("@/pages/usindustries/Automotive"));
 const usspa=lazy(()=>import("@/pages/usindustries/salon"));
 const uselectrician=lazy(()=>import("@/pages/usindustries/electrician"));
+const USAIPhoneAnsweringPage=lazy(()=>import("@/pages/ussolutions/ai-phone-answering"));
+const UsAIOutboundPage=lazy(()=>import("@/pages/ussolutions/ai-outbound-calling"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -184,7 +187,8 @@ export default function App() {
               <Route path="/us/blog" component={usBlog} />
           {/* <Route path="/new-landing" component={NewLanding} /> */}
           <Route path="/solutions" component={SolutionPage} />
-        
+        <Route path="/us/solutions/ai-phone-answering" component={USAIPhoneAnsweringPage} />
+        <Route path="/us/solutions/ai-outbound-calling" component={UsAIOutboundPage} />
           <Route path="/us/solutions/:slug" component={ussolutions} />
 <Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
           <Route path="/industries" component={IndustriesPage} />
@@ -205,6 +209,7 @@ export default function App() {
                                             <Route path="/us/industries/locksmith" component={locksmith} />
           <Route path="/industry/:slug" component={ServicesType} />
             <Route path="/us/industry/:slug" component={ServicesType} />
+            <Route path='/us/terms' component={USTermsPage} />
           {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
           <Route path="/blog/callacy-vs-bland-ai" component={CallacyVsBlandAI} />
           <Route path="/blog/callacy-vs-vapi" component={CallacyVsVapi} />
