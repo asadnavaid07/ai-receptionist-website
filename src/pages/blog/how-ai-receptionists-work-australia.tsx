@@ -60,7 +60,12 @@ export default function HowAIReceptionistsWorkAustralia() {
                     How AI Receptionists Work in Australia
                   </h1>
                 </div>
-
+   <img 
+                  src="/BlogPictures/how-ai-receptionists-work-australia.png" 
+                  alt=" how-ai-receptionists-work-australia"
+                  title=" how-ai-receptionists-work-australia"
+                  className="w-full rounded-2xl shadow-xl"
+                />
                 {/* Introduction */}
                 <p>
                   A customer calls a dental clinic in Brisbane at 9:47 PM on a Wednesday. After two rings, a friendly voice answers and asks how it can help. The caller describes a chipped molar, and the AI checks the availability for morning appointments. It successfully books a 10:30 AM emergency slot, sends an SMS confirmation, and records the appointment directly into the practice management system. The entire interaction lasts 94 seconds, and the caller hangs up feeling satisfied.
@@ -294,6 +299,12 @@ export default function HowAIReceptionistsWorkAustralia() {
 
                 {/* Section 8 */}
                 <h2 id="best-platforms">Best AI Receptionist Platforms in Australia</h2>
+                   <img 
+                  src="/BlogPictures/how-ai-receptionists-work-australia-2.png" 
+                  alt="Best AI Receptionist Platforms in Australia"
+                  title="Best AI Receptionist Platforms in Australia"
+                  className="w-full rounded-2xl shadow-xl"
+                />
                 <p>
                   These platforms keep appearing in the 2026 Australian buyer comparisons.
                 </p>
