@@ -110,6 +110,7 @@ const usworkflow=lazy(()=>import("@/pages/ussolutions/ai-workflow-automation"));
 const uscrm =lazy(()=>import("@/pages/ussolutions/ai-crm-platform"));
 const uscallcenter=lazy(()=>import("@/pages/ussolutions/ai-call-center"));
 const uscallagent =lazy(()=>import("@/pages/ussolutions/ai-custom-agents"));
+const aublogbestaiforbusinessintegrationaustralia = lazy(()=>import("@/pages/blog/best-ai-for-business-integration-australia"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -203,7 +204,7 @@ export default function App() {
                 <Route path="/solutions/ai-customer-support" component={uscustomer} />
                 <Route path="/solutions/ai-workflow-automation" component={usworkflow} />
                  <Route path="/solutions/ai-call-center" component={uscallcenter} />
-                  <Route path="/solutions/ai-call-agent" component={uscallagent} />
+                  <Route path="/solutions/ai-custom-agents" component={uscallagent} />
  <Route path="/solutions/ai-crm-platform" component={uscrm} />
           <Route path="/solutions/:slug" component={ussolutions} />
 <Route path="/au/solutions/:slug" component={AIPhoneAnsweringPage} />
@@ -276,6 +277,7 @@ export default function App() {
           <Route path="/au/blog/best-ai-receptionist-services-in-melbourne" component={BestAIReceptionistServicesInMelbourne} />
           <Route path="/au/blog/top-ai-receptionist-sydney" component={TopAIReceptionistSydney} />
           <Route path="/au/blog/how-ai-receptionists-work-australia" component={HowAIReceptionistsWorkAustralia} />
+                    <Route path="au/blog/best-ai-for-business-integration-australia" component={aublogbestaiforbusinessintegrationaustralia} />
           <Route path="/blog/what-is-the-best-ai-answering-service" component={WhatIsTheBestAIAnsweringService} />
           <Route path="/blog/best-ai-phone-answering-service" component={USBestAIPhoneAnsweringService} />
           <Route path="/blog/best-ai-receptionist-small-business-in-2026" component={USBestAIReceptionistSmallBusiness} />
