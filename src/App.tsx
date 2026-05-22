@@ -111,6 +111,7 @@ const uscrm =lazy(()=>import("@/pages/ussolutions/ai-crm-platform"));
 const uscallcenter=lazy(()=>import("@/pages/ussolutions/ai-call-center"));
 const uscallagent =lazy(()=>import("@/pages/ussolutions/ai-custom-agents"));
 const aublogbestaiforbusinessintegrationaustralia = lazy(()=>import("@/pages/blog/best-ai-for-business-integration-australia"));
+const  aicommunication=lazy(()=>import("@/pages/ussolutions/ai-communication-platform"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -204,6 +205,7 @@ export default function App() {
                 <Route path="/solutions/ai-customer-support" component={uscustomer} />
                 <Route path="/solutions/ai-workflow-automation" component={usworkflow} />
                  <Route path="/solutions/ai-call-center" component={uscallcenter} />
+                 <Route path="/solutions/ai-communication-platform" component={aicommunication} />
                   <Route path="/solutions/ai-custom-agents" component={uscallagent} />
  <Route path="/solutions/ai-crm-platform" component={uscrm} />
           <Route path="/solutions/:slug" component={ussolutions} />
