@@ -164,7 +164,7 @@ export default function App() {
       <Suspense fallback={<PageLoader />}>
         <Switch>
           <Route path="/">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route>
-          <Route path="/us">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route>
+          {/* <Route path="/us">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route> */}
           <Route path="/uk">{() => <Landing countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/nz">{() => <Landing countryConfig={COUNTRY_CONFIGS.nz} />}</Route>

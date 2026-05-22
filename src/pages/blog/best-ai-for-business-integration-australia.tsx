@@ -419,7 +419,7 @@ export default function BestAIForBusinessIntegrationAustralia() {
               </article>
 
               {/* Table of Contents */}
-              <TableOfContents headings={headings} />
+              <TableOfContents  />
 
             </div>
           </div>
