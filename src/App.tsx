@@ -157,65 +157,66 @@ export default function App() {
       <GeoRedirect />
       <Suspense fallback={<PageLoader />}>
         <Switch>
-          <Route path="/">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
+          <Route path="/">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/us">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/uk">{() => <Landing countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/nz">{() => <Landing countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
           <Route path="/ca">{() => <Landing countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
-            <Route path="pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
-          <Route path="pricing/au">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
-            <Route path="/us/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
+            <Route path="pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
+          <Route path="au/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
+            <Route path="/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
               <Route path="pricing/uk">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
                 <Route path="pricing/nz">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
                   <Route path="pricing/ca">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
           {/* <Route path="/pricing" component={PricingPage} /> */}
             {/* <Route path="/ca">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route> */}
-          <Route path="/about" component={AboutPage} />
-           <Route path="/us/about" component={usaboutus} />
-            <Route path="/us/contact-us" component={uscontactus} />
+          <Route path="/au/about" component={AboutPage} />
+           <Route path="/about" component={usaboutus} />
+            <Route path="/contact-us" component={uscontactus} />
           <Route path="/careers" component={CareersPage} />
-          <Route path="/contact" component={ContactPage} />
-            <Route path="/us/privacy" component={usprivacy} />
-            <Route path="/us/security" component={ussecurity} />
-            <Route path="/us/gdpr" component={usgdpr} />
-            <Route path="/us/cookies" component={uscookies} />
-          <Route path="/terms" component={TermsPage} />
-          <Route path="/security" component={SecurityPage} />
-          <Route path="/gdpr" component={GDPRPage} />
-          <Route path="/cookies" component={CookiesPage} />
+          <Route path="/au/contact" component={ContactPage} />
+           <Route path="/au/privacy" component={PrivacyPage} />
+            <Route path="/privacy" component={usprivacy} />
+            <Route path="/au/security" component={ussecurity} />
+            <Route path="/gdpr" component={usgdpr} />
+            <Route path="/cookies" component={uscookies} />
+          <Route path="/au/terms" component={TermsPage} />
+          <Route path="/au/security" component={SecurityPage} />
+          <Route path="/au/gdpr" component={GDPRPage} />
+          <Route path="/au/cookies" component={CookiesPage} />
           <Route path="/docs" component={DocsPage} />
-          <Route path="/us/docs" component={DocsPage} />
-          <Route path="/blog" component={Blog} />
-              <Route path="/us/blog" component={usBlog} />
+          <Route path="/au/docs" component={DocsPage} />
+          <Route path="/au/blog" component={Blog} />
+              <Route path="/blog" component={usBlog} />
           {/* <Route path="/new-landing" component={NewLanding} /> */}
           <Route path="/solutions" component={SolutionPage} />
-        <Route path="/us/solutions/ai-phone-answering" component={USAIPhoneAnsweringPage} />
-        <Route path="/us/solutions/ai-outbound-calling" component={UsAIOutboundPage} />
-        <Route path="/us/solutions/ai-appointment-booking" component={UsAIAppointmentBookingPage} />
-                <Route path="/us/solutions/ai-lead-qualification" component={uslead} />
-                <Route path="/us/solutions/ai-customer-support" component={uscustomer} />
-          <Route path="/us/solutions/:slug" component={ussolutions} />
-<Route path="/solutions/:slug" component={AIPhoneAnsweringPage} />
+        <Route path="/solutions/ai-phone-answering" component={USAIPhoneAnsweringPage} />
+        <Route path="/solutions/ai-outbound-calling" component={UsAIOutboundPage} />
+        <Route path="/solutions/ai-appointment-booking" component={UsAIAppointmentBookingPage} />
+                <Route path="/solutions/ai-lead-qualification" component={uslead} />
+                <Route path="/solutions/ai-customer-support" component={uscustomer} />
+          <Route path="/solutions/:slug" component={ussolutions} />
+<Route path="/au/solutions/:slug" component={AIPhoneAnsweringPage} />
+          <Route path="/au/industries" component={IndustriesPage} />
+
           <Route path="/industries" component={IndustriesPage} />
+          <Route path="/au/industries/healthcare" component={HealthcareIndustryPage} />
+            <Route path="/industries/healthcare" component={ushealthcare} />
+             <Route path="/industries/education" component={usEducation} />
+              <Route path="/industries/plumbing" component={usplumbing} />
+                <Route path="/industries/real-estate" component={usrealestate} />
+                 <Route path="/industries/hvac" component={usHavc } />
+                      <Route path="/industries/law-firm" component={uslaw} />
+                      <Route path="/industries/resturant" component={resturant} />
+                      <Route path="/industries/automotive" component={usauto} />
+                      <Route path="/industries/salon-and-spa" component={usspa} />
+                          <Route path="/industries/electrician" component={uselectrician} />
 
-          <Route path="/industries/us" component={IndustriesPage} />
-          <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
-            <Route path="/us/industries/healthcare" component={ushealthcare} />
-             <Route path="/us/industries/education" component={usEducation} />
-              <Route path="/us/industries/plumbing" component={usplumbing} />
-                <Route path="/us/industries/real-estate" component={usrealestate} />
-                 <Route path="/us/industries/hvac" component={usHavc } />
-                      <Route path="/us/industries/law-firm" component={uslaw} />
-                      <Route path="/us/industries/resturant" component={resturant} />
-                      <Route path="/us/industries/automotive" component={usauto} />
-                      <Route path="/us/industries/salon-and-spa" component={usspa} />
-                          <Route path="/us/industries/electrician" component={uselectrician} />
-
-                                            <Route path="/us/industries/locksmith" component={locksmith} />
-          <Route path="/industry/:slug" component={ServicesType} />
-            <Route path="/us/industry/:slug" component={ServicesType} />
-            <Route path='/us/terms' component={USTermsPage} />
+                                            <Route path="/industries/locksmith" component={locksmith} />
+          <Route path="/au/industry/:slug" component={ServicesType} />
+            <Route path="/industry/:slug" component={ServicesType} />
+            <Route path='/terms' component={USTermsPage} />
           {/* <Route path="/blog/callacy-vs-retell-ai" component={CallacyVsRetellAI} />
           <Route path="/blog/callacy-vs-bland-ai" component={CallacyVsBlandAI} />
           <Route path="/blog/callacy-vs-vapi" component={CallacyVsVapi} />
@@ -232,49 +233,49 @@ export default function App() {
           <Route path="/blog/appointment-scheduling-ai" component={AppointmentSchedulingAI} />
           <Route path="/blog/live-human-call-jump-in" component={LiveHumanCallJumpIn} /> */}
           {/* <Route path="/blog/smart-voicemail-fallback" component={SmartVoicemailFallback} /> */}
-          <Route path="/blog/the-anatomy-of-an-ai-phone-agent" component={TheAnatomyOfAIPhoneAgent} />
-          <Route path="/blog/how-ai-phone-agents-handle-multiple-calls" component={HowAIPhoneAgentsHandleMultipleCalls} />
+           <Route path="/au/blog/the-anatomy-of-an-ai-phone-agent" component={TheAnatomyOfAIPhoneAgent} />
+          <Route path="/au/blog/how-ai-phone-agents-handle-multiple-calls" component={HowAIPhoneAgentsHandleMultipleCalls} />
           {/* <Route path="/blog/ai-receptionist" component={AIReceptionist} /> */}
-          <Route path="/blog/stop-outbound-calls-spam-ai-phone-agents" component={StopOutboundCallsSpam} />
-          <Route path="/blog/agentic-ai-handling-calls-without-human-help" component={AgenticAIHandlingCalls} />
-          <Route path="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" component={AIPhoneAgentsUltimateGuide} />
-          <Route path="/blog/ai-receptionists-vs-human-employees-business-growth" component={AIReceptionistsVsHumanEmployees} />
-          <Route path="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" component={HealthcareLegalRealEstateAutomateAppointments} />
-          <Route path="/blog/types-of-ai-agents-and-how-to-choose" component={TypesOfAIAgentsAndHowToChoose} />
-          <Route path="/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" component={HowVoiceAIPowersSmarterCallManagementForReceptionists} />
-          <Route path="/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" component={FiftyKCustomBuildOr97WhiteLabel} />
-          <Route path="/blog/ai-agents-in-modern-customer-support" component={AIAgentsInModernCustomerSupport} />
-          <Route path="/blog/ai-call-monitoring-quality-call-automation-platforms" component={AICallMonitoringQualityCallAutomationPlatforms} />
-          <Route path="/blog/callacy-ai-intelligent-phone-workflows" component={CallacyAIIntelligentPhoneWorkflows} />
-          <Route path="/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" component={TheUltimateWhiteLabelVoiceAIChecklist} />
-          <Route path="/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" component={HowToSellAIVoiceAgents} />
-          <Route path="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" component={AnsweringServiceCostVsAIPhoneAgents} />
-          <Route path="/blog/traditional-systems-vs-callacy-ai-solutions" component={TraditionalSystemsVsCallacyAI} />
-          <Route path="/blog/how-to-build-ai-receptionists" component={HowToBuildAIReceptionists} />
-          <Route path="/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" component={HowAIReceptionistsHelpHospitals} />
-          <Route path="/blog/how-to-learn-ai-workflow-automation" component={HowtoLearnAIWorkflowAutomation}/>
-          <Route path="/blog/best-ai-receptionist-for-small-business" component={BestAIReceptionistForSmallBusiness} />
-          <Route path="/blog/best-ai-phone-answering-service" component={BestAIPhoneAnsweringService} />
-          <Route path="/blog/what-is-an-ai-voice-agent" component={WhatIsAnAIVoiceAgent} />
-          <Route path="/us/blog/best-ai-phone-call-agent-with-background-noise" component={BestAIPhoneCallAgentWithBackgroundNoise} />
-          <Route path="/blog/what-is-ai-powered-scheduling-software" component={WhatIsAIPoweredSchedulingSoftware} />
-          <Route path="/us/blog/5-disadvantages-of-ai" component={FiveDisadvantagesOfAI} />
-          <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
-          <Route path="/blog/ai-call-automation-in-australia" component={AICallAutomationInAustralia} />
-          <Route path="/us/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
-          <Route path="/blog/best-ai-phone-agent-services-for-small-businesses" component={BestAIPhoneAgentServicesForSmallBusinesses} />
-          <Route path="/blog/best-ai-receptionist-services-in-melbourne" component={BestAIReceptionistServicesInMelbourne} />
-          <Route path="/blog/top-ai-receptionist-sydney" component={TopAIReceptionistSydney} />
-          <Route path="/us/blog/what-is-the-best-ai-answering-service" component={WhatIsTheBestAIAnsweringService} />
-          <Route path="/us/blog/best-ai-phone-answering-service" component={USBestAIPhoneAnsweringService} />
-          <Route path="/us/blog/best-ai-receptionist-small-business-in-2026" component={USBestAIReceptionistSmallBusiness} />
-          <Route path="/us/blog/how-to-build-ai-voice-agent" component={USHowToBuildAIVoiceAgent} />
-          <Route path="/us/blog/what-are-the-best-ai-voice-agents" component={USWhatAreTheBestAIVoiceAgents} />
-          <Route path="/us/industries/electrician" component={usElectrician} />
+          <Route path="/au/blog/stop-outbound-calls-spam-ai-phone-agents" component={StopOutboundCallsSpam} />
+          <Route path="/au/blog/agentic-ai-handling-calls-without-human-help" component={AgenticAIHandlingCalls} />
+          <Route path="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" component={AIPhoneAgentsUltimateGuide} />
+          <Route path="/au/blog/ai-receptionists-vs-human-employees-business-growth" component={AIReceptionistsVsHumanEmployees} />
+          <Route path="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" component={HealthcareLegalRealEstateAutomateAppointments} />
+          <Route path="/au/blog/types-of-ai-agents-and-how-to-choose" component={TypesOfAIAgentsAndHowToChoose} />
+          <Route path="/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" component={HowVoiceAIPowersSmarterCallManagementForReceptionists} />
+          <Route path="/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" component={FiftyKCustomBuildOr97WhiteLabel} />
+          <Route path="/au/blog/ai-agents-in-modern-customer-support" component={AIAgentsInModernCustomerSupport} />
+          <Route path="/au/blog/ai-call-monitoring-quality-call-automation-platforms" component={AICallMonitoringQualityCallAutomationPlatforms} />
+          <Route path="/au/blog/callacy-ai-intelligent-phone-workflows" component={CallacyAIIntelligentPhoneWorkflows} />
+          <Route path="/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" component={TheUltimateWhiteLabelVoiceAIChecklist} />
+          <Route path="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" component={HowToSellAIVoiceAgents} />
+          <Route path="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" component={AnsweringServiceCostVsAIPhoneAgents} />
+          <Route path="/au/blog/traditional-systems-vs-callacy-ai-solutions" component={TraditionalSystemsVsCallacyAI} />
+          <Route path="/au/blog/how-to-build-ai-receptionists" component={HowToBuildAIReceptionists} />
+          <Route path="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" component={HowAIReceptionistsHelpHospitals} />
+          <Route path="/au/blog/how-to-learn-ai-workflow-automation" component={HowtoLearnAIWorkflowAutomation}/>
+          <Route path="/au/blog/best-ai-receptionist-for-small-business" component={BestAIReceptionistForSmallBusiness} />
+          <Route path="/au/blog/best-ai-phone-answering-service" component={BestAIPhoneAnsweringService} />
+          <Route path="/au/blog/what-is-an-ai-voice-agent" component={WhatIsAnAIVoiceAgent} />
+          <Route path="/blog/best-ai-phone-call-agent-with-background-noise" component={BestAIPhoneCallAgentWithBackgroundNoise} />
+          <Route path="/au/blog/what-is-ai-powered-scheduling-software" component={WhatIsAIPoweredSchedulingSoftware} />
+          <Route path="/blog/5-disadvantages-of-ai" component={FiveDisadvantagesOfAI} />
+          <Route path="/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
+          <Route path="/au/blog/ai-call-automation-in-australia" component={AICallAutomationInAustralia} />
+          <Route path="/blog/top-rated-ai-outbound-calling-software-for-business" component={TopRatedAIOutboundCallingSoftware} />
+          <Route path="/au/blog/best-ai-phone-agent-services-for-small-businesses" component={BestAIPhoneAgentServicesForSmallBusinesses} />
+          <Route path="/au/blog/best-ai-receptionist-services-in-melbourne" component={BestAIReceptionistServicesInMelbourne} />
+          <Route path="/au/blog/top-ai-receptionist-sydney" component={TopAIReceptionistSydney} />
+          <Route path="/blog/what-is-the-best-ai-answering-service" component={WhatIsTheBestAIAnsweringService} />
+          <Route path="/blog/best-ai-phone-answering-service" component={USBestAIPhoneAnsweringService} />
+          <Route path="/blog/best-ai-receptionist-small-business-in-2026" component={USBestAIReceptionistSmallBusiness} />
+          <Route path="/blog/how-to-build-ai-voice-agent" component={USHowToBuildAIVoiceAgent} />
+          <Route path="/blog/what-are-the-best-ai-voice-agents" component={USWhatAreTheBestAIVoiceAgents} />
+          <Route path="/industries/electrician" component={usElectrician} />
            {/* Industries */}
-           <Route path="/industries/healthcare" component={HealthcareIndustryPage} />
-          <Route path="/industries/real-estate" component={RealEsate} />
-           <Route path="/industries/automotive" component={Automotive} />
+           <Route path="/au/industries/healthcare" component={HealthcareIndustryPage} />
+          <Route path="/au/industries/real-estate" component={RealEsate} />
+           <Route path="/au/industries/automotive" component={Automotive} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
