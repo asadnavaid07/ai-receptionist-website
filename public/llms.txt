@@ -377,10 +377,10 @@ Callacy AI is positioned against other AI calling platforms. Key differentiators
 - **Flexible pricing** — Pay As You Go available for low-volume businesses, scales to enterprise
 
 Published comparisons:
-- [Callacy vs Retell AI](https://callacy.com/blog/callacy-vs-retell-ai)
-- [Callacy vs Bland AI](https://callacy.com/blog/callacy-vs-bland-ai)
-- [Callacy vs VAPI](https://callacy.com/blog/callacy-vs-vapi)
-- [Callacy vs Synthflow](https://callacy.com/blog/callacy-vs-synthflow)
+- [Callacy vs Retell AI](https://callacy.com/au/blog/callacy-vs-retell-ai)
+- [Callacy vs Bland AI](https://callacy.com/au/blog/callacy-vs-bland-ai)
+- [Callacy vs VAPI](https://callacy.com/au/blog/callacy-vs-vapi)
+- [Callacy vs Synthflow](https://callacy.com/au/blog/callacy-vs-synthflow)
 
 ---
 
@@ -389,7 +389,7 @@ Published comparisons:
 - [Home](https://callacy.com/) — Main landing page with live interactive demo
 - [Pricing](https://callacy.com/pricing) — Full pricing in USD, AUD, GBP, NZD, CAD
 - [Docs](https://callacy.com/docs) — Complete API reference and platform documentation
-- [Blog](https://callacy.com/blog) — Industry guides, comparisons, and how-to content
+- [Blog](https://callacy.com/au/blog) — Industry guides, comparisons, and how-to content
 - [Voice Workflow Automation](https://callacy.com/voice-workflow-automation) — Feature deep-dive
 - [Missed Call Automation](https://callacy.com/missed-call-automation) — Feature deep-dive
 - [White-Label AI Calling](https://callacy.com/white-label-ai-calling) — Agency programme details

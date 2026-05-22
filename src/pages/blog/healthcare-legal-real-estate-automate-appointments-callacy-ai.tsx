@@ -32,7 +32,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI",
   "description": "Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI. Learn about AI phone agent platforms, voice workflow automation, and real-world applications.",
-  "url": "https://callacy.com/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai",
+  "url": "https://callacy.com/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai",
   "datePublished": "2025-05-04",
   "dateModified": "2025-05-04",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -45,10 +45,10 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
     <>
       <title>How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI</title>
       <meta name="description" content="Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI. Learn about AI phone agent platforms, voice workflow automation, and real-world applications." />
-      <link rel="canonical" href="https://callacy.com/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" />
+      <link rel="canonical" href="https://callacy.com/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" />
       <meta property="og:title" content="How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI" />
       <meta property="og:description" content="Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI." />
-      <meta property="og:url" content="https://callacy.com/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" />
+      <meta property="og:url" content="https://callacy.com/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -127,7 +127,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               
               <p>Before understanding the technology, it's important to understand the problem.</p>
               
-              <p>Across healthcare clinics, law firms, and real estate agencies, <Link href="/blog/appointment-scheduling-ai" className="text-primary hover:underline font-medium">appointment scheduling </Link>often suffers from:</p>
+              <p>Across healthcare clinics, law firms, and real estate agencies, <Link href="/au/blog/appointment-scheduling-ai" className="text-primary hover:underline font-medium">appointment scheduling </Link>often suffers from:</p>
               
               <ul>
                 <li>Missed calls during peak hours</li>
@@ -164,9 +164,9 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
                 <li>Follow up on missed calls automatically</li>
               </ul>
               
-              <p>It functions as an <strong>AI phone agent platform</strong> that can <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle thousands of calls simultaneously</Link> without performance drop.</p>
+              <p>It functions as an <strong>AI phone agent platform</strong> that can <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle thousands of calls simultaneously</Link> without performance drop.</p>
               
-              <p>This is especially useful for industries with high call volumes like healthcare clinics, law offices, and <strong>real estate businesses</strong>. For a deeper look at the full scope of what these systems can do, explore the <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents ultimate guide for scaling business calls</Link>.</p>
+              <p>This is especially useful for industries with high call volumes like healthcare clinics, law offices, and <strong>real estate businesses</strong>. For a deeper look at the full scope of what these systems can do, explore the <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents ultimate guide for scaling business calls</Link>.</p>
               
               <h2>How AI receptionist Handle Real-World Appointment Scheduling</h2>
                 <img 
@@ -237,7 +237,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               
               <h3>Real-World Example</h3>
               
-              <p>A dental clinic receiving 200+ calls per day often struggles with front desk overload. This is also a key area explored in the comparison between <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees</Link> and how businesses achieve growth. With AI call handling:</p>
+              <p>A dental clinic receiving 200+ calls per day often struggles with front desk overload. This is also a key area explored in the comparison between <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees</Link> and how businesses achieve growth. With AI call handling:</p>
               
               <ul>
                 <li>80% of routine booking calls are automated</li>
@@ -373,11 +373,11 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
                 <li>Re-engagement campaigns</li>
               </ul>
               
-              <p>Instead of staff manually calling each client, AI handles large-scale outreach efficiently. The role of <Link href="/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">AI agents in modern customer support</Link> extends this same logic to every stage of the client relationship.</p>
+              <p>Instead of staff manually calling each client, AI handles large-scale outreach efficiently. The role of <Link href="/au/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">AI agents in modern customer support</Link> extends this same logic to every stage of the client relationship.</p>
               
               <h2>Voice-Workflow-Automation – The Backbone of Modern Communication</h2>
               
-              <p>Voice-workflow-automation is what connects everything together. Platforms with <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> make this process seamless across every stage of a client interaction.</p>
+              <p>Voice-workflow-automation is what connects everything together. Platforms with <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> make this process seamless across every stage of a client interaction.</p>
               
               <p>It allows businesses to design call flows like:</p>
               
@@ -496,7 +496,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               
               <p>They don't fully replace humans but handle repetitive tasks, allowing staff to focus on higher-value interactions.</p>
               
-              <h3>3. Is AI <Link href="/blog/appointment-scheduling-ai" className="text-primary hover:underline font-medium">appointment scheduling </Link>reliable for healthcare and legal industries?</h3>
+              <h3>3. Is AI <Link href="/au/blog/appointment-scheduling-ai" className="text-primary hover:underline font-medium">appointment scheduling </Link>reliable for healthcare and legal industries?</h3>
               
               <p>Yes, it is widely used to reduce missed appointments and improve response times, especially in high-demand environments.</p>
               

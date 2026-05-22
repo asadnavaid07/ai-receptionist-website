@@ -23,10 +23,10 @@ export default function BestAIReceptionistServicesInMelbourne() {
     <>
       <title>Best AI Receptionist Services in Melbourne | Callacy</title>
       <meta name="description" content="Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business." />
-      <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-services-in-melbourne" />
+      <link rel="canonical" href="https://callacy.com/au/blog/best-ai-receptionist-services-in-melbourne" />
       <meta property="og:title" content="Best AI Receptionist Services in Melbourne" />
       <meta property="og:description" content="Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business." />
-      <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-services-in-melbourne" />
+      <meta property="og:url" content="https://callacy.com/au/blog/best-ai-receptionist-services-in-melbourne" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -86,7 +86,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
 
                 <h3>Rising Customer Expectations</h3>
                 <p>
-                  Australians don't ring twice. If your phone goes to voicemail at 6 pm, you've lost the job. Customers now expect immediate answers, instant quotes, and same-day bookings, particularly after dealing with hospitality and rideshare apps that respond in seconds. An <Link href="/blog/what-is-an-ai-voice-agent" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI receptionist in Australia</Link> that customers actually enjoy talking to closes that expectation gap without forcing you to hire a night shift.
+                  Australians don't ring twice. If your phone goes to voicemail at 6 pm, you've lost the job. Customers now expect immediate answers, instant quotes, and same-day bookings, particularly after dealing with hospitality and rideshare apps that respond in seconds. An <Link href="/au/blog/what-is-an-ai-voice-agent" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI receptionist in Australia</Link> that customers actually enjoy talking to closes that expectation gap without forcing you to hire a night shift.
                 </p>
 
                 <h3>Staff Shortages and Rising Labor Costs</h3>
@@ -127,7 +127,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   <li>Summarising every call into a written transcript that lands in your inbox or Slack</li>
                 </ul>
                 <p>
-                  To understand the full technical picture of <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-emerald-600 dark:text-emerald-400 hover:underline">how AI phone agents work under the hood</Link>, the components working together in real time are what separate modern platforms from legacy IVR systems.
+                  To understand the full technical picture of <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-emerald-600 dark:text-emerald-400 hover:underline">how AI phone agents work under the hood</Link>, the components working together in real time are what separate modern platforms from legacy IVR systems.
                 </p>
 
                 <h3>Can AI Genuinely Be a Receptionist?</h3>
@@ -161,7 +161,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   Melbourne has become one of the most active markets in the country for AI answering service Melbourne deployments, partly because the city has such a deep mix of professional services, healthcare, and trades — all of which lose serious money to missed calls. A 2025 Salesforce survey found 88% of Australian SMBs using AI tools report stronger revenue growth, and inbound call capture is almost always part of that picture.
                 </p>
                 <p>
-                  For a broader view of how <Link href="/blog/ai-call-automation-in-australia" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI call automation is transforming Australian businesses</Link> beyond just Melbourne, the trend is consistent across Sydney, Brisbane, Perth, and Adelaide.
+                  For a broader view of how <Link href="/au/blog/ai-call-automation-in-australia" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI call automation is transforming Australian businesses</Link> beyond just Melbourne, the trend is consistent across Sydney, Brisbane, Perth, and Adelaide.
                 </p>
 
                 <h3>Industries Driving the Demand</h3>
@@ -169,7 +169,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   Healthcare clinics use AI for after-hours appointment booking, SMS reminders, and triage. Real estate agencies use it to qualify buyer inquiries on Saturday open homes and capture rental applications overnight. Tradies and home services run it as a digital secretary so they can stay on the tools without missing a job. Legal and accounting firms use it to screen new client inquiries and route conflict-checked matters. Hospitality venues use it to confirm bookings, manage waitlists, and answer the same dozen FAQs about parking, dress code, and dietary options.
                 </p>
                 <p>
-                  For deeper context on how AI receptionists are reshaping specific industries, see our breakdown of <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-emerald-600 dark:text-emerald-400 hover:underline">healthcare, legal, and real estate appointment automation</Link>.
+                  For deeper context on how AI receptionists are reshaping specific industries, see our breakdown of <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-emerald-600 dark:text-emerald-400 hover:underline">healthcare, legal, and real estate appointment automation</Link>.
                 </p>
 
                 <h3>Why Australian SMEs Are Choosing AI</h3>
@@ -223,7 +223,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   A handful of Australian-built platforms have emerged that train specifically on local accents and integrate with tools Australian businesses actually use. Names like Johnni AI, TransferToAI, Valory AI, and Aussie Business AI keep appearing in tradie and clinic case studies. Local providers often win on accent handling, ServiceM8 and Simpro integration, and the ability to ring a Melbourne support number when something goes wrong.
                 </p>
                 <p>
-                  For a broader comparison of how these platforms stack up on cost, see our <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-emerald-600 dark:text-emerald-400 hover:underline">answering service cost vs AI phone agents comparison</Link>.
+                  For a broader comparison of how these platforms stack up on cost, see our <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-emerald-600 dark:text-emerald-400 hover:underline">answering service cost vs AI phone agents comparison</Link>.
                 </p>
 
                 {/* Section 5 */}
@@ -234,7 +234,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
 
                 <h3>Best for Small Businesses</h3>
                 <p>
-                  For a one-to-five-person Melbourne business, you want something that costs under $200 per month, can be set up in an afternoon, and doesn't require an IT person. Local Australian providers with self-serve dashboards usually win this bracket. For more on what to look for, see our guide to the <Link href="/blog/best-ai-receptionist-for-small-business" className="text-emerald-600 dark:text-emerald-400 hover:underline">best AI receptionist for small business</Link>.
+                  For a one-to-five-person Melbourne business, you want something that costs under $200 per month, can be set up in an afternoon, and doesn't require an IT person. Local Australian providers with self-serve dashboards usually win this bracket. For more on what to look for, see our guide to the <Link href="/au/blog/best-ai-receptionist-for-small-business" className="text-emerald-600 dark:text-emerald-400 hover:underline">best AI receptionist for small business</Link>.
                 </p>
 
                 <h3>Best for Healthcare Clinics</h3>
@@ -254,7 +254,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
 
                 <h3>Best for Outbound and Lead Qualification</h3>
                 <p>
-                  If your team is drowning in inbound web leads that never get called back quickly enough, consider platforms built for outbound conversations rather than pure receptionist duties. The technology overlaps, but the configuration is different. See our article on <Link href="/blog/best-ai-phone-answering-service" className="text-emerald-600 dark:text-emerald-400 hover:underline">the best AI phone answering service options</Link> to compare outbound-capable platforms.
+                  If your team is drowning in inbound web leads that never get called back quickly enough, consider platforms built for outbound conversations rather than pure receptionist duties. The technology overlaps, but the configuration is different. See our article on <Link href="/au/blog/best-ai-phone-answering-service" className="text-emerald-600 dark:text-emerald-400 hover:underline">the best AI phone answering service options</Link> to compare outbound-capable platforms.
                 </p>
 
                 {/* Section 6 */}
@@ -278,7 +278,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   Entry-level self-serve plans run roughly $99–$200 AUD per month and suit sole traders and micro-businesses. Mid-market plans for established SMEs typically range from $250 to $600 per month, with proper integrations and 500–1,500 included minutes. Enterprise and fully managed services start around $800 and stretch to $1,500 plus per month, often with bespoke setup fees in the $1,000–$3,000 range.
                 </p>
                 <p>
-                  To put that in perspective, even the most expensive option on this list costs less than 7% of a full-time Melbourne receptionist's annual package. For a detailed cost-versus-value breakdown, see our analysis of <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI receptionists vs human employees for business growth</Link>.
+                  To put that in perspective, even the most expensive option on this list costs less than 7% of a full-time Melbourne receptionist's annual package. For a detailed cost-versus-value breakdown, see our analysis of <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI receptionists vs human employees for business growth</Link>.
                 </p>
 
                 <h3>White-Label and Agency Pricing</h3>
@@ -307,7 +307,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   <li><strong>Multilingual support</strong>, especially Mandarin, Cantonese, Vietnamese, and Arabic, for Melbourne businesses in suburbs where these languages are part of daily commerce.</li>
                 </ul>
                 <p>
-                  For a deeper look at how intelligent phone workflows tie these features together, see our article on <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-emerald-600 dark:text-emerald-400 hover:underline">Callacy's intelligent phone workflows</Link>.
+                  For a deeper look at how intelligent phone workflows tie these features together, see our article on <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-emerald-600 dark:text-emerald-400 hover:underline">Callacy's intelligent phone workflows</Link>.
                 </p>
 
                 {/* Section 8 */}
@@ -384,7 +384,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
 
                 <h3>Complex Multi-Step Requests</h3>
                 <p>
-                  AI gets confused when a caller jumps between three issues in a single call. Build clean escalation paths so the AI politely transfers anything off-script rather than pretending it understood. For a look at how <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-emerald-600 dark:text-emerald-400 hover:underline">agentic AI handles complex multi-step calls</Link>, the technology is advancing quickly on this front.
+                  AI gets confused when a caller jumps between three issues in a single call. Build clean escalation paths so the AI politely transfers anything off-script rather than pretending it understood. For a look at how <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-emerald-600 dark:text-emerald-400 hover:underline">agentic AI handles complex multi-step calls</Link>, the technology is advancing quickly on this front.
                 </p>
 
                 <h3>Customer Trust and Disclosure</h3>
@@ -410,7 +410,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
 
                 <h3>Start Narrow</h3>
                 <p>
-                  Don't try to automate every call type in week one. Pick the three or four most common reasons people ring, nail those, then expand. For a framework on learning and applying AI workflow automation, see our guide on <Link href="/blog/how-to-learn-ai-workflow-automation" className="text-emerald-600 dark:text-emerald-400 hover:underline">how to learn AI workflow automation</Link>.
+                  Don't try to automate every call type in week one. Pick the three or four most common reasons people ring, nail those, then expand. For a framework on learning and applying AI workflow automation, see our guide on <Link href="/au/blog/how-to-learn-ai-workflow-automation" className="text-emerald-600 dark:text-emerald-400 hover:underline">how to learn AI workflow automation</Link>.
                 </p>
 
                 <h3>Use a Human Safety Net</h3>
@@ -425,7 +425,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
 
                 <h3>Monitor Weekly for the First Three Months</h3>
                 <p>
-                  Listen to a random sample of calls, read the transcripts, and update the prompts. Treat it like onboarding a new staff member. Our guide to <Link href="/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI call monitoring and quality automation platforms</Link> covers what to look for when reviewing call performance.
+                  Listen to a random sample of calls, read the transcripts, and update the prompts. Treat it like onboarding a new staff member. Our guide to <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI call monitoring and quality automation platforms</Link> covers what to look for when reviewing call performance.
                 </p>
 
                 <h3>Ask Customers</h3>
@@ -442,7 +442,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   For Melbourne businesses, the practical implication is simple. The bar for customer responsiveness is rising, and the cost of meeting it is falling. The businesses that adopt thoughtfully over the next 12 months will set a service standard that becomes hard for slower competitors to match.
                 </p>
                 <p>
-                  To understand where AI phone agents are heading at scale, see our deep dive on <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-emerald-600 dark:text-emerald-400 hover:underline">scaling business calls with AI phone agents</Link> and how <Link href="/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" className="text-emerald-600 dark:text-emerald-400 hover:underline">voice AI is powering smarter call management for receptionists</Link>.
+                  To understand where AI phone agents are heading at scale, see our deep dive on <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-emerald-600 dark:text-emerald-400 hover:underline">scaling business calls with AI phone agents</Link> and how <Link href="/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" className="text-emerald-600 dark:text-emerald-400 hover:underline">voice AI is powering smarter call management for receptionists</Link>.
                 </p>
 
                 {/* Section 12 */}
@@ -457,7 +457,7 @@ export default function BestAIReceptionistServicesInMelbourne() {
                   For Melbourne operators willing to take the leap thoughtfully, the ROI tends to show up inside the first 90 days — in the form of leads that would otherwise have gone to voicemail and competitors. In a city this competitive, that's not a small thing.
                 </p>
                 <p>
-                  For more context on how AI is reshaping front-desk operations across Australian industries, see our articles on <Link href="/blog/ai-agents-in-modern-customer-support" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI agents in modern customer support</Link> and <Link href="/blog/how-to-build-ai-receptionists" className="text-emerald-600 dark:text-emerald-400 hover:underline">how to build AI receptionists</Link> for your specific business context.
+                  For more context on how AI is reshaping front-desk operations across Australian industries, see our articles on <Link href="/au/blog/ai-agents-in-modern-customer-support" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI agents in modern customer support</Link> and <Link href="/au/blog/how-to-build-ai-receptionists" className="text-emerald-600 dark:text-emerald-400 hover:underline">how to build AI receptionists</Link> for your specific business context.
                 </p>
 
                 {/* CTA */}

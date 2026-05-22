@@ -28,7 +28,7 @@ import PublicFooter from "@/components/layout/public-footer";
 
 const blogPosts = [
   {
-    slug: "/blog/top-ai-receptionist-sydney",
+    slug: "/au/blog/top-ai-receptionist-sydney",
     title: "Top AI Receptionist in Sydney",
     excerpt: "Compare the top AI receptionists in Sydney for 2026. Discover the best AI voice agents, features, pricing, and solutions for Australian businesses.",
     icon: Phone,
@@ -37,7 +37,7 @@ const blogPosts = [
     readTime: "20 min",
   },
   {
-    slug: "/blog/best-ai-receptionist-services-in-melbourne",
+    slug: "/au/blog/best-ai-receptionist-services-in-melbourne",
     title: "Best AI Receptionist Services in Melbourne",
     excerpt: "Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business.",
     icon: Phone,
@@ -46,7 +46,7 @@ const blogPosts = [
     readTime: "20 min",
   },
   {
-    slug: "/blog/stop-outbound-calls-spam-ai-phone-agents",
+    slug: "/au/blog/stop-outbound-calls-spam-ai-phone-agents",
     title: "How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents",
     excerpt: "Learn how to prevent outbound calls from being labeled as spam using AI phone agents. Discover proven strategies for voice workflow automation and compliant calling systems.",
     icon: Shield,
@@ -57,7 +57,7 @@ const blogPosts = [
 
   },
   {
-  slug: "/blog/the-anatomy-of-an-ai-phone-agent",
+  slug: "/au/blog/the-anatomy-of-an-ai-phone-agent",
   title:"The Anatomy of an AI Phone Agent: A Complete Overview",
   excerpt: "Discover how AI phone agents work, from voice recognition to natural language processing.",
   icon: Mic,
@@ -66,7 +66,7 @@ const blogPosts = [
   readTime: "8 min"
   },
   {
-    slug: "/blog/how-ai-phone-agents-handle-multiple-calls",
+    slug: "/au/blog/how-ai-phone-agents-handle-multiple-calls",
     title: "How AI Phone Agents Handle Multiple Calls at the Same Time",
     excerpt: "Discover the technology behind AI phone agents that can handle thousands of simultaneous conversations using cloud infrastructure and auto-scaling.",
     icon: Users,
@@ -76,7 +76,7 @@ const blogPosts = [
   },
 
   {
-    slug: "/blog/agentic-ai-handling-calls-without-human-help",
+    slug: "/au/blog/agentic-ai-handling-calls-without-human-help",
     title: "Agentic AI Is Here and It Is Handling Calls Without Human Help",
     excerpt: "Discover how agentic AI is revolutionizing call handling in 2026. Learn about autonomous AI phone agents that can reason through complex problems and execute multi-step workflows without human intervention.",
     icon: Headphones,
@@ -85,7 +85,7 @@ const blogPosts = [
     readTime: "12 min"
   },
   {
-    slug: "/blog/ai-phone-agents-ultimate-guide-scaling-business-calls",
+    slug: "/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls",
     title: "AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel",
     excerpt: "Discover how AI phone agents help businesses scale communication without sacrificing the human touch. Learn about inbound/outbound campaigns, voice workflow automation, and implementation strategies.",
     icon: Headphones,
@@ -94,7 +94,7 @@ const blogPosts = [
     readTime: "15 min"
   },
   {
-    slug: "/blog/ai-receptionists-vs-human-employees-business-growth",
+    slug: "/au/blog/ai-receptionists-vs-human-employees-business-growth",
     title: "AI Receptionists vs Human Employees: Which Is More Effective for Business Growth?",
     excerpt: "Compare AI receptionists and human employees for business growth. Learn about availability, cost efficiency, customer experience, and the winning hybrid strategy for modern businesses.",
     icon: Scale,
@@ -103,7 +103,7 @@ const blogPosts = [
     readTime: "12 min"
   },
   {
-    slug: "/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai",
+    slug: "/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai",
     title: "How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI",
     excerpt: "Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI. Learn about AI phone agent platforms, voice workflow automation, and real-world applications.",
     icon: Calendar,
@@ -112,7 +112,7 @@ const blogPosts = [
     readTime: "15 min"
   },
   {
-    slug: "/blog/types-of-ai-agents-and-how-to-choose",
+    slug: "/au/blog/types-of-ai-agents-and-how-to-choose",
     title: "What Types of AI Agents Exist and How to Select the Right One for Your Business",
     excerpt: "Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication.",
     icon: TrendingUp,
@@ -122,7 +122,7 @@ const blogPosts = [
    
   },
   {
-    slug: "/blog/how-voice-ai-powers-smarter-call-management-for-receptionists",
+    slug: "/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists",
     title: "How Voice AI Improves Call Management for Receptionists Now",
     excerpt: "Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI",
     icon: Phone,
@@ -132,7 +132,7 @@ const blogPosts = [
     
   },
   {
-    slug: "/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies",
+    slug: "/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies",
     title: "$50K vs $97: Real AI Voice Agent Math for Agencies",
     excerpt: "Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit.",
     icon: DollarSign,
@@ -142,7 +142,7 @@ const blogPosts = [
     
   },
   {
-    slug: "/blog/ai-agents-in-modern-customer-support",
+    slug: "/au/blog/ai-agents-in-modern-customer-support",
     title: "The Role of AI Agents in Modern Customer Support",
     excerpt: "Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next.",
     icon: Headphones,
@@ -152,7 +152,7 @@ const blogPosts = [
    
   },
   {
-    slug: "/blog/ai-call-monitoring-quality-call-automation-platforms",
+    slug: "/au/blog/ai-call-monitoring-quality-call-automation-platforms",
     title: "How AI Call Monitoring Ensures Quality in Call Automation Platforms",
     excerpt: "Discover how AI call monitoring drives quality, compliance, and customer trust in modern call automation platforms. Real examples, tips, and what to look for.",
     icon: Headphones,
@@ -161,7 +161,7 @@ const blogPosts = [
     readTime: "18 min"
   },
   {
-    slug: "/blog/callacy-ai-intelligent-phone-workflows",
+    slug: "/au/blog/callacy-ai-intelligent-phone-workflows",
     title: "How Callacy-AI Call Systems Manage Intelligent Phone Workflows",
     excerpt: "Explore how Callacy-AI call systems manage smart phone workflows, handle conversations 24/7, qualify leads instantly, and cut repetitive front-desk work.",
     icon: Phone,
@@ -170,7 +170,7 @@ const blogPosts = [
     readTime: "15 min"
   },
   {
-    slug: "/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026",
+    slug: "/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026",
     title: "The Ultimate White Label Voice AI Checklist: 25 Features Agencies Must Demand in 2026",
     excerpt: "Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools.",
      icon: Phone,
@@ -179,7 +179,7 @@ const blogPosts = [
     readTime: "25 min"
   },
   {
-    slug: "/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook",
+    slug: "/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook",
     title: "How to Sell AI Voice Agents to Local Businesses: A Complete 2026 Playbook",
     excerpt: "A complete playbook for selling AI voice agents to local businesses in 2026. Learn proven strategies, objection handling, pricing models, and how to close faster.",
     icon: TrendingUp,
@@ -188,7 +188,7 @@ const blogPosts = [
     readTime: "20 min"
   },
   {
-    slug: "/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared",
+    slug: "/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared",
     title: "Answering Service Cost vs AI Phone Agents 2026 Pricing Compared",
     excerpt: "Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI.",
     icon: DollarSign,
@@ -197,7 +197,7 @@ const blogPosts = [
     readTime: "18 min"
   },
   {
-    slug: "/blog/traditional-systems-vs-callacy-ai-solutions",
+    slug: "/au/blog/traditional-systems-vs-callacy-ai-solutions",
     title: "Traditional Systems vs Callacy AI Solutions",
     excerpt: "Compare Traditional Systems vs Callacy AI Solutions to see how AI receptionist and AI answering services improve support, scalability, lead capture, and efficiency worldwide.",
     icon: Scale,
@@ -206,7 +206,7 @@ const blogPosts = [
     readTime: "18 min"
   },
   {
-    slug: "/blog/how-to-build-ai-receptionists",
+    slug: "/au/blog/how-to-build-ai-receptionists",
     title: "How to Build AI Receptionists",
     excerpt: "Learn how to build AI receptionists step by step. Discover tools, features, costs, and best practices to launch a smart AI answering service for your business.",
     icon: Headphones,
@@ -215,7 +215,7 @@ const blogPosts = [
     readTime: "15 min"
   },
   {
-    slug: "/blog/how-ai-receptionists-help-hospitals-urgent-care-centers",
+    slug: "/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers",
     title: "How AI Receptionists Can Help Hospitals and Urgent Care Centers",
     excerpt: "See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support.",
     icon: Stethoscope,
@@ -224,7 +224,7 @@ const blogPosts = [
     readTime: "18 min"
   },
   {
-    slug: "/blog/how-to-learn-ai-workflow-automation",
+    slug: "/au/blog/how-to-learn-ai-workflow-automation",
     title: "How to Learn AI Workflow Automation",
     excerpt: "Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in this complete beginner's guide",
     icon: Headphones,
@@ -233,7 +233,7 @@ const blogPosts = [
     readTime: "12 min"
   },
   {
-    slug: "/blog/best-ai-receptionist-for-small-business",
+    slug: "/au/blog/best-ai-receptionist-for-small-business",
     title: "Best AI Receptionist for Small Business",
     excerpt: "Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US.",
     icon: Phone,
@@ -241,7 +241,7 @@ const blogPosts = [
     category: "Guide",
     readTime: "20 min"
   }, {
-    slug: "/blog/how-ai-receptionists-help-hospitals-urgent-care-centers",
+    slug: "/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers",
     title: "Smarter Patient Communication With AI Receptionists",
     excerpt: "See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support.",
     icon: Headphones,
@@ -250,7 +250,7 @@ const blogPosts = [
     readTime: "10 min"
   },
   {
-    slug: "/blog/best-ai-phone-answering-service",
+    slug: "/au/blog/best-ai-phone-answering-service",
     title: "Best AI Phone Answering Service in 2026",
     excerpt: "Looking for the best AI phone answering service? Compare the top 9 tools with real pricing, features, and pros and cons to pick the right one for your business.",
     icon: Phone,
@@ -259,7 +259,7 @@ const blogPosts = [
     readTime: "22 min"
   },
   {
-    slug: "/blog/what-is-an-ai-voice-agent",
+    slug: "/au/blog/what-is-an-ai-voice-agent",
     title: "What Is an AI Voice Agent?",
     excerpt: "An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, what it costs, and the best platforms in 2026.",
     icon: Mic,
@@ -268,7 +268,7 @@ const blogPosts = [
     readTime: "20 min"
   },
   {
-    slug: "/blog/what-is-ai-powered-scheduling-software",
+    slug: "/au/blog/what-is-ai-powered-scheduling-software",
     title: "What is AI-Powered Scheduling Software?",
     excerpt: "Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals.",
     icon: Calendar,
@@ -277,7 +277,7 @@ const blogPosts = [
     readTime: "15 min"
   },
   {
-    slug: "/blog/ai-call-automation-in-australia",
+    slug: "/au/blog/ai-call-automation-in-australia",
     title: "AI Call Automation in Australia",
     excerpt: "Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026. From healthcare to real estate, discover how AI is transforming the way Australians do business.",
     icon: Phone,
@@ -285,7 +285,7 @@ const blogPosts = [
     category: "Guide",
     readTime: "18 min"
   },{
-    slug: "/blog/best-ai-phone-agent-services-for-small-businesses",
+    slug: "/au/blog/best-ai-phone-agent-services-for-small-businesses",
     title: "Best AI Phone Agent Services for Small Businesses",
     excerpt: "Compare the best AI phone agent services for small businesses in 2026. Find affordable, scalable platforms with CRM integration and 24/7 call automation.",
     icon: Phone,
@@ -333,10 +333,10 @@ export default function Blog() {
     <>
       <title>Blog | AI Phone Agent Insights & Resources | Callacy</title>
       <meta name="description" content="Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents." />
-      <link rel="canonical" href="https://callacy.com/blog" />
+      <link rel="canonical" href="https://callacy.com/au/blog" />
       <meta property="og:title" content="Blog | AI Phone Agent Insights & Resources | Callacy" />
       <meta property="og:description" content="Expert insights on AI voice automation, call handling strategies, and building the future of business communication." />
-      <meta property="og:url" content="https://callacy.com/blog" />
+      <meta property="og:url" content="https://callacy.com/au/blog" />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

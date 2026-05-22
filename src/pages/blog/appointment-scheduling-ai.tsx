@@ -28,7 +28,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy",
   "description": "See how Callacy's AI Appointment Scheduling automates booking and calendar management. Callers can schedule, reschedule, or cancel appointments just by talking to our AI.",
-  "url": "https://callacy.com/blog/appointment-scheduling-ai",
+  "url": "https://callacy.com/au/blog/appointment-scheduling-ai",
   "datePublished": "2025-01-11",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -41,10 +41,10 @@ export default function AppointmentSchedulingAI() {
     <>
       <title>AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy</title>
       <meta name="description" content="See how Callacy's AI Appointment Scheduling automates booking and calendar management. Callers can schedule, reschedule, or cancel appointments just by talking to our AI – with instant confirmations and calendar sync, you'll never play phone tag again." />
-      <link rel="canonical" href="https://callacy.com/blog/appointment-scheduling-ai" />
+      <link rel="canonical" href="https://callacy.com/au/blog/appointment-scheduling-ai" />
       <meta property="og:title" content="AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy" />
       <meta property="og:description" content="Callers can schedule, reschedule, or cancel appointments just by talking to Callacy's AI. Instant confirmations and calendar sync — no more phone tag." />
-      <meta property="og:url" content="https://callacy.com/blog/appointment-scheduling-ai" />
+      <meta property="og:url" content="https://callacy.com/au/blog/appointment-scheduling-ai" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -289,7 +289,7 @@ export default function AppointmentSchedulingAI() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-center mb-8">Explore More Features</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <Link href="/blog/ai-call-routing">
+              <Link href="/au/blog/ai-call-routing">
                 <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
@@ -303,7 +303,7 @@ export default function AppointmentSchedulingAI() {
                   </div>
                 </div>
               </Link>
-              <Link href="/blog/human-takeover">
+              <Link href="/au/blog/human-takeover">
                 <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">

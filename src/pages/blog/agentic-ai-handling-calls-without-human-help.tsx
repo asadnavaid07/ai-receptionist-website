@@ -26,7 +26,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "Agentic AI Is Here and It Is Handling Calls Without Human Help",
   "description": "Discover how agentic AI is revolutionizing call handling in 2026. Learn about autonomous AI phone agents that can reason through complex problems and execute multi-step workflows without human intervention.",
-  "url": "https://callacy.com/blog/agentic-ai-handling-calls-without-human-help",
+  "url": "https://callacy.com/au/blog/agentic-ai-handling-calls-without-human-help",
   "datePublished": "2025-05-01",
   "dateModified": "2025-05-01",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -39,10 +39,10 @@ export default function AgenticAIHandlingCalls() {
     <>
       <title>Agentic AI Is Here and It Is Handling Calls Without Human Help</title>
       <meta name="description" content="Discover how agentic AI is revolutionizing call handling in 2026. Learn about autonomous AI phone agents that can reason through complex problems and execute multi-step workflows without human intervention." />
-      <link rel="canonical" href="https://callacy.com/blog/agentic-ai-handling-calls-without-human-help" />
+      <link rel="canonical" href="https://callacy.com/au/blog/agentic-ai-handling-calls-without-human-help" />
       <meta property="og:title" content="Agentic AI Is Here and It Is Handling Calls Without Human Help" />
       <meta property="og:description" content="Discover how agentic AI is revolutionizing call handling in 2026 with autonomous AI phone agents." />
-      <meta property="og:url" content="https://callacy.com/blog/agentic-ai-handling-calls-without-human-help" />
+      <meta property="og:url" content="https://callacy.com/au/blog/agentic-ai-handling-calls-without-human-help" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -116,7 +116,7 @@ export default function AgenticAIHandlingCalls() {
               
               <h2>What is <strong>Agentic AI </strong>in Call Handling?</h2>
               
-              <p>To understand why this is a "revolution" and not just an "upgrade," we have to define the "Agentic" part of the equation. Start by exploring the <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">anatomy of an AI phone agent</Link> — it shows exactly how these systems differ from the automated menus of the past.</p>
+              <p>To understand why this is a "revolution" and not just an "upgrade," we have to define the "Agentic" part of the equation. Start by exploring the <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">anatomy of an AI phone agent</Link> — it shows exactly how these systems differ from the automated menus of the past.</p>
               
               <p>Traditional AI was reactive. You gave it a prompt; it gave you an answer based on a fixed dataset. Agentic AI is proactive. It is designed with "agency"—the ability to use tools, follow logic, and make decisions to reach a specific goal.</p>
               
@@ -152,7 +152,7 @@ export default function AgenticAIHandlingCalls() {
               
               <h3>2. Voice-Workflow-Automation</h3>
               
-              <p>This is the "connective tissue" of modern call handling. Voice workflow automation allows the AI to trigger actions across your entire tech stack — the backbone of <Link href="/blog/voice-based-automation" className="text-primary hover:underline font-medium">voice-based automation</Link> at scale. If an <strong>outbound campaign</strong> identifies a high-intent lead in Australia, the AI doesn't just take a note; it can use AI call routing to transfer the call to a specialist in Sydney or use appointment scheduling AI to book a meeting directly onto their Google Calendar.</p>
+              <p>This is the "connective tissue" of modern call handling. Voice workflow automation allows the AI to trigger actions across your entire tech stack — the backbone of <Link href="/au/blog/voice-based-automation" className="text-primary hover:underline font-medium">voice-based automation</Link> at scale. If an <strong>outbound campaign</strong> identifies a high-intent lead in Australia, the AI doesn't just take a note; it can use AI call routing to transfer the call to a specialist in Sydney or use appointment scheduling AI to book a meeting directly onto their Google Calendar.</p>
               
               <h3>3. Deep Integrations</h3>
               
@@ -230,7 +230,7 @@ export default function AgenticAIHandlingCalls() {
               
               <p><strong>Australia & NZ:</strong> The ACMA (Australian Communications and Media Authority) has strict rules on telemarketing hours and "Do Not Call" registers that AI platforms must respect.</p>
               
-              <p>The best AI phone agent platforms have these "guardrails" baked into the code, ensuring that your autonomous agents never accidentally break the law. Combined with <Link href="/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring</Link>, these guardrails ensure full compliance and consistent quality across every call.</p>
+              <p>The best AI phone agent platforms have these "guardrails" baked into the code, ensuring that your autonomous agents never accidentally break the law. Combined with <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring</Link>, these guardrails ensure full compliance and consistent quality across every call.</p>
               
               <h2>5 Common Mistakes to Avoid When Deploying AI Agents</h2>
               <img 
@@ -292,9 +292,9 @@ export default function AgenticAIHandlingCalls() {
               
               <h2>Conclusion: Embracing the Agentic Era</h2>
               
-              <p>The evidence is clear: <strong>agentic AI is here and it is handling calls without human help</strong> across every major industry. Whether it's managing high-volume inbound campaigns, executing precise outbound campaigns, powering <Link href="/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">AI agents in modern customer support</Link>, or providing a White-Label AI Calling Platform for other businesses, the technology is no longer a luxury—it's a necessity for staying competitive.</p>
+              <p>The evidence is clear: <strong>agentic AI is here and it is handling calls without human help</strong> across every major industry. Whether it's managing high-volume inbound campaigns, executing precise outbound campaigns, powering <Link href="/au/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">AI agents in modern customer support</Link>, or providing a White-Label AI Calling Platform for other businesses, the technology is no longer a luxury—it's a necessity for staying competitive.</p>
 
-              <p>By leveraging <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> and deep integrations, you aren't just "automating" your phones; you are building a tireless, scalable workforce that represents your brand 24/7. For a complete implementation overview, explore our <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.</p>
+              <p>By leveraging <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> and deep integrations, you aren't just "automating" your phones; you are building a tireless, scalable workforce that represents your brand 24/7. For a complete implementation overview, explore our <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.</p>
               
               <p><strong>Ready to see how Agentic AI can transform your business?  </strong> The next step is simple: Audit your current call volume and identify the top three repetitive tasks your team handles daily. These are your first candidates for AI delegation.</p>
             </motion.div>

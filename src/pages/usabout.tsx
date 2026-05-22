@@ -83,12 +83,12 @@ const differentiators = [
 ];
 
 const industries = [
-  { icon: Wrench,      name: "HVAC",        slug: "/us/industries/hvac",        desc: "Service scheduling, emergency dispatch, seasonal tune-up campaigns, quote requests, after-hours coverage" },
-  { icon: Home,        name: "Plumbing",    slug: "/us/industries/plumbing",    desc: "Emergency call handling, job booking, technician dispatch, quote follow-ups, weekend availability" },
-  { icon: Zap,         name: "Electrical",  slug: "/us/industries/electrician", desc: "Service requests, emergency dispatch, project estimates, permit inquiries, job scheduling" },
-  { icon: Stethoscope, name: "Dental",      slug: "/us/industry/dental",        desc: "New patient scheduling, appointment reminders, cancellation handling, insurance questions, after-hours intake" },
-  { icon: Building2,   name: "Real Estate", slug: "/us/industries/real-estate", desc: "Lead qualification, showing requests, property inquiries, buyer and seller follow-ups, open house scheduling" },
-  { icon: Key,         name: "Locksmith",   slug: "/us/industries/locksmith",   desc: "Emergency lockout response, key duplication requests, commercial lock inquiries, service area coverage" },
+  { icon: Wrench,      name: "HVAC",        slug: "/industries/hvac",        desc: "Service scheduling, emergency dispatch, seasonal tune-up campaigns, quote requests, after-hours coverage" },
+  { icon: Home,        name: "Plumbing",    slug: "/industries/plumbing",    desc: "Emergency call handling, job booking, technician dispatch, quote follow-ups, weekend availability" },
+  { icon: Zap,         name: "Electrical",  slug: "/industries/electrician", desc: "Service requests, emergency dispatch, project estimates, permit inquiries, job scheduling" },
+  { icon: Stethoscope, name: "Dental",      slug: "/industry/dental",        desc: "New patient scheduling, appointment reminders, cancellation handling, insurance questions, after-hours intake" },
+  { icon: Building2,   name: "Real Estate", slug: "/industries/real-estate", desc: "Lead qualification, showing requests, property inquiries, buyer and seller follow-ups, open house scheduling" },
+  { icon: Key,         name: "Locksmith",   slug: "/industries/locksmith",   desc: "Emergency lockout response, key duplication requests, commercial lock inquiries, service area coverage" },
 ];
 
 const testimonials = [
@@ -437,7 +437,7 @@ export default function About() {
               >
                 Start Free Trial — No Credit Card
               </a>
-              <Link href="/us/docs" className="inline-flex items-center justify-center px-8 py-3 rounded-xl border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors">
+              <Link href="/docs" className="inline-flex items-center justify-center px-8 py-3 rounded-xl border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors">
                 Read the Docs
               </Link>
             </motion.div>

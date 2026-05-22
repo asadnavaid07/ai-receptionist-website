@@ -8,7 +8,7 @@ const BlogPost = () => {
     "@type": "Article",
     "headline": "Answering Service Cost vs AI Phone Agents 2026 Pricing Compared",
     "description": "Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI.",
-    "url": "https://callacy.com/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared",
+    "url": "https://callacy.com/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared",
     "publisher": {
       "@type": "Organization",
       "name": "Callacy",
@@ -20,10 +20,10 @@ const BlogPost = () => {
     <>
       <title>Answering Service Cost vs AI Phone Agents in 2026</title>
       <meta name="description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />
-      <link rel="canonical" href="https://callacy.com/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" />
+      <link rel="canonical" href="https://callacy.com/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" />
       <meta property="og:title" content="Answering Service Cost vs AI Phone Agents in 2026" />
       <meta property="og:description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />
-      <meta property="og:url" content="https://callacy.com/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" />
+      <meta property="og:url" content="https://callacy.com/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -305,7 +305,7 @@ const BlogPost = () => {
           <li><strong>Compliance:</strong> Do they handle HIPAA, GDPR, or other relevant regulations?</li>
         </ul>
 
-        <p>A good provider will let you test the system live before signing a contract. If they don't, that's a signal to keep looking. You can also use <Link href="/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" className="text-primary hover:underline font-medium">the ultimate white label voice AI checklist for 2026</Link> as a structured framework when comparing providers side by side.</p>
+        <p>A good provider will let you test the system live before signing a contract. If they don't, that's a signal to keep looking. You can also use <Link href="/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" className="text-primary hover:underline font-medium">the ultimate white label voice AI checklist for 2026</Link> as a structured framework when comparing providers side by side.</p>
 
         <h2>The 2026 Trend: Hybrid Voice Operations</h2>
 
@@ -313,7 +313,7 @@ const BlogPost = () => {
 
         <p>This hybrid model is especially powerful for agencies and high-growth businesses. With voice AI handling the bulk of routine calls, your team can focus on the conversations that genuinely need a human touch — the high-value sales calls, the sensitive client situations, and the complex problem-solving.</p>
 
-        <p>For agencies serving <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline">multiple clients</Link>, white-label voice AI lets you offer this same capability under your own brand, creating a new revenue stream without the overhead of running a call center.</p>
+        <p>For agencies serving <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline">multiple clients</Link>, white-label voice AI lets you offer this same capability under your own brand, creating a new revenue stream without the overhead of running a call center.</p>
 
         <h2>What to Do Next</h2>
 
@@ -325,7 +325,7 @@ const BlogPost = () => {
 
         <h2>Conclusion</h2>
 
-        <p>The comparison between answering service cost vs <strong>AI phone agents in 2026</strong> isn't really a fair fight anymore. Human services still have their place, especially in highly emotional or extremely low-volume situations, but for the vast majority of businesses, <strong>AI phone agents in 2026</strong> now deliver better availability, better data, better consistency, and significantly lower cost. For a full understanding of how these agents operate, see the guide on <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">scaling business calls with AI phone agents</Link>.</p>
+        <p>The comparison between answering service cost vs <strong>AI phone agents in 2026</strong> isn't really a fair fight anymore. Human services still have their place, especially in highly emotional or extremely low-volume situations, but for the vast majority of businesses, <strong>AI phone agents in 2026</strong> now deliver better availability, better data, better consistency, and significantly lower cost. For a full understanding of how these agents operate, see the guide on <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">scaling business calls with AI phone agents</Link>.</p>
 
         <p>A modern  AI receptionist or AI virtual receptionist costs a fraction of what a traditional answering service did just two years ago, while doing more, scaling faster, and integrating deeper. Whether you run a real estate brokerage, a healthcare clinic, a financial firm, or an agency offering White Label AI Calling to clients, the economics in 2026 make a clear case for at least testing voice AI in your operations.</p>
 

@@ -23,10 +23,10 @@ export default function USBestAIReceptionistSmallBusiness() {
     <>
       <title>Best AI Receptionist for Small Business 2026 | Callacy</title>
       <meta name="description" content="Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company." />
-      <link rel="canonical" href="https://callacy.com/us/blog/best-ai-receptionist-small-business-in-2026" />
+      <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-small-business-in-2026" />
       <meta property="og:title" content="Best AI Receptionist for Small Business 2026" />
       <meta property="og:description" content="Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company." />
-      <meta property="og:url" content="https://callacy.com/us/blog/best-ai-receptionist-small-business-in-2026" />
+      <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-small-business-in-2026" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -46,7 +46,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
                 {/* Header */}
                 <div className="not-prose mb-10">
-                  <Link href="/us/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+                  <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
                     ← Back to Blog
                   </Link>
                   <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -87,7 +87,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                   Where it sits relative to the alternatives matters for budgeting. A human front-desk employee costs $45,000 to $70,000 fully loaded, works 40 hours, and goes home. A virtual receptionist service uses humans in a call center to take messages on your behalf, usually billed per minute, at a cost of $200 to $700 a month. An AI receptionist for a small business runs $29 to $500 a month, never sleeps, handles unlimited concurrent calls, and writes structured data back into your systems automatically.
                 </p>
                 <p>
-                  For a broader look at how these systems compare to traditional answering services on both cost and capability, see our guide to the <Link href="/us/blog/best-ai-phone-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone answering service for US businesses</Link>.
+                  For a broader look at how these systems compare to traditional answering services on both cost and capability, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone answering service for US businesses</Link>.
                 </p>
 
                 {/* Section 2 */}
@@ -173,7 +173,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
                 <h3>Bland AI</h3>
                 <p>
-                  Phone infrastructure built for scale, with strong concurrent call handling and outbound capabilities. Good fit for small businesses already comfortable with developer tooling or running both inbound and outbound use cases. For a full breakdown of outbound-capable platforms, see our guide to <Link href="/us/blog/top-rated-ai-outbound-calling-software-for-business" className="text-violet-600 dark:text-violet-400 hover:underline">top-rated AI outbound calling software for business</Link>.
+                  Phone infrastructure built for scale, with strong concurrent call handling and outbound capabilities. Good fit for small businesses already comfortable with developer tooling or running both inbound and outbound use cases. For a full breakdown of outbound-capable platforms, see our guide to <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-violet-600 dark:text-violet-400 hover:underline">top-rated AI outbound calling software for business</Link>.
                 </p>
 
                 <h3>Air AI</h3>
@@ -196,7 +196,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                   Dialzara has built a strong reputation on $29-a-month entry pricing and under an hour of setup. My AI Front Desk targets the small-business and reseller market with white-label capability. NextPhone offers an unlimited calling plan for $199 a month. Smith.ai runs a hybrid AI-plus-human model popular with professional services. AgentZap focuses on appointment-heavy businesses (salons, med spas, dental). Greetmate dominates the HIPAA-compliant healthcare niche. Marlie.ai targets home services with 8,000+ Zapier integrations.
                 </p>
                 <p>
-                  For a complete comparison of these platforms on voice quality in real calling conditions, see our breakdown of the <Link href="/us/blog/best-ai-phone-call-agent-with-background-noise" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone call agent with background noise handling</Link>.
+                  For a complete comparison of these platforms on voice quality in real calling conditions, see our breakdown of the <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone call agent with background noise handling</Link>.
                 </p>
 
                 {/* Section 5 */}
@@ -257,7 +257,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                   Setup fees range from $0 (most self-serve platforms) to $4,500 (custom builds). Voice-minute overages can be brutal if you exceed your plan limit; check the per-minute rate before signing. CRM integration charges are often quoted separately from the base subscription. Premium voice add-ons can quietly add $30–$100 per month. Read the pricing page carefully and ask vendors to quote a fully loaded monthly cost based on your real call volume.
                 </p>
                 <p>
-                  For a side-by-side breakdown of what you'd spend on an AI answering service vs a traditional human answering service, see our analysis of the <Link href="/us/blog/best-ai-phone-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone answering service options</Link> in the US market.
+                  For a side-by-side breakdown of what you'd spend on an AI answering service vs a traditional human answering service, see our analysis of the <Link href="/blog/best-ai-phone-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone answering service options</Link> in the US market.
                 </p>
 
                 {/* Section 7 */}
@@ -328,7 +328,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                   Some US callers are uncomfortable when they realize they're talking to AI. Current best practice is gentle, upfront disclosure: "Hi, this is the virtual assistant for ABC Plumbing." Several states (California under the BOT Act, others following) effectively require this in commercial contexts.
                 </p>
                 <p>
-                  For a balanced view of the real limitations you should plan around before deploying, see our breakdown of the <Link href="/us/blog/5-disadvantages-of-ai" className="text-violet-600 dark:text-violet-400 hover:underline">5 disadvantages of AI</Link> that small businesses should know.
+                  For a balanced view of the real limitations you should plan around before deploying, see our breakdown of the <Link href="/blog/5-disadvantages-of-ai" className="text-violet-600 dark:text-violet-400 hover:underline">5 disadvantages of AI</Link> that small businesses should know.
                 </p>
 
                 <h3>Privacy and Data Security</h3>
@@ -363,7 +363,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                   The reseller side will mature too. Expect tighter platform standards, better white-label tooling, and more aggressive competition for agency partners. The early movers in this space are building genuine recurring-revenue businesses, and the window for getting in early is still open through most of 2026.
                 </p>
                 <p>
-                  For a full picture of where the outbound calling side of this market is heading, see our guide to <Link href="/us/blog/top-rated-ai-outbound-calling-software-for-business" className="text-violet-600 dark:text-violet-400 hover:underline">top-rated AI outbound calling software for business</Link>.
+                  For a full picture of where the outbound calling side of this market is heading, see our guide to <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-violet-600 dark:text-violet-400 hover:underline">top-rated AI outbound calling software for business</Link>.
                 </p>
 
                 {/* Section 12 */}
@@ -381,7 +381,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                   AI receptionists are quietly becoming part of the basic infrastructure of running a US small business in 2026, like a CRM, a website, or a payment processor. The operators treating them as core infrastructure rather than a novelty are the ones building a durable advantage over the next two years.
                 </p>
                 <p>
-                  If you're still comparing your options on the answering service side of the market, see our companion guide to the <Link href="/us/blog/what-is-the-best-ai-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI answering service</Link> for a direct platform-by-platform comparison.
+                  If you're still comparing your options on the answering service side of the market, see our companion guide to the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI answering service</Link> for a direct platform-by-platform comparison.
                 </p>
 
                 {/* CTA */}

@@ -27,7 +27,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "White Label AI Calling Platform | Launch Your Own AI Agent | Callacy",
   "description": "Learn about Callacy's White Label Calling solution, which lets agencies and businesses offer AI phone agent services under their own brand. Customize the platform, manage clients with ease, and leverage built-in billing.",
-  "url": "https://callacy.com/blog/white-label-calling",
+  "url": "https://callacy.com/au/blog/white-label-calling",
   "datePublished": "2025-02-15",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -40,10 +40,10 @@ export default function WhiteLabelCalling() {
     <>
       <title>White Label AI Calling Platform | Launch Your Own AI Agent | Callacy</title>
       <meta name="description" content="Learn about Callacy's White Label Calling solution, which lets agencies and businesses offer AI phone agent services under their own brand. Customize the platform, manage clients with ease, and leverage built-in billing to create new revenue streams with AI calls." />
-      <link rel="canonical" href="https://callacy.com/blog/white-label-calling" />
+      <link rel="canonical" href="https://callacy.com/au/blog/white-label-calling" />
       <meta property="og:title" content="White Label AI Calling Platform | Launch Your Own AI Agent | Callacy" />
       <meta property="og:description" content="Launch your own branded AI calling platform. Callacy's white-label solution gives agencies full customization, unlimited sub-accounts, and built-in billing." />
-      <meta property="og:url" content="https://callacy.com/blog/white-label-calling" />
+      <meta property="og:url" content="https://callacy.com/au/blog/white-label-calling" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

@@ -27,7 +27,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "Voice-Based Automation | Hands-Free Workflow via Callacy",
   "description": "Explore Callacy's Voice-Based Automation features. Our AI agents not only talk – they take action. From updating CRM records to sending emails during a call, see how spoken requests trigger automated workflows.",
-  "url": "https://callacy.com/blog/voice-based-automation",
+  "url": "https://callacy.com/au/blog/voice-based-automation",
   "datePublished": "2025-02-10",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -40,10 +40,10 @@ export default function VoiceBasedAutomation() {
     <>
       <title>Voice-Based Automation | Hands-Free Workflow via Callacy</title>
       <meta name="description" content="Explore Callacy's Voice-Based Automation features. Our AI agents not only talk – they take action. From updating CRM records to sending emails during a call, see how spoken requests trigger automated workflows that save time and improve service." />
-      <link rel="canonical" href="https://callacy.com/blog/voice-based-automation" />
+      <link rel="canonical" href="https://callacy.com/au/blog/voice-based-automation" />
       <meta property="og:title" content="Voice-Based Automation | Hands-Free Workflow via Callacy" />
       <meta property="og:description" content="Callacy's AI agents don't just talk – they take action. From CRM updates to sending emails during a call, spoken requests trigger automated workflows that save time." />
-      <meta property="og:url" content="https://callacy.com/blog/voice-based-automation" />
+      <meta property="og:url" content="https://callacy.com/au/blog/voice-based-automation" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

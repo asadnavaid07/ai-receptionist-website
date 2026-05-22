@@ -1720,7 +1720,7 @@ print(call['transcript'])`}
                       </div>
                       <div className="p-4 bg-gray-800 rounded-lg">
                         <h2 className="text-white font-semibold mb-1">Language</h2>
-                        <p className="text-gray-400 text-sm">The language the agent will speak and understand. Over 40 locales are supported including English (AU/US/UK), Spanish, French, Mandarin, Arabic, Portuguese, Hindi, and more. The entire conversation pipeline adapts to the selected locale.</p>
+                        <p className="text-gray-400 text-sm">The language the agent will speak and understand. Over 40 locales are supported including English (AU/UK), Spanish, French, Mandarin, Arabic, Portuguese, Hindi, and more. The entire conversation pipeline adapts to the selected locale.</p>
                       </div>
                       <div className="p-4 bg-gray-800 rounded-lg">
                         <h2 className="text-white font-semibold mb-1">Agent Role</h2>

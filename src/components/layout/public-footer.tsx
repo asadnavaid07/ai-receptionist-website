@@ -10,8 +10,8 @@ const IconGithub = () => <svg viewBox="0 0 24 24" fill="currentColor" className=
 
 export default function PublicFooter() {
   const [location] = useLocation();
-  const isUS = location === "/us" || location.startsWith("/us/");
-  const p = (path: string) => isUS ? `/us${path}` : path;
+  const isUS = location === "/au" || location.startsWith("/au");
+  const p = (path: string) => isUS ? `/au${path}` : path;
 
     return (
      <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 border-t border-border/50">
@@ -111,7 +111,7 @@ export default function PublicFooter() {
                 <li><Link href={p("/about")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-about">About</Link></li>
                 <li><Link href={p("/blog")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-blog">Blog</Link></li>
                 {/* <li><Link href={p("/careers")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-careers">Careers</Link></li> */}
-                <li><Link href={isUS ? "/us/contact-us" : "/contact"} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
+                <li><Link href={!isUS ? "/contact-us" : "/au/contact"} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
               </ul>
             </nav>
 

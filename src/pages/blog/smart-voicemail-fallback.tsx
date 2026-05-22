@@ -27,7 +27,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "Smart Voicemail Fallback - Never Miss a Call | Callacy",
   "description": "Turn missed calls into opportunities with Callacy's Smart Voicemail Fallback. When your team can't answer, our AI voice agent instantly steps in to greet callers, transcribe their message, and trigger follow-ups.",
-  "url": "https://callacy.com/blog/smart-voicemail-fallback",
+  "url": "https://callacy.com/au/blog/smart-voicemail-fallback",
   "datePublished": "2025-02-25",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -40,10 +40,10 @@ export default function SmartVoicemailFallback() {
     <>
       <title>Smart Voicemail Fallback - Never Miss a Call | Callacy</title>
       <meta name="description" content="Turn missed calls into opportunities with Callacy's Smart Voicemail Fallback. When your team can't answer, our AI voice agent instantly steps in to greet callers, transcribe their message, and trigger follow-ups. Provide 24/7 responsiveness and ensure no customer inquiry slips through the cracks, even after hours." />
-      <link rel="canonical" href="https://callacy.com/blog/smart-voicemail-fallback" />
+      <link rel="canonical" href="https://callacy.com/au/blog/smart-voicemail-fallback" />
       <meta property="og:title" content="Smart Voicemail Fallback - Never Miss a Call | Callacy" />
       <meta property="og:description" content="Turn missed calls into opportunities. Callacy's AI voice agent instantly greets callers, transcribes their message, and triggers follow-ups when your team can't answer." />
-      <meta property="og:url" content="https://callacy.com/blog/smart-voicemail-fallback" />
+      <meta property="og:url" content="https://callacy.com/au/blog/smart-voicemail-fallback" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

@@ -8,7 +8,7 @@ const BlogPost = () => {
     <>
       <title>The Role of AI Agents in Modern Customer Support</title>
       <meta name="description" content="Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next." />
-      <link rel="canonical" href="https://callacy.com/blog/ai-agents-in-modern-customer-support" />
+      <link rel="canonical" href="https://callacy.com/au/blog/ai-agents-in-modern-customer-support" />
       <meta property="og:title" content="The Role of AI Agents in Modern Customer Support" />
       <meta property="og:type" content="article" />
       
@@ -47,7 +47,7 @@ const BlogPost = () => {
         
         <p>Customers want answers in seconds, not hours. A 2024 Salesforce State of the Connected Customer report found that 80% of customers say the experience a company provides is as important as its products or services. At the same time, support volumes have grown, contact centre wages have risen, and the talent pool for live agents has tightened in markets like the US, UK, Australia, and New Zealand.</p>
         
-        <p><strong>AI agents</strong> close that gap. They handle the repetitive 70% so your human team can focus on the complex 30% that actually needs empathy and judgment. That's the honest version. They are not replacing your support team. They are reshaping what your support team spends its day on. For a direct comparison, read about <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees and business growth</Link>.</p>
+        <p><strong>AI agents</strong> close that gap. They handle the repetitive 70% so your human team can focus on the complex 30% that actually needs empathy and judgment. That's the honest version. They are not replacing your support team. They are reshaping what your support team spends its day on. For a direct comparison, read about <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees and business growth</Link>.</p>
         
         <h2>The Core Roles AI Agents Play Today</h2>
         
@@ -84,7 +84,7 @@ const BlogPost = () => {
           <li>Confirm prescription refills</li>
         </ul>
         
-        <p><Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">Intelligent phone workflows</Link> and voice-workflow-automation tools have made this far more reliable than it was even two years ago. A well-configured agent can complete a 5-step task across three different systems without dropping context.</p>
+        <p><Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">Intelligent phone workflows</Link> and voice-workflow-automation tools have made this far more reliable than it was even two years ago. A well-configured agent can complete a 5-step task across three different systems without dropping context.</p>
         
         <h3>5. Outbound Campaigns at Scale</h3>
         
@@ -108,7 +108,7 @@ const BlogPost = () => {
         
         <p>Appointment scheduling, prescription refills, pre-visit intake forms, insurance verification, and after-hours triage are all areas where AI agents have measurable impact. They reduce no-shows through automated reminders, free up front-desk staff, and ensure patients aren't stuck in voicemail loops when they need answers. Compliance with HIPAA (US) and similar privacy frameworks in the UK and Australia is now standard in serious <strong>AI calling platforms designed for healthcare</strong>.</p>
         
-        <p>If you run a clinic or healthcare network, the use case for AI in healthcare communication workflows is the clearest in the market today. See how <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automate appointments with AI</Link> for real-world examples.</p>
+        <p>If you run a clinic or healthcare network, the use case for AI in healthcare communication workflows is the clearest in the market today. See how <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automate appointments with AI</Link> for real-world examples.</p>
         
         <h3>Real Estate</h3>
         
@@ -174,7 +174,7 @@ const BlogPost = () => {
         
         <h2>Inbound vs Outbound: Both Sides of the Conversation</h2>
         
-        <p>AI agents play different roles depending on which direction the call flows. <Link href="/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring ensures quality in call automation platforms</Link> across both inbound and outbound directions, giving teams full visibility into performance.</p>
+        <p>AI agents play different roles depending on which direction the call flows. <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring ensures quality in call automation platforms</Link> across both inbound and outbound directions, giving teams full visibility into performance.</p>
         
         <p>For <strong>inbound campaigns</strong>, the agent is your front door. It greets, qualifies, answers, routes, and resolves. Speed and accuracy are everything. A customer calling with a problem wants resolution in the first 60 seconds. A well-tuned inbound agent achieves that 65–80% of the time.</p>
         
@@ -239,7 +239,7 @@ const BlogPost = () => {
         
         <p>If you're ready to see what an AI phone agent platform could do for your specific call patterns, the next step is simple. Book a short discovery call and bring your top three call drivers. We'll walk through where AI agents fit, where they don't, and what a realistic rollout would look like for your team. No pitch deck, just a practical conversation about whether this is the right move for your business right now.</p>
         
-        <p>Modern customer support is changing fast. The businesses that adapt deliberately, not desperately, are the ones their customers will stay loyal to. To understand how outbound campaigns can complement support operations, explore the guide on <Link href="/blog/stop-outbound-calls-spam-ai-phone-agents" className="text-primary hover:underline font-medium">stopping outbound calls from being labeled as spam</Link>.</p>
+        <p>Modern customer support is changing fast. The businesses that adapt deliberately, not desperately, are the ones their customers will stay loyal to. To understand how outbound campaigns can complement support operations, explore the guide on <Link href="/au/blog/stop-outbound-calls-spam-ai-phone-agents" className="text-primary hover:underline font-medium">stopping outbound calls from being labeled as spam</Link>.</p>
         
         <h2>FAQ</h2>
         

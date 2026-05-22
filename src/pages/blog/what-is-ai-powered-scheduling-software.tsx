@@ -20,10 +20,10 @@ export default function WhatIsAIPoweredSchedulingSoftware() {
     <>
       <title>What is AI-Powered Scheduling Software? | Callacy</title>
       <meta name="description" content="Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals." />
-      <link rel="canonical" href="https://callacy.com/blog/what-is-ai-powered-scheduling-software" />
+      <link rel="canonical" href="https://callacy.com/au/blog/au/what-is-ai-powered-scheduling-software" />
       <meta property="og:title" content="What is AI-Powered Scheduling Software?" />
       <meta property="og:description" content="Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals." />
-      <meta property="og:url" content="https://callacy.com/blog/what-is-ai-powered-scheduling-software" />
+      <meta property="og:url" content="https://callacy.com/au/blog/what-is-ai-powered-scheduling-software" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -290,7 +290,7 @@ export default function WhatIsAIPoweredSchedulingSoftware() {
                   From automating meeting coordination to optimizing calendars and eliminating scheduling conflicts, these systems are transforming how people work. By understanding the different types of AI-powered solutions available and implementing the right tools for specific business needs, professionals can unlock higher levels of organization, efficiency, and time management.
                 </p>
                 <p>
-                  Whether it is a freelancer managing client appointments, a healthcare provider coordinating patient bookings, or a global company scheduling meetings across time zones, AI-powered scheduling software is reshaping productivity at every level. For businesses that also handle inbound phone inquiries, combining AI scheduling with an <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">AI phone answering service</Link> creates a complete automated intake system that captures every lead and confirms every appointment around the clock.
+                  Whether it is a freelancer managing client appointments, a healthcare provider coordinating patient bookings, or a global company scheduling meetings across time zones, AI-powered scheduling software is reshaping productivity at every level. For businesses that also handle inbound phone inquiries, combining AI scheduling with an <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">AI phone answering service</Link> creates a complete automated intake system that captures every lead and confirms every appointment around the clock.
                 </p>
                 <p>
                   As artificial intelligence continues to mature, businesses that adopt these tools early will be better positioned to improve collaboration, enhance operational efficiency, and stay competitive in an increasingly automated future. The question is no longer whether AI scheduling makes sense. The question is how quickly you implement it.

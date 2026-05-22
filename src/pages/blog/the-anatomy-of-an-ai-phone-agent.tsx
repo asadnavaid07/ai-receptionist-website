@@ -52,12 +52,12 @@ export default function TheAnatomyOfAIPhoneAgent() {
               <p className="text-lg text-muted-foreground mb-6">
                 An AI phone agent is not just an upgraded IVR system or a basic automated menu. 
                 It is a complete conversational system powered by multiple layers of artificial intelligence that work together in real time. 
-                These systems can understand speech, interpret meaning, make decisions, respond naturally, and even take actions inside business tools like CRMs or booking systems. They are purpose-built to perform <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link>, and can <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls at once</Link> — something human agents simply cannot do.
+                These systems can understand speech, interpret meaning, make decisions, respond naturally, and even take actions inside business tools like CRMs or booking systems. They are purpose-built to perform <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link>, and can <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls at once</Link> — something human agents simply cannot do.
               </p>
               
               <p className="text-lg text-muted-foreground mb-6">
                 In more practical terms, an AI voice agent or <strong className="font-bold">intelligent phone AI</strong> acts like a virtual employee who can handle inbound and outbound calls without human intervention. 
-                Businesses deploy them through an AI call automation platform, voice workflow automation, AI receptionist software, or AI call handling software to manage high volumes of calls efficiently — creating <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> that scale with demand.
+                Businesses deploy them through an AI call automation platform, voice workflow automation, AI receptionist software, or AI call handling software to manage high volumes of calls efficiently — creating <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> that scale with demand.
               </p>
               
               <p className="text-lg text-muted-foreground">
@@ -702,7 +702,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                   <h3 className="text-xl font-semibold">Guardrails</h3>
                 </div>
                 <p className="text-muted-foreground">
-                  Safety rules ensure AI stays within business guidelines. <Link href="/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring</Link> tools track quality and flag deviations in real time.
+                  Safety rules ensure AI stays within business guidelines. <Link href="/au/blogai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring</Link> tools track quality and flag deviations in real time.
                 </p>
               </motion.div>
 
@@ -765,7 +765,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               
               <p className="text-lg text-muted-foreground">
                 As these systems continue to evolve, the gap between human and AI-driven communication will continue to shrink,
-                making AI answering services and AI call handling software an essential part of modern business infrastructure. For a complete breakdown of how to deploy these systems, explore our <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.
+                making AI answering services and AI call handling software an essential part of modern business infrastructure. For a complete breakdown of how to deploy these systems, explore our <Link href="/au/blogai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.
               </p>
             </motion.div>
           </div>

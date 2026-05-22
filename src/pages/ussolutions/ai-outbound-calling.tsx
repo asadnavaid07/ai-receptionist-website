@@ -85,7 +85,7 @@ export default function AIOutboundPage() {
   useSEO({
     title: "AI Outbound Calling for Businesses | Callacy",
     description: "AI outbound calling that contacts every prospect, qualifies every lead, and books every appointment automatically — 24/7, at a fraction of the cost of a human team.",
-    canonical: "https://callacy.com/us/solutions/ai-outbound-calling",
+    canonical: "https://callacy.com/solutions/ai-outbound-calling",
   });
 
   const painPoints = [
@@ -126,21 +126,21 @@ export default function AIOutboundPage() {
     description: "Every inquiry that comes in after hours deserves a fast response. The AI outbound calling system follows up with each contact, confirms the booking, and keeps the customer updated on arrival time without your plumber ever touching the phone.",
     gradient: "from-rose-500 to-pink-600",
     icon: "🚰",
-    slug: "/us/industries/plumbing"
+    slug: "/industries/plumbing"
   },
   {
     title: "Electricians",
     description: "From new installation requests to urgent fault reports, the AI outbound calling agent reaches out to every lead in your queue, qualifies the job type, and schedules the visit directly into your calendar.",
     gradient: "from-blue-500 to-indigo-600",
     icon: "⚡",
-    slug: "/us/industries/electrician"
+    slug: "/industries/electrician"
   },
   {
     title: "HVAC Services",
     description: "Seasonal demand spikes are hard to manage manually. Automated outbound calling handles follow-ups on service requests, maintenance reminders, and quote confirmations so no job slips through during your busiest weeks.",
     gradient: "from-emerald-500 to-teal-600",
     icon: "❄️",
-    slug: "/us/industries/hvac"
+    slug: "/industries/hvac"
   },
 ];
 
@@ -167,7 +167,7 @@ export default function AIOutboundPage() {
     <>
       <title>AI Outbound Calling for Businesses | Callacy</title>
       <meta name="description" content="AI outbound calling that contacts every prospect, qualifies every lead, and books every appointment automatically — 24/7, at a fraction of the cost of a human team." />
-      <link rel="canonical" href="https://callacy.com/us/solutions/ai-outbound-calling" />
+      <link rel="canonical" href="https://callacy.com/solutions/ai-outbound-calling" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -184,7 +184,7 @@ export default function AIOutboundPage() {
             <ol className="flex items-center space-x-2 text-xs font-medium text-muted-foreground uppercase tracking-widest">
               <li><a href="/" className="hover:text-foreground transition-colors">Home</a></li>
               <ChevronRight size={12} />
-              <li><a href="/us/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
+              <li><a href="/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
               <ChevronRight size={12} />
               <li className="text-foreground">AI Outbound Calling</li>
             </ol>
@@ -471,10 +471,10 @@ export default function AIOutboundPage() {
               <h3 className="text-xl font-bold text-foreground mb-8 text-center">Explore More AI Voice Solutions</h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
-                  { title: "AI Inbound Call Answering", href: "/us/solutions/ai-phone-answering", color: "text-rose-600" },
-                  { title: "AI Lead Qualification", href: "/us/solutions/ai-lead-qualification", color: "text-blue-600" },
-                  { title: "AI Call Center", href: "/us/solutions/ai-call-center", color: "text-emerald-600" },
-                  { title: "AI Appointment Scheduling", href: "/us/solutions/ai-appointment-scheduling", color: "text-orange-600" },
+                  { title: "AI Inbound Call Answering", href: "/solutions/ai-phone-answering", color: "text-rose-600" },
+                  { title: "AI Lead Qualification", href: "/solutions/ai-lead-qualification", color: "text-blue-600" },
+                  { title: "AI Call Center", href: "/solutions/ai-call-center", color: "text-emerald-600" },
+                  { title: "AI Appointment Scheduling", href: "/solutions/ai-appointment-scheduling", color: "text-orange-600" },
                 ].map((link, i) => (
                   <a
                     key={i}

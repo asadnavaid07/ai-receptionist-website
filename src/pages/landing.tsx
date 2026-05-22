@@ -447,12 +447,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* Voice → Action Section - The Differentiator */}
-      <section id="features" aria-label="From Conversation to Action – Callacy AI Core Features" className="py-24 relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-        {/* Background Effects */}
-        <div className="absolute inset-0">
-          <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-primary/5 dark:bg-primary/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-rose-600/5 dark:bg-rose-600/10 rounded-full blur-3xl" />
-        </div>
+      <section id="features" aria-label="From Conversation to Action – Callacy AI Core Features" className="py-24 cv-auto relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
         
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
@@ -512,8 +507,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: Math.min(0.1 * i, 0.2) }}
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  className="group relative p-5 rounded-2xl bg-white dark:bg-white/5 backdrop-blur-sm border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-sm hover:shadow-md transition-all duration-300"
+                  className="group relative p-5 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 shadow-sm hover:shadow-md hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-5 transition-opacity`} />
                   <div className="relative flex items-start gap-4">
@@ -607,7 +601,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* NL Workflow Automation — Redesigned */}
-      <section id="nl-workflow" aria-label="Natural Language Workflow Automation – Build AI Workflows in Plain English" className="py-32 relative overflow-hidden">
+      <section id="nl-workflow" aria-label="Natural Language Workflow Automation – Build AI Workflows in Plain English" className="py-32 cv-auto relative overflow-hidden">
         {/* Background layers */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-red-50/50 to-rose-50/30 dark:from-slate-950 dark:via-red-950/20 dark:to-slate-950" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-700/25 to-transparent" />
@@ -976,10 +970,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* Contact Flows Infographic */}
-      <section id="workflows" className="py-24 relative overflow-hidden">
-        {/* Background Effects */}
+      <section id="workflows" className="py-24 cv-auto relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-rose-50/30 to-slate-50 dark:from-slate-900 dark:via-rose-900/10 dark:to-slate-900" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-red-700/10 via-transparent to-transparent rounded-full blur-3xl" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
@@ -1273,7 +1265,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* How It Works - Vertical Timeline */}
-      <section id="how-it-works" className="py-24 bg-gradient-to-b from-background via-red-700/5 to-background overflow-hidden">
+      <section id="how-it-works" className="py-24 cv-auto bg-gradient-to-b from-background via-red-700/5 to-background overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="initial"
@@ -1503,7 +1495,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* Industries Section - Real-World Applications */}
-      <section id="industries" className="py-24 relative overflow-hidden">
+      <section id="industries" className="py-24 cv-auto relative overflow-hidden">
         {/* Light gradient background */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-red-700/10 via-transparent to-transparent" />
@@ -1681,7 +1673,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* Pricing Preview */}
-      <section id="pricing" aria-label="Callacy AI Pricing Plans" className="py-24 bg-card/30">
+      <section id="pricing" aria-label="Callacy AI Pricing Plans" className="py-24 cv-auto bg-card/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="initial"
@@ -1812,7 +1804,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="py-24 relative overflow-hidden">
+      <section id="testimonials" className="py-24 cv-auto relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-red-700/5 to-slate-50 dark:from-slate-900 dark:via-red-700/5 dark:to-slate-900" />
         
@@ -1944,11 +1936,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" aria-label="Frequently Asked Questions about Callacy AI" className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-0 w-72 h-72 bg-red-700/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-0 w-72 h-72 bg-red-800/5 rounded-full blur-3xl" />
-        </div>
+      <section id="faq" aria-label="Frequently Asked Questions about Callacy AI" className="py-24 cv-auto relative overflow-hidden">
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="initial"
@@ -2061,11 +2049,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </section>
 
       {/* CTA Section */}
-      <section id="cta" aria-label="Get started with Callacy AI for free" className="py-24 bg-gradient-to-br from-red-700/20 via-red-800/10 to-background relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-600/20 rounded-full blur-3xl" />
-        </div>
+      <section id="cta" aria-label="Get started with Callacy AI for free" className="py-24 cv-auto bg-gradient-to-br from-red-700/20 via-red-800/10 to-background relative overflow-hidden">
         
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div

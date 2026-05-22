@@ -27,10 +27,10 @@ export default function USHowToBuildAIVoiceAgent() {
     <>
       <title>How to Build an AI Voice Agent | Callacy</title>
       <meta name="description" content="Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations." />
-      <link rel="canonical" href="https://callacy.com/us/blog/how-to-build-ai-voice-agent" />
+      <link rel="canonical" href="https://callacy.com/blog/how-to-build-ai-voice-agent" />
       <meta property="og:title" content="How to Build an AI Voice Agent" />
       <meta property="og:description" content="Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations." />
-      <meta property="og:url" content="https://callacy.com/us/blog/how-to-build-ai-voice-agent" />
+      <meta property="og:url" content="https://callacy.com/blog/how-to-build-ai-voice-agent" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -50,7 +50,7 @@ export default function USHowToBuildAIVoiceAgent() {
 
                 {/* Header */}
                 <div className="not-prose mb-10">
-                  <Link href="/us/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+                  <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
                     ← Back to Blog
                   </Link>
                   <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -82,7 +82,7 @@ export default function USHowToBuildAIVoiceAgent() {
                   This is a working developer's guide to how to build an AI voice agent in 2026, written for engineers, technical founders, and product teams in the United States. It covers what's actually happening under the hood, the real tech stack choices and their trade-offs, the latency budget that separates good from unusable, the integration paths into US telephony and CRM systems, and the small list of mistakes that quietly kill most first builds. No vague pep talks, no vendor cheerleading, just the working playbook for shipping something real.
                 </p>
                 <p>
-                  If you're approaching this from the business side rather than the engineering side and want to understand what these systems deliver in production, see our guide to the <Link href="/us/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service for US businesses</Link> for a buyer's-eye view of the market.
+                  If you're approaching this from the business side rather than the engineering side and want to understand what these systems deliver in production, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service for US businesses</Link> for a buyer's-eye view of the market.
                 </p>
 
                 {/* Section 1 */}
@@ -103,7 +103,7 @@ export default function USHowToBuildAIVoiceAgent() {
                   Why are US businesses investing so heavily? The economics. The Bureau of Labor Statistics reports median pay for customer service representatives at $19.08 per hour. An avoidable 10 seconds of handle time across 10 million calls a year equals roughly $530,000 in wages alone, before benefits, occupancy, or vendor costs. When a well-built voice agent shaves real seconds off real conversations at scale, the ROI math is brutal in the best way.
                 </p>
                 <p>
-                  For a clear-eyed look at what this means for a small business deploying these systems without an in-house engineering team, see our breakdown of the <Link href="/us/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link>.
+                  For a clear-eyed look at what this means for a small business deploying these systems without an in-house engineering team, see our breakdown of the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link>.
                 </p>
 
                 {/* Section 2 */}
@@ -127,7 +127,7 @@ export default function USHowToBuildAIVoiceAgent() {
                   This is where voice quality lives or dies. ElevenLabs Flash v2.5 leads the industry with 75ms time-to-first-audio and naturalness at roughly $0.050 per 1,000 characters. Cartesia Sonic offers 40–95ms latency at a competitive $0.038 per 1,000 characters, purpose-built for real-time conversation. Deepgram Aura-2 delivers sub-150ms latency at $0.030 per 1,000 characters, making it the cost-effective enterprise choice. PlayHT offers roughly 300ms of latency, an extensive voice library, and lower pricing.
                 </p>
                 <p>
-                  TTS quality directly determines whether callers stick with the conversation or hang up. For a real-world comparison of how voice quality holds up in noisy calling environments, see our breakdown of the <Link href="/us/blog/best-ai-phone-call-agent-with-background-noise" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone call agent with background noise handling</Link>.
+                  TTS quality directly determines whether callers stick with the conversation or hang up. For a real-world comparison of how voice quality holds up in noisy calling environments, see our breakdown of the <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone call agent with background noise handling</Link>.
                 </p>
 
                 <h3>Machine Learning and Continuous Improvement</h3>
@@ -276,7 +276,7 @@ export default function USHowToBuildAIVoiceAgent() {
                   After the call, the agent should trigger downstream automation: SMS confirmation to the caller, calendar event creation, CRM record update, ticket creation, and an escalation alert to a human team member when the conversation reaches a complexity threshold. Zapier, Make, and n8n cover most US small business use cases. For enterprise deployments, direct API integration is cleaner.
                 </p>
                 <p>
-                  For a clear picture of what this end-to-end workflow looks like in production for a US-facing product, see our overview of the <Link href="/us/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI answering service architectures</Link> and what buyers should expect from the integration layer.
+                  For a clear picture of what this end-to-end workflow looks like in production for a US-facing product, see our overview of the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI answering service architectures</Link> and what buyers should expect from the integration layer.
                 </p>
 
                 {/* Section 9 */}
@@ -315,7 +315,7 @@ export default function USHowToBuildAIVoiceAgent() {
                   Secure deployment fundamentals: TLS encryption for all transport, encrypted-at-rest storage for any retained data, role-based access control on dashboards and transcripts, HIPAA-compliant infrastructure with signed BAAs for healthcare, SOC 2 Type II for enterprise customers, and PCI DSS for any payment handling.
                 </p>
                 <p>
-                  For a balanced view of the compliance and risk dimensions, including where AI voice agents genuinely fall short, see our breakdown of the <Link href="/us/blog/5-disadvantages-of-ai" className="text-blue-600 dark:text-blue-400 hover:underline">5 disadvantages of AI</Link> that teams should plan around before shipping to production.
+                  For a balanced view of the compliance and risk dimensions, including where AI voice agents genuinely fall short, see our breakdown of the <Link href="/blog/5-disadvantages-of-ai" className="text-blue-600 dark:text-blue-400 hover:underline">5 disadvantages of AI</Link> that teams should plan around before shipping to production.
                 </p>
 
                 {/* Section 11 */}
@@ -358,7 +358,7 @@ export default function USHowToBuildAIVoiceAgent() {
                   Healthcare, particularly dental and small group medical practices, for patient appointment management and HIPAA-compliant intake. Real estate brokerages for buyer qualification and after-hours listing inquiries. E-commerce brands for order, return, and shipping support. Financial services for KYC verification, account inquiries, and outbound collections. Logistics and delivery companies for dispatch updates and exception handling. Home services (HVAC, plumbing, electrical, roofing) for emergency dispatch and missed-call recovery, which is where the highest ROI in the US small business segment consistently shows up.
                 </p>
                 <p>
-                  For how these same use cases look from the product deployment side rather than the engineering side, see our guide to the <Link href="/us/blog/top-rated-ai-outbound-calling-software-for-business" className="text-blue-600 dark:text-blue-400 hover:underline">top-rated AI outbound calling software for business</Link> — covering the platforms that productize these technical stacks for specific industry workflows.
+                  For how these same use cases look from the product deployment side rather than the engineering side, see our guide to the <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-blue-600 dark:text-blue-400 hover:underline">top-rated AI outbound calling software for business</Link> — covering the platforms that productize these technical stacks for specific industry workflows.
                 </p>
 
                 {/* Section 14 */}
@@ -398,7 +398,7 @@ export default function USHowToBuildAIVoiceAgent() {
                   Voice AI is no longer a frontier technology in 2026. It's becoming infrastructure, just as payment processing or analytics did a decade ago. The engineers and product teams treating it that way — as core plumbing rather than a novelty — are the ones who'll quietly own the next chapter of US business communication.
                 </p>
                 <p>
-                  If you're evaluating the finished product side of this market — what small US businesses should deploy rather than build — see our companion guide to the <Link href="/us/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link>.
+                  If you're evaluating the finished product side of this market — what small US businesses should deploy rather than build — see our companion guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link>.
                 </p>
 
                 {/* CTA */}

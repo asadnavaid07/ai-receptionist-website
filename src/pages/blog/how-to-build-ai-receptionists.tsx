@@ -8,10 +8,10 @@ export default function HowToBuildAIReceptionists() {
     <>
       <title>How to Build AI Receptionists | Callacy</title>
       <meta name="description" content="Learn how to build AI receptionists step by step. Discover tools, features, costs, and best practices to launch a smart AI answering service for your business." />
-      <link rel="canonical" href="https://callacy.com/blog/how-to-build-ai-receptionists" />
+      <link rel="canonical" href="https://callacy.com/au/blog/how-to-build-ai-receptionists" />
       <meta property="og:title" content="How to Build AI Receptionists" />
       <meta property="og:description" content="Learn how to build AI receptionists step by step. Discover tools, features, costs, and best practices to launch a smart AI answering service for your business." />
-      <meta property="og:url" content="https://callacy.com/blog/how-to-build-ai-receptionists" />
+      <meta property="og:url" content="https://callacy.com/au/blog/how-to-build-ai-receptionists" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

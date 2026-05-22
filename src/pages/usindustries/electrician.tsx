@@ -31,7 +31,7 @@ export default function ElectricianIndustry() {
   useSEO({
     title: "AI Receptionist for Electricians | Callacy",
     description: "If you are an electrician or electrical contractor who stays busy on job sites and keeps missing incoming calls, you are losing high-paying customers every single day. Callacy's AI receptionist answers every call, books every job, and handles your front desk 24/7.",
-    canonical: "https://callacy.com/us/industries/electrician",
+    canonical: "https://callacy.com/industries/electrician",
   });
 
   const bottleneckCards = [
@@ -187,10 +187,10 @@ export default function ElectricianIndustry() {
     <>
       <title>AI Receptionist for Electricians | Callacy</title>
       <meta name="description" content="If you are an electrician or electrical contractor who stays busy on job sites and keeps missing incoming calls, you are losing high-paying customers every single day. Callacy's AI receptionist answers every call, books every job, and handles your front desk 24/7." />
-      <link rel="canonical" href="https://callacy.com/us/industries/electrician" />
+      <link rel="canonical" href="https://callacy.com/industries/electrician" />
       <meta property="og:title" content="AI Receptionist for Electricians | Callacy" />
       <meta property="og:description" content="Callacy's AI receptionist answers every call, books every job, and handles your electrical business front desk 24/7 so no paid contract ever gets missed." />
-      <meta property="og:url" content="https://callacy.com/us/industries/electrician" />
+      <meta property="og:url" content="https://callacy.com/industries/electrician" />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

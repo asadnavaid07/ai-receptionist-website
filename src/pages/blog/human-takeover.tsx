@@ -27,7 +27,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy",
   "description": "Learn about Callacy's Human Takeover feature, allowing live agents to monitor and jump into ongoing AI-handled calls instantly. Combining automation efficiency with human empathy when it counts.",
-  "url": "https://callacy.com/blog/human-takeover",
+  "url": "https://callacy.com/au/blog/human-takeover",
   "datePublished": "2025-02-01",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -40,10 +40,10 @@ export default function HumanTakeover() {
     <>
       <title>Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy</title>
       <meta name="description" content="Learn about Callacy's Human Takeover feature, allowing live agents to monitor and jump into ongoing AI-handled calls instantly. We ensure that your AI calls have a human safety net, combining automation efficiency with human empathy when it counts." />
-      <link rel="canonical" href="https://callacy.com/blog/human-takeover" />
+      <link rel="canonical" href="https://callacy.com/au/blog/human-takeover" />
       <meta property="og:title" content="Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy" />
       <meta property="og:description" content="Learn about Callacy's Human Takeover feature, allowing live agents to monitor and jump into ongoing AI-handled calls instantly. AI automation with a human safety net." />
-      <meta property="og:url" content="https://callacy.com/blog/human-takeover" />
+      <meta property="og:url" content="https://callacy.com/au/blog/human-takeover" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -271,7 +271,7 @@ export default function HumanTakeover() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-center mb-8">Explore More Features</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <Link href="/blog/ai-call-escalation">
+              <Link href="/au/blogai-call-escalation">
                 <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
@@ -285,7 +285,7 @@ export default function HumanTakeover() {
                   </div>
                 </div>
               </Link>
-              <Link href="/blog/voice-based-automation">
+              <Link href="/au/blogvoice-based-automation">
                 <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">

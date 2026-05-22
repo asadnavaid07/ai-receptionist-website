@@ -85,7 +85,7 @@ export default function AICustomerSupportPage() {
   useSEO({
     title: "AI Customer Support Software for Businesses | Callacy",
     description: "Stop losing business to voicemail. Our AI customer support assistant answers on the first ring, qualifies callers, and books appointments 24 hours a day, at a fraction of the cost of a receptionist.",
-    canonical: "https://callacy.com/us/solutions/ai-customer-support",
+    canonical: "https://callacy.com/solutions/ai-customer-support",
   });
 
   const painPoints = [
@@ -126,21 +126,21 @@ export default function AICustomerSupportPage() {
       description: "Handle service requests, emergency dispatch, and seasonal maintenance scheduling around the clock without putting callers on hold.",
       gradient: "from-blue-500 to-indigo-600",
       icon: "❄️",
-      slug: "/us/industries/hvac",
+      slug: "/industries/hvac",
     },
     {
       title: "Roofing Contractors",
       description: "Capture storm-damage leads the moment homeowners call, qualify job scope, and book inspections before competitors pick up.",
       gradient: "from-orange-500 to-amber-600",
       icon: "🏠",
-      slug: "/us/industry/roofing",
+      slug: "/industry/roofing",
     },
     {
       title: "Insurance Agencies",
       description: "Screen inbound policy inquiries, route claims calls to the right adjuster, and follow up with prospects after hours automatically.",
       gradient: "from-emerald-500 to-teal-600",
       icon: "🛡️",
-      slug: "/us/industry/insurance",
+      slug: "/industry/insurance",
     },
   ];
 
@@ -167,7 +167,7 @@ export default function AICustomerSupportPage() {
     <>
       <title>AI Customer Support Software for Businesses | Callacy</title>
       <meta name="description" content="Stop losing business to voicemail. Our AI customer support assistant answers on the first ring, qualifies callers, and books appointments 24 hours a day, at a fraction of the cost of a receptionist." />
-      <link rel="canonical" href="https://callacy.com/us/solutions/ai-customer-support" />
+      <link rel="canonical" href="https://callacy.com/solutions/ai-customer-support" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -184,7 +184,7 @@ export default function AICustomerSupportPage() {
             <ol className="flex items-center space-x-2 text-xs font-medium text-muted-foreground uppercase tracking-widest">
               <li><a href="/" className="hover:text-foreground transition-colors">Home</a></li>
               <ChevronRight size={12} />
-              <li><a href="/us/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
+              <li><a href="/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
               <ChevronRight size={12} />
               <li className="text-foreground">AI Customer Support</li>
             </ol>
@@ -470,10 +470,10 @@ export default function AICustomerSupportPage() {
               <h3 className="text-xl font-bold text-foreground mb-8 text-center">Explore More AI Voice Solutions</h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
-                  { title: "AI Phone Answering", href: "/us/solutions/ai-phone-answering", color: "text-rose-600" },
-                  { title: "AI Lead Qualification", href: "/us/solutions/ai-lead-qualification", color: "text-blue-600" },
-                  { title: "AI Appointment Booking", href: "/us/solutions/ai-appointment-booking", color: "text-emerald-600" },
-                  { title: "AI Outbound Calling", href: "/us/solutions/ai-outbound-calling", color: "text-orange-600" },
+                  { title: "AI Phone Answering", href: "/solutions/ai-phone-answering", color: "text-rose-600" },
+                  { title: "AI Lead Qualification", href: "/solutions/ai-lead-qualification", color: "text-blue-600" },
+                  { title: "AI Appointment Booking", href: "/solutions/ai-appointment-booking", color: "text-emerald-600" },
+                  { title: "AI Outbound Calling", href: "/solutions/ai-outbound-calling", color: "text-orange-600" },
                 ].map((link, i) => (
                   <a
                     key={i}

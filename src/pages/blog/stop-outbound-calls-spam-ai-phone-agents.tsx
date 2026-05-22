@@ -40,7 +40,7 @@ export default function StopOutboundCallsSpamBlog() {
     setMeta("description", "Learn how to prevent outbound calls from being labeled as spam using AI phone agents. Discover proven strategies for voice workflow automation and compliant calling systems.");
     setMeta("og:title", "How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents", true);
     setMeta("og:description", "Learn how to prevent outbound calls from being labeled as spam using AI phone agents. Discover proven strategies for voice workflow automation and compliant calling systems.", true);
-    setMeta("og:url", "https://callacy.com/blog/stop-outbound-calls-spam-ai-phone-agents", true);
+    setMeta("og:url", "https://callacy.com/au/blog/stop-outbound-calls-spam-ai-phone-agents", true);
     setMeta("twitter:title", "How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents");
     setMeta("twitter:description", "Learn how to prevent outbound calls from being labeled as spam using AI phone agents. Discover proven strategies for voice workflow automation and compliant calling systems.");
     setMeta("twitter:card", "summary_large_image");
@@ -49,10 +49,10 @@ export default function StopOutboundCallsSpamBlog() {
     if (!canonical) {
       const link = document.createElement("link");
       link.setAttribute("rel", "canonical");
-      link.setAttribute("href", "https://callacy.com/blog/stop-outbound-calls-spam-ai-phone-agents");
+      link.setAttribute("href", "https://callacy.com/au/blog/stop-outbound-calls-spam-ai-phone-agents");
       document.head.appendChild(link);
     } else {
-      canonical.setAttribute("href", "https://callacy.com/blog/stop-outbound-calls-spam-ai-phone-agents");
+      canonical.setAttribute("href", "https://callacy.com/au/blog/stop-outbound-calls-spam-ai-phone-agents");
     }
 
     const articleSchema = {
@@ -70,7 +70,7 @@ export default function StopOutboundCallsSpamBlog() {
       "dateModified": "2026-05-01",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://callacy.com/blog/stop-outbound-calls-spam-ai-phone-agents"
+        "@id": "https://callacy.com/au/blog/stop-outbound-calls-spam-ai-phone-agents"
       }
     };
 
@@ -144,7 +144,7 @@ export default function StopOutboundCallsSpamBlog() {
               </ul>
 
               <p>This is especially important for healthcare, real estate, and financial services, where phone outreach drives conversions.</p>
-              <p>Transitioning from theory to practice, this guide will focus on tangible operational fixes using <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline">AI phone agents</Link>, voice workflows and compliant outbound systems.</p>
+              <p>Transitioning from theory to practice, this guide will focus on tangible operational fixes using <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline">AI phone agents</Link>, voice workflows and compliant outbound systems.</p>
             </motion.div>
 
             <motion.div variants={fadeInUp} className="bg-card border border-border rounded-2xl p-8 shadow-sm">
@@ -167,7 +167,7 @@ export default function StopOutboundCallsSpamBlog() {
                 </div>
                 <div className="flex gap-4">
                   <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-red-600">4</div>
-                  <div><strong>Non-Human Calling Patterns</strong><br/>Modern <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">AI phone agents handling multiple calls</Link> and voice workflow automation change this.</div>
+                  <div><strong>Non-Human Calling Patterns</strong><br/>Modern <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">AI phone agents handling multiple calls</Link> and voice workflow automation change this.</div>
                 </div>
               </div>
             </motion.div>
@@ -180,7 +180,7 @@ export default function StopOutboundCallsSpamBlog() {
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 my-6"
               />
 
-              <p>AI is not just about automation — it’s about making outbound calls behave like real humans at scale. This is the core promise of <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline">agentic AI handling calls without human help</Link>.</p>
+              <p>AI is not just about automation — it’s about making outbound calls behave like real humans at scale. This is the core promise of <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline">agentic AI handling calls without human help</Link>.</p>
               <p>A modern AI phone agent platform can dramatically reduce spam labeling by improving call behavior authenticity, conversational flow, timing distribution, and engagement quality.</p>
 
               <h3>1. Human-Like Voice Interaction Patterns</h3>
@@ -196,7 +196,7 @@ export default function StopOutboundCallsSpamBlog() {
               <p>Branded Caller ID, CNAM registration, and verified numbers build carrier trust.</p>
 
               <h3>5. Adaptive Outbound Campaign Intelligence</h3>
-              <p>AI rotates numbers, adjusts scripts, and reinforces successful strategies in real time. Pair this with <Link href="/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline">AI call monitoring</Link> to track the performance of each campaign and catch quality drops early.</p>
+              <p>AI rotates numbers, adjusts scripts, and reinforces successful strategies in real time. Pair this with <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline">AI call monitoring</Link> to track the performance of each campaign and catch quality drops early.</p>
             </motion.div>
 
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
@@ -218,7 +218,7 @@ export default function StopOutboundCallsSpamBlog() {
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none space-y-8">
               <h2>Industry-Specific Applications</h2>
               <h3>Healthcare: Appointment Reminders Without Spam Flags</h3>
-              <p>Using <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">AI phone agents</Link> with intelligent spacing and HIPAA-compliant workflows.</p>
+              <p>Using <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">AI phone agents</Link> with intelligent spacing and HIPAA-compliant workflows.</p>
 
               <h3>Real Estate: High-Volume Lead Follow-Up</h3>
               <p>Voice workflow automation for personalized, relevant outreach.</p>
@@ -229,7 +229,7 @@ export default function StopOutboundCallsSpamBlog() {
 
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
               <h2>White-Label AI Calling Platforms for Agencies</h2>
-              <p>Many agencies now use white label AI calling platforms to offer services under their own brand. This makes it easy to <Link href="/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">sell AI voice agents to local businesses</Link> as a recurring managed service.</p>
+              <p>Many agencies now use white label AI calling platforms to offer services under their own brand. This makes it easy to <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">sell AI voice agents to local businesses</Link> as a recurring managed service.</p>
             </motion.div>
 
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
@@ -245,7 +245,7 @@ export default function StopOutboundCallsSpamBlog() {
 
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
               <h2>How to Properly Structure AI-Powered Outbound Campaigns</h2>
-              <p>A modern system should combine AI Phone Agent Layer, Voice Workflow Automation, CRM Integration, and Compliance & Identity Layer. Together, these form <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline">intelligent phone workflows</Link> that protect your caller reputation while scaling outreach efficiently.</p>
+              <p>A modern system should combine AI Phone Agent Layer, Voice Workflow Automation, CRM Integration, and Compliance & Identity Layer. Together, these form <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline">intelligent phone workflows</Link> that protect your caller reputation while scaling outreach efficiently.</p>
             </motion.div>
 
             <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
@@ -255,13 +255,13 @@ export default function StopOutboundCallsSpamBlog() {
               <p>Most likely due to low engagement rates, high call volume, poor caller reputation or lack of verified caller identity.</p>
 
               <h3>2. Can AI phone agents really reduce spam labeling?</h3>
-              <p>Yes. Understanding the <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline">anatomy of an AI phone agent</Link> reveals why — these systems improve human-like conversation patterns, engagement signals, and pacing to avoid carrier flags.</p>
+              <p>Yes. Understanding the <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline">anatomy of an AI phone agent</Link> reveals why — these systems improve human-like conversation patterns, engagement signals, and pacing to avoid carrier flags.</p>
 
               <h3>3. Do outbound campaigns still work in 2026?</h3>
               <p>Yes but only when powered by intelligent systems like AI voice automation and compliant call workflows.</p>
 
               <h3>4. What industries benefit most from AI phone agents?</h3>
-              <p>Healthcare, real estate, financial services, insurance and customer support-heavy businesses. Read about the rise of <Link href="/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline">AI agents in modern customer support</Link> to understand the broader trend across these sectors.</p>
+              <p>Healthcare, real estate, financial services, insurance and customer support-heavy businesses. Read about the rise of <Link href="/au/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline">AI agents in modern customer support</Link> to understand the broader trend across these sectors.</p>
 
               <h3>5. How does voice workflow automation help?</h3>
               <p>It controls call timing, routing, retries and personalization to make outbound campaigns more natural.</p>
@@ -274,7 +274,7 @@ export default function StopOutboundCallsSpamBlog() {
               <h2>Conclusion: How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents</h2>
               <p>Getting outbound calls flagged as spam is no longer just a telecom issue — it’s a direct business performance problem.</p>
               <p>The key takeaway is simple: modern spam filters look at behavior, trust, and engagement.</p>
-              <p>This is exactly where <Link href="/blog/traditional-systems-vs-callacy-ai-solutions" className="text-primary hover:underline font-medium">AI phone agents</Link> and voice workflow automation change the game.</p>
+              <p>This is exactly where <Link href="/au/blog/traditional-systems-vs-callacy-ai-solutions" className="text-primary hover:underline font-medium">AI phone agents</Link> and voice workflow automation change the game.</p>
               <p>When your calls sound human, behave intelligently and respect engagement signals, carriers stop treating them like spam — and customers start answering again. See how Callacy vs Bland AI compares when it comes to spam prevention and call quality.</p>
             </motion.div>
 

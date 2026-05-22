@@ -22,10 +22,10 @@ export default function WhatIsAnAIVoiceAgent() {
     <>
       <title>What Is an AI Voice Agent? | Callacy</title>
       <meta name="description" content="An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026." />
-      <link rel="canonical" href="https://callacy.com/blog/what-is-an-ai-voice-agent" />
+      <link rel="canonical" href="https://callacy.com/au/blog/what-is-an-ai-voice-agent" />
       <meta property="og:title" content="What Is an AI Voice Agent?" />
       <meta property="og:description" content="An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026." />
-      <meta property="og:url" content="https://callacy.com/blog/what-is-an-ai-voice-agent" />
+      <meta property="og:url" content="https://callacy.com/au/blog/what-is-an-ai-voice-agent" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -45,7 +45,7 @@ export default function WhatIsAnAIVoiceAgent() {
 
                 {/* Header */}
                 <div className="not-prose mb-10">
-                  <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+                  <Link href="/au/blog/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
                     ← Back to Blog
                   </Link>
                   <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -104,7 +104,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   You will find them being used across many industries today. Healthcare clinics use them for appointment reminders and intake. Real estate teams use them to qualify buyer and seller leads. Security companies use them for after-hours alarm response. Restaurants use them to take reservations and answer FAQs. Local service businesses, like HVAC, plumbing, and salons, use them so no inquiry ever goes to voicemail.
                 </p>
                 <p>
-                  For a deeper look at the anatomy of how these systems are built, read our guide on <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.
+                  For a deeper look at the anatomy of how these systems are built, read our guide on <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.
                 </p>
 
                 <h2 id="how-it-works">How Do AI Voice Agents Work?</h2>
@@ -141,7 +141,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   <li>Helpdesk tools like Zendesk and Freshdesk for support tickets</li>
                 </ul>
                 <p>
-                  This is what turns a smart-sounding voice into a real productivity tool. For a practical look at how intelligent phone workflows are managed end-to-end, see our piece on <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">how Callacy AI manages intelligent phone workflows</Link>.
+                  This is what turns a smart-sounding voice into a real productivity tool. For a practical look at how intelligent phone workflows are managed end-to-end, see our piece on <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">how Callacy AI manages intelligent phone workflows</Link>.
                 </p>
 
                 <h3>Real-Time Learning and Automation</h3>
@@ -201,7 +201,7 @@ export default function WhatIsAnAIVoiceAgent() {
 
                 <h3>Hidden Costs to Watch For</h3>
                 <p>
-                  Before signing any contract, ask about setup fees, integration costs, premium voice add-ons, and charges for extra automation workflows. These can quietly double a quoted price. For a detailed side-by-side pricing comparison, read our full breakdown of <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost versus AI phone agents in 2026</Link>.
+                  Before signing any contract, ask about setup fees, integration costs, premium voice add-ons, and charges for extra automation workflows. These can quietly double a quoted price. For a detailed side-by-side pricing comparison, read our full breakdown of <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost versus AI phone agents in 2026</Link>.
                 </p>
 
                 <h2 id="big-four">Who Are the Big 4 AI Agents?</h2>
@@ -245,7 +245,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   Faster customer support results from zero hold times and immediate query resolution, directly improving customer satisfaction scores. Lead qualification automation lets the AI screen, score, and route inquiries to the right team, so your sales reps only spend time on calls that are actually worth their attention. Appointment scheduling happens directly during the call, eliminating back-and-forth emails and reducing no-shows through automated reminders.
                 </p>
                 <p>
-                  Multilingual communication opens your business to customers who speak languages your staff might not, unlocking a huge opportunity for clinics, real estate teams, and service businesses in diverse cities. And scalability means you can handle 10 calls or 10,000 calls without hiring more people, which is especially valuable during seasonal spikes, marketing campaigns, or unexpected surges. To understand how this works technically, read our piece on <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">how AI phone agents handle multiple calls at the same time</Link>.
+                  Multilingual communication opens your business to customers who speak languages your staff might not, unlocking a huge opportunity for clinics, real estate teams, and service businesses in diverse cities. And scalability means you can handle 10 calls or 10,000 calls without hiring more people, which is especially valuable during seasonal spikes, marketing campaigns, or unexpected surges. To understand how this works technically, read our piece on <Link href="/au/blog//how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">how AI phone agents handle multiple calls at the same time</Link>.
                 </p>
 
                 <h2 id="challenges">Challenges and Limitations of AI Voice Agents</h2>
@@ -256,7 +256,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   Accent recognition can struggle with very thick regional accents or low-quality phone connections, though this is improving every quarter. Complex conversations with multiple branching needs sometimes confuse even advanced models, especially when callers shift topics rapidly or speak in fragments. Internet dependency means a poor connection can affect call quality, which is why most providers recommend stable VoIP setups. Privacy concerns remain top of mind for many customers, especially in healthcare and finance, so being upfront about AI use builds trust rather than breaks it.
                 </p>
                 <p>
-                  And there are still moments when a human handoff is necessary, such as emotional support situations, escalations, or unusual edge cases. The best AI voice agent deployment plan for these moments is to plan for them rather than pretending they will never happen, and to build smooth transfer flows that hand the call off to a real person without making the customer repeat themselves. For a broader view of how AI fits alongside human support, see our analysis of <Link href="/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">the role of AI agents in modern customer support</Link>.
+                  And there are still moments when a human handoff is necessary, such as emotional support situations, escalations, or unusual edge cases. The best AI voice agent deployment plan for these moments is to plan for them rather than pretending they will never happen, and to build smooth transfer flows that hand the call off to a real person without making the customer repeat themselves. For a broader view of how AI fits alongside human support, see our analysis of <Link href="/au/blog//ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">the role of AI agents in modern customer support</Link>.
                 </p>
 
                 <h2 id="industries">Industries Using AI Voice Agents</h2>
@@ -266,7 +266,7 @@ export default function WhatIsAnAIVoiceAgent() {
 
                 <h3>Healthcare</h3>
                 <p>
-                  Clinics and hospitals use AI voice agents for appointment booking, reminders, prescription refills, and after-hours triage routing. For a detailed look, see our piece on <Link href="/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-primary hover:underline font-medium">how AI receptionists help hospitals and urgent care centers</Link>.
+                  Clinics and hospitals use AI voice agents for appointment booking, reminders, prescription refills, and after-hours triage routing. For a detailed look, see our piece on <Link href="/au/blog//how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-primary hover:underline font-medium">how AI receptionists help hospitals and urgent care centers</Link>.
                 </p>
 
                 <h3>Security Companies</h3>
@@ -291,7 +291,7 @@ export default function WhatIsAnAIVoiceAgent() {
 
                 <h3>Local Service Businesses</h3>
                 <p>
-                  Plumbers, electricians, HVAC techs, cleaners, salons, and home service pros use AI voice agents to make sure no inquiry is ever lost. For these businesses, a missed call often equals a lost job. See how these industries automate their appointments in our guide on <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">how healthcare, legal, and real estate businesses automate appointments with Callacy AI</Link>.
+                  Plumbers, electricians, HVAC techs, cleaners, salons, and home service pros use AI voice agents to make sure no inquiry is ever lost. For these businesses, a missed call often equals a lost job. See how these industries automate their appointments in our guide on <Link href="/au/blog//healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">how healthcare, legal, and real estate businesses automate appointments with Callacy AI</Link>.
                 </p>
 
                 <h2 id="vs-human">AI Voice Agents vs Human Receptionists</h2>
@@ -329,7 +329,7 @@ export default function WhatIsAnAIVoiceAgent() {
                 </div>
 
                 <p>
-                  For most businesses, the smart move is not to replace humans entirely, but to let the AI voice agent handle high-volume, repetitive interactions while humans focus on the conversations that genuinely need a person. For a full breakdown of this topic, read our piece on <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists versus human employees for business growth</Link>.
+                  For most businesses, the smart move is not to replace humans entirely, but to let the AI voice agent handle high-volume, repetitive interactions while humans focus on the conversations that genuinely need a person. For a full breakdown of this topic, read our piece on <Link href="/au/blog//ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists versus human employees for business growth</Link>.
                 </p>
 
                 <h2 id="future">Future of AI Voice Agents</h2>
@@ -343,7 +343,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   AI-powered outbound calling will transform sales, surveys, reactivation campaigns, and customer success outreach, allowing teams to run thousands of personalized conversations in parallel. And we will see more industry-specific AI voice agent systems built for healthcare, legal, real estate, and other regulated fields with unique compliance needs, complete with pre-built workflows and approved scripts.
                 </p>
                 <p>
-                  The direction is clear. Voice AI is becoming the default interface between businesses and their customers. For a look at how agentic AI is already pushing boundaries today, see our piece on <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link>.
+                  The direction is clear. Voice AI is becoming the default interface between businesses and their customers. For a look at how agentic AI is already pushing boundaries today, see our piece on <Link href="/au/blog//agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link>.
                 </p>
 
                 <h2 id="faq">Frequently Asked Questions About AI Voice Agents</h2>
@@ -398,7 +398,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   The future of customer communication is conversational, automated, and always on. The businesses that move first will own that future.
                 </p>
                 <p>
-                  For related reading, explore our <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">ultimate guide to scaling business calls with AI phone agents</Link>, our comparison of <Link href="/blog/best-ai-phone-answering-service" className="text-primary hover:underline font-medium">the best AI phone answering services in 2026</Link>, and our breakdown of <Link href="/blog/types-of-ai-agents-and-how-to-choose" className="text-primary hover:underline font-medium">what types of AI agents exist and how to choose the right one</Link>.
+                  For related reading, explore our ultimate guide to scaling business calls with AI phone agents, our comparison of the best AI phone answering services in 2026, and our breakdown of what types of AI agents exist and how to choose the right one.
                 </p>
 
               </article>

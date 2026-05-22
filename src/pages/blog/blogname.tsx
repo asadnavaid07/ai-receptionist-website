@@ -13,7 +13,7 @@ export default function BlogPostTemplate() {
 
       <title>Blog Post Title | Callacy AI</title>
       <meta name="description" content="Blog post description" />
-      <link rel="canonical" href="https://callacy.com/blog/blogname" />
+      <link rel="canonical" href="https://callacy.com/au/blog/blogname" />
       
 
        {/* Dont write under it */}

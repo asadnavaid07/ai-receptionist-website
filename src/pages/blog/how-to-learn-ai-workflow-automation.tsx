@@ -28,7 +28,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "How to Learn AI Workflow Automation | Complete Beginner's Guide 2026",
   "description": "Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in this complete beginner's guide.",
-  "url": "https://callacy.com/blog/how-to-learn-ai-workflow-automation",
+  "url": "https://callacy.com/au/blog/how-to-learn-ai-workflow-automation",
   "datePublished": "2026-01-15",
   "dateModified": "2026-01-15",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -41,10 +41,10 @@ export default function HowToLearnAIWorkflowAutomation() {
     <>
       <title>How to Learn AI Workflow Automation | Complete Beginner's Guide 2026 | Callacy</title>
       <meta name="description" content="Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in this complete beginner's guide." />
-      <link rel="canonical" href="https://callacy.com/blog/how-to-learn-ai-workflow-automation" />
+      <link rel="canonical" href="https://callacy.com/au/blog/how-to-learn-ai-workflow-automation" />
       <meta property="og:title" content="How to Learn AI Workflow Automation | Complete Beginner's Guide 2026" />
       <meta property="og:description" content="Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities." />
-      <meta property="og:url" content="https://callacy.com/blog/how-to-learn-ai-workflow-automation" />
+      <meta property="og:url" content="https://callacy.com/au/blog/how-to-learn-ai-workflow-automation" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

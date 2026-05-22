@@ -25,10 +25,10 @@ export default function BestAIReceptionistForSmallBusiness() {
     <>
       <title>Best AI Receptionist for Small Business | Callacy</title>
       <meta name="description" content="Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US." />
-      <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
+      <link rel="canonical" href="https://callacy.com/au/blog/best-ai-receptionist-for-small-business" />
       <meta property="og:title" content="Best AI Receptionist for Small Business" />
       <meta property="og:description" content="Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US." />
-      <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
+      <meta property="og:url" content="https://callacy.com/au/blog/best-ai-receptionist-for-small-business" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -99,7 +99,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   An AI receptionist works 168 hours a week. No sick days. No "I forgot to mute myself on the Zoom call" moments. No lunch theft.
                 </p>
                 <p>
-                  So this isn't really a "tech upgrade" anymore. It's basic small-business math. For a detailed cost breakdown, see our guide on <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service costs versus AI phone agents in 2026</Link>.
+                  So this isn't really a "tech upgrade" anymore. It's basic small-business math. For a detailed cost breakdown, see our guide on <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service costs versus AI phone agents in 2026</Link>.
                 </p>
 
                 <h2 id="what-is-ai-receptionist">What Is an AI Receptionist?</h2>
@@ -123,7 +123,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li><strong>Traditional answering service</strong> = the old-school version. Humans, scripts, often expensive when calls spike.</li>
                 </ul>
                 <p>
-                  Modern AI receptionists in 2026 can handle calls, book directly into your calendar, qualify leads ("Are you looking to buy or rent?"), send SMS follow-ups, route emergencies to your mobile, and even transcribe the whole conversation so you wake up to a neat little summary. For a full technical breakdown of how this works, read our piece on <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.
+                  Modern AI receptionists in 2026 can handle calls, book directly into your calendar, qualify leads ("Are you looking to buy or rent?"), send SMS follow-ups, route emergencies to your mobile, and even transcribe the whole conversation so you wake up to a neat little summary. For a full technical breakdown of how this works, read our piece on <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.
                 </p>
                 <p>Some of them are good. Some sound like a GPS having an existential crisis. The trick is knowing the difference.</p>
 
@@ -147,7 +147,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li>They make a one-person business look like a five-person operation</li>
                 </ul>
                 <p>
-                  That last point matters more than people realize. A solo tradie with a good AI receptionist sounds just as professional as a 20-person company. Perception is currency. This is exactly what we explored in our guide on <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">how AI phone agents handle multiple calls at the same time</Link>.
+                  That last point matters more than people realize. A solo tradie with a good AI receptionist sounds just as professional as a 20-person company. Perception is currency. This is exactly what we explored in our guide on <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">how AI phone agents handle multiple calls at the same time</Link>.
                 </p>
 
                 <h2 id="features-that-matter">Features That Actually Matter — And the Ones That Are Just Marketing Glitter</h2>
@@ -177,7 +177,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li>Spam filtering — top platforms block around 7% of incoming calls as junk before they even reach you</li>
                 </ul>
                 <p>
-                  Stuff that sounds cool but rarely matters: 50+ voice options, fancy AI accents, "personality modes." Nice marketing. Almost never the thing that decides whether your business grows. For a deeper look at what separates genuine features from fluff, see <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">how Callacy AI manages intelligent phone workflows</Link>.
+                  Stuff that sounds cool but rarely matters: 50+ voice options, fancy AI accents, "personality modes." Nice marketing. Almost never the thing that decides whether your business grows. For a deeper look at what separates genuine features from fluff, see <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">how Callacy AI manages intelligent phone workflows</Link>.
                 </p>
 
                 <h2 id="best-platforms-2026">The Best AI Receptionist Platforms for Small Businesses in 2026</h2>
@@ -244,7 +244,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   </table>
                 </div>
                 <p>
-                  A pure AI receptionist is roughly 10x to 100x cheaper than a human equivalent for the same coverage hours. For most small businesses pulling in 30+ calls a month, the entire monthly cost is paid back by a single captured job. See our full comparison of <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link> for the full breakdown.
+                  A pure AI receptionist is roughly 10x to 100x cheaper than a human equivalent for the same coverage hours. For most small businesses pulling in 30+ calls a month, the entire monthly cost is paid back by a single captured job. See our full comparison of <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link> for the full breakdown.
                 </p>
 
                 <h2 id="which-is-best">Which Is the Best AI Receptionist?</h2>
@@ -264,7 +264,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li><strong>Solopreneurs and side-hustlers</strong> → AIRA, Dialzara, or Rosie (cheap entry point)</li>
                 </ul>
                 <p>
-                  For a broader comparison of how AI platforms stack up against legacy systems, read our piece on <Link href="/blog/traditional-systems-vs-callacy-ai-solutions" className="text-primary hover:underline font-medium">traditional systems vs Callacy AI solutions</Link>.
+                  For a broader comparison of how AI platforms stack up against legacy systems, read our piece on <Link href="/au/blog/traditional-systems-vs-callacy-ai-solutions" className="text-primary hover:underline font-medium">traditional systems vs Callacy AI solutions</Link>.
                 </p>
 
                 <h2 id="ai-beyond-receptionists">Which AI Is Best for Small Business Owners Beyond Just Receptionists?</h2>
@@ -275,7 +275,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   Voice AI in particular is having a moment. People keep predicting "calls are dead," but real customer behavior says otherwise — people still prefer calling for anything urgent, high-value, or service-related. When was the last time you booked a plumber via chat?
                 </p>
                 <p>
-                  This is why voice AI — specifically not chatbots, not generic AI tools — is the category quietly making the biggest difference for small businesses right now. Our guide on <Link href="/blog/types-of-ai-agents-and-how-to-choose" className="text-primary hover:underline font-medium">what types of AI agents exist and how to choose the right one</Link> breaks down where each type fits in a small business stack.
+                  This is why voice AI — specifically not chatbots, not generic AI tools — is the category quietly making the biggest difference for small businesses right now. Our guide on <Link href="/au/blog/types-of-ai-agents-and-how-to-choose" className="text-primary hover:underline font-medium">what types of AI agents exist and how to choose the right one</Link> breaks down where each type fits in a small business stack.
                 </p>
 
                 <h2 id="agency-pricing">How Much Should You Charge for an AI Receptionist? For Agencies and Resellers</h2>
@@ -296,7 +296,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   The margin math: if your underlying platform cost is $49–$99/month and you charge the client $500–$1,000/month, you're running roughly 70–90% margin on recurring revenue. That's why AI automation agencies are growing so fast right now.
                 </p>
                 <p>
-                  White-label options matter here. Platforms like Trillet White-Label (Studio at $99/month for up to 3 sub-accounts, Agency at $299/month for unlimited) let you put your own brand on top, which means clients don't see the underlying tool, and you don't get awkward "wait, why am I paying you when this costs $49?" conversations. For the full economics, see our piece on <Link href="/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" className="text-primary hover:underline font-medium">$50K custom build versus $97 white label AI voice agent math for agencies</Link>. And for the actual sales playbook, read our <Link href="/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline font-medium">complete 2026 playbook for selling AI voice agents to local businesses</Link>.
+                  White-label options matter here. Platforms like Trillet White-Label (Studio at $99/month for up to 3 sub-accounts, Agency at $299/month for unlimited) let you put your own brand on top, which means clients don't see the underlying tool, and you don't get awkward "wait, why am I paying you when this costs $49?" conversations. For the full economics, see our piece on <Link href="/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" className="text-primary hover:underline font-medium">$50K custom build versus $97 white label AI voice agent math for agencies</Link>. And for the actual sales playbook, read our <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline font-medium">complete 2026 playbook for selling AI voice agents to local businesses</Link>.
                 </p>
 
                 <h2 id="ai-vs-human">AI Receptionist vs Human Receptionist: The Honest Comparison</h2>
@@ -320,13 +320,13 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li>Spotting context the AI might miss ("this caller sounds frustrated, let me transfer to the manager")</li>
                 </ul>
                 <p>
-                  The honest truth most platforms won't tell you: the best setup for most small businesses is hybrid. AI handles 80% of the routine stuff. Humans catch the 20% that needs a real person. For a full breakdown of this comparison, see our detailed analysis of <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists versus human employees for business growth</Link>.
+                  The honest truth most platforms won't tell you: the best setup for most small businesses is hybrid. AI handles 80% of the routine stuff. Humans catch the 20% that needs a real person. For a full breakdown of this comparison, see our detailed analysis of <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists versus human employees for business growth</Link>.
                 </p>
 
                 <h2 id="industries">Industries Where AI Receptionists Are Quietly Becoming Essential</h2>
                 <p>Some industries are seeing massive ROI from AI receptionists right now:</p>
                 <ul>
-                  <li><strong>Healthcare and dental clinics</strong> — appointment booking, prescription refill questions, after-hours triage. See our deep-dive on <Link href="/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-primary hover:underline font-medium">how AI receptionists help hospitals and urgent care centers</Link>.</li>
+                  <li><strong>Healthcare and dental clinics</strong> — appointment booking, prescription refill questions, after-hours triage. See our deep-dive on <Link href="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-primary hover:underline font-medium">how AI receptionists help hospitals and urgent care centers</Link>.</li>
                   <li><strong>Home services</strong> — plumbers, electricians, HVAC, roofers (those after-hours emergency calls? Goldmines.)</li>
                   <li><strong>Real estate</strong> — instant lead qualification on inbound rental and sales inquiries</li>
                   <li><strong>Law firms</strong> — every missed call is potentially a $5,000+ lost client</li>
@@ -336,7 +336,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li><strong>HVAC and plumbing</strong> — already covered, but worth saying twice because the ROI is wild</li>
                 </ul>
                 <p>
-                  If your business depends on inbound calls and you're missing more than 20% of them, an AI receptionist is one of the highest-ROI tools you can buy this year. For more on industry-specific rollouts, see how <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automate appointments with Callacy AI</Link>.
+                  If your business depends on inbound calls and you're missing more than 20% of them, an AI receptionist is one of the highest-ROI tools you can buy this year. For more on industry-specific rollouts, see how <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automate appointments with Callacy AI</Link>.
                 </p>
 
                 <h2 id="mistakes-to-avoid">Mistakes Small Businesses Make When Choosing an AI Receptionist</h2>
@@ -350,7 +350,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li><strong>No human fallback.</strong> Always set up emergency routing. Always.</li>
                 </ul>
                 <p>
-                  For guidance on getting quality monitoring right after you launch, see our coverage of <Link href="/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring and quality in call automation platforms</Link>.
+                  For guidance on getting quality monitoring right after you launch, see our coverage of <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring and quality in call automation platforms</Link>.
                 </p>
 
                 <h2 id="future">Where AI Receptionists Are Heading Next</h2>
@@ -363,7 +363,7 @@ export default function BestAIReceptionistForSmallBusiness() {
                   <li><strong>AI receptionists becoming as standard as having a website</strong> — by 2027, not having one will look as outdated as not having an email address in 2010.</li>
                 </ul>
                 <p>
-                  To understand where the deeper agentic capabilities are heading, see our piece on <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link>. And if you want to build your own fluency in this space, our guide on <Link href="/blog/how-to-learn-ai-workflow-automation" className="text-primary hover:underline font-medium">how to learn AI workflow automation</Link> is a good place to start.
+                  To understand where the deeper agentic capabilities are heading, see our piece on <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link>. And if you want to build your own fluency in this space, our guide on <Link href="/au/blog/how-to-learn-ai-workflow-automation" className="text-primary hover:underline font-medium">how to learn AI workflow automation</Link> is a good place to start.
                 </p>
 
                 <h2 id="final-thoughts">Final Thoughts</h2>

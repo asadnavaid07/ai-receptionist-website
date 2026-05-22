@@ -43,10 +43,10 @@ export default function TypesOfAIAgentsBlog() {
     <>
       <title>What Types of AI Agents Exist and How to Select the Right One for Your Business | Callacy</title>
       <meta name="description" content="Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication." />
-      <link rel="canonical" href="https://callacy.com/blog/types-of-ai-agents-and-how-to-choose" />
+      <link rel="canonical" href="https://callacy.com/au/blog/types-of-ai-agents-and-how-to-choose" />
       <meta property="og:title" content="What Types of AI Agents Exist and How to Select the Right One for Your Business" />
       <meta property="og:description" content="Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication." />
-      <meta property="og:url" content="https://callacy.com/blog/types-of-ai-agents-and-how-to-choose" />
+      <meta property="og:url" content="https://callacy.com/au/blog/types-of-ai-agents-and-how-to-choose" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

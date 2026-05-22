@@ -11,7 +11,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "How to Sell AI Voice Agents to Local Businesses in 2026",
   "description": "Learn how to sell AI voice agents to local businesses in 2026. A practical playbook covering pricing, pitching, demos, objections, and white label voice AI strategies that close deals.",
-  "url": "https://callacy.com/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook",
+  "url": "https://callacy.com/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook",
   "datePublished": "2026-05-09",
   "dateModified": "2026-05-09",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -24,10 +24,10 @@ export default function HowToSellAIVoiceAgents() {
     <>
       <title>How to Sell AI Voice Agents to Local Businesses in 2026</title>
       <meta name="description" content="Learn how to sell AI voice agents to local businesses in 2026. A practical playbook covering pricing, pitching, demos, objections, and white label voice AI strategies that close deals." />
-      <link rel="canonical" href="https://callacy.com/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" />
+      <link rel="canonical" href="https://callacy.com/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" />
       <meta property="og:title" content="How to Sell AI Voice Agents to Local Businesses in 2026" />
       <meta property="og:description" content="Learn how to sell AI voice agents to local businesses in 2026. A practical playbook covering pricing, pitching, demos, objections, and white label voice AI strategies that close deals." />
-      <meta property="og:url" content="https://callacy.com/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" />
+      <meta property="og:url" content="https://callacy.com/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

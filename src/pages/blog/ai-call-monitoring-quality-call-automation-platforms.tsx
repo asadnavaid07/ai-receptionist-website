@@ -7,7 +7,7 @@ const BlogPost = () => {
     <>
       <title>How AI Call Monitoring Ensures Quality in Call Automation Platforms</title>
       <meta name="description" content="Discover how AI call monitoring drives quality, compliance, and customer trust in modern call automation platforms. Real examples, tips, and what to look for." />
-      <link rel="canonical" href="https://callacy.com/blog/ai-call-monitoring-quality-call-automation-platforms" />
+      <link rel="canonical" href="https://callacy.com/au/blog/ai-call-monitoring-quality-call-automation-platforms" />
       <meta property="og:title" content="How AI Call Monitoring Ensures Quality in Call Automation Platforms" />
       <meta property="og:type" content="article" />
       
@@ -373,13 +373,13 @@ const BlogPost = () => {
         
         <h2>Conclusion</h2>
         
-        <p><strong>AI call monitoring</strong> isn't a feature you bolt onto a <strong>call automation platform</strong> at the end. It is the platform's quality engine. Without it, you're guessing. With it, you're improving — every day, on every call, across every campaign. Platforms with <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> make it easier to act on those insights by connecting monitoring directly to automated call flows.</p>
+        <p><strong>AI call monitoring</strong> isn't a feature you bolt onto a <strong>call automation platform</strong> at the end. It is the platform's quality engine. Without it, you're guessing. With it, you're improving — every day, on every call, across every campaign. Platforms with <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> make it easier to act on those insights by connecting monitoring directly to automated call flows.</p>
         
         <p>The pattern is consistent across every region and every industry. Teams in the US, UK, Australia, and New Zealand that adopt full-coverage AI call monitoring see clearer compliance, smarter coaching, faster issue detection, and steadier conversion rates. Teams that skip it keep running into the same invisible walls — bad scripts they can't pinpoint, churn they can't explain, and <Link href='/blog/ai-agents-in-modern-customer-support' className="text-primary hover:underline font-medium">AI phone agents</Link> that quietly degrade until customers complain.</p>
         
         <p>The good news is you don't need a massive overhaul to start. Pick three metrics that matter. Pilot monitoring on a single campaign. Act on what you find within a week. Expand from there. That's how the strongest <strong>AI phone agent</strong> platform deployments grow — one tested improvement at a time, backed by real data instead of opinions.</p>
         
-        <p>If you're running <strong>inbound campaigns, outbound campaigns, or a White-Label AI Calling Platform in healthcare, real estate, financial services</strong> or any other industry where every call counts, monitoring is what protects your reputation while you scale. It's also what gives your team the confidence to push volume up without pushing quality down. For a guide on how AI phone agents scale call volume without losing quality, read the <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents ultimate guide for scaling business calls</Link>.</p>
+        <p>If you're running <strong>inbound campaigns, outbound campaigns, or a White-Label AI Calling Platform in healthcare, real estate, financial services</strong> or any other industry where every call counts, monitoring is what protects your reputation while you scale. It's also what gives your team the confidence to push volume up without pushing quality down. For a guide on how AI phone agents scale call volume without losing quality, read the <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents ultimate guide for scaling business calls</Link>.</p>
         
         <p>Whenever you're ready to map your current call flows and see where quality is leaking, that's the next step. A short pilot — even on a single team — usually pays for itself in weeks, and gives you a clear picture of what good looks like for your business.</p>
         
@@ -403,7 +403,7 @@ const BlogPost = () => {
         
         <h3>5. Does AI call monitoring replace human QA analysts?</h3>
         
-        <p>No, and treating it as a replacement is a common mistake. It replaces the boring, repetitive part of QA — listening to thousands of calls just to spot issues. Human analysts then focus on what humans do best: judgment, coaching, <Link href="/blog/ai-call-escalation">complex case review</Link>, and improving the rubric itself. Most teams find their QA analysts become more valuable, not less.</p>
+        <p>No, and treating it as a replacement is a common mistake. It replaces the boring, repetitive part of QA — listening to thousands of calls just to spot issues. Human analysts then focus on what humans do best: judgment, coaching, <Link href="/au/blog/ai-call-escalation">complex case review</Link>, and improving the rubric itself. Most teams find their QA analysts become more valuable, not less.</p>
         
         <h3>6. What size business benefits most from AI call monitoring?</h3>
         

@@ -27,10 +27,10 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
     <>
       <title>How AI Phone Agents Handle Multiple Calls at the Same Time | Callacy</title>
       <meta name="description" content="Discover how AI phone agents can handle thousands of simultaneous calls using cloud infrastructure, instance-based architecture, and auto-scaling systems." />
-      <link rel="canonical" href="https://callacy.com/blog/how-ai-phone-agents-handle-multiple-calls" />
+      <link rel="canonical" href="https://callacy.com/au/blog/how-ai-phone-agents-handle-multiple-calls" />
       <meta property="og:title" content="How AI Phone Agents Handle Multiple Calls at the Same Time | Callacy" />
       <meta property="og:description" content="Discover how AI phone agents can handle thousands of simultaneous calls using cloud infrastructure, instance-based architecture, and auto-scaling systems." />
-      <meta property="og:url" content="https://callacy.com/blog/how-ai-phone-agents-handle-multiple-calls" />
+      <meta property="og:url" content="https://callacy.com/au/blog/how-ai-phone-agents-handle-multiple-calls" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -411,7 +411,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               <h2 className="text-3xl font-bold mb-6 mt-12">How to Make Multiple AI Agents Work Together</h2>
 
               <p className="text-lg leading-relaxed mb-4">
-                One of the most advanced capabilities of modern <strong>AI phone agents</strong> is their ability to collaborate with multiple AI systems. To understand the full picture, it helps to explore <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link> and how each component works together.
+                One of the most advanced capabilities of modern <strong>AI phone agents</strong> is their ability to collaborate with multiple AI systems. To understand the full picture, it helps to explore <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link> and how each component works together.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
@@ -509,7 +509,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
                   For calls that can't be transferred instantly, a smart voicemail fallback ensures no message is ever lost.
                 </p>
                 <p className="text-lg leading-relaxed mt-4">
-                  This hybrid approach is often the most powerful use case of an AI answering service. Systems that operate with <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link> show just how far autonomous call management has come.
+                  This hybrid approach is often the most powerful use case of an AI answering service. Systems that operate with <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link> show just how far autonomous call management has come.
                 </p>
               </div>
 
@@ -539,7 +539,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               </p>
 
               <ul className="list-disc pl-6 space-y-3 mb-4">
-                <li className="text-lg"><Link href="/blog/ai-phone-agent-for-ecommerce" className="text-primary hover:underline font-medium">AI phone agent for ecommerce</Link></li>
+                <li className="text-lg"><Link href="/au/blog/ai-phone-agent-for-ecommerce" className="text-primary hover:underline font-medium">AI phone agent for ecommerce</Link></li>
                 <li className="text-lg">Healthcare</li>
                 <li className="text-lg">Banking</li>
                 <li className="text-lg">Real estate</li>
@@ -547,7 +547,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               </ul>
 
               <p className="text-lg leading-relaxed mb-12">
-                The rise of <Link href="/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">AI agents in modern customer support</Link> has accelerated adoption across all of these sectors.
+                The rise of <Link href="/au/blog/ai-agents-in-modern-customer-support" className="text-primary hover:underline font-medium">AI agents in modern customer support</Link> has accelerated adoption across all of these sectors.
               </p>
 
               <h2 className="text-3xl font-bold mb-6 mt-12">Conclusion</h2>
@@ -565,11 +565,11 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                Curious about cost? Read our breakdown on <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link> to see how the numbers compare.
+                Curious about cost? Read our breakdown on <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link> to see how the numbers compare.
               </p>
 
               <p className="text-lg leading-relaxed mb-4">
-                For everything you need to know about getting started, check out the complete <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.
+                For everything you need to know about getting started, check out the complete <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.
               </p>
             </motion.div>
 

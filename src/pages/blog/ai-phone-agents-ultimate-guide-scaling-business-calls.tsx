@@ -26,7 +26,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel",
   "description": "Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch. Learn about inbound/outbound campaigns, voice workflow automation, and implementation strategies.",
-  "url": "https://callacy.com/blog/ai-phone-agents-ultimate-guide-scaling-business-calls",
+  "url": "https://callacy.com/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls",
   "datePublished": "2025-05-02",
   "dateModified": "2025-05-02",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -39,10 +39,10 @@ export default function AIPhoneAgentsUltimateGuide() {
     <>
       <title>AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel</title>
       <meta name="description" content="Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch. Learn about inbound/outbound campaigns, voice workflow automation, and implementation strategies." />
-      <link rel="canonical" href="https://callacy.com/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" />
+      <link rel="canonical" href="https://callacy.com/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" />
       <meta property="og:title" content="AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel" />
       <meta property="og:description" content="Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch." />
-      <meta property="og:url" content="https://callacy.com/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" />
+      <meta property="og:url" content="https://callacy.com/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -131,7 +131,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <p>They can listen, understand, and respond in a way that feels natural. Instead of forcing callers through rigid options, they allow people to speak freely, just like they would with a human agent.</p>
               
-              <p>At a practical level, an AI phone agent combines several capabilities into one seamless experience — to understand how each layer works, explore the <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">anatomy of an AI phone agent</Link>. It understands spoken language, identifies intent, responds using a natural voice, and follows a structured decision-making process in the background.</p>
+              <p>At a practical level, an AI phone agent combines several capabilities into one seamless experience — to understand how each layer works, explore the <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">anatomy of an AI phone agent</Link>. It understands spoken language, identifies intent, responds using a natural voice, and follows a structured decision-making process in the background.</p>
               
               <p>What makes this powerful is not just the conversation itself, but what happens during that conversation. The AI isn't just talking — it's taking action. It can book appointments, update records, qualify leads, and trigger workflows.</p>
               
@@ -186,7 +186,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <p><strong>AI phone agents </strong>handle this environment extremely well.</p>
               
-              <p>They can manage bookings with appointment scheduling AI, answer common questions, provide order updates, and handle AI call routing intelligently. Because they <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls at once</Link>, they remove one of the biggest friction points in customer experience: waiting.</p>
+              <p>They can manage bookings with appointment scheduling AI, answer common questions, provide order updates, and handle AI call routing intelligently. Because they <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls at once</Link>, they remove one of the biggest friction points in customer experience: waiting.</p>
               
               <p>Imagine a service-based business receiving hundreds of calls per day. Instead of hiring multiple receptionists, an AI receptionist handles the majority of requests automatically. Only the calls that truly require human attention are forwarded.</p>
               
@@ -266,7 +266,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <p>Start by identifying one area where call volume is high and interactions are repetitive. This could be appointment booking, lead capture, or basic customer support.</p>
               
-              <p>Once you have a clear use case, choose an AI phone agent platform that supports voice workflow automation, inbound campaigns, outbound campaigns, and strong integrations. These components combine to form <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> that automate end-to-end communication.</p>
+              <p>Once you have a clear use case, choose an AI phone agent platform that supports voice workflow automation, inbound campaigns, outbound campaigns, and strong integrations. These components combine to form <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> that automate end-to-end communication.</p>
               
               <p>Build a basic workflow, test it with real calls, and refine it based on feedback.</p>
               
@@ -306,7 +306,7 @@ export default function AIPhoneAgentsUltimateGuide() {
               
               <p>If you're looking to improve your communication systems, the next step is simple.</p>
               
-              <p>Start with one use case. Test an AI phone agent in a controlled environment. Measure the results. Then scale with confidence. Want to understand the economics first? Read our breakdown of <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link>.</p>
+              <p>Start with one use case. Test an AI phone agent in a controlled environment. Measure the results. Then scale with confidence. Want to understand the economics first? Read our breakdown of <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link>.</p>
               
               <h2>FAQs</h2>
               

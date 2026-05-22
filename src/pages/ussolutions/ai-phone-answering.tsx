@@ -125,7 +125,7 @@ const useCases = [
     description:
       "A serious buyer does not leave a voicemail and wait. They call the next agent on their list. Callacy's AI phone answering picks up every call instantly, asks the right qualifying questions, and books the showing before your competitor even calls back.",
     gradient: "from-rose-500 to-pink-600",
-    slug:"/us/industries/real-estate"
+    slug:"/industries/real-estate"
   },
   {
     icon: FaTooth,
@@ -133,7 +133,7 @@ const useCases = [
     description:
       "Most patients call during their lunch break, the same time your front desk is overwhelmed. Callacy handles new patient intake, appointment requests, and basic insurance questions simultaneously, so no one gets put on hold and no call goes to voicemail.",
     gradient: "from-blue-500 to-indigo-600",
-    slug:"/us/industry/dental"
+    slug:"/industry/dental"
   },
   {
     icon: House ,
@@ -141,7 +141,7 @@ const useCases = [
     description:
       "When a homeowner's roof is leaking, they are not filling out a contact form. They are calling, and they want an answer right away. Callacy captures that urgency, qualifies the job on the spot, and notifies the right person before the lead goes cold.",
     gradient: "from-emerald-500 to-teal-600",
-    slug:"/us/industry/roofing"
+    slug:"/industry/roofing"
   },
 ];
 
@@ -190,7 +190,7 @@ const useCases = [
     <>
       <title>AI Phone Answering for Businesses | Callacy</title>
       <meta name="description" content="Callacy's AI phone answering service answers every inbound call instantly, qualifies leads, and books appointments 24/7. No missed calls. No setup fee. Start free." />
-      <link rel="canonical" href="https://callacy.com/us/solutions/ai-phone-answering" />
+      <link rel="canonical" href="https://callacy.com/solutions/ai-phone-answering" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -207,7 +207,7 @@ const useCases = [
             <ol className="flex items-center space-x-2 text-xs font-medium text-muted-foreground uppercase tracking-widest">
               <li><Link href="/us" className="hover:text-foreground transition-colors">Home</Link></li>
               <ChevronRight size={12} />
-              <li><Link href="/us/solutions" className="hover:text-foreground transition-colors">Solutions</Link></li>
+              <li><Link href="/solutions" className="hover:text-foreground transition-colors">Solutions</Link></li>
               <ChevronRight size={12} />
               <li className="text-foreground">AI Phone Answering</li>
             </ol>

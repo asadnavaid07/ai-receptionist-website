@@ -7,7 +7,7 @@ const BlogPost = () => {
     <>
       <title>Callacy-AI: Managing Intelligent Phone Workflows</title>
       <meta name="description" content="Explore how Callacy-AI call systems manage smart phone workflows, handle conversations 24/7, qualify leads instantly, and cut repetitive front-desk work." />
-      <link rel="canonical" href="https://callacy.com/blog/callacy-ai-intelligent-phone-workflows" />
+      <link rel="canonical" href="https://callacy.com/au/blog/callacy-ai-intelligent-phone-workflows" />
       <meta property="og:title" content="Callacy-AI: Managing Intelligent Phone Workflows" />
       <meta property="og:type" content="article" />
      <PublicHeader/>
@@ -18,7 +18,7 @@ const BlogPost = () => {
                 alt="callacy-ai-intelligent-phone-workflows"
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
-        <p>Phone calls still drive a huge portion of revenue for clinics, agencies, real estate firms, e-commerce brands, financial services, and dozens of other industries. Yet most teams quietly admit the same thing: their phone process is broken. Calls get missed, voicemails go unanswered, leads cool off, and front-desk staff burn out repeating the same five questions a hundred times a day. For industries like healthcare, legal, and real estate, learn how <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">businesses automate appointments with AI</Link> to eliminate these bottlenecks.</p>
+        <p>Phone calls still drive a huge portion of revenue for clinics, agencies, real estate firms, e-commerce brands, financial services, and dozens of other industries. Yet most teams quietly admit the same thing: their phone process is broken. Calls get missed, voicemails go unanswered, leads cool off, and front-desk staff burn out repeating the same five questions a hundred times a day. For industries like healthcare, legal, and real estate, learn how <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">businesses automate appointments with AI</Link> to eliminate these bottlenecks.</p>
 
         <p>This is exactly the gap that <strong>Callacy-AI call systems</strong> are built to close. By combining a smart AI phone agent platform with structured <strong>intelligent phone workflows</strong>, businesses across every industry can finally treat the phone line the same way they treat their website, CRM, or email marketing — as a measurable, automated, always-on channel.</p>
 
@@ -40,7 +40,7 @@ const BlogPost = () => {
           <li>Handle dozens or hundreds of calls in parallel without dropping any</li>
         </ul>
 
-        <p>The key idea is that the AI doesn't replace your team — it handles the predictable, repetitive 70–80% of calls so your human team can focus on the high-value 20–30%. For a deep dive into this dynamic, see the analysis on <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees for business growth</Link>.</p>
+        <p>The key idea is that the AI doesn't replace your team — it handles the predictable, repetitive 70–80% of calls so your human team can focus on the high-value 20–30%. For a deep dive into this dynamic, see the analysis on <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees for business growth</Link>.</p>
 
         <h2>What Are Callacy-AI Call Systems?</h2>
 
@@ -334,7 +334,7 @@ const BlogPost = () => {
 
         <p>Through well-designed <strong>intelligent phone workflows</strong>, the platform handles the predictable work — answering, qualifying, booking, following up — while keeping humans in the loop for the moments that truly need a human touch. Combined with a thoughtful AI phone agent platform approach, it gives businesses something they've never really had: a phone channel that scales like software.</p>
 
-        <p>The technology is ready. The early adopters are already pulling ahead. The only real question is how soon you want your business to join them — and which workflow you'll automate first. To see how <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handles calls without human help</Link>, explore the dedicated guide on fully autonomous call management.</p>
+        <p>The technology is ready. The early adopters are already pulling ahead. The only real question is how soon you want your business to join them — and which workflow you'll automate first. To see how <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handles calls without human help</Link>, explore the dedicated guide on fully autonomous call management.</p>
 
         <h2>FAQs</h2>
 

@@ -520,6 +520,8 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
             <img
               src="/Hero/star.webp"
               alt="star"
+              width="25"
+              height="25"
               className="w-[20px] h-[20px] sm:w-[25px] sm:h-[25px]"
             />
         
@@ -609,6 +611,8 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
         src="/Hero/people.webp"
         alt="people"
         loading="lazy"
+        width="156"
+        height="60"
         className="w-[90px] xl:w-[156px] h-auto object-contain"
       />
 
@@ -638,6 +642,8 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
             key={star}
             src="/Hero/Star 1.webp"
             alt="star"
+            width="17"
+            height="17"
             className="w-[12px] sm:w-[15px] md:w-[17px] h-auto object-contain"
           />
         ))}
@@ -700,11 +706,11 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
               </div> */}
               <div
   className="
-    inline-flex items-center gap-4 absolute top-[55%] z-20
+    hero-glass inline-flex items-center gap-4 absolute top-[55%] z-20
     rounded-2xl
     border-white/20
     border-[1.25px]
-    px-4 py-3 md:px-7 md:py-4
+    px-4 py-3 md:px-5 md:py-2
   "
   style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
 >
@@ -712,7 +718,9 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     <img
       src="/Hero/star.webp"
       alt="star"
-      className="max-w-[70px] md:max-w-[100px]"
+      width="100"
+      height="100"
+      className="max-w-[70px] md:max-w-[70px]"
     />
   </div>
 

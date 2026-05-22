@@ -8,10 +8,10 @@ export default function HowAIReceptionistsHelpHospitalsUrgentCareCenters() {
     <>
       <title>How AI Receptionists Can Help Hospitals and Urgent Care Centers | Callacy</title>
       <meta name="description" content="See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support." />
-      <link rel="canonical" href="https://callacy.com/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" />
+      <link rel="canonical" href="https://callacy.com/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" />
       <meta property="og:title" content="How AI Receptionists Can Help Hospitals and Urgent Care Centers" />
       <meta property="og:description" content="See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support." />
-      <meta property="og:url" content="https://callacy.com/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" />
+      <meta property="og:url" content="https://callacy.com/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

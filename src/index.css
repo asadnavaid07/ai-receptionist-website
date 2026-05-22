@@ -24,6 +24,18 @@
 ._anim-scaley        { animation: _pulse-scaley 1.5s ease-in-out infinite; will-change: transform; }
 ._anim-shadow        { animation: _pulse-shadow 2s ease-in-out infinite; }
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 700px;
+}
+
+@media (max-width: 768px) {
+  .hero-glass {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+}
+
 
 
 :root {

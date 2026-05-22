@@ -51,38 +51,53 @@ type NavLink = {
 /* ================= COMPONENT ================= */
 
 const globalIndustries: NavItem[] = [
-  { name: "Healthcare", href: "/industries/healthcare", icon: Stethoscope },
-  { name: "Real Estate", href: "/industries/real-estate", icon: Building2 },
-  { name: "Financial Services", href: "/industry/financial-services", icon: Landmark },
-  { name: "Legal", href: "/industry/legal", icon: Scale },
-  { name: "Education", href: "/industry/education", icon: GraduationCap },
-  { name: "E-commerce & Retail", href: "/industry/e-commerce", icon: ShoppingCart },
-  { name: "Hospitality & Travel", href: "/industry/hospitality-travel", icon: Plane },
-  { name: "Home Services", href: "/industry/home-services", icon: Wrench },
-  { name: "Automotive", href: "/industries/automotive", icon: Car },
-  { name: "Recruitment & HR", href: "/industry/recruitment-hr", icon: Users },
-  { name: "Government", href: "/industry/government-services", icon: Globe },
-  { name: "Security", href: "/industry/security", icon: Shield },
+  { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
+  { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2 },
+  { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark },
+  { name: "Legal", href: "/au/industry/legal", icon: Scale },
+  { name: "Education", href: "/au/industry/education", icon: GraduationCap },
+  { name: "E-commerce & Retail", href: "/au/industry/e-commerce", icon: ShoppingCart },
+  { name: "Hospitality & Travel", href: "/au/industry/hospitality-travel", icon: Plane },
+  { name: "Home Services", href: "/au/industry/home-services", icon: Wrench },
+  { name: "Automotive", href: "/au/industry/automotive", icon: Car },
+  { name: "Recruitment & HR", href: "/au/industry/recruitment-hr", icon: Users },
+  { name: "Government", href: "/au/industry/government-services", icon: Globe },
+  { name: "Security", href: "/au/industry/security", icon: Shield },
 ];
 
 const usIndustries: NavItem[] = [
-  { name: "Healthcare", href: "/us/industries/healthcare", icon: Stethoscope },
-  { name: "Dental", href: "/us/industry/dental", icon: Smile },
-  { name: "Law Firm", href: "/us/industries/law-firm", icon: Scale },
-  { name: "Real Estate", href: "/us/industries/real-estate", icon: Building2 },
-  { name: "HVAC", href: "/us/industries/hvac", icon: Wind },
-  { name: "Plumbing", href: "/us/industries/plumbing", icon: Droplets },
-  { name: "Education", href: "/us/industries/education", icon: GraduationCap },
-  { name: "Electricians", href: "/us/industries/electrician", icon: Zap },
-  { name: "Roofing", href: "/us/industry/roofing", icon: Home },
-  { name: "Locksmith", href: "/us/industries/locksmith", icon: Lock },
-  { name: "Automotive Repair", href: "/us/industries/automotive", icon: Car },
-  { name: "Insurance", href: "/us/industry/insurance", icon: Shield },
-  { name: "Salons & Spa", href: "/us/industries/salon-and-spa", icon: Sparkles },
-  { name: "Restaurants", href: "/us/industries/resturant", icon: UtensilsCrossed },
+  { name: "Healthcare", href: "/industries/healthcare", icon: Stethoscope },
+  { name: "Dental", href: "/industry/dental", icon: Smile },
+  { name: "Law Firm", href: "/industries/law-firm", icon: Scale },
+  { name: "Real Estate", href: "/industries/real-estate", icon: Building2 },
+  { name: "HVAC", href: "/industries/hvac", icon: Wind },
+  { name: "Plumbing", href: "/industries/plumbing", icon: Droplets },
+  { name: "Education", href: "/industries/education", icon: GraduationCap },
+  { name: "Electricians", href: "/industries/electrician", icon: Zap },
+  { name: "Roofing", href: "/industry/roofing", icon: Home },
+  { name: "Locksmith", href: "/industries/locksmith", icon: Lock },
+  { name: "Automotive Repair", href: "/industries/automotive", icon: Car },
+  { name: "Insurance", href: "/industry/insurance", icon: Shield },
+  { name: "Salons & Spa", href: "/industries/salon-and-spa", icon: Sparkles },
+  { name: "Restaurants", href: "/industries/resturant", icon: UtensilsCrossed },
 ];
 const solutions: NavItem[]=[
    
+        { name: "Ai phone answering", href: "/au/solutions/ai-phone-answering" },
+        { name: "Ai Outbound calling", href: "/au/solutions/ai-outbound-calling" },
+        { name: "Ai Appointment booking", href: "/au/solutions/ai-appointment-booking" },
+        { name: "Ai lead qualification", href: "/au/solutions/ai-lead-qualification" },
+        { name: "Ai customer support", href: "/au/solutions/ai-customer-support" },
+        { name: "Ai workflow automation", href: "/au/solutions/ai-workflow-automation" },
+        { name: "Ai crm platform", href: "/au/solutions/ai-crm-platform" },
+        { name: "Ai call center", href: "/au/solutions/ai-call-center" },
+        { name: "Ai Custom agents", href: "/au/solutions/ai-custom-agents" },
+        { name: "Ai communication platform", href: "/au/solutions/ai-communication-platform" }
+      
+    
+]
+const usSolutions:NavItem[]=[
+
         { name: "Ai phone answering", href: "/solutions/ai-phone-answering" },
         { name: "Ai Outbound calling", href: "/solutions/ai-outbound-calling" },
         { name: "Ai Appointment booking", href: "/solutions/ai-appointment-booking" },
@@ -92,23 +107,8 @@ const solutions: NavItem[]=[
         { name: "Ai crm platform", href: "/solutions/ai-crm-platform" },
         { name: "Ai call center", href: "/solutions/ai-call-center" },
         { name: "Ai Custom agents", href: "/solutions/ai-custom-agents" },
-        { name: "Ai communication platform", href: "/solutions/ai-communication-platform" }
-      
-    
-]
-const usSolutions:NavItem[]=[
- 
-        { name: "Ai phone answering", href: "/us/solutions/ai-phone-answering" },
-        { name: "Ai Outbound calling", href: "/us/solutions/ai-outbound-calling" },
-        { name: "Ai Appointment booking", href: "/us/solutions/ai-appointment-booking" },
-        { name: "Ai lead qualification", href: "/us/solutions/ai-lead-qualification" },
-        { name: "Ai customer support", href: "/us/solutions/ai-customer-support" },
-        { name: "Ai workflow automation", href: "/us/solutions/ai-workflow-automation" },
-        { name: "Ai crm platform", href: "/us/solutions/ai-crm-platform" },
-        { name: "Ai call center", href: "/us/solutions/ai-call-center" },
-        { name: "Ai Custom agents", href: "/us/solutions/ai-custom-agents" },
-        { name: "Ai communication platform", href: "/us/solutions/ai-communication-platform" },
-  
+        { name: "Ai communication platform", href: "/solutions/ai-communication-platform" },
+
 ]
 export default function PublicHeader({
   countryconfig,
@@ -119,28 +119,25 @@ export default function PublicHeader({
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [location] = useLocation();
  
-  const isUS = location === "/us" || location.startsWith("/us/");
-  const industries = isUS ? usIndustries : globalIndustries;
-  const solutionsList=isUS?usSolutions:solutions;
+  const isUS = location === "/au" || location.startsWith("/au");
+  const industries = !isUS ? usIndustries : globalIndustries;
+  const solutionsList = !isUS ? usSolutions : solutions;
   const navLinks: NavLink[] = [
     {
       name: "Solutions",
       isDropdown: true,
-      items:solutionsList
+      items: solutionsList,
     },
     {
       name: "Industries",
       isDropdown: true,
       items: industries,
     },
-    { name: "About Us", href: isUS ? "/us/about" : "/about" },
-    {
-      name: "Pricing",
-      href: isUS ? "/us/pricing/" : "/pricing",
-    },
-    { name: "Docs", href: isUS ? "/us/docs" : "docs" },
-    { name: "Blog", href: isUS ? "/us/blog" : "/blog" },
-    { name: "Contact Us", href: isUS ? "/us/contact-us" : "/contact" },
+    { name: "About Us", href: !isUS ? "/about" : "/au/about" },
+    { name: "Pricing", href: !isUS ? "/pricing/" : "/au/pricing" },
+    { name: "Docs", href: !isUS ? "/docs" : "/au/docs" },
+    { name: "Blog", href: !isUS ? "/blog" : "/au/blog" },
+    { name: "Contact Us", href: !isUS ? "/contact-us" : "/au/contact" },
   ];
 
   const handleAnchorClick = (href: string) => {
@@ -160,7 +157,7 @@ export default function PublicHeader({
         <div className="flex items-center justify-between h-20">
 
           {/* LOGO */}
-          <Link href={isUS ? "/us" : "/"}>
+          <Link href={!isUS ? "/" : "/au"}>
             <div className="flex items-center gap-2 cursor-pointer">
               <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
               <span className="text-xl font-semibold">
@@ -201,7 +198,7 @@ export default function PublicHeader({
                         </Link>
                       ))}
                       {link.name === "Industries" && (
-                        <Link href={countryconfig ? "/industries/us" : "/industries"}>
+                        <Link href={countryconfig ? "/industries" : "/industries/au"}>
                           <span className="flex items-center gap-2 px-4 py-2 border-t mt-1 text-primary font-medium hover:bg-primary/5 cursor-pointer">
                             <Globe className="w-4 h-4" />
                             View All Industries →

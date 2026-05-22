@@ -23,7 +23,7 @@ export default function VoiceAICallManagementBlog() {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', 'https://callacy.com/blog/how-voice-ai-powers-smarter-call-management-for-receptionists');
+    canonical.setAttribute('href', 'https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists');
     
     // Update Open Graph tags
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -38,7 +38,7 @@ export default function VoiceAICallManagementBlog() {
     
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) {
-      ogUrl.setAttribute('content', 'https://callacy.com/blog/how-voice-ai-powers-smarter-call-management-for-receptionists');
+      ogUrl.setAttribute('content', 'https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists');
     }
     
     // Update Twitter card
@@ -57,10 +57,10 @@ export default function VoiceAICallManagementBlog() {
     <>
       <title>How Voice AI Improves Call Management for Receptionists Now | Callacy</title>
       <meta name="description" content="Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI" />
-      <link rel="canonical" href="https://callacy.com/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" />
+      <link rel="canonical" href="https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" />
       <meta property="og:title" content="How Voice AI Improves Call Management for Receptionists Now" />
       <meta property="og:description" content="Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI" />
-      <meta property="og:url" content="https://callacy.com/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" />
+      <meta property="og:url" content="https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -116,7 +116,7 @@ export default function VoiceAICallManagementBlog() {
               However, traditional receptionist workflows are increasingly under pressure. Businesses are receiving more calls, customers expect faster responses, and support teams are expected to operate 24/7 without interruptions. This is where <strong>Voice AI</strong>, <strong>AI Receptionists</strong>, and modern <strong>AI phone agent platforms</strong> are transforming the entire landscape.
             </p>
             <p>
-              Instead of replacing human receptionists, Voice AI is enhancing their capabilities—helping them manage calls more efficiently, reduce workload, and deliver a smoother customer experience. Through intelligent automation, <strong>voice-workflow-automation</strong>, and integrated systems, businesses are now able to handle both inbound and outbound communication at scale. Read about how <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists compare to human employees for business growth</Link> to understand the broader strategic shift.
+              Instead of replacing human receptionists, Voice AI is enhancing their capabilities—helping them manage calls more efficiently, reduce workload, and deliver a smoother customer experience. Through intelligent automation, <strong>voice-workflow-automation</strong>, and integrated systems, businesses are now able to handle both inbound and outbound communication at scale. Read about how <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists compare to human employees for business growth</Link> to understand the broader strategic shift.
             </p>
             <p>
               In this article, we'll explore how Voice AI is powering smarter call management, what technologies are behind it, real-world use cases, mistakes to avoid, and how businesses can implement it effectively.
@@ -157,7 +157,7 @@ export default function VoiceAICallManagementBlog() {
               Modern systems powered by <strong>AI call handling</strong> go far beyond simple IVR (Interactive Voice Response). Instead of pressing "1 for sales, 2 for support," customers can simply speak naturally, and the AI understands their request.
             </p>
             <p>
-              This is where <strong>AI Receptionists</strong> come in—they act as intelligent front-desk agents that never sleep, never miss a call, and can <Link href="/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">manage multiple conversations simultaneously</Link>.
+              This is where <strong>AI Receptionists</strong> come in—they act as intelligent front-desk agents that never sleep, never miss a call, and can <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">manage multiple conversations simultaneously</Link>.
             </p>
 
             <h2>Why Traditional Receptionists Struggle with Modern Call Volume</h2>
@@ -360,7 +360,7 @@ export default function VoiceAICallManagementBlog() {
               <li>IT service providers</li>
             </ul>
             <p>
-              It turns Voice AI into a business product, not just a tool. For agencies exploring this model, the <Link href="/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" className="text-primary hover:underline font-medium">real AI voice agent math for agencies</Link> breaks down the cost comparison between building custom and using white label platforms.
+              It turns Voice AI into a business product, not just a tool. For agencies exploring this model, the <Link href="/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" className="text-primary hover:underline font-medium">real AI voice agent math for agencies</Link> breaks down the cost comparison between building custom and using white label platforms.
             </p>
 
             <h2>Key Benefits of Voice AI for Receptionists</h2>
@@ -463,7 +463,7 @@ export default function VoiceAICallManagementBlog() {
               <li>Exception handlers</li>
             </ul>
             <p>
-              Voice AI will handle routine communication, while humans focus on relationship-building and problem-solving. Systems like <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI that handles calls without human help</Link> are already making this division a reality at scale.
+              Voice AI will handle routine communication, while humans focus on relationship-building and problem-solving. Systems like <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI that handles calls without human help</Link> are already making this division a reality at scale.
             </p>
             <p>
               This hybrid model is becoming the standard in modern businesses across global markets.
@@ -477,7 +477,7 @@ export default function VoiceAICallManagementBlog() {
               Whether you're looking to implement an <strong>AI Receptionist</strong>, streamline <strong>AI call handling</strong>, or build scalable <strong>voice-workflow-automation</strong>, the right system can transform how your business communicates with customers.
             </p>
             <p>
-              Start by evaluating your current call flow, identifying bottlenecks, and exploring how automation can support—not replace—your team. You can also explore <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> to see how structured automation connects each step of the call journey.
+              Start by evaluating your current call flow, identifying bottlenecks, and exploring how automation can support—not replace—your team. You can also explore <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> to see how structured automation connects each step of the call journey.
             </p>
 
             <h2>FAQ: Voice AI and Smart Call Management</h2>

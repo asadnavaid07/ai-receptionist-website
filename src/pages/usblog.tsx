@@ -28,7 +28,7 @@ import PublicFooter from "@/components/layout/public-footer";
 
 const blogPosts = [
   {
-    slug: "/us/blog/what-are-the-best-ai-voice-agents",
+    slug: "/blog/what-are-the-best-ai-voice-agents",
     title: "What Are the Best AI Voice Agents",
     excerpt: "Discover the best AI voice agents in 2026 for customer support, call automation, scheduling, and smarter business communication. Compare platforms, features, and US deployment guidance.",
     icon: Mic,
@@ -37,7 +37,7 @@ const blogPosts = [
     readTime: "26 min",
   },
   {
-    slug: "/us/blog/how-to-build-ai-voice-agent",
+    slug: "/blog/how-to-build-ai-voice-agent",
     title: "How to Build an AI Voice Agent",
     excerpt: "Learn how to build an AI voice agent step by step. From choosing your tech stack and training intents to deploying phone integrations and optimizing NLP — a complete 2026 guide.",
     icon: Mic,
@@ -46,7 +46,7 @@ const blogPosts = [
     readTime: "28 min",
   },
   {
-    slug: "/us/blog/best-ai-receptionist-small-business-in-2026",
+    slug: "/blog/best-ai-receptionist-small-business-in-2026",
     title: "Best AI Receptionist for Small Business in 2026",
     excerpt: "Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company.",
     icon: Phone,
@@ -55,7 +55,7 @@ const blogPosts = [
     readTime: "24 min",
   },
   {
-    slug: "/us/blog/best-ai-phone-answering-service",
+    slug: "/blog/best-ai-phone-answering-service",
     title: "Best AI Phone Answering Service",
     excerpt: "Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents.",
     icon: Phone,
@@ -64,7 +64,7 @@ const blogPosts = [
     readTime: "22 min",
   },
   {
-    slug: "/us/blog/what-is-the-best-ai-answering-service",
+    slug: "/blog/what-is-the-best-ai-answering-service",
     title: "What Is the Best AI Answering Service?",
     excerpt: "Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026.",
     icon: Phone,
@@ -74,7 +74,7 @@ const blogPosts = [
     
   },
   {
-    slug: "/us/blog/top-rated-ai-outbound-calling-software-for-business",
+    slug: "/blog/top-rated-ai-outbound-calling-software-for-business",
     title: "Top-Rated AI Outbound Calling Software for Business (2026 Guide)",
     excerpt: "Find the best AI outbound calling tools for automating sales conversations and boosting productivity. Compare Retell AI, Bland AI, Synthflow, and more.",
     icon: Phone,
@@ -83,7 +83,7 @@ const blogPosts = [
     readTime: "20 min",
   },
   {
-    slug: "/us/blog/5-disadvantages-of-ai",
+    slug: "/blog/5-disadvantages-of-ai",
     title: "What Are the 5 Disadvantages of AI?",
     excerpt: "Discover the 5 biggest disadvantages of AI, from job loss and privacy risks to bias and high costs. Learn how to use AI responsibly in 2026.",
     icon: Shield,
@@ -93,7 +93,7 @@ const blogPosts = [
     featured: true,
   },
   {
-    slug: "/us/blog/best-ai-phone-call-agent-with-background-noise",
+    slug: "/blog/best-ai-phone-call-agent-with-background-noise",
     title: "Best AI Phone Call Agent With Background Noise",
     excerpt: "Discover the best AI phone call agent with background noise cancellation. Compare Retell AI, Vapi, PolyAI, Krisp, and more for crystal-clear business calls.",
     icon: Phone,
@@ -141,10 +141,10 @@ export default function Blog() {
     <>
       <title>Blog | AI Phone Agent Insights & Resources | Callacy</title>
       <meta name="description" content="Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents." />
-      <link rel="canonical" href="https://callacy.com/blog" />
+      <link rel="canonical" href="https://callacy.com/au/blog" />
       <meta property="og:title" content="Blog | AI Phone Agent Insights & Resources | Callacy" />
       <meta property="og:description" content="Expert insights on AI voice automation, call handling strategies, and building the future of business communication." />
-      <meta property="og:url" content="https://callacy.com/blog" />
+      <meta property="og:url" content="https://callacy.com/au/blog" />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

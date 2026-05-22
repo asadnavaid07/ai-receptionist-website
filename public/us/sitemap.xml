@@ -9,19 +9,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/pricing</loc>
+    <loc>https://callacy.com/pricing</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/about</loc>
+    <loc>https://callacy.com/about</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/contact-us</loc>
+    <loc>https://callacy.com/contact-us</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -29,37 +29,37 @@
 
   <!-- ── US Solutions ───────────────────────────────────────────────────── -->
   <url>
-    <loc>https://callacy.com/us/solutions/ai-phone-answering</loc>
+    <loc>https://callacy.com/solutions/ai-phone-answering</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/solutions/ai-outbound-calling</loc>
+    <loc>https://callacy.com/solutions/ai-outbound-calling</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/solutions/ai-lead-qualification</loc>
+    <loc>https://callacy.com/solutions/ai-lead-qualification</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/solutions/ai-call-center</loc>
+    <loc>https://callacy.com/solutions/ai-call-center</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/solutions/ai-virtual-receptionist</loc>
+    <loc>https://callacy.com/solutions/ai-virtual-receptionist</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/solutions/ai-appointment-scheduling</loc>
+    <loc>https://callacy.com/solutions/ai-appointment-scheduling</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -67,49 +67,49 @@
 
   <!-- ── US Industries ──────────────────────────────────────────────────── -->
   <url>
-    <loc>https://callacy.com/us/industries/healthcare</loc>
+    <loc>https://callacy.com/industries/healthcare</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/industries/real-estate</loc>
+    <loc>https://callacy.com/industries/real-estate</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/industries/education</loc>
+    <loc>https://callacy.com/industries/education</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/industries/plumbing</loc>
+    <loc>https://callacy.com/industries/plumbing</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/industries/hvac</loc>
+    <loc>https://callacy.com/industries/hvac</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/industries/law-firm</loc>
+    <loc>https://callacy.com/industries/law-firm</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/industries/resturant</loc>
+    <loc>https://callacy.com/industries/resturant</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/industries/locksmith</loc>
+    <loc>https://callacy.com/industries/locksmith</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -117,14 +117,14 @@
 
   <!-- ── US Blog Index ──────────────────────────────────────────────────── -->
   <url>
-    <loc>https://callacy.com/us/blog</loc>
+    <loc>https://callacy.com/au/blog</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://callacy.com/us/industries/electrician</loc>
+    <loc>https://callacy.com/industries/electrician</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -132,49 +132,49 @@
 
   <!-- ── US Blog Posts ──────────────────────────────────────────────────── -->
   <url>
-    <loc>https://callacy.com/us/blog/what-is-the-best-ai-answering-service</loc>
+    <loc>https://callacy.com/au/blog/what-is-the-best-ai-answering-service</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/blog/top-rated-ai-outbound-calling-software-for-business</loc>
+    <loc>https://callacy.com/au/blog/top-rated-ai-outbound-calling-software-for-business</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/blog/5-disadvantages-of-ai</loc>
+    <loc>https://callacy.com/au/blog/5-disadvantages-of-ai</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/blog/best-ai-phone-call-agent-with-background-noise</loc>
+    <loc>https://callacy.com/au/blog/best-ai-phone-call-agent-with-background-noise</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/blog/best-ai-phone-answering-service</loc>
+    <loc>https://callacy.com/au/blog/best-ai-phone-answering-service</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/blog/best-ai-receptionist-small-business-in-2026</loc>
+    <loc>https://callacy.com/au/blog/best-ai-receptionist-small-business-in-2026</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/blog/how-to-build-ai-voice-agent</loc>
+    <loc>https://callacy.com/au/blog/how-to-build-ai-voice-agent</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/blog/what-are-the-best-ai-voice-agents</loc>
+    <loc>https://callacy.com/au/blog/what-are-the-best-ai-voice-agents</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -182,25 +182,25 @@
 
   <!-- ── US Legal / Policy ──────────────────────────────────────────────── -->
   <url>
-    <loc>https://callacy.com/us/privacy</loc>
+    <loc>https://callacy.com/privacy</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/gdpr</loc>
+    <loc>https://callacy.com/gdpr</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/security</loc>
+    <loc>https://callacy.com/security</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://callacy.com/us/cookies</loc>
+    <loc>https://callacy.com/cookies</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
