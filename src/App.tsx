@@ -112,6 +112,7 @@ const uscallcenter=lazy(()=>import("@/pages/ussolutions/ai-call-center"));
 const uscallagent =lazy(()=>import("@/pages/ussolutions/ai-custom-agents"));
 const aublogbestaiforbusinessintegrationaustralia = lazy(()=>import("@/pages/blog/best-ai-for-business-integration-australia"));
 const  aicommunication=lazy(()=>import("@/pages/ussolutions/ai-communication-platform"));
+const aubloghowaireceptionistsworkaustralia = lazy(()=>import("@/pages/blog/best-ai-appointment-booking-healthcare"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -285,6 +286,7 @@ export default function App() {
           <Route path="/blog/best-ai-receptionist-small-business-in-2026" component={USBestAIReceptionistSmallBusiness} />
           <Route path="/blog/how-to-build-ai-voice-agent" component={USHowToBuildAIVoiceAgent} />
           <Route path="/blog/what-are-the-best-ai-voice-agents" component={USWhatAreTheBestAIVoiceAgents} />
+          <Route path="/blog/best-ai-appointment-booking-healthcare" component={aubloghowaireceptionistsworkaustralia} />
           <Route path="/industries/electrician" component={usElectrician} />
            {/* Industries */}
            <Route path="/au/industries/healthcare" component={HealthcareIndustryPage} />
