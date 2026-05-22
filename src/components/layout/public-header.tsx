@@ -119,27 +119,32 @@ export default function PublicHeader({
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [location] = useLocation();
  
-  const isUS = location === "/au" || "/AU"|| location.startsWith("/au") || location.startsWith("/AU");
-  const industries = !isUS ? usIndustries : globalIndustries;
-  const solutionsList = !isUS ? usSolutions : solutions;
-  const navLinks: NavLink[] = [
-    {
-      name: "Solutions",
-      isDropdown: true,
-      items: solutionsList,
-    },
-    {
-      name: "Industries",
-      isDropdown: true,
-      items: industries,
-    },
-    { name: "About Us", href: !isUS ? "/about" : "/au/about" },
-    { name: "Pricing", href: !isUS ? "/pricing/" : "/au/pricing" },
-    { name: "Docs", href: !isUS ? "/docs" : "/au/docs" },
-    { name: "Blog", href: !isUS ? "/blog" : "/au/blog" },
-    { name: "Contact Us", href: !isUS ? "/contact-us" : "/au/contact" },
-  ];
+  const isAU =
+  location === "/au" ||
+  location === "/AU" ||
+  location.startsWith("/au/") ||
+  location.startsWith("/AU/");
 
+const industries = isAU ? globalIndustries : usIndustries;
+const solutionsList = isAU ? solutions : usSolutions;
+
+const navLinks: NavLink[] = [
+  {
+    name: "Solutions",
+    isDropdown: true,
+    items: solutionsList,
+  },
+  {
+    name: "Industries",
+    isDropdown: true,
+    items: industries,
+  },
+  { name: "About Us", href: isAU ? "/au/about" : "/about" },
+  { name: "Pricing", href: isAU ? "/au/pricing" : "/pricing" },
+  { name: "Docs", href: isAU ? "/au/docs" : "/docs" },
+  { name: "Blog", href: isAU ? "/au/blog" : "/blog" },
+  { name: "Contact Us", href: isAU ? "/au/contact" : "/contact-us" },
+];
   const handleAnchorClick = (href: string) => {
     if (!href) return;
 
@@ -157,7 +162,7 @@ export default function PublicHeader({
         <div className="flex items-center justify-between h-20">
 
           {/* LOGO */}
-          <Link href={!isUS ? "/" : "/au"}>
+          <Link href={!isAU ? "/" : "/au"}>
             <div className="flex items-center gap-2 cursor-pointer">
               <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
               <span className="text-xl font-semibold">
@@ -289,7 +294,7 @@ export default function PublicHeader({
                           </Link>
                         ))}
                         {link.name === "Industries" && (
-                          <Link href={isUS ? "/industries/us" : "/industries"}>
+                          <Link href={isAU ? "/industries/us" : "/industries"}>
                             <span className="flex gap-2 py-2 text-primary font-medium border-t mt-1 pt-2">
                               <Globe className="w-4 h-4" />
                               View All Industries →
