@@ -293,6 +293,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "18 min"
   },
+  {
+    slug: "/au/blog/how-ai-receptionists-work-australia",
+    title: "How AI Receptionists Work in Australia",
+    excerpt: "Learn how AI receptionists work in Australia. Discover the technology, real workflows, top platforms, workforce impact, and what every Australian business needs to know in 2026.",
+    icon: Phone,
+    color: "from-blue-500 via-indigo-500 to-violet-500",
+    category: "Guide",
+    readTime: "25 min"
+  },
 
 ];
 

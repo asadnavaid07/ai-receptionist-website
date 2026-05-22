@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from 'wouter';
@@ -68,9 +68,9 @@ export default function BlogPost() {
             
             <p>The voice <strong>AI</strong> market has matured fast. Two years ago, a basic <strong>AI</strong> answering service that could take a name and a phone number was enough to impress clients. In 2026, that same setup will lose you accounts. Buyers now expect an AI receptionist that handles objections, books appointments across time zones, syncs with their CRM, and sounds like a real person on the third sentence, not just the first.</p>
             
-            <p>If you run an agency or a SaaS reselling business, this shift is both a problem and an opportunity. The problem: most <strong>white label voice AI platforms</strong> still <Link href="/au/bloghow-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">sell</Link> on demos, not on operational depth. The opportunity: agencies that pick the right platform now can lock in margins for years, because switching costs for end clients are rising as fast as the technology itself.</p>
+            <p>If you run an agency or a SaaS reselling business, this shift is both a problem and an opportunity. The problem: most <strong>white label voice AI platforms</strong> still <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">sell</Link> on demos, not on operational depth. The opportunity: agencies that pick the right platform now can lock in margins for years, because switching costs for end clients are rising as fast as the technology itself.</p>
             
-            <p>This is the checklist I wish someone had handed me when I started evaluating these tools. Twenty-five features, grouped by what actually matters when you stop being impressed by the demo and start running real client calls at scale. For the foundational knowledge of how these systems are built, start with <Link href="/au/blogthe-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.</p>
+            <p>This is the checklist I wish someone had handed me when I started evaluating these tools. Twenty-five features, grouped by what actually matters when you stop being impressed by the demo and start running real client calls at scale. For the foundational knowledge of how these systems are built, start with <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.</p>
             
             <h2>Why a White Label Voice AI Checklist Matters in 2026</h2>
             
@@ -85,13 +85,13 @@ export default function BlogPost() {
             <p>This is where buyers form their first impression. If the voice sounds robotic or the conversation breaks under pressure, nothing else on the checklist saves you.</p>
             
             <h3>1. Natural, Low-Latency Voice Output</h3>
-            <p>Latency is the silent killer of voice <strong>AI</strong>. Anything above roughly 800 milliseconds between the caller speaking and the agent responding feels off. Top platforms now run consistently under 500 milliseconds, even on international calls. Test this yourself. Call the demo line from a mobile network, not just your office Wi-Fi, and time the gaps. Platforms built to <Link href="/au/bloghow-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls simultaneously</Link> are typically better engineered to maintain low latency under load.</p>
+            <p>Latency is the silent killer of voice <strong>AI</strong>. Anything above roughly 800 milliseconds between the caller speaking and the agent responding feels off. Top platforms now run consistently under 500 milliseconds, even on international calls. Test this yourself. Call the demo line from a mobile network, not just your office Wi-Fi, and time the gaps. Platforms built to <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">handle multiple calls simultaneously</Link> are typically better engineered to maintain low latency under load.</p>
             
             <h3>2. Multiple Voice Options and Cloning</h3>
             <p>Your real estate client wants a warm, conversational AI receptionist. Your law firm client wants something measured and formal. A serious <strong>white label voice AI platform</strong> offers a library of pre-built voices plus ethical voice cloning so a clinic owner can use their existing front-desk voice with consent.</p>
             
             <h3>3. Multilingual and Accent Handling</h3>
-            <p>If you serve clients worldwide, this is non-negotiable. The platform should handle at least English, Spanish, French, Arabic, Hindi, Mandarin, Portuguese, and German cleanly, and it should detect the caller's language automatically rather than forcing a menu. Accent recognition matters even within a single language. An <strong>ai</strong> virtual <strong>receptionist</strong> that struggles with a Glasgow caller or a Lagos accent will lose calls. See how <Link href="/au/bloghow-voice-ai-powers-smarter-call-management-for-receptionists" className="text-primary hover:underline font-medium">voice AI powers smarter call management for receptionists</Link> across different environments.</p>
+            <p>If you serve clients worldwide, this is non-negotiable. The platform should handle at least English, Spanish, French, Arabic, Hindi, Mandarin, Portuguese, and German cleanly, and it should detect the caller's language automatically rather than forcing a menu. Accent recognition matters even within a single language. An <strong>ai</strong> virtual <strong>receptionist</strong> that struggles with a Glasgow caller or a Lagos accent will lose calls. See how <Link href="/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" className="text-primary hover:underline font-medium">voice AI powers smarter call management for receptionists</Link> across different environments.</p>
             
             <h3>4. Interruption Handling</h3>
             <p>Real callers interrupt. They cough, they pause, they change their mind mid-sentence. The agent must handle barge-in cleanly, stop talking, and listen. Test this by interrupting the demo agent three times in one call. Cheap platforms either ignore you or restart their script.</p>
@@ -109,7 +109,7 @@ export default function BlogPost() {
             <p>A modern <strong>AI</strong> phone agent does not stop when the call ends. It triggers an SMS confirmation, drops a record into the CRM, sends a calendar invite, and pings the human team if anything looks off. End-to-end voice workflow automation is what turns a single call into a closed loop.</p>
 
             <h3>Callacy AI Intelligent Phone Workflows</h3>
-            <p>Look for platforms with powerful <Link href="/au/blogcallacy-ai-intelligent-phone-workflows" className="text-primary hover:underline">intelligent phone workflows</Link>.</p>
+            <p>Look for platforms with powerful <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline">intelligent phone workflows</Link>.</p>
             
             <h2>Category 4: White Label and Agency Controls</h2>
             <p>This is the section most vendors gloss over. It is also where your margins live or die.</p>
@@ -130,10 +130,10 @@ export default function BlogPost() {
             <p>Below are common mistakes I see agencies make when running this evaluation.</p>
             
             <h3>Mistake 2: Ignoring Total Cost of Ownership</h3>
-            <p>The headline price per minute is rarely the real price. Add telephony <Link href="/au/blog50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" className="text-primary hover:underline">costs</Link>, integration costs, support costs, and the time your team spends configuring each new client.</p>
+            <p>The headline price per minute is rarely the real price. Add telephony <Link href="/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" className="text-primary hover:underline">costs</Link>, integration costs, support costs, and the time your team spends configuring each new client.</p>
             
             <h2>How to Sell AI Voice Agents to Local Businesses – A Complete 2026 Playbook</h2>
-            <p>For practical sales strategies, read our complete guide: <Link href="/au/bloghow-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">How to Sell AI Voice Agents to Local Businesses – A Complete 2026 Playbook</Link>.</p>
+            <p>For practical sales strategies, read our complete guide: <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">How to Sell AI Voice Agents to Local Businesses – A Complete 2026 Playbook</Link>.</p>
             
             <h2>FAQ</h2>
             

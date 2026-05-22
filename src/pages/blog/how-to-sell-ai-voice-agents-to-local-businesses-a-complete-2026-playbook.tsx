@@ -122,7 +122,7 @@ export default function HowToSellAIVoiceAgents() {
               <p>Most successful resellers package their service into one of these shapes:</p>
 
               <ul>
-                <li>An <strong> <Link href="/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline">AI phone agent</Link></strong> that answers inbound calls, qualifies leads, books appointments, and routes urgent issues to a human. This is the most common entry point for local businesses.</li>
+                <li>An <strong> <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline">AI phone agent</Link></strong> that answers inbound calls, qualifies leads, books appointments, and routes urgent issues to a human. This is the most common entry point for local businesses.</li>
                 <li>An <strong> AI receptionist</strong> that replaces or supports a front-desk role, handling FAQs, intake forms, and scheduling across business hours and after hours.</li>
                 <li>An <strong>AI answering service</strong> that takes over from traditional call centers. Owners already pay $200 to $1,500 a month for human answering services that often deliver mediocre results. Replacing that line item is one of the easiest sales you'll make.</li>
                 <li>An <strong>AI virtual receptionist</strong> for service businesses that need a friendly, branded voice without hiring another employee.</li>
@@ -190,9 +190,9 @@ export default function HowToSellAIVoiceAgents() {
 
               <p>A solid <strong>White Label AI Calling</strong> setup gives you control over the agent's voice, branding, dashboard, billing, and reporting. Your clients see your logo, your support, and your workflows. They never see the platform underneath. This matters for two reasons. First, it protects your relationship with the client. Second, it lets you move from one-off projects into a recurring revenue agency model.</p>
 
-              <p>Many agencies starting in 2026 are leaning into <strong>white label voice AI</strong> because it lets them sell into industries they don't have to engineer for. A reseller can package the same core stack as a healthcare <strong>AI receptionist</strong> for clinics, a real estate <strong><Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">AI phone agent</Link></strong> for brokerages, and a financial <strong>AI virtual receptionist</strong> for advisory firms, with different scripts, integrations, and branding for each.</p>
+              <p>Many agencies starting in 2026 are leaning into <strong>white label voice AI</strong> because it lets them sell into industries they don't have to engineer for. A reseller can package the same core stack as a healthcare <strong>AI receptionist</strong> for clinics, a real estate <strong><Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">AI phone agent</Link></strong> for brokerages, and a financial <strong>AI virtual receptionist</strong> for advisory firms, with different scripts, integrations, and branding for each.</p>
 
-              <p>If you're serious about building a long-term agency, study how leading providers structure their reseller and partner programs, and pick one that gives you margin, control, and room to grow.</p>
+              <p>Before committing to a platform, use <Link href="/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" className="text-primary hover:underline font-medium">this checklist of 25 features every white label voice AI must have</Link> to evaluate your options objectively. If you're serious about building a long-term agency, study how leading providers structure their reseller and partner programs, and pick one that gives you margin, control, and room to grow.</p>
 
               <h2>Building a Demo Library That Closes Faster</h2>
 
@@ -200,13 +200,13 @@ export default function HowToSellAIVoiceAgents() {
 
               <p>Build a small library of recorded demo calls for each vertical you serve. A dentist hearing a real <strong> AI receptionist</strong> book a cleaning, verify insurance, and handle a rescheduling request is more convincing than any deck. A real estate broker hearing a voice agent qualify a buyer, confirm budget and timeline, and route the lead to a top agent will lean forward in their chair.</p>
 
-              <p>Keep each demo short. Under two minutes. Label them clearly by industry. Send them before the meeting so the owner walks in already half-sold.</p>
+              <p>Keep each demo short. Under two minutes. Label them clearly by industry. Send them before the meeting so the owner walks in already half-sold. If you want a technical guide to building these agents from the ground up, see our walkthrough on <Link href="/au/blog/how-to-build-ai-receptionists" className="text-primary hover:underline font-medium">how to build AI receptionists</Link>.</p>
 
               <h2>How to Handle the Five Objections That Kill Most Deals</h2>
 
               <p>Every local owner will raise some version of the same objections. Prepare for them and your close rate climbs sharply.</p>
 
-              <p><strong>"It will sound robotic and annoy my customers."</strong> Show, don't tell. Play a recording of a natural conversation. Acknowledge that early voice AI was rough. Make it clear that 2026 voice models have changed the game. You can back this up by showing how <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handles calls without human help</Link> in real business environments today.</p>
+              <p><strong>"It will sound robotic and annoy my customers."</strong> Show, don't tell. Play a recording of a natural conversation. Acknowledge that early voice AI was rough. Make it clear that 2026 voice models have changed the game. You can back this up by showing how <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handles calls without human help</Link> in real business environments today.</p>
 
               <p><strong>"My business is too unique for AI."</strong> Every owner believes this. Agree with them, then explain that the AI isn't replacing their judgment. It's handling the predictable 80 percent of calls so their team can focus on the 20 percent that needs a human.</p>
 
@@ -214,7 +214,7 @@ export default function HowToSellAIVoiceAgents() {
 
               <p><strong>"I already have a receptionist."</strong> You're not replacing her. You're giving her superpowers. The <strong>AI answering service</strong> handles overflow, after-hours, and repetitive questions. She handles the high-value moments. Most receptionists end up loving it.</p>
 
-              <p><strong>"It's too expensive."</strong> Reframe the math. If the agent captures even three extra appointments a month, it pays for itself many times over. Walk through their numbers, not generic ones. The <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">comparison of answering service costs vs AI phone agents in 2026</Link> gives you concrete data to anchor this conversation.</p>
+              <p><strong>"It's too expensive."</strong> Reframe the math. If the agent captures even three extra appointments a month, it pays for itself many times over. Walk through their numbers, not generic ones. The <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">comparison of answering service costs vs AI phone agents in 2026</Link> gives you concrete data to anchor this conversation.</p>
 
               <h2>Mistakes That Quietly Kill Reseller Businesses</h2>
 
@@ -260,7 +260,7 @@ export default function HowToSellAIVoiceAgents() {
 
               <p><strong>AI voice agents</strong> are becoming multilingual by default. Local businesses in border regions, tourist economies, and immigrant communities are starting to expect agents that switch languages mid-call. If you can offer this naturally, you stand out fast.</p>
 
-              <p><strong>AI voice agents</strong> are also moving from inbound-only to full <strong>voice-workflow-automation</strong>. The same agent that answers a call can follow up with an SMS, send a payment link, reschedule a no-show, and re-engage cold leads weeks later. Owners who try this once rarely go back. If you build this into your standard offer, your retention will outpace competitors stuck on inbound-only setups. Read about <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> to see how this end-to-end automation is structured in practice.</p>
+              <p><strong>AI voice agents</strong> are also moving from inbound-only to full <strong>voice-workflow-automation</strong>. The same agent that answers a call can follow up with an SMS, send a payment link, reschedule a no-show, and re-engage cold leads weeks later. Owners who try this once rarely go back. If you build this into your standard offer, your retention will outpace competitors stuck on inbound-only setups. Read about <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> to see how this end-to-end automation is structured in practice.</p>
 
               <h2>Conclusion</h2>
 

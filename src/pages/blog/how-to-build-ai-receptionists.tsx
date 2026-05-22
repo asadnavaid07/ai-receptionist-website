@@ -58,7 +58,7 @@ export default function HowToBuildAIReceptionists() {
             <p>
               Think of it as the digital cousin of a traditional front-desk receptionist, except it can answer dozens of calls at once, work in multiple languages, and stay polite even at 3 a.m. Some teams call it an AI phone agent, others call it a virtual receptionist, and many businesses simply refer to it as their AI answering service. The label doesn't matter much. What matters is that the system can hold a real conversation and complete real tasks.
             </p>
-            <p>A modern AI receptionist usually combines four core capabilities. To understand how all the pieces fit together at a technical level, explore <Link href="/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.</p>
+            <p>A modern AI receptionist usually combines four core capabilities. To understand how all the pieces fit together at a technical level, explore <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.</p>
             <ul>
               <li>Speech recognition to convert what the caller says into text</li>
               <li>A language model to understand intent and generate replies</li>
@@ -74,7 +74,7 @@ export default function HowToBuildAIReceptionists() {
               Until recently, automated phone systems were painful. The old "press 1 for sales, press 2 for support" menus annoyed customers and rarely solved their problems. Two shifts changed everything. First, large language models became capable of handling open-ended conversation. Second, voice synthesis crossed the line from robotic to genuinely warm. Together, they made it possible to replace clunky IVR menus with something that actually listens.
             </p>
             <p>
-              The business case is hard to ignore. An AI receptionist works 24/7, scales instantly during busy periods, never forgets a script, and costs a fraction of staffing a full call center. For service businesses where one missed call can mean a lost five-figure customer, the math becomes obvious very quickly. For a detailed cost comparison, see the analysis on <Link href="/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents in 2026</Link>.
+              The business case is hard to ignore. An AI receptionist works 24/7, scales instantly during busy periods, never forgets a script, and costs a fraction of staffing a full call center. For service businesses where one missed call can mean a lost five-figure customer, the math becomes obvious very quickly. For a detailed cost comparison, see the analysis on <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents in 2026</Link>.
             </p>
             <p>
               There is also a quieter benefit that often surprises owners. Once calls are handled by an AI answering service, every conversation gets transcribed, tagged, and stored. Suddenly, you have searchable data about what customers actually ask, what objections come up most, and where your messaging falls flat. That insight alone can reshape marketing and sales.
@@ -219,7 +219,7 @@ export default function HowToBuildAIReceptionists() {
               <li><strong>Customer sentiment:</strong> sampled from recordings or short post-call surveys</li>
             </ul>
             <p>
-              Review these weekly at first, then monthly. Small tweaks to prompts, voice settings, or flow design can move these numbers meaningfully.
+              Review these weekly at first, then monthly. Small tweaks to prompts, voice settings, or flow design can move these numbers meaningfully. For a deeper look at call quality measurement, see how <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring ensures quality in call automation platforms</Link>.
             </p>
 
             <h2>Real-World Use Cases That Are Working Today</h2>
@@ -228,7 +228,7 @@ export default function HowToBuildAIReceptionists() {
             </p>
             <h3>Healthcare and Dental Clinics</h3>
             <p>
-              Appointment booking, reminders, rescheduling, and insurance pre-screening are perfect fits. Front-desk staff get freed up to focus on patients who are physically present. Worldwide, this is one of the fastest-growing categories because clinics often lose patients to whoever picks up first. See detailed examples in the guide on <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automating appointments</Link>.
+              Appointment booking, reminders, rescheduling, and insurance pre-screening are perfect fits. Front-desk staff get freed up to focus on patients who are physically present. Worldwide, this is one of the fastest-growing categories because clinics often lose patients to whoever picks up first. See detailed examples in the guide on <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automating appointments</Link>.
             </p>
             <h3>Real Estate and Property Management</h3>
             <p>
@@ -261,7 +261,7 @@ export default function HowToBuildAIReceptionists() {
               A fully custom-built system front-loads engineering cost, but can reduce per-minute economics at very large scale.
             </p>
             <p>
-              Compare any of these against the labor cost of a human receptionist working extended hours across time zones, and the savings are usually significant. The honest comparison, though, isn't AI versus humans. It's AI plus humans versus humans alone. Most successful deployments use the AI to handle volume and routine work, freeing the human team to focus on high-value conversations. This strategic balance is covered in depth in the guide on <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees for business growth</Link>.
+              Compare any of these against the labor cost of a human receptionist working extended hours across time zones, and the savings are usually significant. The honest comparison, though, isn't AI versus humans. It's AI plus humans versus humans alone. Most successful deployments use the AI to handle volume and routine work, freeing the human team to focus on high-value conversations. This strategic balance is covered in depth in the guide on <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists vs human employees for business growth</Link>.
             </p>
 
             <h2>Best Practices Learned the Hard Way</h2>
@@ -282,7 +282,7 @@ export default function HowToBuildAIReceptionists() {
               The technology is moving quickly, and a few shifts are worth watching as you plan.
             </p>
             <p>
-              Voice models are becoming more emotionally expressive, picking up on a caller's tone and adjusting their own warmth in response. Real-time translation is improving to the point where an AI phone agent can speak natively to a caller in one language and report back to the business in another. Memory across calls is getting better, so returning customers feel recognized instead of starting from zero. And tighter integration with business systems means future agents won't just take messages, they'll actually run small workflows end to end. Platforms built around <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> are already delivering on this end-to-end vision today.
+              Voice models are becoming more emotionally expressive, picking up on a caller's tone and adjusting their own warmth in response. Real-time translation is improving to the point where an AI phone agent can speak natively to a caller in one language and report back to the business in another. Memory across calls is getting better, so returning customers feel recognized instead of starting from zero. And tighter integration with business systems means future agents won't just take messages, they'll actually run small workflows end to end — the kind of <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI behavior</Link> that handles calls autonomously without human help. Platforms built around <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> are already delivering on this end-to-end vision today.
             </p>
             <p>
               None of this means waiting. The current generation of tools is already good enough to deliver strong results, and businesses that start now will have a substantial data and experience advantage as the technology matures.

@@ -539,7 +539,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               </p>
 
               <ul className="list-disc pl-6 space-y-3 mb-4">
-                <li className="text-lg"><Link href="/au/blog/ai-phone-agent-for-ecommerce" className="text-primary hover:underline font-medium">AI phone agent for ecommerce</Link></li>
+                <li className="text-lg">AI phone agent for ecommerce</li>
                 <li className="text-lg">Healthcare</li>
                 <li className="text-lg">Banking</li>
                 <li className="text-lg">Real estate</li>

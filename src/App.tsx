@@ -75,6 +75,7 @@ const AICallAutomationInAustralia = lazy(() => import("@/pages/blog/ai-call-auto
 const BestAIPhoneAgentServicesForSmallBusinesses = lazy(() => import("@/pages/blog/best-ai-phone-agent-services-for-small-businesses"))
 const BestAIReceptionistServicesInMelbourne = lazy(() => import("@/pages/blog/best-ai-receptionist-services-in-melbourne"))
 const TopAIReceptionistSydney = lazy(() => import("@/pages/blog/top-ai-receptionist-sydney"))
+const HowAIReceptionistsWorkAustralia = lazy(() => import("@/pages/blog/how-ai-receptionists-work-australia"))
 const WhatIsTheBestAIAnsweringService = lazy(() => import("@/pages/blog/what-is-the-best-ai-answering-service"))
 const USBestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/us-best-ai-phone-answering-service"))
 const USBestAIReceptionistSmallBusiness = lazy(() => import("@/pages/blog/us-best-ai-receptionist-small-business"))
@@ -105,6 +106,10 @@ const UsAIOutboundPage=lazy(()=>import("@/pages/ussolutions/ai-outbound-calling"
 const UsAIAppointmentBookingPage=lazy(()=>import("@/pages/ussolutions/ai-appointment-booking"));
 const uslead=lazy(()=>import("@/pages/ussolutions/ai-lead-qualification"));
 const uscustomer=lazy(()=>import("@/pages/ussolutions/ai-customer-support"));
+const usworkflow=lazy(()=>import("@/pages/ussolutions/ai-workflow-automation"));
+const uscrm =lazy(()=>import("@/pages/ussolutions/ai-crm-platform"));
+const uscallcenter=lazy(()=>import("@/pages/ussolutions/ai-call-center"));
+const uscallagent =lazy(()=>import("@/pages/ussolutions/ai-custom-agents"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -196,6 +201,10 @@ export default function App() {
         <Route path="/solutions/ai-appointment-booking" component={UsAIAppointmentBookingPage} />
                 <Route path="/solutions/ai-lead-qualification" component={uslead} />
                 <Route path="/solutions/ai-customer-support" component={uscustomer} />
+                <Route path="/solutions/ai-workflow-automation" component={usworkflow} />
+                 <Route path="/solutions/ai-call-center" component={uscallcenter} />
+                  <Route path="/solutions/ai-call-agent" component={uscallagent} />
+ <Route path="/solutions/ai-crm-platform" component={uscrm} />
           <Route path="/solutions/:slug" component={ussolutions} />
 <Route path="/au/solutions/:slug" component={AIPhoneAnsweringPage} />
           <Route path="/au/industries" component={IndustriesPage} />
@@ -266,6 +275,7 @@ export default function App() {
           <Route path="/au/blog/best-ai-phone-agent-services-for-small-businesses" component={BestAIPhoneAgentServicesForSmallBusinesses} />
           <Route path="/au/blog/best-ai-receptionist-services-in-melbourne" component={BestAIReceptionistServicesInMelbourne} />
           <Route path="/au/blog/top-ai-receptionist-sydney" component={TopAIReceptionistSydney} />
+          <Route path="/au/blog/how-ai-receptionists-work-australia" component={HowAIReceptionistsWorkAustralia} />
           <Route path="/blog/what-is-the-best-ai-answering-service" component={WhatIsTheBestAIAnsweringService} />
           <Route path="/blog/best-ai-phone-answering-service" component={USBestAIPhoneAnsweringService} />
           <Route path="/blog/best-ai-receptionist-small-business-in-2026" component={USBestAIReceptionistSmallBusiness} />

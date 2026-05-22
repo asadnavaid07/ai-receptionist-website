@@ -702,7 +702,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                   <h3 className="text-xl font-semibold">Guardrails</h3>
                 </div>
                 <p className="text-muted-foreground">
-                  Safety rules ensure AI stays within business guidelines. <Link href="/au/blogai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring</Link> tools track quality and flag deviations in real time.
+                  Safety rules ensure AI stays within business guidelines. <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring</Link> tools track quality and flag deviations in real time.
                 </p>
               </motion.div>
 
@@ -765,7 +765,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               
               <p className="text-lg text-muted-foreground">
                 As these systems continue to evolve, the gap between human and AI-driven communication will continue to shrink,
-                making AI answering services and AI call handling software an essential part of modern business infrastructure. For a complete breakdown of how to deploy these systems, explore our <Link href="/au/blogai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.
+                making AI answering services and AI call handling software an essential part of modern business infrastructure. For a complete breakdown of how to deploy these systems, explore our <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-primary hover:underline font-medium">AI phone agents guide</Link>.
               </p>
             </motion.div>
           </div>

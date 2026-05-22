@@ -403,7 +403,7 @@ const BlogPost = () => {
         
         <h3>5. Does AI call monitoring replace human QA analysts?</h3>
         
-        <p>No, and treating it as a replacement is a common mistake. It replaces the boring, repetitive part of QA — listening to thousands of calls just to spot issues. Human analysts then focus on what humans do best: judgment, coaching, <Link href="/au/blog/ai-call-escalation">complex case review</Link>, and improving the rubric itself. Most teams find their QA analysts become more valuable, not less.</p>
+        <p>No, and treating it as a replacement is a common mistake. It replaces the boring, repetitive part of QA — listening to thousands of calls just to spot issues. Human analysts then focus on what humans do best: judgment, coaching, complex case review, and improving the rubric itself. Most teams find their QA analysts become more valuable, not less.</p>
         
         <h3>6. What size business benefits most from AI call monitoring?</h3>
         

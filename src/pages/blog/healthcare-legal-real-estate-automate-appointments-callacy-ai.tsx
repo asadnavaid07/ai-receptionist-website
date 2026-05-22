@@ -127,7 +127,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               
               <p>Before understanding the technology, it's important to understand the problem.</p>
               
-              <p>Across healthcare clinics, law firms, and real estate agencies, <Link href="/au/blog/appointment-scheduling-ai" className="text-primary hover:underline font-medium">appointment scheduling </Link>often suffers from:</p>
+              <p>Across healthcare clinics, law firms, and real estate agencies, appointment scheduling often suffers from:</p>
               
               <ul>
                 <li>Missed calls during peak hours</li>
@@ -496,7 +496,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               
               <p>They don't fully replace humans but handle repetitive tasks, allowing staff to focus on higher-value interactions.</p>
               
-              <h3>3. Is AI <Link href="/au/blog/appointment-scheduling-ai" className="text-primary hover:underline font-medium">appointment scheduling </Link>reliable for healthcare and legal industries?</h3>
+              <h3>3. Is AI appointment scheduling reliable for healthcare and legal industries?</h3>
               
               <p>Yes, it is widely used to reduce missed appointments and improve response times, especially in high-demand environments.</p>
               

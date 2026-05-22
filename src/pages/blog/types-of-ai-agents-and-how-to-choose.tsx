@@ -95,7 +95,7 @@ export default function TypesOfAIAgentsBlog() {
                 className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
               />
        <p>
-          Modern businesses are under constant pressure to respond faster, handle more customer interactions, and reduce operational costs without sacrificing service quality. This shift has made AI-driven communication systems one of the most important upgrades in modern business infrastructure. Today, tools like <strong><Link className='text-primary' href='/blog/ai-phone-agents-ultimate-guide-scaling-business-calls'>AI phone agents</Link></strong>, <strong>AI voice agents</strong>, and <strong>AI receptionist software</strong> are no longer experimental technologies. They are actively replacing traditional call handling systems in industries ranging from healthcare to real estate and e-commerce.
+          Modern businesses are under constant pressure to respond faster, handle more customer interactions, and reduce operational costs without sacrificing service quality. This shift has made AI-driven communication systems one of the most important upgrades in modern business infrastructure. Today, tools like <strong><Link className='text-primary' href='/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls'>AI phone agents</Link></strong>, <strong>AI voice agents</strong>, and <strong>AI receptionist software</strong> are no longer experimental technologies. They are actively replacing traditional call handling systems in industries ranging from healthcare to real estate and e-commerce.
         </p>
         <p>
           The reason for this shift is simple. Customers expect instant responses. They do not want to wait on hold, repeat information, or deal with slow support systems. Businesses that fail to meet this expectation lose leads, revenue, and trust. This is where <strong>AI call automation platforms</strong> and <strong>intelligent phone AI systems</strong> are transforming how communication happens.
@@ -184,7 +184,7 @@ export default function TypesOfAIAgentsBlog() {
           On the outbound side, these platforms can run automated calling campaigns, send reminders, or follow up with customers without human involvement.
         </p>
         <p>
-          Businesses use these systems to scale communication without scaling headcount. Platforms with <Link href="/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> go even further by automating lead qualification and follow-up in a single connected system.
+          Businesses use these systems to scale communication without scaling headcount. Platforms with <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">intelligent phone workflows</Link> go even further by automating lead qualification and follow-up in a single connected system.
         </p>
 
         <h2>AI Receptionist Software: Replacing Front Desk Operations</h2>
@@ -195,7 +195,7 @@ export default function TypesOfAIAgentsBlog() {
           When a customer calls, the AI greets them, understands their intent, and either resolves the query or transfers them to the right person. It can also book appointments, answer frequently asked questions, and take messages.
         </p>
         <p>
-          In industries like dentistry, salons, legal services, and clinics, AI receptionist systems are particularly valuable because they eliminate missed calls and reduce administrative workload. For a breakdown of how <Link href="/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists compare to human employees for business growth</Link>, see the dedicated analysis.
+          In industries like dentistry, salons, legal services, and clinics, AI receptionist systems are particularly valuable because they eliminate missed calls and reduce administrative workload. For a breakdown of how <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists compare to human employees for business growth</Link>, see the dedicated analysis.
         </p>
         <p>
           Instead of hiring multiple receptionists to handle peak hours, businesses can rely on AI to manage calls consistently throughout the day.
@@ -241,7 +241,7 @@ export default function TypesOfAIAgentsBlog() {
 
         <h2>How to Select the Right AI Agent for Your Business</h2>
         <p>
-          Choosing the right AI system depends on your specific business needs. If your primary goal is simply answering calls, an AI answering service may be sufficient. However, if your business requires lead qualification, CRM integration, and automation workflows, then an AI call automation platform or AI voice agent would be more suitable. It also helps to understand <Link href="/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">how AI call monitoring ensures quality in call automation platforms</Link> before committing to a solution.
+          Choosing the right AI system depends on your specific business needs. If your primary goal is simply answering calls, an AI answering service may be sufficient. However, if your business requires lead qualification, CRM integration, and automation workflows, then an AI call automation platform or AI voice agent would be more suitable. It also helps to understand <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">how AI call monitoring ensures quality in call automation platforms</Link> before committing to a solution.
         </p>
         <p>
           Businesses should also consider whether they need inbound-only automation or a combination of inbound and outbound capabilities. Integration requirements, scalability, and customer experience expectations also play a major role in the decision.
@@ -252,10 +252,10 @@ export default function TypesOfAIAgentsBlog() {
 
         <h2>Conclusion: The Right AI Agent Defines Business Efficiency</h2>
         <p>
-          Understanding <strong>what types of AI agents exist and how to select the right one for your business</strong> is essential for building scalable communication systems. Whether you choose an AI phone agent, AI voice agent, AI receptionist software, or a full AI call automation platform, the key is alignment with your operational needs. To see how these systems work across industries, explore the guide on <Link href="/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automating appointments</Link>.
+          Understanding <strong>what types of AI agents exist and how to select the right one for your business</strong> is essential for building scalable communication systems. Whether you choose an AI phone agent, AI voice agent, AI receptionist software, or a full AI call automation platform, the key is alignment with your operational needs. To see how these systems work across industries, explore the guide on <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automating appointments</Link>.
         </p>
         <p>
-          The right system doesn't just answer calls—it improves customer experience, increases conversions, and reduces operational load. You can also see how <Link href="/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handles calls without human help</Link> to understand the most autonomous tier of deployment.
+          The right system doesn't just answer calls—it improves customer experience, increases conversions, and reduces operational load. You can also see how <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handles calls without human help</Link> to understand the most autonomous tier of deployment.
         </p>
           </article>
         </div>

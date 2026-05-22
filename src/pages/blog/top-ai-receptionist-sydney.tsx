@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -90,7 +90,7 @@ export default function TopAIReceptionistSydney() {
                   Sydneysiders compare every business interaction to the best one they had that week. If that benchmark was a fintech app responding in two seconds or a food delivery confirming in real time, your reception desk is being measured against the same standard. Slow phones now feel broken, not just busy.
                 </p>
                 <p>
-                  This is the same dynamic driving <Link href="/au/blogai-call-automation-in-australia" className="text-blue-600 dark:text-blue-400 hover:underline">AI call automation adoption across Australia</Link> — customer expectations have moved faster than most front-desk operations can keep up with.
+                  This is the same dynamic driving <Link href="/au/blog/ai-call-automation-in-australia" className="text-blue-600 dark:text-blue-400 hover:underline">AI call automation adoption across Australia</Link> — customer expectations have moved faster than most front-desk operations can keep up with.
                 </p>
 
                 <h3>Front-Desk Wages Have Become Untenable</h3>
@@ -98,7 +98,7 @@ export default function TopAIReceptionistSydney() {
                   The latest figures put a full-time receptionist's true annual cost in Sydney at $68,000 to $85,000 once you load in superannuation (rising to 12% by July 2026), four weeks annual leave, ten days sick leave, public holidays, recruitment fees of 15–20% of salary, CBD desk space at $650–$850 per square metre, plus the laptop, phone, and software stack. The maths is brutal.
                 </p>
                 <p>
-                  A solid AI receptionist subscription in Sydney costs between $200 and $500 a month. Same coverage, no payroll tax, no recruitment, no Christmas Eve handover notes. For a direct breakdown of this cost comparison, see our analysis of <Link href="/au/bloganswering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-blue-600 dark:text-blue-400 hover:underline">answering service costs vs AI phone agents in 2026</Link>.
+                  A solid AI receptionist subscription in Sydney costs between $200 and $500 a month. Same coverage, no payroll tax, no recruitment, no Christmas Eve handover notes. For a direct breakdown of this cost comparison, see our analysis of <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-blue-600 dark:text-blue-400 hover:underline">answering service costs vs AI phone agents in 2026</Link>.
                 </p>
 
                 <h3>After-Hours Demand Has Exploded</h3>
@@ -126,7 +126,7 @@ export default function TopAIReceptionistSydney() {
                   The capabilities you should expect from a serious 2026 platform include answering calls in your business voice, booking appointments directly into your scheduling system, qualifying inbound leads with structured intake questions, transferring urgent or high-value calls to a live human, answering frequently asked questions about pricing, hours, and services, capturing detailed call summaries for your CRM, and routing calls intelligently based on caller intent or postcode.
                 </p>
                 <p>
-                  For a deeper technical look at what powers these systems, see our breakdown of <Link href="/au/blogthe-anatomy-of-an-ai-phone-agent" className="text-blue-600 dark:text-blue-400 hover:underline">the anatomy of an AI phone agent</Link> — from speech recognition to CRM integration.
+                  For a deeper technical look at what powers these systems, see our breakdown of <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-blue-600 dark:text-blue-400 hover:underline">the anatomy of an AI phone agent</Link> — from speech recognition to CRM integration.
                 </p>
 
                 {/* Section 3 */}
@@ -137,7 +137,7 @@ export default function TopAIReceptionistSydney() {
 
                 <h3>Best for Small Sydney Businesses</h3>
                 <p>
-                  For a sole trader or micro-business in Sydney, you want speed of setup, monthly pricing under $200, and zero technical overhead. Self-serve platforms that you can configure in an afternoon win this segment. Look for free trials, month-to-month billing, and onboarding wizards that don't require a phone call. For what to look for specifically, see our guide to the <Link href="/au/blogbest-ai-receptionist-for-small-business" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business</Link>.
+                  For a sole trader or micro-business in Sydney, you want speed of setup, monthly pricing under $200, and zero technical overhead. Self-serve platforms that you can configure in an afternoon win this segment. Look for free trials, month-to-month billing, and onboarding wizards that don't require a phone call. For what to look for specifically, see our guide to the <Link href="/au/blog/best-ai-receptionist-for-small-business" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business</Link>.
                 </p>
 
                 <h3>Best for Healthcare Clinics and Specialists</h3>
@@ -145,7 +145,7 @@ export default function TopAIReceptionistSydney() {
                   Sydney's medical sector has unique needs. Strong contenders integrate with Cliniko, Halaxy, Best Practice, and Nookal, handle bulk-billing questions, manage appointment confirmations and reminders, and respect patient privacy under NSW's Health Records and Information Privacy Act 2002. Macquarie Street specialists in particular need polished AI that does not feel transactional.
                 </p>
                 <p>
-                  For a dedicated look at how AI receptionists are transforming healthcare settings, see our guide on <Link href="/au/bloghow-ai-receptionists-help-hospitals-urgent-care-centers" className="text-blue-600 dark:text-blue-400 hover:underline">how AI receptionists help hospitals and urgent care centres</Link>.
+                  For a dedicated look at how AI receptionists are transforming healthcare settings, see our guide on <Link href="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-blue-600 dark:text-blue-400 hover:underline">how AI receptionists help hospitals and urgent care centres</Link>.
                 </p>
 
                 <h3>Best for Real Estate Agencies</h3>
@@ -217,7 +217,7 @@ export default function TopAIReceptionistSydney() {
                   Beyond pure receptionist services, Australia has a deepening bench of contact-center and CX automation companies, ranging from voice analytics platforms to full omnichannel AI orchestration. Sydney has emerged as a natural hub for this work given its concentration of financial services, telecommunications, and government customers.
                 </p>
                 <p>
-                  For a broader view of how AI is reshaping customer support operations at scale, see our article on <Link href="/au/blogai-agents-in-modern-customer-support" className="text-blue-600 dark:text-blue-400 hover:underline">AI agents in modern customer support</Link>.
+                  For a broader view of how AI is reshaping customer support operations at scale, see our article on <Link href="/au/blog/ai-agents-in-modern-customer-support" className="text-blue-600 dark:text-blue-400 hover:underline">AI agents in modern customer support</Link>.
                 </p>
 
                 <h3>Sydney's Growing AI Ecosystem</h3>
@@ -241,7 +241,7 @@ export default function TopAIReceptionistSydney() {
                   Healthcare clinics, particularly in Sydney, are relying on AI receptionists to manage 80–100 inbound calls per day in busy GP practices, with AI handling roughly 70% of those calls end-to-end. Hospitality venues use AI to confirm bookings, manage waitlists, and answer the same dozen questions about parking, dress codes, and dietary needs. Real estate agencies use it for after-hours buyer inquiries and Saturday open-home overflow. Legal firms use it for new client intake, conflict checking flags, and routing matters to the right partner. Security companies use it for after-hours dispatch.
                 </p>
                 <p>
-                  For a breakdown of how this plays out specifically across healthcare, legal, and real estate, see our article on <Link href="/au/bloghealthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-blue-600 dark:text-blue-400 hover:underline">automating appointments in healthcare, legal, and real estate</Link>.
+                  For a breakdown of how this plays out specifically across healthcare, legal, and real estate, see our article on <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-blue-600 dark:text-blue-400 hover:underline">automating appointments in healthcare, legal, and real estate</Link>.
                 </p>
 
                 <h3>Why Sydney Businesses Are Adopting Faster Than Most</h3>
@@ -256,7 +256,7 @@ export default function TopAIReceptionistSydney() {
 
                 <h3>The Future Trajectory</h3>
                 <p>
-                  Multi-modal AI receptionists that handle voice, SMS, and email from a single brain. Predictive call routing based on caller history. Emotion-aware tone adjustment. Deeper integration with Australian business intelligence tools. The category is moving fast, and the gap between businesses that adopt early and those that wait will widen meaningfully over the next 18 months. For a detailed look at where this technology is heading, see our guide to <Link href="/au/blogagentic-ai-handling-calls-without-human-help" className="text-blue-600 dark:text-blue-400 hover:underline">agentic AI handling calls without human help</Link>.
+                  Multi-modal AI receptionists that handle voice, SMS, and email from a single brain. Predictive call routing based on caller history. Emotion-aware tone adjustment. Deeper integration with Australian business intelligence tools. The category is moving fast, and the gap between businesses that adopt early and those that wait will widen meaningfully over the next 18 months. For a detailed look at where this technology is heading, see our guide to <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-blue-600 dark:text-blue-400 hover:underline">agentic AI handling calls without human help</Link>.
                 </p>
 
                 {/* Section 7 */}
@@ -280,12 +280,12 @@ export default function TopAIReceptionistSydney() {
                   Entry-level self-serve plans range from $50 to $150 AUD per month and suit sole traders and very small businesses. Mid-market plans for established SMEs typically run $200 to $500 monthly, with proper integrations and a few hundred to a thousand included minutes. Enterprise and fully managed services start around $800 and can reach $1,500 to $3,000-plus per month, often with setup fees of $1,000 to $4,500 for tailored builds.
                 </p>
                 <p>
-                  Even the most expensive option on that list costs less than 7% of a single full-time Sydney receptionist's fully loaded annual package. For a full cost-vs-value breakdown, see our comparison of <Link href="/au/blogai-receptionists-vs-human-employees-business-growth" className="text-blue-600 dark:text-blue-400 hover:underline">AI receptionists vs human employees for business growth</Link>.
+                  Even the most expensive option on that list costs less than 7% of a single full-time Sydney receptionist's fully loaded annual package. For a full cost-vs-value breakdown, see our comparison of <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-blue-600 dark:text-blue-400 hover:underline">AI receptionists vs human employees for business growth</Link>.
                 </p>
 
                 <h3>White-Label and Agency Pricing</h3>
                 <p>
-                  Sydney marketing agencies, IT consultancies, and accounting firms have spotted the opportunity here. White-label pricing typically involves a per-seat or per-minute platform cost, marked up to clients and further charged a managed-service fee. Recurring revenue per client typically runs $300 to $1,000 per month at retail. Done well, it's one of the cleanest recurring-revenue plays in the Australian SaaS reseller market right now. For the full agency playbook, see our guide on <Link href="/au/bloghow-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-blue-600 dark:text-blue-400 hover:underline">how to sell AI voice agents to local businesses</Link>.
+                  Sydney marketing agencies, IT consultancies, and accounting firms have spotted the opportunity here. White-label pricing typically involves a per-seat or per-minute platform cost, marked up to clients and further charged a managed-service fee. Recurring revenue per client typically runs $300 to $1,000 per month at retail. Done well, it's one of the cleanest recurring-revenue plays in the Australian SaaS reseller market right now. For the full agency playbook, see our guide on <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-blue-600 dark:text-blue-400 hover:underline">how to sell AI voice agents to local businesses</Link>.
                 </p>
 
                 {/* Section 8 */}
@@ -309,7 +309,7 @@ export default function TopAIReceptionistSydney() {
                   <li><strong>Compliance and privacy controls</strong> — Australian data residency where required, explicit consent capture, recording opt-outs, and clear alignment with the Privacy Act 1988 and the upcoming automated decision-making provisions.</li>
                 </ul>
                 <p>
-                  For a deeper look at how intelligent call workflows tie these features together in a real deployment, see our article on <Link href="/au/blogcallacy-ai-intelligent-phone-workflows" className="text-blue-600 dark:text-blue-400 hover:underline">Callacy's intelligent phone workflows</Link>. And for guidance on monitoring and improving performance after go-live, see our breakdown of <Link href="/au/blogai-call-monitoring-quality-call-automation-platforms" className="text-blue-600 dark:text-blue-400 hover:underline">AI call monitoring and quality automation platforms</Link>.
+                  For a deeper look at how intelligent call workflows tie these features together in a real deployment, see our article on <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-blue-600 dark:text-blue-400 hover:underline">Callacy's intelligent phone workflows</Link>. And for guidance on monitoring and improving performance after go-live, see our breakdown of <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-blue-600 dark:text-blue-400 hover:underline">AI call monitoring and quality automation platforms</Link>.
                 </p>
 
                 {/* Section 9 */}
@@ -386,7 +386,7 @@ export default function TopAIReceptionistSydney() {
 
                 <h3>Complex Multi-Step Customer Requests</h3>
                 <p>
-                  AI gets confused when a caller jumps between three different issues in one call, or wants something genuinely off-script. Build clean escalation paths early. The AI should know when to politely transfer rather than improvise. For a look at how the most advanced AI systems handle multi-step call complexity, see our article on <Link href="/au/blogagentic-ai-handling-calls-without-human-help" className="text-blue-600 dark:text-blue-400 hover:underline">agentic AI handling calls without human help</Link>.
+                  AI gets confused when a caller jumps between three different issues in one call, or wants something genuinely off-script. Build clean escalation paths early. The AI should know when to politely transfer rather than improvise. For a look at how the most advanced AI systems handle multi-step call complexity, see our article on <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-blue-600 dark:text-blue-400 hover:underline">agentic AI handling calls without human help</Link>.
                 </p>
 
                 <h3>Australian Slang and Strong Accents</h3>
@@ -422,7 +422,7 @@ export default function TopAIReceptionistSydney() {
                   <li><strong>Optimize the workflow as you learn.</strong> The AI you deploy in week one should not be the same AI running in month six. Treat it like an evolving system, not a set-and-forget appliance.</li>
                 </ul>
                 <p>
-                  For a step-by-step approach to building and refining your AI receptionist setup, see our practical guide on <Link href="/au/bloghow-to-build-ai-receptionists" className="text-blue-600 dark:text-blue-400 hover:underline">how to build AI receptionists</Link>. And for how to embed AI call handling into broader workflow automation, see our guide on <Link href="/au/bloghow-to-learn-ai-workflow-automation" className="text-blue-600 dark:text-blue-400 hover:underline">how to learn AI workflow automation</Link>.
+                  For a step-by-step approach to building and refining your AI receptionist setup, see our practical guide on <Link href="/au/blog/how-to-build-ai-receptionists" className="text-blue-600 dark:text-blue-400 hover:underline">how to build AI receptionists</Link>. And for how to embed AI call handling into broader workflow automation, see our guide on <Link href="/au/blog/how-to-learn-ai-workflow-automation" className="text-blue-600 dark:text-blue-400 hover:underline">how to learn AI workflow automation</Link>.
                 </p>
 
                 {/* Section 12 */}
@@ -434,7 +434,7 @@ export default function TopAIReceptionistSydney() {
                   For NSW operators, the practical implication is straightforward: the bar for customer responsiveness keeps rising while the cost of meeting it keeps falling. The businesses adopting thoughtfully right now are quietly building a service standard that their slower competitors will find genuinely hard to match in 18 months.
                 </p>
                 <p>
-                  To understand the broader scale of this shift across Australian businesses, see our ultimate guide to <Link href="/au/blogai-phone-agents-ultimate-guide-scaling-business-calls" className="text-blue-600 dark:text-blue-400 hover:underline">scaling business calls with AI phone agents</Link> and how <Link href="/au/bloghow-voice-ai-powers-smarter-call-management-for-receptionists" className="text-blue-600 dark:text-blue-400 hover:underline">voice AI is powering smarter call management for receptionists</Link> across every industry.
+                  To understand the broader scale of this shift across Australian businesses, see our ultimate guide to <Link href="/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" className="text-blue-600 dark:text-blue-400 hover:underline">scaling business calls with AI phone agents</Link> and how <Link href="/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" className="text-blue-600 dark:text-blue-400 hover:underline">voice AI is powering smarter call management for receptionists</Link> across every industry.
                 </p>
 
                 {/* Section 13 */}
@@ -449,7 +449,7 @@ export default function TopAIReceptionistSydney() {
                   Either way, the conversation has shifted. AI receptionists are no longer a curiosity or an early-adopter experiment in Sydney. They're becoming part of the basic infrastructure of doing business in this city, alongside good Wi-Fi, a CRM, and a decent EFTPOS terminal. The operators who treat them as core infrastructure rather than a novelty are the ones who'll quietly compound the advantage over the next two years.
                 </p>
                 <p>
-                  For more context on how AI is reshaping Australian business communication beyond Sydney, see our companion guides on the <Link href="/au/blogbest-ai-receptionist-services-in-melbourne" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist services in Melbourne</Link> and our complete overview of <Link href="/au/blogbest-ai-phone-agent-services-for-small-businesses" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI phone agent services for small businesses</Link> across Australia.
+                  For more context on how AI is reshaping Australian business communication beyond Sydney, see our companion guides on the <Link href="/au/blog/best-ai-receptionist-services-in-melbourne" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist services in Melbourne</Link> and our complete overview of <Link href="/au/blog/best-ai-phone-agent-services-for-small-businesses" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI phone agent services for small businesses</Link> across Australia.
                 </p>
 
                 {/* CTA */}

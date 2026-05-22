@@ -1848,7 +1848,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     {isUS &&  "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, and the front desk can finally focus on the people standing in front of them. It is basically a receptionist that never takes a break.” Dr. Sarah Chen, Medical Director, Wellness Medical Group, 40% increase in bookings"
 
                     }
-                    {isUS && 
+                    {!isUS && 
 
                       "Callacy has completely changed how we handle patient calls. We don't lose appointment requests anymore, and the front desk can actually focus on the patients standing in front of them. It's basically a receptionist that never takes a break."
                     }
