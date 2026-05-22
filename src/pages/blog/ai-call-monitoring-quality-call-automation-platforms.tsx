@@ -11,9 +11,9 @@ const BlogPost = () => {
       <meta property="og:title" content="How AI Call Monitoring Ensures Quality in Call Automation Platforms" />
       <meta property="og:type" content="article" />
       
+      <PublicHeader />
       <article className="max-w-4xl mx-auto px-4 py-12 prose prose-lg prose-gray mt-10 dark:prose-invert">
         <h1>How AI Call Monitoring Ensures Quality in Call Automation Platforms</h1>
-         <PublicHeader/>
            <img 
                   src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms.webp" 
                   alt="AI Call Monitoring Ensures Quality in Call Automation Platforms"

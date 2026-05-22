@@ -357,7 +357,7 @@ export default function AIPhoneAgentsUltimateGuide() {
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   </a>
-                  <Link href="/blog">
+                  <Link href="/au/blog">
                     <Button size="lg" variant="outline" className="border-white/50 bg-white/20 !text-black hover:bg-white/30 backdrop-blur-sm">
                       Read More Articles
                     </Button>

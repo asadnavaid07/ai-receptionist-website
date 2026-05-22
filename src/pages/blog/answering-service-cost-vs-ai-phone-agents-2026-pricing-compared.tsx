@@ -31,8 +31,8 @@ const BlogPost = () => {
       <meta name="twitter:description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
 
+      <PublicHeader />
       <article className="max-w-4xl mx-auto px-4 py-12 prose prose-lg prose-gray mt-10 dark:prose-invert">
-        <PublicHeader />
         <h1>Answering Service Cost vs AI Phone Agents 2026 Pricing Compared</h1>
   <img 
                 src="/BlogPictures/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared.webp" 

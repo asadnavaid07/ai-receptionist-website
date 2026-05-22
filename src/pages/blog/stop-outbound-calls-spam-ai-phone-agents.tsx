@@ -96,7 +96,7 @@ export default function StopOutboundCallsSpamBlog() {
           transition={{ duration: 0.5 }}
         >
           {/* Back to Blog */}
-          <Link href="/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors">
+          <Link href="/au/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to Blog
           </Link>

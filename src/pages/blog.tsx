@@ -302,6 +302,24 @@ const blogPosts = [
     category: "Guide",
     readTime: "25 min"
   },
+  {
+    slug: "/au/blog/top-ai-voice-solutions-for-customer-service-australia",
+    title: "Top AI Voice Solutions for Customer Service in Australia",
+    excerpt: "Answer every call instantly, 24/7. The top AI voice solutions for customer service in Australia compared — features, pricing & Privacy Act compliance.",
+    icon: Mic,
+    color: "from-teal-500 to-cyan-500",
+    category: "Guide",
+    readTime: "26 min"
+  },
+  {
+    slug: "/au/blog/best-ai-receptionist-for-real-estate-agents",
+    title: "Best AI Receptionist for Real Estate Agents",
+    excerpt: "Never miss a property lead again. The best AI receptionist for real estate agents qualifies callers, books inspections & integrates with your CRM. 2026 guide for NSW agencies.",
+    icon: Building2,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "24 min"
+  },
 
 ];
 

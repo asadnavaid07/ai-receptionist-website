@@ -27,7 +27,7 @@ export default function TraditionalSystemsVsCallacyAI() {
 
             {/* Header */}
             <div className="not-prose mb-10">
-              <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+              <Link href="/au/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
                 ← Back to Blog
               </Link>
               <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -486,7 +486,7 @@ export default function TraditionalSystemsVsCallacyAI() {
                   Start Free Trial
                 </a>
                 <Link
-                  href="/blog"
+                  href="/au/blog"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/50 bg-white/20 text-white font-semibold hover:bg-white/30 transition-colors"
                 >
                   More Articles

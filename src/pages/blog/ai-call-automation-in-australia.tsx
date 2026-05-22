@@ -46,7 +46,7 @@ export default function AICallAutomationInAustralia() {
 
                 {/* Header */}
                 <div className="not-prose mb-10">
-                  <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+                  <Link href="/au/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
                     ← Back to Blog
                   </Link>
                   <div className="flex flex-wrap items-center gap-3 mb-4">

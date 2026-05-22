@@ -113,6 +113,10 @@ const uscallagent =lazy(()=>import("@/pages/ussolutions/ai-custom-agents"));
 const aublogbestaiforbusinessintegrationaustralia = lazy(()=>import("@/pages/blog/best-ai-for-business-integration-australia"));
 const  aicommunication=lazy(()=>import("@/pages/ussolutions/ai-communication-platform"));
 const aubloghowaireceptionistsworkaustralia = lazy(()=>import("@/pages/blog/best-ai-appointment-booking-healthcare"));
+const BestAISchedulingAssistants = lazy(() => import("@/pages/blog/best-ai-scheduling-assistants"));
+const BestAIAgentForCustomerService = lazy(() => import("@/pages/blog/best-ai-agent-for-customer-service"));
+const TopAIVoiceSolutionsAustralia = lazy(() => import("@/pages/blog/top-ai-voice-solutions-for-customer-service-australia"));
+const BestAIReceptionistForRealEstateAgents = lazy(() => import("@/pages/blog/best-ai-receptionist-for-real-estate-agents"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -287,6 +291,10 @@ export default function App() {
           <Route path="/blog/how-to-build-ai-voice-agent" component={USHowToBuildAIVoiceAgent} />
           <Route path="/blog/what-are-the-best-ai-voice-agents" component={USWhatAreTheBestAIVoiceAgents} />
           <Route path="/blog/best-ai-appointment-booking-healthcare" component={aubloghowaireceptionistsworkaustralia} />
+          <Route path="/blog/best-ai-scheduling-assistants" component={BestAISchedulingAssistants} />
+          <Route path="/blog/best-ai-agent-for-customer-service" component={BestAIAgentForCustomerService} />
+          <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia" component={TopAIVoiceSolutionsAustralia} />
+          <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents" component={BestAIReceptionistForRealEstateAgents} />
           <Route path="/industries/electrician" component={usElectrician} />
            {/* Industries */}
            <Route path="/au/industries/healthcare" component={HealthcareIndustryPage} />

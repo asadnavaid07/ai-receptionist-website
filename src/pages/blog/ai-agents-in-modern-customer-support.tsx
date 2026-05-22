@@ -12,9 +12,9 @@ const BlogPost = () => {
       <meta property="og:title" content="The Role of AI Agents in Modern Customer Support" />
       <meta property="og:type" content="article" />
       
+        <PublicHeader/>
       <article className="max-w-4xl mt-[4rem] mx-auto px-4 py-12 prose prose-lg prose-gray dark:prose-invert">
         <h1>What Role <strong>AI agents play in modern customer support</strong></h1>
-        <PublicHeader/>
         <img 
                 src="/BlogPictures/callacy-ai-intelligent-phone-workflows.webp" 
                 alt="callacy-ai-intelligent-phone-workflows"

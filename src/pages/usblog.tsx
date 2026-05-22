@@ -110,7 +110,25 @@ const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Comparison",
     readTime: "18 min",
-    
+
+  },
+  {
+    slug: "/blog/best-ai-scheduling-assistants",
+    title: "Best AI Scheduling Assistants in 2026",
+    excerpt: "Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow.",
+    icon: Calendar,
+    color: "from-blue-500 to-indigo-500",
+    category: "Guide",
+    readTime: "25 min",
+  },
+  {
+    slug: "/blog/best-ai-agent-for-customer-service",
+    title: "Best AI Agent for Customer Service: 2026 Guide for U.S.",
+    excerpt: "The best AI agent for customer service depends on your stack & volume. Compare Agentforce, Fin, Sierra & Decagon by resolution rate, pricing & fit for 2026.",
+    icon: Users,
+    color: "from-emerald-500 to-teal-500",
+    category: "Guide",
+    readTime: "22 min",
   },
 ];
 

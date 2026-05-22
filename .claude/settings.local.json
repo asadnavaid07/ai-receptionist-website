@@ -4,7 +4,9 @@
       "Bash(node -e ' *)",
       "Bash(cat netlify.toml)",
       "Bash(ls *.toml)",
-      "Bash(node scripts/generate-webp.mjs)"
+      "Bash(node scripts/generate-webp.mjs)",
+      "Bash(grep -v \"^\\\\s*//\")",
+      "Bash(python -c ' *)"
     ]
   }
 }
