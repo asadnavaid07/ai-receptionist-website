@@ -737,7 +737,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className="w-full z-40 absolute top-[90%]  lg:top-[77%] xl:top-[77%] 2xl:top-[84%] overflow-hidden"
+        <div className="w-full z-40 absolute top-[90%]  lg:top-[73%] xl:top-[77%] 2xl:top-[84%] overflow-hidden"
           style={{  WebkitBackdropFilter: 'blur(14px)', }}>
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
