@@ -506,12 +506,12 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
       {/* ── Top Hero ── */}
       <WorldMapBackground>
  <div
-  className="flex lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left"
+  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left"
 >
         
         <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
           <div className="flex">
-    <div className="flex flex-col justify-start items-start mt-8 md:mt-[2rem]">
+    <div className="flex flex-col justify-start items-start mt-8  md:mt-[2rem]">
 
       {/* Badge */}
      <div className="border-2 border-[#F5CFCF] flex justify-center items-center text-[12px] sm:text-[14px] md:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] mb-3 max-w-fit">
@@ -534,30 +534,36 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
       </div>
 
       {/* Heading */}
-      <div className="relative z-10">
+      <div className="relative flex flex-col lg:gap-2 xl:gap-3 2xl:gap-4 z-10">
 
         {headline ? (
-          <h1 className="text-[2.2rem]  leading-[40px] md:text-[40px] xl:text-[58px] font-bold 2xl:text-6xl text-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
-            {headline}
+          <h1 className="text-[2.6rem] font-[900]  leading-[40px] md:text-[54px] xl:text-[58px] md:font-bold 2xl:text-6xl text-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+            {headline.includes('Answers Every Call Like a Human') ? (
+              <>
+                {headline.split('Answers Every Call Like a Human')[0]}
+                <span className="text-red-600">Answers Every Call Like a Human</span>
+                {headline.split('Answers Every Call Like a Human')[1]}
+              </>
+            ) : headline}
           </h1>
         ) : (
           <>
-            <h1 className="text-[2.2rem] sm:text-[50px] text-black leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-6xl font-bold md:leading-[52px] tracking-tight">
+            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black leading-[40px] md:text-[54px] xl:text-[58px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
               World’s First{" "}
               <span className="]">
                 Intelligent
               </span>
             </h1>
-            <h2 className="text-[2.2rem] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[40px] xl:text-[58px] 2xl:text-6xl xl:text-6xl font-bold md:leading-[52px] tracking-tight mt-2">
+            <h2 className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] md:text-[54px] xl:text-[58px] 2xl:text-6xl xl:text-6xl md:font-bold md:leading-[52px] tracking-tight ">
               Phone AI That Thinks
-              <br />
+              
               Speaks & Acts
             </h2>
           </>
         )}
 
         {/* Paragraph */}
-        <p className="mt-3 text-[15px] sm:text-[15px] md:text-[18px] lg:text-[21px] 2xl:text-[24px] text-black w-full md:w-[90%] leading-7 sm:leading-8">
+        <p className="mt-3 text-[17px] sm:text-[15px] md:text-[18px] lg:text-[21px] 2xl:text-[24px] text-black w-full md:w-[100%] leading-7 sm:leading-8">
           {description ? description : (
             <>
               Handles inbound & outbound calls, books appointments,
@@ -644,6 +650,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
   </div>
 
   {/* SOC 2 */}
+  <div className="flex">
   <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
     <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black shrink-0" />
     <div className="flex flex-col leading-tight">
@@ -653,6 +660,9 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
   </div>
 
   {/* GDPR */}
+  <div>
+
+  
   <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
     <svg
       className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black shrink-0"
@@ -672,7 +682,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
       <span className="text-[11px] xl:text-sm text-black/70">Compliant</span>
     </div>
   </div>
-</div>
+</div> </div></div>
               </div>
             </div>
           </div>
@@ -721,13 +731,13 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
 </div>       
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
-              <img src='/new32.webp' alt='girl'  loading="eager" decoding="sync" width="500" height="600" className="w-full md:w-[93%] xl:w-[83%] z-10    object-contain" />
+              <img src='/new32.webp' alt='girl'  loading="eager" decoding="sync" width="500" height="600" className="w-full md:w-[93%] xl:w-[83%] 2xl:w-[94%] z-10    object-contain" />
             </div>
           </div>
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className="w-full z-40 absolute top-[90%]  lg:top-[75%] 2xl:top-[77%] overflow-hidden"
+        <div className="w-full z-40 absolute top-[90%]  lg:top-[77%] xl:top-[77%] 2xl:top-[84%] overflow-hidden"
           style={{  WebkitBackdropFilter: 'blur(14px)', }}>
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

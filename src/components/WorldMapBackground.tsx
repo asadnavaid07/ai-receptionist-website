@@ -125,7 +125,7 @@ const styles: {
   wrapper: {
     position: "relative",
     width: "100%",
-    minHeight: "100vh",
+    minHeight: "auto",
     overflow: "hidden",
     background:
       "radial-gradient(ellipse 60% 90% at 80% 50%, #ffa8b6 0%, #ffbac5 25%, #ffd0d8 50%, #ffe6ea 75%, #ffffff 100%), #ffffff",
