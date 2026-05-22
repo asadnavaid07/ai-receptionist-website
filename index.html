@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager (deferred) -->
+    <!-- Google Tag Manager (deferred until first interaction) -->
     <script>
       window.dataLayer=window.dataLayer||[];
-      window.addEventListener('load',function(){
+      function loadGTM(){
+        if(window._gtmLoaded)return;window._gtmLoaded=true;
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M4ZVW4Q7');
+      }
+      ['mousedown','mousemove','keydown','scroll','touchstart','click'].forEach(function(e){
+        document.addEventListener(e,loadGTM,{once:true,passive:true});
       });
+      setTimeout(loadGTM,5000);
     </script>
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
@@ -16,9 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap"></noscript>
-<link rel="preload" as="image" href="/assets/new-hero.webp"  type="image/webp">
-<link rel="preload" as="image" href="/Hero/girl.webp" type="image/webp">
-<link rel="preload" as="image" href="/Hero/Circle.webp" type="image/webp">
+<link rel="preload" as="image" href="/new32.webp" type="image/webp" fetchpriority="high">
 
     <style>
       /* Critical above-fold CSS */
@@ -48,8 +51,22 @@
     <meta name="twitter:image" content="https://callacy.com/logo.png" />
     <link rel="canonical" href="https://callacy.com" />
     <link rel="dns-prefetch" href="https://app.callacy.com">
-    <!-- Cloudflare Turnstile -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <!-- Cloudflare Turnstile: loaded lazily on first user interaction -->
+    <script>
+      (function(){
+        var loaded=false;
+        function loadTurnstile(){
+          if(loaded)return;loaded=true;
+          var s=document.createElement('script');
+          s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';
+          s.async=true;document.head.appendChild(s);
+        }
+        ['mousedown','touchstart','keydown','scroll'].forEach(function(e){
+          document.addEventListener(e,loadTurnstile,{once:true,passive:true});
+        });
+        setTimeout(loadTurnstile,4000);
+      })();
+    </script>
     <meta name="google-site-verification" content="GiCpCu43bUKQMVJXHTPAxC5rx0NqWW7VxtzbKEklJRU" />
   </head>
   <body>

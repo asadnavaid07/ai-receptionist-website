@@ -7,11 +7,11 @@ export default defineConfig({
   plugins: [
     react({ babel: { compact: false } }),
     ViteImageOptimizer({
-      png: { quality: 80 },
-      jpeg: { quality: 80 },
-      jpg: { quality: 80 },
-      webp: { lossless: false, quality: 82 },
-      avif: { lossless: false, quality: 65 },
+      png: { quality: 70 },
+      jpeg: { quality: 70 },
+      jpg: { quality: 70 },
+      webp: { lossless: false, quality: 65 },
+      avif: { lossless: false, quality: 55 },
       cache: false,
       includePublic: true,
     }),
@@ -24,23 +24,14 @@ export default defineConfig({
   build: {
     target: "esnext",
     chunkSizeWarningLimit: 1500,
+    cssCodeSplit: true,
+    minify: "esbuild",
     rollupOptions: {
       output: {
         manualChunks: {
           "vendor-react":   ["react", "react-dom"],
           "vendor-motion":  ["framer-motion"],
-          "vendor-icons":   ["lucide-react", "react-icons"],
           "vendor-router":  ["wouter"],
-          "vendor-radix":   [
-            "@radix-ui/react-accordion",
-            "@radix-ui/react-collapsible",
-            "@radix-ui/react-label",
-            "@radix-ui/react-scroll-area",
-            "@radix-ui/react-select",
-            "@radix-ui/react-slot",
-            "@radix-ui/react-tabs",
-            "@radix-ui/react-toast",
-          ],
           "vendor-helmet":  ["react-helmet-async"],
         },
       },

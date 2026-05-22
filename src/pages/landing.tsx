@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { type CountryPricingConfig, COUNTRY_CONFIGS, ALL_COUNTRY_CODES, COUNTRY_ROUTES } from "@/lib/country-pricing";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
@@ -51,9 +51,10 @@ import {
   Ticket,
   Brain,
 } from "lucide-react";
-import { FaTwitter, FaLinkedin, FaGithub, FaTiktok, FaInstagram, FaFacebook } from "react-icons/fa";
-import { ConversationDemo, ConversationDemoHandle } from "@/components/conversation-demo";
-import { VibeBuilderWidgetDemo, VibeBuilderWidgetDemoHandle } from "@/components/vibe-builder-widget-demo";
+import type { ConversationDemoHandle } from "@/components/conversation-demo";
+import type { VibeBuilderWidgetDemoHandle } from "@/components/vibe-builder-widget-demo";
+const ConversationDemo = lazy(() => import("@/components/conversation-demo").then(m => ({ default: m.ConversationDemo })));
+const VibeBuilderWidgetDemo = lazy(() => import("@/components/vibe-builder-widget-demo").then(m => ({ default: m.VibeBuilderWidgetDemo })));
 import PublicHeader from "@/components/layout/public-header";
 import HeroComponent from "@/components/Hero";
 import PublicFooter from "@/components/layout/public-footer";
@@ -432,12 +433,14 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               id="demo-section"
               className=" w-full"
             >
-              <ConversationDemo
-                countryConfig={countryConfig}
-                ref={demoRef}
-                onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
-                customDemoToken={customAgent?.demoToken}
-              />
+              <Suspense fallback={<div className="w-full h-[400px] rounded-2xl bg-gray-100 animate-pulse" />}>
+                <ConversationDemo
+                  countryConfig={countryConfig}
+                  ref={demoRef}
+                  onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
+                  customDemoToken={customAgent?.demoToken}
+                />
+              </Suspense>
             </div>
           
         </div>
@@ -2113,17 +2116,19 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       <PublicFooter/>
 
       {/* Demo Vibe Builder — unauthenticated floating widget */}
-      <VibeBuilderWidgetDemo
-        ref={vibeBuilderRef}
-        onCallAgent={(demoToken, agentName) => {
-          setCustomAgent({ demoToken, agentName });
-          // Scroll to the demo section — use 'start' so it's predictable on mobile.
-          // Small delay lets the vibe builder fade finish before we scroll.
-          setTimeout(() => {
-            document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 200);
-        }}
-      />
+      <Suspense fallback={null}>
+        <VibeBuilderWidgetDemo
+          ref={vibeBuilderRef}
+          onCallAgent={(demoToken, agentName) => {
+            setCustomAgent({ demoToken, agentName });
+            // Scroll to the demo section — use 'start' so it's predictable on mobile.
+            // Small delay lets the vibe builder fade finish before we scroll.
+            setTimeout(() => {
+              document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }}
+        />
+      </Suspense>
     </div>
   );
 }

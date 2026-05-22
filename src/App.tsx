@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
-import { PromoPopupController } from "@/components/promo-popup";
-import { CookieConsentBanner } from "@/components/cookie-consent";
+const PromoPopupController = lazy(() => import("@/components/promo-popup").then(m => ({ default: m.PromoPopupController })));
+const CookieConsentBanner = lazy(() => import("@/components/cookie-consent").then(m => ({ default: m.CookieConsentBanner })));
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 import Landing from "@/pages/landing";
 
@@ -278,8 +278,8 @@ export default function App() {
           <Route component={NotFound} />
         </Switch>
       </Suspense>
-      <PromoPopupController />
-      <CookieConsentBanner />
+      <Suspense fallback={null}><PromoPopupController /></Suspense>
+      <Suspense fallback={null}><CookieConsentBanner /></Suspense>
       <Toaster />
     </>
   );
