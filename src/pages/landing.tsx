@@ -427,7 +427,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           
           {/* Live AI Demo directly in hero */}
          
-          {!isUS && (
+          
             <div
               id="demo-section"
               className=" w-full"
@@ -439,7 +439,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 customDemoToken={customAgent?.demoToken}
               />
             </div>
-          )}
+          
         </div>
       </section>
 
