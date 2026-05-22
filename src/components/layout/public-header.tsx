@@ -119,7 +119,7 @@ export default function PublicHeader({
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [location] = useLocation();
  
-  const isUS = location === "/au" || location.startsWith("/au");
+  const isUS = location === "/au" || "/AU"|| location.startsWith("/au") || location.startsWith("/AU");
   const industries = !isUS ? usIndustries : globalIndustries;
   const solutionsList = !isUS ? usSolutions : solutions;
   const navLinks: NavLink[] = [
