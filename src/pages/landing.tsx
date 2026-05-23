@@ -541,7 +541,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 Callacy is an{" "}
                 <span className="bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
                   autonomous voice workflow engine
-                </span>.
+                </span>
               </p>
             </div>
           </motion.div>
@@ -635,7 +635,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                   Describe It
                 </span>
-                <br />Callacy  Does the Rest.
+                Callacy  Does the Rest
               </h2>
 
               <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
@@ -1684,7 +1684,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           >
             <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
               {isUS ? (
-                <>Start Free.{" "}<span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Scale Only When It Is Earning.</span></>
+                <>Start Free{" "}<span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Scale Only When It Is Earning</span></>
               ) : (
                 <>Honest Pricing{" "}<span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">No Per-Minute Surprises</span></>
               )}
