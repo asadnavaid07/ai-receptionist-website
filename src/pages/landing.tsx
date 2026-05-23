@@ -324,9 +324,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     setMeta("description", desc);
     setMeta("og:title", isCountryPage ? countryConfig!.pageTitle : "Callacy AI – AI Phone Agents for Business | Call Automation Platform", true);
     setMeta("og:description", isCountryPage ? countryConfig!.ogDescription : "Automate inbound and outbound calls 24/7. Book appointments, qualify leads, and convert callers with AI that understands intent and takes real action — no scripts, no IVRs.", true);
-    const canonicalUrl = isCountryPage
-      ? `https://callacy.com/${countryConfig!.country}`
-      : "https://callacy.com/";
+    const canonicalUrl = countryConfig?.country =='us'
+      ? "https://callacy.com"
+      :  `https://callacy.com/${countryConfig!.country}`;
     setMeta("og:url", canonicalUrl, true);
     setMeta("twitter:title", isCountryPage ? countryConfig!.pageTitle : "Callacy AI – AI Phone Agents for Business");
     setMeta("twitter:description", isCountryPage ? countryConfig!.metaDescription : "Automate inbound and outbound calls 24/7. Book appointments, qualify leads, and convert callers with AI that understands intent and takes action.");
@@ -633,8 +633,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               <h2 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-foreground leading-[1.08] mb-6">
                 Just{" "}
                 <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-                  Describe It
-                </span>
+                  Describe It {" "}
+                </span> 
                 Callacy  Does the Rest
               </h2>
 
