@@ -18,7 +18,7 @@ const GDPRPage                  = lazy(() => import("@/pages/gdpr"));
 const CookiesPage               = lazy(() => import("@/pages/cookies"));
 const DocsPage                  = lazy(() => import("@/pages/docs"));
 const Blog                      = lazy(() => import("@/pages/blog"));
-
+const usindustries = lazy(() => import("@/pages/usindustries"));
 const IndustriesPage             = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
 const NewLandingPage             = lazy(() => import("@/pages/ServicesType"));
@@ -229,7 +229,7 @@ export default function App() {
 <Route path="/au/solutions/:slug" component={AIPhoneAnsweringPage} />
           <Route path="/au/industries" component={IndustriesPage} />
 
-          <Route path="/industries" component={IndustriesPage} />
+          <Route path="/industries" component={usindustries} />
           <Route path="/au/industries/healthcare" component={HealthcareIndustryPage} />
             <Route path="/industries/healthcare" component={ushealthcare} />
              <Route path="/industries/education" component={usEducation} />

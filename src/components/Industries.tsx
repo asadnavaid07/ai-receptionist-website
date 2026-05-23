@@ -196,7 +196,7 @@ export default function IndustriesPage() {
   useSEO({
     title: "AI Voice Solutions for Every Industry | Callacy AI",
     description: "Automate inbound calls, outbound outreach, lead qualification, and customer support with intelligent AI voice agents. Built for modern business communication.",
-    canonical: "https://callacy.com/industries",
+    canonical: "https://callacy.com/au/industries",
   });
 
   const industryCards =[
@@ -205,7 +205,7 @@ export default function IndustriesPage() {
     description:
       "Capture buyer and seller inquiries instantly, qualify leads, schedule property viewings, and follow up automatically so no opportunity slips through.",
     icon: Building2,
-    href: "/industries/real-estate",
+    href: "/au/industries/real-estate",
     gradient: "from-blue-500 to-indigo-600",
   },
   {

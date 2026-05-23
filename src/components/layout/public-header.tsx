@@ -203,7 +203,7 @@ const navLinks: NavLink[] = [
                         </Link>
                       ))}
                       {link.name === "Industries" && (
-                        <Link href={countryconfig ? "/industries" : "/industries/au"}>
+                        <Link href={isAU ? "/au/industries" : "/industries"}>
                           <span className="flex items-center gap-2 px-4 py-2 border-t mt-1 text-primary font-medium hover:bg-primary/5 cursor-pointer">
                             <Globe className="w-4 h-4" />
                             View All Industries →
@@ -294,7 +294,7 @@ const navLinks: NavLink[] = [
                           </Link>
                         ))}
                         {link.name === "Industries" && (
-                          <Link href={isAU ? "/industries/us" : "/industries"}>
+                          <Link href={isAU ? "/au/industries" : "/industries"}>
                             <span className="flex gap-2 py-2 text-primary font-medium border-t mt-1 pt-2">
                               <Globe className="w-4 h-4" />
                               View All Industries →
