@@ -1,24 +1,18 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
 import {
   ShieldCheck,
-  Brain,
-  AudioWaveform,
-  UserRound,
-  Zap,
-  ChevronRight,
-  Loader2,
-  AlertCircle,
-  PhoneOff,
-  Sparkles,
+
   Globe,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+// import { motion, AnimatePresence } from "framer-motion";
 // import Microphone from './diamond-mic';
 import { APP_BASE, APP_WS_BASE } from "@/lib/api";
-import { DemoSignupModal } from "./demo-signup-modal";
+const DemoSignupModal = lazy(() =>
+  import("./demo-signup-modal").then((m) => ({ default: m.DemoSignupModal }))
+);
 import { type CountryPricingConfig } from "@/lib/country-pricing";
 import WorldMapBackground from './WorldMapBackground';
-
+const { motion, AnimatePresence } = await import("framer-motion");
 
 declare global {
   interface Window {
@@ -32,6 +26,19 @@ declare global {
 }
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
+const loadTurnstile = () => {
+  if (window.turnstile) return Promise.resolve();
+
+  return new Promise<void>((resolve) => {
+    const script = document.createElement("script");
+    script.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve();
+    document.body.appendChild(script);
+  });
+};
 
 type ConversationState = 'idle' | 'connecting' | 'live' | 'speaking' | 'error';
 
@@ -266,13 +273,6 @@ const DEMO_AGENTS = [
 
 type DemoScenario = typeof DEMO_AGENTS[number]['id'];
 
-const COUNTRY_FLAGS: Record<string, string> = {
-  us: "🇺🇸",
-  uk: "🇬🇧",
-  au: "🇦🇺",
-  nz: "🇳🇿",
-  ca: "🇨🇦",
-};
 
 interface HeroComponentProps {
   onBuildWebsite?: (url: string) => void;
@@ -350,23 +350,23 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     }
   }, []);
 
-  useEffect(() => {
-    if (!TURNSTILE_SITE_KEY) return;
-    const tryInit = () => {
-      if (window.turnstile) { initTurnstile(); return true; }
-      return false;
-    };
-    if (!tryInit()) {
-      const interval = setInterval(() => { if (tryInit()) clearInterval(interval); }, 200);
-      return () => clearInterval(interval);
-    }
-    return () => {
-      if (widgetIdRef.current && window.turnstile) {
-        try { window.turnstile.remove(widgetIdRef.current); } catch { /* ignore */ }
-        widgetIdRef.current = "";
-      }
-    };
-  }, [initTurnstile]);
+  // useEffect(() => {
+  //   if (!TURNSTILE_SITE_KEY) return;
+  //   const tryInit = () => {
+  //     if (window.turnstile) { initTurnstile(); return true; }
+  //     return false;
+  //   };
+  //   if (!tryInit()) {
+  //     const interval = setInterval(() => { if (tryInit()) clearInterval(interval); }, 200);
+  //     return () => clearInterval(interval);
+  //   }
+  //   return () => {
+  //     if (widgetIdRef.current && window.turnstile) {
+  //       try { window.turnstile.remove(widgetIdRef.current); } catch { /* ignore */ }
+  //       widgetIdRef.current = "";
+  //     }
+  //   };
+  // }, [initTurnstile]);
 
   const getTurnstileToken = useCallback((): Promise<string> => {
     if (!TURNSTILE_SITE_KEY || !window.turnstile) return Promise.resolve("");
@@ -424,20 +424,46 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     setIsCustomMode(true);
   }, [isConnected, disconnect, resetTurnstile]);
 
-  const handleMicClick = useCallback(async () => {
-    if (isConnected) { disconnect(); resetTurnstile(); return; }
-    try {
-      const res = await fetch(`${APP_BASE}/api/demo-rate-status`);
-      if (res.ok) {
-        const data = await res.json() as { vbdAllowed: boolean; callAllowed: boolean };
-        if (!data.callAllowed) { setShowRateLimitModal(true); return; }
+const handleMicClick = useCallback(async () => {
+  if (isConnected) {
+    disconnect();
+    resetTurnstile();
+    return;
+  }
+
+  try {
+    const res = await fetch(`${APP_BASE}/api/demo-rate-status`);
+    if (res.ok) {
+      const data = await res.json();
+      if (!data.callAllowed) {
+        setShowRateLimitModal(true);
+        return;
       }
-    } catch { /* network error — fail open */ }
-    setIsVerifying(true);
-    const token = await getTurnstileToken();
-    setIsVerifying(false);
-    if (token) { connect(token); } else { resetTurnstile(); }
-  }, [isConnected, connect, disconnect, getTurnstileToken, resetTurnstile]);
+    }
+  } catch {}
+
+  setIsVerifying(true);
+
+  await loadTurnstile();
+  initTurnstile();
+
+  const token = await getTurnstileToken();
+
+  setIsVerifying(false);
+
+  if (token) {
+    connect(token);
+  } else {
+    resetTurnstile();
+  }
+}, [
+  isConnected,
+  connect,
+  disconnect,
+  getTurnstileToken,
+  resetTurnstile,
+  initTurnstile,
+]);
 
   useEffect(() => {
     window.dispatchEvent(new Event(isConnected ? "callacy:vibeActive" : "callacy:vibeIdle"));
@@ -800,8 +826,11 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
       {/* ── Demo Section ── */}
      
 
-      {/* Modals */}
-      {showRateLimitModal && <DemoSignupModal isRateLimit={true} onClose={() => setShowRateLimitModal(false)} />}
+<Suspense fallback={null}>
+  {showRateLimitModal && (
+    <DemoSignupModal isRateLimit onClose={() => setShowRateLimitModal(false)} />
+  )}
+</Suspense>
       {showDemoEndedModal && <DemoSignupModal agentName={activeAgent?.business ?? null} isRateLimit={true} onClose={() => setShowDemoEndedModal(false)} />}
 
       {/* Connecting overlay */}

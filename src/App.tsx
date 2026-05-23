@@ -65,6 +65,9 @@ const RealEsate = lazy(() => import("@/pages/industries/realstate"));
 const Automotive =lazy(()=>import("@/pages/industries/automotive"));
 const HowtoLearnAIWorkflowAutomation=lazy(()=>import("@/pages/blog/how-to-learn-ai-workflow-automation.tsx"))
 const BestAIReceptionistForSmallBusiness = lazy(() => import("@/pages/blog/best-ai-receptionist-for-small-business"))
+const BestAIReceptionistForLawFirms = lazy(() => import("@/pages/blog/best-ai-receptionist-for-law-firms"))
+const HowToChooseBestAIReceptionistForHomeServices = lazy(() => import("@/pages/blog/how-to-choose-the-best-ai-receptionist-for-home-services"))
+const TopAIReceptionistSoftwareForHRDepartments = lazy(() => import("@/pages/blog/top-ai-receptionist-software-for-hr-departments"))
 const BestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/best-ai-phone-answering-service"))
 const WhatIsAnAIVoiceAgent = lazy(() => import("@/pages/blog/what-is-an-ai-voice-agent"))
 const BestAIPhoneCallAgentWithBackgroundNoise = lazy(() => import("@/pages/blog/best-ai-phone-call-agent-with-background-noise"))
@@ -117,6 +120,7 @@ const BestAISchedulingAssistants = lazy(() => import("@/pages/blog/best-ai-sched
 const BestAIAgentForCustomerService = lazy(() => import("@/pages/blog/best-ai-agent-for-customer-service"));
 const TopAIVoiceSolutionsAustralia = lazy(() => import("@/pages/blog/top-ai-voice-solutions-for-customer-service-australia"));
 const BestAIReceptionistForRealEstateAgents = lazy(() => import("@/pages/blog/best-ai-receptionist-for-real-estate-agents"));
+const BestAISolutionsForHospitality = lazy(() => import("@/pages/blog/best-ai-solutions-for-hospitality"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -256,9 +260,9 @@ export default function App() {
           <Route path="/blog/ai-phone-agent-for-ecommerce" component={AIPhoneAgentForEcommerce} />
           <Route path="/blog/ai-call-escalation" component={AICallEscalation} />
           <Route path="/blog/human-takeover" component={HumanTakeover} />
-          <Route path="/blog/voice-based-automation" component={VoiceBasedAutomation} />
           <Route path="/blog/white-label-calling" component={WhiteLabelCalling} /> */}
           {/* <Route path="/blog/ai-call-routing" component={AICallRouting} />
+          <Route path="/blog/voice-based-automation" component={VoiceBasedAutomation} />
           <Route path="/blog/appointment-scheduling-ai" component={AppointmentSchedulingAI} />
           <Route path="/blog/live-human-call-jump-in" component={LiveHumanCallJumpIn} /> */}
           {/* <Route path="/blog/smart-voicemail-fallback" component={SmartVoicemailFallback} /> */}
@@ -305,8 +309,12 @@ export default function App() {
           <Route path="/blog/best-ai-appointment-booking-healthcare" component={aubloghowaireceptionistsworkaustralia} />
           <Route path="/blog/best-ai-scheduling-assistants" component={BestAISchedulingAssistants} />
           <Route path="/blog/best-ai-agent-for-customer-service" component={BestAIAgentForCustomerService} />
+          <Route path="/blog/best-ai-receptionist-for-law-firms" component={BestAIReceptionistForLawFirms} />
+          <Route path="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" component={HowToChooseBestAIReceptionistForHomeServices} />
+          <Route path="/au/blog/top-ai-receptionist-software-for-hr-departments" component={TopAIReceptionistSoftwareForHRDepartments} />
           <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia" component={TopAIVoiceSolutionsAustralia} />
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents" component={BestAIReceptionistForRealEstateAgents} />
+          <Route path="/au/blog/best-ai-solutions-for-hospitality" component={BestAISolutionsForHospitality} />
           <Route path="/industries/electrician" component={usElectrician} />
            {/* Industries */}
            <Route path="/au/industries/healthcare" component={HealthcareIndustryPage} />

@@ -54,6 +54,12 @@ export default function BestAISolutionsForHospitality() {
                 <h1 className="text-4xl sm:text-5xl font-bold mb-4">
                   Best AI Solutions Transforming Hospitality in Australia
                 </h1>
+                 <img
+                  src="/BlogPictures/best-ai-solutions-for-hospitality.png"
+                  alt="best-ai-solutions-for-hospitality"
+                  title="best-ai-solutions-for-hospitality"
+                  className="w-full rounded-2xl shadow-xl"
+                />
                 <p className="text-xl text-gray-600 mb-8">
                   The hospitality industry has always been built on speed, service, and memorable guest experiences. But in
                   recent years, expectations have changed faster than many businesses were prepared for. Guests no longer
@@ -261,7 +267,12 @@ export default function BestAISolutionsForHospitality() {
                 <h2 id="across-hospitality" className="text-3xl font-bold mt-8 mb-4">
                   How AI Is Being Used Across Hospitality
                 </h2>
-
+    <img
+                      src="/BlogPictures/best-ai-solutions-for-hospitality-2.png"
+                  alt="How AI Is Being Used Across Hospitality"
+                  title="How AI Is Being Used Across Hospitality"
+                  className="w-full rounded-2xl shadow-xl"
+                />
                 <h3 className="text-2xl font-semibold mt-6 mb-3">Hotels and Resorts</h3>
                 <p>
                   Hotels are using AI to improve almost every stage of the guest journey. Automated check-ins reduce wait
@@ -527,7 +538,7 @@ export default function BestAISolutionsForHospitality() {
 
             {/* Table of Contents */}
             <aside className="lg:col-span-1">
-              <TableOfContents headings={headings} />
+              <TableOfContents  />
             </aside>
           </div>
         </div>
