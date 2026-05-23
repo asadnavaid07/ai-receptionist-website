@@ -296,6 +296,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   const demoRef = useRef<ConversationDemoHandle>(null);
   const vibeBuilderRef = useRef<VibeBuilderWidgetDemoHandle>(null);
   const [customAgent, setCustomAgent] = useState<{ demoToken: string; agentName: string } | null>(null);
+  const [belowFoldMounted, setBelowFoldMounted] = useState(false);
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
   const isUS = countryConfig?.country === 'us';
@@ -403,6 +404,15 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     };
   }, []);
 
+  useEffect(() => {
+    let id1: number;
+    let id2: number;
+    id1 = requestAnimationFrame(() => {
+      id2 = requestAnimationFrame(() => setBelowFoldMounted(true));
+    });
+    return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2); };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <PublicHeader countryconfig={countryConfig} />
@@ -418,6 +428,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </div>
      
      
+      {belowFoldMounted && <>
       <main id="main-content">
       {/* Hero Section */}
       <section id="hero" aria-label="Callacy AI – AI Phone Agent Platform for Business" className="relative  flex items-center justify-center pt-16 overflow-hidden">
@@ -2113,6 +2124,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           }}
         />
       </Suspense>
+      </>}
     </div>
   );
 }

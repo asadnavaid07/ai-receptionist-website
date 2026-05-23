@@ -1,13 +1,21 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 
 const WorldMapSVGContent = lazy(() => import('./WorldMapSVGContent'));
 
 export default function WorldMapBackground({ children }: { children: React.ReactNode }) {
+  const [showMap, setShowMap] = useState(false);
+
+  useEffect(() => {
+    if (window.innerWidth >= 1024) setShowMap(true);
+  }, []);
+
   return (
     <div style={styles.wrapper}>
-      <Suspense fallback={null}>
-        <WorldMapSVGContent />
-      </Suspense>
+      {showMap && (
+        <Suspense fallback={null}>
+          <WorldMapSVGContent />
+        </Suspense>
+      )}
       <div style={styles.content}>{children}</div>
     </div>
   );
