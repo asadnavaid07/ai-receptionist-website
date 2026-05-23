@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { type CountryPricingConfig, COUNTRY_CONFIGS, ALL_COUNTRY_CODES, COUNTRY_ROUTES } from "@/lib/country-pricing";
-import { motion } from "framer-motion";
+import { LazyMotion, m, domAnimation } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -414,6 +414,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   }, []);
 
   return (
+    <LazyMotion features={domAnimation}>
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <PublicHeader countryconfig={countryConfig} />
       <div className='w-full '>
@@ -461,7 +462,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       <section id="features" aria-label="From Conversation to Action – Callacy AI Core Features" className="py-24 cv-auto relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
         
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -482,10 +483,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 ? "Ordinary phone tools stop when the call ends. Callacy keeps going. Every call is processed in real context, the words, the tone, the intent, and the right action fires while the caller is still on the line. Nobody on your team has to chase anything down. Nobody has to remember to follow up. The work is already done before anyone hangs up."
                 : "Callacy actually does something about what it hears. Every call gets understood in context, and the right action fires the moment it's needed. No human chasing required."}
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Action Examples */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -512,7 +513,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 { icon: Headphones, trigger: "Calls when no one's around", action: "Steps in seamlessly, a human can jump in any time", color: "from-gray-400 to-gray-500", emoji: "⚪" },
                 { icon: Ticket, trigger: "Reports a problem", action: "Logs the details and sends a follow-up by SMS or email", color: "from-purple-500 to-violet-500", emoji: "🟣" },
               ]).map((item, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -533,13 +534,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Reinforcement Line */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -555,10 +556,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </span>
               </p>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Core Capabilities Links */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -607,7 +608,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </div>
               </div>
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -629,7 +630,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center mb-28">
 
             {/* Left — text */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -677,10 +678,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </Button>
               </a>
               <p className="text-muted-foreground text-sm mt-4">No credit card needed.</p>
-            </motion.div>
+            </m.div>
 
             {/* Right — dark terminal card */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -736,7 +737,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* ── How it works — Redesigned ── */}
@@ -748,7 +749,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </div>
 
             {/* Steps grid */}
-            <motion.div
+            <m.div
               initial="initial"
               whileInView="animate"
               viewport={{ once: true }}
@@ -811,7 +812,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     tag: "text-emerald-600 dark:text-emerald-400",
   },
 ].map((card, i) => (
-  <motion.div
+  <m.div
     key={i}
     variants={fadeInUp}
     className="relative flex flex-col items-center text-center group z-10 h-full"
@@ -822,7 +823,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     </div>
 
     {/* Card */}
-    <motion.div
+    <m.div
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className={`w-full flex-1 rounded-2xl border p-6 ${card.label} shadow-md group-hover:shadow-xl ${card.glow} transition-all duration-300 overflow-hidden relative`}
@@ -840,8 +841,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       <p className={`text-[10px] font-extrabold uppercase tracking-widest mb-2 ${card.tag}`}>Step {card.step}</p>
       <h3 className="font-bold text-foreground text-base mb-2 leading-snug">{card.title}</h3>
       <p className="text-muted-foreground text-sm leading-relaxed relative z-10">{card.desc}</p>
-    </motion.div>
-  </motion.div>
+    </m.div>
+  </m.div>
 ))
    }
              {!isUS && [
@@ -897,7 +898,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     tag: "text-emerald-600 dark:text-emerald-400",
   },
               ].map((card, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   variants={fadeInUp}
                   className="relative flex flex-col items-center text-center group z-10 h-full"
@@ -908,7 +909,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
 
                   {/* Card */}
-                  <motion.div
+                  <m.div
                     whileHover={{ y: -6 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     className={`w-full flex-1 rounded-2xl border p-6 ${card.label} shadow-md group-hover:shadow-xl ${card.glow} transition-all duration-300 overflow-hidden relative`}
@@ -926,15 +927,15 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     <p className={`text-[10px] font-extrabold uppercase tracking-widest mb-2 ${card.tag}`}>Step {card.step}</p>
                     <h3 className="font-bold text-foreground text-base mb-2 leading-snug">{card.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed relative z-10">{card.desc}</p>
-                  </motion.div>
-                </motion.div>
+                  </m.div>
+                </m.div>
              
               ))}
-            </motion.div>
+            </m.div>
           </div>
 
           {/* ── Feature pills ── */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -975,7 +976,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
 
         </div>
       </section>
@@ -985,7 +986,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-rose-50/30 to-slate-50 dark:from-slate-900 dark:via-rose-900/10 dark:to-slate-900" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -1006,12 +1007,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 ? "No blank page, no guesswork. Every template here was built around how real businesses actually run their calls. Pick the one closest to your setup, adjust the voice to match your brand, and go live in minutes, not weeks.."
                 : "Skip the blank page. Pick a template built around how real businesses take calls, then tweak it to sound like you. Live in minutes, not weeks."}
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Central Flow Diagram with Surrounding Use Cases */}
           <div className="grid lg:grid-cols-3 gap-8 items-center mb-16">
             {/* Left Column - Use Cases */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -1021,7 +1022,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 { icon: Calendar, title: "Appointment Booking", desc: "Smart scheduling with calendar sync", color: "from-red-500 to-red-600" },
                 { icon: Zap, title: "Lead Qualification", desc: "Score and route prospects instantly", color: "from-orange-500 to-amber-600" },
               ].map((item, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   whileHover={{ scale: 1.02, x: 5 }}
                   className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
@@ -1033,13 +1034,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     <h4 className="font-semibold">{item.title}</h4>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
                {isUS && [
                 { icon: Calendar, title: "Appointment Booking", desc: "Smart scheduling with calendar sync", color: "from-red-500 to-red-600" },
                 { icon: Zap, title: "Lead Qualification", desc: "Score and route every prospect the moment they call", color: "from-orange-500 to-amber-600" },
               ].map((item, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   whileHover={{ scale: 1.02, x: 5 }}
                   className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
@@ -1051,12 +1052,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     <h4 className="font-semibold">{item.title}</h4>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.div>
+            </m.div>
 
             {/* Center - Interactive Flow Visualization */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -1114,20 +1115,20 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
                   {/* Branch Paths */}
                   <div className="grid grid-cols-2 gap-3">
-                    <motion.div
+                    <m.div
                       whileHover={{ scale: 1.05 }}
                       className="p-2 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-700 rounded-lg text-center"
                     >
                       <Check className="w-4 h-4 text-green-600 mx-auto mb-1" />
                       <span className="text-xs font-medium text-green-600">Book Appt</span>
-                    </motion.div>
-                    <motion.div
+                    </m.div>
+                    <m.div
                       whileHover={{ scale: 1.05 }}
                       className="p-2 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-lg text-center"
                     >
                       <Phone className="w-4 h-4 text-red-600 mx-auto mb-1" />
                       <span className="text-xs font-medium text-red-600">Transfer</span>
-                    </motion.div>
+                    </m.div>
                   </div>
                 </div>
               </div>
@@ -1135,10 +1136,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               {/* Decorative Elements */}
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-red-700/20 to-red-800/20 rounded-full blur-2xl" />
               <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-pink-500/20 to-orange-500/20 rounded-full blur-2xl" />
-            </motion.div>
+            </m.div>
 
             {/* Right Column - Use Cases */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -1148,7 +1149,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 { icon: MessageSquare, title: "Customer Support", desc: "AI-powered issue resolution", color: "from-emerald-500 to-green-600" },
                 { icon: Shield, title: "Payment Recovery", desc: "Empathetic debt collection", color: "from-rose-700 to-red-800" },
               ].map((item, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   whileHover={{ scale: 1.02, x: -5 }}
                   className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
@@ -1160,13 +1161,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     <h4 className="font-semibold">{item.title}</h4>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
                 {isUS && [
                 { icon: MessageSquare, title: "Customer Support", desc: "Intelligent issue handling that resolves before it escalates", color: "from-emerald-500 to-green-600" },
                 { icon: Shield, title: "Payment Recovery", desc: " Sensitive, empathetic conversations that actually convert", color: "from-rose-700 to-red-800" },
               ].map((item, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   whileHover={{ scale: 1.02, x: -5 }}
                   className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
@@ -1178,13 +1179,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     <h4 className="font-semibold">{item.title}</h4>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Node Types Strip */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -1199,26 +1200,26 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               { label: "Collect Data", color: "bg-violet-500" },
               { label: "End Call", color: "bg-slate-500" },
             ].map((node, i) => (
-              <motion.div
+              <m.div
                 key={i}
                 whileHover={{ scale: 1.1, y: -2 }}
                 className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm"
               >
                 <div className={`w-3 h-3 rounded-full ${node.color}`} />
                 <span className="text-sm font-medium">{node.label}</span>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* Feature Cards */}
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
             className="grid md:grid-cols-3 gap-8"
           >
-            <motion.div variants={fadeInUp}>
+            <m.div variants={fadeInUp}>
               <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center mb-4">
@@ -1234,9 +1235,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </CardDescription>
                 </CardContent>
               </Card>
-            </motion.div>
+            </m.div>
             
-            <motion.div variants={fadeInUp}>
+            <m.div variants={fadeInUp}>
               <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center mb-4">
@@ -1252,9 +1253,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </CardDescription>
                 </CardContent>
               </Card>
-            </motion.div>
+            </m.div>
             
-            <motion.div variants={fadeInUp}>
+            <m.div variants={fadeInUp}>
               <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center mb-4">
@@ -1270,35 +1271,35 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </CardDescription>
                 </CardContent>
               </Card>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </div>
       </section>
 
       {/* How It Works - Vertical Timeline */}
       <section id="how-it-works" className="py-24 cv-auto bg-gradient-to-b from-background via-red-700/5 to-background overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
             className="text-center mb-16"
           >
-            <motion.span variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
+            <m.span variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
               <Clock className="w-4 h-4" />
               Go Live in Under 10 Minutes
-            </motion.span>
-            <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
+            </m.span>
+            <m.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
               From Idea to{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Production
               </span>
-            </motion.h2>
-            <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            </m.h2>
+            <m.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {isUS ? " No IT team. No setup calls. No waiting. Four steps and your AI receptionist is live on your actual business phone line, whether you are a two-person shop or a company fielding thousands of calls a month." : "Four simple steps to deploy your AI voice agent. No coding required."}
-            </motion.p>
-          </motion.div>
+            </m.p>
+          </m.div>
 
           {/* Timeline */}
           <div className="relative">
@@ -1306,7 +1307,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-red-700 to-red-800 -translate-x-1/2 hidden md:block" />
             
             {/* Step 1: Build */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -1346,10 +1347,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </div>
               
               <div className="flex-1 order-3 hidden md:block" />
-            </motion.div>
+            </m.div>
 
             {/* Step 2: Test */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -1388,10 +1389,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Step 3: Deploy */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -1432,10 +1433,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               </div>
               
               <div className="flex-1 order-3 hidden md:block" />
-            </motion.div>
+            </m.div>
 
             {/* Step 4: Scale */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -1475,11 +1476,11 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Stats Strip */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -1501,7 +1502,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               <div className="text-3xl font-bold text-primary mb-1">12x</div>
               <div className="text-sm text-muted-foreground">ROI Improvement</div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -1513,25 +1514,25 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-rose-500/5 via-transparent to-transparent" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
             className="text-center mb-16"
           >
-            <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4 text-slate-900 dark:text-white">
+            <m.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4 text-slate-900 dark:text-white">
               Built for the Way Your Industry{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 Actually Takes Calls
               </span>
-            </motion.h3>
-            <motion.p variants={fadeInUp} className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            </m.h3>
+            <m.p variants={fadeInUp} className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
               {isUS ? "A patient calling about a prescription is not the same conversation as a homeowner calling about a leaking pipe at midnight. Callacy knows the difference. The voice, the tone, the questions it asks, and the way it routes every call, all of it configured around how your specific industry actually talks to people on the phone." : "Different industries, different conversations, same intelligent voice underneath. See how Callacy adapts to your work environment."}
-            </motion.p>
-          </motion.div>
+            </m.p>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
@@ -1579,7 +1580,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 ]
               },
             ].map((industry, index) => (
-              <motion.div
+              <m.div
                 key={index}
                 variants={fadeInUp}
                 whileHover={{ y: -8 }}
@@ -1636,12 +1637,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* Secondary Industries Grid */}
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
@@ -1662,7 +1663,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               { icon: Search, title: "Market Research", description: "Survey automation, data collection, insights analysis", color: "from-blue-500 to-indigo-600" },
               { icon: Shield, title: "Security", description: "Threat monitoring, incident reporting, safety protocols", color: "from-slate-500 to-slate-600" },
             ].map((item, index) => (
-              <motion.div
+              <m.div
                 key={index}
                 variants={fadeInUp}
                 whileHover={{ y: -4 }}
@@ -1677,40 +1678,40 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{item.description}</p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Pricing Preview */}
       <section id="pricing" aria-label="Callacy AI Pricing Plans" className="py-24 cv-auto bg-card/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
             className="text-center mb-16"
           >
-            <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
+            <m.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
               {isUS ? (
                 <>Start Free{" "}<span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Scale Only When It Is Earning</span></>
               ) : (
                 <>Honest Pricing{" "}<span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">No Per-Minute Surprises</span></>
               )}
-            </motion.h3>
-            <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            </m.h3>
+            <m.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {isUS
                 ? "Whether you are a small business owner tired of missing calls after hours or an enterprise team managing high call volumes across multiple locations, Callacy has a plan built around your actual needs. Every new account starts with one full month free, capped at 90 minutes, no credit card required. Flat monthly rates. Transparent overage pricing. No surprise charges at the end of the month."
                 : <span>Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).</span>}
-            </motion.p>
-            <motion.div variants={fadeInUp} className="mt-4 inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary">
+            </m.p>
+            <m.div variants={fadeInUp} className="mt-4 inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary">
               <Check className="w-4 h-4 text-green-500" />
               Every new account gets 1 month free
               <span className="text-xs font-normal text-primary/60">· capped at 90 min</span>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {countryConfig && (
             <div className="flex items-center justify-center gap-2 mb-6">
@@ -1723,7 +1724,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             </div>
           )}
 
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
@@ -1764,7 +1765,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 popular: false,
               },
             ].map((plan, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <m.div key={index} variants={fadeInUp}>
                 <Card className={`h-full relative ${plan.popular ? "border-primary bg-primary/5" : "bg-card/50 border-border/50"}`}>
                   {plan.popular && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -1800,9 +1801,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     </Button>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
 
           <div className="text-center mt-8">
             <Link href={countryConfig ? `/pricing?country=${countryConfig.country}` : "/pricing"}>
@@ -1820,7 +1821,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-red-700/5 to-slate-50 dark:from-slate-900 dark:via-red-700/5 dark:to-slate-900" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -1839,10 +1840,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {isUS ? "Hundreds of businesses have already made the switch. Here is what changed." : "Join hundreds of businesses already transforming their customer communications."}
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Featured Testimonial */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -1881,10 +1882,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 40% increase in bookings
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Other Testimonials */}
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
@@ -1911,7 +1912,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 color: "from-red-700 to-red-800",
               },
             ].map((testimonial, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <m.div key={index} variants={fadeInUp}>
                 <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-xl transition-all">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4 mb-4">
@@ -1939,9 +1940,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
 
         </div>
       </section>
@@ -1949,28 +1950,28 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       {/* FAQ Section */}
       <section id="faq" aria-label="Frequently Asked Questions about Callacy AI" className="py-24 cv-auto relative overflow-hidden">
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
             className="text-center mb-14"
           >
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-700/10 border border-red-700/20 text-red-700 dark:text-red-400 text-sm font-medium mb-5">
+            <m.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-700/10 border border-red-700/20 text-red-700 dark:text-red-400 text-sm font-medium mb-5">
               <span>Got Questions?</span>
-            </motion.div>
-            <motion.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
+            </m.div>
+            <m.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
               Everything You Were Going{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                 to Ask Anyway
               </span>
-            </motion.h3>
-            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            </m.h3>
+            <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Quick answers on calling, automation, business features, and getting started.
-            </motion.p>
-          </motion.div>
+            </m.p>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -2055,7 +2056,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -2063,7 +2064,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       <section id="cta" aria-label="Get started with Callacy AI for free" className="py-24 cv-auto bg-gradient-to-br from-red-700/20 via-red-800/10 to-background relative overflow-hidden">
         
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -2101,7 +2102,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             <p className="text-sm text-muted-foreground mt-4">
               1 month free · No credit card required. <span className="text-xs opacity-60">(Trial capped at 90 min)</span>
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -2126,5 +2127,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       </Suspense>
       </>}
     </div>
+    </LazyMotion>
   );
 }

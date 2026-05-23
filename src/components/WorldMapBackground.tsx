@@ -1,13 +1,16 @@
 import React, { lazy, Suspense } from 'react';
 
+const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
 const WorldMapSVGContent = lazy(() => import('./WorldMapSVGContent'));
 
 export default function WorldMapBackground({ children }: { children: React.ReactNode }) {
   return (
     <div style={styles.wrapper}>
-      <Suspense fallback={null}>
-        <WorldMapSVGContent />
-      </Suspense>
+      {!isMobile && (
+        <Suspense fallback={null}>
+          <WorldMapSVGContent />
+        </Suspense>
+      )}
       <div style={styles.content}>{children}</div>
     </div>
   );
