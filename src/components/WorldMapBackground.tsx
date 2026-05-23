@@ -26,6 +26,7 @@ const styles: {
       "radial-gradient(ellipse 60% 90% at 80% 50%, #ffa8b6 0%, #ffbac5 25%, #ffd0d8 50%, #ffe6ea 75%, #ffffff 100%), #ffffff",
   },
   content: {
+    
     position: "relative",
     zIndex: 1,
   },
