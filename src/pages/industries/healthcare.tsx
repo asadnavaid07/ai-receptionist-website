@@ -45,37 +45,37 @@ const { slug } = useParams();
     icon: Clock,
     title: "Missed after-hours calls",
     description:
-      "Health issues don’t wait for office hours. Our AI receptionist answers every call, even at 2 AM, ensuring patients always reach a friendly voice."
+      "Health concerns do not follow business hours. Our medical AI receptionist answers every call, even at 2 AM, so patients always reach a helpful voice when they need it most."
   },
   {
     icon: Calendar,
     title: "Manual appointment booking",
     description:
-      "Stop the back-and-forth phone tag. The AI books appointments directly into your PMS with no spreadsheets and no double-bookings."
+      "Put an end to back-and-forth phone tag. The AI books appointments directly into your practice management software with no double-bookings and no manual data entry."
   },
   {
     icon: Phone,
     title: "Long hold times",
     description:
-      "Patients hang up when they get stuck on hold. With zero wait times, your callers get answers immediately."
+      "Patients hang up when they are kept waiting. With instant pickup, every caller gets a response right away, no hold music, and no frustration."
   },
   {
     icon: FileText,
-    title: "Repetitive FAQ overload",
+    title: "Repetitive question overload",
     description:
-      "Hours, location, billing, insurance—the AI handles repetitive questions so your staff can focus on real patient care."
+      "Clinic hours, location, billing, Medicare, private health cover. The AI handles all recurring questions so your staff can focus on delivering actual patient care."
   },
   {
     icon: User,
-    title: "Reception overload",
+    title: "Front desk overload",
     description:
-      "Burnout is real. Let the AI manage high call volumes so your front desk team can finally breathe."
+      "Staff burnout is a real problem in Australian healthcare settings. Let the AI manage high call volumes so your reception team has the capacity to do their best work."
   },
   {
     icon: AlertTriangle,
-    title: "Urgent calls missed",
+    title: "Urgent calls going unnoticed",
     description:
-      "Emergencies need fast action. Critical calls are detected instantly and routed to the right staff member without delay."
+      "Emergencies demand fast action. Critical calls are identified instantly and escalated to the right staff member without any delay."
   }
 ];
 const howItWorks = [
@@ -83,19 +83,19 @@ const howItWorks = [
     id: 1,
     title: "AI answers every incoming call",
     description:
-      "No hold music. No voicemails. Just a warm, professional greeting on the very first ring."
+      "No hold music. No voicemail. Just a professional, friendly greeting on the very first ring."
   },
   {
     id: 2,
-    title: "Understands intent and speaks naturally",
+    title: "Understands intent and responds naturally",
     description:
-      "Built on advanced conversational AI that feels human and confidently handles medical vocabulary."
+      "Powered by advanced conversational AI that handles real medical language and responds the way a skilled receptionist would."
   },
   {
     id: 3,
-    title: "Books, routes, or resolves instantly",
+    title: "Books, routes, or resolves in real time",
     description:
-      "Direct integration with your calendar and clinical tools means calls turn into real outcomes, not just notes."
+      "Direct integration with your scheduling tools and clinical software means every call produces a real outcome, not just a note."
   }
 ];
 
@@ -106,7 +106,7 @@ const howItWorks = [
   "New patient qualification",
   "Emergency call routing",
   "Follow-up reminders",
-  "Insurance verification questions",
+  "Health fund verification questions",
   "General FAQ handling"
 ];
 
@@ -123,27 +123,32 @@ const howItWorks = [
   {
     question: "Can Callacy book appointments directly into our system?",
     answer:
-      " Yes. Callacy connects with most medical booking platforms through native API or Zapier integrations, so appointments are scheduled in real time without manual entry."
+      "Yes. Callacy integrates with most Australian medical booking platforms via native API connections or Zapier, so appointments are confirmed in real time without manual entry."
   },
   {
     question: "How are urgent medical calls handled?",
     answer:
-      "The AI is trained to detect emergency keywords and tone. Critical calls are flagged instantly and routed to your on-call staff or designated escalation contact."
+      "The AI is trained to detect urgency signals in the caller's language and tone. Any call flagged as critical is immediately escalated to the appropriate staff member or on-call clinician."
   },
   {
     question: "Is patient information secure?",
     answer:
-      "Absolutely. Callacy is HIPAA-ready and uses enterprise-grade encryption, secure data handling, and strict access controls to protect every patient interaction."
+      "Absolutely. Callacy is built to meet strict healthcare data standards, including HIPAA-ready infrastructure and enterprise-grade encryption to protect all patient information."
   },
   {
     question: "How does it handle after-hours calls?",
     answer:
-      " The AI works 24/7, including evenings, weekends, and holidays. It can book appointments, answer questions, take detailed messages, or escalate urgent issues based on your preferences."
+      "After-hours calls are answered the same way as daytime calls. The AI greets the patient, assists with their inquiry, takes a detailed message, or routes the call based on urgency level."
   },
   {
     question: "Can calls be routed to specific staff?",
     answer:
-      "Yes. You can set custom routing rules so the AI sends specific call types like billing, prescriptions, or new patient inquiries to the right person every time."
+      "Yes. You can configure custom routing rules so calls are directed to the right doctor, department, or team member based on the patient's need."
+  },
+   {
+    question: "Stop Letting Missed Calls Cost You Commissions",
+    answer:
+      "Every unanswered call is a lead your competitor is happy to take. Give your agency an AI receptionist for real estate that works harder than any front desk ever could."
   }
 ];
 
@@ -152,37 +157,37 @@ const howItWorks = [
     icon: Clock,
     title: "24/7 Answering",
     description:
-      "Round-the-clock coverage so no patient ever goes unheard."
+      "Complete coverage so no patient ever goes unanswered."
   },
   {
     icon: CalendarCheck,
     title: "Appointment Scheduling",
     description:
-      "Automated booking that syncs with your clinical software."
+      "Automated booking that syncs directly with your clinical software."
   },
   {
     icon: MessageSquare,
     title: "Intelligent Triage",
     description:
-      "AI recognizes urgency and routes calls to the right team."
+      "The AI identifies call urgency and routes each one to the right person."
   },
   {
     icon: Shield,
     title: "HIPAA Compliant",
     description:
-      "Enterprise-grade security built specifically for patient data."
+      "Enterprise-level security built to protect sensitive patient information."
   },
   {
     icon: PhoneIncoming,
     title: "Zero Wait Times",
     description:
-      "Instant pickup, every single time."
+      "Instant pickup on every single call."
   },
   {
     icon: AlertCircle,
     title: "Emergency Detection",
     description:
-      "Critical situations are escalated the moment they are identified."
+      "High-priority situations escalate the moment they are identified."
   }
 ];
 
@@ -204,10 +209,10 @@ const howItWorks = [
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Healthcare</span>
+                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Healthcare Providers</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-                Transform your healthcare practice with a 24/7 AI receptionist for healthcare that handles every patient call with care, speed, and accuracy. From appointment booking to emergency triage, Callacy keeps your front desk running even when your team is off the clock.
+                Transform your medical practice with a 24/7 AI receptionist built for Australian healthcare providers. Every patient call is answered with accuracy, warmth, and speed. From appointment scheduling to emergency triage, Callacy keeps your front desk running around the clock, even when your team is not available.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -231,7 +236,7 @@ const howItWorks = [
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Availability</span>
               </div>
                 <p className="text-gray-600">
-                  <span className="text-green-600 font-medium">Patient calls handled anytime, day or night</span>
+                  <span className="text-green-600 font-medium">Patient calls answered any time, day or night</span>
                 </p>
               </motion.div>
               <motion.div
@@ -243,7 +248,7 @@ const howItWorks = [
                 <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Latency</span>
               </div>
                 <p className="text-gray-600">
-                  <span className="text-yellow-600 font-medium"> Replies faster than a human receptionist</span>
+                  <span className="text-yellow-600 font-medium">Faster response than any human receptionist</span>
                 </p>
               </motion.div>
               <motion.div
@@ -255,7 +260,7 @@ const howItWorks = [
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
               </div>
                 <p className="text-gray-600">
-                  <span className="text-green-600 font-medium">Dependable conversations your patients can trust</span>
+                  <span className="text-green-600 font-medium">Reliable conversations your patients can count on</span>
                 </p>
               </motion.div>
             </div>
@@ -303,10 +308,10 @@ const howItWorks = [
             >
               <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
-               Healthcare Calls Shouldn't Slow Down Your Team
+               Healthcare Calls Should Not Slow Down Your Team
               </h1>
               <p className="text-gray-600 max-w-2xl mx-auto">
-               Phone lines are the lifeline of any clinic, but they are also the biggest source of stress for your front desk. Here is where most practices lose patients and time:
+               Phone lines are the backbone of every Australian medical practice, but they are also the number one source of front desk pressure. Here is where most clinics lose patients and valuable time:
               </p>
             </motion.div>
 
@@ -330,79 +335,13 @@ const howItWorks = [
             </div>
           </div>
         </section>
-              <section className="bg-black text-white py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Is the property on Maple Street still available?</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Yes it is! Would you like to schedule a viewing? I have availability tomorrow at 10 AM or 2 PM.</p>
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer calls any time of day</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">When you send a caller to voicemail, it doesn't send the right message. With Callacy's AI receptionist, you can be available 24/7 and give your callers a better customer experience.</p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+              
 
         {/* ── Feature Showcase 2 ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate routine phone calls,<br />capture crucial information</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Answering the phone or not can make the difference between winning a client or letting them go to a competitor. Our AI never makes them wait. Train your receptionist to answer questions about listings and financing instantly.</p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">What's the rental price for the 2-bedroom on Oak Ave?</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">That unit is listed at $2,400/month. Would you like me to book an inspection this week?</p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+       
 
         {/* ── Feature Showcase 3 ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">We need to move in by the first of next month, is that possible?</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Absolutely. I'll flag this as urgent and have an agent call you back within the hour to confirm availability.</p>
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take messages with 99.8%<br />transcription accuracy</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Nobody wants to spend time after a long day listening to voicemails. Our AI receptionist asks the right questions, takes notes, and sends you an easy-to-read summary with a full recording for every call.</p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+       
           <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -544,7 +483,8 @@ const howItWorks = [
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               > <h2 className="text-3xl sm:text-5xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI Healthcare Receptionist Handles Calls Like Your Best Staff Member</span>
+                <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI Real Estate Receptionist Handles Every Call Professionally
+Natural conversation flow</span>
               </h2>
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
@@ -555,7 +495,7 @@ const howItWorks = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Natural conversation flow</span>
                       </h3>
-                      <p className="text-gray-600">Patients talk naturally, without scripts or robotic prompts. The AI understands medical terms, context, and tone.</p>
+                      <p className="text-gray-600">Callacy understands real estate terms naturally, from freehold and strata to settlement timelines, so every caller gets a confident, informed response.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -566,7 +506,7 @@ const howItWorks = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600">Calls are automatically directed to the correct department, doctor, or staff member based on intent</p>
+                      <p className="text-gray-600">Sales inquiries, rental questions, and maintenance requests each reach the right team member automatically, no manual transfers needed.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -577,7 +517,7 @@ const howItWorks = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">Seamless integration</span>
                       </h3>
-                      <p className="text-gray-600">connects directly with your existing practice management software, so nothing falls through the cracks.</p>
+                      <p className="text-gray-600">Callacy connects directly with your CRM, MLS, and scheduling tools so nothing falls through the cracks.</p>
                     </div>
                   </div>
                 </div>
@@ -600,7 +540,7 @@ const howItWorks = [
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-blue-600 font-medium">Incoming Call</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Patient dials your clinic number. AI Logic: The AI listens, understands intent, and decides the right action</p>
+                    <p className="text-gray-600 text-sm">A buyer, seller, or tenant calls your agency.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -614,7 +554,7 @@ const howItWorks = [
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-purple-600 font-medium">AI Logic</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">The AI listens, understands intent, and decides the right action</p>
+                    <p className="text-gray-600 text-sm">Callacy reads the intent and picks the right action, booking, answering, or routing.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -628,7 +568,7 @@ const howItWorks = [
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-green-600 font-medium">Outcome</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">An appointment is booked, a message is taken, or the call is routed to staff.</p>
+                    <p className="text-gray-600 text-sm">Viewing confirmed, lead captured, or call sent to the right agent.</p>
                   </div>
                 </div>
               </motion.div>
@@ -717,7 +657,7 @@ const howItWorks = [
                 Works With Your Existing Tools
               </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Seamless integration with the software your healthcare clinic already uses.
+                Callacy integrates seamlessly with the software your clinic already relies on.
               </p>
             </motion.div>
 
@@ -800,9 +740,10 @@ const howItWorks = [
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
-Stop Missing Valuable Calls    </h1>
+                Stop Missing Calls That Matter
+              </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-               Every missed call is a missed patient and a missed opportunity. With Callacy's AI receptionist for healthcare, your practice stays accessible, professional, and responsive around the clock. Give your team the support they deserve and your patients the experience they expect.
+                Every missed call is a missed patient and a missed opportunity to grow your practice. With Callacy's AI receptionist for healthcare providers across Australia, your clinic stays accessible, responsive, and professional at every hour of the day. Give your front desk team the support they need and give your patients the experience they expect.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               

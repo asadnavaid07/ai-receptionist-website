@@ -43,59 +43,59 @@ const { slug } = useParams();
 const bottleneckCards = [
   {
     icon: Clock,
-    title: "Missed after-hours calls",
+    title: "After-hours silence",
     description:
-      "Property buyers don’t follow a 9-to-5 schedule. AI answers every call instantly, whether it’s a weekend showing request or a late-night inquiry."
+      "Buyers search in the evenings and on weekends. Missed calls after 6 pm are often your warmest leads."
   },
   {
     icon: Calendar,
     title: "Manual viewing scheduling",
     description:
-      "Stop wasting agent time on phone tags. AI syncs directly with your CRM and calendar to automatically book property viewings."
+      "Back-and-forth booking eats agent time that should go toward negotiations and showings."
   },
   {
     icon: Phone,
-    title: "Long hold times",
+    title: "Hold-time drop-off",
     description:
-      "Serious buyers don’t wait; they call the next agent on their list. AI delivers zero-wait-time service, keeping leads engaged."
+      "Serious buyers hang up within 45 seconds. Zero wait time keeps them on the line and in your pipeline."
   },
   {
     icon: FileText,
-    title: "Repetitive FAQ overload",
+    title: "Repetitive FAQ load",
     description:
-      "Automate answers about pricing, location, square footage, and amenities so your agents can focus on closing deals."
+      "Agents field the same pricing and amenities questions dozens of times a week instead of closing."
   },
   {
     icon: User,
-    title: "Lead overload during peak hours",
+    title: "Open house call surge",
     description:
-      "When a new listing or open house triggers a flood of calls, AI handles the volume without dropping a single lead."
+      "A new listing floods the line. Callacy scales to any volume without a single inquiry being dropped."
   },
   {
     icon: AlertTriangle,
-    title: "Hot leads missed",
+    title: "Hot leads buried",
     description:
-      "AI are instantly identified as serious buyers and urgent inquiries, then routed to the right agent."
+      "Cash buyers and ready-to-close clients need instant escalation, not a voicemail box."
   }
 ];
 const howItWorks = [
   {
     id: 1,
-    title: "AI answers every incoming call",
+    title: "Instant answer",
     description:
-      "Zero hold time. Zero missed leads. Just a warm, professional greeting on the very first ring."
+      "Callacy picks up on the first ring with a warm, professional greeting. Zero hold time, zero missed calls."
   },
   {
     id: 2,
-    title: "Understands intent and speaks naturally",
+    title: "Natural conversation",
     description:
-      "Advanced conversational AI that feels human and confidently understands real estate terms like mortgage, listing, amenities, and closing."
+      "The AI understands real estate language fluently, from freehold and strata to mortgage pre-approval and settlement timelines."
   },
   {
     id: 3,
-    title: "Books, routes, or resolves instantly",
+    title: "Books, routes, or resolves",
     description:
-      "Direct integration with your calendar and CRM for seamless operations and faster deal progression."
+      "Viewing confirmed in your calendar, lead captured in your CRM, or call escalated to the right agent automatically."
   }
 ];
 
@@ -106,8 +106,8 @@ const howItWorks = [
   "Buyer pre-qualification",
   "Hot lead routing",
   "Follow-up reminders",
-  "Mortgage and financing FAQs",
-  "Commission and fee inquiries",
+  "Mortgage and finance FAQs",
+  "Commission and fee questions",
   "Open house registrations",
   "Tenant maintenance requests"
 ];
@@ -117,81 +117,81 @@ const howItWorks = [
   { name: "Salesforce", logo: "☁️" },
   { name: "Google Calendar", logo: "📅" },
   { name: "Zapier", logo: "⚡" },
-  { name: "Cliniko", logo: "🏥" },
-  { name: "Zocdoc", logo: "📋" }
+  { name: "Zocdoc", logo: "📋" },
+  { name: "MLS platforms", logo: "🏠" }
 ];
 
 const faqs = [
   {
     question: "Can Callacy book viewings directly into our CRM?",
     answer:
-      "Yes. Callacy integrates with popular real estate CRMs and calendar tools to schedule property viewings, open house registrations, and consultations directly into your system."
+      "Yes. Callacy integrates with leading real estate CRMs and calendar tools to schedule property viewings, open house registrations, and follow-up calls directly into your existing system with no manual entry required."
   },
   {
     question: "How are hot leads and urgent buyers handled?",
     answer:
-      "The AI detects tone, budget mentions, and urgency signals to identify ready-to-close leads, then instantly routes them to your top agent."
+      "The AI identifies buying signals such as cash purchase intent, short settlement timelines, and high-urgency language. Those callers are immediately escalated and routed to the right agent in real time, so no serious opportunity sits in a voicemail queue."
   },
   {
-    question: "Is client information secure?",
+    question: "Is client information kept secure?",
     answer:
-      "Absolutely. Enterprise-grade encryption and secure data handling keep your clients' personal information and deal details fully protected."
+      "All data is handled in accordance with enterprise-grade security protocols. Callacy is GDPR-compliant and HIPAA-ready, ensuring that every client detail and transaction record is protected at every stage of the call."
   },
   {
-    question: "How does it handle after-hours calls?",
+    question: "What happens to after-hours calls?",
     answer:
-      "The AI is available 24/7. Whether it's an 11 PM property inquiry or a Sunday morning rental question, every call is professionally handled and logged for follow-up."
+      "Callacy answers every call around the clock. After-hours inquiries are handled with the same professionalism as business-hour calls. Viewings get booked, leads get captured, and urgent matters are escalated according to your configured rules."
   },
   {
-    question: "Can calls be routed to specific agents?",
+    question: "Can calls be routed to specific agents or departments?",
     answer:
-      "Yes. You can set rules based on location, property type, price range, or language preference so calls reach the right agent every time."
+      "Yes. You define the routing logic based on call intent. Buyer inquiries go to your sales team, rental questions to the leasing desk, and property management issues to the right manager. The AI determines intent and routes accordingly every time."
   }
 ];
 
 const businessNeeds = [
   {
     icon: Clock,
-    title: "24/7 Answering",
+    title: "Round-the-clock answering",
     description:
-      "Round-the-clock availability for buyers, sellers, and tenants, no matter when they call."
+      "Buyers, sellers, and tenants always reach a professional voice, no matter the hour or day of the week."
   },
   {
     icon: CalendarCheck,
-    title: "Viewing Scheduling",
+    title: "Automated viewing booking",
     description:
-      "Automated property viewing and open house booking directly into your CRM."
+      "Property viewings and open house registrations sync directly into your CRM and calendar with no manual entry required."
   },
   {
     icon: MessageSquare,
-    title: "Intelligent Lead Qualification",
+    title: "Intelligent lead qualification",
     description:
-      "AI captures buyer budget, timeline, and preferences to pre-qualify leads on the call."
+      "AI captures buyer budget, timeline, and preferences on the first call, so your agents receive pre-qualified leads ready to act."
   },
   {
     icon: Shield,
-    title: "Secure Data Handling",
+    title: "Secure data handling",
     description:
-      "Enterprise-grade security to protect client information and transaction details."
+      "Enterprise-grade protection for every client detail and transaction record, built to meet compliance requirements."
   },
   {
     icon: PhoneIncoming,
-    title: "Zero Wait Times",
+    title: "Hot lead detection",
     description:
-      "No more serious buyers hanging up because they were left on hold."
+      "Cash buyers and urgent inquiries are flagged and routed to the right agent in real time, never left waiting."
   },
   {
     icon: AlertCircle,
-    title: "Hot Lead Detection",
+    title: "Intelligent call routing",
     description:
-      "Instant recognition and escalation of cash buyers or ready-to-close clients."
+      "Sales inquiries go to your sales team, rental questions to leasing, and maintenance calls to property management automatically."
   }
 ];
 
   return (
     <>
       <title>AI Phone Agents for Real Estate | Callacy AI</title>
-      <meta name="description" content="Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care." />
+      <meta name="description" content="Transform your real estate agency with AI phone agents. Handle buyer inquiries, schedule viewings, and capture leads 24/7." />
       
       <PublicHeader />
         <div className="min-h-screen bg-white text-black">
@@ -206,10 +206,10 @@ const businessNeeds = [
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Real Estate</span>
+                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Real Estate That Works Around the Clock</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Every missed call is a missed listing, property viewing, or commission. Callacy AI receptionist handles buyer inquiries, rental questions, and seller calls 24/7, so your team can focus on closing deals instead of chasing phones. 
+              Callacy answers every buyer inquiry, viewing request, and after-hours call instantly, so your agents stay focused on closing deals rather than chasing the phone.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -233,7 +233,7 @@ const businessNeeds = [
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Availability</span>
               </div>
                 <p className="text-gray-600">
-                  <span className="text-green-600 font-medium">Never miss a property inquiry</span>
+                  <span className="text-green-600 font-medium">Always available for property inquiries</span>
                 </p>
               </motion.div>
               <motion.div
@@ -245,7 +245,7 @@ const businessNeeds = [
                 <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Latency</span>
               </div>
                 <p className="text-gray-600">
-                  <span className="text-yellow-600 font-medium">  Instant response for serious buyers</span>
+                  <span className="text-yellow-600 font-medium">Instant response for serious buyers</span>
                 </p>
               </motion.div>
               <motion.div
@@ -264,36 +264,6 @@ const businessNeeds = [
           </div>
         </section>
 
-        {/* Trust Header */}
-        {/* <section className="py-6   border-b border-gray-200">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-6">
-              <p className="text-sm text-gray-600">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
-            </div>
-            <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-green-500" />
-                <span>HIPAA Compliant</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Flag className="w-4 h-4 text-blue-500" />
-                <span>Australian Owned</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-yellow-500" />
-                <span>Sub-1s Latency</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <PhoneCall className="w-4 h-4 text-purple-500" />
-                <span>10k+ Daily Calls</span>
-              </div>
-            </div>
-          </div>
-        </section> */}
-
-        {/* AI vs Traditional Comparison */}
-       
-
         {/* Hero Section with Bottleneck */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -305,11 +275,8 @@ const businessNeeds = [
             >
               <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
-               Real Estate Calls Shouldn't Slow Down Your Deals
+               Phone Calls Shouldn't Cost You Listings
               </h1>
-              {/* <p className="text-gray-600 max-w-2xl mx-auto">
-               Phone lines are the lifeline of any clinic, but they are also the biggest source of stress for your front desk. Here is where most practices lose patients and time:
-              </p> */}
             </motion.div>
 
             {/* Problem Cards Grid */}
@@ -341,7 +308,7 @@ const businessNeeds = [
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Real Estate Business Needs</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything an AI Receptionist for Real Estate Agencies Should Handle</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -395,23 +362,23 @@ const businessNeeds = [
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">24/7 Unlimited Capacity</span>
+                    <span className="text-green-600 font-medium">24/7, Unlimited Capacity</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Instant Pickup (under 1 sec)</span>
+                    <span className="text-green-600 font-medium">Under 1 Second Answer Speed</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">100% scalable as you grow</span>
+                    <span className="text-green-600 font-medium">Grows with your listings</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">No sick days, no leave, no turnover</span>
+                    <span className="text-green-600 font-medium">No sick days or turnover</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Up to 90% cost reduction</span>
+                    <span className="text-green-600 font-medium">Up to 90% lower cost</span>
                   </div>
                 </div>
               </motion.div>
@@ -433,7 +400,7 @@ const businessNeeds = [
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Limited to business hours</span>
+                    <span className="text-red-600 font-medium">Business hours only</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
@@ -441,15 +408,15 @@ const businessNeeds = [
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Limited to Staff Count</span>
+                    <span className="text-red-600 font-medium">Limited by headcount</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Staff Turnover and Leave</span>
+                    <span className="text-red-600 font-medium">Leave, illness, attrition</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">High Monthly Salary</span>
+                    <span className="text-red-600 font-medium">High monthly salaries</span>
                   </div>
                 </div>
               </motion.div>
@@ -485,7 +452,7 @@ const businessNeeds = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Natural conversation flow</span>
                       </h3>
-                      <p className="text-gray-600">Buyers speak naturally while AI understands context and real estate terminology, from square footage and freehold to escrow and closing costs.</p>
+                      <p className="text-gray-600">Buyers speak naturally while AI understands context and real estate terminology — from freehold and strata to mortgage pre-approval and settlement timelines.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -496,7 +463,7 @@ const businessNeeds = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600"> Buying inquiries go to your sales agent, rentals to the leasing team, and maintenance issues to the property manager, all routed automatically.</p>
+                      <p className="text-gray-600">Buyer inquiries go to your sales team, rental questions to the leasing desk, and maintenance calls to property management — all routed automatically every time.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -507,7 +474,7 @@ const businessNeeds = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">Seamless integration</span>
                       </h3>
-                      <p className="text-gray-600">connects directly with your existing CRM, MLS, and scheduling tools.</p>
+                      <p className="text-gray-600">Connects directly with your existing CRM, MLS, and scheduling tools. No complicated setup, no switching platforms.</p>
                     </div>
                   </div>
                 </div>
@@ -544,7 +511,7 @@ const businessNeeds = [
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-purple-600 font-medium">AI Logic</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">AI processes intent and determines the right action, whether it's a viewing, listing inquiry, or routing request.</p>
+                    <p className="text-gray-600 text-sm">AI processes intent and determines the right action — whether it's a viewing, listing inquiry, or routing request.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -558,7 +525,7 @@ const businessNeeds = [
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-green-600 font-medium">Outcome</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Viewing scheduled, lead captured, or call routed to the right agent.</p>
+                    <p className="text-gray-600 text-sm">Viewing confirmed in your calendar, lead captured in your CRM, or call escalated to the right agent.</p>
                   </div>
                 </div>
               </motion.div>
@@ -575,7 +542,7 @@ const businessNeeds = [
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Three Steps From Incoming Call to Closed Lead</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -599,7 +566,7 @@ const businessNeeds = [
           </div>
         </section>
 
-        {/* Built for Real Healthcare Workflows */}
+        {/* Built for Real Estate Workflows */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -608,7 +575,7 @@ const businessNeeds = [
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Healthcare Workflows</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call a Real Estate Company Receives</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -629,9 +596,6 @@ const businessNeeds = [
           </div>
         </section>
 
-        {/* Everything Your Business Needs */}
-      
-
         {/* Integrations Section */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -642,10 +606,10 @@ const businessNeeds = [
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools Your Agency Already Uses
               </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Seamless integration with the software your healthcare clinic already uses.
+                Callacy connects to your existing CRM, calendar, and automation stack. No complicated setup, no switching platforms.
               </p>
             </motion.div>
 
@@ -679,7 +643,7 @@ const businessNeeds = [
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Frequently Asked Questions
+                Common Questions
               </h2>
             </motion.div>
 
@@ -728,11 +692,12 @@ const businessNeeds = [
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
-Stop Missing Valuable Real Estate Leads  </h1>
+                Stop Letting Missed Calls Cost You Commissions
+              </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-             Every missed call is a lost commission. Our AI receptionist ensures you never lose a serious buyer or seller to a competitor because of poor phone service. </p>
+                Every unanswered call is a lead your competitor is happy to take. Give your agency an AI receptionist for real estate that works harder than any front desk ever could.
+              </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
@@ -758,8 +723,6 @@ Stop Missing Valuable Real Estate Leads  </h1>
           </div>
         </section>
           <PublicFooter/>
-        {/* CTA Section */}
-       
       </div>
     </>
   );
