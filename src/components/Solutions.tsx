@@ -203,7 +203,7 @@ export default function IndustriesPage() {
   useSEO({
     title: "AI Voice Solutions for Every Industry | Callacy AI",
     description: "Automate inbound calls, outbound outreach, lead qualification, and customer support with intelligent AI voice agents. Built for modern business communication.",
-    canonical: "https://callacy.com/industries",
+    canonical: "https://callacy.com/au/industries",
   });
 
   const solutions = [

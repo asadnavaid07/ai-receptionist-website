@@ -36,7 +36,7 @@ export default function Automotive() {
   useSEO({
     title: "AI Phone Agents for Automotive | Callacy AI",
     description: "Never miss a service appointment or roadside assistance call again. Callacy AI receptionist answers every customer call 24/7, books appointments, handles inquiries, and keeps your bays full.",
-    canonical: "https://callacy.com/industries/automotive",
+    canonical: "https://callacy.com/au/industries/automotive",
   });
 
   const bottleneckCards = [

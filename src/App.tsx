@@ -163,9 +163,21 @@ function GeoRedirect() {
   return null;
 }
 
+function CanonicalManager() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const url = `https://callacy.com${location}`;
+    let el = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!el) { el = document.createElement("link"); el.setAttribute("rel", "canonical"); document.head.appendChild(el); }
+    el.setAttribute("href", url);
+  }, [location]);
+  return null;
+}
+
 export default function App() {
   return (
     <>
+      <CanonicalManager />
       <GeoRedirect />
       <Suspense fallback={<PageLoader />}>
         <Switch>

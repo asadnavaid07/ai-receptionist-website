@@ -34,7 +34,7 @@ const { slug } = useParams();
   useSEO({
     title: "AI Phone Agents for Healthcare | Callacy AI",
     description: "Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care with HIPAA-compliant AI calling.",
-    canonical: "https://callacy.com/industries/healthcare",
+    canonical: "https://callacy.com/au/industries/healthcare",
   });
  const formattedSlug = slug
   ?.split("-")

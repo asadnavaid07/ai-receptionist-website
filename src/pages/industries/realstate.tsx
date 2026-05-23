@@ -34,7 +34,7 @@ const { slug } = useParams();
   useSEO({
     title: "AI Phone Agents for Real State | Callacy AI",
     description: "Every missed call is a missed listing, property viewing, or commission. Callacy AI receptionist handles buyer inquiries, rental questions, and seller calls 24/7, so your team can focus on closing deals instead of chasing phones. ",
-    canonical: "https://callacy.com/industries/realstate",
+    canonical: "https://callacy.com/au/industries/realstate",
   });
  const formattedSlug = slug
   ?.split("-")

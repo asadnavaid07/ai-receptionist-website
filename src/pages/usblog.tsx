@@ -169,10 +169,10 @@ export default function Blog() {
     <>
       <title>Blog | AI Phone Agent Insights & Resources | Callacy</title>
       <meta name="description" content="Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents." />
-      <link rel="canonical" href="https://callacy.com/au/blog" />
+      <link rel="canonical" href="https://callacy.com/blog" />
       <meta property="og:title" content="Blog | AI Phone Agent Insights & Resources | Callacy" />
       <meta property="og:description" content="Expert insights on AI voice automation, call handling strategies, and building the future of business communication." />
-      <meta property="og:url" content="https://callacy.com/au/blog" />
+      <meta property="og:url" content="https://callacy.com/blog" />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
