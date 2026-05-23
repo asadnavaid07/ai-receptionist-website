@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 import {
   Menu,
   X,
@@ -243,12 +242,10 @@ const navLinks: NavLink[] = [
             </a>
             <a href={`${APP_BASE}/signup`}>
               <button className="relative overflow-hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
-                <motion.span
+                <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 h-full w-14"
+                  className="_btn-shimmer pointer-events-none absolute top-0 left-0 h-full w-14"
                   style={{ background: 'rgba(255,255,255,0.35)', clipPath: 'polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)' }}
-                  animate={{ x: ['-3.5rem', '700%'] }}
-                  transition={{ duration: 3.8, ease: 'easeInOut', repeat: Infinity, repeatDelay: 1.4 }}
                 />
                 <span className="relative z-10">Get Started</span>
               </button>

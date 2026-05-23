@@ -26,14 +26,18 @@ export default defineConfig({
     chunkSizeWarningLimit: 1500,
     cssCodeSplit: true,
     minify: "esbuild",
+    reportCompressedSize: false,
+    modulePreload: { polyfill: false },
     rollupOptions: {
+      treeshake: { preset: "recommended" },
       output: {
         manualChunks: {
-          "vendor-react":   ["react", "react-dom"],
-          "vendor-motion":  ["framer-motion"],
-          "vendor-router":  ["wouter"],
-          "vendor-helmet":  ["react-helmet-async"],
-          "vendor-icons":   ["lucide-react"],
+          "vendor-react":       ["react", "react-dom"],
+          "vendor-motion":      ["framer-motion"],
+          "vendor-router":      ["wouter"],
+          "vendor-helmet":      ["react-helmet-async"],
+          "vendor-icons":       ["lucide-react"],
+          "vendor-react-icons": ["react-icons"],
         },
       },
     },

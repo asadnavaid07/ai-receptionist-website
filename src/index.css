@@ -24,6 +24,14 @@
 ._anim-scaley        { animation: _pulse-scaley 1.5s ease-in-out infinite; will-change: transform; }
 ._anim-shadow        { animation: _pulse-shadow 2s ease-in-out infinite; }
 
+/* Header "Get Started" button shimmer — replaces framer-motion motion.span */
+@keyframes _btn-shimmer {
+  0%    { transform: translateX(-3.5rem); }
+  65%   { transform: translateX(700%); }
+  100%  { transform: translateX(700%); }
+}
+._btn-shimmer { animation: _btn-shimmer 5.2s ease-in-out infinite; }
+
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: 0 700px;
