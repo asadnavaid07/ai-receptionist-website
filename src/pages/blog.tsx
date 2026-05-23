@@ -320,6 +320,24 @@ const blogPosts = [
     category: "Guide",
     readTime: "24 min"
   },
+  {
+    slug: "/au/blog/top-ai-receptionist-software-for-hr-departments",
+    title: "Top AI Receptionist Software for HR Departments",
+    excerpt: "Discover the top AI receptionist software for HR departments and learn how AI is improving recruitment, employee communication, and HR efficiency.",
+    icon: Users,
+    color: "from-indigo-500 to-blue-500",
+    category: "Guide",
+    readTime: "38 min"
+  },
+  {
+    slug: "/au/blog/best-ai-solutions-for-hospitality",
+    title: "Best AI Solutions Transforming Hospitality",
+    excerpt: "Explore the top AI technologies redefining hospitality in 2026 with smarter guest communication, automated operations, faster bookings, and personalised customer experiences.",
+    icon: Building2,
+    color: "from-amber-500 to-orange-500",
+    category: "Industry",
+    readTime: "30 min"
+  },
 
 ];
 

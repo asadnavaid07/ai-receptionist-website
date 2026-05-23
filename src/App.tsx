@@ -62,6 +62,7 @@ const HowToBuildAIReceptionists = lazy(() => import("@/pages/blog/how-to-build-a
 const HowAIReceptionistsHelpHospitals = lazy(() => import("@/pages/blog/how-ai-receptionists-help-hospitals-urgent-care-centers"));
 const ServicesType = lazy(() => import("@/pages/ServicesType"));
 const RealEsate = lazy(() => import("@/pages/industries/realstate"));
+const financial = lazy(() => import("@/pages/industries/financial"));
 const Automotive =lazy(()=>import("@/pages/industries/automotive"));
 const HowtoLearnAIWorkflowAutomation=lazy(()=>import("@/pages/blog/how-to-learn-ai-workflow-automation.tsx"))
 const BestAIReceptionistForSmallBusiness = lazy(() => import("@/pages/blog/best-ai-receptionist-for-small-business"))
@@ -235,6 +236,7 @@ export default function App() {
 
           <Route path="/industries" component={usindustries} />
           <Route path="/au/industries/healthcare" component={HealthcareIndustryPage} />
+            <Route path="/au/industries/financial-services" component={financial} />
             <Route path="/industries/healthcare" component={ushealthcare} />
              <Route path="/industries/education" component={usEducation} />
               <Route path="/industries/plumbing" component={usplumbing} />

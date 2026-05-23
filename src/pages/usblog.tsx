@@ -130,6 +130,24 @@ const blogPosts = [
     category: "Guide",
     readTime: "22 min",
   },
+  {
+    slug: "/blog/best-ai-receptionist-for-law-firms",
+    title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)",
+    excerpt: "AI receptionists answer every call 24/7, qualify leads, book consultations, and capture missed cases. See how law firms across the US win with instant intake.",
+    icon: Scale,
+    color: "from-indigo-500 to-blue-500",
+    category: "Guide",
+    readTime: "32 min",
+  },
+  {
+    slug: "/blog/how-to-choose-the-best-ai-receptionist-for-home-services",
+    title: "How to Choose the Best AI Receptionist for Home Services",
+    excerpt: "Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times.",
+    icon: Wrench,
+    color: "from-orange-500 to-red-500",
+    category: "Guide",
+    readTime: "35 min",
+  },
 ];
 
 const categories = [
