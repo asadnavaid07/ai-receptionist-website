@@ -728,8 +728,16 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
 </div>       
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
-              <img src='/new32.webp' alt='girl' fetchPriority="high" loading="eager" decoding="async" width="500" height="600" sizes="(max-width: 768px) 100vw, (max-width: 1280px) 93vw, 83vw" className="w-full lg:w-[93%] xl:w-[83%] 2xl:w-[94%] z-10 object-contain" />
-            </div>
+<img
+  src="/new32.webp"
+  alt="girl"
+  fetchPriority="high"
+  loading="eager"
+  decoding="async"
+  width="665"
+  height="793"
+  className="w-full lg:w-[93%] xl:w-[83%] 2xl:w-[94%] z-10 object-contain"
+/></div>
           </div>
         </div>
 
