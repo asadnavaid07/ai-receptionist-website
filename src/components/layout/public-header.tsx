@@ -53,8 +53,8 @@ type NavLink = {
 const globalIndustries: NavItem[] = [
   { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
   { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2 },
-  { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark },
-  { name: "Legal", href: "/au/industry/legal", icon: Scale },
+  { name: "Financial Services", href: "/au/industries/law", icon: Landmark },
+  { name: "Legal", href: "/au/industries/legal", icon: Scale },
   { name: "Education", href: "/au/industry/education", icon: GraduationCap },
   { name: "E-commerce & Retail", href: "/au/industry/e-commerce", icon: ShoppingCart },
   { name: "Hospitality & Travel", href: "/au/industry/hospitality-travel", icon: Plane },
