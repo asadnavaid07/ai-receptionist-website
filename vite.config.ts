@@ -26,7 +26,6 @@ export default defineConfig({
     chunkSizeWarningLimit: 1500,
     cssCodeSplit: true,
     minify: "esbuild",
-    esbuildOptions: { legalComments: "none" },
     rollupOptions: {
       output: {
         manualChunks: {
