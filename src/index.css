@@ -31,6 +31,7 @@
   100%  { transform: translateX(700%); }
 }
 ._btn-shimmer { animation: _btn-shimmer 5.2s ease-in-out infinite; }
+@media (max-width: 768px) { ._btn-shimmer { animation: none; } }
 
 .cv-auto {
   content-visibility: auto;

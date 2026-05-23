@@ -288,8 +288,10 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
+  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
   const [typedPlaceholder, setTypedPlaceholder] = useState('');
   useEffect(() => {
+    if (isMobile) return;
     const phrases = [
       'dentist.com',
       'plumbingpros.com',
@@ -317,7 +319,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     };
     timer = setTimeout(tick, 600);
     return () => clearTimeout(timer);
-  }, []);
+  }, [isMobile]);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [showDemoEndedModal, setShowDemoEndedModal] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
