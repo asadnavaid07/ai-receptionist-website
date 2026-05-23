@@ -495,7 +495,7 @@ Natural conversation flow</span>
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Natural conversation flow</span>
                       </h3>
-                      <p className="text-gray-600">Callacy understands real estate terms naturally, from freehold and strata to settlement timelines, so every caller gets a confident, informed response.</p>
+                      <p className="text-gray-600">Patients speak naturally, without rigid scripts or robotic prompts. The AI understands medical terminology, context, and tone, so every conversation feels genuine.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -506,7 +506,7 @@ Natural conversation flow</span>
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600">Sales inquiries, rental questions, and maintenance requests each reach the right team member automatically, no manual transfers needed.</p>
+                      <p className="text-gray-600">Each call is automatically routed to the appropriate department, doctor, or staff member based on the patient's needs.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -517,7 +517,7 @@ Natural conversation flow</span>
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">Seamless integration</span>
                       </h3>
-                      <p className="text-gray-600">Callacy connects directly with your CRM, MLS, and scheduling tools so nothing falls through the cracks.</p>
+                      <p className="text-gray-600">Callacy connects directly with your existing practice management software, so nothing gets missed and no data needs to be entered twice.</p>
                     </div>
                   </div>
                 </div>
@@ -540,7 +540,7 @@ Natural conversation flow</span>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-blue-600 font-medium">Incoming Call</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">A buyer, seller, or tenant calls your agency.</p>
+                    <p className="text-gray-600 text-sm">A patient calls your clinic number.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -554,7 +554,7 @@ Natural conversation flow</span>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-purple-600 font-medium">AI Logic</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Callacy reads the intent and picks the right action, booking, answering, or routing.</p>
+                    <p className="text-gray-600 text-sm">The system listens, identifies intent, and selects the appropriate response path.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -568,7 +568,7 @@ Natural conversation flow</span>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-green-600 font-medium">Outcome</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Viewing confirmed, lead captured, or call sent to the right agent.</p>
+                    <p className="text-gray-600 text-sm">An appointment is booked, a message is recorded, or the call is transferred to the right staff member.</p>
                   </div>
                 </div>
               </motion.div>
