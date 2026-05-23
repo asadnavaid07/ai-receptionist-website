@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 const PromoPopupController = lazy(() => import("@/components/promo-popup").then(m => ({ default: m.PromoPopupController })));
 const CookieConsentBanner = lazy(() => import("@/components/cookie-consent").then(m => ({ default: m.CookieConsentBanner })));
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
-import Landing from "@/pages/landing";
+const Landing = lazy(() => import("@/pages/landing"));
 
 const PricingPage               = lazy(() => import("@/pages/pricing"));
 const AboutPage                 = lazy(() => import("@/pages/about"));

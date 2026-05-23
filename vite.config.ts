@@ -33,6 +33,7 @@ export default defineConfig({
           "vendor-motion":  ["framer-motion"],
           "vendor-router":  ["wouter"],
           "vendor-helmet":  ["react-helmet-async"],
+          "vendor-icons":   ["lucide-react"],
         },
       },
     },

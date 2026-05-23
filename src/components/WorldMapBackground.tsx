@@ -1,13 +1,21 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 
 const WorldMapSVGContent = lazy(() => import('./WorldMapSVGContent'));
 
 export default function WorldMapBackground({ children }: { children: React.ReactNode }) {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    setIsDesktop(window.innerWidth >= 1024);
+  }, []);
+
   return (
     <div style={styles.wrapper}>
-      <Suspense fallback={null}>
-        <WorldMapSVGContent />
-      </Suspense>
+      {isDesktop && (
+        <Suspense fallback={null}>
+          <WorldMapSVGContent />
+        </Suspense>
+      )}
       <div style={styles.content}>{children}</div>
     </div>
   );

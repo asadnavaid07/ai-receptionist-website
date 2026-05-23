@@ -482,17 +482,6 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     }
   };
 
-  const waveformBars = Array.from({ length: 40 }, (_, i) => i);
-
-  const cards = [
-    { icon: "1icon.png", img:'/logo4.webp', title: "24/7 Availability",  text: "Never miss a call, day or night." },
-    { icon: "2icon.png",   title: "Instant Response",    text: "Answers in seconds, not minutes." },
-    { icon: "3icon.png",   title: "Smart Bookings",       text: "Books appointments directly on your calendar." },
-    { icon: "4icon.png",   title: "Close More Deals",     text: "Qualifies leads and closes more deals." },
-  ];
-
-  const leftBars  = [18, 40, 70, 105, 130, 96, 62, 30, 14, 10, 17, 130, 96, 62, 30, 14, 10, 17, 10, 40];
-  const rightBars = [14, 30, 62, 96, 130, 130, 96, 62, 30, 14, 10, 17, 105, 70, 40, 18, 30, 40, 17];
 
   
   return (
@@ -710,7 +699,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     rounded-2xl
     border-white/20
     border-[1.25px]
-    px-4 py-3 md:px-5 md:py-2
+    px-2 py-1 md:px-5 md:py-2
   "
   style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
 >
@@ -720,7 +709,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
       alt="star"
       width="100"
       height="100"
-      className="max-w-[70px] md:max-w-[70px]"
+      className="max-w-[30px] md:max-w-[70px]"
     />
   </div>
 
@@ -739,7 +728,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
 </div>       
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
-              <img src='/new32.webp' alt='girl' fetchPriority="high" loading="eager" decoding="async" width="500" height="600" className="w-full md:w-[93%] xl:w-[83%] 2xl:w-[94%] z-10 object-contain" />
+              <img src='/new32.webp' alt='girl' fetchPriority="high" loading="eager" decoding="async" width="500" height="600" sizes="(max-width: 768px) 100vw, (max-width: 1280px) 93vw, 83vw" className="w-full lg:w-[93%] xl:w-[83%] 2xl:w-[94%] z-10 object-contain" />
             </div>
           </div>
         </div>
