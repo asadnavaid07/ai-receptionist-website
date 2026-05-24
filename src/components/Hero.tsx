@@ -10,7 +10,7 @@ const DemoSignupModal = lazy(() =>
 );
 const ConnectingOverlay = lazy(() => import("./ConnectingOverlay"));
 import { type CountryPricingConfig } from "@/lib/country-pricing";
-import WorldMapBackground from './WorldMapBackground';
+const WorldMapBackground = lazy(() => import("./WorldMapBackground"));
 
 declare global {
   interface Window {

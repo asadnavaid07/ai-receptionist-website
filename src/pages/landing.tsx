@@ -9,16 +9,16 @@ import PublicFooter from "@/components/layout/public-footer";
 import { FAQ_ITEMS, USFAQ_ITEMS } from "@/components/landing/faqData";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
-import DemoSection from "@/components/landing/DemoSection";
-import FeaturesSection from "@/components/landing/FeaturesSection";
-import NLWorkflowSection from "@/components/landing/NLWorkflowSection";
-import WorkflowsSection from "@/components/landing/WorkflowsSection";
-import HowItWorksSection from "@/components/landing/HowItWorksSection";
-import IndustriesSection from "@/components/landing/IndustriesSection";
-import PricingSection from "@/components/landing/PricingSection";
-import TestimonialsSection from "@/components/landing/TestimonialsSection";
-import FAQSection from "@/components/landing/FAQSection";
-import CTASection from "@/components/landing/CTASection";
+const DemoSection = lazy(() => import("@/components/landing/DemoSection"));
+const FeaturesSection = lazy(() => import("@/components/landing/FeaturesSection"));
+const NLWorkflowSection = lazy(() => import("@/components/landing/NLWorkflowSection"));
+const WorkflowsSection = lazy(() => import("@/components/landing/WorkflowsSection"));
+const HowItWorksSection = lazy(() => import("@/components/landing/HowItWorksSection"));
+const IndustriesSection = lazy(() => import("@/components/landing/IndustriesSection"));
+const PricingSection = lazy(() => import("@/components/landing/PricingSection"));
+const TestimonialsSection = lazy(() => import("@/components/landing/TestimonialsSection"));
+const FAQSection = lazy(() => import("@/components/landing/FAQSection"));
+const CTASection = lazy(() => import("@/components/landing/CTASection"));
 
 const VibeBuilderWidgetDemo = lazy(() =>
   import("@/components/vibe-builder-widget-demo").then((m) => ({ default: m.VibeBuilderWidgetDemo }))
@@ -172,29 +172,31 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
         {belowFoldMounted && (
           <>
-            <main id="main-content">
-              <DemoSection
-                countryConfig={countryConfig}
-                demoRef={demoRef}
-                customAgent={customAgent}
-                vibeBuilderRef={vibeBuilderRef}
-              />
-              <FeaturesSection isUS={isUS} />
-              <NLWorkflowSection isUS={isUS} />
-              <WorkflowsSection isUS={isUS} />
-              <HowItWorksSection isUS={isUS} />
-              <IndustriesSection isUS={isUS} />
-              <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
-              <TestimonialsSection isUS={isUS} />
-              <FAQSection
-                isUS={isUS}
-                activeFaqCategory={activeFaqCategory}
-                setActiveFaqCategory={setActiveFaqCategory}
-              />
-              <CTASection isUS={isUS} email={email} setEmail={setEmail} />
-            </main>
+            <Suspense fallback={null}>
+              <main id="main-content">
+                <DemoSection
+                  countryConfig={countryConfig}
+                  demoRef={demoRef}
+                  customAgent={customAgent}
+                  vibeBuilderRef={vibeBuilderRef}
+                />
+                <FeaturesSection isUS={isUS} />
+                <NLWorkflowSection isUS={isUS} />
+                <WorkflowsSection isUS={isUS} />
+                <HowItWorksSection isUS={isUS} />
+                <IndustriesSection isUS={isUS} />
+                <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
+                <TestimonialsSection isUS={isUS} />
+                <FAQSection
+                  isUS={isUS}
+                  activeFaqCategory={activeFaqCategory}
+                  setActiveFaqCategory={setActiveFaqCategory}
+                />
+                <CTASection isUS={isUS} email={email} setEmail={setEmail} />
+              </main>
 
-            <PublicFooter />
+              <PublicFooter />
+            </Suspense>
 
             <Suspense fallback={null}>
               <VibeBuilderWidgetDemo

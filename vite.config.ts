@@ -31,34 +31,22 @@ export default defineConfig({
     rollupOptions: {
       treeshake: { preset: "recommended" },
       output: {
-        manualChunks: (id) => {
-          // Vendor bundles
-          if (id.includes("node_modules/react")) {
-            return "vendor-react";
-          }
-          if (id.includes("node_modules/framer-motion")) {
-            return "vendor-motion";
-          }
-          if (id.includes("node_modules/wouter")) {
-            return "vendor-router";
-          }
-          if (id.includes("node_modules/react-helmet-async")) {
-            return "vendor-helmet";
-          }
-          if (id.includes("node_modules/lucide-react")) {
-            return "vendor-icons";
-          }
-          if (id.includes("node_modules/react-icons")) {
-            return "vendor-react-icons";
-          }
-          if (id.includes("node_modules/@radix-ui")) {
-            return "vendor-radix";
-          }
-          // Split landing page components
-          if (id.includes("components/landing/")) {
-            return "landing-components";
-          }
-        },
+      manualChunks: (id) => {
+  // ===== VENDOR CHUNKS =====
+  if (id.includes("node_modules/react")) return "vendor-react";
+  if (id.includes("node_modules/framer-motion")) return "vendor-motion";
+  if (id.includes("node_modules/wouter")) return "vendor-router";
+  if (id.includes("node_modules/react-helmet-async")) return "vendor-helmet";
+  if (id.includes("node_modules/lucide-react")) return "vendor-icons";
+  if (id.includes("node_modules/react-icons")) return "vendor-react-icons";
+  if (id.includes("node_modules/@radix-ui")) return "vendor-radix";
+
+  // ===== INTERNAL LARGE MODULES =====
+  if (id.includes("/src/docs")) return "docs";
+  if (id.includes("/src/pages/docs")) return "docs";
+
+  return undefined;
+}
       },
     },
   },
