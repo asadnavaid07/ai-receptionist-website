@@ -4,6 +4,31 @@
 
 @tailwind utilities;
 
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Disable expensive animations on mobile for better performance */
+@media (max-width: 768px) {
+  .animate-float,
+  ._btn-shimmer,
+  ._anim-pulse-scale,
+  ._anim-pulse-scale-2,
+  ._anim-pulse-scale-3,
+  ._anim-pulse-scale-4,
+  ._anim-scaley,
+  ._anim-shadow {
+    animation: none !important;
+  }
+}
+
 /* CSS replacements for Framer Motion infinite animations */
 @keyframes _pulse-scale {
   0%, 100% { transform: scale(1); }
@@ -44,8 +69,6 @@
     -webkit-backdrop-filter: blur(4px) !important;
   }
 }
-
-
 
 :root {
 

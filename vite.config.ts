@@ -31,13 +31,33 @@ export default defineConfig({
     rollupOptions: {
       treeshake: { preset: "recommended" },
       output: {
-        manualChunks: {
-          "vendor-react":       ["react", "react-dom"],
-          "vendor-motion":      ["framer-motion"],
-          "vendor-router":      ["wouter"],
-          "vendor-helmet":      ["react-helmet-async"],
-          "vendor-icons":       ["lucide-react"],
-          "vendor-react-icons": ["react-icons"],
+        manualChunks: (id) => {
+          // Vendor bundles
+          if (id.includes("node_modules/react")) {
+            return "vendor-react";
+          }
+          if (id.includes("node_modules/framer-motion")) {
+            return "vendor-motion";
+          }
+          if (id.includes("node_modules/wouter")) {
+            return "vendor-router";
+          }
+          if (id.includes("node_modules/react-helmet-async")) {
+            return "vendor-helmet";
+          }
+          if (id.includes("node_modules/lucide-react")) {
+            return "vendor-icons";
+          }
+          if (id.includes("node_modules/react-icons")) {
+            return "vendor-react-icons";
+          }
+          if (id.includes("node_modules/@radix-ui")) {
+            return "vendor-radix";
+          }
+          // Split landing page components
+          if (id.includes("components/landing/")) {
+            return "landing-components";
+          }
         },
       },
     },
