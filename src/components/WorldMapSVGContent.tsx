@@ -128,13 +128,8 @@ export default function WorldMapBackground()
 const startRef = useRef<number | null>(null);
 
  useEffect(() => {
-  let lastFrameTime = 0;
   const tick = (ts: number) => {
     if (!startRef.current) startRef.current = ts;
-
-    // throttle to ~30fps to halve main-thread painting work
-    if (ts - lastFrameTime < 33) { rafRef.current = requestAnimationFrame(tick); return; }
-    lastFrameTime = ts;
 
     const elapsed = (ts - startRef.current) * SPEED;
 
@@ -154,13 +149,9 @@ const startRef = useRef<number | null>(null);
     rafRef.current = requestAnimationFrame(tick);
   };
 
-  // Defer animation start so it doesn't compete with LCP rendering
-  const startTimer = setTimeout(() => {
-    rafRef.current = requestAnimationFrame(tick);
-  }, 500);
+  rafRef.current = requestAnimationFrame(tick);
 
   return () => {
-    clearTimeout(startTimer);
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
     }

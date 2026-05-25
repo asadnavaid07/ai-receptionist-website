@@ -1,7 +1,12 @@
-import { useState } from "react";
 import { m } from "framer-motion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { FAQ_CATEGORIES, usFAQ_CATEGORIES } from "./faqData";
-import { fadeInUp, getStaggerAnimation } from "./animations";
+import { fadeInUp, staggerContainer, getAnimation, getStaggerAnimation } from "./animations";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 interface Props {
@@ -13,7 +18,6 @@ interface Props {
 export default function FAQSection({ isUS, activeFaqCategory, setActiveFaqCategory }: Props) {
   const shouldReduce = useShouldReduceAnimations();
   const categories = isUS ? usFAQ_CATEGORIES : FAQ_CATEGORIES;
-  const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <section
@@ -53,7 +57,7 @@ export default function FAQSection({ isUS, activeFaqCategory, setActiveFaqCatego
             {categories.map((cat, idx) => (
               <button
                 key={idx}
-                onClick={() => { setActiveFaqCategory(idx); setOpenIndex(0); }}
+                onClick={() => setActiveFaqCategory(idx)}
                 className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 border ${
                   activeFaqCategory === idx
                     ? "bg-gradient-to-r from-red-700 to-red-800 text-white border-transparent shadow-lg shadow-red-900/20"
@@ -66,35 +70,24 @@ export default function FAQSection({ isUS, activeFaqCategory, setActiveFaqCatego
             ))}
           </div>
 
-          {/* FAQ items — custom accordion, no Radix scrollHeight reads */}
+          {/* Active Category Questions */}
           <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
-            {categories[activeFaqCategory].items.map((faq, index) => (
-              <div key={index} className="border-b border-border last:border-0">
-                <button
-                  onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
-                  aria-expanded={openIndex === index}
-                  className="w-full text-left flex items-center justify-between px-6 py-5 hover:bg-muted/30 transition-colors font-medium"
+            <Accordion type="single" collapsible className="w-full" defaultValue="cat-item-0">
+              {categories[activeFaqCategory].items.map((faq, index) => (
+                <AccordionItem
+                  key={index}
+                  value={`cat-item-${index}`}
+                  className="border-b border-border last:border-0"
                 >
-                  <span>{faq.question}</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16" height="16" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" strokeWidth="2"
-                    strokeLinecap="round" strokeLinejoin="round"
-                    className="ml-4 shrink-0 text-muted-foreground transition-transform duration-200"
-                    style={{ transform: openIndex === index ? "rotate(180deg)" : "rotate(0deg)" }}
-                    aria-hidden="true"
-                  >
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
-                </button>
-                {openIndex === index && (
-                  <div className="text-muted-foreground px-6 pb-5 leading-relaxed">
+                  <AccordionTrigger className="text-left hover:no-underline px-6 py-5 hover:bg-muted/30 transition-colors font-medium">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground px-6 pb-5 leading-relaxed">
                     {faq.answer}
-                  </div>
-                )}
-              </div>
-            ))}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
 
           {/* Bottom stats row */}
