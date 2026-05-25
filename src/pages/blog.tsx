@@ -3,23 +3,19 @@ import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import PublicHeader from "@/components/layout/public-header";
-import { 
-  Phone, 
-  ArrowRight, 
-  GitBranch, 
-  Headphones, 
+import {
+  Phone,
+  ArrowRight,
+  GitBranch,
+  Headphones,
   Shield,
   Clock,
   Scale,
   Stethoscope,
-  Wrench,
-  ShoppingCart,
-  PhoneForwarded,
   Users,
   Mic,
   Building2,
   DollarSign,
-  Route,
   Calendar,
   Sparkles,
   TrendingUp
@@ -337,6 +333,33 @@ const blogPosts = [
     color: "from-amber-500 to-orange-500",
     category: "Industry",
     readTime: "30 min"
+  },
+  {
+    slug: "/au/blog/ai-receptionist-for-restaurants-australia",
+    title: "AI Receptionist for Restaurants in Australia",
+    excerpt: "Discover how an AI receptionist helps Australian restaurants handle bookings, takeaway calls and FAQs around the clock. See what it answers, costs and delivers.",
+    icon: Phone,
+    color: "from-orange-500 to-red-500",
+    category: "Guide",
+    readTime: "18 min"
+  },
+  {
+    slug: "/au/blog/how-does-an-ai-receptionist-work",
+    title: "How Does an AI Receptionist Work?",
+    excerpt: "See exactly how an AI receptionist works, from answering calls to booking appointments and supporting Australian businesses 24/7, explained step by step.",
+    icon: Phone,
+    color: "from-blue-500 to-indigo-500",
+    category: "Guide",
+    readTime: "20 min"
+  },
+  {
+    slug: "/au/blog/best-ai-receptionist-in-australia",
+    title: "Best AI Receptionist in Australia | Top Platforms & Costs Compared",
+    excerpt: "Looking for the best AI receptionist in Australia? Compare top platforms, real costs vs hiring staff, and how to pick the right fit for your business.",
+    icon: Phone,
+    color: "from-blue-500 to-cyan-500",
+    category: "Guide",
+    readTime: "22 min"
   },
 
 ];
