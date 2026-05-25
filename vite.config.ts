@@ -13,7 +13,7 @@ export default defineConfig({
       webp: { lossless: false, quality: 65 },
       avif: { lossless: false, quality: 55 },
       cache: false,
-      includePublic: true,
+      includePublic: false,
     }),
   ],
   resolve: {
@@ -31,22 +31,39 @@ export default defineConfig({
     rollupOptions: {
       treeshake: { preset: "recommended" },
       output: {
-      manualChunks: (id) => {
-  // ===== VENDOR CHUNKS =====
-  if (id.includes("node_modules/react")) return "vendor-react";
-  if (id.includes("node_modules/framer-motion")) return "vendor-motion";
-  if (id.includes("node_modules/wouter")) return "vendor-router";
-  if (id.includes("node_modules/react-helmet-async")) return "vendor-helmet";
-  if (id.includes("node_modules/lucide-react")) return "vendor-icons";
-  if (id.includes("node_modules/react-icons")) return "vendor-react-icons";
-  if (id.includes("node_modules/@radix-ui")) return "vendor-radix";
-
-  // ===== INTERNAL LARGE MODULES =====
-  if (id.includes("/src/docs")) return "docs";
-  if (id.includes("/src/pages/docs")) return "docs";
-
-  return undefined;
-}
+        manualChunks: (id) => {
+          // Vendor bundles
+          if (id.includes("node_modules/react")) {
+            return "vendor-react";
+          }
+          if (id.includes("node_modules/framer-motion")) {
+            return "vendor-motion";
+          }
+          if (id.includes("node_modules/wouter")) {
+            return "vendor-router";
+          }
+          if (id.includes("node_modules/react-helmet-async")) {
+            return "vendor-helmet";
+          }
+          if (id.includes("node_modules/lucide-react")) {
+            return "vendor-icons";
+          }
+          if (id.includes("node_modules/react-icons")) {
+            return "vendor-react-icons";
+          }
+          if (id.includes("node_modules/@radix-ui")) {
+            return "vendor-radix";
+          }
+          // Heavy widgets — deferred until user interaction
+          if (id.includes("vibe-builder-widget-demo")) {
+            return "chunk-vibe-builder";
+          }
+          if (id.includes("demo-signup-modal")) {
+            return "chunk-demo-modal";
+          }
+          // Landing sections are intentionally NOT merged into one chunk — each section
+          // is its own small file so only what's needed is fetched at a time.
+        },
       },
     },
   },
