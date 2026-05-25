@@ -35,9 +35,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
   const isUS = countryConfig?.country === "us";
-  
-  // Detect if running on mobile for deferred loading
-  const [isMobile, setIsMobile] = useState(() => typeof window !== "undefined" ? window.innerWidth < 768 : false);
 
   useEffect(() => {
     const isCountryPage = !!countryConfig;
@@ -153,19 +150,11 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   useEffect(() => {
     let id1: number;
     let id2: number;
-    
-    // On mobile, delay mounting below-fold components significantly to avoid blocking main thread
-    // On desktop, mount them quickly after hero renders
-    const delayMs = isMobile ? 2000 : 1000;
-    
     id1 = requestAnimationFrame(() => {
-      id2 = setTimeout(() => setBelowFoldMounted(true), delayMs);
+      id2 = requestAnimationFrame(() => setBelowFoldMounted(true));
     });
-    return () => { 
-      cancelAnimationFrame(id1); 
-      clearTimeout(id2);
-    };
-  }, [isMobile]);
+    return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2); };
+  }, []);
 
   return (
     <LazyMotion features={domAnimation}>
@@ -181,8 +170,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           />
         </div>
 
-        {/* Load main content only after hero renders to avoid blocking initial paint */}
-        {belowFoldMounted && (
+      
           <>
             <Suspense fallback={null}>
               <main id="main-content">
@@ -222,7 +210,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               />
             </Suspense>
           </>
-        )}
+        
       </div>
     </LazyMotion>
   );

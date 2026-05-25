@@ -17,61 +17,51 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="icon" type="image/webp" href="/logo.webp" />
-    
-    <!-- Preconnect to critical origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://app.callacy.com">
-    
-    <!-- Font loading strategy - prevent layout shift -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap"
-      onload="this.rel='stylesheet'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap" />
-    </noscript>
-    
-    <!-- Preload critical images for mobile -->
-    <link rel="preload" as="image" href="/logo.webp" type="image/webp" fetchpriority="high">
-    
-    <!-- Critical inline styles for above-the-fold content -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link
+  rel="preload"
+  as="style"
+  href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap"
+  onload="this.rel='stylesheet'"
+/>
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap" />
+</noscript>
+<link rel="preload" as="image" href="/new32-480.webp" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
+
     <style>
-      /* Critical above-the-fold CSS */
+      /* Critical above-fold CSS */
       *,::before,::after{box-sizing:border-box}
-      body{margin:0;background:#000;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-      html,body{height:100%;width:100%}
+      body{margin:0;background:#000;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
       #root{min-height:100vh}
-      .wallpaper{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(95% 92% at 74% 51%,rgba(197,0,0,.44) 0%,rgba(64,0,0,.28) 28%,rgba(11,0,0,.12) 54%,rgba(0,0,0,0) 73%),linear-gradient(90deg,#000 0%,#000 28%,#050000 45%,#100000 66%,#070000 84%,#000 100%);-webkit-font-smoothing:antialiased}
+      .wallpaper{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(95% 92% at 74% 51%,rgba(197,0,0,.44) 0%,rgba(64,0,0,.28) 28%,rgba(11,0,0,.12) 54%,rgba(0,0,0,0) 73%),linear-gradient(90deg,#000 0%,#000 28%,#050000 45%,#100000 66%,#070000 84%,#000 100%)}
       .layout-stage{position:absolute;right:auto;bottom:0;left:50%;z-index:30;width:min(1536px,76vw,150vh);max-width:100vw;max-height:100vh;aspect-ratio:3/2;transform:translateX(-50%);pointer-events:none}
       .support-girl{position:absolute;bottom:calc(min(1536px,76vw,150vh)*.00068531*-60);left:180%;z-index:3;width:auto;height:150%;max-width:none;object-fit:contain;transform:translateX(-50%);pointer-events:none}
-      @media (max-width: 768px) {
-        body{font-size:16px}
-        .layout-stage{width:90vw;aspect-ratio:4/3}
-        [class*="animate-"]{animation:none!important}
+      @media (max-width: 768px) {s
+        .font-extrabold{font-weight:800}
+        .text-transparent{-webkit-text-fill-color:transparent}
+        .bg-clip-text{background-clip:text;-webkit-background-clip:text}
+        .animate-pulse{animation:none!important}
+        .blur-3xl{filter:blur(1rem)!important}
+        .shadow-2xl{box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
+        .shadow-xl{box-shadow:0 4px 16px rgba(0,0,0,.2)!important}
+        [class*="bg-gradient-to-"]{background-attachment:initial!important}
       }
     </style>
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>AI Receptionist for Businesses | Human-Like Voice AI | Callacy</title>
     <meta name="description" content="Callacy AI receptionist handles business calls with human-like voice AI, helping teams automate conversations, capture opportunities, and stay available 24/7." />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="light dark" />
-    
     <meta property="og:title" content="AI Receptionist for Businesses | Human-Like Voice AI | Callacy" />
     <meta property="og:description" content="Callacy AI receptionist handles business calls with human-like voice AI, helping teams automate conversations, capture opportunities, and stay available 24/7." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://callacy.com" />
     <meta property="og:image" content="https://callacy.com/logo.png" />
-    
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://callacy.com/logo.png" />
     <link rel="canonical" href="https://callacy.com" />
-    
+    <link rel="dns-prefetch" href="https://app.callacy.com">
     <!-- Cloudflare Turnstile: loaded lazily on first user interaction -->
     <script>
       (function(){
@@ -80,7 +70,7 @@
           if(loaded)return;loaded=true;
           var s=document.createElement('script');
           s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';
-          s.async=true;s.defer=true;document.head.appendChild(s);
+          s.async=true;document.head.appendChild(s);
         }
         ['mousedown','touchstart','keydown','scroll'].forEach(function(e){
           document.addEventListener(e,loadTurnstile,{once:true,passive:true});
@@ -88,7 +78,6 @@
         setTimeout(loadTurnstile,9000);
       })();
     </script>
-    
     <meta name="google-site-verification" content="GiCpCu43bUKQMVJXHTPAxC5rx0NqWW7VxtzbKEklJRU" />
   </head>
   <body>

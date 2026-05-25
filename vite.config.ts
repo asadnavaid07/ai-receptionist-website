@@ -29,42 +29,32 @@ export default defineConfig({
     reportCompressedSize: false,
     modulePreload: { polyfill: false },
     rollupOptions: {
-      treeshake: { preset: "recommended", moduleSideEffects: false },
+      treeshake: { preset: "recommended" },
       output: {
         manualChunks: (id) => {
-          // Core vendor bundles - loaded immediately
-          if (id.includes("node_modules/react/")) return "vendor-react";
-          if (id.includes("node_modules/react-dom/")) return "vendor-react";
-          
-          // Defer heavy animation library
+          // Vendor bundles
+          if (id.includes("node_modules/react")) {
+            return "vendor-react";
+          }
           if (id.includes("node_modules/framer-motion")) {
-            return "vendor-motion-defer";
+            return "vendor-motion";
           }
-          
-          // Defer router
           if (id.includes("node_modules/wouter")) {
-            return "vendor-router-defer";
+            return "vendor-router";
           }
-          
-          // Defer meta/helmet utilities
           if (id.includes("node_modules/react-helmet-async")) {
-            return "vendor-helmet-defer";
+            return "vendor-helmet";
           }
-          
-          // Icons - split large icon libraries
           if (id.includes("node_modules/lucide-react")) {
             return "vendor-icons";
           }
           if (id.includes("node_modules/react-icons")) {
-            return "vendor-react-icons-defer";
+            return "vendor-react-icons";
           }
-          
-          // Radix UI - often deferred
           if (id.includes("node_modules/@radix-ui")) {
-            return "vendor-radix-defer";
+            return "vendor-radix";
           }
-          
-          // Split landing page components - load after hero
+          // Split landing page components
           if (id.includes("components/landing/")) {
             return "landing-components";
           }
