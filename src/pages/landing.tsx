@@ -170,7 +170,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           />
         </div>
 
-        {belowFoldMounted && (
+      
           <>
             <Suspense fallback={null}>
               <main id="main-content">
@@ -210,7 +210,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               />
             </Suspense>
           </>
-        )}
+        
       </div>
     </LazyMotion>
   );
