@@ -23,20 +23,19 @@
 <link
   rel="preload"
   as="style"
-  href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;600;700;800&display=optional"
+  href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap"
   onload="this.rel='stylesheet'"
 />
 <noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;600;700;800&display=optional" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap" />
 </noscript>
 <link rel="preload" as="image" href="/new32-480.webp" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
+<link rel="preload" as="image" href="/new32.webp" type="image/webp" fetchpriority="high" media="(min-width: 768px)">
 
     <style>
       /* Critical above-fold CSS */
       *,::before,::after{box-sizing:border-box}
-      /* Fallback font with adjusted metrics to match Host Grotesk — prevents CLS on font swap */
-      @font-face{font-family:'HGF';src:local('Arial');ascent-override:93%;descent-override:23%;line-gap-override:0%;size-adjust:105%}
-      body{margin:0;background:#000;font-family:'Host Grotesk','HGF',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+      body{margin:0;background:#fff;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
       #root{min-height:100vh}
       .wallpaper{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(95% 92% at 74% 51%,rgba(197,0,0,.44) 0%,rgba(64,0,0,.28) 28%,rgba(11,0,0,.12) 54%,rgba(0,0,0,0) 73%),linear-gradient(90deg,#000 0%,#000 28%,#050000 45%,#100000 66%,#070000 84%,#000 100%)}
       .layout-stage{position:absolute;right:auto;bottom:0;left:50%;z-index:30;width:min(1536px,76vw,150vh);max-width:100vw;max-height:100vh;aspect-ratio:3/2;transform:translateX(-50%);pointer-events:none}
@@ -50,8 +49,6 @@
         .shadow-2xl{box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
         .shadow-xl{box-shadow:0 4px 16px rgba(0,0,0,.2)!important}
         [class*="bg-gradient-to-"]{background-attachment:initial!important}
-        /* Reserve space for hero H1 to prevent CLS from font swap */
-        h1{min-height:120px;contain:layout}
       }
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
