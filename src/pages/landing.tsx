@@ -1,13 +1,20 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { type CountryPricingConfig, COUNTRY_CONFIGS, ALL_COUNTRY_CODES, COUNTRY_ROUTES } from "@/lib/country-pricing";
-import { LazyMotion, domAnimation } from "framer-motion";
 import type { ConversationDemoHandle } from "@/components/conversation-demo";
 import type { VibeBuilderWidgetDemoHandle } from "@/components/vibe-builder-widget-demo";
 import PublicHeader from "@/components/layout/public-header";
 import HeroComponent from "@/components/Hero";
 import PublicFooter from "@/components/layout/public-footer";
 import { FAQ_ITEMS, USFAQ_ITEMS } from "@/components/landing/faqData";
-import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
+
+// framer-motion is NOT imported at the top level — it only loads after the hero renders
+const MotionProvider = lazy(() =>
+  import("framer-motion").then(({ LazyMotion, domAnimation }) => ({
+    default: function MotionProv({ children }: { children: React.ReactNode }) {
+      return <LazyMotion features={domAnimation}>{children}</LazyMotion>;
+    },
+  }))
+);
 
 const DemoSection = lazy(() => import("@/components/landing/DemoSection"));
 const FeaturesSection = lazy(() => import("@/components/landing/FeaturesSection"));
@@ -30,8 +37,49 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   const demoRef = useRef<ConversationDemoHandle>(null);
   const vibeBuilderRef = useRef<VibeBuilderWidgetDemoHandle>(null);
   const [customAgent, setCustomAgent] = useState<{ demoToken: string; agentName: string } | null>(null);
-  const [belowFoldMounted, setBelowFoldMounted] = useState(false);
-  const shouldReduceAnimations = useShouldReduceAnimations();
+  const [vibeBuilderMounted, setVibeBuilderMounted] = useState(false);
+  const pendingVibeUrlRef = useRef<string | null>(null);
+
+  // Sections + framer-motion only load AFTER the hero has painted (post-LCP)
+  const [sectionsReady, setSectionsReady] = useState(false);
+  useEffect(() => {
+    // Double-rAF: fires after browser has committed the first paint
+    const r1 = requestAnimationFrame(() => {
+      const r2 = requestAnimationFrame(() => {
+        if ("requestIdleCallback" in window) {
+          (window as any).requestIdleCallback(() => setSectionsReady(true), { timeout: 1500 });
+        } else {
+          setSectionsReady(true);
+        }
+      });
+      return () => cancelAnimationFrame(r2);
+    });
+    return () => cancelAnimationFrame(r1);
+  }, []);
+
+  // Defer VibeBuilderWidgetDemo until after LCP; mount immediately if user clicks first
+  useEffect(() => {
+    const t = setTimeout(() => setVibeBuilderMounted(true), 4000);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Poll until the ref is attached (lazy chunk may still be loading when effect fires)
+  useEffect(() => {
+    if (!vibeBuilderMounted || !pendingVibeUrlRef.current) return;
+    const url = pendingVibeUrlRef.current;
+    pendingVibeUrlRef.current = null;
+    let attempts = 0;
+    const poll = setInterval(() => {
+      attempts++;
+      if (vibeBuilderRef.current) {
+        clearInterval(poll);
+        vibeBuilderRef.current.open(url);
+      } else if (attempts > 60) {
+        clearInterval(poll);
+      }
+    }, 100);
+    return () => clearInterval(poll);
+  }, [vibeBuilderMounted]);
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
   const isUS = countryConfig?.country === "us";
@@ -43,7 +91,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       ? countryConfig!.pageTitle
       : "AI Receptionist for Businesses | Human-Like Voice AI | Callacy";
 
-    // Batch DOM operations to prevent forced reflows
     const updates = () => {
       const setMeta = (name: string, content: string, property = false) => {
         const attr = property ? "property" : "name";
@@ -77,7 +124,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       }
       canonical.href = canonicalUrl;
 
-      // Use document fragment to batch append operations
       if (isCountryPage) {
         const existingHreflangs = document.querySelectorAll('link[rel="alternate"][hreflang]');
         existingHreflangs.forEach((el) => el.remove());
@@ -109,10 +155,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         mainEntity: faqItems.map((item) => ({
           "@type": "Question",
           name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
         })),
       };
       const existingFaqScript = document.getElementById("faq-schema");
@@ -147,71 +190,69 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     };
   }, []);
 
-  useEffect(() => {
-    let id1: number;
-    let id2: number;
-    id1 = requestAnimationFrame(() => {
-      id2 = requestAnimationFrame(() => setBelowFoldMounted(true));
-    });
-    return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2); };
-  }, []);
-
   return (
-    <LazyMotion features={domAnimation}>
-      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-        <PublicHeader countryconfig={countryConfig} />
-        <div className="w-full">
-          <HeroComponent
-            onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
-            countryConfig={countryConfig}
-            eyebrow={isUS ? "Our AI receptionist is always Ready" : undefined}
-            headline={isUS ? "The AI Receptionist That Answers Every Call Like a Human" : undefined}
-            description={isUS ? "Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot." : undefined}
-          />
-        </div>
-
-      
-          <>
-            <Suspense fallback={null}>
-              <main id="main-content">
-                <DemoSection
-                  countryConfig={countryConfig}
-                  demoRef={demoRef}
-                  customAgent={customAgent}
-                  vibeBuilderRef={vibeBuilderRef}
-                />
-                <FeaturesSection isUS={isUS} />
-                <NLWorkflowSection isUS={isUS} />
-                <WorkflowsSection isUS={isUS} />
-                <HowItWorksSection isUS={isUS} />
-                <IndustriesSection isUS={isUS} />
-                <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
-                <TestimonialsSection isUS={isUS} />
-                <FAQSection
-                  isUS={isUS}
-                  activeFaqCategory={activeFaqCategory}
-                  setActiveFaqCategory={setActiveFaqCategory}
-                />
-                <CTASection isUS={isUS} email={email} setEmail={setEmail} />
-              </main>
-
-              <PublicFooter />
-            </Suspense>
-
-            <Suspense fallback={null}>
-              <VibeBuilderWidgetDemo
-                ref={vibeBuilderRef}
-                onCallAgent={(demoToken, agentName) => {
-                  setCustomAgent({ demoToken, agentName });
-                  setTimeout(() => {
-                    document.getElementById("demo-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }, 200);
-                }}
-              />
-            </Suspense>
-          </>
-        
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <PublicHeader countryconfig={countryConfig} />
+      <div className="w-full">
+        <HeroComponent
+          onBuildWebsite={(url) => {
+            if (vibeBuilderRef.current) {
+              vibeBuilderRef.current.open(url);
+            } else {
+              pendingVibeUrlRef.current = url;
+              setVibeBuilderMounted(true);
+            }
+          }}
+          countryConfig={countryConfig}
+          eyebrow={isUS ? "Our AI receptionist is always Ready" : undefined}
+          headline={isUS ? "The AI Receptionist That Answers Every Call Like a Human" : undefined}
+          description={isUS ? "Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot." : undefined}
+        />
       </div>
-    </LazyMotion>
+
+      {/* Sections + framer-motion load only AFTER the hero has painted */}
+      {sectionsReady && (
+        <Suspense fallback={null}>
+          <MotionProvider>
+            <main id="main-content">
+              <DemoSection
+                countryConfig={countryConfig}
+                demoRef={demoRef}
+                customAgent={customAgent}
+                vibeBuilderRef={vibeBuilderRef}
+              />
+              <FeaturesSection isUS={isUS} />
+              <NLWorkflowSection isUS={isUS} />
+              <WorkflowsSection isUS={isUS} />
+              <HowItWorksSection isUS={isUS} />
+              <IndustriesSection isUS={isUS} />
+              <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
+              <TestimonialsSection isUS={isUS} />
+              <FAQSection
+                isUS={isUS}
+                activeFaqCategory={activeFaqCategory}
+                setActiveFaqCategory={setActiveFaqCategory}
+              />
+              <CTASection isUS={isUS} email={email} setEmail={setEmail} />
+            </main>
+            <PublicFooter />
+          </MotionProvider>
+        </Suspense>
+      )}
+
+      {vibeBuilderMounted && (
+        <Suspense fallback={null}>
+          <VibeBuilderWidgetDemo
+            ref={vibeBuilderRef}
+            onCallAgent={(demoToken, agentName) => {
+              setCustomAgent({ demoToken, agentName });
+              setTimeout(() => {
+                document.getElementById("demo-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }, 200);
+            }}
+          />
+        </Suspense>
+      )}
+    </div>
   );
 }

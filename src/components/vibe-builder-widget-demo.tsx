@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, forwardRef, useImperativeHandle, KeyboardEvent } from "react";
+import { useState, useEffect, useRef, useCallback, forwardRef, useImperativeHandle, KeyboardEvent, lazy, Suspense } from "react";
 import { APP_BASE, APP_WS_BASE } from "@/lib/api";
 import {
   Mic, MicOff, PhoneOff, Loader2, CheckCircle, Globe, Bot,
@@ -7,9 +7,11 @@ import {
   Shield,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DemoSignupModal } from "./demo-signup-modal";
 
-const SignupModal = DemoSignupModal;
+// Lazy-loaded — only fetched when rate limit or demo-end modal is triggered
+const SignupModal = lazy(() =>
+  import("./demo-signup-modal").then((m) => ({ default: m.DemoSignupModal }))
+);
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
 
@@ -1228,11 +1230,13 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
       {buildAnim && <BuildAnimation2 state={buildAnim} />}
 
       {showSignupModal && (
-        <SignupModal
-          agentName={createdAgentName}
-          isRateLimit={signupModalIsRateLimit}
-          onClose={() => setShowSignupModal(false)}
-        />
+        <Suspense fallback={null}>
+          <SignupModal
+            agentName={createdAgentName}
+            isRateLimit={signupModalIsRateLimit}
+            onClose={() => setShowSignupModal(false)}
+          />
+        </Suspense>
       )}
 
       {isOpen && (
