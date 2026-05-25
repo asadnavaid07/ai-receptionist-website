@@ -83,92 +83,90 @@ export default function AICustomerSupportPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI CRM Platform with Voice AI | Never Miss a Call | Callacy",
-    description: "Never miss a call again. Callacy is the AI CRM platform that answers on the first ring, qualifies leads through natural conversation, and books appointments 24/7.",
+    title: "AI Customer Support for Businesses | Callacy",
+    description: "Stop losing customers to slow support. Callacy's AI customer support assistant answers on the first ring, qualifies callers, and books appointments 24 hours a day, at a fraction of the cost of a receptionist.",
     canonical: "https://callacy.com/solutions/ai-customer-support",
   });
 
   const painPoints = [
     {
       title: "Missed Inbound Calls",
-      description: "Each unanswered ring represents a warm prospect who will not wait around. A single missed call carries a measurable dollar cost that compounds over time.",
+      description: "Each unanswered call is a potential sale walking out the door. Customers expect an immediate response, and silence sends them elsewhere.",
       color: "bg-gradient-to-br from-rose-500 to-pink-600",
     },
     {
       title: "After-Hours Lost Leads",
-      description: "Customers research and make decisions outside office hours. When your phones go quiet at 5 PM, interested buyers call the next business and book there instead.",
+      description: "Your business may close at 5 PM, but customer interest does not. Leads generated outside office hours go cold before morning.",
       color: "bg-gradient-to-br from-violet-500 to-purple-600",
     },
     {
-      title: "Receptionist Burnout",
-      description: "High call volumes and repetitive queries wear down front-desk staff, leading to slower responses, inconsistent experiences, and costly turnover.",
+      title: "Receptionist Overload",
+      description: "High call volumes put unsustainable pressure on front-desk staff, leading to errors, delays, and early attrition.",
       color: "bg-gradient-to-br from-orange-500 to-amber-600",
     },
   ];
 
   const steps = [
-    { num: "01", title: "Inbound Call Received", desc: "The AI answers within the first ring, every single time: no hold music, no automated menus, no waiting. Every caller receives an immediate, natural response.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
-    { num: "02", title: "Intelligent Interaction", desc: "Conversational AI reads caller intent in real time, handles frequently asked questions, and qualifies each lead against your specific business criteria through natural dialogue.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
-    { num: "03", title: "Smart Action Taken", desc: "The agent books an appointment, routes the caller to the right team member, or logs a detailed callback request with full context attached.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
-    { num: "04", title: "Real-Time Sync", desc: "Call data, lead details, and confirmed appointments push instantly into your AI CRM platform. Every record updates the moment a call ends.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
+    { num: "01", title: "Inbound Call Received", desc: "The AI customer support software answers on the first ring: no hold music, no wait queues, no missed opportunities.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
+    { num: "02", title: "Intelligent Interaction", desc: "Conversational AI reads caller intent, handles common queries, and qualifies leads based on your defined criteria.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
+    { num: "03", title: "Smart Action Taken", desc: "The agent books an appointment, resolves the query, or routes the call to the right team member.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
+    { num: "04", title: "Real-Time Sync", desc: "Every call outcome, note, and data point pushes instantly to your CRM and team dashboard for full visibility.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
   ];
 
   const features = [
-    { title: "Human-Like Voice", description: "Ultra-low latency voices with natural cadence, pacing, and context-aware tone. Callers engage as they would with a well-trained receptionist, without friction or any telltale cues of an automated line.", icon: Mic2, gradient: "from-rose-500 to-pink-600" },
-    { title: "Appointment Booking", description: "Direct integration with Calendly, HubSpot, and custom scheduling tools. Confirmed appointments land on the right calendar the moment a caller agrees to a slot, with no manual steps.", icon: Calendar, gradient: "from-violet-500 to-purple-600" },
-    { title: "24/7 Availability", description: "Full call coverage every hour of every day. No overtime, no shift gaps, no coverage failures during public holidays or peak periods.", icon: Clock, gradient: "from-blue-500 to-indigo-600" },
-    { title: "Live Handoff", description: "When a conversation calls for a human touch, the AI transfers the caller seamlessly to your team with full context already attached, so the conversation continues naturally.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
-    { title: "Real-Time Analytics", description: "Call volumes, lead conversion rates, booking trends, and agent performance displayed in a single dashboard that refreshes automatically after each call. Know exactly what is working and where callers are dropping off.", icon: BarChart2, gradient: "from-orange-500 to-amber-600" },
-    { title: "Deep CRM Integrations", description: "Native connections to HubSpot, Salesforce, GoHighLevel, Zapier, Segment, and more. Call outcomes flow into your existing stack automatically, keeping every contact record clean.", icon: Database, gradient: "from-cyan-500 to-sky-600" },
+    { title: "Human-Like Voice", description: "Ultra-low-latency responses are virtually indistinguishable from those of a trained human receptionist.", icon: Mic2, gradient: "from-rose-500 to-pink-600" },
+    { title: "Appointment Booking", description: "Direct integration with Calendly, HubSpot, and custom scheduling tools to fill your calendar automatically.", icon: Calendar, gradient: "from-violet-500 to-purple-600" },
+    { title: "24/7 Availability", description: "Round-the-clock service with no overtime costs, shift handoffs, or coverage gaps on holidays.", icon: Clock, gradient: "from-blue-500 to-indigo-600" },
+    { title: "Live Handoff", description: "When a situation requires a human, the AI customer support agent seamlessly and immediately transfers the call.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
   ];
 
   const useCases = [
     {
-      title: "Restaurants",
-      description: "Callacy handles reservation requests, menu inquiries, and waitlist calls around the clock so your staff can focus on guests in the room.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "🍽️",
-      slug: "/industries/restaurants",
-    },
-    {
-      title: "Dental Practices",
-      description: "From new patient consultations to recall appointments and billing inquiries, Callacy keeps your schedule full without overloading your front desk.",
+      title: "HVAC Companies",
+      description: "Handle service requests, emergency dispatch, and seasonal maintenance scheduling around the clock without putting callers on hold.",
       gradient: "from-orange-500 to-amber-600",
-      icon: "🦷",
-      slug: "/industries/dental",
+      icon: "❄️",
+      slug: "/industries/hvac",
     },
     {
-      title: "Healthcare Providers",
-      description: "Callacy manages patient intake, appointment scheduling, and prescription refill routing with accuracy and sensitivity.",
+      title: "Roofing Contractors",
+      description: "Capture storm-damage leads the moment homeowners call, qualify job scope, and book inspections before competitors pick up.",
+      gradient: "from-blue-500 to-indigo-600",
+      icon: "🏠",
+      slug: "/industries/roofing",
+    },
+    {
+      title: "Insurance Agencies",
+      description: "Screen inbound policy inquiries, route claims calls to the right adjuster, and follow up with prospects after hours automatically.",
       gradient: "from-emerald-500 to-teal-600",
-      icon: "🩺",
-      slug: "/industries/healthcare",
+      icon: "🛡️",
+      slug: "/industries/insurance",
     },
   ];
 
   const comparisonRows = [
-    { feature: "Response Time", ai: "Instant (1st Ring)", human: "20 to 45 seconds avg" },
-    { feature: "Operational Cost", ai: "$0.50 per call", human: "$15 to $25 per hour" },
-    { feature: "Availability", ai: "24/7/365", human: "8/5 business hours" },
-    { feature: "Simultaneous Calls", ai: "1,000+ concurrent", human: "1 at a time" },
-    { feature: "Consistency", ai: "100% brand-aligned", human: "Varies by mood" },
-    { feature: "CRM Sync", ai: "Real-time automatic", human: "Manual entry" },
+    { feature: "Response Time", ai: "Instant (1st Ring)", human: "20 to 45 Seconds on Average" },
+    { feature: "Cost Per Call", ai: "$0.50", human: "$15 to $25 Per Hour" },
+    { feature: "Availability", ai: "24/7/365", human: "8/5 Business Hours" },
+    { feature: "Concurrent Calls", ai: "1,000+ Simultaneous", human: "One at a Time" },
+    { feature: "Brand Consistency", ai: "100% Aligned", human: "Varies by Mood" },
+    { feature: "CRM Sync", ai: "Real-Time, Automatic", human: "Manual Entry" },
   ];
 
   const faqs = [
-    { question: "What is an AI phone answering?", answer: "It is a voice-AI system that uses natural language processing to handle inbound calls the way a trained receptionist does, answering questions, qualifying callers, and taking action in real time, available around the clock with no wait time. When paired with an AI CRM platform, every call outcome is automatically recorded." },
-    { question: "Can the AI answer calls naturally?", answer: "Yes. Callacy uses low-latency voice models built for genuine conversational flow, with natural pacing and context-aware replies. The vast majority of callers complete their interaction without realizing they are speaking with an automated system." },
-    { question: "Can it transfer calls back to me?", answer: "Absolutely. You define the conditions for a live handoff. The AI passes the full call context to your team, so the conversation continues without the caller repeating anything." },
-    { question: "What CRMs does it integrate with?", answer: "Callacy connects natively with HubSpot, Salesforce, GoHighLevel, Zapier, Calendly, and Segment. Custom webhook integrations are also supported." },
-    { question: "How quickly can I get started?", answer: "Most businesses go live within one business day. There is no code to write and no setup fee. A short onboarding session covers your call flow and CRM connection." },
+    { question: "What is AI customer support?", answer: "It is a voice-based system that uses natural language processing to handle inbound calls the way a trained receptionist would, available 24 hours a day with zero wait time." },
+    { question: "Can the AI answer calls in a natural, conversational way?", answer: "Yes. The voice model is optimized for low-latency, fluid conversation so callers receive a smooth, natural experience on every interaction." },
+    { question: "Can it transfer calls back to my team?", answer: "Absolutely. You define the escalation rules, and the AI customer support agent hands off to a live team member instantly when the situation calls for it." },
+    { question: "Which CRMs does it integrate with?", answer: "Out of the box, it connects with HubSpot, Salesforce, GoHighLevel, Zapier, Calendly, and Segment. Custom integrations are also available." },
+    { question: "How quickly can I get started?", answer: "Most businesses go live within minutes. No setup fee and no technical installation required to get your first calls handled." },
   ];
 
   const integrations = ["HubSpot", "Salesforce", "Zapier", "GoHighLevel", "Calendly", "Segment"];
 
   return (
     <>
-      <title>AI CRM Platform with Voice AI | Never Miss a Call | Callacy</title>
-      <meta name="description" content="Never miss a call again. Callacy is the AI CRM platform that answers on the first ring, qualifies leads through natural conversation, and books appointments 24/7." />
+      <title>AI Customer Support for Businesses | Callacy</title>
+      <meta name="description" content="Stop losing customers to slow support. Callacy's AI customer support assistant answers on the first ring, qualifies callers, and books appointments 24 hours a day, at a fraction of the cost of a receptionist." />
       <link rel="canonical" href="https://callacy.com/solutions/ai-customer-support" />
 
       <div className="min-h-screen bg-background text-foreground">
@@ -188,7 +186,7 @@ export default function AICustomerSupportPage() {
               <ChevronRight size={12} />
               <li><a href="/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
               <ChevronRight size={12} />
-              <li className="text-foreground">AI CRM Platform</li>
+              <li className="text-foreground">AI Customer Support</li>
             </ol>
           </nav>
 
@@ -198,13 +196,13 @@ export default function AICustomerSupportPage() {
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl w-full">
                 <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/20 bg-rose-500/5 px-3 py-1 text-xs font-semibold text-rose-600 mb-6 uppercase tracking-wider">
                   <Phone size={14} />
-                  AI CRM Platform
+                  AI Voice Solution
                 </div>
                 <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
-                  Never Miss a Call on Your AI CRM Platform
+                  Stop Losing Customers to Slow Support
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                  Every unanswered call is a lead you will never get back. Callacy is the AI CRM platform built to make sure that never happens. Our voice AI picks up on the first ring, qualifies each caller through natural conversation, and books appointments straight into your calendar, around the clock at a fraction of the cost of a traditional front-desk operation.
+                  Stop losing business to voicemail. Our AI customer support assistant answers on the first ring, qualifies callers, and books appointments 24 hours a day, at a fraction of the cost of a receptionist.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 mb-10 justify-center">
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-gradient-to-r from-rose-600 to-primary px-8 py-4 text-sm font-bold text-white shadow-lg shadow-rose-500/25 transition-all hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2">
@@ -229,9 +227,9 @@ export default function AICustomerSupportPage() {
                   The Problem
                 </span>
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
-                  The Cost of Missed Calls
+                  What Missed Calls Are Costing You
                 </h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto">Traditional phone operations are no longer keeping up with what customers expect today. Every coverage gap quietly drains revenue.</p>
+                <p className="text-muted-foreground max-w-2xl mx-auto">Conventional phone operations were built for a different era. Today, they quietly drain revenue, exhaust staff, and send customers straight to a competitor who answers faster.</p>
               </div>
               <div className="grid md:grid-cols-3 gap-8">
                 {painPoints.map((p, i) => (
@@ -249,9 +247,9 @@ export default function AICustomerSupportPage() {
                   How It Works
                 </span>
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
-                  A New Standard for Call Handling
+                  A Smarter Standard for Call Handling
                 </h2>
-                <p className="text-muted-foreground">Deploying an AI voice agent that understands your business rules takes minutes, not weeks.</p>
+                <p className="text-muted-foreground">Deploy an AI customer support agent that understands your business rules and starts handling calls in minutes, with zero technical overhead.</p>
               </div>
               <div className="grid gap-8 lg:grid-cols-4">
                 {steps.map((s, i) => (
@@ -282,11 +280,11 @@ export default function AICustomerSupportPage() {
                   Features
                 </span>
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
-                  Enterprise-Grade Capability
+                  Enterprise-Grade Capability, Out of the Box
                 </h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto">Everything your operation needs to handle inbound calls with precision and reliability.</p>
+                <p className="text-muted-foreground max-w-2xl mx-auto">Everything your team needs to automate inbound call operations with consistency and zero downtime.</p>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {features.map((f, i) => (
                   <FeatureCard key={i} title={f.title} description={f.description} icon={f.icon} gradient={f.gradient} delay={i * 0.1} />
                 ))}
@@ -299,12 +297,12 @@ export default function AICustomerSupportPage() {
             <div className="mx-auto max-w-7xl">
               <div className="text-center mb-20">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-sm font-medium mb-4">
-                  Use Cases
+                  Industries
                 </span>
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
-                  Tailored for Your Industry
+                  Built for Your Industry
                 </h2>
-                <p className="text-muted-foreground">The same AI-powered CRM platform adapts to the specific call flows of your industry.</p>
+                <p className="text-muted-foreground">Our AI customer support platform adapts to the specific workflows, terminology, and compliance requirements of your sector.</p>
               </div>
               <div className="grid md:grid-cols-3 gap-8">
                 {useCases.map((uc, i) => (
@@ -340,9 +338,9 @@ export default function AICustomerSupportPage() {
                   Comparison
                 </span>
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
-                  AI Answering vs. Human Receptionists
+                  Callacy AI vs. Human Receptionists
                 </h2>
-                <p className="text-muted-foreground">A direct look at why businesses are switching to an AI CRM platform.</p>
+                <p className="text-muted-foreground">A side-by-side look at why businesses are switching to AI-powered call handling.</p>
               </div>
               <div className="overflow-hidden rounded-3xl border border-border/60 bg-white dark:bg-slate-800 shadow-sm">
                 <div className="overflow-x-auto">
@@ -350,7 +348,7 @@ export default function AICustomerSupportPage() {
                     <thead>
                       <tr className="border-b border-border/50 bg-slate-50 dark:bg-slate-900/50">
                         <th className="p-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Feature</th>
-                        <th className="p-6 text-sm font-semibold uppercase tracking-wider text-primary">Callacy AI Answering</th>
+                        <th className="p-6 text-sm font-semibold uppercase tracking-wider text-primary">Callacy AI</th>
                         <th className="p-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Human Receptionist</th>
                       </tr>
                     </thead>
@@ -400,7 +398,7 @@ export default function AICustomerSupportPage() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {[
                   { stat: "99.9%", label: "Call Answer Rate", color: "text-rose-500", bg: "bg-rose-500/10" },
-                  { stat: "<1s", label: "Avg Response Time", color: "text-violet-500", bg: "bg-violet-500/10" },
+                  { stat: "< 1s", label: "Average Response Time", color: "text-violet-500", bg: "bg-violet-500/10" },
                   { stat: "42%", label: "More Leads Captured", color: "text-blue-500", bg: "bg-blue-500/10" },
                   { stat: "78%", label: "Cost Reduction vs. Staff", color: "text-emerald-500", bg: "bg-emerald-500/10" },
                 ].map((s, i) => (
@@ -484,7 +482,6 @@ export default function AICustomerSupportPage() {
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-white px-10 py-5 text-sm font-bold text-primary shadow-2xl transition-all hover:scale-105 active:scale-95">
                     Start Free Trial
                   </a>
-
                 </div>
               </div>
             </div>
