@@ -107,7 +107,7 @@ const BestAIAgentForCustomerService = lazy(() => import("@/pages/blog/best-ai-ag
 const TopAIVoiceSolutionsAustralia = lazy(() => import("@/pages/blog/top-ai-voice-solutions-for-customer-service-australia"));
 const BestAIReceptionistForRealEstateAgents = lazy(() => import("@/pages/blog/best-ai-receptionist-for-real-estate-agents"));
 const BestAISolutionsForHospitality = lazy(() => import("@/pages/blog/best-ai-solutions-for-hospitality"));
-
+const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -228,6 +228,7 @@ export default function App() {
           <Route path="/au/industries/healthcare">{() => <HealthcareIndustryPage />}</Route>
           <Route path="/au/industries/financial-services">{() => <Financial />}</Route>
           <Route path="/au/industries/legal">{() => <Legal />}</Route>
+          <Route path="/au/industries/e-commerce">{() => <Auecommerce />}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
           <Route path="/industries/plumbing">{() => <UsPlumbing />}</Route>
