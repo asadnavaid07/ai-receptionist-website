@@ -107,8 +107,10 @@ const BestAIAgentForCustomerService = lazy(() => import("@/pages/blog/best-ai-ag
 const TopAIVoiceSolutionsAustralia = lazy(() => import("@/pages/blog/top-ai-voice-solutions-for-customer-service-australia"));
 const BestAIReceptionistForRealEstateAgents = lazy(() => import("@/pages/blog/best-ai-receptionist-for-real-estate-agents"));
 const BestAISolutionsForHospitality = lazy(() => import("@/pages/blog/best-ai-solutions-for-hospitality"));
+const AIReceptionistForRestaurantsAustralia = lazy(() => import("@/pages/blog/ai-receptionist-for-restaurants-australia"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
+const Tradies =lazy(() => import("@/pages/industries/Tradies"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -231,6 +233,7 @@ export default function App() {
           <Route path="/au/industries/legal">{() => <Legal />}</Route>
           <Route path="/au/industries/e-commerce">{() => <Auecommerce />}</Route>
             <Route path="/au/industries/hospital-travel">{() => <Auhospital />}</Route>
+            <Route path="/au/industries/tradies">{() => <Tradies />}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
           <Route path="/industries/plumbing">{() => <UsPlumbing />}</Route>
@@ -297,6 +300,7 @@ export default function App() {
           <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia">{() => <TopAIVoiceSolutionsAustralia />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>
+          <Route path="/au/blog/ai-receptionist-for-restaurants-australia">{() => <AIReceptionistForRestaurantsAustralia />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>

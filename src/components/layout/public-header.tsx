@@ -57,7 +57,7 @@ const globalIndustries: NavItem[] = [
   { name: "Education", href: "/au/industry/education", icon: GraduationCap },
   { name: "E-commerce & Retail", href: "/au/industries/e-commerce", icon: ShoppingCart },
   { name: "Hospitality & Travel", href: "/au/industries/hospital-travel", icon: Plane },
-  { name: "Tradies", href: "/au/industry/tradies", icon: Wrench },
+  { name: "Tradies", href: "/au/industries/tradies", icon: Wrench },
   { name: "Automotive", href: "/au/industry/automotive", icon: Car },
   { name: "Recruitment & HR", href: "/au/industry/recruitment-hr", icon: Users },
   { name: "Government", href: "/au/industry/government-services", icon: Globe },
