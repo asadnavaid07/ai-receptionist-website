@@ -111,10 +111,12 @@ const AIReceptionistForRestaurantsAustralia = lazy(() => import("@/pages/blog/ai
 const BestAIReceptionistToolsStartupsSanFrancisco = lazy(() => import("@/pages/blog/best-ai-receptionist-tools-startups-in-san-francisco"));
 const HowDoesAnAIReceptionistWork = lazy(() => import("@/pages/blog/how-does-an-ai-receptionist-work"));
 const BestAIReceptionistInAustralia = lazy(() => import("@/pages/blog/best-ai-receptionist-in-australia"));
+const BestAIAnsweringServiceLawFirmsAustralia = lazy(() => import("@/pages/blog/best-ai-answering-service-law-firms-australia"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
 const AuAutomative=lazy(() => import("@/pages/industries/automotive"));
+const Auhr=lazy(() => import("@/pages/industries/recruitment-hr"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -240,6 +242,7 @@ export default function App() {
           <Route path="/au/industries/tradies">{() => <Tradies />}</Route>
           <Route path="/au/industries/automative">{() => <AuAutomative/>}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
+          <Route path="/industries/recruitment-hr">{() => <Auhr />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
           <Route path="/industries/plumbing">{() => <UsPlumbing />}</Route>
           <Route path="/industries/real-estate">{() => <UsRealestate />}</Route>
@@ -309,6 +312,7 @@ export default function App() {
           <Route path="/blog/best-ai-receptionist-tools-startups-in-san-francisco">{() => <BestAIReceptionistToolsStartupsSanFrancisco />}</Route>
           <Route path="/au/blog/how-does-an-ai-receptionist-work">{() => <HowDoesAnAIReceptionistWork />}</Route>
           <Route path="/au/blog/best-ai-receptionist-in-australia">{() => <BestAIReceptionistInAustralia />}</Route>
+          <Route path="/au/blog/best-ai-answering-service-law-firms-australia">{() => <BestAIAnsweringServiceLawFirmsAustralia />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>

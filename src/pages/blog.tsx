@@ -361,6 +361,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "22 min"
   },
+  {
+    slug: "/au/blog/best-ai-answering-service-law-firms-australia",
+    title: "Best AI Answering Service for Law Firms in Australia",
+    excerpt: "Discover the best AI answering service for law firms in Australia. Compare top platforms, real costs, and how to choose the right fit for your legal practice.",
+    icon: Phone,
+    color: "from-indigo-500 to-purple-500",
+    category: "Guide",
+    readTime: "22 min"
+  },
 
 ];
 
