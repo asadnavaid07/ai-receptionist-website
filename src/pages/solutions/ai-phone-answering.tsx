@@ -86,51 +86,51 @@ export default function AIPhoneAnsweringPage() {
  const { slug } = useParams();
   useSEO({
     title: `AI Phone Answering — Never Miss a ${slug} | Callacy AI`,
-    description: "Turn your phones into clinical-grade efficiency machines. Our AI answers every call instantly, qualifies leads, and schedules appointments—24/7.",
+    description: "Transform your inbound calls into a 24/7 revenue engine. Our AI answers instantly, qualifies every lead, and books appointments without the overhead of a full-time receptionist.",
     canonical: `https://callacy.com/solutions/${slug}`,
   });
 
   const painPoints = [
-    { title: "Missed Inbound Calls", description: "Every missed call is a lost revenue opportunity. Don't let your customers go to competitors.", color: "bg-gradient-to-br from-rose-500 to-pink-600" },
-    { title: "After-Hours Lost Leads", description: "Business stops at 5 PM, but your customers don't. Capture leads while you sleep.", color: "bg-gradient-to-br from-violet-500 to-purple-600" },
-    { title: "Receptionist Burnout", description: "Eliminate the stress of high call volumes on your front-desk staff with automated relief.", color: "bg-gradient-to-br from-orange-500 to-amber-600" },
+    { title: "Missed Inbound Calls", description: "Each unanswered call is a potential customer handed directly to a competitor. Reliable AI phone answering for small business solves this gap.", color: "bg-gradient-to-br from-rose-500 to-pink-600" },
+    { title: "After-Hours Lost Leads", description: "Your customers do not stop calling at 5 PM. Without an always-on AI answering service, those after-hours enquiries simply disappear.", color: "bg-gradient-to-br from-violet-500 to-purple-600" },
+    { title: "Receptionist Burnout", description: "High call volumes wear down front-desk teams. Automating routine call handling reduces pressure and lets staff focus on higher-value work.", color: "bg-gradient-to-br from-orange-500 to-amber-600" },
   ];
 
   const steps = [
-    { num: "01", title: "Inbound Call Received", desc: "The AI answers within the first ring, ensuring no caller ever waits.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
-    { num: "02", title: "Intelligent Interaction", desc: "Conversational AI understands intent, answers FAQs, and qualifies the caller.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
-    { num: "03", title: "Smart Action", desc: "The agent schedules appointments or routes the call to the right department.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
-    { num: "04", title: "Real-time Sync", desc: "Call data and outcomes are instantly pushed to your CRM and team dashboard.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
+    { num: "01", title: "Inbound Call Received", desc: "The AI answers on the first ring. No hold music, no wait time. Every caller gets an immediate response.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
+    { num: "02", title: "Intelligent Interaction", desc: "Conversational AI captures caller intent, answers common questions, and qualifies the lead based on your criteria.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
+    { num: "03", title: "Smart Action Taken", desc: "The agent books an appointment, routes the call to the right team member, or logs the enquiry for follow-up.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
+    { num: "04", title: "Real-time CRM Sync", desc: "Call outcomes and lead data push instantly to your CRM and team dashboard. Zero manual data entry required.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
   ];
 
   const features = [
-    { title: "Human-like Voice", description: "Ultra-low latency voices that sound indistinguishable from humans.", icon: Mic2, gradient: "from-rose-500 to-pink-600" },
-    { title: "Appointment Booking", description: "Direct integration with Calendly, HubSpot, and custom scheduling tools.", icon: Calendar, gradient: "from-violet-500 to-purple-600" },
-    { title: "24/7 Availability", description: "Round-the-clock service without overtime costs or shift changes.", icon: Clock, gradient: "from-blue-500 to-indigo-600" },
-    { title: "Live Handoff", description: "Seamlessly transfer urgent calls to your human team when needed.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
+    { title: "Human-like Voice", description: "Ultra-low latency voices virtually indistinguishable from a trained receptionist, keeping callers at ease throughout the interaction.", icon: Mic2, gradient: "from-rose-500 to-pink-600" },
+    { title: "Appointment Booking", description: "Direct integration with Calendly, HubSpot, and custom scheduling tools. No double-booking and no manual follow-up required.", icon: Calendar, gradient: "from-violet-500 to-purple-600" },
+    { title: "Round-the-Clock Coverage", description: "Full availability every hour of every day, with no overtime costs, shift handovers, or staffing gaps to manage.", icon: Clock, gradient: "from-blue-500 to-indigo-600" },
+    { title: "Live Call Handoff", description: "When a caller needs a human touch, the AI transfers seamlessly to the right team member without losing conversation context.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
   ];
 
   const useCases = [
-    { title: "Medical Practices", description: "Automating patient intake and appointment screening after hours with full HIPAA awareness.", gradient: "from-rose-500 to-pink-600", icon: "🏥" },
-    { title: "Service Businesses", description: "Emergency plumbing or HVAC services needing instant triage and dispatch at any hour.", gradient: "from-blue-500 to-indigo-600", icon: "🔧" },
-    { title: "Retail & Dining", description: "Handling reservation requests, menu queries, and basic information around the clock.", gradient: "from-emerald-500 to-teal-600", icon: "🍽️" },
+    { title: "Real Estate",slug:'/au/industries/real-estate', description: "Capture every property enquiry the moment it comes in. The AI qualifies buyers and renters, books inspection times, and routes hot leads to the right agent around the clock, with no opportunity slipping through after hours.", gradient: "from-rose-500 to-pink-600", icon: "🏠" },
+    { title: "Tradies",slug:'/au/industries/tradies', description: "Whether it is plumbing, electrical, or roofing, tradespeople cannot always pick up on site. An AI answering service handles inbound job requests, captures caller details, and schedules callbacks so no work order gets missed.", gradient: "from-blue-500 to-indigo-600", icon: "🔧" },
+    { title: "Automotive",slug:'/au/industries/automotive', description: "From dealerships to service workshops, the AI manages booking requests, service reminders, and parts enquiries around the clock, keeping your bays full and customers informed without tying up your service desk.", gradient: "from-emerald-500 to-teal-600", icon: "🚗" },
   ];
 
   const comparisonRows = [
-    { feature: "Response Time", ai: "Instant (1st Ring)", human: "Variable (20–45s avg)" },
+    { feature: "Response Time", ai: "Instant (1st Ring)", human: "20–45 seconds average" },
     { feature: "Operational Cost", ai: "$0.50 per call", human: "$15–$25 per hour" },
-    { feature: "Availability", ai: "24/7/365", human: "8/5 Business Hours" },
-    { feature: "Simultaneous Calls", ai: "1,000+ Concurrent", human: "1 Call at a time" },
-    { feature: "Consistency", ai: "100% Brand-Aligned", human: "Varies by Mood" },
-    { feature: "CRM Sync", ai: "Real-time Automatic", human: "Manual Entry" },
+    { feature: "Availability", ai: "24/7/365", human: "Standard business hours only" },
+    { feature: "Simultaneous Calls", ai: "1,000+ Concurrent", human: "One call at a time" },
+    { feature: "Brand Consistency", ai: "100% Aligned Every Call", human: "Varies by mood and training" },
+    { feature: "CRM Sync", ai: "Real-time and Automatic", human: "Manual entry, prone to delays" },
   ];
 
   const faqs = [
-    { question: "What is AI phone answering?", answer: "It is a sophisticated voice-AI system that uses natural language processing to answer, interact with, and process inbound phone calls just like a human receptionist would — 24/7, with zero wait time." },
-    { question: "Can AI answer calls naturally?", answer: "Yes, Callacy uses advanced low-latency models that ensure the conversation flows naturally with realistic pauses, tone, and contextual awareness — callers often cannot tell they're speaking to AI." },
-    { question: "Can it transfer calls back to me?", answer: "Absolutely. You can define specific triggers for when the AI should hand off a live caller to your human staff, complete with a full context brief so they're never left scrambling." },
-    { question: "What CRMs does it integrate with?", answer: "We natively integrate with HubSpot, Salesforce, GoHighLevel, Calendly, and Zapier, with custom API connections available for any other platform." },
-    { question: "How quickly can I get started?", answer: "Most businesses have their first AI agent live and taking calls within 15 minutes using our Prompt-to-Agent builder — no technical knowledge required." },
+    { question: "What is an AI phone answering service?", answer: "An AI phone answering service is a voice automation system powered by natural language processing. It handles inbound calls the way a trained human receptionist would, answering questions, qualifying callers, and taking action around the clock and without wait times. Businesses evaluating AI phone answering service cost typically find it delivers substantial savings over comparable human staffing." },
+    { question: "How much does an AI phone answering service cost?", answer: "Callacy charges on a per-call basis at a fraction of what traditional receptionist staffing costs. There is no setup fee to get started, and pricing scales with your call volume, meaning small businesses with lower call traffic pay proportionally less. Contact us for a tailored quote based on your average monthly call volume." },
+    { question: "Is this the right fit for a small business?", answer: "Absolutely. An AI phone answering service for small business is one of the highest-impact automation investments available today. You get 24/7 coverage, consistent caller experiences, and lead capture after hours without hiring additional staff or paying shift premiums." },
+    { question: "Can the AI transfer calls back to me?", answer: "Yes. The live handoff feature lets the AI escalate to a human team member whenever a caller needs fall outside automated handling. The transfer is seamless and the agent retains full context from the conversation so your team never has to ask the caller to repeat themselves." },
+    { question: "How quickly can I get started?", answer: "Most businesses are fully operational within a single session. You configure your business rules, connect your CRM, and the AI is ready to handle calls. No technical background is required and our onboarding team is available to assist." },
   ];
 
   const integrations = ["HubSpot", "Salesforce", "Zapier", "GoHighLevel", "Calendly", "Segment"];
@@ -138,7 +138,7 @@ export default function AIPhoneAnsweringPage() {
   return (
     <>
       <title>AI Phone Answering — Never Miss a Business Call | Callacy AI</title>
-      <meta name="description" content="Turn your phones into clinical-grade efficiency machines. Our AI answers every call instantly, qualifies leads, and schedules appointments—24/7." />
+      <meta name="description" content="Transform your inbound calls into a 24/7 revenue engine. Our AI answers instantly, qualifies every lead, and books appointments without the overhead of a full-time receptionist." />
       <link rel="canonical" href="https://callacy.com/solutions/ai-phone-answering" />
 
       <div className="min-h-screen bg-background text-foreground">
@@ -172,11 +172,11 @@ export default function AIPhoneAnsweringPage() {
                   AI Voice Solution
                 </div>
                 <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
-                  Never Miss a{" "}
-                  {slug?.replace(/-/g, " ")}
+                  Never Miss an{" "}
+                  {slug?.replace(/-/g, " ")} Opportunity
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                  Turn your phones into clinical-grade efficiency machines. Our AI answers every call instantly, qualifies leads, and schedules appointments — 24/7, at a fraction of the cost.
+                  Transform your inbound calls into a 24/7 revenue engine. Our AI answers instantly, qualifies every lead, and books appointments without the overhead of a full-time receptionist.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 mb-10 justify-center">
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-gradient-to-r from-rose-600 to-primary px-8 py-4 text-sm font-bold text-white shadow-lg shadow-rose-500/25 transition-all hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2">
@@ -204,12 +204,12 @@ export default function AIPhoneAnsweringPage() {
                   The Problem
                 </span>
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
-                  The{" "}
+                  Every Missed Call Is a{" "}
                   <span className="bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">
-                    Cost of Missed Calls
+                    Missed Revenue Opportunity
                   </span>
                 </h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto">Traditional phone operations are failing modern customer expectations — and costing you revenue every single day.</p>
+                <p className="text-muted-foreground max-w-2xl mx-auto">Traditional phone setups are failing modern customer expectations and quietly draining your bottom line every single day.</p>
               </div>
               <div className="grid md:grid-cols-3 gap-8">
                 {painPoints.map((p, i) => (
@@ -232,7 +232,7 @@ export default function AIPhoneAnsweringPage() {
                     Call Handling
                   </span>
                 </h2>
-                <p className="text-muted-foreground">Deploying AI that understands your business rules in minutes.</p>
+                <p className="text-muted-foreground">Deploy AI that understands your business rules and caller intent, fully operational in minutes.</p>
               </div>
               <div className="grid gap-8 lg:grid-cols-4">
                 {steps.map((s, i) => (
@@ -265,10 +265,10 @@ export default function AIPhoneAnsweringPage() {
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
                   Enterprise-Grade{" "}
                   <span className="bg-gradient-to-r from-violet-500 to-purple-600 bg-clip-text text-transparent">
-                    Capability
+                    Call Automation
                   </span>
                 </h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto">Everything you need to automate your inbound call operations with precision and reliability.</p>
+                <p className="text-muted-foreground max-w-2xl mx-auto">Everything you need to run a reliable, scalable AI phone answering service built for businesses of any size.</p>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {features.map((f, i) => (
@@ -291,10 +291,11 @@ export default function AIPhoneAnsweringPage() {
                     Your Industry
                   </span>
                 </h2>
-                <p className="text-muted-foreground">Custom-fit AI phone answering for specialized business needs.</p>
+                <p className="text-muted-foreground">Custom-fit AI phone answering for the sectors where every call counts and missed enquiries cost real money.</p>
               </div>
               <div className="grid md:grid-cols-3 gap-8">
                 {useCases.map((uc, i) => (
+                  <Link href={uc.slug} key={i} >
                   <motion.div
                     key={i}
                     initial={{ opacity: 0, y: 20 }}
@@ -312,7 +313,7 @@ export default function AIPhoneAnsweringPage() {
                       <span>Learn more</span>
                       <ArrowRight size={14} />
                     </div>
-                  </motion.div>
+                  </motion.div></Link>
                 ))}
               </div>
             </div>
@@ -331,7 +332,7 @@ export default function AIPhoneAnsweringPage() {
                     Human Receptionists
                   </span>
                 </h2>
-                <p className="text-muted-foreground">See exactly why businesses are switching to AI-powered phone answering.</p>
+                <p className="text-muted-foreground">See the operational difference between an always-on AI phone answering service and a traditional staffing model.</p>
               </div>
               <div className="overflow-hidden rounded-3xl border border-border/60 bg-white dark:bg-slate-800 shadow-sm">
                 <div className="overflow-x-auto">
@@ -366,7 +367,7 @@ export default function AIPhoneAnsweringPage() {
           {/* ─── INTEGRATIONS ─── */}
           <section className="py-20 px-4 sm:px-6 lg:px-8 border-y border-border/50">
             <div className="mx-auto max-w-7xl text-center">
-              <p className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em] mb-10">Connects with your existing stack</p>
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em] mb-10">Plug directly into the tools your team already uses</p>
               <div className="flex flex-wrap justify-center gap-10 md:gap-16 opacity-50 hover:opacity-80 transition-opacity">
                 {integrations.map((brand) => (
                   <div key={brand} className="text-xl font-black text-foreground italic">{brand}</div>
@@ -388,6 +389,7 @@ export default function AIPhoneAnsweringPage() {
                     Business Impact
                   </span>
                 </h2>
+                <p className="text-muted-foreground">Real numbers from businesses that made the switch to automated AI phone answering.</p>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {[
@@ -473,7 +475,7 @@ export default function AIPhoneAnsweringPage() {
                   Start Automating Inbound Calls Today
                 </h2>
                 <p className="mb-10 text-lg text-white/80 leading-relaxed">
-                  Join over 1,500 businesses using Callacy to answer every call, capture every lead, and book more appointments — on autopilot.
+                  Join over 1,500 businesses using Callacy to answer every call, capture every lead, and book more appointments on autopilot.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-white px-10 py-5 text-sm font-bold text-primary shadow-2xl transition-all hover:scale-105 active:scale-95">
@@ -490,55 +492,6 @@ export default function AIPhoneAnsweringPage() {
           </section>
         </main>
 
-        {/* ─── FOOTER ─── */}
-        {/* <footer className="py-16 border-t border-border/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-4 gap-8 mb-12">
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <img src="/logo.webp" alt="Callacy AI" className="w-9 h-9 rounded-xl object-cover" />
-                  <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Callacy AI</span>
-                </div>
-                <p className="text-sm text-muted-foreground mb-4">AI-powered voice agents that transform your business communications.</p>
-                <div className="flex gap-4">
-                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors"><FaTwitter className="w-5 h-5" /></a>
-                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors"><FaLinkedin className="w-5 h-5" /></a>
-                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors"><FaGithub className="w-5 h-5" /></a>
-                </div>
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground mb-4">Solutions</h4>
-                <ul className="space-y-2">
-                  <li><a href="/solutions/ai-phone-answering" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI Phone Answering</a></li>
-                  <li><a href="/solutions/ai-outbound-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI Outbound Calling</a></li>
-                  <li><a href="/solutions/ai-lead-qualification" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI Lead Qualification</a></li>
-                  <li><a href="/solutions/ai-call-center" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI Call Center</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground mb-4">Company</h4>
-                <ul className="space-y-2">
-                  <li><Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">About</Link></li>
-                  <li><Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</Link></li>
-                  <li><Link href="/careers" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Careers</Link></li>
-                  <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground mb-4">Legal</h4>
-                <ul className="space-y-2">
-                  <li><Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</Link></li>
-                  <li><Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Terms of Service</Link></li>
-                  <li><Link href="/security" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Security</Link></li>
-                  <li><Link href="/gdpr" className="text-sm text-muted-foreground hover:text-foreground transition-colors">GDPR</Link></li>
-                </ul>
-              </div>
-            </div>
-            <div className="border-t border-border/50 pt-8 text-center">
-              <p className="text-sm text-muted-foreground">© 2026 Callacy AI. All rights reserved.</p>
-            </div>
-          </div>
-        </footer> */}
         <PublicFooter/>
       </div>
     </>
