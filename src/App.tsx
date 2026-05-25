@@ -112,6 +112,7 @@ const BestAIReceptionistToolsStartupsSanFrancisco = lazy(() => import("@/pages/b
 const HowDoesAnAIReceptionistWork = lazy(() => import("@/pages/blog/how-does-an-ai-receptionist-work"));
 const BestAIReceptionistInAustralia = lazy(() => import("@/pages/blog/best-ai-receptionist-in-australia"));
 const BestAIAnsweringServiceLawFirmsAustralia = lazy(() => import("@/pages/blog/best-ai-answering-service-law-firms-australia"));
+const TwoAMMissedCallsNoAnswer = lazy(() => import("@/pages/blog/2am-missed-calls-no-answer"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
@@ -313,6 +314,7 @@ export default function App() {
           <Route path="/au/blog/how-does-an-ai-receptionist-work">{() => <HowDoesAnAIReceptionistWork />}</Route>
           <Route path="/au/blog/best-ai-receptionist-in-australia">{() => <BestAIReceptionistInAustralia />}</Route>
           <Route path="/au/blog/best-ai-answering-service-law-firms-australia">{() => <BestAIAnsweringServiceLawFirmsAustralia />}</Route>
+          <Route path="/blog/2am-missed-calls-no-answer">{() => <TwoAMMissedCallsNoAnswer />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>

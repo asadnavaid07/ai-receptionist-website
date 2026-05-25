@@ -157,6 +157,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "20 min",
   },
+  {
+    slug: "/blog/2am-missed-calls-no-answer",
+    title: "2 AM Missed Calls: What Happens When No One Answers?",
+    excerpt: "Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue.",
+    icon: Phone,
+    color: "from-sky-500 to-blue-500",
+    category: "Guide",
+    readTime: "25 min",
+  },
 ];
 
 const categories = [

@@ -430,7 +430,7 @@ export default function BestAIReceptionistInAustralia() {
               </article>
 
               {/* Table of Contents */}
-              <TableOfContents headings={headings} />
+              <TableOfContents  />
 
             </div>
           </div>
