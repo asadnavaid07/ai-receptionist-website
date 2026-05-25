@@ -7,7 +7,7 @@ import HeroComponent from "@/components/Hero";
 import PublicFooter from "@/components/layout/public-footer";
 import { FAQ_ITEMS, USFAQ_ITEMS } from "@/components/landing/faqData";
 
-// framer-motion is NOT imported at the top level — it only loads after the hero renders
+// framer-motion is NOT imported at the top level — chunk loads asynchronously
 const MotionProvider = lazy(() =>
   import("framer-motion").then(({ LazyMotion, domAnimation }) => ({
     default: function MotionProv({ children }: { children: React.ReactNode }) {
@@ -40,21 +40,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   const [vibeBuilderMounted, setVibeBuilderMounted] = useState(false);
   const pendingVibeUrlRef = useRef<string | null>(null);
 
-  // Sections + framer-motion only load AFTER the hero has painted (post-LCP)
-  const [sectionsReady, setSectionsReady] = useState(false);
+  // Kick off framer-motion chunk download immediately so MotionProvider resolves as soon as possible
   useEffect(() => {
-    // Double-rAF: fires after browser has committed the first paint
-    const r1 = requestAnimationFrame(() => {
-      const r2 = requestAnimationFrame(() => {
-        if ("requestIdleCallback" in window) {
-          (window as any).requestIdleCallback(() => setSectionsReady(true), { timeout: 1500 });
-        } else {
-          setSectionsReady(true);
-        }
-      });
-      return () => cancelAnimationFrame(r2);
-    });
-    return () => cancelAnimationFrame(r1);
+    import("framer-motion");
   }, []);
 
   // Defer VibeBuilderWidgetDemo until after LCP; mount immediately if user clicks first
@@ -210,35 +198,33 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         />
       </div>
 
-      {/* Sections + framer-motion load only AFTER the hero has painted */}
-      {sectionsReady && (
-        <Suspense fallback={null}>
-          <MotionProvider>
-            <main id="main-content">
-              <DemoSection
-                countryConfig={countryConfig}
-                demoRef={demoRef}
-                customAgent={customAgent}
-                vibeBuilderRef={vibeBuilderRef}
-              />
-              <FeaturesSection isUS={isUS} />
-              <NLWorkflowSection isUS={isUS} />
-              <WorkflowsSection isUS={isUS} />
-              <HowItWorksSection isUS={isUS} />
-              <IndustriesSection isUS={isUS} />
-              <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
-              <TestimonialsSection isUS={isUS} />
-              <FAQSection
-                isUS={isUS}
-                activeFaqCategory={activeFaqCategory}
-                setActiveFaqCategory={setActiveFaqCategory}
-              />
-              <CTASection isUS={isUS} email={email} setEmail={setEmail} />
-            </main>
-            <PublicFooter />
-          </MotionProvider>
-        </Suspense>
-      )}
+      {/* Sections render immediately — lazy chunks load in background, hero image stays high-priority */}
+      <Suspense fallback={null}>
+        <MotionProvider>
+          <main id="main-content">
+            <DemoSection
+              countryConfig={countryConfig}
+              demoRef={demoRef}
+              customAgent={customAgent}
+              vibeBuilderRef={vibeBuilderRef}
+            />
+            <FeaturesSection isUS={isUS} />
+            <NLWorkflowSection isUS={isUS} />
+            <WorkflowsSection isUS={isUS} />
+            <HowItWorksSection isUS={isUS} />
+            <IndustriesSection isUS={isUS} />
+            <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
+            <TestimonialsSection isUS={isUS} />
+            <FAQSection
+              isUS={isUS}
+              activeFaqCategory={activeFaqCategory}
+              setActiveFaqCategory={setActiveFaqCategory}
+            />
+            <CTASection isUS={isUS} email={email} setEmail={setEmail} />
+          </main>
+          <PublicFooter />
+        </MotionProvider>
+      </Suspense>
 
       {vibeBuilderMounted && (
         <Suspense fallback={null}>
