@@ -119,6 +119,7 @@ const Tradies =lazy(() => import("@/pages/industries/Tradies"));
 const AuAutomative=lazy(() => import("@/pages/industries/automotive"));
 const Auhr=lazy(() => import("@/pages/industries/recruitment-hr"));
 const AuGovernment=lazy(() => import("@/pages/industries/Government"));
+const Ausecurity=lazy(() => import("@/pages/industries/security"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -260,7 +261,7 @@ export default function App() {
           <Route path="/industry/:slug">{() => <ServicesType />}</Route>
           <Route path="/au/industries/real-estate">{() => <RealEsate />}</Route>
           <Route path="/au/industries/automotive">{() => <Automotive />}</Route>
-
+           <Route path="/au/industries/security">{() => <Ausecurity />}</Route>
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/blog">{() => <UsBlog />}</Route>
