@@ -108,9 +108,11 @@ const TopAIVoiceSolutionsAustralia = lazy(() => import("@/pages/blog/top-ai-voic
 const BestAIReceptionistForRealEstateAgents = lazy(() => import("@/pages/blog/best-ai-receptionist-for-real-estate-agents"));
 const BestAISolutionsForHospitality = lazy(() => import("@/pages/blog/best-ai-solutions-for-hospitality"));
 const AIReceptionistForRestaurantsAustralia = lazy(() => import("@/pages/blog/ai-receptionist-for-restaurants-australia"));
+const BestAIReceptionistToolsStartupsSanFrancisco = lazy(() => import("@/pages/blog/best-ai-receptionist-tools-startups-in-san-francisco"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
+const AuAutomative=lazy(() => import("@/pages/industries/automotive"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -232,8 +234,9 @@ export default function App() {
           <Route path="/au/industries/financial-services">{() => <Financial />}</Route>
           <Route path="/au/industries/legal">{() => <Legal />}</Route>
           <Route path="/au/industries/e-commerce">{() => <Auecommerce />}</Route>
-            <Route path="/au/industries/hospital-travel">{() => <Auhospital />}</Route>
-            <Route path="/au/industries/tradies">{() => <Tradies />}</Route>
+          <Route path="/au/industries/hospital-travel">{() => <Auhospital />}</Route>
+          <Route path="/au/industries/tradies">{() => <Tradies />}</Route>
+          <Route path="/au/industries/automative">{() => <AuAutomative/>}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
           <Route path="/industries/plumbing">{() => <UsPlumbing />}</Route>
@@ -301,6 +304,7 @@ export default function App() {
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>
           <Route path="/au/blog/ai-receptionist-for-restaurants-australia">{() => <AIReceptionistForRestaurantsAustralia />}</Route>
+          <Route path="/blog/best-ai-receptionist-tools-startups-in-san-francisco">{() => <BestAIReceptionistToolsStartupsSanFrancisco />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>

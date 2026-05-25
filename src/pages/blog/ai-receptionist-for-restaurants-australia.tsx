@@ -61,7 +61,7 @@ export default function AIReceptionistForRestaurantsAustralia() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-solutions-for-hospitality.webp"
+                  src="/BlogPictures/ai-receptionist-for-restaurants-australia.png"
                   alt="AI Receptionist for Restaurants in Australia"
                   title="AI Receptionist for Restaurants in Australia"
                   className="w-full rounded-2xl shadow-xl"
@@ -170,6 +170,13 @@ export default function AIReceptionistForRestaurantsAustralia() {
 
                 {/* Section 5 */}
                 <h2 id="modern-restaurant-uses">How AI Is Being Used Across Modern Restaurants</h2>
+                 <img
+                  src="/BlogPictures/ai-receptionist-for-restaurants-australia-2.png"
+                  alt="AI Receptionist for Restaurants in Australia"
+                  title="AI Receptionist for Restaurants in Australia"
+                  className="w-full rounded-2xl shadow-xl"
+                />
+
                 <p>
                   Answering calls is the entry point, but Australian operators are increasingly weaving AI through the wider business. These applications show where the technology is heading and why the receptionist is rarely the only piece.
                 </p>
@@ -346,7 +353,7 @@ export default function AIReceptionistForRestaurantsAustralia() {
               </article>
 
               {/* Table of Contents */}
-              <TableOfContents headings={headings} />
+              <TableOfContents  />
 
             </div>
           </div>

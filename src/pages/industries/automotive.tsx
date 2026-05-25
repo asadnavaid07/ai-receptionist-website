@@ -28,172 +28,160 @@ import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
-
-export default function Automotive() {
+export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-  const { slug } = useParams();
-
+const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for Automotive | Callacy AI",
-    description: "Never miss a service appointment or roadside assistance call again. Callacy AI receptionist answers every customer call 24/7, books appointments, handles inquiries, and keeps your bays full.",
+    title: "AI Receptionist for Automotive | Callacy AI",
+    description: "AI receptionist for auto repair shops that handles every customer call 24/7, books service appointments, routes urgent breakdown calls, and keeps your front desk running even when your technicians are under the hood.",
     canonical: "https://callacy.com/au/industries/automotive",
   });
-
-  const bottleneckCards = [
-    {
-      icon: Clock,
-      title: "Missed after-hours calls",
-      description:
-        "Car trouble doesn’t follow a 9-to-5 schedule. Our AI receptionist picks up every call, whether it’s a Saturday night breakdown or an early Monday morning service request."
-    },
-    {
-      icon: Calendar,
-      title: "Manual appointment booking",
-      description:
-        "Skip the notepad scribbles and missed callbacks. The AI books service appointments straight into your scheduling system, no double-bookings, no forgotten slots."
-    },
-    {
-      icon: Phone,
-      title: "Long hold times",
-      description:
-        "Customers won't wait around when their check engine light is on. They'll just call the shop down the road. Instant pickup keeps them with you."
-    },
-    {
-      icon: FileText,
-      title: "Repetitive customer questions",
-      description:
-        "Shop hours, pricing estimates, towing options, warranty details. The AI handles the routine questions so your advisors can focus on actual repairs and upsells."
-    },
-    {
-      icon: User,
-      title: "Front desk overload",
-      description:
-        "Your service writers shouldn't be glued to their phones when customers are at the counter. Let the AI take the pressure off during peak hours."
-    },
-    {
-      icon: AlertTriangle,
-      title: "Urgent breakdown calls missed",
-      description:
-        "Roadside emergencies need fast answers. The AI immediately recognizes urgency and connects callers to the right person without delay."
-    }
-  ];
-
-  const howItWorks = [
-    {
-      id: 1,
-      title: "AI picks up every call",
-      description:
-        "No ringing out, no voicemail dead-ends. Just a professional, friendly greeting the moment your phone rings."
-    },
-    {
-      id: 2,
-      title: "Understands what the caller needs",
-      description:
-        "Powered by advanced conversational AI that handles automotive terminology and casual customer questions with equal confidence."
-    },
-    {
-      id: 3,
-      title: "Books, routes, or resolves on the spot",
-      description:
-        "Direct integration with your shop tools means calls become real bookings and real outcomes, not just messages waiting in a queue."
-    }
-  ];
-
-  const automotiveWorkflows = [
-    "Service appointment booking and rescheduling",
-    "Parts availability and pricing inquiries",
-    "Towing and roadside assistance requests",
-    "New customer intake and vehicle information",
-    "Emergency and breakdown call routing",
-    "Service reminder follow-ups",
-    "Warranty and estimate questions",
-    "General shop FAQ handling"
-  ];
+ const formattedSlug = slug
+  ?.split("-")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
+ const bottleneckCards = [
+  {
+    icon: Clock,
+    title: "Missed after-hours calls",
+    description:
+      "Breakdowns and car troubles do not stick to business hours. Callacy answers every call, even at midnight, so customers always reach a real voice."
+  },
+  {
+    icon: Calendar,
+    title: "Manual appointment booking",
+    description:
+      "Stop playing phone tag to schedule oil changes and service jobs. The AI books appointments directly into your shop management system with no double-bookings and no manual entry."
+  },
+  {
+    icon: Phone,
+    title: "Long hold times",
+    description:
+      "Callers hang up when they are stuck waiting. With zero hold time, your customers get answers the moment they call."
+  },
+  {
+    icon: FileText,
+    title: "Repetitive FAQ overload",
+    description:
+      "Hours, location, pricing, parts availability. The AI handles every routine question so your service advisors can stay focused on the workshop floor."
+  },
+  {
+    icon: User,
+    title: "Reception overload",
+    description:
+      "Burnout is real in busy repair shops. Let the AI manage high call volumes so your front desk team can finally keep up without the stress."
+  },
+  {
+    icon: AlertTriangle,
+    title: "Urgent breakdown calls missed",
+    description:
+      "Roadside emergencies need fast action. Critical calls are detected instantly and routed to the right staff member without any delay."
+  }
+];
+const howItWorks = [
+  {
+    id: 1,
+    title: "AI answers every incoming call",
+    description:
+      "No hold music. No voicemail. Just a warm, professional greeting on the very first ring."
+  },
+  {
+    id: 2,
+    title: "Understands intent and speaks naturally",
+    description:
+      "Built on advanced conversational AI that feels human and handles automotive vocabulary with confidence."
+  },
+  {
+    id: 3,
+    title: "Books, routes, or resolves instantly",
+    description:
+      "Direct integration with your calendar and job management tools means calls turn into real outcomes, not just missed notes."
+  }
+];
 
   const integrations = [
-    { name: "HubSpot", logo: "📊" },
-    { name: "Salesforce", logo: "☁️" },
-    { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "Shop-Ware", logo: "🔧" },
-    { name: "Mitchell 1", logo: "📋" }
-  ];
+  { name: "HubSpot", logo: "📊" },
+  { name: "Salesforce", logo: "☁️" },
+  { name: "Google Calendar", logo: "📅" },
+  { name: "Zapier", logo: "⚡" },
+  { name: "Shop Management Platforms", logo: "🔧" },
+  { name: "Booking & Scheduling Tools", logo: "📋" }
+];
 
-  const faqs = [
-    {
-      question: "Can Callacy book service appointments directly into our shop management system?",
-      answer:
-        "Yes. Callacy integrates with automotive shop management tools such as Shop-Ware, Mitchell 1, Tekmetric, and more to automatically book appointments in real time."
-    },
-    {
-      question: "How does the AI handle towing and roadside emergency calls?",
-      answer:
-        "The AI detects urgent situations like breakdowns or accidents instantly and routes callers straight to your tow dispatcher or emergency team without delay."
-    },
-    {
-      question: "Can it handle questions about repair estimates and pricing?",
-      answer:
-        "Yes. Callacy can be trained on your service pricing, diagnostic fees, labor rates, and common repair estimates to accurately answer customer questions."
-    },
-    {
-      question: "Does it know about different vehicle makes and models?",
-      answer:
-        "Absolutely. The AI understands automotive terminology, vehicle makes and model years, and common service issues to enable natural, relevant conversations."
-    },
-    {
-      question: "Is customer and vehicle information kept secure?",
-      answer:
-        "Yes. Callacy uses enterprise-grade security, encryption, and compliance standards to protect customer details, vehicle data, and call records."
-    }, {
-      question: "Does Callacy work for specialty shops like body shops, detailing, or tire centers?",
-      answer:
-        "Yes. Callacy works across body shops, tire centers, detailing businesses, collision repair, and full-service automotive shops with custom workflows."
-    }
-  ];
+ const faqs = [
+  {
+    question: "Can Callacy book service appointments directly into our system?",
+    answer:
+      "Yes. Callacy connects with most automotive booking and shop management platforms through native API or Zapier integrations, so appointments are scheduled in real time without any manual entry."
+  },
+  {
+    question: "How are breakdown and emergency calls handled?",
+    answer:
+      "The AI detects urgency signals in the caller's language and tone, then immediately routes the call to the right staff member so no roadside emergency goes unattended."
+  },
+  {
+    question: "Is customer data kept secure?",
+    answer:
+      "Absolutely. Callacy uses enterprise-grade encryption and follows strict data handling protocols to keep all customer information safe."
+  },
+  {
+    question: "How does it handle after-hours calls?",
+    answer:
+      "After-hours calls are answered the same way as any other call. The AI books appointments, takes messages, or routes urgent situations to an on-call team member depending on how you configure it."
+  },
+  {
+    question: "Can calls be routed to specific staff?",
+    answer:
+      "Yes. You can set routing rules based on call type, department, or individual team member so the right person always gets the right call."
+  }
+];
 
-  const businessNeeds = [
-    {
-      icon: Clock,
-      title: "24/7 Call Answering",
-      description:
-        "Round-the-clock coverage so no customer ever hits a voicemail."
-    },
-    {
-      icon: CalendarCheck,
-      title: "Service Appointment Scheduling",
-      description:
-        "Automated bookings that sync directly with your shop management software."
-    },
-    {
-      icon: MessageSquare,
-      title: "Smart Call Routing",
-      description:
-        "The AI knows the difference between a tire quote and a transmission emergency, and routes accordingly."
-    },
-    {
-      icon: Shield,
-      title: "Secure & Compliant",
-      description:
-        "Customer data handled with enterprise-grade security and full compliance standards."
-    },
-    {
-      icon: PhoneIncoming,
-      title: "Zero Wait Times",
-      description:
-        "Every caller gets picked up instantly, every single time."
-    },
-    {
-      icon: AlertCircle,
-      title: "Emergency Detection",
-      description:
-        "Towing requests, accident calls, and urgent breakdowns get flagged and escalated immediately."
-    }
-  ];
+ const businessNeeds = [
+  {
+    icon: Clock,
+    title: "24/7 Answering",
+    description:
+      "Round-the-clock coverage so no customer call ever goes unanswered."
+  },
+  {
+    icon: CalendarCheck,
+    title: "Appointment Scheduling",
+    description:
+      "Automated booking that syncs directly with your shop management software."
+  },
+  {
+    icon: MessageSquare,
+    title: "Intelligent Call Routing",
+    description:
+      "AI recognises urgency and directs calls to the right team member every time."
+  },
+  {
+    icon: Shield,
+    title: "Secure Data Handling",
+    description:
+      "Enterprise-grade security built to protect your customer information."
+  },
+  {
+    icon: PhoneIncoming,
+    title: "Zero Wait Times",
+    description:
+      "Instant pickup, every single call."
+  },
+  {
+    icon: AlertCircle,
+    title: "Breakdown Detection",
+    description:
+      "Roadside emergencies are escalated the moment they are identified."
+  }
+];
 
   return (
     <>
+      <title>AI Receptionist for Automotive | Callacy AI</title>
+      <meta name="description" content="AI receptionist for auto repair shops that handles every customer call 24/7, books service appointments, routes urgent breakdown calls, and keeps your front desk running even when your technicians are under the hood." />
+       
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+        <div className="min-h-screen bg-white text-black">
         
         {/* Top Hero Section */}
         <section className="py-20 mt-16 bg-white text-black">
@@ -205,12 +193,10 @@ export default function Automotive() {
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                  AI Receptionist for Automotive
-                </span>
+                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Automotive</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-Keep your automotive business moving with a 24/7 AI receptionist for automotive shops that answers every customer call, books service appointments, and handles inquiries without missing a beat. From oil change bookings to roadside emergency calls, Callacy keeps your service bay full and your customers happy, even after your team has clocked out.
+                Transform your auto repair shop with a 24/7 AI receptionist that handles every customer call with speed, professionalism, and accuracy. From booking service appointments to routing urgent breakdown calls, Callacy keeps your front desk running even when your technicians are under the hood.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -224,46 +210,72 @@ Keep your automotive business moving with a 24/7 AI receptionist for automotive 
 
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 text-center">
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
                 <div className="text-3xl font-bold text-black mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Availability</span>
-                </div>
-                <p className="text-gray-600">Customer calls answered any hour, any day</p>
+                <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-green-600 font-medium">Customer calls handled anytime, day or night</span>
+                </p>
               </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
                 <div className="text-3xl font-bold text-black mb-2">
-                  <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Latency</span>
-                </div>
-                <p className="text-gray-600">Picks up faster than your service advisor</p>
+                <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-yellow-600 font-medium">Responds faster than a human receptionist ever could</span>
+                </p>
               </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
                 <div className="text-3xl font-bold text-black mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
-                </div>
-                <p className="text-gray-600">Reliable conversations your customers can count on</p>
+                <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98%</span>
+              </div>
+                <p className="text-gray-600">
+                  <span className="text-green-600 font-medium">Dependable conversations your customers can count on</span>
+                </p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Bottleneck Section */}
+        {/* Hero Section with Bottleneck */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
               <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
-                Customer Calls Shouldn’t Stall Your Shop
-              </h2>
-              <p>The phone never stops ringing at a busy auto shop, and that's exactly the problem. Between walk-ins, parts orders, and customers waiting at the counter, your team simply can't catch every call. Here's where most automotive businesses lose business:</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+               Auto Repair Calls Shouldn't Slow Down Your Workshop
+              </h1>
+              <p className="text-gray-600 max-w-2xl mx-auto">
+               Phone lines are the backbone of any auto repair business, but they are also the biggest source of daily stress for your front desk. Here is where most shops lose customers and money.
+              </p>
             </motion.div>
 
+            {/* Problem Cards Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {bottleneckCards.map((card, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
@@ -276,83 +288,19 @@ Keep your automotive business moving with a 24/7 AI receptionist for automotive 
             </div>
           </div>
         </section>
-         <section className="bg-black text-white py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Is the property on Maple Street still available?</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Yes it is! Would you like to schedule a viewing? I have availability tomorrow at 10 AM or 2 PM.</p>
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer calls any time of day</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">When you send a caller to voicemail, it doesn't send the right message. With Callacy's AI receptionist, you can be available 24/7 and give your callers a better customer experience.</p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
 
-        {/* ── Feature Showcase 2 ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate routine phone calls,<br />capture crucial information</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Answering the phone or not can make the difference between winning a client or letting them go to a competitor. Our AI never makes them wait. Train your receptionist to answer questions about listings and financing instantly.</p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">What's the rental price for the 2-bedroom on Oak Ave?</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">That unit is listed at $2,400/month. Would you like me to book an inspection this week?</p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        {/* Why Auto Repair Shops Choose Callacy */}
 
-        {/* ── Feature Showcase 3 ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
-                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
-                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">We need to move in by the first of next month, is that possible?</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Absolutely. I'll flag this as urgent and have an agent call you back within the hour to confirm availability.</p>
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take messages with 99.8%<br />transcription accuracy</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Nobody wants to spend time after a long day listening to voicemails. Our AI receptionist asks the right questions, takes notes, and sends you an easy-to-read summary with a full recording for every call.</p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-        {/* Business Needs */}
+       
+        {/* Features Grid */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Auto Shop Needs</h2>
             </motion.div>
 
@@ -376,36 +324,125 @@ Keep your automotive business moving with a 24/7 AI receptionist for automotive 
             </div>
           </div>
         </section>
+         <section className="py-20 bg-white text-black">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="max-w-5xl"
+            >
+              <h2 className="text-5xl text-center sm:text-4xl font-bold mb-8">
+                Why Auto Repair Shops Choose Callacy AI
+              </h2>
+              <div className="space-y-5 text-gray-600 text-lg leading-relaxed">
+                <p>
+                  Auto repair shop owners choose Callacy because it solves the one problem every busy workshop faces, which is never having enough hands to answer every call. No extra hire, no training, no sick days. Just a reliable AI receptionist for automotive that picks up every call instantly and handles it the right way, whether that is booking a service, answering a pricing question, or flagging a roadside emergency.
+                </p>
+                <p>
+                  What makes Callacy different is that it was built for real workshop workflows, not generic business calls. It understands automotive language, knows how to qualify a new customer, and connects directly with your existing shop software. Shops across Australia use it because it delivers results from day one without disrupting the way they already work.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </section>
 
-        {/* AI vs Traditional */}
+        {/* Comparison Section */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                AI Receptionist vs Traditional Front Desk
+                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
               </h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-8">
-              <motion.div className="bg-green-50 border-2 border-green-500 rounded-2xl p-8">
-                <h3 className="text-2xl font-bold text-green-700 mb-6">Callacy AI</h3>
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                    <Check className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-green-700">
+                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Callacy AI</span>
+                </h3>
+                </div>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3"><Check className="text-green-600" /> Always on, unlimited call capacity</div>
-                  <div className="flex items-center gap-3"><Check className="text-green-600" /> Instant pickup (under 1 second)</div>
-                  <div className="flex items-center gap-3"><Check className="text-green-600" /> Scales effortlessly with your shop’s growth</div>
-                  <div className="flex items-center gap-3"><Check className="text-green-600" /> No call-outs, no holidays, no turnover</div>
-                  <div className="flex items-center gap-3"><Check className="text-green-600" /> Cuts reception costs by up to 90%</div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">24/7 unlimited capacity</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">Instant pickup under one second</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">100% scalable as you grow</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">No sick days, no leave, no turnover</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">Up to 90% cost reduction</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                    <span className="text-green-600 font-medium">Breakdown detection on every call</span>
+                  </div>
                 </div>
               </motion.div>
 
-              <motion.div className="bg-red-50 border-2 border-red-300 rounded-2xl p-8">
-                <h3 className="text-2xl font-bold text-red-700 mb-6">Traditional Front Desk</h3>
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
+                    <AlertTriangle className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-red-700">
+                  <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Traditional Team</span>
+                </h3>
+                </div>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3"><AlertTriangle className="text-red-500" /> Stuck within business hours</div>
-                  <div className="flex items-center gap-3"><AlertTriangle className="text-red-500" /> Hold queues and busy signals during rush periods.</div>
-                  <div className="flex items-center gap-3"><AlertTriangle className="text-red-500" /> Limited by how many people you can hire</div>
-                  <div className="flex items-center gap-3"><AlertTriangle className="text-red-500" /> Hit hard by sick days and staff changes.</div>
-                  <div className="flex items-center gap-3"><AlertTriangle className="text-red-500" /> Heavy ongoing payroll expense</div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Limited to business hours</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Hold times and busy tones</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Capped by staff numbers</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Affected by absences and resignations</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">High recurring salary costs</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span className="text-red-600 font-medium">Urgent calls can slip through</span>
+                  </div>
                 </div>
               </motion.div>
             </div>
@@ -415,83 +452,131 @@ Keep your automotive business moving with a 24/7 AI receptionist for automotive 
         {/* Automated Call Flow */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-3xl sm:text-5xl font-bold mb-8">
-                  Your AI Automotive Receptionist Works Like Your Top Service Advisor
+            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <h2 className="text-3xl sm:text-5xl font-bold mb-4">
+                  <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI Receptionist for Auto Repair Handles Calls Like Your Best Service Advisor</span>
                 </h2>
-                <div className="space-y-8">
-                  <div className="flex gap-4">
-                    <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
                     <div>
-                      <h4 className="font-semibold">Natural conversation flow</h4>
-                      <p className="text-gray-600">Customers chat like they would with a real person, no robotic menus or "press 1 for service." The AI understands automotive lingo, vehicle makes, common issues, and customer tone.</p>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-blue-600 font-medium">Natural conversation flow</span>
+                      </h3>
+                      <p className="text-gray-600">Customers talk naturally without scripts or robotic menus. The AI understands automotive terms, service types, and the tone of someone who just had a fender bender.</p>
                     </div>
                   </div>
-                  <div className="flex gap-4">
-                    <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
                     <div>
-                      <h4 className="font-semibold">Smart routing</h4>
-                      <p className="text-gray-600">Every call is automatically directed to the right place, whether it's the service bay, parts counter, sales floor, or the shop manager.</p>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-purple-600 font-medium">Intelligent routing</span>
+                      </h3>
+                      <p className="text-gray-600">Calls are automatically directed to the right department, technician, or manager based on what the caller actually needs.</p>
                     </div>
                   </div>
-                  <div className="flex gap-4">
-                    <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
                     <div>
-                      <h4 className="font-semibold">Seamless integration</h4>
-                      <p className="text-gray-600">Plugs straight into your existing shop management and scheduling tools, so every call becomes a tracked, actionable record.</p>
+                      <h3 className="text-lg font-semibold mb-2">
+                        <span className="text-green-600 font-medium">Seamless integration</span>
+                      </h3>
+                      <p className="text-gray-600">Connects directly with your existing shop management software so nothing gets missed and no job falls through the cracks.</p>
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Automated Call Flow Visual */}
-              <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
-                <h3 className="text-xl font-bold text-center mb-8 text-purple-600">Automated Call Flow</h3>
-                <div className="space-y-6 text-center">
-                  <div>
-                    <div className="w-20 h-20 bg-blue-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+              >
+                <h3 className="text-xl font-bold text-center mb-8">
+                  <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
+                </h3>
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
-                    <p className="font-medium">Incoming Call</p>
-                    <p className="text-sm text-gray-600">A customer dials your shop. The AI answers warmly on the first ring</p>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-blue-600 font-medium">Incoming Call</span>
+                    </h4>
+                    <p className="text-gray-600 text-sm">Customer dials your workshop number.</p>
                   </div>
-                  <ArrowDown className="w-6 h-6 text-gray-400 mx-auto" />
-                  <div>
-                    <div className="w-20 h-20 bg-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  
+                  <div className="flex justify-center">
+                    <ArrowDown className="w-6 h-6 text-gray-400" />
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
-                    <p className="font-medium">AI Logic</p>
-                    <p className="text-sm text-gray-600">It listens, picks up on what the caller actually needs, and figures out the next step.</p>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-purple-600 font-medium">AI Logic</span>
+                    </h4>
+                    <p className="text-gray-600 text-sm">The AI listens, understands the caller's intent, and decides the right action.</p>
                   </div>
-                  <ArrowDown className="w-6 h-6 text-gray-400 mx-auto" />
-                  <div>
-                    <div className="w-20 h-20 bg-green-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  
+                  <div className="flex justify-center">
+                    <ArrowDown className="w-6 h-6 text-gray-400" />
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
-                    <p className="font-medium">Outcome</p>
-                    <p className="text-sm text-gray-600">A service appointment gets booked, a quote request is logged, or the call is handed off to the right team member.</p>
+                    <h4 className="font-semibold text-lg mb-2">
+                      <span className="text-green-600 font-medium">Outcome</span>
+                    </h4>
+                    <p className="text-gray-600 text-sm">A service appointment is booked, a message is taken, or the call is routed to your team.</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── Feature Showcase 1 ── */}
-       
-
         {/* How Callacy Works */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">How Callacy Works</h2>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
+            </motion.div>
+
             <div className="grid md:grid-cols-3 gap-8">
               {howItWorks.map((step, index) => (
-                <motion.div key={index} className="text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}>
-                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="text-center"
+                >
+                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+                  <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
                   <p className="text-gray-600">{step.description}</p>
                 </motion.div>
               ))}
@@ -499,33 +584,38 @@ Keep your automotive business moving with a 24/7 AI receptionist for automotive 
           </div>
         </section>
 
-        {/* Workflows */}
+        {/* Integrations Section */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">Built for Real Automotive Workflows</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {automotiveWorkflows.map((workflow, index) => (
-                <div key={index} className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors">
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-4"></div>
-                  <p className="font-medium">{workflow}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Works With Your Existing Tools
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Seamless integration with the software your auto repair business already uses.
+              </p>
+            </motion.div>
 
-        {/* Integrations */}
-        <section className="py-20 bg-white text-black">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">Works With Your Existing Tools</h2>
-            <p className="text-center text-gray-600 mb-12">Easy integration with the platforms your automotive business already uses.</p>
-            
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {integrations.map((item, index) => (
-                <div key={index} className="p-6 border border-gray-200 rounded-2xl flex items-center gap-4 hover:border-gray-400 transition-colors">
-                  <div className="text-3xl">{item.logo}</div>
-                  <span className="font-medium">{item.name}</span>
-                </div>
+              {integrations.map((integration, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                >
+                  <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
+                    {integration.logo}
+                  </div>
+                  <span className="font-medium">{integration.name}</span>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -534,42 +624,93 @@ Keep your automotive business moving with a 24/7 AI receptionist for automotive 
         {/* FAQ Section */}
         <section className="py-20 bg-white text-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Frequently Asked Questions
+              </h2>
+            </motion.div>
+
             <div className="space-y-4">
               {faqs.map((faq, index) => (
-                <div key={index} className="border border-gray-200 rounded-2xl overflow-hidden">
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="border border-gray-200 rounded-2xl overflow-hidden"
+                >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 transition-colors"
                   >
-                    <h3 className="font-medium pr-6">{faq.question}</h3>
-                    {expandedFaq === index ? <ChevronUp /> : <ChevronDown />}
+                    <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
+                    <div className="flex-shrink-0">
+                      {expandedFaq === index ? (
+                        <ChevronUp className="w-5 h-5 text-gray-600" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-gray-600" />
+                      )}
+                    </div>
                   </button>
                   {expandedFaq === index && (
-                    <div className="px-6 pb-6 text-gray-600">{faq.answer}</div>
+                    <div className="px-6 pb-6">
+                      <p className="text-gray-600">{faq.answer}</p>
+                    </div>
                   )}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Bottom CTA */}
+        {/* Bottom Hero Section */}
         <section className="py-20 bg-white text-black">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">Stop Missing Auto Service Calls</h2>
-            <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-              Every missed call is a lost service appointment. Let Callacy AI keep your bays full 24/7.
-            </p>
-            <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-10 py-4 text-lg">
-                Start Free Trial
-              </Button>
-            </a>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center"
+            >
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
+                Stop Missing Valuable Calls
+              </h1>
+              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+Every missed call is a missed service job and a customer who drives to your competitor. With Callacy's ai receptionist for automotive, your workshop stays accessible, professional, and responsive around the clock. Give your team the support they need and your customers the experience that keeps them coming back.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
+                    Start Free Trial
+                  </Button>
+                </a>
+              </div>
+              
+              <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-green-500" />
+                  <span>GDPR Compliant</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-blue-500" />
+                  <span>Secure Data Handling</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
+                  <span>24/7 Support</span>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </section>
-
-        <PublicFooter />
+          <PublicFooter/>
       </div>
     </>
   );

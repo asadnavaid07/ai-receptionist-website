@@ -148,6 +148,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "35 min",
   },
+  {
+    slug: "/blog/best-ai-receptionist-tools-startups-in-san-francisco",
+    title: "Best AI Receptionist Tools for Startups in San Francisco",
+    excerpt: "Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026.",
+    icon: Phone,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "20 min",
+  },
 ];
 
 const categories = [
