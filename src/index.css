@@ -4,7 +4,9 @@
 
 @tailwind utilities;
 
-/* Respect user's motion preferences */
+/* CRITICAL STYLES - Must load before first paint */
+
+/* Respect user's motion preferences - CRITICAL for performance */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -15,7 +17,7 @@
   }
 }
 
-/* Disable expensive animations on mobile for better performance */
+/* Disable animations on mobile ASAP - prevents paint delays */
 @media (max-width: 768px) {
   .animate-float,
   ._btn-shimmer,
@@ -24,10 +26,28 @@
   ._anim-pulse-scale-3,
   ._anim-pulse-scale-4,
   ._anim-scaley,
-  ._anim-shadow {
+  ._anim-shadow,
+  [class*="animate-"],
+  [class*="transition-"] {
     animation: none !important;
+    transition: none !important;
+  }
+  
+  /* Remove blur filters on mobile - expensive */
+  .blur-3xl,
+  .blur-2xl,
+  .blur-xl { 
+    filter: blur(0px) !important; 
+  }
+  
+  /* Disable backdrop filters on mobile */
+  .backdrop-blur { 
+    backdrop-filter: none !important; 
+    -webkit-backdrop-filter: none !important;
   }
 }
+
+/* NON-CRITICAL ANIMATIONS - Can load after main thread is free */
 
 /* CSS replacements for Framer Motion infinite animations */
 @keyframes _pulse-scale {
@@ -42,11 +62,11 @@
   0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
   50% { box-shadow: 0 0 0 8px rgba(59,130,246,0.2); }
 }
-._anim-pulse-scale   { animation: _pulse-scale  2s ease-in-out infinite; will-change: transform; }
-._anim-pulse-scale-2 { animation: _pulse-scale  2s ease-in-out 0.5s infinite; will-change: transform; }
-._anim-pulse-scale-3 { animation: _pulse-scale  2s ease-in-out 1s   infinite; will-change: transform; }
-._anim-pulse-scale-4 { animation: _pulse-scale  2s ease-in-out 1.5s infinite; will-change: transform; }
-._anim-scaley        { animation: _pulse-scaley 1.5s ease-in-out infinite; will-change: transform; }
+._anim-pulse-scale   { animation: _pulse-scale  2s ease-in-out infinite; will-change: transform; contain: layout style paint; }
+._anim-pulse-scale-2 { animation: _pulse-scale  2s ease-in-out 0.5s infinite; will-change: transform; contain: layout style paint; }
+._anim-pulse-scale-3 { animation: _pulse-scale  2s ease-in-out 1s   infinite; will-change: transform; contain: layout style paint; }
+._anim-pulse-scale-4 { animation: _pulse-scale  2s ease-in-out 1.5s infinite; will-change: transform; contain: layout style paint; }
+._anim-scaley        { animation: _pulse-scaley 1.5s ease-in-out infinite; will-change: transform; contain: layout style paint; }
 ._anim-shadow        { animation: _pulse-shadow 2s ease-in-out infinite; }
 
 /* Header "Get Started" button shimmer — replaces framer-motion motion.span */
@@ -58,24 +78,28 @@
 ._btn-shimmer { animation: _btn-shimmer 5.2s ease-in-out infinite; }
 @media (max-width: 768px) { ._btn-shimmer { animation: none; } }
 
+/* Content visibility optimization */
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: 0 700px;
 }
 
+/* Mobile optimizations */
 @media (max-width: 768px) {
   .hero-glass {
     backdrop-filter: blur(4px) !important;
     -webkit-backdrop-filter: blur(4px) !important;
   }
+  
+  /* Reduce opacity changes on mobile */
+  [class*="opacity-"] {
+    transition: opacity 0s !important;
+  }
 }
 
 :root {
-
   --brand-primary: #dc2626;
-
   --background: hsl(0 0% 100%);
-
   --foreground: hsl(220 15% 15%);
 
   --card: hsl(0 0% 100%);
