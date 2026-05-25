@@ -62,7 +62,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-receptionist-small-business-in-2026.webp"
+                  src="/BlogPictures/best-ai-receptionist-tools-startups-in-san-francisco.png"
                   alt="Best AI Receptionist Tools for Startups in San Francisco"
                   title="Best AI Receptionist Tools for Startups in San Francisco"
                   className="w-full rounded-2xl shadow-xl"
