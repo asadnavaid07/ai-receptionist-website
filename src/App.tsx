@@ -118,6 +118,7 @@ const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
 const AuAutomative=lazy(() => import("@/pages/industries/automotive"));
 const Auhr=lazy(() => import("@/pages/industries/recruitment-hr"));
+const AuGovernment=lazy(() => import("@/pages/industries/Government"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -242,6 +243,7 @@ export default function App() {
           <Route path="/au/industries/hospital-travel">{() => <Auhospital />}</Route>
           <Route path="/au/industries/tradies">{() => <Tradies />}</Route>
           <Route path="/au/industries/automative">{() => <AuAutomative/>}</Route>
+          <Route path="/au/industries/government">{() => <AuGovernment/>}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/industries/recruitment-hr">{() => <Auhr />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>

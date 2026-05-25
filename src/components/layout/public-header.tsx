@@ -60,7 +60,7 @@ const globalIndustries: NavItem[] = [
   { name: "Tradies", href: "/au/industries/tradies", icon: Wrench },
   { name: "Automotive", href: "/au/industries/automotive", icon: Car },
   { name: "Recruitment & HR", href: "/industries/recruitment-hr", icon: Users },
-  { name: "Government", href: "/au/industry/government-services", icon: Globe },
+  { name: "Government", href: "/au/industries/government", icon: Globe },
   { name: "Security", href: "/au/industry/security", icon: Shield },
   // { name: "Plumbing", href: "/au/industry/plumbing", icon: Droplets },
   //  { name: "Electricians", href: "/au/industry/electrician", icon: Zap },
