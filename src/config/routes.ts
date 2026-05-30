@@ -63,6 +63,7 @@ export const routes: RouteConfig[] = [
   { path: "/au/blog/why-businesses-switching-ai-receptionists-2026",                                    priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/ai-receptionist-for-dentists",                                                        priority: 0.8, changefreq: "monthly" },
 
   // Legal (low priority, search engines still index)
   { path: "/privacy",                    priority: 0.3, changefreq: "yearly"  },

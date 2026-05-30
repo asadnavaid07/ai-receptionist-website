@@ -87,7 +87,7 @@ export default function AIPhoneAnsweringPage() {
   useSEO({
     title: `AI Phone Answering — Never Miss a ${slug} | Callacy AI`,
     description: "Transform your inbound calls into a 24/7 revenue engine. Our AI answers instantly, qualifies every lead, and books appointments without the overhead of a full-time receptionist.",
-    canonical: `https://callacy.com/solutions/${slug}`,
+    canonical: `https://callacy.com/au/solutions/${slug}`,
   });
 
   const painPoints = [
@@ -139,7 +139,7 @@ export default function AIPhoneAnsweringPage() {
     <>
       <title>AI Phone Answering — Never Miss a Business Call | Callacy AI</title>
       <meta name="description" content="Transform your inbound calls into a 24/7 revenue engine. Our AI answers instantly, qualifies every lead, and books appointments without the overhead of a full-time receptionist." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-phone-answering" />
+      <link rel="canonical" href="https://callacy.com/au/solutions/ai-phone-answering" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}
@@ -157,7 +157,7 @@ export default function AIPhoneAnsweringPage() {
             <ol className="flex items-center space-x-2 text-xs font-medium text-muted-foreground uppercase tracking-widest">
               <li><a href="/" className="hover:text-foreground transition-colors">Home</a></li>
               <ChevronRight size={12} />
-              <li><a href="/industries" className="hover:text-foreground transition-colors">Solutions</a></li>
+              <li><a href="/au/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
               <ChevronRight size={12} />
               <li className="text-foreground">{slug}</li>
             </ol>
@@ -448,9 +448,9 @@ export default function AIPhoneAnsweringPage() {
               <h3 className="text-xl font-bold text-foreground mb-8 text-center">Explore More AI Voice Solutions</h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
-                  { title: "AI Outbound Calling", href: "/solutions/ai-outbound-calling", color: "text-violet-600" },
-                  { title: "AI Lead Qualification", href: "/solutions/ai-lead-qualification", color: "text-blue-600" },
-                  { title: "AI Call Center", href: "/solutions/ai-call-center", color: "text-emerald-600" },
+                  { title: "AI Outbound Calling", href: "/au/solutions/ai-outbound-calling", color: "text-violet-600" },
+                  { title: "AI Lead Qualification", href: "/au/solutions/ai-lead-qualification", color: "text-blue-600" },
+                  { title: "AI Call Center", href: "/au/solutions/ai-call-center", color: "text-emerald-600" },
                   { title: "AI Appointment Scheduling", href: "/solutions/ai-appointment-scheduling", color: "text-orange-600" },
                 ].map((link, i) => (
                   <a
@@ -481,9 +481,7 @@ export default function AIPhoneAnsweringPage() {
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-white px-10 py-5 text-sm font-bold text-primary shadow-2xl transition-all hover:scale-105 active:scale-95">
                     Start Free Trial
                   </a>
-                  <a href="/Book-Demo" className="rounded-full border border-white/20 bg-white/10 px-10 py-5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20">
-                    Book Private Demo
-                  </a>
+                 
                 </div>
               </div>
               <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />

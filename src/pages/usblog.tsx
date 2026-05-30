@@ -184,6 +184,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "24 min",
   },
+  {
+    slug: "/blog/ai-receptionist-for-dentists",
+    title: "AI Receptionist for Dentists in 2026",
+    excerpt: "Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations.",
+    icon: Phone,
+    color: "from-teal-500 to-emerald-600",
+    category: "Industry",
+    readTime: "22 min",
+  },
 ];
 
 const categories = [

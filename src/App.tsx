@@ -115,6 +115,7 @@ const TwoAMMissedCallsNoAnswer = lazy(() => import("@/pages/blog/2am-missed-call
 const WhyBusinessesSwitchingAIReceptionists2026 = lazy(() => import("@/pages/blog/why-businesses-switching-ai-receptionists-2026"));
 const WhatIsTheDifferenceBetweenAIReceptionistAndChatbot = lazy(() => import("@/pages/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot"));
 const SignsYourBusinessNeedsAIReceptionist = lazy(() => import("@/pages/blog/signs-your-business-needs-ai-receptionist"));
+const AIReceptionistForDentists = lazy(() => import("@/pages/blog/ai-receptionist-for-dentists"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
@@ -123,6 +124,7 @@ const Auhr=lazy(() => import("@/pages/industries/recruitment-hr"));
 const AuGovernment=lazy(() => import("@/pages/industries/Government"));
 const Ausecurity=lazy(() => import("@/pages/industries/security"));
 const AUSolutions=lazy(() => import("@/pages/solutions/ai-phone-answering"));
+const AuOutbound=lazy(()=>import("@/pages/solutions/ai-outbound-calling"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -351,6 +353,7 @@ export default function App() {
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
           <Route path="/solutions/:slug">{() => <UsSolutions />}</Route>
           <Route path="/au/solutions/ai-phone-answering">{() => <AUSolutions />}</Route>
+          <Route path="/au/solutions/ai-outbound-calling">{() => <AuOutbound />}</Route>
           <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
@@ -439,6 +442,7 @@ export default function App() {
           <Route path="/au/blog/why-businesses-switching-ai-receptionists-2026">{() => <WhyBusinessesSwitchingAIReceptionists2026 />}</Route>
           <Route path="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot">{() => <WhatIsTheDifferenceBetweenAIReceptionistAndChatbot />}</Route>
           <Route path="/blog/signs-your-business-needs-ai-receptionist">{() => <SignsYourBusinessNeedsAIReceptionist />}</Route>
+          <Route path="/blog/ai-receptionist-for-dentists">{() => <AIReceptionistForDentists />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>
