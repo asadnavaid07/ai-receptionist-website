@@ -4,9 +4,9 @@ import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
 const headings = [
-  { id: "missing-calls-after-hours", title: "Sign 1: You Are Missing Calls Outside Business Hours" },
-  { id: "team-overwhelmed-repetitive", title: "Sign 2: Your Team Is Overwhelmed With Repetitive Calls" },
-  { id: "slow-response-costing-leads", title: "Sign 3: Slow Response Time Is Costing You Leads" },
+  { id: "missing-calls-after-hours", title: "You Are Missing Calls Outside Business Hours" },
+  { id: "team-overwhelmed-repetitive", title: "Your Team Is Overwhelmed With Repetitive Calls" },
+  { id: "slow-response-costing-leads", title: " Slow Response Time Is Costing You Leads" },
   { id: "high-call-volumes", title: "Sign 4: You Struggle to Handle High Call Volumes" },
   { id: "lacks-24-7-support", title: "Sign 5: Your Business Lacks 24/7 Customer Support" },
   { id: "inconsistent-communication", title: "Sign 6: Inconsistent Customer Communication Is Hurting Your Brand" },
@@ -60,9 +60,9 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                 </div>
 
                 <img
-                  src="/BlogPictures/What-Is-an-AI-Receptionist.png"
-                  alt="Top 7 signs your business needs an AI receptionist"
-                  title="Top 7 signs your business needs an AI receptionist"
+                  src="/BlogPictures/signs-your-business-needs-ai-receptionist.png"
+                  alt="signs-your-business-needs-ai-receptionist"
+                  title="signs-your-business-needs-ai-receptionist"
                   className="w-full rounded-2xl shadow-xl"
                 />
 
@@ -81,7 +81,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                 </p>
 
                 {/* Sign 1 */}
-                <h2 id="missing-calls-after-hours">Sign 1: You Are Missing Calls Outside Business Hours</h2>
+                <h2 id="missing-calls-after-hours">You Are Missing Calls Outside Business Hours</h2>
 
                 <h3>What happens when leads try to reach you after hours</h3>
                 <p>
@@ -107,7 +107,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                 </p>
 
                 {/* Sign 2 */}
-                <h2 id="team-overwhelmed-repetitive">Sign 2: Your Team Is Overwhelmed With Repetitive Calls</h2>
+                <h2 id="team-overwhelmed-repetitive">Your Team Is Overwhelmed With Repetitive Calls</h2>
 
                 <h3>Common repetitive inquiries businesses receive daily</h3>
                 <p>
@@ -130,14 +130,9 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                 </p>
 
                 {/* Sign 3 */}
-                <h2 id="slow-response-costing-leads">Sign 3: Slow Response Time Is Costing You Leads</h2>
+                <h2 id="slow-response-costing-leads">Slow Response Time Is Costing You Leads</h2>
 
-                <img
-                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees.png"
-                  alt="AI receptionist vs traditional response time comparison"
-                  title="AI receptionist vs traditional response time"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+
 
                 <h3>Customer expectations for instant answers in competitive markets</h3>
                 <p>
