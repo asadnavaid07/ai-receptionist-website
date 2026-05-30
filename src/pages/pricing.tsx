@@ -124,7 +124,8 @@ const pricingFaqs = [
   },
 ];
 
-const comparisonFeatures = [
+function buildComparisonFeatures(pricing: CountryPricingConfig) {
+  return [
   {
     name: "Monthly Minutes",
     payg: "Pay per use",
@@ -134,7 +135,7 @@ const comparisonFeatures = [
   },
   {
     name: "Per-Minute Cost",
-    payg: "$0.25/min",
+    payg: pricing.payg.overageLabel,
     starter: "Included",
     professional: "Included",
     enterprise: "Included"
@@ -272,7 +273,8 @@ const comparisonFeatures = [
     professional: false,
     enterprise: true
   },
-];
+  ];
+}
 
 function FeatureCell({ value }: { value: boolean | string }) {
   if (typeof value === "boolean") {
@@ -305,6 +307,7 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
   });
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
+  const comparisonFeatures = buildComparisonFeatures(pricing);
 
   return (
     <div className="min-h-screen bg-background text-foreground">

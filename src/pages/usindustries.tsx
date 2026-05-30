@@ -26,6 +26,15 @@ import {
   Users,
   Check,
   ChevronDown,
+  UtensilsCrossed,
+  Sparkles,
+  Shield,
+  Home,
+  Droplets,
+  Wind,
+  Scale,
+  Smile,
+  Lock,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -199,7 +208,7 @@ export default function IndustriesPage() {
     canonical: "https://callacy.com/industries",
   });
 
-  const industryCards =[
+const industryCards = [
   {
     title: "Real Estate",
     description:
@@ -217,20 +226,60 @@ export default function IndustriesPage() {
     gradient: "from-rose-500 to-pink-600",
   },
   {
-    title: "Legal",
+    title: "Dental",
     description:
-      "Handle client intake conversations professionally, collect initial case details, schedule consultations, and keep communication flowing.",
-    icon: Briefcase,
-    href: "/industries/legal",
+      "Streamline patient scheduling, handle appointment confirmations, insurance queries, and follow-up care reminders with professional AI voice interactions.",
+    icon: Smile,
+    href: "/industry/dental",
+    gradient: "from-teal-500 to-cyan-600",
+  },
+  {
+    title: "Law Firm",
+    description:
+      "Handle client intake, initial consultations, case inquiries, and document requests professionally while maintaining confidentiality and responsiveness.",
+    icon: Scale,
+    href: "/industries/law-firm",
     gradient: "from-violet-500 to-purple-600",
   },
   {
-    title: "Home Services",
+    title: "HVAC",
     description:
-      "Manage service requests, quote inquiries, appointment confirmations, and dispatch coordination for trades and service businesses.",
-    icon: Wrench,
-    href: "/industries/home-services",
-    gradient: "from-emerald-500 to-teal-600",
+      "Manage emergency repair calls, maintenance scheduling, quote requests, and customer service for heating, ventilation, and air conditioning services.",
+    icon: Wind,
+    href: "/industries/hvac",
+    gradient: "from-amber-500 to-orange-600",
+  },
+  {
+    title: "Plumbing",
+    description:
+      "Respond quickly to emergency calls, schedule repairs, provide quotes, and handle routine maintenance requests for plumbing services.",
+    icon: Droplets,
+    href: "/industries/plumbing",
+    gradient: "from-blue-500 to-cyan-600",
+  },
+  {
+    title: "Electricians",
+    description:
+      "Handle service calls, emergency electrical issues, installation quotes, and maintenance scheduling with fast and reliable AI communication.",
+    icon: Zap,
+    href: "/industries/electrician",
+    gradient: "from-yellow-500 to-amber-600",
+  },
+  {
+    title: "Roofing",
+    description:
+      "Capture roof repair and replacement inquiries, schedule inspections, provide quotes, and manage follow-ups for residential and commercial properties.",
+    icon: Home,
+    href: "/industry/roofing",
+    gradient: "from-slate-500 to-stone-600",
+  },
+  {
+    title: "Locksmith",
+    description:
+      "Respond to emergency lockout situations, handle key replacement requests, security system inquiries, and schedule lock installations efficiently.",
+    icon: Lock,
+    href: "/industries/locksmith",
+    gradient: "from-zinc-600 to-slate-700",
   },
   {
     title: "Automotive",
@@ -241,6 +290,30 @@ export default function IndustriesPage() {
     gradient: "from-orange-500 to-amber-600",
   },
   {
+    title: "Insurance",
+    description:
+      "Handle policy inquiries, claims reporting, renewal reminders, and customer support with clear and professional AI voice conversations.",
+    icon: Shield,
+    href: "/industry/insurance",
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    title: "Salons & Spa",
+    description:
+      "Manage appointment bookings, rescheduling, service inquiries, and customer reminders for salons, spas, and beauty services.",
+    icon: Sparkles,
+    href: "/industries/salon-and-spa",
+    gradient: "from-pink-500 to-rose-600",
+  },
+  {
+    title: "Restaurants",
+    description:
+      "Take reservations, handle takeout and delivery orders, answer menu questions, and manage customer inquiries efficiently.",
+    icon: UtensilsCrossed,
+    href: "/industries/resturant",
+    gradient: "from-red-500 to-orange-600",
+  },
+  {
     title: "Education",
     description:
       "Help manage student inquiries, admissions communication, program information requests, parent calls, and administrative follow-ups.",
@@ -248,22 +321,7 @@ export default function IndustriesPage() {
     href: "/industries/education",
     gradient: "from-cyan-500 to-sky-600",
   },
-  {
-    title: "Hospitality",
-    description:
-      "Improve guest communication by automating reservations, booking inquiries, service requests, confirmations, and common front-desk conversations.",
-    icon: Waves,
-    href: "/industries/hospitality",
-    gradient: "from-fuchsia-500 to-pink-600",
-  },
-  {
-    title: "Recruitment",
-    description:
-      "Streamline hiring workflows with AI voice conversations that help screen applicants, answer candidate questions, and schedule interviews.",
-    icon: Users,
-    href: "/industries/recruitment",
-    gradient: "from-yellow-500 to-orange-600",
-  },
+ 
 ];
 
   const features = [
@@ -449,6 +507,7 @@ export default function IndustriesPage() {
               </div>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {industryCards.map((industry, idx) => (
+                  <Link href={industry.href}>
                   <SolutionCard
                     key={idx}
                     title={industry.title}
@@ -457,7 +516,8 @@ export default function IndustriesPage() {
                     href={industry.href}
                     index={idx}
                     gradient={industry.gradient}
-                  />
+                    />
+                    </Link>
                 ))}
               </div>
             </div>
