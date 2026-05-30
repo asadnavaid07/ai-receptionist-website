@@ -63,7 +63,7 @@ export default function AIReceptionistForDentists() {
                 </div>
 
                 <img
-                  src="/BlogPictures/What-Is-an-AI-Receptionist.png"
+                  src="/BlogPictures/ai-receptionist-for-dentists.png"
                   alt="AI receptionist for dentists"
                   title="AI receptionist for dentists"
                   className="w-full rounded-2xl shadow-xl"
@@ -186,6 +186,12 @@ export default function AIReceptionistForDentists() {
 
                 {/* Section 6 */}
                 <h2 id="daily-operations">How Dental Clinics Use AI in Daily Operations</h2>
+                 <img
+                  src="/BlogPictures/ai-receptionist-for-dentists-2.png"
+                  alt="AI receptionist for dentists"
+                  title="AI receptionist for dentists"
+                  className="w-full rounded-2xl shadow-xl"
+                />
                 <p>
                   Artificial intelligence is becoming deeply integrated into daily dental office operations.
                 </p>
