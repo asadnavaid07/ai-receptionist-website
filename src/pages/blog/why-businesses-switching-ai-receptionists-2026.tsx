@@ -61,7 +61,7 @@ export default function WhyBusinessesSwitchingAIReceptionists2026() {
                 </div>
 
                 <img
-                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees.png"
+                  src="/BlogPictures/why-businesses-switching-ai-receptionists-2026-AU.png"
                   alt="Why businesses are switching to AI receptionists in 2026"
                   title="Why businesses are switching to AI receptionists in 2026"
                   className="w-full rounded-2xl shadow-xl"
@@ -180,12 +180,7 @@ export default function WhyBusinessesSwitchingAIReceptionists2026() {
                   Adoption isn't even across sectors. A handful of Australian industries have moved faster, driven by clear pain points and a strong return-on-investment case.
                 </p>
 
-                <img
-                  src="/BlogPictures/AI-Receptionists-vs-Human-Employees-2.png"
-                  alt="Industries leading AI receptionist adoption in Australia"
-                  title="Industries leading AI receptionist adoption in Australia"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+               
 
                 <h3>Healthcare Clinics</h3>
                 <p>
@@ -285,6 +280,12 @@ export default function WhyBusinessesSwitchingAIReceptionists2026() {
 
                 {/* Section 7 */}
                 <h2 id="what-jobs-ai-replacing">What Jobs Is AI Replacing in 2026?</h2>
+                <img
+                  src="/BlogPictures/why-businesses-switching-ai-receptionists-2026-AU-2.png"
+                  alt="Why businesses are switching to AI receptionists in 2026"
+                  title="Why businesses are switching to AI receptionists in 2026"
+                  className="w-full rounded-2xl shadow-xl"
+                />
                 <p>
                   The honest picture is selective rather than sweeping. Some functions are shrinking, others are evolving, and many are simply being reshaped.
                 </p>
