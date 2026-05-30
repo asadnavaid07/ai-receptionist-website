@@ -39,6 +39,16 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   useEffect(() => {
     const isCountryPage = !!countryConfig;
 
+    // Set the html lang attribute to match the country
+    const langMap: Record<string, string> = {
+      us: "en-US",
+      au: "en-AU",
+      uk: "en-GB",
+      nz: "en-NZ",
+      ca: "en-CA",
+    };
+    document.documentElement.lang = langMap[countryConfig?.country ?? "us"] ?? "en-US";
+
     document.title = isCountryPage
       ? countryConfig!.pageTitle
       : "AI Receptionist for Businesses | Human-Like Voice AI | Callacy";

@@ -175,6 +175,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "18 min",
   },
+  {
+    slug: "/blog/signs-your-business-needs-ai-receptionist",
+    title: "Top 7 Signs Your Business Needs an AI Receptionist Right Now",
+    excerpt: "Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it's time to switch to an AI receptionist and why US businesses are making the move right now.",
+    icon: Phone,
+    color: "from-red-500 to-rose-600",
+    category: "Guide",
+    readTime: "24 min",
+  },
 ];
 
 const categories = [
