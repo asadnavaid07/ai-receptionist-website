@@ -15,29 +15,16 @@ import {
   Phone,
   Check,
   X,
-  Zap,
-  Building2,
-  Sparkles,
   ArrowRight,
   HelpCircle,
   Clock,
   Shield,
   TrendingUp,
-  Users,
   Globe,
   Gift,
   Calendar,
   MessageSquare,
-  Webhook,
-  GitBranch,
-  Plug,
-  Star,
-  Landmark,
-  CheckCircle2,
   Headphones,
-  BellRing,
-  Ticket,
-  Brain,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PublicHeader from "@/components/layout/public-header";
@@ -84,28 +71,7 @@ const benefits = [
   },
 ];
 
-const useCases = [
-  {
-    icon: Phone,
-    title: "Missed Call Recovery",
-    description: "Automatically call back missed leads within minutes, increasing conversion rates by up to 40%.",
-  },
-  {
-    icon: Calendar,
-    title: "Appointment Booking",
-    description: "Book, reschedule, and cancel appointments during live calls with real-time calendar sync.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Lead Qualification",
-    description: "Qualify leads using natural conversation, then route hot prospects to your sales team instantly.",
-  },
-  {
-    icon: Headphones,
-    title: "Customer Support",
-    description: "Handle common inquiries, troubleshoot issues, and escalate complex cases to humans seamlessly.",
-  },
-];
+
 
 const pricingFaqs = [
   {
@@ -159,27 +125,153 @@ const pricingFaqs = [
 ];
 
 const comparisonFeatures = [
-  { name: "Monthly Minutes", payg: "Pay per use", starter: "500", professional: "1,800", enterprise: "Unlimited" },
-  { name: "Per-Minute Cost", payg: "$0.25/min", starter: "Included", professional: "Included", enterprise: "Included" },
-  { name: "AI Agents", payg: "3", starter: "3", professional: "10", enterprise: "Unlimited" },
-  { name: "Concurrent Calls", payg: "2", starter: "2", professional: "5", enterprise: "Unlimited" },
-  { name: "Free Phone Number", payg: "1 included", starter: "1 included", professional: "1 included", enterprise: "1 included" },
-  { name: "NL Workflow Automations", payg: "3 free/month", starter: "2 included", professional: "5 included", enterprise: "Unlimited" },
-  { name: "Quote Automation", payg: true, starter: true, professional: true, enterprise: true },
-  { name: "Invoice Automation", payg: true, starter: true, professional: true, enterprise: true },
-  { name: "Appointment Booking", payg: true, starter: true, professional: true, enterprise: true },
-  { name: "Analytics Dashboard", payg: "Basic", starter: "Basic", professional: "Advanced", enterprise: "Enterprise Suite" },
-  { name: "Voice Quality", payg: "Standard", starter: "Standard", professional: "HD", enterprise: "Ultra HD" },
-  { name: "API Access", payg: true, starter: true, professional: true, enterprise: true },
-  { name: "Call Recordings", payg: true, starter: true, professional: true, enterprise: true },
-  { name: "Transcriptions", payg: false, starter: false, professional: true, enterprise: true },
-  { name: "Webhook Integrations", payg: false, starter: false, professional: true, enterprise: true },
-  { name: "CRM Integrations", payg: false, starter: false, professional: true, enterprise: true },
-  { name: "Custom Agent Personas", payg: false, starter: false, professional: true, enterprise: true },
-  { name: "White-Label Solution", payg: false, starter: false, professional: false, enterprise: true },
-  { name: "Dedicated Support", payg: false, starter: false, professional: false, enterprise: true },
-  { name: "SLA Guarantees", payg: false, starter: false, professional: false, enterprise: true },
-  { name: "On-Premise Option", payg: false, starter: false, professional: false, enterprise: true },
+  {
+    name: "Monthly Minutes",
+    payg: "Pay per use",
+    starter: "500",
+    professional: "1,800",
+    enterprise: "Unlimited"
+  },
+  {
+    name: "Per-Minute Cost",
+    payg: "$0.25/min",
+    starter: "Included",
+    professional: "Included",
+    enterprise: "Included"
+  },
+  {
+    name: "AI Agents",
+    payg: "3",
+    starter: "3",
+    professional: "10",
+    enterprise: "Unlimited"
+  },
+  {
+    name: "Concurrent Calls",
+    payg: "2",
+    starter: "2",
+    professional: "5",
+    enterprise: "Unlimited"
+  },
+  {
+    name: "Free Phone Number",
+    payg: "1 included",
+    starter: "1 included",
+    professional: "1 included",
+    enterprise: "1 included"
+  },
+  {
+    name: "NL Workflow Automations",
+    payg: "Not included",
+    starter: "2 included",
+    professional: "5 included",
+    enterprise: "Unlimited"
+  },
+  {
+    name: "Quote Automation",
+    payg: true,
+    starter: true,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "Invoice Automation",
+    payg: true,
+    starter: true,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "Appointment Booking",
+    payg: true,
+    starter: true,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "Analytics Dashboard",
+    payg: "Basic",
+    starter: "Basic",
+    professional: "Advanced",
+    enterprise: "Enterprise Suite"
+  },
+  {
+    name: "Voice Quality",
+    payg: "Standard",
+    starter: "Standard",
+    professional: "HD",
+    enterprise: "Ultra HD"
+  },
+  {
+    name: "API Access",
+    payg: true,
+    starter: true,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "Call Recordings",
+    payg: true,
+    starter: true,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "Transcriptions",
+    payg: false,
+    starter: false,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "Webhook Integrations",
+    payg: false,
+    starter: false,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "CRM Integrations",
+    payg: false,
+    starter: false,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "Custom Agent Personas",
+    payg: false,
+    starter: false,
+    professional: true,
+    enterprise: true
+  },
+  {
+    name: "White-Label Solution",
+    payg: false,
+    starter: false,
+    professional: false,
+    enterprise: true
+  },
+  {
+    name: "Dedicated Support",
+    payg: false,
+    starter: false,
+    professional: false,
+    enterprise: true
+  },
+  {
+    name: "SLA Guarantees",
+    payg: false,
+    starter: false,
+    professional: false,
+    enterprise: true
+  },
+  {
+    name: "On-Premise Option",
+    payg: false,
+    starter: false,
+    professional: false,
+    enterprise: true
+  },
 ];
 
 function FeatureCell({ value }: { value: boolean | string }) {

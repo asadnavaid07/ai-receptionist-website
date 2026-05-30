@@ -195,9 +195,9 @@ export default function App() {
           
           <Route path="/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/au/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
-          <Route path="/pricing/uk">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
-          <Route path="/pricing/nz">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
-          <Route path="/pricing/ca">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
+          <Route path="/uk/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
+          <Route path="/nz/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
+          <Route path="/ca/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
 
           {/* Core Static Sub-Pages */}
           <Route path="/au/about">{() => <AboutPage />}</Route>
