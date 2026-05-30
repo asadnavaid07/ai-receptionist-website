@@ -300,10 +300,15 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
   //   setCountryConfig(getCountryFromUrl());
   // }, []);
 
+  const country = countryConfig?.country;
+  const canonicalUrl = country && country !== "us"
+    ? `https://callacy.com/${country}/pricing`
+    : "https://callacy.com/pricing";
+
   useSEO({
     title: "Pricing | Callacy AI Phone Agent Plans",
     description: "Transparent, flexible pricing for AI phone agents. Pay As You Go, Starter, and Professional plans. No lock-in contracts. Start with a free trial.",
-    canonical: "https://callacy.com/pricing",
+    canonical: canonicalUrl,
   });
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;

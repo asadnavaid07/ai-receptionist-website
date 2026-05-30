@@ -185,7 +185,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
 export const US_CONFIG = COUNTRY_CONFIGS.us;
 
 export const COUNTRY_ROUTES: Record<CountryCode, string> = {
-  us: "/us",
+  us: "",
   uk: "/uk",
   au: "/au",
   nz: "/nz",

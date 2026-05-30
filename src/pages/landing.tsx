@@ -39,16 +39,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   useEffect(() => {
     const isCountryPage = !!countryConfig;
 
-    // Set the html lang attribute to match the country
-    const langMap: Record<string, string> = {
-      us: "en-US",
-      au: "en-AU",
-      uk: "en-GB",
-      nz: "en-NZ",
-      ca: "en-CA",
-    };
-    document.documentElement.lang = langMap[countryConfig?.country ?? "us"] ?? "en-US";
-
     document.title = isCountryPage
       ? countryConfig!.pageTitle
       : "AI Receptionist for Businesses | Human-Like Voice AI | Callacy";
@@ -87,23 +77,23 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       }
       canonical.href = canonicalUrl;
 
-      // Use document fragment to batch append operations
+      // Add only the hreflang for the current country page
       if (isCountryPage) {
         const existingHreflangs = document.querySelectorAll('link[rel="alternate"][hreflang]');
         existingHreflangs.forEach((el) => el.remove());
 
+        const code = countryConfig!.country;
+        const hreflangMap: Record<string, string> = {
+          us: "en-US", uk: "en-GB", au: "en-AU", nz: "en-NZ", ca: "en-CA",
+        };
+
         const fragment = document.createDocumentFragment();
-        ALL_COUNTRY_CODES.forEach((code) => {
-          const link = document.createElement("link");
-          link.rel = "alternate";
-          link.hreflang = COUNTRY_CONFIGS[code].currency === "GBP" ? "en-GB"
-            : COUNTRY_CONFIGS[code].currency === "AUD" ? "en-AU"
-            : COUNTRY_CONFIGS[code].currency === "NZD" ? "en-NZ"
-            : COUNTRY_CONFIGS[code].currency === "CAD" ? "en-CA"
-            : "en-US";
-          link.href = `https://callacy.com${COUNTRY_ROUTES[code]}`;
-          fragment.appendChild(link);
-        });
+        const link = document.createElement("link");
+        link.rel = "alternate";
+        link.hreflang = hreflangMap[code] ?? "en-US";
+        link.href = `https://callacy.com${COUNTRY_ROUTES[code]}`;
+        fragment.appendChild(link);
+
         const xDefault = document.createElement("link");
         xDefault.rel = "alternate";
         xDefault.hreflang = "x-default";

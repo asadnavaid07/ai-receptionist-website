@@ -276,11 +276,26 @@ function ScrollToTop() {
   return null;
 }
 
+function LangManager() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const lang =
+      location.startsWith("/au") ? "en-AU" :
+      location.startsWith("/uk") ? "en-GB" :
+      location.startsWith("/nz") ? "en-NZ" :
+      location.startsWith("/ca") ? "en-CA" :
+      "en-US";
+    document.documentElement.lang = lang;
+  }, [location]);
+  return null;
+}
+
 export default function App() {
   return (
     <>
       <CanonicalManager />
       <ScrollToTop />
+      <LangManager />
       <GeoRedirect />
       <Suspense fallback={<PageLoader />}>
         <Switch>
