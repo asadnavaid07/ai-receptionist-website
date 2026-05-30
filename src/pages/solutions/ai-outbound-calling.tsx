@@ -85,9 +85,9 @@ export default function AIOutboundCallingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Outbound Calling — Never Miss a ${slug} | Callacy AI`,
+    title: `AI Outbound Calling — Never Miss OutBound Calling | Callacy AI`,
     description: "Callacy deploys intelligent AI outbound calling agents that reach more leads, run consistent conversations, and book appointments around the clock without adding headcount.",
-    canonical: `https://callacy.com/solutions/${slug}`,
+    canonical: `https://callacy.com/au/solutions/ai-outbound-calling`,
   });
 
   const painPoints = [
@@ -180,7 +180,7 @@ export default function AIOutboundCallingPage() {
               <ChevronRight size={12} />
               <li><a href="/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
               <ChevronRight size={12} />
-              <li className="text-foreground">{slug}</li>
+              <li className="text-foreground">AI Outbound Calling</li>
             </ol>
           </nav>
 

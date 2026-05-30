@@ -85,9 +85,9 @@ export default function AIPhoneAnsweringPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
  const { slug } = useParams();
   useSEO({
-    title: `AI Phone Answering — Never Miss a ${slug} | Callacy AI`,
+    title: `AI Phone Answering — Never Miss a Phone Answering Call | Callacy AI`,
     description: "Transform your inbound calls into a 24/7 revenue engine. Our AI answers instantly, qualifies every lead, and books appointments without the overhead of a full-time receptionist.",
-    canonical: `https://callacy.com/au/solutions/${slug}`,
+    canonical: `https://callacy.com/au/solutions/ai-phone-answering`,
   });
 
   const painPoints = [
