@@ -413,16 +413,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
 
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
 
-  const handleSelectAgent = useCallback((id: DemoScenario) => {
-    if (isConnected) { disconnect(); resetTurnstile(); }
-    setIsCustomMode(false);
-    setSelectedScenario(id);
-  }, [isConnected, disconnect, resetTurnstile]);
 
-  const handleSelectCustom = useCallback(() => {
-    if (isConnected) { disconnect(); resetTurnstile(); }
-    setIsCustomMode(true);
-  }, [isConnected, disconnect, resetTurnstile]);
 
 const handleMicClick = useCallback(async () => {
   if (isConnected) {
@@ -521,7 +512,7 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       <WorldMapBackground>
  <div
-  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left"
+  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-2 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left"
 >
         
         <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
@@ -537,7 +528,7 @@ const handleMicClick = useCallback(async () => {
               alt="star"
               width="25"
               height="25"
-              className="w-[20px] h-[20px] sm:w-[25px] sm:h-[25px]"
+              className="w-[20px] h-[20px] sm:w-[20px] sm:h-[20px]"
             />
         
         </span>
@@ -551,10 +542,10 @@ const handleMicClick = useCallback(async () => {
       </div>
 
       {/* Heading */}
-      <div className="relative flex flex-col lg:gap-2 xl:gap-3 2xl:gap-4 z-10">
+      <div className="relative flex flex-col lg:gap-2 xl:gap-2 2xl:gap-4 z-10">
 
         {headline ? (
-          <h1 className="text-[2.6rem] font-[900]  leading-[40px] md:text-[54px] xl:text-[58px] md:font-bold 2xl:text-6xl text-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+          <h1 className="text-[2.6rem] font-[900]  leading-[40px] md:text-[54px] xl:text-[54px] md:font-bold 2xl:text-6xl text-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
             {headline.includes('Answers Every Call Like a Human') ? (
               <>
                 {headline.split('Answers Every Call Like a Human')[0]}
@@ -565,13 +556,13 @@ const handleMicClick = useCallback(async () => {
           </h1>
         ) : (
           <>
-            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black leading-[40px] md:text-[54px] xl:text-[58px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
+            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
               World’s First{" "}
               <span className="]">
                 Intelligent
               </span>
             </h1>
-            <h2 className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] md:text-[54px] xl:text-[58px] 2xl:text-6xl xl:text-6xl md:font-bold md:leading-[52px] tracking-tight ">
+            <h2 className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl xl:text-6xl md:font-bold md:leading-[52px] tracking-tight ">
               Phone AI That Thinks
               
               Speaks & Acts
@@ -708,14 +699,7 @@ const handleMicClick = useCallback(async () => {
           <div className="flex items-start justify-center">
             <div className='relative flex justify-center items-end lg:items-baseline  h-full w-full max-w-[640px]'>
               
-              {/* <div className="flex top-[24%] w-full max-w-[533px] md:max-w-[367px] lg:max-w-[505px] items-center justify-between gap-40 absolute z-20">
-                <div className="_hfa relative  flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px] rounded-full">
-                  <img src="/New/phone.svg" alt="phone" loading="lazy" className="relative z-10 w-[60px] lg:w-full lg:max-w-[90px] lg:h-[90px] rounded-full object-cover" />
-                </div>
-                <div className="_hfb relative flex justify-center items-center w-[60px] lg:w-full lg:max-w-[100px] lg:h-[100px]  rounded-full">
-                  <img src="/New/message.svg" alt="phone" loading="lazy" className="relative z-10 w-auto lg:w-full lg:max-w-[90px] lg:h-[90px] rounded-full object-contain" />
-                </div>
-              </div> */}
+              
               <div
   className="
     hero-glass inline-flex items-center gap-4 absolute top-[55%] z-20
@@ -732,7 +716,7 @@ const handleMicClick = useCallback(async () => {
       alt="star"
       width="100"
       height="100"
-      className="max-w-[30px] md:max-w-[70px]"
+      className="max-w-[30px] md:max-w-[50px]"
     />
   </div>
 
@@ -772,7 +756,7 @@ const handleMicClick = useCallback(async () => {
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className="w-full z-40 absolute top-[90%]  lg:top-[73%] xl:top-[77%] 2xl:top-[84%] overflow-hidden"
+        <div className={`w-full z-40 absolute top-[90%]  lg:top-[73%] ${countryConfig?.country === "au" ? "xl:top-[70%]" : "xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
