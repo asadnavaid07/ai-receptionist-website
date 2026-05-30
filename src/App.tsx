@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, type CSSProperties } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
@@ -22,7 +22,6 @@ const Blog                      = lazy(() => import("@/pages/blog"));
 const UsIndustries              = lazy(() => import("@/pages/usindustries"));
 const IndustriesPage            = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
-const NewLandingPage             = lazy(() => import("@/pages/ServicesType"));
 const SolutionPage                = lazy(() => import("@/pages/Solution"));
 const AIPhoneAnsweringPage        = lazy(() => import("@/pages/solutions/ai-phone-answering"));
 
@@ -135,10 +134,99 @@ function NotFound() {
   );
 }
 
+function Sk({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <div style={style} className={`animate-pulse rounded-md bg-slate-200 dark:bg-slate-700 ${className ?? ""}`} />
+  );
+}
+
 function PageLoader() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+    <div className="min-h-screen bg-white dark:bg-slate-950">
+      {/* Nav skeleton */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+          <div className="flex items-center gap-3">
+            <Sk className="w-8 h-8 rounded-lg" />
+            <Sk className="w-24 h-5" />
+          </div>
+          <div className="hidden md:flex items-center gap-6">
+            {[80, 72, 56, 64, 48, 56].map((w, i) => (
+              <Sk key={i} className={`h-4 w-${w < 60 ? "[48px]" : "[80px]"}`} style={{ width: w }} />
+            ))}
+          </div>
+          <div className="hidden md:flex gap-3">
+            <Sk className="w-20 h-9 rounded-md" />
+            <Sk className="w-24 h-9 rounded-md" />
+          </div>
+        </div>
+      </div>
+
+      {/* Hero skeleton */}
+      <div className="pt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <Sk className="w-32 h-6 rounded-full" />
+              <div className="space-y-3">
+                <Sk className="h-12 w-full rounded-xl" />
+                <Sk className="h-12 w-4/5 rounded-xl" />
+                <Sk className="h-12 w-3/5 rounded-xl" />
+              </div>
+              <div className="space-y-2">
+                <Sk className="h-5 w-full rounded" />
+                <Sk className="h-5 w-11/12 rounded" />
+                <Sk className="h-5 w-3/4 rounded" />
+              </div>
+              <div className="flex gap-4 pt-2">
+                <Sk className="w-36 h-12 rounded-md" />
+                <Sk className="w-32 h-12 rounded-md" />
+              </div>
+              {/* Trust badges */}
+              <div className="flex gap-4 pt-2">
+                {[1, 2, 3].map((i) => (
+                  <Sk key={i} className="w-24 h-8 rounded-full" />
+                ))}
+              </div>
+            </div>
+            {/* Phone/image placeholder */}
+            <div className="hidden lg:flex justify-center">
+              <Sk className="w-72 h-[480px] rounded-3xl" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Marquee strip */}
+      <div className="py-6 border-y border-slate-100 dark:border-slate-800">
+        <div className="flex gap-8 px-8">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <Sk key={i} className="w-28 h-6 rounded shrink-0" />
+          ))}
+        </div>
+      </div>
+
+      {/* Feature cards */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="text-center mb-12 space-y-3">
+          <Sk className="w-40 h-6 rounded-full mx-auto" />
+          <Sk className="w-80 h-10 rounded-xl mx-auto" />
+          <Sk className="w-64 h-5 rounded mx-auto" />
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <div key={i} className="rounded-2xl border border-slate-100 dark:border-slate-800 p-6 space-y-4">
+              <Sk className="w-12 h-12 rounded-xl" />
+              <Sk className="w-3/4 h-6 rounded" />
+              <div className="space-y-2">
+                <Sk className="h-4 w-full rounded" />
+                <Sk className="h-4 w-5/6 rounded" />
+                <Sk className="h-4 w-4/6 rounded" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -222,6 +310,8 @@ export default function App() {
           <Route path="/docs">{() => <DocsPage />}</Route>
           <Route path="/au/docs">{() => <DocsPage />}</Route>
 
+{/*  */}
+
           {/* Dynamic Marketing & Solution Directories */}
           <Route path="/solutions">{() => <SolutionPage />}</Route>
           <Route path="/solutions/ai-phone-answering">{() => <UsaIPhoneAnsweringPage />}</Route>
@@ -249,7 +339,7 @@ export default function App() {
           <Route path="/au/industries/automative">{() => <AuAutomative/>}</Route>
           <Route path="/au/industries/government">{() => <AuGovernment/>}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
-          <Route path="/industries/recruitment-hr">{() => <Auhr />}</Route>
+          <Route path="/au/industries/recruitment-hr">{() => <Auhr />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
           <Route path="/industries/plumbing">{() => <UsPlumbing />}</Route>
           <Route path="/industries/real-estate">{() => <UsRealestate />}</Route>

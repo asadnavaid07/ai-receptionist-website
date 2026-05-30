@@ -24,8 +24,13 @@ import {
   GraduationCap,
   Waves,
   Users,
-  Check,
+ 
   ChevronDown,
+  Shield,
+  Plane,
+  ShoppingCart,
+  Scale,
+  Landmark,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -68,48 +73,7 @@ function SolutionCard({ title, description, icon: Icon, href, index, gradient }:
 }
 
 /* ─── Inline ComparisonTable ─── */
-function ComparisonTable() {
-  const rows = [
-    { feature: "Availability", traditional: "Business Hours Only", callacy: "24/7/365 Anywhere" },
-    { feature: "Simultaneous Calls", traditional: "Limited by Staff", callacy: "Infinite Scaling" },
-    { feature: "Lead Sync", traditional: "Manual Entry/CSV", callacy: "Real-time CRM Integration" },
-    { feature: "Response Time", traditional: "Minutes to Days", callacy: "Instant (Zero Latency)" },
-    { feature: "Cost per Interaction", traditional: "$5.00 - $15.00+", callacy: "$0.12 - $0.45" },
-    { feature: "Multilingual Support", traditional: "Language Specific Staff", callacy: "80+ Languages Native" },
-    { feature: "Emotional Consistency", traditional: "Varies by Mood/Stress", callacy: "Always Professional" },
-    { feature: "Analytics depth", traditional: "Basic call logs", callacy: "Deep sentiment & transcript AI" },
-  ];
 
-  return (
-    <div className="mt-16 overflow-hidden rounded-3xl border border-border/60 bg-white dark:bg-slate-800 shadow-sm">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-border/50 bg-slate-50 dark:bg-slate-900/50">
-              <th className="p-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Feature</th>
-              <th className="p-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Traditional Systems</th>
-              <th className="p-6 text-sm font-semibold uppercase tracking-wider text-primary">Callacy AI Agents</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border/40">
-            {rows.map((row, idx) => (
-              <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
-                <td className="p-6 text-foreground font-medium">{row.feature}</td>
-                <td className="p-6 text-muted-foreground">{row.traditional}</td>
-                <td className="p-6 text-foreground font-semibold">
-                  <span className="flex items-center gap-2">
-                    <Check className="text-green-500 flex-shrink-0" size={16} />
-                    {row.callacy}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
 
 /* ─── Inline FAQSection ─── */
 function FAQItem({ question, answer }: { question: string; answer: string }) {
@@ -199,7 +163,15 @@ export default function IndustriesPage() {
     canonical: "https://callacy.com/au/industries",
   });
 
-  const industryCards =[
+ const industryCards = [
+  {
+    title: "Healthcare",
+    description:
+      "Support patient communication with intelligent voice automation for appointment requests, inquiry handling, follow-ups, and routing urgent calls.",
+    icon: Stethoscope,
+    href: "/au/industries/healthcare",
+    gradient: "from-rose-500 to-pink-600",
+  },
   {
     title: "Real Estate",
     description:
@@ -209,60 +181,84 @@ export default function IndustriesPage() {
     gradient: "from-blue-500 to-indigo-600",
   },
   {
-    title: "Healthcare",
+    title: "Financial Services",
     description:
-      "Support patient communication with intelligent voice automation for appointment requests, inquiry handling, follow-ups, and routing urgent calls.",
-    icon: Stethoscope,
-    href: "/industries/healthcare",
-    gradient: "from-rose-500 to-pink-600",
+      "Handle client inquiries, appointment scheduling, loan and mortgage queries, and provide professional support for banks, advisors, and financial institutions.",
+    icon: Landmark,
+    href: "/au/industries/financial-services",
+    gradient: "from-emerald-500 to-teal-600",
   },
   {
     title: "Legal",
     description:
       "Handle client intake conversations professionally, collect initial case details, schedule consultations, and keep communication flowing.",
-    icon: Briefcase,
-    href: "/industries/legal",
+    icon: Scale,
+    href: "/au/industries/legal",
     gradient: "from-violet-500 to-purple-600",
-  },
-  {
-    title: "Home Services",
-    description:
-      "Manage service requests, quote inquiries, appointment confirmations, and dispatch coordination for trades and service businesses.",
-    icon: Wrench,
-    href: "/industries/home-services",
-    gradient: "from-emerald-500 to-teal-600",
-  },
-  {
-    title: "Automotive",
-    description:
-      "Assist with service bookings, test drive requests, customer inquiries, trade-in interest, and parts-related calls while maintaining experience.",
-    icon: Car,
-    href: "/industries/automotive",
-    gradient: "from-orange-500 to-amber-600",
   },
   {
     title: "Education",
     description:
       "Help manage student inquiries, admissions communication, program information requests, parent calls, and administrative follow-ups.",
     icon: GraduationCap,
-    href: "/industries/education",
+    href: "/au/industry/education",
     gradient: "from-cyan-500 to-sky-600",
   },
   {
-    title: "Hospitality",
+    title: "E-commerce & Retail",
     description:
-      "Improve guest communication by automating reservations, booking inquiries, service requests, confirmations, and common front-desk conversations.",
-    icon: Waves,
-    href: "/industries/hospitality",
+      "Automate customer support, handle order inquiries, product information requests, delivery updates, and after-sales service for online stores.",
+    icon: ShoppingCart,
+    href: "/au/industries/e-commerce",
+    gradient: "from-amber-500 to-orange-600",
+  },
+  {
+    title: "Hospitality & Travel",
+    description:
+      "Improve guest experience by automating reservations, booking inquiries, service requests, confirmations, and travel-related customer support.",
+    icon: Plane,
+    href: "/au/industries/hospital-travel",
     gradient: "from-fuchsia-500 to-pink-600",
   },
   {
-    title: "Recruitment",
+    title: "Tradies",
+    description:
+      "Manage service requests, quote inquiries, emergency callouts, appointment confirmations, and customer coordination for trades and home services.",
+    icon: Wrench,
+    href: "/au/industries/tradies",
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    title: "Automotive",
+    description:
+      "Assist with service bookings, test drive requests, customer inquiries, trade-in interest, and parts-related calls.",
+    icon: Car,
+    href: "/au/industries/automotive",
+    gradient: "from-orange-500 to-amber-600",
+  },
+  {
+    title: "Recruitment & HR",
     description:
       "Streamline hiring workflows with AI voice conversations that help screen applicants, answer candidate questions, and schedule interviews.",
     icon: Users,
-    href: "/industries/recruitment",
+    href: "/au/industries/recruitment-hr",
     gradient: "from-yellow-500 to-orange-600",
+  },
+  {
+    title: "Government",
+    description:
+      "Provide efficient public service communication, handle citizen inquiries, appointment scheduling, and information requests with professional tone.",
+    icon: Globe,
+    href: "/au/industries/government",
+    gradient: "from-slate-600 to-blue-700",
+  },
+  {
+    title: "Security",
+    description:
+      "Manage alarm responses, service inquiries, quote requests, and customer support for security systems and protection services.",
+    icon: Shield,
+    href: "/au/industries/security",
+    gradient: "from-zinc-700 to-slate-800",
   },
 ];
 
@@ -449,6 +445,7 @@ export default function IndustriesPage() {
               </div>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {industryCards.map((industry, idx) => (
+                  <Link href={industry.href}>
                   <SolutionCard
                     key={idx}
                     title={industry.title}
@@ -458,6 +455,7 @@ export default function IndustriesPage() {
                     index={idx}
                     gradient={industry.gradient}
                   />
+                    </Link>
                 ))}
               </div>
             </div>
