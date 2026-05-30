@@ -370,6 +370,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "22 min"
   },
+  {
+    slug: "/au/blog/why-businesses-switching-ai-receptionists-2026",
+    title: "Why Australian Businesses Are Switching to AI Receptionists in 2026",
+    excerpt: "Australian businesses from Sydney are ditching traditional front desks for AI receptionists. Discover why the switch is accelerating in 2026 and what it means for your business.",
+    icon: Phone,
+    color: "from-blue-500 to-violet-500",
+    category: "Guide",
+    readTime: "20 min"
+  },
 
 ];
 

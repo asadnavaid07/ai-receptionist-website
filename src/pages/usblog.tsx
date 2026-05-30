@@ -166,6 +166,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "25 min",
   },
+  {
+    slug: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",
+    title: "What Is the Difference Between an AI Receptionist and a Chatbot?",
+    excerpt: "Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems.",
+    icon: Mic,
+    color: "from-violet-500 to-indigo-500",
+    category: "Guide",
+    readTime: "18 min",
+  },
 ];
 
 const categories = [
