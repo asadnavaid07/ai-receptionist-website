@@ -33,6 +33,15 @@ const blogPosts = [
     readTime: "20 min",
   },
   {
+    slug: "/au/blog/ai-receptionist-medical-practice-sydney",
+    title: "AI Receptionist for Medical Practice in Sydney",
+    excerpt: "Sydney clinics are rebuilding the front desk with AI-powered reception. See how it handles calls, bookings & after-hours patient access without missing care.",
+    icon: Stethoscope,
+    color: "from-teal-500 to-cyan-500",
+    category: "Healthcare",
+    readTime: "30 min",
+  },
+  {
     slug: "/au/blog/best-ai-receptionist-services-in-melbourne",
     title: "Best AI Receptionist Services in Melbourne",
     excerpt: "Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business.",
