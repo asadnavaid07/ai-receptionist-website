@@ -18,6 +18,7 @@ const SecurityPage              = lazy(() => import("@/pages/security"));
 const GDPRPage                  = lazy(() => import("@/pages/gdpr"));
 const CookiesPage               = lazy(() => import("@/pages/cookies"));
 const DocsPage                  = lazy(() => import("@/pages/docs"));
+const USDocsPage                  = lazy(() => import("@/pages/usdocs"));
 const Blog                      = lazy(() => import("@/pages/blog"));
 const UsIndustries              = lazy(() => import("@/pages/usindustries"));
 const IndustriesPage            = lazy(() => import("@/pages/industries"));
@@ -25,6 +26,9 @@ const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/health
 const SolutionPage                = lazy(() => import("@/pages/Solution"));
 const AIPhoneAnsweringPage        = lazy(() => import("@/pages/solutions/ai-phone-answering"));
 
+const USWhitelabel=lazy(()=>import("@/pages/blog/white-label-calling"));
+const USworkflow=lazy(()=>import("@/pages/blog/voice-based-automation"));
+const USmissedCall=lazy(() => import("@/pages/missed-call-automation"));
 const TheAnatomyOfAIPhoneAgent  = lazy(() => import("@/pages/blog/the-anatomy-of-an-ai-phone-agent"));
 const HowAIPhoneAgentsHandleMultipleCalls = lazy(() => import("@/pages/blog/how-ai-phone-agents-handle-multiple-calls"));
 const StopOutboundCallsSpam = lazy(() => import("@/pages/blog/stop-outbound-calls-spam-ai-phone-agents"));
@@ -116,6 +120,9 @@ const WhyBusinessesSwitchingAIReceptionists2026 = lazy(() => import("@/pages/blo
 const WhatIsTheDifferenceBetweenAIReceptionistAndChatbot = lazy(() => import("@/pages/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot"));
 const SignsYourBusinessNeedsAIReceptionist = lazy(() => import("@/pages/blog/signs-your-business-needs-ai-receptionist"));
 const AIReceptionistForDentists = lazy(() => import("@/pages/blog/ai-receptionist-for-dentists"));
+const BestAIReceptionistDentalClinics = lazy(() => import("@/pages/blog/best-ai-receptionist-dental-clinics"));
+const USAIReceptionistPlumbingBusinessesSanFrancisco = lazy(() => import("@/pages/blog/us-ai-receptionist-plumbing-businesses-san-francisco"));
+const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
@@ -325,7 +332,7 @@ export default function App() {
           {/* Compliance & Legal Chunks */}
           <Route path="/au/privacy">{() => <PrivacyPage />}</Route>
           <Route path="/privacy">{() => <UsPrivacy />}</Route>
-          <Route path="/au/security">{() => <UsSecurity />}</Route>
+          <Route path="/security">{() => <UsSecurity />}</Route>
           <Route path="/gdpr">{() => <UsGdpr />}</Route>
           <Route path="/cookies">{() => <UsCookies />}</Route>
           <Route path="/au/terms">{() => <TermsPage />}</Route>
@@ -335,10 +342,13 @@ export default function App() {
           <Route path="/terms">{() => <USTermsPage />}</Route>
 
           {/* Docs Viewports */}
-          <Route path="/docs">{() => <DocsPage />}</Route>
+          <Route path="/docs">{() => <USDocsPage     />}</Route>
           <Route path="/au/docs">{() => <DocsPage />}</Route>
 
 {/*  */}
+          <Route path="/missed-call-automation">{() => <USmissedCall />}</Route>
+          <Route path="/voice-workflow-automation">{() => <USworkflow />}</Route>
+          <Route path="/white-label-ai-calling">{() => <USWhitelabel />}</Route>
 
           {/* Dynamic Marketing & Solution Directories */}
           <Route path="/solutions">{() => <SolutionPage />}</Route>
@@ -388,6 +398,7 @@ export default function App() {
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/blog">{() => <UsBlog />}</Route>
+          <Route path="/au/blog/ai-receptionist-medical-practice-sydney">{() => <AIReceptionistMedicalPracticeSydney />}</Route>
           <Route path="/au/blog/the-anatomy-of-an-ai-phone-agent">{() => <TheAnatomyOfAIPhoneAgent />}</Route>
           <Route path="/au/blog/how-ai-phone-agents-handle-multiple-calls">{() => <HowAIPhoneAgentsHandleMultipleCalls />}</Route>
           <Route path="/au/blog/stop-outbound-calls-spam-ai-phone-agents">{() => <StopOutboundCallsSpam />}</Route>
@@ -445,6 +456,8 @@ export default function App() {
           <Route path="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot">{() => <WhatIsTheDifferenceBetweenAIReceptionistAndChatbot />}</Route>
           <Route path="/blog/signs-your-business-needs-ai-receptionist">{() => <SignsYourBusinessNeedsAIReceptionist />}</Route>
           <Route path="/blog/ai-receptionist-for-dentists">{() => <AIReceptionistForDentists />}</Route>
+          <Route path="/blog/best-ai-receptionist-dental-clinics">{() => <BestAIReceptionistDentalClinics />}</Route>
+          <Route path="/blog/ai-receptionist-plumbing-businesses-san-francisco">{() => <USAIReceptionistPlumbingBusinessesSanFrancisco />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>

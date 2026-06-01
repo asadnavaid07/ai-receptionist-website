@@ -803,7 +803,7 @@ function useSectionSEO(activeSection: string) {
     setMeta("keywords", keywords);
     setMeta("og:title", title, true);
     setMeta("og:description", description, true);
-    setMeta("og:url", `${SITE}/docs#${activeSection}`, true);
+    setMeta("og:url", `${SITE}/au/docs#${activeSection}`, true);
     setMeta("twitter:title", title, true);
     setMeta("twitter:description", description, true);
 
@@ -813,7 +813,7 @@ function useSectionSEO(activeSection: string) {
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = `${SITE}/docs#${activeSection}`;
+    canonical.href = `${SITE}/au/docs#${activeSection}`;
 
     const existingLd = document.getElementById("docs-section-jsonld");
     if (existingLd) existingLd.remove();

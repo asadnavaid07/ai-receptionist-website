@@ -84,16 +84,7 @@ export default function PublicFooter() {
     <IconTiktok />
   </a>
 
-  <a
-    href="https://github.com/callacyai"
-    aria-label="Callacy AI on GitHub"
-    rel="noopener noreferrer"
-    target="_blank"
-    className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
-    data-testid="link-github"
-  >
-    <IconGithub />
-  </a>
+ 
 </div>
             </div>
             
