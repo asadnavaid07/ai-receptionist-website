@@ -133,7 +133,8 @@ const Ausecurity=lazy(() => import("@/pages/industries/security"));
 const AUSolutions=lazy(() => import("@/pages/solutions/ai-phone-answering"));
 const AuOutbound=lazy(()=>import("@/pages/solutions/ai-outbound-calling"));
 const AuAppointment=lazy(()=>import("@/pages/solutions/ai-appointment-booking"));
-const AUlead=lazy(()=>import("@/pages/solutions/ai-lead-qualification"))
+const AUlead=lazy(()=>import("@/pages/solutions/ai-lead-qualification"));
+const AUcustomer=lazy(()=>import("@/pages/solutions/ai-customer-support"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -368,6 +369,7 @@ export default function App() {
           <Route path="/au/solutions/ai-outbound-calling">{() => <AuOutbound />}</Route>
           <Route path="/au/solutions/ai-appointment-booking">{() => <AuAppointment />}</Route>
           <Route path="/au/solutions/ai-lead-qualification">{() => <AUlead />}</Route>
+          <Route path="/au/solutions/ai-customer-support">{() => <AUcustomer />}</Route>
           <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
