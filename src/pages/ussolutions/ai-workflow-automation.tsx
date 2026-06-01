@@ -133,7 +133,7 @@ const useCases = [
     description:
       "Electrical faults do not wait for a convenient time to show up. Callacy fields the call, figures out the urgency, and either dispatches your team or books the next available slot, without pulling you away from a job you are already on.",
     gradient: "from-blue-500 to-indigo-600",
-    slug:"/industry/electricians"
+    slug:"/industries/electricians"
   },
   {
     icon: House ,
