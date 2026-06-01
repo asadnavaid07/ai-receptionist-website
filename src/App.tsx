@@ -114,7 +114,8 @@ const AIReceptionistForRestaurantsAustralia = lazy(() => import("@/pages/blog/ai
 const BestAIReceptionistToolsStartupsSanFrancisco = lazy(() => import("@/pages/blog/best-ai-receptionist-tools-startups-in-san-francisco"));
 const HowDoesAnAIReceptionistWork = lazy(() => import("@/pages/blog/how-does-an-ai-receptionist-work"));
 const BestAIReceptionistInAustralia = lazy(() => import("@/pages/blog/best-ai-receptionist-in-australia"));
-const BestAIAnsweringServiceLawFirmsAustralia = lazy(() => import("@/pages/blog/best-ai-answering-service-law-firms-australia"));
+const BestAIAnsweringServiceLawFirmsAustralia = lazy(() => import("@/pages/blog/best-ai-answering-service-law-firms-australia"))
+const BestVirtualAnsweringServicesSmallBusinesses = lazy(() => import("@/pages/blog/best-virtual-answering-services-small-businesses"));
 const TwoAMMissedCallsNoAnswer = lazy(() => import("@/pages/blog/2am-missed-calls-no-answer"));
 const WhyBusinessesSwitchingAIReceptionists2026 = lazy(() => import("@/pages/blog/why-businesses-switching-ai-receptionists-2026"));
 const WhatIsTheDifferenceBetweenAIReceptionistAndChatbot = lazy(() => import("@/pages/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot"));
@@ -135,6 +136,8 @@ const AuOutbound=lazy(()=>import("@/pages/solutions/ai-outbound-calling"));
 const AuAppointment=lazy(()=>import("@/pages/solutions/ai-appointment-booking"));
 const AUlead=lazy(()=>import("@/pages/solutions/ai-lead-qualification"));
 const AUcustomer=lazy(()=>import("@/pages/solutions/ai-customer-support"));
+const AUaiWorkflow=lazy(()=>import("@/pages/solutions/ai-workflow-automation"));
+const AUcrm=lazy(()=>import("@/pages/solutions/ai-crm-platform"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -370,6 +373,8 @@ export default function App() {
           <Route path="/au/solutions/ai-appointment-booking">{() => <AuAppointment />}</Route>
           <Route path="/au/solutions/ai-lead-qualification">{() => <AUlead />}</Route>
           <Route path="/au/solutions/ai-customer-support">{() => <AUcustomer />}</Route>
+          <Route path="/au/solutions/ai-workflow-automation">{() => <AUaiWorkflow />}</Route>
+          <Route path="/au/solutions/ai-crm-platform">{() => <AUcrm />}</Route>
           <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
@@ -455,6 +460,7 @@ export default function App() {
           <Route path="/au/blog/how-does-an-ai-receptionist-work">{() => <HowDoesAnAIReceptionistWork />}</Route>
           <Route path="/au/blog/best-ai-receptionist-in-australia">{() => <BestAIReceptionistInAustralia />}</Route>
           <Route path="/au/blog/best-ai-answering-service-law-firms-australia">{() => <BestAIAnsweringServiceLawFirmsAustralia />}</Route>
+          <Route path="/au/blog/best-virtual-answering-services-small-businesses">{() => <BestVirtualAnsweringServicesSmallBusinesses />}</Route>
           <Route path="/blog/2am-missed-calls-no-answer">{() => <TwoAMMissedCallsNoAnswer />}</Route>
           <Route path="/au/blog/why-businesses-switching-ai-receptionists-2026">{() => <WhyBusinessesSwitchingAIReceptionists2026 />}</Route>
           <Route path="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot">{() => <WhatIsTheDifferenceBetweenAIReceptionistAndChatbot />}</Route>

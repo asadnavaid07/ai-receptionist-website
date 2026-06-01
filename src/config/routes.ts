@@ -65,6 +65,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-for-dentists",                                                        priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-plumbing-businesses-san-francisco",                                   priority: 0.8, changefreq: "monthly" },
+  { path: "/au/blog/best-virtual-answering-services-small-businesses",                                  priority: 0.8, changefreq: "monthly" },
 
   // Legal (low priority, search engines still index)
   { path: "/privacy",                    priority: 0.3, changefreq: "yearly"  },

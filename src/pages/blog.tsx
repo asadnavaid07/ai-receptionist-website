@@ -388,6 +388,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "20 min"
   },
+  {
+    slug: "/au/blog/best-virtual-answering-services-small-businesses",
+    title: "Best Virtual Answering Services for Small Businesses",
+    excerpt: "Looking for the best virtual answering services for small businesses? Compare top providers, AI vs human options, pricing & key features for Australian businesses in 2026.",
+    icon: Phone,
+    color: "from-blue-500 to-cyan-500",
+    category: "Guide",
+    readTime: "30 min"
+  },
 
 ];
 
