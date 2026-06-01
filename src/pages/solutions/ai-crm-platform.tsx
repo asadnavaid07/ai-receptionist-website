@@ -121,14 +121,14 @@ export default function AICRMPlatformPage() {
     },
     {
       title: "E-commerce & Retail",
-      slug: '/au/industries/ecommerce',
+      slug: '/au/industries/e-commerce',
       description: "Where's my order? Can I exchange this? Do you have it in stock? These are the questions that flood support lines during sales weekends, product launches, and the holiday rush. The AI handles them at any volume, keeps customers informed, and routes anything complex to a human agent.",
       gradient: "from-blue-500 to-indigo-600",
       icon: "🛒"
     },
     {
       title: "Hospitality",
-      slug: '/au/industries/hospitality',
+      slug: '/au/industries/healthcare',
       description: "Reservations, table changes, room enquiries, dietary requests, late arrivals. Front-of-house staff can only juggle so many calls at a time. The AI takes the booking pressure off, syncs every confirmed guest into your reservation system, and lets your floor team focus on the experience.",
       gradient: "from-emerald-500 to-teal-600",
       icon: "🏨"
