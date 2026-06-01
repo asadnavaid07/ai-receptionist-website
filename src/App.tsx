@@ -122,7 +122,7 @@ const WhatIsTheDifferenceBetweenAIReceptionistAndChatbot = lazy(() => import("@/
 const SignsYourBusinessNeedsAIReceptionist = lazy(() => import("@/pages/blog/signs-your-business-needs-ai-receptionist"));
 const AIReceptionistForDentists = lazy(() => import("@/pages/blog/ai-receptionist-for-dentists"));
 const BestAIReceptionistDentalClinics = lazy(() => import("@/pages/blog/best-ai-receptionist-dental-clinics"));
-const USAIReceptionistPlumbingBusinessesSanFrancisco = lazy(() => import("@/pages/blog/us-ai-receptionist-plumbing-businesses-san-francisco"));
+const USAIReceptionistPlumbingBusinessesSanFrancisco = lazy(() => import("@/pages/blog/us-ai-receptionist-plumbing-businesses-san-francisco"))
 const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
@@ -139,6 +139,8 @@ const AUcustomer=lazy(()=>import("@/pages/solutions/ai-customer-support"));
 const AUaiWorkflow=lazy(()=>import("@/pages/solutions/ai-workflow-automation"));
 const AUcrm=lazy(()=>import("@/pages/solutions/ai-crm-platform"));
 const AIcallcenter=lazy(()=>import("@/pages/solutions/ai-call-center"));
+const AUCustom=lazy(()=>import("@/pages/solutions/ai-custom-agents"));
+const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platform"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -377,7 +379,9 @@ export default function App() {
           <Route path="/au/solutions/ai-workflow-automation">{() => <AUaiWorkflow />}</Route>
           <Route path="/au/solutions/ai-crm-platform">{() => <AUcrm />}</Route>
           <Route path="/au/solutions/ai-call-center">{() => <AIcallcenter />}</Route>
-          <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
+          <Route path="/au/solutions/ai-custom-agents">{() => <AUCustom />}</Route>
+          <Route path="/au/solutions/ai-communication-platform">{() => <AUcommunication />}</Route>
+         <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
           <Route path="/industries">{() => <UsIndustries />}</Route>
