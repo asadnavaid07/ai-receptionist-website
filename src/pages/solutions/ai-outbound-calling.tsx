@@ -178,7 +178,7 @@ export default function AIOutboundCallingPage() {
             <ol className="flex items-center space-x-2 text-xs font-medium text-muted-foreground uppercase tracking-widest">
               <li><a href="/" className="hover:text-foreground transition-colors">Home</a></li>
               <ChevronRight size={12} />
-              <li><a href="/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
+              <li><a href="/au/solutions" className="hover:text-foreground transition-colors">Solutions</a></li>
               <ChevronRight size={12} />
               <li className="text-foreground">AI Outbound Calling</li>
             </ol>
