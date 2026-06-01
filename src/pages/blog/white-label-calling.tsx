@@ -27,7 +27,7 @@ const articleSchema = {
   "@type": "Article",
   "headline": "White Label AI Calling Platform | Launch Your Own AI Agent | Callacy",
   "description": "Learn about Callacy's White Label Calling solution, which lets agencies and businesses offer AI phone agent services under their own brand. Customize the platform, manage clients with ease, and leverage built-in billing.",
-  "url": "https://callacy.com/au/blog/white-label-calling",
+  "url": "https://callacy.com/white-label-ai-calling",
   "datePublished": "2025-02-15",
   "dateModified": "2025-04-12",
   "author": { "@type": "Organization", "name": "Callacy", "url": "https://callacy.com" },
@@ -40,10 +40,10 @@ export default function WhiteLabelCalling() {
     <>
       <title>White Label AI Calling Platform | Launch Your Own AI Agent | Callacy</title>
       <meta name="description" content="Learn about Callacy's White Label Calling solution, which lets agencies and businesses offer AI phone agent services under their own brand. Customize the platform, manage clients with ease, and leverage built-in billing to create new revenue streams with AI calls." />
-      <link rel="canonical" href="https://callacy.com/au/blog/white-label-calling" />
+      <link rel="canonical" href="https://callacy.com/white-label-ai-calling" />
       <meta property="og:title" content="White Label AI Calling Platform | Launch Your Own AI Agent | Callacy" />
       <meta property="og:description" content="Launch your own branded AI calling platform. Callacy's white-label solution gives agencies full customization, unlimited sub-accounts, and built-in billing." />
-      <meta property="og:url" content="https://callacy.com/au/blog/white-label-calling" />
+      <meta property="og:url" content="https://callacy.com/white-label-ai-calling" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -271,21 +271,8 @@ export default function WhiteLabelCalling() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-center mb-8">Explore More Features</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <Link href="/blog/ai-call-routing">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-pink-500/50 transition-colors cursor-pointer group">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-                      <Zap className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold group-hover:text-pink-500 transition-colors">AI Call Routing</h3>
-                      <p className="text-sm text-muted-foreground">Smartly direct every call</p>
-                    </div>
-                    <ArrowRight className="w-5 h-5 ml-auto text-muted-foreground group-hover:text-pink-500 transition-colors" />
-                  </div>
-                </div>
-              </Link>
-              <Link href="/blog/voice-based-automation">
+              
+              <Link href="/voice-workflow-automation">
                 <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-pink-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">

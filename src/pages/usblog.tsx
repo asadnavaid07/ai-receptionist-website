@@ -202,6 +202,15 @@ const blogPosts = [
     category: "Comparison",
     readTime: "35 min",
   },
+  {
+    slug: "/blog/ai-receptionist-plumbing-businesses-san-francisco",
+    title: "AI Receptionist for Plumbing Businesses in San Francisco",
+    excerpt: "Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company.",
+    icon: Wrench,
+    color: "from-blue-500 to-cyan-500",
+    category: "Industry",
+    readTime: "30 min",
+  },
 ];
 
 const categories = [
