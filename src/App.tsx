@@ -138,6 +138,7 @@ const AUlead=lazy(()=>import("@/pages/solutions/ai-lead-qualification"));
 const AUcustomer=lazy(()=>import("@/pages/solutions/ai-customer-support"));
 const AUaiWorkflow=lazy(()=>import("@/pages/solutions/ai-workflow-automation"));
 const AUcrm=lazy(()=>import("@/pages/solutions/ai-crm-platform"));
+const AIcallcenter=lazy(()=>import("@/pages/solutions/ai-call-center"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -375,6 +376,7 @@ export default function App() {
           <Route path="/au/solutions/ai-customer-support">{() => <AUcustomer />}</Route>
           <Route path="/au/solutions/ai-workflow-automation">{() => <AUaiWorkflow />}</Route>
           <Route path="/au/solutions/ai-crm-platform">{() => <AUcrm />}</Route>
+          <Route path="/au/solutions/ai-call-center">{() => <AIcallcenter />}</Route>
           <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
