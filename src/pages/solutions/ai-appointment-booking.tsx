@@ -111,11 +111,28 @@ export default function AIAppointmentBookingPage() {
     { title: "Live Call Handoff", description: "When a caller needs a human touch, the AI transfers seamlessly to the right team member without losing conversation context.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
   ];
 
-  const useCases = [
-    { title: "Security", slug: '/au/industries/security', description: "Security firms handle urgent calls at all hours. The AI appointment booking agent captures alarm inquiries, schedules site assessments, and routes emergency calls to the right operative instantly, with no opportunity missed, day or night.", gradient: "from-rose-500 to-pink-600", icon: "🔒" },
-    { title: "Ecommerce & Retail", slug: '/au/industries/ecommerce-retail', description: "Customer calls do not slow down after checkout. Handle order inquiries, product questions, and return requests around the clock. The AI logs every interaction and automatically books follow-up appointments with your sales or support team.", gradient: "from-blue-500 to-indigo-600", icon: "🛒" },
-    { title: "Legal", slug: '/au/industries/legal', description: "Law firms cannot afford to let potential client calls go unanswered. The AI appointment booking system qualifies incoming enquiries, gathers initial case details, and schedules consultations directly into your calendar without manual coordination.", gradient: "from-emerald-500 to-teal-600", icon: "⚖️" },
-  ];
+const useCases = [
+  { 
+    title: "Tradies", 
+    slug: '/au/industries/tradies', 
+    description: "When you are on the tools, picking up the phone is not always possible. The AI appointment booking agent answers every call, captures job details, and schedules site visits directly into your calendar. No more missed quote requests, no more playing phone tag at the end of a long day.", 
+    icon: "🛠️" 
+  },
+  { 
+    title: "Automotive", 
+    slug: '/au/industries/automotive', 
+    description: "Workshops and dealerships receive a constant stream of service enquiries, parts requests, and test drive bookings. The system handles it all around the clock, qualifies each caller, and slots bookings into your schedule without a service advisor lifting a finger", 
+    gradient: "from-blue-500 to-indigo-600", 
+    icon: "🚗" 
+  },
+  { 
+    title: "Real Estate", 
+    slug: '/au/industries/real-estate', 
+    description: "Buyer and tenant enquiries do not follow office hours. The AI appointment booking agent fields every call, gathers property interest details, and books inspection appointments instantly. Your agents spend less time answering repeat questions and more time closing deals.", 
+    gradient: "from-emerald-500 to-teal-600", 
+    icon: "🏠" 
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "Instant (1st Ring)", human: "20–45 seconds average" },
@@ -325,7 +342,8 @@ export default function AIAppointmentBookingPage() {
                   Comparison
                 </span>
                 <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">
-                  AI Answering vs.{" "}
+            AI Appointment Booking vs.{" "}
+
                   <span className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
                     Human Receptionists
                   </span>
