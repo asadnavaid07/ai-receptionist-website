@@ -16,7 +16,7 @@ export default function PublicFooter() {
     return (
      <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 border-t border-border/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-12">
+          <div className="grid md:grid-cols-6 gap-8 mb-12">
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <img src="/logo.webp" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="w-9 h-9 rounded-xl object-cover" />
@@ -115,6 +115,113 @@ export default function PublicFooter() {
                 <li><Link href={p("/gdpr")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">GDPR</Link></li>
               </ul>
             </nav>
+            {isUS && (
+
+              <nav aria-label="Industries">
+              <h4 className="font-semibold mb-4">Industries</h4>
+              <ul className="space-y-2" role="list">
+              <li><Link href="/au/industries/healthcare" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-privacy"> Healthcare   </Link></li>
+              <li><Link href="/au/industries/financial-services" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-terms">Financial Services</Link></li>
+              <li><Link href="/au/industries/legal" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-security">Legal</Link></li>
+              <li><Link href="/au/industries/real-estate" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">Real Estate</Link></li>
+              
+               <li><Link href="/au/industries/tradies" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">Tradies</Link></li>
+                <li><Link href="/au/industries/recruitment-hr" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">Recruitment & HR</Link></li>
+               </ul>
+              </nav>
+    )
+            }
+            {isUS && (
+
+              <nav aria-label="Industries">
+              <h4 className="font-semibold mb-4"> Solutions</h4>
+              <ul className="space-y-2" role="list">
+              <li><Link href="/au/solutions/ai-phone-answering" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-privacy"> AI Phone Answering </Link></li>
+              <li><Link href="/au/solutions/ai-appointment-booking" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-terms">AI Appointment Booking</Link></li>
+              <li><Link href="/au/solutions/ai-lead-qualification" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-security">AI Lead Qualification</Link></li>
+              <li><Link href="/au/solutions/ai-outbound-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr"> AI Outbound Calling</Link></li>
+              
+               <li><Link href="/au/solutions/ai-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">AI Workflow Automation</Link></li>
+                <li><Link href="/au/solutions/ai-customer-support" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">AI Customer Support</Link></li>
+               </ul>
+              </nav>
+    )
+            }
+            {!isUS && (
+  <nav aria-label="Industries">
+    <h4 className="font-semibold mb-4">Industries</h4>
+    <ul className="space-y-2" role="list">
+      <li>
+        <Link href="/industries/healthcare" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Healthcare
+        </Link>
+      </li>
+      <li>
+        <Link href="/industry/dental" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Dental
+        </Link>
+      </li>
+      <li>
+        <Link href="/industries/law-firm" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Law Firm
+        </Link>
+      </li>
+      <li>
+        <Link href="/industries/real-estate" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Real Estate
+        </Link>
+      </li>
+      <li>
+        <Link href="/industries/hvac" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          HVAC
+        </Link>
+      </li>
+      <li>
+        <Link href="/industries/plumbing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Plumbing
+        </Link>
+      </li>
+    </ul>
+  </nav>
+)}
+
+{!isUS && (
+  <nav aria-label="Solutions">
+    <h4 className="font-semibold mb-4">Solutions</h4>
+    <ul className="space-y-2" role="list">
+      <li>
+        <Link href="/solutions/ai-phone-answering" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Phone Answering
+        </Link>
+      </li>
+      <li>
+        <Link href="/solutions/ai-appointment-booking" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Appointment Booking
+        </Link>
+      </li>
+      <li>
+        <Link href="/solutions/ai-lead-qualification" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Lead Qualification
+        </Link>
+      </li>
+      <li>
+        <Link href="/solutions/ai-outbound-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Outbound Calling
+        </Link>
+      </li>
+      <li>
+        <Link href="/solutions/ai-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Workflow Automation
+        </Link>
+      </li>
+      <li>
+        <Link href="/solutions/ai-call-center" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Call Center
+        </Link>
+      </li>
+    </ul>
+  </nav>
+)}
           </div>
           
           <div className="border-t border-border/50 pt-8 text-center">
