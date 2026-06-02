@@ -105,7 +105,7 @@ export default function USBestAIReceptionistSmallBusiness() {
           padding: 0 0 40px;
         }
         .blog-smb .hero-image img {
-          width: 100%; border-radius: 8px;
+          width: 80%; border-radius: 8px;
           display: block;
           box-shadow: 0 8px 40px rgba(26,24,21,0.1);
         }
@@ -446,8 +446,7 @@ export default function USBestAIReceptionistSmallBusiness() {
         {/* Full-width title area */}
         <div className="hero-top smb-wrap">
           <Link href="/blog" className="back-link">← Back to Blog</Link>
-          <div className="kicker">SaaS · Buyer's Guide · 12 min read</div>
-          <h1 className="title">8 Best AI Receptionist for <em>Small Business</em> in 2026</h1>
+         <h1 className="title">8 Best AI Receptionist for <em>Small Business</em> in 2026</h1>
         </div>
 
         {/* Full-width hero image */}
@@ -466,11 +465,7 @@ export default function USBestAIReceptionistSmallBusiness() {
             <p className="lede">
               Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around $126,000 a year to missed calls, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.
             </p>
-            <div className="byline">
-              <div><strong>Updated</strong><br />June 2026</div>
-              <div><strong>Category</strong><br />Voice AI</div>
-              <div><strong>For</strong><br />Owners &amp; Operators</div>
-            </div>
+          
 
             <section className="stat-strip">
               <div className="stat-grid">
