@@ -211,6 +211,15 @@ const blogPosts = [
     category: "Industry",
     readTime: "30 min",
   },
+  {
+    slug: "/blog/how-to-choose-best-ai-voice-agent-business",
+    title: "How to Choose the Best AI Voice Agent for Your Business",
+    excerpt: "The complete buyer's framework for how to choose the best AI voice agent for your business in 2026, with platform tiers, pricing, integrations & key features.",
+    icon: Mic,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "28 min",
+  },
 ];
 
 const categories = [
