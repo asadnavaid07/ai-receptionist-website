@@ -90,8 +90,8 @@ export default function USBestAIReceptionistSmallBusiness() {
           line-height: 1.7;
           -webkit-font-smoothing: antialiased;
         }
-        .blog-smb .smb-wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-        .blog-smb .hero { padding: 80px 0 40px; }
+        .blog-smb .smb-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+        .blog-smb .hero-top { padding: 72px 0 32px; }
         .blog-smb .back-link {
           display: inline-flex; align-items: center; gap: 6px;
           font-size: 13px; color: var(--muted);
@@ -102,7 +102,6 @@ export default function USBestAIReceptionistSmallBusiness() {
         }
         .blog-smb .back-link:hover { color: var(--accent); }
         .blog-smb .hero-image {
-          margin: 0 0 0;
           padding: 0 0 40px;
         }
         .blog-smb .hero-image img {
@@ -164,7 +163,9 @@ export default function USBestAIReceptionistSmallBusiness() {
           color: #f0c9b1; margin-bottom: 12px;
         }
         .blog-smb .stat .lbl { font-size: 14px; color: rgba(251,248,242,0.6); line-height: 1.4; }
-        .blog-smb .smb-layout article { padding: 20px 0 80px; }
+        .blog-smb .smb-main article { padding: 0 0 40px; }
+        .blog-smb .smb-main .lede { margin-bottom: 24px; }
+        .blog-smb .smb-main .byline { margin-bottom: 40px; }
         .blog-smb h2 {
           font-family: 'Fraunces', serif;
           font-weight: 400;
@@ -337,7 +338,7 @@ export default function USBestAIReceptionistSmallBusiness() {
         .blog-smb .smb-layout {
           max-width: 1240px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding: 0 24px 80px;
           display: flex;
           gap: 56px;
           align-items: flex-start;
@@ -355,12 +356,13 @@ export default function USBestAIReceptionistSmallBusiness() {
           width: 220px;
           flex-shrink: 0;
           position: sticky;
-          top: 100px;
+          top: 80px;
+          align-self: flex-start;
           padding: 28px 24px 24px;
           background: #ffffff;
           border: 1px solid var(--line);
           border-radius: 4px;
-          margin-top: 80px;
+          margin-top: 0;
         }
         .blog-smb .smb-toc-label {
           font-family: 'Fraunces', serif;
@@ -441,30 +443,34 @@ export default function USBestAIReceptionistSmallBusiness() {
       <div className="blog-smb">
         <PublicHeader />
 
+        {/* Full-width title area */}
+        <div className="hero-top smb-wrap">
+          <Link href="/blog" className="back-link">← Back to Blog</Link>
+          <div className="kicker">SaaS · Buyer's Guide · 12 min read</div>
+          <h1 className="title">8 Best AI Receptionist for <em>Small Business</em> in 2026</h1>
+        </div>
+
+        {/* Full-width hero image */}
+        <div className="hero-image smb-wrap">
+          <img
+            src="/BlogPictures/best-ai-receptionist-small-business-in-2026.webp"
+            alt="Best AI Receptionist for Small Business in 2026"
+            title="Best AI Receptionist for Small Business in 2026"
+          />
+        </div>
+
+        {/* Two-column layout starts at the lede paragraph */}
         <div className="smb-layout">
           <div className="smb-main">
 
-            <header className="hero">
-              <Link href="/blog" className="back-link">← Back to Blog</Link>
-              <div className="kicker">SaaS · Buyer's Guide · 12 min read</div>
-              <h1 className="title">8 Best AI Receptionist for <em>Small Business</em> in 2026</h1>
-
-            <div className="hero-image">
-              <img
-                src="/BlogPictures/best-ai-receptionist-small-business-in-2026.webp"
-                alt="Best AI Receptionist for Small Business in 2026"
-                title="Best AI Receptionist for Small Business in 2026"
-              />
+            <p className="lede">
+              Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around $126,000 a year to missed calls, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.
+            </p>
+            <div className="byline">
+              <div><strong>Updated</strong><br />June 2026</div>
+              <div><strong>Category</strong><br />Voice AI</div>
+              <div><strong>For</strong><br />Owners &amp; Operators</div>
             </div>
-              <p className="lede">
-                Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around $126,000 a year to missed calls, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.
-              </p>
-              <div className="byline">
-                <div><strong>Updated</strong><br />June 2026</div>
-                <div><strong>Category</strong><br />Voice AI</div>
-                <div><strong>For</strong><br />Owners &amp; Operators</div>
-              </div>
-            </header>
 
             <section className="stat-strip">
               <div className="stat-grid">
