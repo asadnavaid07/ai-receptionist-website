@@ -15,7 +15,7 @@ const headings = [
 export default function USBestAIReceptionistSmallBusiness() {
   return (
     <>
-      <title>8 Best AI Receptionist for Small Business in 2026 | Callacy</title>
+      <title>8 Best AI Receptionist Solutions for Small Businesses (2026 Guide)</title>
       <meta name="description" content="Compare the 8 best AI receptionist solutions for small businesses in 2026. See pricing, pros, features, appointment booking, and CRM integrations before you choose." />
       <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
       <meta property="og:title" content="8 Best AI Receptionist for Small Business in 2026" />
