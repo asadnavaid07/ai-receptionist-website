@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Post-build optimization script
- * Removes PNG files from dist folder since WebP equivalents exist
- * Saves ~70MB in production bundle
+ * Removes PNG files from dist ONLY when a WebP equivalent exists in the same directory.
+ * Preserves PNGs that have no WebP counterpart (e.g. many BlogPictures).
  */
 
 import fs from 'fs';
@@ -12,37 +12,49 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distPath = path.join(__dirname, '../dist');
 
-function removeFiles(directory, pattern) {
+function removePngsWithWebpEquivalent(directory) {
+  const removed = [];
+  const kept = [];
+
   try {
     const files = fs.readdirSync(directory, { recursive: true });
-    const removed = [];
-    
+
     files.forEach(file => {
+      if (!/\.png$/i.test(file)) return;
+
       const filePath = path.join(directory, file);
-      if (pattern.test(file) && fs.statSync(filePath).isFile()) {
+      if (!fs.statSync(filePath).isFile()) return;
+
+      // Check if a .webp version exists alongside it
+      const webpPath = filePath.replace(/\.png$/i, '.webp');
+      if (fs.existsSync(webpPath)) {
         fs.unlinkSync(filePath);
         removed.push(file);
+      } else {
+        kept.push(file);
       }
     });
-
-    return removed;
   } catch (error) {
-    console.error(`Error removing files: ${error.message}`);
-    return [];
+    console.error(`Error: ${error.message}`);
   }
+
+  return { removed, kept };
 }
 
-console.log('🧹 Post-build optimization: Removing PNG files from dist...\n');
+console.log('🧹 Post-build optimization: Removing PNGs that have a WebP equivalent...\n');
 
-// Remove all .png files from dist (WebP equivalents exist)
-const removedPng = removeFiles(distPath, /\.png$/i);
+const { removed, kept } = removePngsWithWebpEquivalent(distPath);
 
-if (removedPng.length > 0) {
-  const sizeSaved = removedPng.length * 400; // rough estimate ~400KB per PNG on average
-  console.log(`✅ Removed ${removedPng.length} PNG files`);
-  console.log(`   Estimated size saved: ~${(sizeSaved / 1024).toFixed(1)}MB\n`);
+if (removed.length > 0) {
+  const sizeSaved = removed.length * 400;
+  console.log(`✅ Removed ${removed.length} PNG files (WebP equivalent exists)`);
+  console.log(`   Estimated size saved: ~${(sizeSaved / 1024).toFixed(1)}MB`);
 } else {
-  console.log('ℹ️  No PNG files found to remove\n');
+  console.log('ℹ️  No PNG files with WebP equivalents found');
 }
 
-console.log('📊 Build optimization complete!');
+if (kept.length > 0) {
+  console.log(`ℹ️  Kept ${kept.length} PNG files (no WebP equivalent — preserving)`);
+}
+
+console.log('\n📊 Build optimization complete!');
