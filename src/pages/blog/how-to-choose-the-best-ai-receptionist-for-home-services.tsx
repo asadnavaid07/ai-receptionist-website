@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -59,7 +59,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
                   </h1>
                 </div>
                       <img
-                      src="/BlogPictures/how-to-choose-the-best-ai-receptionist-for-home-services.png"
+                      src="/BlogPictures/how-to-choose-the-best-ai-receptionist-for-home-services.webp"
                   alt="How to Choose the Best AI Receptionist for Home Services"
                   title="How to Choose the Best AI Receptionist for Home Services"
                   className="w-full rounded-2xl shadow-xl"
@@ -317,7 +317,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h2 id="behind-scenes">How AI Improves Daily Operations Behind the Scenes</h2>
                  <img
-                      src="/BlogPictures/how-to-choose-the-best-ai-receptionist-for-home-services-2.png"
+                      src="/BlogPictures/how-to-choose-the-best-ai-receptionist-for-home-services-2.webp"
                   alt="How to Choose the Best AI Receptionist for Home Services"
                   title="How to Choose the Best AI Receptionist for Home Services"
                   className="w-full rounded-2xl shadow-xl"

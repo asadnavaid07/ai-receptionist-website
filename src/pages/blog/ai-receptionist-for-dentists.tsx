@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -60,7 +60,7 @@ export default function AIReceptionistForDentists() {
                 </div>
 
                 <img
-                  src="/BlogPictures/ai-receptionist-for-dentists.png"
+                  src="/BlogPictures/ai-receptionist-for-dentists.webp"
                   alt="AI receptionist for dentists"
                   title="AI receptionist for dentists"
                   className="w-full rounded-2xl shadow-xl"
@@ -184,7 +184,7 @@ export default function AIReceptionistForDentists() {
                 {/* Section 6 */}
                 <h2 id="daily-operations">How Dental Clinics Use AI in Daily Operations</h2>
                  <img
-                  src="/BlogPictures/ai-receptionist-for-dentists-2.png"
+                  src="/BlogPictures/ai-receptionist-for-dentists-2.webp"
                   alt="AI receptionist for dentists"
                   title="AI receptionist for dentists"
                   className="w-full rounded-2xl shadow-xl"

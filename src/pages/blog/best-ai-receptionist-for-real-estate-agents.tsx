@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -64,7 +64,7 @@ export default function BestAIReceptionistForRealEstateAgents() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-receptionist-for-real-estate-agents.png"
+                  src="/BlogPictures/best-ai-receptionist-for-real-estate-agents.webp"
                   alt="Best AI Receptionist for Real Estate Agents"
                   title="Best AI Receptionist for Real Estate Agents"
                   className="w-full rounded-2xl shadow-xl"
@@ -112,7 +112,7 @@ export default function BestAIReceptionistForRealEstateAgents() {
 
                 <h2 id="ai-vs-front-desk">Comparing AI Receptionists with Traditional Front Desk Staff</h2>
                  <img
-                  src="/BlogPictures/best-ai-receptionist-for-real-estate-agents-2.png"
+                  src="/BlogPictures/best-ai-receptionist-for-real-estate-agents-2.webp"
                   alt="Best AI Receptionist for Real Estate Agents"
                   title="Best AI Receptionist for Real Estate Agents"
                   className="w-full rounded-2xl shadow-xl"

@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -63,7 +63,7 @@ export default function BestVirtualAnsweringServicesSmallBusinesses() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-virtual-answering-services-small-businesses.png"
+                  src="/BlogPictures/best-virtual-answering-services-small-businesses.webp"
                   alt="Best Virtual Answering Services for Small Businesses"
                   title="Best Virtual Answering Services for Small Businesses"
                   className="w-full rounded-2xl shadow-xl"
@@ -239,7 +239,7 @@ export default function BestVirtualAnsweringServicesSmallBusinesses() {
                 {/* Section 6 */}
                 <h2 id="can-answer-247">Can a Virtual Receptionist Really Answer Calls 24/7?</h2>
                 <img
-                  src="/BlogPictures/best-virtual-answering-services-small-businesses-2.png"
+                  src="/BlogPictures/best-virtual-answering-services-small-businesses-2.webp"
                   alt="Best Virtual Answering Services for Small Businesses"
                   title="Best Virtual Answering Services for Small Businesses"
                   className="w-full rounded-2xl shadow-xl"

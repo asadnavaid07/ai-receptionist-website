@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -64,7 +64,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                 </div>
 
                 <img
-                  src="/BlogPictures/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot.png"
+                  src="/BlogPictures/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot.webp"
                   alt="Difference between an AI receptionist and a chatbot"
                   title="Difference between an AI receptionist and a chatbot"
                   className="w-full rounded-2xl shadow-xl"
@@ -297,7 +297,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                 {/* Section 11 */}
                 <h2 id="human-like-features">The Human-Like Features That Separate Modern AI From Older Bots</h2>
                 <img
-                  src="/BlogPictures/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot-2.png"
+                  src="/BlogPictures/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot-2.webp"
                   alt="Difference between an AI receptionist and a chatbot"
                   title="Difference between an AI receptionist and a chatbot"
                   className="w-full rounded-2xl shadow-xl"

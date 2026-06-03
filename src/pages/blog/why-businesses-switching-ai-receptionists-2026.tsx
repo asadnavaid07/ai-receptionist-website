@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -60,7 +60,7 @@ export default function WhyBusinessesSwitchingAIReceptionists2026() {
                 </div>
 
                 <img
-                  src="/BlogPictures/why-businesses-switching-ai-receptionists-2026-AU.png"
+                  src="/BlogPictures/why-businesses-switching-ai-receptionists-2026-AU.webp"
                   alt="Why businesses are switching to AI receptionists in 2026"
                   title="Why businesses are switching to AI receptionists in 2026"
                   className="w-full rounded-2xl shadow-xl"
@@ -278,7 +278,7 @@ export default function WhyBusinessesSwitchingAIReceptionists2026() {
                 {/* Section 7 */}
                 <h2 id="what-jobs-ai-replacing">What Jobs Is AI Replacing in 2026?</h2>
                 <img
-                  src="/BlogPictures/why-businesses-switching-ai-receptionists-2026-AU-2.png"
+                  src="/BlogPictures/why-businesses-switching-ai-receptionists-2026-AU-2.webp"
                   alt="Why businesses are switching to AI receptionists in 2026"
                   title="Why businesses are switching to AI receptionists in 2026"
                   className="w-full rounded-2xl shadow-xl"

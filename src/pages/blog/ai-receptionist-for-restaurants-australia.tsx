@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -58,7 +58,7 @@ export default function AIReceptionistForRestaurantsAustralia() {
                 </div>
 
                 <img
-                  src="/BlogPictures/ai-receptionist-for-restaurants-australia.png"
+                  src="/BlogPictures/ai-receptionist-for-restaurants-australia.webp"
                   alt="AI Receptionist for Restaurants in Australia"
                   title="AI Receptionist for Restaurants in Australia"
                   className="w-full rounded-2xl shadow-xl"
@@ -168,7 +168,7 @@ export default function AIReceptionistForRestaurantsAustralia() {
                 {/* Section 5 */}
                 <h2 id="modern-restaurant-uses">How AI Is Being Used Across Modern Restaurants</h2>
                  <img
-                  src="/BlogPictures/ai-receptionist-for-restaurants-australia-2.png"
+                  src="/BlogPictures/ai-receptionist-for-restaurants-australia-2.webp"
                   alt="AI Receptionist for Restaurants in Australia"
                   title="AI Receptionist for Restaurants in Australia"
                   className="w-full rounded-2xl shadow-xl"

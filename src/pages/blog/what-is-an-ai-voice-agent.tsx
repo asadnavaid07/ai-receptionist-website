@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -56,7 +56,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   </h1>
                 </div>
                  <img
-                  src="/BlogPictures/what-is-an-ai-voice-agent .png"
+                  src="/BlogPictures/what-is-an-ai-voice-agent .webp"
                   alt="Best AI Phone Answering Service in 2026"
                   title="Best AI Phone Answering Service in 2026"
                   className="w-full rounded-2xl shadow-xl"

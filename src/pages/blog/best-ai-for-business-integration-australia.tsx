@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -58,7 +58,7 @@ export default function BestAIForBusinessIntegrationAustralia() {
                   </h1>
                 </div>
   <img 
-                  src="/BlogPictures/best-ai-for-business-integration-australia.png" 
+                  src="/BlogPictures/best-ai-for-business-integration-australia.webp" 
                   alt="best-ai-for-business-integration-australia"
                   title="best-ai-for-business-integration-australia"
                   className="w-full rounded-2xl shadow-xl"
@@ -161,7 +161,7 @@ export default function BestAIForBusinessIntegrationAustralia() {
                 {/* Section 4 */}
                 <h2 id="best-platforms-australia">Best AI Platforms for Business Integration in Australia</h2>
                  <img 
-                  src="/BlogPictures/best-ai-for-business-integration-australia-2.png" 
+                  src="/BlogPictures/best-ai-for-business-integration-australia-2.webp" 
                   alt="best-ai-for-business-integration-australia"
                   title="best-ai-for-business-integration-australia"
                   className="w-full rounded-2xl shadow-xl"

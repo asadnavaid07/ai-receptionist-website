@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -61,7 +61,7 @@ export default function BestAISchedulingAssistants() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-scheduling-assistants.png"
+                  src="/BlogPictures/best-ai-scheduling-assistants.webp"
                   alt="Best AI Scheduling Assistants in 2026"
                   title="Best AI Scheduling Assistants in 2026"
                   className="w-full rounded-2xl shadow-xl"
@@ -221,7 +221,7 @@ export default function BestAISchedulingAssistants() {
 
                 <h2 id="how-to-use">How to Use AI as a Scheduler</h2>
                   <img
-                  src="/BlogPictures/best-ai-scheduling-assistants-2.png"
+                  src="/BlogPictures/best-ai-scheduling-assistants-2.webp"
                   alt="Best AI Scheduling Assistants in 2026"
                   title="Best AI Scheduling Assistants in 2026"
                   className="w-full rounded-2xl shadow-xl"

@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -60,7 +60,7 @@ export default function BestAIAppointmentBookingHealthcare() {
                 </div>
 
                 <img 
-                  src="/BlogPictures/best-ai-appointment-booking-healthcare.png" 
+                  src="/BlogPictures/best-ai-appointment-booking-healthcare.webp" 
                   alt="Best AI Appointment Booking for Healthcare"
                   title="Best AI Appointment Booking for Healthcare"
                   className="w-full rounded-2xl shadow-xl"
@@ -154,7 +154,7 @@ export default function BestAIAppointmentBookingHealthcare() {
                 <h2 id="top-platforms">Top AI Appointment Booking Platforms for Healthcare</h2>
                 
                 <img 
-                  src="/BlogPictures/best-ai-appointment-booking-healthcare-2.png" 
+                  src="/BlogPictures/best-ai-appointment-booking-healthcare-2.webp" 
                   alt="Top AI Appointment Booking Platforms"
                   title="Top AI Appointment Booking Platforms"
                   className="w-full rounded-2xl shadow-xl"

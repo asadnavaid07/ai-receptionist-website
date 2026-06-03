@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import PublicHeader from "@/components/layout/public-header";
@@ -55,7 +55,7 @@ export default function BestAISolutionsForHospitality() {
                   Best AI Solutions Transforming Hospitality in Australia
                 </h1>
                  <img
-                  src="/BlogPictures/best-ai-solutions-for-hospitality.png"
+                  src="/BlogPictures/best-ai-solutions-for-hospitality.webp"
                   alt="best-ai-solutions-for-hospitality"
                   title="best-ai-solutions-for-hospitality"
                   className="w-full rounded-2xl shadow-xl"
@@ -268,7 +268,7 @@ export default function BestAISolutionsForHospitality() {
                   How AI Is Being Used Across Hospitality
                 </h2>
     <img
-                      src="/BlogPictures/best-ai-solutions-for-hospitality-2.png"
+                      src="/BlogPictures/best-ai-solutions-for-hospitality-2.webp"
                   alt="How AI Is Being Used Across Hospitality"
                   title="How AI Is Being Used Across Hospitality"
                   className="w-full rounded-2xl shadow-xl"

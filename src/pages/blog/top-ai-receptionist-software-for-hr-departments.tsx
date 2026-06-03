@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import PublicHeader from "@/components/layout/public-header";
@@ -55,7 +55,7 @@ export default function TopAIReceptionistSoftwareForHRDepartments() {
                   Top AI Receptionist Software for HR Departments in Australia
                 </h1>
                 <img
-                  src="/BlogPictures/top-ai-receptionist-software-for-hr-departments.png"
+                  src="/BlogPictures/top-ai-receptionist-software-for-hr-departments.webp"
                   alt="Top AI Receptionist Software for HR Departments"
                   title="Top AI Receptionist Software for HR Departments"
                   className="w-full rounded-2xl shadow-xl"
@@ -301,7 +301,7 @@ export default function TopAIReceptionistSoftwareForHRDepartments() {
               <section className="mb-12">
                 <h2 id="common-challenges" className="text-3xl font-bold mt-8 mb-4">Common Challenges Businesses Face With AI Receptionists</h2>
                  <img
-                      src="/BlogPictures/top-ai-receptionist-software-for-hr-departments-2.png"
+                      src="/BlogPictures/top-ai-receptionist-software-for-hr-departments-2.webp"
                   alt="Top AI Receptionist Software for HR Departments"
                   title="Top AI Receptionist Software for HR Departments"
                   className="w-full rounded-2xl shadow-xl"

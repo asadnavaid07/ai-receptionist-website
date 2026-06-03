@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -64,7 +64,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
                 </div>
 
                 <img
-                  src="/BlogPictures/how-to-choose-best-ai-voice-agent-business.png"
+                  src="/BlogPictures/how-to-choose-best-ai-voice-agent-business.webp"
                   alt="How to Choose the Best AI Voice Agent for Your Business"
                   title="How to Choose the Best AI Voice Agent for Your Business"
                   className="w-full rounded-2xl shadow-xl"
@@ -241,7 +241,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
                 {/* Section 6 */}
                 <h2 id="ai-vs-ivr">AI Voice Agent vs Traditional IVR Systems</h2>
                 <img
-                  src="/BlogPictures/how-to-choose-best-ai-voice-agent-business-2.png"
+                  src="/BlogPictures/how-to-choose-best-ai-voice-agent-business-2.webp"
                   alt="How to Choose the Best AI Voice Agent for Your Business"
                   title="How to Choose the Best AI Voice Agent for Your Business"
                   className="w-full rounded-2xl shadow-xl"

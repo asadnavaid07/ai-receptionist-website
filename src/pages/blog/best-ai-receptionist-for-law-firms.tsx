@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -58,7 +58,7 @@ export default function BestAIReceptionistForLawFirms() {
                   </h1>
                 </div>
                   <img
-                  src="/BlogPictures/best-ai-receptionist-for-law-firms.png"
+                  src="/BlogPictures/best-ai-receptionist-for-law-firms.webp"
                   alt="best-ai-receptionist-for-law-firms"
                   title="best-ai-receptionist-for-law-firms"
                   className="w-full rounded-2xl shadow-xl"
@@ -293,7 +293,7 @@ export default function BestAIReceptionistForLawFirms() {
 
                 <h2 id="vs-answering-services">AI Receptionist vs Legal Answering Services</h2>
                  <img
-                  src="/BlogPictures/best-ai-receptionist-for-law-firms-2.png"
+                  src="/BlogPictures/best-ai-receptionist-for-law-firms-2.webp"
                   alt="best-ai-receptionist-for-law-firms"
                   title="best-ai-receptionist-for-law-firms"
                   className="w-full rounded-2xl shadow-xl"

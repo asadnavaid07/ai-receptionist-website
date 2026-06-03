@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -59,7 +59,7 @@ export default function HowDoesAnAIReceptionistWork() {
                 </div>
 
                 <img
-                  src="/BlogPictures/how-does-an-ai-receptionist-work.png"
+                  src="/BlogPictures/how-does-an-ai-receptionist-work.webp"
                   alt="How Does an AI Receptionist Work"
                   title="How Does an AI Receptionist Work"
                   className="w-full rounded-2xl shadow-xl"
@@ -320,7 +320,7 @@ export default function HowDoesAnAIReceptionistWork() {
                 {/* Section 9 */}
                 <h2 id="replace-humans">Will AI Replace Human Receptionists Completely?</h2>
                 <img
-                  src="/BlogPictures/how-does-an-ai-receptionist-work-2.png"
+                  src="/BlogPictures/how-does-an-ai-receptionist-work-2.webp"
                   alt="How Does an AI Receptionist Work"
                   title="How Does an AI Receptionist Work"
                   className="w-full rounded-2xl shadow-xl"

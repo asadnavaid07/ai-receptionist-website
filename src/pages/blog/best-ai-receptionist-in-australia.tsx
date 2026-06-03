@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -59,7 +59,7 @@ export default function BestAIReceptionistInAustralia() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-receptionist-in-australia.png"
+                  src="/BlogPictures/best-ai-receptionist-in-australia.webp"
                   alt="Best AI Receptionist in Australia"
                   title="Best AI Receptionist in Australia"
                   className="w-full rounded-2xl shadow-xl"

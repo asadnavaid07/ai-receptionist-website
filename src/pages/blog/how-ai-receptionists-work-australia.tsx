@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -58,7 +58,7 @@ export default function HowAIReceptionistsWorkAustralia() {
                   </h1>
                 </div>
    <img 
-                  src="/BlogPictures/how-ai-receptionists-work-australia.png" 
+                  src="/BlogPictures/how-ai-receptionists-work-australia.webp" 
                   alt=" how-ai-receptionists-work-australia"
                   title=" how-ai-receptionists-work-australia"
                   className="w-full rounded-2xl shadow-xl"
@@ -297,7 +297,7 @@ export default function HowAIReceptionistsWorkAustralia() {
                 {/* Section 8 */}
                 <h2 id="best-platforms">Best AI Receptionist Platforms in Australia</h2>
                    <img 
-                  src="/BlogPictures/how-ai-receptionists-work-australia-2.png" 
+                  src="/BlogPictures/how-ai-receptionists-work-australia-2.webp" 
                   alt="Best AI Receptionist Platforms in Australia"
                   title="Best AI Receptionist Platforms in Australia"
                   className="w-full rounded-2xl shadow-xl"

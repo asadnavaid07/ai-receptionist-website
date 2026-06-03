@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -59,7 +59,7 @@ export default function TwoAMMissedCallsNoAnswer() {
                 </div>
 
                 <img
-                  src="/BlogPictures/2am-missed-calls-no-answer.png"
+                  src="/BlogPictures/2am-missed-calls-no-answer.webp"
                   alt="2 AM Missed Calls: What Happens When No One Answers?"
                   title="2 AM Missed Calls: What Happens When No One Answers?"
                   className="w-full rounded-2xl shadow-xl"

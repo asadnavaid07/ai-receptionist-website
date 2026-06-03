@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -61,7 +61,7 @@ export default function TopAIVoiceSolutionsAustralia() {
                 </div>
 
                 <img
-                  src="/BlogPictures/top-ai-voice-solutions-for-customer-service-australia.png"
+                  src="/BlogPictures/top-ai-voice-solutions-for-customer-service-australia.webp"
                   alt="Top AI Voice Solutions for Customer Service in Australia"
                   title="Top AI Voice Solutions for Customer Service in Australia"
                   className="w-full rounded-2xl shadow-xl"
@@ -184,7 +184,7 @@ export default function TopAIVoiceSolutionsAustralia() {
 
                 <h2 id="myths-vs-realities">Can Voice AI Really Handle Customer Service? Myths vs Realities in Australia</h2>
                   <img
-                  src="/BlogPictures/top-ai-voice-solutions-for-customer-service-australia-2.png"
+                  src="/BlogPictures/top-ai-voice-solutions-for-customer-service-australia-2.webp"
                   alt="Top AI Voice Solutions for Customer Service in Australia"
                   title="Top AI Voice Solutions for Customer Service in Australia"
                   className="w-full rounded-2xl shadow-xl"

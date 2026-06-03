@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -58,7 +58,7 @@ export default function AIReceptionistMedicalPracticeSydney() {
                 </div>
 
                 <img
-                  src="/BlogPictures/ai-receptionist-medical-practice-sydney.png"
+                  src="/BlogPictures/ai-receptionist-medical-practice-sydney.webp"
                   alt="AI receptionist for medical practice in Sydney"
                   title="AI receptionist for medical practice in Sydney"
                   className="w-full rounded-2xl shadow-xl"
@@ -188,7 +188,7 @@ export default function AIReceptionistMedicalPracticeSydney() {
                 </p>
 
  <img
-                  src="/BlogPictures/ai-receptionist-medical-practice-sydney-2.png"
+                  src="/BlogPictures/ai-receptionist-medical-practice-sydney-2.webp"
                   alt="AI receptionist for medical practice in Sydney"
                   title="AI receptionist for medical practice in Sydney"
                   className="w-full rounded-2xl shadow-xl"

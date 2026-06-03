@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -60,7 +60,7 @@ export default function BestAIReceptionistDentalClinics() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-receptionist-dental-clinics.png"
+                  src="/BlogPictures/best-ai-receptionist-dental-clinics.webp"
                   alt="Best AI receptionist for dental clinics"
                   title="Best AI receptionist for dental clinics"
                   className="w-full rounded-2xl shadow-xl"
@@ -345,7 +345,7 @@ export default function BestAIReceptionistDentalClinics() {
                   Not sure if your practice actually needs an AI receptionist? Learn more about the <Link href="/blog/signs-your-business-needs-ai-receptionist" className="text-blue-600 dark:text-blue-400 hover:underline">key signs your business needs an AI receptionist</Link> before making this decision.
                 </p>
                <img
-                  src="/BlogPictures/best-ai-receptionist-dental-clinics-2.png"
+                  src="/BlogPictures/best-ai-receptionist-dental-clinics-2.webp"
                   alt="Best AI receptionist for dental clinics"
                   title="Best AI receptionist for dental clinics"
                   className="w-full rounded-2xl shadow-xl"

@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -57,7 +57,7 @@ export default function BestAIAnsweringServiceLawFirmsAustralia() {
                 </div>
 
                 <img
-                  src="/BlogPictures/best-ai-answering-service-law-firms-australia.png"
+                  src="/BlogPictures/best-ai-answering-service-law-firms-australia.webp"
                   alt="Best AI Answering Service for Law Firms in Australia"
                   title="Best AI Answering Service for Law Firms in Australia"
                   className="w-full rounded-2xl shadow-xl"
@@ -208,7 +208,7 @@ export default function BestAIAnsweringServiceLawFirmsAustralia() {
 
                 <h3>AI Receptionists vs Legal Research AI Tools</h3>
                 <img
-                  src="/BlogPictures/best-ai-answering-service-law-firms-australia-2.png"
+                  src="/BlogPictures/best-ai-answering-service-law-firms-australia-2.webp"
                   alt="Best AI Answering Service for Law Firms in Australia"
                   title="Best AI Answering Service for Law Firms in Australia"
                   className="w-full rounded-2xl shadow-xl"

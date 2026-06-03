@@ -1,4 +1,4 @@
-import PublicFooter from '@/components/layout/public-footer';
+﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
@@ -60,7 +60,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                 </div>
 
                 <img
-                  src="/BlogPictures/ai-receptionist-plumbing-businesses-san-francisco.png"
+                  src="/BlogPictures/ai-receptionist-plumbing-businesses-san-francisco.webp"
                   alt="AI Receptionist for Plumbing Businesses in San Francisco"
                   title="AI Receptionist for Plumbing Businesses in San Francisco"
                   className="w-full rounded-2xl shadow-xl"
@@ -252,7 +252,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                 {/* Section 7 */}
                 <h2 id="best-platforms">Best AI Phone Answering Services for Plumbing Businesses</h2>
                    <img
-                  src="/BlogPictures/ai-receptionist-plumbing-businesses-san-francisco-2.png"
+                  src="/BlogPictures/ai-receptionist-plumbing-businesses-san-francisco-2.webp"
                   alt="AI Receptionist for Plumbing Businesses in San Francisco"
                   title="AI Receptionist for Plumbing Businesses in San Francisco"
                   className="w-full rounded-2xl shadow-xl"
