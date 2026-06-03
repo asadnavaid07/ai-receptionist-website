@@ -165,7 +165,7 @@ const navLinks: NavLink[] = [
   { name: "Pricing", href: isAU ? "/au/pricing" : "/pricing" },
   { name: "Docs", href: isAU ? "/au/docs" : "/docs" },
   { name: "Blog", href: isAU ? "/au/blog" : "/blog" },
-  { name: "Contact Us", href: isAU ? "/au/contact" : "/contact-us" },
+ 
 ];
   const handleAnchorClick = (href: string) => {
     if (!href) return;
@@ -285,11 +285,11 @@ const navLinks: NavLink[] = [
 
           {/* MOBILE HAMBURGER */}
           <button
-            className="md:hidden p-2 -mr-2 text-gray-700"
+            className="md:hidden p-2 -mr-2 "
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open menu"
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-6 h-6 text-black dark:text-white" />
           </button>
 
         </div>

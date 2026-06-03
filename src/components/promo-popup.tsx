@@ -10,7 +10,7 @@ export const VIBE_ACTIVE_EVENT = "callacy:vibeActive";
 export const VIBE_IDLE_EVENT = "callacy:vibeIdle";
 export const DEMO_LIMIT_EVENT = "callacy:demoLimitReached";
 
-const SUPPRESSED_PREFIXES = ["/dashboard", "/portal", "/login", "/register"];
+const LANDING_PATHS = new Set(['/', '/us', '/uk', '/au', '/nz', '/ca']);
 
 const FEATURES = [
   { icon: "✦", label: "Smart AI Agent Builder" },
@@ -70,18 +70,21 @@ export function PromoPopupController() {
   const shownRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mountTimeRef = useRef(Date.now());
+  const locationRef = useRef(location);
 
-  const suppressed = SUPPRESSED_PREFIXES.some((p) => location.startsWith(p));
+  // Keep locationRef current on every render so timer callbacks see the latest path
+  locationRef.current = location;
 
   const showPopup = useCallback((asLimitReached = false) => {
     if (shownRef.current || isDismissed()) return;
+    if (!LANDING_PATHS.has(locationRef.current)) return;
     shownRef.current = true;
     if (asLimitReached) setLimitReached(true);
     setShow(true);
   }, []);
 
   useEffect(() => {
-    if (suppressed || isDismissed()) return;
+    if (isDismissed()) return;
 
     const scheduleTimer = (delayMs: number) => {
       if (timerRef.current) clearTimeout(timerRef.current);

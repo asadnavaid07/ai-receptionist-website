@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
+import { useSEO } from "@/lib/seo";
 
 const DEMO_SCRIPT = [
   { start: 0,   end: 6,   speaker: 'ai'     as const, text: "Thank you for calling Green Valley Dental Clinic. This is Sarah, your AI receptionist. How can I help you today?" },
@@ -282,19 +283,17 @@ const FAQ_ITEMS = [
 export default function USBestAIReceptionistSmallBusiness() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  useSEO({
+    title: "8 Best AI Receptionist for Small Business in 2026 | Callacy",
+    description: "Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business.",
+    canonical: "https://callacy.com/blog/best-ai-receptionist-small-business-in-2026",
+  });
+
   return (
     <>
-      <title>8 Best AI Receptionist for Small Business in 2026 | Callacy</title>
-      <meta name="description" content="Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business." />
-      <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
-      <meta property="og:title" content="8 Best AI Receptionist for Small Business in 2026" />
-      <meta property="og:description" content="Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more." />
-      <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="8 Best AI Receptionist for Small Business in 2026" />
-      <meta name="twitter:description" content="Compare the 8 best AI receptionists for small business in 2026." />
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -798,7 +797,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
             {/* Key Takeaways */}
             <div className="smb-takeaways">
-              <h3>
+              <h3 className='flex gap-2'>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                 Key Takeaways
               </h3>

@@ -371,7 +371,7 @@ export default function App() {
           <Route path="/solutions/ai-communication-platform">{() => <AiCommunication />}</Route>
           <Route path="/solutions/ai-custom-agents">{() => <UsCallagent />}</Route>
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
-          <Route path="/solutions/:slug">{() => <UsSolutions />}</Route>
+          {/* <Route path="/solutions/:slug">{() => <UsSolutions />}</Route> */}
           <Route path="/au/solutions/ai-phone-answering">{() => <AUSolutions />}</Route>
           <Route path="/au/solutions/ai-outbound-calling">{() => <AuOutbound />}</Route>
           <Route path="/au/solutions/ai-appointment-booking">{() => <AuAppointment />}</Route>
@@ -382,7 +382,7 @@ export default function App() {
           <Route path="/au/solutions/ai-call-center">{() => <AIcallcenter />}</Route>
           <Route path="/au/solutions/ai-custom-agents">{() => <AUCustom />}</Route>
           <Route path="/au/solutions/ai-communication-platform">{() => <AUcommunication />}</Route>
-         <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
+         {/* <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route> */}
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
           <Route path="/industries">{() => <UsIndustries />}</Route>

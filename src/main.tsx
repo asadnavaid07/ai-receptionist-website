@@ -1,7 +1,7 @@
 import { StrictMode, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-
+import { HelmetProvider } from "react-helmet-async";
 // Lazy load the main App component
 const AsyncApp = lazy(() => import("./App"));
 
@@ -25,8 +25,10 @@ const PageLoader = () => (
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <HelmetProvider>
     <Suspense fallback={<PageLoader />}>
       <AsyncApp />
     </Suspense>
+    </HelmetProvider>
   </StrictMode>
 );
