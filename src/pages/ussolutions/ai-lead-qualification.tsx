@@ -167,9 +167,6 @@ export default function AILeadQualificationPage() {
 
   return (
     <>
-      <title>AI Lead Qualification for Businesses | Callacy</title>
-      <meta name="description" content="AI lead qualification that answers every inbound call, scores prospects in real time, books appointments automatically, and syncs clean data to your CRM around the clock." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-lead-qualification" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

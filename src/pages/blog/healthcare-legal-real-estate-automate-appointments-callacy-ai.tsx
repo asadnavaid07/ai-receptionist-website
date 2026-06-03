@@ -27,6 +27,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import TableOfContents from "@/components/blog/TableOfContents";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -41,19 +42,15 @@ const articleSchema = {
 };
 
 export default function HealthcareLegalRealEstateAutomateAppointments() {
+  useSEO({ title: "How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI", description: "Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI. Learn about AI phone agent platforms, voice workflow automation, and real-world applications.", canonical: "https://callacy.com/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" });
+
   return (
     <>
-      <title>How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI</title>
-      <meta name="description" content="Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI. Learn about AI phone agent platforms, voice workflow automation, and real-world applications." />
-      <link rel="canonical" href="https://callacy.com/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" />
-      <meta property="og:title" content="How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI" />
-      <meta property="og:description" content="Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI." />
-      <meta property="og:url" content="https://callacy.com/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="How Healthcare, Legal and Real Estate Businesses Automate Appointments With Callacy AI" />
-      <meta name="twitter:description" content="Discover how healthcare clinics, law firms, and real estate agencies automate appointments using Callacy AI." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

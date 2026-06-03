@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "new-standard", title: "A New Standard for Customer Communication" },
   { id: "communication-problem", title: "The Business Communication Problem Most Companies Still Haven't Solved" },
@@ -21,19 +22,17 @@ const headings = [
 ];
 
 export default function WhyBusinessesSwitchingAIReceptionists2026() {
+  useSEO({ title: "Why Businesses Are Switching to AI Receptionists 2026 | Callacy", description: "Never miss a call again. Why Australian businesses are switching to AI receptionists in 2026 — industries leading the shift, costs & signs you", canonical: "https://callacy.com/au/blog/why-businesses-switching-ai-receptionists-2026" });
+
   return (
     <>
-      <title>Why Businesses Are Switching to AI Receptionists 2026 | Callacy</title>
-      <meta name="description" content="Never miss a call again. Why Australian businesses are switching to AI receptionists in 2026 — industries leading the shift, costs & signs you're ready now." />
-      <link rel="canonical" href="https://callacy.com/au/blog/why-businesses-switching-ai-receptionists-2026" />
-      <meta property="og:title" content="Why Businesses Are Switching to AI Receptionists 2026" />
-      <meta property="og:description" content="Never miss a call again. Why Australian businesses are switching to AI receptionists in 2026 — industries leading the shift, costs & signs you're ready now." />
-      <meta property="og:url" content="https://callacy.com/au/blog/why-businesses-switching-ai-receptionists-2026" />
+      
+
+      
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/AI-Receptionists-vs-Human-Employees.png" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Why Businesses Are Switching to AI Receptionists 2026" />
-      <meta name="twitter:description" content="Never miss a call again. Why Australian businesses are switching to AI receptionists in 2026 — industries leading the shift, costs & signs you're ready now." />
+      
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/AI-Receptionists-vs-Human-Employees.png" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
@@ -179,8 +178,6 @@ export default function WhyBusinessesSwitchingAIReceptionists2026() {
                 <p>
                   Adoption isn't even across sectors. A handful of Australian industries have moved faster, driven by clear pain points and a strong return-on-investment case.
                 </p>
-
-               
 
                 <h3>Healthcare Clinics</h3>
                 <p>

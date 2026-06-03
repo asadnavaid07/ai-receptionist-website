@@ -156,9 +156,6 @@ export default function AICustomAgentsPage() {
 
   return (
     <>
-      <title>AI Custom Agents — Deploy AI Agents That Actually Work Like Your Team | Callacy AI</title>
-      <meta name="description" content="Off-the-shelf chatbots break the second your business gets specific. Callacy lets you build custom AI agents that learn your workflows, talk in your voice, and handle real work across calls, chats, and inboxes." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-custom-agents" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

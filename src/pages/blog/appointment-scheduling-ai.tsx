@@ -23,6 +23,7 @@ import {
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -37,19 +38,17 @@ const articleSchema = {
 };
 
 export default function AppointmentSchedulingAI() {
+  useSEO({ title: "AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy", description: "See how Callacy", canonical: "https://callacy.com/au/blog/appointment-scheduling-ai" });
+
   return (
     <>
-      <title>AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy</title>
-      <meta name="description" content="See how Callacy's AI Appointment Scheduling automates booking and calendar management. Callers can schedule, reschedule, or cancel appointments just by talking to our AI – with instant confirmations and calendar sync, you'll never play phone tag again." />
-      <link rel="canonical" href="https://callacy.com/au/blog/appointment-scheduling-ai" />
-      <meta property="og:title" content="AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy" />
-      <meta property="og:description" content="Callers can schedule, reschedule, or cancel appointments just by talking to Callacy's AI. Instant confirmations and calendar sync — no more phone tag." />
-      <meta property="og:url" content="https://callacy.com/au/blog/appointment-scheduling-ai" />
+      
+
+      
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Appointment Scheduling | Book & Manage Meetings via Voice | Callacy" />
-      <meta name="twitter:description" content="Book, reschedule, or cancel appointments by voice. Callacy's AI handles scheduling 24/7 with instant calendar sync." />
+      
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

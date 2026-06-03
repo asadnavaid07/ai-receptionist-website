@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "hidden-problem", title: "The Hidden Problem Most Small Businesses Don't Realise They Have" },
   { id: "what-is-virtual", title: "What Is a Virtual Answering Service and How Does It Work?" },
@@ -24,19 +25,15 @@ const headings = [
 ];
 
 export default function BestVirtualAnsweringServicesSmallBusinesses() {
+  useSEO({ title: "Best Virtual Answering Services for Small Businesses | Callacy", description: "Looking for the best virtual answering services for small businesses? Compare top providers, AI vs human options, pricing & key features for 2026 right here.", canonical: "https://callacy.com/au/blog/best-virtual-answering-services-small-businesses" });
+
   return (
     <>
-      <title>Best Virtual Answering Services for Small Businesses | Callacy</title>
-      <meta name="description" content="Looking for the best virtual answering services for small businesses? Compare top providers, AI vs human options, pricing & key features for 2026 right here." />
-      <link rel="canonical" href="https://callacy.com/au/blog/best-virtual-answering-services-small-businesses" />
-      <meta property="og:title" content="Best Virtual Answering Services for Small Businesses" />
-      <meta property="og:description" content="Looking for the best virtual answering services for small businesses? Compare top providers, AI vs human options, pricing & key features for 2026 right here." />
-      <meta property="og:url" content="https://callacy.com/au/blog/best-virtual-answering-services-small-businesses" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best Virtual Answering Services for Small Businesses" />
-      <meta name="twitter:description" content="Looking for the best virtual answering services for small businesses? Compare top providers, AI vs human options, pricing & key features for 2026 right here." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
@@ -167,8 +164,6 @@ export default function BestVirtualAnsweringServicesSmallBusinesses() {
                 <p>
                   For a fast-growing business, virtual answering scales instantly. You don't have to recruit, train, or roster more staff to handle a marketing campaign that triples call volume next month.
                 </p>
-
-              
 
                 {/* Section 4 */}
                 <h2 id="common-scenarios">Common Call Scenarios Every Small Business Faces</h2>
@@ -324,8 +319,6 @@ export default function BestVirtualAnsweringServicesSmallBusinesses() {
                 <p>
                   Three reasons converging: the technology is finally good enough, customer expectations now demand instant response, and the cost of full-time staff in Australia has continued to rise. AI sits at the intersection of all three pressures.
                 </p>
-
-              
 
                 {/* Section 9 */}
                 <h2 id="ai-replacing">Is AI Replacing Receptionists?</h2>

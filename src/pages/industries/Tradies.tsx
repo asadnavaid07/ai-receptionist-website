@@ -186,9 +186,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Phone Agents for Tradies | Callacy AI</title>
-      <meta name="description" content="AI receptionist for trades businesses that answers every call 24/7, books jobs, handles routine questions, and escalates urgent requests instantly so you can stay on the tools." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         
@@ -300,7 +298,6 @@ const howItWorks = [
         </section>
               
         {/* Why Tradies Choose Callacy */}
-      
 
           <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -156,9 +156,6 @@ export default function AICRMPlatformPage() {
 
   return (
     <>
-      <title>AI CRM Platform — Never Miss an AI CRM Platform Opportunity | Callacy AI</title>
-      <meta name="description" content="Your phone line should be working harder than your sales team. With Callacy, every inbound call is answered, every caller is understood, and every qualified lead is in your pipeline before you even check your inbox." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-crm-platform" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

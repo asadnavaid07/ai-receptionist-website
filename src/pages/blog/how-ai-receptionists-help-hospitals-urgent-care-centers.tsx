@@ -3,20 +3,17 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 export default function HowAIReceptionistsHelpHospitalsUrgentCareCenters() {
+  useSEO({ title: "How AI Receptionists Can Help Hospitals and Urgent Care Centers | Callacy", description: "See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support.", canonical: "https://callacy.com/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" });
+
   return (
     <>
-      <title>How AI Receptionists Can Help Hospitals and Urgent Care Centers | Callacy</title>
-      <meta name="description" content="See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support." />
-      <link rel="canonical" href="https://callacy.com/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" />
-      <meta property="og:title" content="How AI Receptionists Can Help Hospitals and Urgent Care Centers" />
-      <meta property="og:description" content="See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support." />
-      <meta property="og:url" content="https://callacy.com/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="How AI Receptionists Can Help Hospitals and Urgent Care Centers" />
-      <meta name="twitter:description" content="See how hospitals and urgent care centers use AI receptionists to reduce call overload, improve scheduling, and deliver faster patient support." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

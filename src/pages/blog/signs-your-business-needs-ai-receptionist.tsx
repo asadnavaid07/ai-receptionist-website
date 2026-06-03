@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "missing-calls-after-hours", title: "You Are Missing Calls Outside Business Hours" },
   { id: "team-overwhelmed-repetitive", title: "Your Team Is Overwhelmed With Repetitive Calls" },
@@ -20,19 +21,17 @@ const headings = [
 ];
 
 export default function SignsYourBusinessNeedsAIReceptionist() {
+  useSEO({ title: "Top 7 Signs Your Business Needs an AI Receptionist Right Now | Callacy", description: "Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it", canonical: "https://callacy.com/blog/signs-your-business-needs-ai-receptionist" });
+
   return (
     <>
-      <title>Top 7 Signs Your Business Needs an AI Receptionist Right Now | Callacy</title>
-      <meta name="description" content="Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it's time to switch to an AI receptionist and why US businesses are making the move right now." />
-      <link rel="canonical" href="https://callacy.com/blog/signs-your-business-needs-ai-receptionist" />
-      <meta property="og:title" content="Top 7 Signs Your Business Needs an AI Receptionist Right Now" />
-      <meta property="og:description" content="Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it's time to switch to an AI receptionist and why US businesses are making the move right now." />
-      <meta property="og:url" content="https://callacy.com/blog/signs-your-business-needs-ai-receptionist" />
+      
+
+      
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Top 7 Signs Your Business Needs an AI Receptionist Right Now" />
-      <meta name="twitter:description" content="Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it's time to switch to an AI receptionist and why US businesses are making the move right now." />
+      
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
@@ -131,8 +130,6 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 {/* Sign 3 */}
                 <h2 id="slow-response-costing-leads">Slow Response Time Is Costing You Leads</h2>
-
-
 
                 <h3>Customer expectations for instant answers in competitive markets</h3>
                 <p>

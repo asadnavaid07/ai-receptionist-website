@@ -162,11 +162,6 @@ export default function HealthcarePage() {
 
   return (
     <>
-      <title>AI Receptionist for Healthcare | Callacy AI</title>
-      <meta
-        name="description"
-        content="Callacy AI is built specifically for healthcare practices that handles calls, books appointments, and keeps your front desk focused on what matters most."
-      />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

@@ -190,9 +190,7 @@ const businessNeeds = [
 
   return (
     <>
-      <title>AI Phone Agents for Real Estate | Callacy AI</title>
-      <meta name="description" content="Transform your real estate agency with AI phone agents. Handle buyer inquiries, schedule viewings, and capture leads 24/7." />
-      
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         

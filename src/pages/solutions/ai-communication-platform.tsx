@@ -156,9 +156,6 @@ export default function AICommunicationPlatformPage() {
 
   return (
     <>
-      <title>AI Communication Platform for Every Conversation Your Business Handles | Callacy</title>
-      <meta name="description" content="Calls, chats, SMS, email, and follow-ups under one roof, powered by AI that understands your business and responds in real time. Native CRM integrations, no setup fee." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-communication-platform" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

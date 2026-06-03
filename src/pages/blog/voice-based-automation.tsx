@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -36,19 +37,17 @@ const articleSchema = {
 };
 
 export default function VoiceBasedAutomation() {
+  useSEO({ title: "Voice-Based Automation | Hands-Free Workflow via Callacy", description: "Explore Callacy", canonical: "https://callacy.com`/voice-based-automation" });
+
   return (
     <>
-      <title>Voice-Based Automation | Hands-Free Workflow via Callacy</title>
-      <meta name="description" content="Explore Callacy's Voice-Based Automation features. Our AI agents not only talk – they take action. From updating CRM records to sending emails during a call, see how spoken requests trigger automated workflows that save time and improve service." />
-      <link rel="canonical" href="https://callacy.com`/voice-based-automation" />
-      <meta property="og:title" content="Voice-Based Automation | Hands-Free Workflow via Callacy" />
-      <meta property="og:description" content="Callacy's AI agents don't just talk – they take action. From CRM updates to sending emails during a call, spoken requests trigger automated workflows that save time." />
-      <meta property="og:url" content="https://callacy.com/voice-based-automation" />
+      
+
+      
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Voice-Based Automation | Hands-Free Workflow via Callacy" />
-      <meta name="twitter:description" content="AI agents that take real action during calls — book appointments, update CRMs, send emails, and more, all triggered by voice." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

@@ -21,6 +21,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import TableOfContents from "@/components/blog/TableOfContents";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -35,19 +36,15 @@ const articleSchema = {
 };
 
 export default function AIPhoneAgentsUltimateGuide() {
+  useSEO({ title: "AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel", description: "Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch. Learn about inbound/outbound campaigns, voice workflow automation, and implementation strategies.", canonical: "https://callacy.com/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" });
+
   return (
     <>
-      <title>AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel</title>
-      <meta name="description" content="Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch. Learn about inbound/outbound campaigns, voice workflow automation, and implementation strategies." />
-      <link rel="canonical" href="https://callacy.com/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" />
-      <meta property="og:title" content="AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel" />
-      <meta property="og:description" content="Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch." />
-      <meta property="og:url" content="https://callacy.com/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Phone Agents: The Ultimate Guide to Scaling Business Calls Without Losing the Human Feel" />
-      <meta name="twitter:description" content="Discover how <strong>AI phone agents </strong>help businesses scale communication without sacrificing the human touch." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

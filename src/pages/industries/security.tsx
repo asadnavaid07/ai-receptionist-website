@@ -183,9 +183,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Receptionist for Security Companies | Callacy AI</title>
-      <meta name="description" content="A dedicated phone answering service for security businesses that handles every call around the clock. From site queries to dispatch coordination, Callacy keeps your operations running after hours, on weekends, and during peak demand." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         

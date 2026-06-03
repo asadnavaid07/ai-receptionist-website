@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -36,19 +37,17 @@ const articleSchema = {
 };
 
 export default function WhiteLabelCalling() {
+  useSEO({ title: "White Label AI Calling Platform | Launch Your Own AI Agent | Callacy", description: "Learn about Callacy", canonical: "https://callacy.com/white-label-ai-calling" });
+
   return (
     <>
-      <title>White Label AI Calling Platform | Launch Your Own AI Agent | Callacy</title>
-      <meta name="description" content="Learn about Callacy's White Label Calling solution, which lets agencies and businesses offer AI phone agent services under their own brand. Customize the platform, manage clients with ease, and leverage built-in billing to create new revenue streams with AI calls." />
-      <link rel="canonical" href="https://callacy.com/white-label-ai-calling" />
-      <meta property="og:title" content="White Label AI Calling Platform | Launch Your Own AI Agent | Callacy" />
-      <meta property="og:description" content="Launch your own branded AI calling platform. Callacy's white-label solution gives agencies full customization, unlimited sub-accounts, and built-in billing." />
-      <meta property="og:url" content="https://callacy.com/white-label-ai-calling" />
+      
+
+      
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="White Label AI Calling Platform | Launch Your Own AI Agent | Callacy" />
-      <meta name="twitter:description" content="Launch your own AI phone agent service under your brand. Full platform customization, unlimited clients, and built-in billing for agencies." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-it", title: "What Is an AI Voice Agent?" },
   { id: "how-it-works", title: "How Do AI Voice Agents Work?" },
@@ -18,19 +19,15 @@ const headings = [
 ];
 
 export default function WhatIsAnAIVoiceAgent() {
+  useSEO({ title: "What Is an AI Voice Agent? | Callacy", description: "An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026.", canonical: "https://callacy.com/au/blog/what-is-an-ai-voice-agent" });
+
   return (
     <>
-      <title>What Is an AI Voice Agent? | Callacy</title>
-      <meta name="description" content="An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026." />
-      <link rel="canonical" href="https://callacy.com/au/blog/what-is-an-ai-voice-agent" />
-      <meta property="og:title" content="What Is an AI Voice Agent?" />
-      <meta property="og:description" content="An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026." />
-      <meta property="og:url" content="https://callacy.com/au/blog/what-is-an-ai-voice-agent" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="What Is an AI Voice Agent?" />
-      <meta name="twitter:description" content="An AI voice agent answers calls, understands speech, and books appointments 24/7. Discover how it works, costs, and the best platforms in 2026." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

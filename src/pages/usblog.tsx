@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
+import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
     slug: "/blog/what-are-the-best-ai-voice-agents",
@@ -263,20 +264,15 @@ export default function Blog() {
   
   const featuredPost = blogPosts.find(post => post.featured);
   const regularPosts = filteredPosts.filter(post => !post.featured);
+  useSEO({ title: "Blog | AI Phone Agent Insights & Resources | Callacy", description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.", canonical: "https://callacy.com/blog" });
 
   return (
     <>
-      <title>Blog | AI Phone Agent Insights & Resources | Callacy</title>
-      <meta name="description" content="Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents." />
-      <link rel="canonical" href="https://callacy.com/blog" />
-      <meta property="og:title" content="Blog | AI Phone Agent Insights & Resources | Callacy" />
-      <meta property="og:description" content="Expert insights on AI voice automation, call handling strategies, and building the future of business communication." />
-      <meta property="og:url" content="https://callacy.com/blog" />
+
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Blog | AI Phone Agent Insights & Resources | Callacy" />
-      <meta name="twitter:description" content="Expert insights on AI voice automation, call handling strategies, and the future of business communication." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-foreground">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

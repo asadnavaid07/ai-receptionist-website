@@ -173,8 +173,6 @@ export default function RealEsate() {
 
   return (
     <>
-      <title>AI Phone Answering for Restaurants | Callacy</title>
-      <meta name="description" content="Running a busy restaurant means your staff cannot always pick up the phone. Callacy handles every call, taking orders, booking tables, and answering questions 24/7." />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

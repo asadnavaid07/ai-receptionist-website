@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-it", title: "What is AI-Powered Scheduling?" },
   { id: "how-it-works", title: "How AI Scheduling Works" },
@@ -16,19 +17,15 @@ const headings = [
 ];
 
 export default function WhatIsAIPoweredSchedulingSoftware() {
+  useSEO({ title: "What is AI-Powered Scheduling Software? | Callacy", description: "Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals.", canonical: "https://callacy.com/au/blog/au/what-is-ai-powered-scheduling-software" });
+
   return (
     <>
-      <title>What is AI-Powered Scheduling Software? | Callacy</title>
-      <meta name="description" content="Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals." />
-      <link rel="canonical" href="https://callacy.com/au/blog/au/what-is-ai-powered-scheduling-software" />
-      <meta property="og:title" content="What is AI-Powered Scheduling Software?" />
-      <meta property="og:description" content="Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals." />
-      <meta property="og:url" content="https://callacy.com/au/blog/what-is-ai-powered-scheduling-software" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="What is AI-Powered Scheduling Software?" />
-      <meta name="twitter:description" content="Learn what AI-powered scheduling software is, how it automates appointment booking, optimizes team schedules, and improves productivity for businesses and individuals." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

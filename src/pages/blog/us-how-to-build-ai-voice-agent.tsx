@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-it-does", title: "Understanding What an AI Voice Agent Actually Does" },
   { id: "core-technologies", title: "The Core Technologies Behind AI Voice Agents" },
@@ -23,19 +24,15 @@ const headings = [
 ];
 
 export default function USHowToBuildAIVoiceAgent() {
+  useSEO({ title: "How to Build an AI Voice Agent | Callacy", description: "Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations.", canonical: "https://callacy.com/blog/how-to-build-ai-voice-agent" });
+
   return (
     <>
-      <title>How to Build an AI Voice Agent | Callacy</title>
-      <meta name="description" content="Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations." />
-      <link rel="canonical" href="https://callacy.com/blog/how-to-build-ai-voice-agent" />
-      <meta property="og:title" content="How to Build an AI Voice Agent" />
-      <meta property="og:description" content="Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations." />
-      <meta property="og:url" content="https://callacy.com/blog/how-to-build-ai-voice-agent" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="How to Build an AI Voice Agent" />
-      <meta name="twitter:description" content="Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

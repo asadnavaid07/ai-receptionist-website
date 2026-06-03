@@ -156,9 +156,6 @@ export default function AICustomerSupportPage() {
 
   return (
     <>
-      <title>AI Customer Support — Never Miss an AI Customer Support Opportunity | Callacy AI</title>
-      <meta name="description" content="Your business never sleeps when AI customer support is on the job. Instant answers, qualified leads, and booked appointments without adding a single staff member." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-customer-support" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

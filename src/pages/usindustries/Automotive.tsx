@@ -183,17 +183,13 @@ export default function AutomotiveIndustry() {
 
   return (
     <>
-      <title>AI Receptionist for Auto Repair Shops | Callacy</title>
-      <meta name="description" content="Your technicians are on the floor. Your service advisor is managing the shop. Callacy's AI receptionist answers every call, books every appointment, and handles your front desk 24/7 so no job ever gets missed." />
-      <link rel="canonical" href="https://callacy.com/industries/automotive" />
-      <meta property="og:title" content="AI Receptionist for Auto Repair Shops | Callacy" />
-      <meta property="og:description" content="Callacy's AI receptionist answers every call, books every appointment, and handles your front desk 24/7 so no repair job or returning customer ever gets missed." />
-      <meta property="og:url" content="https://callacy.com/industries/automotive" />
+      
+
+      
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Receptionist for Auto Repair Shops | Callacy" />
-      <meta name="twitter:description" content="Callacy's AI receptionist answers every call, books every appointment, and handles your front desk 24/7." />
+      
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />

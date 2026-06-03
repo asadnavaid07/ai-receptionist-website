@@ -22,6 +22,7 @@ import {
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -36,19 +37,17 @@ const articleSchema = {
 };
 
 export default function SmartVoicemailFallback() {
+  useSEO({ title: "Smart Voicemail Fallback - Never Miss a Call | Callacy", description: "Turn missed calls into opportunities with Callacy", canonical: "https://callacy.com/au/blog/smart-voicemail-fallback" });
+
   return (
     <>
-      <title>Smart Voicemail Fallback - Never Miss a Call | Callacy</title>
-      <meta name="description" content="Turn missed calls into opportunities with Callacy's Smart Voicemail Fallback. When your team can't answer, our AI voice agent instantly steps in to greet callers, transcribe their message, and trigger follow-ups. Provide 24/7 responsiveness and ensure no customer inquiry slips through the cracks, even after hours." />
-      <link rel="canonical" href="https://callacy.com/au/blog/smart-voicemail-fallback" />
-      <meta property="og:title" content="Smart Voicemail Fallback - Never Miss a Call | Callacy" />
-      <meta property="og:description" content="Turn missed calls into opportunities. Callacy's AI voice agent instantly greets callers, transcribes their message, and triggers follow-ups when your team can't answer." />
-      <meta property="og:url" content="https://callacy.com/au/blog/smart-voicemail-fallback" />
+      
+
+      
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Smart Voicemail Fallback - Never Miss a Call | Callacy" />
-      <meta name="twitter:description" content="Your AI receptionist answers, engages, and captures every missed call 24/7 — turning lost leads into real opportunities." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

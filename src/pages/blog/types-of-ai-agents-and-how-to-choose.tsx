@@ -1,57 +1,20 @@
 import PublicHeader from '@/components/layout/public-header';
-import { useEffect } from 'react';
 import { Calendar, Clock, TrendingUp } from 'lucide-react';
 import { Link } from 'wouter';
 import PublicFooter from '@/components/layout/public-footer';
 import TableOfContents from "@/components/blog/TableOfContents";
 
+import { useSEO } from "@/lib/seo";
 export default function TypesOfAIAgentsBlog() {
-  useEffect(() => {
-    // Update document title
-    document.title = 'What Types of AI Agents Exist and How to Select the Right One for Your Business';
-    
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication.');
-    }
-    
-    // Update Open Graph tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', 'What Types of AI Agents Exist and How to Select the Right One for Your Business');
-    }
-    
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute('content', 'Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication.');
-    }
-    
-    // Update Twitter card
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) {
-      twitterTitle.setAttribute('content', 'What Types of AI Agents Exist and How to Select the Right One for Your Business');
-    }
-    
-    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) {
-      twitterDescription.setAttribute('content', 'Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication.');
-    }
-  }, []);
+  useSEO({ title: "What Types of AI Agents Exist and How to Select the Right One for Your Business | Callacy", description: "Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication.", canonical: "https://callacy.com/au/blog/types-of-ai-agents-and-how-to-choose" });
 
   return (
     <>
-      <title>What Types of AI Agents Exist and How to Select the Right One for Your Business | Callacy</title>
-      <meta name="description" content="Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication." />
-      <link rel="canonical" href="https://callacy.com/au/blog/types-of-ai-agents-and-how-to-choose" />
-      <meta property="og:title" content="What Types of AI Agents Exist and How to Select the Right One for Your Business" />
-      <meta property="og:description" content="Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication." />
-      <meta property="og:url" content="https://callacy.com/au/blog/types-of-ai-agents-and-how-to-choose" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="What Types of AI Agents Exist and How to Select the Right One for Your Business" />
-      <meta name="twitter:description" content="Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       
       <PublicHeader />

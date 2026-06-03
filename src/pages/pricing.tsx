@@ -71,8 +71,6 @@ const benefits = [
   },
 ];
 
-
-
 const pricingFaqs = [
   {
     question: "How does the free trial work?",

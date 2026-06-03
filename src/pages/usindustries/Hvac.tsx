@@ -185,8 +185,6 @@ export default function Hvac() {
 
   return (
     <>
-      <title>AI Receptionist for HVAC Companies | Callacy AI</title>
-      <meta name="description" content="Your customers call when their heat fails, their AC stops, and their patience runs out. Our AI answering service for HVAC companies answers every call 24/7 so you never lose a lead to voicemail again." />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

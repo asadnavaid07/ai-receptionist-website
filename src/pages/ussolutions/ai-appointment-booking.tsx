@@ -165,9 +165,6 @@ export default function AIAppointmentBookingPage() {
 
   return (
     <>
-      <title>AI Appointment Booking for Businesses | Callacy</title>
-      <meta name="description" content="AI appointment booking that answers every call instantly, qualifies every caller, and confirms every slot automatically — 24/7, with no setup fee." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-appointment-booking" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

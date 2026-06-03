@@ -177,9 +177,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Receptionist for Automotive | Callacy AI</title>
-      <meta name="description" content="AI receptionist for auto repair shops that handles every customer call 24/7, books service appointments, routes urgent breakdown calls, and keeps your front desk running even when your technicians are under the hood." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         
@@ -291,7 +289,6 @@ const howItWorks = [
 
         {/* Why Auto Repair Shops Choose Callacy */}
 
-       
         {/* Features Grid */}
         <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

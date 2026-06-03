@@ -12,6 +12,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { FaTooth } from "react-icons/fa";
 
+import { useSEO } from "@/lib/seo";
 function PainCard({ icon: Icon, stat, title, description, color }: { icon: any; stat: string; title: string; description: string; color: string }) {
   return (
     <motion.div
@@ -185,12 +186,11 @@ const useCases = [
     { stat: "42%",      label: "More Leads Captured",           color: "text-blue-500",    bg: "bg-blue-500/10" },
     { stat: "78%",      label: "Cost Reduction vs. Staffing",   color: "text-emerald-500", bg: "bg-emerald-500/10" },
   ];
+  useSEO({ title: "AI Phone Answering for Businesses | Callacy", description: "Callacy", canonical: "https://callacy.com/solutions/ai-phone-answering" });
 
   return (
     <>
-      <title>AI Phone Answering for Businesses | Callacy</title>
-      <meta name="description" content="Callacy's AI phone answering service answers every inbound call instantly, qualifies leads, and books appointments 24/7. No missed calls. No setup fee. Start free." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-phone-answering" />
+      
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

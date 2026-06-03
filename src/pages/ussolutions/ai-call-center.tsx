@@ -167,9 +167,6 @@ export default function AICallCenterPage() {
 
   return (
     <>
-      <title>AI Call Center Software | Build a Smarter Call Center | Callacy</title>
-      <meta name="description" content="Build a smarter AI call center that works around the clock. Callacy answers every inbound call on the first ring, qualifies leads, and books appointments automatically." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-call-center" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

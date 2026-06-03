@@ -188,9 +188,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Receptionist for Government | Callacy AI</title>
-      <meta name="description" content="AI receptionist for government offices that answers every community call 24/7, books appointments, handles routine enquiries, and escalates urgent matters to the right officer instantly." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         

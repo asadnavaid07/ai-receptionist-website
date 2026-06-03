@@ -21,6 +21,7 @@ import PublicHeader from "@/components/layout/public-header";
 import TableOfContents from "@/components/blog/TableOfContents";
 import PublicFooter from "@/components/layout/public-footer";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -35,19 +36,15 @@ const articleSchema = {
 };
 
 export default function AgenticAIHandlingCalls() {
+  useSEO({ title: "Agentic AI Is Here and It Is Handling Calls Without Human Help", description: "Discover how agentic AI is revolutionizing call handling in 2026. Learn about autonomous AI phone agents that can reason through complex problems and execute multi-step workflows without human intervention.", canonical: "https://callacy.com/au/blog/agentic-ai-handling-calls-without-human-help" });
+
   return (
     <>
-      <title>Agentic AI Is Here and It Is Handling Calls Without Human Help</title>
-      <meta name="description" content="Discover how agentic AI is revolutionizing call handling in 2026. Learn about autonomous AI phone agents that can reason through complex problems and execute multi-step workflows without human intervention." />
-      <link rel="canonical" href="https://callacy.com/au/blog/agentic-ai-handling-calls-without-human-help" />
-      <meta property="og:title" content="Agentic AI Is Here and It Is Handling Calls Without Human Help" />
-      <meta property="og:description" content="Discover how agentic AI is revolutionizing call handling in 2026 with autonomous AI phone agents." />
-      <meta property="og:url" content="https://callacy.com/au/blog/agentic-ai-handling-calls-without-human-help" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Agentic AI Is Here and It Is Handling Calls Without Human Help" />
-      <meta name="twitter:description" content="Discover how agentic AI is revolutionizing call handling with autonomous AI phone agents." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

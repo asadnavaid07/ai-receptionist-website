@@ -3,20 +3,17 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 export default function TraditionalSystemsVsCallacyAI() {
+  useSEO({ title: "Traditional Systems vs Callacy AI Solutions | Callacy", description: "Compare Traditional Systems vs Callacy AI Solutions to see how AI receptionist and AI answering services improve support, scalability, lead capture, and efficiency worldwide.", canonical: "https://callacy.com/au/blog/traditional-systems-vs-callacy-ai-solutions" });
+
   return (
     <>
-      <title>Traditional Systems vs Callacy AI Solutions | Callacy</title>
-      <meta name="description" content="Compare Traditional Systems vs Callacy AI Solutions to see how AI receptionist and AI answering services improve support, scalability, lead capture, and efficiency worldwide." />
-      <link rel="canonical" href="https://callacy.com/au/blog/traditional-systems-vs-callacy-ai-solutions" />
-      <meta property="og:title" content="Traditional Systems vs Callacy AI Solutions" />
-      <meta property="og:description" content="Compare Traditional Systems vs Callacy AI Solutions to see how AI receptionist and AI answering services improve support, scalability, lead capture, and efficiency worldwide." />
-      <meta property="og:url" content="https://callacy.com/au/blog/traditional-systems-vs-callacy-ai-solutions" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Traditional Systems vs Callacy AI Solutions" />
-      <meta name="twitter:description" content="Compare Traditional Systems vs Callacy AI Solutions to see how AI receptionist and AI answering services improve support, scalability, lead capture, and efficiency worldwide." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

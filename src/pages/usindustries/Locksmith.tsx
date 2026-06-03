@@ -173,8 +173,6 @@ export default function RealEsate() {
 
   return (
     <>
-      <title>AI Receptionist for Locksmiths | Callacy</title>
-      <meta name="description" content="Locksmith customers call once and move on. Callacy answers every call on the first ring, dispatches jobs, and captures details 24/7 so you never lose a job again." />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

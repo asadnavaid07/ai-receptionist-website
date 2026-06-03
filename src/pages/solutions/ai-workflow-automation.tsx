@@ -156,9 +156,6 @@ export default function AIWorkflowAutomationPage() {
 
   return (
     <>
-      <title>AI Workflow Automation — Never Miss a Call | Callacy AI</title>
-      <meta name="description" content="AI Workflow Automation answers every call instantly, talks to your customers, and books appointments for you. Trusted by businesses across Australia. No extra staff needed." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-workflow-automation" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

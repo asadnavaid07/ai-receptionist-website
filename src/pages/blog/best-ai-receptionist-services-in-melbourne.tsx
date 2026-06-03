@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-switching", title: "Why Melbourne Businesses Are Switching to AI Receptionists" },
   { id: "what-is-ai-receptionist", title: "What Is an AI Receptionist?" },
@@ -19,19 +20,15 @@ const headings = [
 ];
 
 export default function BestAIReceptionistServicesInMelbourne() {
+  useSEO({ title: "Best AI Receptionist Services in Melbourne | Callacy", description: "Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business.", canonical: "https://callacy.com/au/blog/best-ai-receptionist-services-in-melbourne" });
+
   return (
     <>
-      <title>Best AI Receptionist Services in Melbourne | Callacy</title>
-      <meta name="description" content="Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business." />
-      <link rel="canonical" href="https://callacy.com/au/blog/best-ai-receptionist-services-in-melbourne" />
-      <meta property="og:title" content="Best AI Receptionist Services in Melbourne" />
-      <meta property="og:description" content="Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business." />
-      <meta property="og:url" content="https://callacy.com/au/blog/best-ai-receptionist-services-in-melbourne" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Receptionist Services in Melbourne" />
-      <meta name="twitter:description" content="Discover the best AI receptionist services in Melbourne. Compare pricing, features, and top providers to find the right AI answering solution for your Australian business." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

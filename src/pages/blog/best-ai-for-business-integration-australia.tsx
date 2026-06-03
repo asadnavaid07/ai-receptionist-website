@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-ai-integration", title: "What Is AI Business Integration?" },
   { id: "why-growing", title: "Why AI Integration Is Growing Fast in Australia" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function BestAIForBusinessIntegrationAustralia() {
+  useSEO({ title: "Best AI for Business Integration in Australia | Callacy", description: "Learn how Australian businesses are using AI integration tools to improve operations, automate tasks, and boost business efficiency in 2026.", canonical: "https://callacy.com/au/blog/best-ai-for-business-integration-australia" });
+
   return (
     <>
-      <title>Best AI for Business Integration in Australia | Callacy</title>
-      <meta name="description" content="Learn how Australian businesses are using AI integration tools to improve operations, automate tasks, and boost business efficiency in 2026." />
-      <link rel="canonical" href="https://callacy.com/au/blog/best-ai-for-business-integration-australia" />
-      <meta property="og:title" content="Best AI for Business Integration in Australia" />
-      <meta property="og:description" content="Learn how Australian businesses are using AI integration tools to improve operations, automate tasks, and boost business efficiency in 2026." />
-      <meta property="og:url" content="https://callacy.com/au/blog/best-ai-for-business-integration-australia" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI for Business Integration in Australia" />
-      <meta name="twitter:description" content="Learn how Australian businesses are using AI integration tools to improve operations, automate tasks, and boost business efficiency in 2026." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

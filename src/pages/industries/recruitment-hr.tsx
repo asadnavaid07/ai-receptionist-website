@@ -188,9 +188,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Receptionist for HR Recruitment Agencies | Callacy AI</title>
-      <meta name="description" content="AI receptionist for HR recruitment agencies that handles every candidate and client call 24/7, captures screening details, books interviews, and routes urgent briefs to the right consultant instantly." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         

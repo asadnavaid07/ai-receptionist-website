@@ -188,9 +188,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Phone Agents for Ecommerce & Retail | Callacy AI</title>
-      <meta name="description" content="AI receptionist for ecommerce and retail that answers every inbound call 24/7, qualifies leads, handles order enquiries, and routes urgent callers to the right team member." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         

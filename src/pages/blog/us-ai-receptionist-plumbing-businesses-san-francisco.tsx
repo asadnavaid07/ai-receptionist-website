@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "real-cost-missed-call", title: "The Real Cost of a Missed Plumbing Call" },
   { id: "why-turning-to-ai", title: "Why Plumbing Businesses Are Turning to AI Receptionists" },
@@ -21,19 +22,15 @@ const headings = [
 ];
 
 export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
+  useSEO({ title: "AI Receptionist for Plumbing Businesses in San Francisco | Callacy", description: "Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company.", canonical: "https://callacy.com/blog/ai-receptionist-plumbing-businesses-san-francisco" });
+
   return (
     <>
-      <title>AI Receptionist for Plumbing Businesses in San Francisco | Callacy</title>
-      <meta name="description" content="Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company." />
-      <link rel="canonical" href="https://callacy.com/blog/ai-receptionist-plumbing-businesses-san-francisco" />
-      <meta property="og:title" content="AI Receptionist for Plumbing Businesses in San Francisco" />
-      <meta property="og:description" content="Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company." />
-      <meta property="og:url" content="https://callacy.com/blog/ai-receptionist-plumbing-businesses-san-francisco" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Receptionist for Plumbing Businesses in San Francisco" />
-      <meta name="twitter:description" content="Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
@@ -169,8 +166,6 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                 <p>
                   A homeowner in the Mission District calls at 9 pm reporting a burst pipe behind a kitchen wall. AI answers in one ring. Gathers location, property type, and severity in 60 seconds. Identifies it as a true emergency. Dispatches the on-call technician with full context via SMS. Sends the homeowner a confirmation with the tech's name, ETA, and a callback number. The tech is rolling within 15 minutes. Total time from ring to dispatch: under 3 minutes. The same call going to voicemail would have cost the job, the relationship, and likely a five-figure water damage claim.
                 </p>
-
-               
 
                 {/* Section 4 */}
                 <h2 id="ai-beyond-answering">How AI Can Be Used in Plumbing Beyond Answering Phones</h2>
@@ -411,7 +406,6 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                   By capturing structured intake data (location, severity, access notes), AI lets dispatchers route the right tech with the right truck stocked for the right job, increasing first-visit completion rates.
                 </p>
 
-               
                 {/* Section 11 */}
                 <h2 id="signs-ready-for-ai">Signs Your Bay Area Plumbing Business Is Ready for AI</h2>
                 <p>

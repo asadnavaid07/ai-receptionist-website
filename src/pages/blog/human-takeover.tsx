@@ -22,6 +22,7 @@ import {
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -36,19 +37,17 @@ const articleSchema = {
 };
 
 export default function HumanTakeover() {
+  useSEO({ title: "Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy", description: "Learn about Callacy", canonical: "https://callacy.com/au/blog/human-takeover" });
+
   return (
     <>
-      <title>Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy</title>
-      <meta name="description" content="Learn about Callacy's Human Takeover feature, allowing live agents to monitor and jump into ongoing AI-handled calls instantly. We ensure that your AI calls have a human safety net, combining automation efficiency with human empathy when it counts." />
-      <link rel="canonical" href="https://callacy.com/au/blog/human-takeover" />
-      <meta property="og:title" content="Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy" />
-      <meta property="og:description" content="Learn about Callacy's Human Takeover feature, allowing live agents to monitor and jump into ongoing AI-handled calls instantly. AI automation with a human safety net." />
-      <meta property="og:url" content="https://callacy.com/au/blog/human-takeover" />
+      
+
+      
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Human Takeover for AI Calls | Real-Time Agent Intervention | Callacy" />
-      <meta name="twitter:description" content="Live agents can monitor and jump into AI-handled calls instantly. The perfect blend of automation efficiency and human empathy." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

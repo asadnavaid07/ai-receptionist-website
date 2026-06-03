@@ -1,71 +1,20 @@
 import PublicHeader from '@/components/layout/public-header';
-import { useEffect } from 'react';
 import { Calendar, Clock, TrendingUp, Phone, Users, Zap } from 'lucide-react';
 import { Link } from 'wouter';
 import PublicFooter from '@/components/layout/public-footer';
 import TableOfContents from "@/components/blog/TableOfContents";
 
+import { useSEO } from "@/lib/seo";
 export default function VoiceAICallManagementBlog() {
-  useEffect(() => {
-    // Update document title
-    document.title = 'How Voice AI Improves Call Management for Receptionists Now | Callacy';
-    
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI');
-    }
-    
-    // Update canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists');
-    
-    // Update Open Graph tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', 'How Voice AI Improves Call Management for Receptionists Now');
-    }
-    
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute('content', 'Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI');
-    }
-    
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', 'https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists');
-    }
-    
-    // Update Twitter card
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) {
-      twitterTitle.setAttribute('content', 'How Voice AI Improves Call Management for Receptionists Now');
-    }
-    
-    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) {
-      twitterDescription.setAttribute('content', 'Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI');
-    }
-  }, []);
+  useSEO({ title: "How Voice AI Improves Call Management for Receptionists Now | Callacy", description: "Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI", canonical: "https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" });
 
   return (
     <>
-      <title>How Voice AI Improves Call Management for Receptionists Now | Callacy</title>
-      <meta name="description" content="Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI" />
-      <link rel="canonical" href="https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" />
-      <meta property="og:title" content="How Voice AI Improves Call Management for Receptionists Now" />
-      <meta property="og:description" content="Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI" />
-      <meta property="og:url" content="https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="How Voice AI Improves Call Management for Receptionists Now" />
-      <meta name="twitter:description" content="Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI" />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       
       <PublicHeader />

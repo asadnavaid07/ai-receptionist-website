@@ -23,6 +23,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import TableOfContents from "@/components/blog/TableOfContents";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -37,19 +38,17 @@ const articleSchema = {
 };
 
 export default function HowToLearnAIWorkflowAutomation() {
+  useSEO({ title: "How to Learn AI Workflow Automation | Complete Beginner's Guide 2026 | Callacy", description: "Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in this complete beginner", canonical: "https://callacy.com/au/blog/how-to-learn-ai-workflow-automation" });
+
   return (
     <>
-      <title>How to Learn AI Workflow Automation | Complete Beginner's Guide 2026 | Callacy</title>
-      <meta name="description" content="Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in this complete beginner's guide." />
-      <link rel="canonical" href="https://callacy.com/au/blog/how-to-learn-ai-workflow-automation" />
-      <meta property="og:title" content="How to Learn AI Workflow Automation | Complete Beginner's Guide 2026" />
-      <meta property="og:description" content="Learn AI workflow automation from scratch in 2026. Discover the best tools, step-by-step roadmap, practical projects, and career opportunities." />
-      <meta property="og:url" content="https://callacy.com/au/blog/how-to-learn-ai-workflow-automation" />
+      
+      
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="How to Learn AI Workflow Automation | Complete Beginner's Guide 2026" />
-      <meta name="twitter:description" content="Discover the best tools, step-by-step roadmap, practical projects, and career opportunities in AI workflow automation." />
+      
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       
@@ -91,9 +90,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   title="how-to-learn-ai-workflow-automation"
                   className="w-full rounded-2xl shadow-xl"
                 />
-              
-             
-              
+
             </motion.div>
           </div>
         </section>

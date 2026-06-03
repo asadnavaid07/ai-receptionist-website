@@ -186,11 +186,7 @@ export default function PlumbingPage() {
 
   return (
     <>
-      <title>AI Receptionist for Plumbing | Callacy AI</title>
-      <meta
-        name="description"
-        content="While you're under a sink or up on a roof, your AI voice receptionist for plumbers picks up every call, books jobs, and handles the routine stuff all on its own."
-      />
+      
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

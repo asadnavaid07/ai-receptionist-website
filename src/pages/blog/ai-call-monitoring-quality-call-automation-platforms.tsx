@@ -2,13 +2,13 @@ import PublicFooter from '@/components/layout/public-footer';
 import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from "wouter";
+import { useSEO } from "@/lib/seo";
 const BlogPost = () => {
+  useSEO({ title: "How AI Call Monitoring Ensures Quality in Call Automation Platforms", description: "Discover how AI call monitoring drives quality, compliance, and customer trust in modern call automation platforms. Real examples, tips, and what to look for.", canonical: "https://callacy.com/au/blog/ai-call-monitoring-quality-call-automation-platforms" });
+
   return (
     <>
-      <title>How AI Call Monitoring Ensures Quality in Call Automation Platforms</title>
-      <meta name="description" content="Discover how AI call monitoring drives quality, compliance, and customer trust in modern call automation platforms. Real examples, tips, and what to look for." />
-      <link rel="canonical" href="https://callacy.com/au/blog/ai-call-monitoring-quality-call-automation-platforms" />
-      <meta property="og:title" content="How AI Call Monitoring Ensures Quality in Call Automation Platforms" />
+
       <meta property="og:type" content="article" />
       
       <PublicHeader />

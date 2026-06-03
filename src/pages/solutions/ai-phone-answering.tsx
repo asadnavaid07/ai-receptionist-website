@@ -137,9 +137,6 @@ export default function AIPhoneAnsweringPage() {
 
   return (
     <>
-      <title>AI Phone Answering — Never Miss a Business Call | Callacy AI</title>
-      <meta name="description" content="Transform your inbound calls into a 24/7 revenue engine. Our AI answers instantly, qualifies every lead, and books appointments without the overhead of a full-time receptionist." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-phone-answering" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

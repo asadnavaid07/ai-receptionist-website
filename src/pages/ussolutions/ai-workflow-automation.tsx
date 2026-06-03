@@ -12,6 +12,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { FaTooth,FaPlug } from "react-icons/fa";
 
+import { useSEO } from "@/lib/seo";
 function PainCard({ icon: Icon, stat, title, description, color }: { icon: any; stat: string; title: string; description: string; color: string }) {
   return (
     <motion.div
@@ -185,12 +186,10 @@ const useCases = [
     { stat: "42%",      label: "More Leads Captured",           color: "text-blue-500",    bg: "bg-blue-500/10" },
     { stat: "78%",      label: "Cost Reduction vs. Staffing",   color: "text-emerald-500", bg: "bg-emerald-500/10" },
   ];
+  useSEO({ title: "AI Workflow Automation for Businesses | Callacy", description: "Ai workflow automation platform that keeps your phones covered when your team is not around. Real conversations, real outcomes, real leads added to your calendar before the morning shift starts.", canonical: "https://callacy.com/solutions/ai-workflow-automation" });
 
   return (
     <>
-      <title>AI Workflow Automation for Businesses | Callacy</title>
-      <meta name="description" content="Ai workflow automation platform that keeps your phones covered when your team is not around. Real conversations, real outcomes, real leads added to your calendar before the morning shift starts." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-workflow-automation" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

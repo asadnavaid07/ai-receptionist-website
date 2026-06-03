@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-ai-scheduling-assistant", title: "What Is an AI Scheduling Assistant?" },
   { id: "why-growing-fast", title: "Why AI Scheduling Assistants Are Growing Fast" },
@@ -22,19 +23,15 @@ const headings = [
 ];
 
 export default function BestAISchedulingAssistants() {
+  useSEO({ title: "Best AI Scheduling Assistants in 2026", description: "Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow.", canonical: "https://callacy.com/blog/best-ai-scheduling-assistants" });
+
   return (
     <>
-      <title>Best AI Scheduling Assistants in 2026</title>
-      <meta name="description" content="Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow." />
-      <link rel="canonical" href="https://callacy.com/blog/best-ai-scheduling-assistants" />
-      <meta property="og:title" content="Best AI Scheduling Assistants in 2026" />
-      <meta property="og:description" content="Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow." />
-      <meta property="og:url" content="https://callacy.com/blog/best-ai-scheduling-assistants" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Scheduling Assistants in 2026" />
-      <meta name="twitter:description" content="Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

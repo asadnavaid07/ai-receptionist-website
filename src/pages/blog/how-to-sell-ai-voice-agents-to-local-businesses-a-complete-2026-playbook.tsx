@@ -6,6 +6,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import TableOfContents from "@/components/blog/TableOfContents";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -20,19 +21,15 @@ const articleSchema = {
 };
 
 export default function HowToSellAIVoiceAgents() {
+  useSEO({ title: "How to Sell AI Voice Agents to Local Businesses in 2026", description: "Learn how to sell AI voice agents to local businesses in 2026. A practical playbook covering pricing, pitching, demos, objections, and white label voice AI strategies that close deals.", canonical: "https://callacy.com/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" });
+
   return (
     <>
-      <title>How to Sell AI Voice Agents to Local Businesses in 2026</title>
-      <meta name="description" content="Learn how to sell AI voice agents to local businesses in 2026. A practical playbook covering pricing, pitching, demos, objections, and white label voice AI strategies that close deals." />
-      <link rel="canonical" href="https://callacy.com/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" />
-      <meta property="og:title" content="How to Sell AI Voice Agents to Local Businesses in 2026" />
-      <meta property="og:description" content="Learn how to sell AI voice agents to local businesses in 2026. A practical playbook covering pricing, pitching, demos, objections, and white label voice AI strategies that close deals." />
-      <meta property="og:url" content="https://callacy.com/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="How to Sell AI Voice Agents to Local Businesses in 2026" />
-      <meta name="twitter:description" content="Learn how to sell AI voice agents to local businesses in 2026. A practical playbook covering pricing, pitching, demos, objections, and white label voice AI strategies that close deals." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 

@@ -29,9 +29,7 @@ export default function VoiceWorkflowAutomation() {
 
   return (
     <>
-      <title>Voice Workflow Automation Platform | Callacy</title>
-      <meta name="description" content="Automate phone calls with AI that understands intent and triggers workflows. Callacy turns conversations into actions, not just responses." />
-      
+
       <div className="min-h-screen bg-background text-foreground">
            <PublicHeader />
         {/* Hero Section */}

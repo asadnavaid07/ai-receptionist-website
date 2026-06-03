@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-it", title: "What Is an AI Answering Service?" },
   { id: "what-makes-best", title: "What Makes an AI Answering Service the Best?" },
@@ -19,19 +20,15 @@ const headings = [
 ];
 
 export default function WhatIsTheBestAIAnsweringService() {
+  useSEO({ title: "What Is the Best AI Answering Service? | Callacy", description: "Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026.", canonical: "https://callacy.com/au/blog/what-is-the-best-ai-answering-service" });
+
   return (
     <>
-      <title>What Is the Best AI Answering Service? | Callacy</title>
-      <meta name="description" content="Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026." />
-      <link rel="canonical" href="https://callacy.com/au/blog/what-is-the-best-ai-answering-service" />
-      <meta property="og:title" content="What Is the Best AI Answering Service?" />
-      <meta property="og:description" content="Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026." />
-      <meta property="og:url" content="https://callacy.com/au/blog/what-is-the-best-ai-answering-service" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="What Is the Best AI Answering Service?" />
-      <meta name="twitter:description" content="Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

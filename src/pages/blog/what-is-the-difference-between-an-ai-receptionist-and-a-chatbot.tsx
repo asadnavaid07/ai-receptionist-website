@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "evolution-business-communication", title: "The Evolution of Business Communication Technology" },
   { id: "what-is-a-chatbot", title: "What Is a Chatbot?" },
@@ -25,19 +26,15 @@ const headings = [
 ];
 
 export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
+  useSEO({ title: "Difference Between an AI Receptionist and a Chatbot | Callacy", description: "Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems.", canonical: "https://callacy.com/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" });
+
   return (
     <>
-      <title>Difference Between an AI Receptionist and a Chatbot | Callacy</title>
-      <meta name="description" content="Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems." />
-      <link rel="canonical" href="https://callacy.com/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" />
-      <meta property="og:title" content="Difference Between an AI Receptionist and a Chatbot" />
-      <meta property="og:description" content="Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems." />
-      <meta property="og:url" content="https://callacy.com/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Difference Between an AI Receptionist and a Chatbot" />
-      <meta name="twitter:description" content="Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems." />
+
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
@@ -194,8 +191,6 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
 
                 {/* Section 6 */}
                 <h2 id="core-difference">The Core Difference Between an AI Receptionist and a Chatbot</h2>
-
-            
 
                 <p>
                   The biggest difference between an AI receptionist and a chatbot is the communication method itself.

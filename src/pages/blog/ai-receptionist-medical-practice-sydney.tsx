@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-struggling", title: "Why Medical Practices Are Struggling With Traditional Reception Models" },
   { id: "what-does-ai-do", title: "What Does an AI Receptionist Actually Do in a Medical Practice?" },
@@ -21,19 +22,15 @@ const headings = [
 ];
 
 export default function AIReceptionistMedicalPracticeSydney() {
+  useSEO({ title: "AI Receptionist for Medical Practice in Sydney", description: "Sydney clinics are rebuilding the front desk with AI-powered reception. See how it handles calls, bookings & after-hours patient access without missing care.", canonical: "https://callacy.com/au/blog/ai-receptionist-medical-practice-sydney" });
+
   return (
     <>
-      <title>AI Receptionist for Medical Practice in Sydney</title>
-      <meta name="description" content="Sydney clinics are rebuilding the front desk with AI-powered reception. See how it handles calls, bookings & after-hours patient access without missing care." />
-      <link rel="canonical" href="https://callacy.com/au/blog/ai-receptionist-medical-practice-sydney" />
-      <meta property="og:title" content="AI Receptionist for Medical Practice in Sydney" />
-      <meta property="og:description" content="Sydney clinics are rebuilding the front desk with AI-powered reception. See how it handles calls, bookings & after-hours patient access without missing care." />
-      <meta property="og:url" content="https://callacy.com/au/blog/ai-receptionist-medical-practice-sydney" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Receptionist for Medical Practice in Sydney" />
-      <meta name="twitter:description" content="Sydney clinics are rebuilding the front desk with AI-powered reception. See how it handles calls, bookings & after-hours patient access without missing care." />
+
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

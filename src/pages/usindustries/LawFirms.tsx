@@ -190,8 +190,6 @@ export default function RealEsate() {
 
   return (
     <>
-      <title>AI Receptionist for Law Firms | Callacy AI</title>
-      <meta name="description" content="When a potential client calls your firm after hours and no one answers, they call the next firm on Google. Callacy picks up every call, handles intake, and books consultations so your firm captures every case, around the clock." />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

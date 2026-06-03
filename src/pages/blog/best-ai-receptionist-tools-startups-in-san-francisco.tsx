@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-startups-faster", title: "Why Startups Adopt AI Receptionists Faster Than Enterprise Companies" },
   { id: "what-makes-useful", title: "What Makes an AI Receptionist Tool Actually Useful for Startups?" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function BestAIReceptionistToolsStartupsSanFrancisco() {
+  useSEO({ title: "Best AI Receptionist Tools for Startups in San Francisco | Callacy", description: "Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026.", canonical: "https://callacy.com/blog/best-ai-receptionist-tools-startups-in-san-francisco" });
+
   return (
     <>
-      <title>Best AI Receptionist Tools for Startups in San Francisco | Callacy</title>
-      <meta name="description" content="Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026." />
-      <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-tools-startups-in-san-francisco" />
-      <meta property="og:title" content="Best AI Receptionist Tools for Startups in San Francisco" />
-      <meta property="og:description" content="Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026." />
-      <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-tools-startups-in-san-francisco" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Receptionist Tools for Startups in San Francisco" />
-      <meta name="twitter:description" content="Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

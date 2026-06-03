@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "new-era", title: "The New Era of Voice AI in Australian Customer Service" },
   { id: "market-snapshot", title: "Australian Market Snapshot: Current Adoption" },
@@ -22,19 +23,15 @@ const headings = [
 ];
 
 export default function TopAIVoiceSolutionsAustralia() {
+  useSEO({ title: "Top AI Voice Solutions for Customer Service in Australia", description: "Answer every call instantly, 24/7. The top AI voice solutions for customer service in Australia compared — features, pricing & Privacy Act compliance.", canonical: "https://callacy.com/au/blog/top-ai-voice-solutions-for-customer-service-australia" });
+
   return (
     <>
-      <title>Top AI Voice Solutions for Customer Service in Australia</title>
-      <meta name="description" content="Answer every call instantly, 24/7. The top AI voice solutions for customer service in Australia compared — features, pricing & Privacy Act compliance." />
-      <link rel="canonical" href="https://callacy.com/au/blog/top-ai-voice-solutions-for-customer-service-australia" />
-      <meta property="og:title" content="Top AI Voice Solutions for Customer Service in Australia" />
-      <meta property="og:description" content="Answer every call instantly, 24/7. The top AI voice solutions for customer service in Australia compared — features, pricing & Privacy Act compliance." />
-      <meta property="og:url" content="https://callacy.com/au/blog/top-ai-voice-solutions-for-customer-service-australia" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Top AI Voice Solutions for Customer Service in Australia" />
-      <meta name="twitter:description" content="Answer every call instantly, 24/7. The top AI voice solutions for customer service in Australia compared — features, pricing & Privacy Act compliance." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

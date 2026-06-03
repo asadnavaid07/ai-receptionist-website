@@ -190,9 +190,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Phone Agents for Financial Services | Callacy AI</title>
-      <meta name="description" content="AI receptionist for the financial industry that answers every inbound call 24/7, qualifies leads, books consultations, and routes urgent callers to the right advisor." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         

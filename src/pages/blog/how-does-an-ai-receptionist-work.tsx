@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-replacing-missed-calls", title: "Why Businesses Are Replacing Missed Calls With AI" },
   { id: "what-is-ai-receptionist", title: "What Is an AI Receptionist?" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function HowDoesAnAIReceptionistWork() {
+  useSEO({ title: "How Does an AI Receptionist Work | Callacy", description: "See exactly how an AI receptionist works, from answering calls to booking appointments and supporting Australian businesses 24/7, explained step by step.", canonical: "https://callacy.com/au/blog/how-does-an-ai-receptionist-work" });
+
   return (
     <>
-      <title>How Does an AI Receptionist Work | Callacy</title>
-      <meta name="description" content="See exactly how an AI receptionist works, from answering calls to booking appointments and supporting Australian businesses 24/7, explained step by step." />
-      <link rel="canonical" href="https://callacy.com/au/blog/how-does-an-ai-receptionist-work" />
-      <meta property="og:title" content="How Does an AI Receptionist Work" />
-      <meta property="og:description" content="See exactly how an AI receptionist works, from answering calls to booking appointments and supporting Australian businesses 24/7, explained step by step." />
-      <meta property="og:url" content="https://callacy.com/au/blog/how-does-an-ai-receptionist-work" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="How Does an AI Receptionist Work" />
-      <meta name="twitter:description" content="See exactly how an AI receptionist works, from answering calls to booking appointments and supporting Australian businesses 24/7, explained step by step." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

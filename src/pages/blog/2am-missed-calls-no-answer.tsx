@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-ringing-no-one", title: "Why Does Your Phone Keep Ringing and No One Is There?" },
   { id: "what-happens-unanswered", title: "What Really Happens When a Call Goes Unanswered at 2 AM" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function TwoAMMissedCallsNoAnswer() {
+  useSEO({ title: "2 AM Missed Calls: What Happens When No One Answers? | Callacy", description: "Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue.", canonical: "https://callacy.com/blog/2am-missed-calls-no-answer" });
+
   return (
     <>
-      <title>2 AM Missed Calls: What Happens When No One Answers? | Callacy</title>
-      <meta name="description" content="Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue." />
-      <link rel="canonical" href="https://callacy.com/blog/2am-missed-calls-no-answer" />
-      <meta property="og:title" content="2 AM Missed Calls: What Happens When No One Answers?" />
-      <meta property="og:description" content="Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue." />
-      <meta property="og:url" content="https://callacy.com/blog/2am-missed-calls-no-answer" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="2 AM Missed Calls: What Happens When No One Answers?" />
-      <meta name="twitter:description" content="Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

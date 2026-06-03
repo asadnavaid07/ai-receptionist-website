@@ -156,9 +156,7 @@ export default function AICallCenterPage() {
 
   return (
     <>
-      <title>AI Call Center — Run Your Inbound Line Without the Headcount | Callacy AI</title>
-      <meta name="description" content="Callacy gives you an AI call center that talks to callers like a real person, qualifies them on the spot, and books appointments straight into your calendar. Awake when you're not, and it never has a bad day." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-call-center" />
+      
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

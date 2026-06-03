@@ -166,9 +166,6 @@ export default function AICustomerSupportPage() {
 
   return (
     <>
-      <title>AI Communication Platform for Businesses | Callacy</title>
-      <meta name="description" content="Callacy is an AI communication platform that turns your phone lines into round-the-clock revenue engines. Every inbound call gets answered in under a second, every lead gets qualified, and every appointment gets booked without adding a single person to your payroll." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-customer-support" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

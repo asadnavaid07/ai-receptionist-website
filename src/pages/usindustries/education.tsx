@@ -173,8 +173,6 @@ export default function RealEsate() {
 
   return (
     <>
-      <title>24/7 AI Receptionist for Schools & Colleges | Callacy</title>
-      <meta name="description" content="Schools using Callacy cut costs by 60% while answering every student call 24/7. AI phone answering for schools handling admissions, scheduling, and routing." />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

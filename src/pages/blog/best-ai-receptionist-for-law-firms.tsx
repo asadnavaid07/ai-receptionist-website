@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-struggling", title: "Why Law Firms Are Struggling With Client Communication" },
   { id: "what-is-ai-receptionist", title: "What Is an AI Receptionist for Law Firms?" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function BestAIReceptionistForLawFirms() {
+  useSEO({ title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)", description: "The firm that answers wins. Learn how an AI receptionist handles legal intake 24/7, books clients, and captures every US lead. See features & costs.", canonical: "https://callacy.com/blog/best-ai-receptionist-for-law-firms" });
+
   return (
     <>
-      <title>Best AI Receptionist for Law Firms in 2026 (USA Guide)</title>
-      <meta name="description" content="The firm that answers wins. Learn how an AI receptionist handles legal intake 24/7, books clients, and captures every US lead. See features & costs." />
-      <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-for-law-firms" />
-      <meta property="og:title" content="Best AI Receptionist for Law Firms in 2026 (USA Guide)" />
-      <meta property="og:description" content="The firm that answers wins. Learn how an AI receptionist handles legal intake 24/7, books clients, and captures every US lead. See features & costs." />
-      <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-for-law-firms" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Receptionist for Law Firms in 2026 (USA Guide)" />
-      <meta name="twitter:description" content="The firm that answers wins. Learn how an AI receptionist handles legal intake 24/7, books clients, and captures every US lead. See features & costs." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

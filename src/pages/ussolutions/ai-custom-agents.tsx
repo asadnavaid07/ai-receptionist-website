@@ -165,9 +165,6 @@ export default function AICustomerSupportPage() {
 
   return (
     <>
-      <title>AI Custom Agent | Build Your Own AI Agent | Callacy</title>
-      <meta name="description" content="Build your own AI custom agent and never miss a business opportunity again. Put your phones on autopilot with a purpose-built AI agent that picks up every call, qualifies leads, and fills your calendar 24/7." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-customer-support" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

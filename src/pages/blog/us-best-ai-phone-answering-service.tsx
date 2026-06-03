@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-ai-answering", title: "What Is an AI Phone Answering Service?" },
   { id: "why-booming", title: "Why AI Phone Answering Services Are Booming in the USA" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function USBestAIPhoneAnsweringService() {
+  useSEO({ title: "Best AI Phone Answering Service | Callacy", description: "Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents.", canonical: "https://callacy.com/blog/best-ai-phone-answering-service" });
+
   return (
     <>
-      <title>Best AI Phone Answering Service | Callacy</title>
-      <meta name="description" content="Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents." />
-      <link rel="canonical" href="https://callacy.com/blog/best-ai-phone-answering-service" />
-      <meta property="og:title" content="Best AI Phone Answering Service" />
-      <meta property="og:description" content="Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents." />
-      <meta property="og:url" content="https://callacy.com/blog/best-ai-phone-answering-service" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Phone Answering Service" />
-      <meta name="twitter:description" content="Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

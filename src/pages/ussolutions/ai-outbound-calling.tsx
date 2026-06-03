@@ -165,9 +165,6 @@ export default function AIOutboundPage() {
 
   return (
     <>
-      <title>AI Outbound Calling for Businesses | Callacy</title>
-      <meta name="description" content="AI outbound calling that contacts every prospect, qualifies every lead, and books every appointment automatically — 24/7, at a fraction of the cost of a human team." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-outbound-calling" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

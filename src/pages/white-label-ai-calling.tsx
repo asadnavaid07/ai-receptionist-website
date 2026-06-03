@@ -29,9 +29,7 @@ export default function WhiteLabelAiCalling() {
 
   return (
     <>
-      <title>White Label AI Calling Platform for Agencies | Callacy</title>
-      <meta name="description" content="Launch your own white-label AI calling platform. Resell AI call agents with full control, billing, and branding." />
-      
+
       <div className="min-h-screen bg-background text-foreground">
            <PublicHeader />
         {/* Hero Section */}

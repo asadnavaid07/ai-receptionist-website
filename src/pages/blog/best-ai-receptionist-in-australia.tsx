@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-replacing", title: "Why Businesses Are Replacing Traditional Front Desks With AI Receptionists" },
   { id: "what-makes-great", title: "What Makes a Great AI Receptionist?" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function BestAIReceptionistInAustralia() {
+  useSEO({ title: "Best AI Receptionist in Australia | Top Platforms & Costs Compared | Callacy", description: "Looking for the best AI receptionist in Australia? Compare top platforms, real costs vs hiring staff, and how to pick the right fit for your business.", canonical: "https://callacy.com/au/blog/best-ai-receptionist-in-australia" });
+
   return (
     <>
-      <title>Best AI Receptionist in Australia | Top Platforms & Costs Compared | Callacy</title>
-      <meta name="description" content="Looking for the best AI receptionist in Australia? Compare top platforms, real costs vs hiring staff, and how to pick the right fit for your business." />
-      <link rel="canonical" href="https://callacy.com/au/blog/best-ai-receptionist-in-australia" />
-      <meta property="og:title" content="Best AI Receptionist in Australia | Top Platforms & Costs Compared" />
-      <meta property="og:description" content="Looking for the best AI receptionist in Australia? Compare top platforms, real costs vs hiring staff, and how to pick the right fit for your business." />
-      <meta property="og:url" content="https://callacy.com/au/blog/best-ai-receptionist-in-australia" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Receptionist in Australia | Top Platforms & Costs Compared" />
-      <meta name="twitter:description" content="Looking for the best AI receptionist in Australia? Compare top platforms, real costs vs hiring staff, and how to pick the right fit for your business." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

@@ -165,9 +165,7 @@ export default function AICustomerSupportPage() {
 
   return (
     <>
-      <title>AI Customer Support for Businesses | Callacy</title>
-      <meta name="description" content="Stop losing customers to slow support. Callacy's AI customer support assistant answers on the first ring, qualifies callers, and books appointments 24 hours a day, at a fraction of the cost of a receptionist." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-customer-support" />
+      
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

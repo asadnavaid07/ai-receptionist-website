@@ -28,9 +28,7 @@ export default function MissedCallAutomation() {
 
   return (
     <>
-      <title>Missed Call Automation with AI | Callacy</title>
-      <meta name="description" content="Never miss another call. Callacy automatically answers missed calls with AI and lets humans take over anytime." />
-      
+
       <div className="min-h-screen bg-background text-foreground">
            <PublicHeader />
         {/* Hero Section */}

@@ -2,13 +2,13 @@ import PublicFooter from '@/components/layout/public-footer';
 import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from "wouter";
+import { useSEO } from "@/lib/seo";
 const BlogPost = () => {
+  useSEO({ title: "Callacy-AI: Managing Intelligent Phone Workflows", description: "Explore how Callacy-AI call systems manage smart phone workflows, handle conversations 24/7, qualify leads instantly, and cut repetitive front-desk work.", canonical: "https://callacy.com/au/blog/callacy-ai-intelligent-phone-workflows" });
+
   return (
     <>
-      <title>Callacy-AI: Managing Intelligent Phone Workflows</title>
-      <meta name="description" content="Explore how Callacy-AI call systems manage smart phone workflows, handle conversations 24/7, qualify leads instantly, and cut repetitive front-desk work." />
-      <link rel="canonical" href="https://callacy.com/au/blog/callacy-ai-intelligent-phone-workflows" />
-      <meta property="og:title" content="Callacy-AI: Managing Intelligent Phone Workflows" />
+
       <meta property="og:type" content="article" />
      <PublicHeader/>
       <article className="max-w-4xl mt-[4rem] mx-auto px-4 py-12 prose prose-lg prose-gray dark:prose-invert">

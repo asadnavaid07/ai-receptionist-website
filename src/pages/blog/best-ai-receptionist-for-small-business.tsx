@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "hidden-cost-missed-calls", title: "The Hidden Cost of Missed Calls for Small Businesses" },
   { id: "what-is-ai-receptionist", title: "What Is an AI Receptionist?" },
@@ -21,19 +22,15 @@ const headings = [
 ];
 
 export default function BestAIReceptionistForSmallBusiness() {
+  useSEO({ title: "Best AI Receptionist for Small Business | Callacy", description: "Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US.", canonical: "https://callacy.com/au/blog/best-ai-receptionist-for-small-business" });
+
   return (
     <>
-      <title>Best AI Receptionist for Small Business | Callacy</title>
-      <meta name="description" content="Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US." />
-      <link rel="canonical" href="https://callacy.com/au/blog/best-ai-receptionist-for-small-business" />
-      <meta property="og:title" content="Best AI Receptionist for Small Business" />
-      <meta property="og:description" content="Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US." />
-      <meta property="og:url" content="https://callacy.com/au/blog/best-ai-receptionist-for-small-business" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Receptionist for Small Business" />
-      <meta name="twitter:description" content="Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

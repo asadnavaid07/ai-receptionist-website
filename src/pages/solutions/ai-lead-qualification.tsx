@@ -156,9 +156,6 @@ export default function AILeadQualificationPage() {
 
   return (
     <>
-      <title>AI Lead Qualification — Never Miss an AI Lead Qualification Opportunity | Callacy AI</title>
-      <meta name="description" content="Most high-intent leads are lost not through bad marketing but through unanswered phone calls. Callacy qualifies every inbound caller against your criteria, captures the details that matter, and moves serious prospects forward before they dial someone else." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-lead-qualification" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

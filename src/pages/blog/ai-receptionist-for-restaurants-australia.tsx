@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-traditional-broken", title: "Why Traditional Restaurant Phone Handling No Longer Works" },
   { id: "what-is-ai-answering", title: "What Is an AI Answering Service for Restaurants?" },
@@ -19,19 +20,15 @@ const headings = [
 ];
 
 export default function AIReceptionistForRestaurantsAustralia() {
+  useSEO({ title: "AI Receptionist for Restaurants in Australia | Callacy", description: "Discover how an AI receptionist helps Australian restaurants handle bookings, takeaway calls and FAQs around the clock. See what it answers, costs and delivers.", canonical: "https://callacy.com/au/blog/ai-receptionist-for-restaurants-australia" });
+
   return (
     <>
-      <title>AI Receptionist for Restaurants in Australia | Callacy</title>
-      <meta name="description" content="Discover how an AI receptionist helps Australian restaurants handle bookings, takeaway calls and FAQs around the clock. See what it answers, costs and delivers." />
-      <link rel="canonical" href="https://callacy.com/au/blog/ai-receptionist-for-restaurants-australia" />
-      <meta property="og:title" content="AI Receptionist for Restaurants in Australia" />
-      <meta property="og:description" content="Discover how an AI receptionist helps Australian restaurants handle bookings, takeaway calls and FAQs around the clock. See what it answers, costs and delivers." />
-      <meta property="og:url" content="https://callacy.com/au/blog/ai-receptionist-for-restaurants-australia" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Receptionist for Restaurants in Australia" />
-      <meta name="twitter:description" content="Discover how an AI receptionist helps Australian restaurants handle bookings, takeaway calls and FAQs around the clock. See what it answers, costs and delivers." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

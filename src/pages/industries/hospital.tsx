@@ -197,9 +197,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Phone Agents for Hospital & Travel | Callacy AI</title>
-      <meta name="description" content="AI receptionist for hospital and travel businesses that answers every inbound call 24/7, books appointments, handles urgent escalations, and keeps your operations moving without adding headcount." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         

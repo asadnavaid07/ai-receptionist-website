@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-ai-call-automation", title: "What Is AI Call Automation?" },
   { id: "how-it-works", title: "How AI Call Automation Works" },
@@ -19,19 +20,15 @@ const headings = [
 ];
 
 export default function AICallAutomationInAustralia() {
+  useSEO({ title: "AI Call Automation in Australia | Callacy", description: "Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026.", canonical: "https://callacy.com/au/blog/ai-call-automation-in-australia" });
+
   return (
     <>
-      <title>AI Call Automation in Australia | Callacy</title>
-      <meta name="description" content="Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026." />
-      <link rel="canonical" href="https://callacy.com/au/blog/ai-call-automation-in-australia" />
-      <meta property="og:title" content="AI Call Automation in Australia" />
-      <meta property="og:description" content="Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026." />
-      <meta property="og:url" content="https://callacy.com/au/blog/ai-call-automation-in-australia" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Call Automation in Australia" />
-      <meta name="twitter:description" content="Find out how AI call automation is reshaping customer communication for businesses across Australia in 2026." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

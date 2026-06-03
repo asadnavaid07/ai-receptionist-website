@@ -3,13 +3,13 @@ import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const BlogPost = () => {
+  useSEO({ title: "The Role of AI Agents in Modern Customer Support", description: "Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next.", canonical: "https://callacy.com/au/blog/ai-agents-in-modern-customer-support" });
+
   return (
     <>
-      <title>The Role of AI Agents in Modern Customer Support</title>
-      <meta name="description" content="Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next." />
-      <link rel="canonical" href="https://callacy.com/au/blog/ai-agents-in-modern-customer-support" />
-      <meta property="og:title" content="The Role of AI Agents in Modern Customer Support" />
+
       <meta property="og:type" content="article" />
       
         <PublicHeader/>

@@ -163,11 +163,6 @@ export default function RealEstatePage() {
 
   return (
     <>
-      <title>AI Receptionist for Real Estate | Callacy AI</title>
-      <meta
-        name="description"
-        content="Callacy keeps your real estate business responsive around the clock, handling buyer inquiries, rental questions, and seller calls so your team stays focused on closing deals."
-      />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">

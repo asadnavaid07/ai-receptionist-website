@@ -193,9 +193,7 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Phone Agents for Healthcare | Callacy AI</title>
-      <meta name="description" content="Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care." />
-       
+
       <PublicHeader />
         <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         
@@ -295,7 +293,6 @@ const howItWorks = [
         </section> */}
 
         {/* AI vs Traditional Comparison */}
-       
 
         {/* Hero Section with Bottleneck */}
         <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
@@ -335,10 +332,8 @@ const howItWorks = [
             </div>
           </div>
         </section>
-              
 
         {/* ── Feature Showcase 2 ── */}
-       
 
         {/* ── Feature Showcase 3 ── */}
        
@@ -576,8 +571,6 @@ Natural conversation flow</span>
           </div>
         </section>
 
-   
-
         {/* How Callacy Works */}
         <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -642,7 +635,6 @@ Natural conversation flow</span>
         </section>
 
         {/* Everything Your Business Needs */}
-      
 
         {/* Integrations Section */}
         <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">

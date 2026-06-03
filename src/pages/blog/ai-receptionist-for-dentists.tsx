@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-dental-struggle", title: "Why Dental Offices Struggle With Patient Communication" },
   { id: "what-is-ai-receptionist-dentists", title: "What Is an AI Receptionist for Dentists?" },
@@ -23,19 +24,15 @@ const headings = [
 ];
 
 export default function AIReceptionistForDentists() {
+  useSEO({ title: "AI Receptionist for Dentists in 2026 | Callacy", description: "Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations.", canonical: "https://callacy.com/blog/ai-receptionist-for-dentists" });
+
   return (
     <>
-      <title>AI Receptionist for Dentists in 2026 | Callacy</title>
-      <meta name="description" content="Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations." />
-      <link rel="canonical" href="https://callacy.com/blog/ai-receptionist-for-dentists" />
-      <meta property="og:title" content="AI Receptionist for Dentists in 2026" />
-      <meta property="og:description" content="Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations." />
-      <meta property="og:url" content="https://callacy.com/blog/ai-receptionist-for-dentists" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Receptionist for Dentists in 2026" />
-      <meta name="twitter:description" content="Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations." />
+
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

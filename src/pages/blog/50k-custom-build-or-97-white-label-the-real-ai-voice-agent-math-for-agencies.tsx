@@ -1,70 +1,19 @@
 ﻿import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
-import { useEffect } from 'react';
 import { Calendar, Clock, TrendingUp, DollarSign, Calculator, Zap, Users } from 'lucide-react';
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 export default function AIVoiceAgentMathBlog() {
-  useEffect(() => {
-    // Update document title
-    document.title = '$50K vs $97: Real AI Voice Agent Math for Agencies | Callacy';
-    
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit.');
-    }
-    
-    // Update canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://callacy.com/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies');
-    
-    // Update Open Graph tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', '$50K vs $97: Real AI Voice Agent Math for Agencies');
-    }
-    
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute('content', 'Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit.');
-    }
-    
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', 'https://callacy.com/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies');
-    }
-    
-    // Update Twitter card
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) {
-      twitterTitle.setAttribute('content', '$50K vs $97: Real AI Voice Agent Math for Agencies');
-    }
-    
-    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) {
-      twitterDescription.setAttribute('content', 'Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit.');
-    }
-  }, []);
+  useSEO({ title: "$50K vs $97: Real AI Voice Agent Math for Agencies | Callacy", description: "Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit.", canonical: "https://callacy.com/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" });
 
   return (
     <>
-      <title>$50K vs $97: Real AI Voice Agent Math for Agencies | Callacy</title>
-      <meta name="description" content="Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit." />
-      <link rel="canonical" href="https://callacy.com/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" />
-      <meta property="og:title" content="$50K vs $97: Real AI Voice Agent Math for Agencies" />
-      <meta property="og:description" content="Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit." />
-      <meta property="og:url" content="https://callacy.com/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="$50K vs $97: Real AI Voice Agent Math for Agencies" />
-      <meta name="twitter:description" content="Compare $50K custom AI voice agents vs $97 white label solutions. Discover real costs, ROI, and which model helps agencies scale faster and profit." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       
       <PublicHeader />

@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "what-is-ai-outbound", title: "What Is AI Outbound Calling Software?" },
   { id: "can-ai-make-outbound-calls", title: "Can AI Make Outbound Sales Calls?" },
@@ -20,19 +21,15 @@ const headings = [
 ];
 
 export default function TopRatedAIOutboundCallingSoftware() {
+  useSEO({ title: "Top-Rated AI Outbound Calling Software for Business (2026 Guide) | Callacy", description: "Find the best AI outbound calling tools for automating sales conversations and boosting productivity.", canonical: "https://callacy.com/au/blog/top-rated-ai-outbound-calling-software-for-business" });
+
   return (
     <>
-      <title>Top-Rated AI Outbound Calling Software for Business (2026 Guide) | Callacy</title>
-      <meta name="description" content="Find the best AI outbound calling tools for automating sales conversations and boosting productivity." />
-      <link rel="canonical" href="https://callacy.com/au/blog/top-rated-ai-outbound-calling-software-for-business" />
-      <meta property="og:title" content="Top-Rated AI Outbound Calling Software for Business (2026 Guide)" />
-      <meta property="og:description" content="Find the best AI outbound calling tools for automating sales conversations and boosting productivity." />
-      <meta property="og:url" content="https://callacy.com/au/blog/top-rated-ai-outbound-calling-software-for-business" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Top-Rated AI Outbound Calling Software for Business (2026 Guide)" />
-      <meta name="twitter:description" content="Find the best AI outbound calling tools for automating sales conversations and boosting productivity." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">

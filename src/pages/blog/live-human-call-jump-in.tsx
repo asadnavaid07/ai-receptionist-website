@@ -22,6 +22,7 @@ import {
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -36,19 +37,16 @@ const articleSchema = {
 };
 
 export default function LiveHumanCallJumpIn() {
+  useSEO({ title: "Live Human Call Jump-In - Seamless AI-to-Human Handoff | Callacy", description: "Keep the human touch in every AI call with Callacy", canonical: "https://callacy.com/au/blog/live-human-call-jump-in" });
+
   return (
     <>
-      <title>Live Human Call Jump-In - Seamless AI-to-Human Handoff | Callacy</title>
-      <meta name="description" content="Keep the human touch in every AI call with Callacy's Live Human Call Jump-In feature. Seamlessly transfer customers from AI to live agents in real time whenever personal service is needed, ensuring no conversation falls through the cracks." />
-      <link rel="canonical" href="https://callacy.com/au/blog/live-human-call-jump-in" />
-      <meta property="og:title" content="Live Human Call Jump-In - Seamless AI-to-Human Handoff | Callacy" />
-      <meta property="og:description" content="Keep the human touch in every AI call. Seamlessly transfer customers from AI to live agents in real time whenever personal service is needed." />
-      <meta property="og:url" content="https://callacy.com/au/blog/live-human-call-jump-in" />
+      
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Live Human Call Jump-In - Seamless AI-to-Human Handoff | Callacy" />
-      <meta name="twitter:description" content="Live agents can seamlessly join AI-handled calls in real time. No more customer frustration — human backup is always one click away." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

@@ -25,6 +25,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import TableOfContents from "@/components/blog/TableOfContents";
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -39,19 +40,15 @@ const articleSchema = {
 };
 
 export default function AIReceptionistsVsHumanEmployees() {
+  useSEO({ title: "AI Receptionists vs Human Employees: Which Is More Effective for Business Growth?", description: "Compare AI receptionists and human employees for business growth. Learn about availability, cost efficiency, customer experience, and the winning hybrid strategy for modern businesses.", canonical: "https://callacy.com/au/blog/ai-receptionists-vs-human-employees-business-growth" });
+
   return (
     <>
-      <title>AI Receptionists vs Human Employees: Which Is More Effective for Business Growth?</title>
-      <meta name="description" content="Compare AI receptionists and human employees for business growth. Learn about availability, cost efficiency, customer experience, and the winning hybrid strategy for modern businesses." />
-      <link rel="canonical" href="https://callacy.com/au/blog/ai-receptionists-vs-human-employees-business-growth" />
-      <meta property="og:title" content="AI Receptionists vs Human Employees: Which Is More Effective for Business Growth?" />
-      <meta property="og:description" content="Compare AI receptionists and human employees for business growth. Learn about availability, cost efficiency, and customer experience." />
-      <meta property="og:url" content="https://callacy.com/au/blog/ai-receptionists-vs-human-employees-business-growth" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="AI Receptionists vs Human Employees: Which Is More Effective for Business Growth?" />
-      <meta name="twitter:description" content="Compare AI receptionists and human employees for business growth. Learn about availability, cost efficiency, and customer experience." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

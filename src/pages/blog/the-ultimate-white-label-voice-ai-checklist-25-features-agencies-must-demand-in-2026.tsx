@@ -3,6 +3,7 @@ import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -17,19 +18,15 @@ const articleSchema = {
 };
 
 export default function BlogPost() {
+  useSEO({ title: "The Ultimate White Label Voice AI Checklist for 2026 Guide!", description: "Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools.", canonical: "https://callacy.com/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" });
+
   return (
     <>
-      <title>The Ultimate White Label Voice AI Checklist for 2026 Guide!</title>
-      <meta name="description" content="Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools." />
-      <link rel="canonical" href="https://callacy.com/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" />
-      <meta property="og:title" content="The Ultimate White Label Voice AI Checklist for 2026 Guide!" />
-      <meta property="og:description" content="Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools." />
-      <meta property="og:url" content="https://callacy.com/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="The Ultimate White Label Voice AI Checklist for 2026 Guide!" />
-      <meta name="twitter:description" content="Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       

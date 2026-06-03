@@ -155,9 +155,6 @@ const useCases = [
 
   return (
     <>
-      <title>AI Appointment Booking — Never Miss an Opportunity | Callacy AI</title>
-      <meta name="description" content="Callacy AI appointment booking system answers on the first ring, qualifies each caller, and schedules appointments around the clock without a receptionist on the payroll." />
-      <link rel="canonical" href="https://callacy.com/au/solutions/ai-appointment-booking" />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}

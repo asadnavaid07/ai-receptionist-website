@@ -3,18 +3,15 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Check } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 
+import { useSEO } from "@/lib/seo";
 export default function BlogPostTemplate() {
     //   WRITE ARTICLE SCHEMA HERE 
+  useSEO({ title: "Blog Post Title | Callacy AI", description: "Blog post description", canonical: "https://callacy.com/au/blog/blogname" });
 
   return (
     <>
 
        {/* ADD SEO TAGS HERE */}
-
-      <title>Blog Post Title | Callacy AI</title>
-      <meta name="description" content="Blog post description" />
-      <link rel="canonical" href="https://callacy.com/au/blog/blogname" />
-      
 
        {/* Dont write under it */}
       <div className="min-h-screen bg-background text-foreground">

@@ -167,9 +167,6 @@ export default function AICustomerSupportPage() {
 
   return (
     <>
-      <title>AI CRM Platform with Voice AI | Never Miss a Call | Callacy</title>
-      <meta name="description" content="Never miss a call again. Callacy is the AI CRM platform that answers on the first ring, qualifies leads through natural conversation, and books appointments 24/7." />
-      <link rel="canonical" href="https://callacy.com/solutions/ai-customer-support" />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

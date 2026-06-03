@@ -2,6 +2,7 @@ import PublicFooter from '@/components/layout/public-footer';
 import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from 'wouter';
+import { useSEO } from "@/lib/seo";
 const BlogPost = () => {
   const articleSchema = {
     "@context": "https://schema.org",
@@ -15,20 +16,15 @@ const BlogPost = () => {
       "url": "https://callacy.com"
     }
   };
+  useSEO({ title: "Answering Service Cost vs AI Phone Agents in 2026", description: "Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI.", canonical: "https://callacy.com/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" });
 
   return (
     <>
-      <title>Answering Service Cost vs AI Phone Agents in 2026</title>
-      <meta name="description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />
-      <link rel="canonical" href="https://callacy.com/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" />
-      <meta property="og:title" content="Answering Service Cost vs AI Phone Agents in 2026" />
-      <meta property="og:description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />
-      <meta property="og:url" content="https://callacy.com/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Answering Service Cost vs AI Phone Agents in 2026" />
-      <meta name="twitter:description" content="Compare answering service costs vs AI phone agents in 2026. See pricing, scalability, and which option gives agencies better ROI." />
+
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
 
       <PublicHeader />

@@ -3,6 +3,7 @@ import PublicHeader from '@/components/layout/public-header';
 import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
 
+import { useSEO } from "@/lib/seo";
 const headings = [
   { id: "why-home-services-need", title: "Why Home Service Companies Need Faster Call Handling" },
   { id: "what-is-ai-receptionist", title: "What Is an AI Receptionist for Home Services?" },
@@ -21,19 +22,15 @@ const headings = [
 ];
 
 export default function HowToChooseBestAIReceptionistForHomeServices() {
+  useSEO({ title: "Best AI Receptionist for Home Services", description: "Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times.", canonical: "https://callacy.com/blog/how-to-choose-the-best-ai-receptionist-for-home-services" });
+
   return (
     <>
-      <title>Best AI Receptionist for Home Services</title>
-      <meta name="description" content="Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times." />
-      <link rel="canonical" href="https://callacy.com/blog/how-to-choose-the-best-ai-receptionist-for-home-services" />
-      <meta property="og:title" content="Best AI Receptionist for Home Services" />
-      <meta property="og:description" content="Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times." />
-      <meta property="og:url" content="https://callacy.com/blog/how-to-choose-the-best-ai-receptionist-for-home-services" />
+
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Best AI Receptionist for Home Services" />
-      <meta name="twitter:description" content="Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times." />
+
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
