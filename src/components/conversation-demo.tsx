@@ -473,19 +473,36 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     return () => { window.dispatchEvent(new Event("callacy:scrollUnlock")); };
   }, [isConnected]);
 
-  // 2-minute demo call cutoff — ends the call and shows the signup promo
+  // 2-minute countdown timer — visible during the call
+  const CALL_LIMIT = 2 * 60; // seconds
+  const [secondsLeft, setSecondsLeft] = useState(CALL_LIMIT);
+  const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const callTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     if (isConnected) {
+      setSecondsLeft(CALL_LIMIT);
+      // Tick every second
+      countdownRef.current = setInterval(() => {
+        setSecondsLeft(s => Math.max(0, s - 1));
+      }, 1000);
+      // Hard cutoff at 2 min
       callTimerRef.current = setTimeout(() => {
+        if (countdownRef.current) { clearInterval(countdownRef.current); countdownRef.current = null; }
+        setSecondsLeft(0);
         disconnect();
         setShowDemoEndedModal(true);
         window.dispatchEvent(new Event("callacy:demoLimitReached"));
-      }, 2 * 60 * 1000);
+      }, CALL_LIMIT * 1000);
     } else {
+      if (countdownRef.current) { clearInterval(countdownRef.current); countdownRef.current = null; }
       if (callTimerRef.current) { clearTimeout(callTimerRef.current); callTimerRef.current = null; }
+      setSecondsLeft(CALL_LIMIT);
     }
-    return () => { if (callTimerRef.current) { clearTimeout(callTimerRef.current); callTimerRef.current = null; } };
+    return () => {
+      if (countdownRef.current) { clearInterval(countdownRef.current); countdownRef.current = null; }
+      if (callTimerRef.current) { clearTimeout(callTimerRef.current); callTimerRef.current = null; }
+    };
   }, [isConnected, disconnect]);
 
   // Keep a stable ref to handleMicClick so the auto-connect timer always calls
@@ -533,7 +550,7 @@ return (
           Don't Take Our Word For It. Talk to It.
         </div>
 
-        <h3 className=" text-5xl text-white leading-none text-start tracking-normal ">
+        <h3 className="text-3xl sm:text-4xl md:text-5xl text-white leading-none text-start tracking-normal">
           Try It <span className="text-[#ff1414]">Right Now</span>
         </h3>
 
@@ -583,7 +600,7 @@ return (
         </button>
 
         {isCustomMode ? (
-          <div className="rounded-[18px] border border-[#ff1414]/30 bg-[rgba(6,6,6,.9)] p-5">
+          <div className="rounded-[18px] border border-[#ff1414]/30 bg-black d p-5">
             <p className="mb-1 text-sm font-semibold text-white ">Your Business</p>
             <p className="mb-4 text-xs text-white">Enter your website and we'll build a personalized AI agent for you.</p>
             <div className="flex gap-2">
@@ -592,7 +609,7 @@ return (
                 value={customUrl}
                 onChange={(e) => setCustomUrl(e.target.value)}
                 placeholder="https://yourbusiness.com"
-                className="min-w-0 flex-1 rounded-lg border border-[#ff1414]/25 bg-white/[0.06] px-3 py-2  placeholder:text-slate-500 focus:border-[#ff1414]/70 focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-[#ff1414]/25  px-3 py-2  text-black focus:border-[#ff1414]/70 focus:outline-none"
                 style={{ fontSize: "16px" }}
               />
               <button
@@ -627,49 +644,68 @@ return (
       </div>
 
       {/* Right */}
-      <div className="relative grid min-w-0 place-items-center overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] max-md:min-h-[560px]">
-     
-        <div className="relative z-[1] mt-[65px] flex flex-col items-center max-md:mt-0 max-md:scale-[.88] max-sm:scale-[.72]">
-          <div className="mb-[23px] flex h-[53px] w-[410px] items-end justify-center gap-1.5 drop-shadow-[0_0_10px_rgba(255,0,0,.75)]">
+      <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0 md:min-h-[520px]">
+
+        <div className="relative z-[1] flex flex-col items-center">
+          {/* Waveform — full width, capped */}
+          <div className="mb-6 flex h-[44px] w-full max-w-[340px] sm:max-w-[410px] items-end justify-center gap-[3px] px-4 drop-shadow-[0_0_10px_rgba(255,0,0,.75)]">
             {waveformBars.map((i) => (
               <motion.div
                 key={i}
-                className="w-1 rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50"
+                className="w-[3px] rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700"
                 animate={{ height: [8, waveformHeights[i] ?? 24, 8] }}
                 transition={{ duration: 0.72, repeat: Infinity, delay: i * 0.04, ease: "easeInOut" }}
               />
             ))}
           </div>
 
-          <div className="relative grid h-[246px] w-[246px] place-items-center rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50">
-           
-
+          {/* Mic button ring — responsive size */}
+          <div className="relative grid h-[180px] w-[180px] sm:h-[220px] sm:w-[220px] md:h-[246px] md:w-[246px] place-items-center rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 shadow-xl shadow-violet-500/30">
             <motion.button
               onClick={handleMicClick}
               disabled={state === "connecting" || isVerifying}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className="relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50"
+              className="relative h-24 w-24 sm:h-28 sm:w-28 rounded-full flex items-center justify-center bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 shadow-xl shadow-violet-500/30 disabled:opacity-70"
             >
               {(isVerifying || state === "connecting") ? (
-                <Loader2 className="h-[65px] w-[65px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+                <Loader2 className="h-10 w-10 sm:h-[50px] sm:w-[50px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
               ) : state === "error" ? (
-                <AlertCircle className="h-[65px] w-[65px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+                <AlertCircle className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
               ) : isConnected ? (
-                <PhoneOff className="h-[65px] w-[65px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+                <PhoneOff className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
               ) : (
-                <Mic className="h-[65px] w-[65px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+                <Mic className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
               )}
             </motion.button>
           </div>
 
-          <div className="mt-[39px] text-center">
-            <strong className="mb-2.5 block text-2xl text-whiteleading-none ">
+          <div className="mt-6 text-center">
+            <strong className="mb-2 block text-xl sm:text-2xl text-white leading-none">
               {isConnected ? "Tap to end call" : state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
             </strong>
-            <p className="mx-auto max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">
+            <p className="mx-auto max-w-[260px] sm:max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">
               {getStateText()}
             </p>
+
+            {/* Countdown timer — only shown while connected */}
+            {isConnected && (
+              <div className="mt-4 flex flex-col items-center gap-1">
+                <div className={`text-2xl font-bold tabular-nums ${secondsLeft <= 30 ? 'text-red-400' : 'text-white/80'}`}>
+                  {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
+                </div>
+                {/* Progress bar */}
+                <div className="w-32 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-1000 ${secondsLeft <= 30 ? 'bg-red-500' : 'bg-violet-500'}`}
+                    style={{ width: `${(secondsLeft / CALL_LIMIT) * 100}%` }}
+                  />
+                </div>
+                <span className={`text-[11px] font-medium ${secondsLeft <= 30 ? 'text-red-400' : 'text-white/40'}`}>
+                  {secondsLeft <= 30 ? 'Demo ending soon' : 'Demo time remaining'}
+                </span>
+              </div>
+            )}
           </div>
 
           <div ref={turnstileRef} className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" />

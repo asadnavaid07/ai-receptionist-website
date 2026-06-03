@@ -1,16 +1,19 @@
-import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
+import { useState, useRef, useEffect, lazy, Suspense, useCallback } from 'react';
+import type { RefObject } from 'react';
 import {
   ShieldCheck,
-
   Globe,
 } from "lucide-react";
-import { APP_BASE, APP_WS_BASE } from "@/lib/api";
-const DemoSignupModal = lazy(() =>
-  import("./demo-signup-modal").then((m) => ({ default: m.DemoSignupModal }))
-);
-const ConnectingOverlay = lazy(() => import("./ConnectingOverlay"));
-import { type CountryPricingConfig } from "@/lib/country-pricing";
 const WorldMapBackground = lazy(() => import("./WorldMapBackground"));
+const ConversationDemo = lazy(() =>
+  import("./conversation-demo").then((m) => ({ default: m.ConversationDemo }))
+);
+import { type CountryPricingConfig } from "@/lib/country-pricing";
+import type { ConversationDemoHandle } from "./conversation-demo";
+import type { VibeBuilderWidgetDemoHandle } from "./vibe-builder-widget-demo";
+import { APP_BASE, APP_WS_BASE } from '@/lib/api';
+import ConnectingOverlay from './ConnectingOverlay';
+import { DemoSignupModal } from './demo-signup-modal';
 
 declare global {
   interface Window {
@@ -495,7 +498,7 @@ const handleMicClick = useCallback(async () => {
 
   useEffect(() => {
     if (!customDemoToken && !customAgentId) return;
-    document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     const t = setTimeout(() => { handleMicClickRef.current(); }, 350);
     return () => clearTimeout(t);
   }, [customDemoToken, customAgentId]);
@@ -713,7 +716,7 @@ const handleMicClick = useCallback(async () => {
               
               <div
   className="
-    hero-glass inline-flex items-center gap-4 absolute top-[55%] z-20
+    hero-glass  hidden md:inline-flex items-center gap-4 absolute top-[55%] z-20
     rounded-2xl
     border-white/20
     border-[1.25px]
@@ -746,7 +749,7 @@ const handleMicClick = useCallback(async () => {
 </div>       
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
-<picture>
+<picture className="hidden md:block">
   <source
     media="(max-width: 767px)"
     srcSet="/new32-480.webp"
@@ -767,7 +770,7 @@ const handleMicClick = useCallback(async () => {
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-[90%]  lg:top-[73%] ${countryConfig?.country === "au" ? "xl:top-[70%]" : "xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-[95%]  lg:top-[73%] ${countryConfig?.country === "au" ? "xl:top-[70%]" : "xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

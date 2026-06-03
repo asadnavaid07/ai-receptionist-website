@@ -164,6 +164,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           <HeroComponent
             onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
             countryConfig={countryConfig}
+            customDemoToken={customAgent?.demoToken}
             eyebrow={isUS ? "Our AI receptionist is always Ready" : undefined}
             headline={isUS ? "The AI Receptionist That Answers Every Call Like a Human" : undefined}
             description={isUS ? "Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot." : undefined}
@@ -204,7 +205,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 onCallAgent={(demoToken, agentName) => {
                   setCustomAgent({ demoToken, agentName });
                   setTimeout(() => {
-                    document.getElementById("demo-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                   }, 200);
                 }}
               />
