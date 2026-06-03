@@ -319,7 +319,7 @@ const navLinks: NavLink[] = [
           </Link>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="p-1.5 rounded-md text-gray-500 transition-colors"
+            className="p-1.5 rounded-md  transition-colors"
             aria-label="Close menu"
           >
             <X className="w-5 h-5" />
