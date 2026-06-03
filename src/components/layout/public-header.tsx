@@ -336,7 +336,7 @@ const navLinks: NavLink[] = [
                     onClick={() =>
                       setOpenDropdown(openDropdown === link.name ? null : link.name)
                     }
-                    className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-gray-800  rounded-lg transition-colors"
+                    className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium   rounded-lg transition-colors"
                   >
                     {link.name}
                     <ChevronRight
@@ -351,7 +351,7 @@ const navLinks: NavLink[] = [
                       {link.items?.map((item) => (
                         <Link key={item.name} href={item.href}>
                           <span
-                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-gray-600  rounded-md cursor-pointer transition-colors"
+                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm  rounded-md cursor-pointer transition-colors"
                             onClick={() => setMobileMenuOpen(false)}
                           >
                             {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
@@ -376,7 +376,7 @@ const navLinks: NavLink[] = [
               ) : (
                 <Link href={link.href ?? "#"}>
                   <span
-                    className="flex items-center px-3 py-3 text-sm font-medium text-gray-800 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors"
+                    className="flex items-center px-3 py-3 text-sm font-medium  rounded-lg cursor-pointer transition-colors"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {link.name}

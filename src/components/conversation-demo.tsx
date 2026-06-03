@@ -600,18 +600,18 @@ return (
         </button>
 
         {isCustomMode ? (
-          <div className="rounded-[18px] border border-[#ff1414]/30 bg-black d p-5">
+          <div className="rounded-[18px] border border-[#ff1414]/30  d p-5">
             <p className="mb-1 text-sm font-semibold text-white ">Your Business</p>
             <p className="mb-4 text-xs text-white">Enter your website and we'll build a personalized AI agent for you.</p>
             <div className="flex gap-2">
-              <input
-                type="url"
-                value={customUrl}
-                onChange={(e) => setCustomUrl(e.target.value)}
-                placeholder="https://yourbusiness.com"
-                className="min-w-0 flex-1 rounded-lg border border-[#ff1414]/25  px-3 py-2  text-black focus:border-[#ff1414]/70 focus:outline-none"
-                style={{ fontSize: "16px" }}
-              />
+             <input
+  type="url"
+  value={customUrl}
+  onChange={(e) => setCustomUrl(e.target.value)}
+  placeholder="https://yourbusiness.com"
+  className="min-w-0 flex-1 rounded-lg border border-[#ff1414]/25 bg-black text-red-500 placeholder:text-red-500/40 px-3 py-2 focus:border-[#ff1414]/70 focus:outline-none focus:ring-1 focus:ring-[#ff1414]/30"
+  style={{ fontSize: "16px" }}
+/>
               <button
                 disabled={!customUrl.trim()}
                 onClick={() => {
@@ -621,7 +621,7 @@ return (
                   const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
                   onBuildWebsite(url);
                 }}
-                className="flex items-center gap-1.5 rounded-lg bg-[#ff1414] px-4 py-2 text-xs font-bold  shadow-[0_0_22px_rgba(255,0,0,.35)] transition disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-lg text-white bg-[#ff1414] px-4 py-2 text-xs font-bold  shadow-[0_0_22px_rgba(255,0,0,.35)] transition disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Sparkles className="h-3 w-3" />
                 Build
