@@ -243,12 +243,13 @@ export default function PhoneAnsweringMistakesSmallBusinesses() {
 
             <h1>10 Phone Answering Mistakes Small Businesses Make (And How to Stop Losing Customers in 2026)</h1>
             <img
-              src="/BlogPictures/phone-answering-mistakes-small-businesses.png"
+              src="/BlogPictures/phone-answering-mistakes-small-businesses.webp"
               alt="best-ai-receptionist-small-business-in-2026"
               className="w-[90%] rounded-lg my-8"
             />
             <div className="smb-post-meta mt-4">
               <div className="smb-author">
+
                 <div className="smb-author-avatar">C</div>
                 <span>By Callacy Team</span>
               </div>
