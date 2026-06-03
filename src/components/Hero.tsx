@@ -172,13 +172,24 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
     }
   }, [updateState, scheduleStateRestore]);
 
-  const connect = useCallback(async (turnstileToken?: string) => {
+  const connect = useCallback(async (turnstileToken?: string, preAcquiredStream?: MediaStream | null, preAcquiredError?: string | null) => {
     try {
       setError(null);
       updateState('connecting');
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
+
+      let stream: MediaStream;
+      if (preAcquiredStream) {
+        stream = preAcquiredStream;
+      } else if (preAcquiredError) {
+        setError(preAcquiredError);
+        updateState('error');
+        cleanup();
+        return;
+      } else {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        });
+      }
       streamRef.current = stream;
       const playCtx = new AudioContext();
       playbackCtxRef.current = playCtx;
@@ -286,7 +297,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
 
   // Demo state
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
-  const [isCustomMode, setIsCustomMode] = useState(false);
+ 
   const [customUrl, setCustomUrl] = useState('');
   const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
   const [typedPlaceholder, setTypedPlaceholder] = useState('');
@@ -335,7 +346,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     try {
       widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
-        size: "invisible",
+        appearance: "interaction-only",
         execution: "execute",
         callback: (token: string) => { tokenResolveRef.current?.(token); tokenResolveRef.current = null; },
         "expired-callback": () => { tokenResolveRef.current?.(""); tokenResolveRef.current = null; },
@@ -350,23 +361,7 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
     }
   }, []);
 
-  // useEffect(() => {
-  //   if (!TURNSTILE_SITE_KEY) return;
-  //   const tryInit = () => {
-  //     if (window.turnstile) { initTurnstile(); return true; }
-  //     return false;
-  //   };
-  //   if (!tryInit()) {
-  //     const interval = setInterval(() => { if (tryInit()) clearInterval(interval); }, 200);
-  //     return () => clearInterval(interval);
-  //   }
-  //   return () => {
-  //     if (widgetIdRef.current && window.turnstile) {
-  //       try { window.turnstile.remove(widgetIdRef.current); } catch { /* ignore */ }
-  //       widgetIdRef.current = "";
-  //     }
-  //   };
-  // }, [initTurnstile]);
+
 
   const getTurnstileToken = useCallback((): Promise<string> => {
     if (!TURNSTILE_SITE_KEY || !window.turnstile) return Promise.resolve("");
@@ -422,11 +417,26 @@ const handleMicClick = useCallback(async () => {
     return;
   }
 
+  // Request mic FIRST — must be within the user-gesture context before any await.
+  let micStream: MediaStream | null = null;
+  let micErrorMsg: string | null = null;
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
+  } catch (err) {
+    const name = err instanceof Error ? (err as Error).name : '';
+    if (name === 'NotAllowedError') micErrorMsg = 'Microphone permission denied — please allow mic access and try again.';
+    else if (name === 'NotFoundError') micErrorMsg = 'No microphone found — please connect one and try again.';
+    else micErrorMsg = 'Could not access microphone — please try again.';
+  }
+
   try {
     const res = await fetch(`${APP_BASE}/api/demo-rate-status`);
     if (res.ok) {
       const data = await res.json();
-      if (!data.callAllowed) {
+      if (data.callAllowed === false) {
+        if (micStream) micStream.getTracks().forEach(t => t.stop());
         setShowRateLimitModal(true);
         return;
       }
@@ -443,8 +453,9 @@ const handleMicClick = useCallback(async () => {
   setIsVerifying(false);
 
   if (token) {
-    connect(token);
+    connect(token, micStream, micErrorMsg);
   } else {
+    if (micStream) micStream.getTracks().forEach(t => t.stop());
     resetTurnstile();
   }
 }, [
@@ -512,7 +523,7 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       <WorldMapBackground>
  <div
-  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-2 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left"
+  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-2 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
 >
         
         <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
@@ -545,7 +556,7 @@ const handleMicClick = useCallback(async () => {
       <div className="relative flex flex-col lg:gap-2 xl:gap-2 2xl:gap-4 z-10">
 
         {headline ? (
-          <h1 className="text-[2.6rem] font-[900]  leading-[40px] md:text-[54px] xl:text-[54px] md:font-bold 2xl:text-6xl text-black md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+          <h1 className="text-[2.6rem] font-[900]  leading-[40px] md:text-[54px] xl:text-[54px] md:font-bold 2xl:text-6xl text-black dark:text-white md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
             {headline.includes('Answers Every Call Like a Human') ? (
               <>
                 {headline.split('Answers Every Call Like a Human')[0]}
@@ -556,7 +567,7 @@ const handleMicClick = useCallback(async () => {
           </h1>
         ) : (
           <>
-            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
+            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black dark:text-white leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
               World’s First{" "}
               <span className="]">
                 Intelligent
@@ -571,7 +582,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className="mt-3 text-[17px] sm:text-[15px] md:text-[18px] lg:text-[21px] 2xl:text-[24px] text-black w-full md:w-[100%] leading-7 sm:leading-8">
+        <p className="mt-3 text-[17px] sm:text-[15px] md:text-[18px] lg:text-[21px] 2xl:text-[24px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
           {description ? description : (
             <>
               Handles inbound & outbound calls, books appointments,
@@ -582,11 +593,11 @@ const handleMicClick = useCallback(async () => {
          
         </p>
 
-                   <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191]   p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
+                   <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191] dark:border-red-900 dark:bg-black/40   p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
                   <Globe className="ml-2 shrink-0 w-5 h-5 text-[#AFAFAF]" />
                   <input     type="url"
                         value={customUrl}
-                        onChange={e => setCustomUrl(e.target.value)} placeholder={typedPlaceholder} className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-normal placeholder:text-[#AFAFAF] outline-none" />
+                        onChange={e => setCustomUrl(e.target.value)} placeholder={typedPlaceholder} className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-normal text-black dark:text-white placeholder:text-[#AFAFAF] dark:placeholder:text-gray-500 outline-none" />
                   <button   disabled={!customUrl.trim()}
                       onClick={() => {
                         const url = customUrl.trim();
@@ -603,7 +614,7 @@ const handleMicClick = useCallback(async () => {
   <span className="relative z-10">Launch AI Agent →</span>
 </button>
                 </div>
-                <p className="text-[10px] sm:text-[12px] text-[#5E5E5E]  lg:text-[17px] ">
+                <p className="text-[10px] sm:text-[12px] text-[#5E5E5E] dark:text-gray-400  lg:text-[17px] ">
                   In 3 minutes, experience the future of your business.
                 </p>
                <div className="mt-4 mb-4 md:mt-2 md:mb-0 flex flex-wrap items-center gap-3 md:gap-0 xl:gap-4 text-base">
@@ -635,7 +646,7 @@ const handleMicClick = useCallback(async () => {
     </div>
 
     <div className="flex flex-col items-start">
-      <p className="text-[11px] xl:text-[13px] md:text-sm text-black">
+      <p className="text-[11px] xl:text-[13px] md:text-sm text-black dark:text-white">
         Trusted By 10K+ Businesses
       </p>
 
@@ -651,7 +662,7 @@ const handleMicClick = useCallback(async () => {
           />
         ))}
 
-        <p className="font-bold text-[12px] sm:text-[14px] md:text-[15px] text-black ml-2">
+        <p className="font-bold text-[12px] sm:text-[14px] md:text-[15px] text-black dark:text-white ml-2">
           4.9/5
         </p>
       </div>
@@ -661,10 +672,10 @@ const handleMicClick = useCallback(async () => {
   {/* SOC 2 */}
   <div className="flex">
   <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
-    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black shrink-0" />
+    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0" />
     <div className="flex flex-col leading-tight">
-      <span className="text-[12px] xl:text-sm font-bold text-black">SOC 2</span>
-      <span className="text-[11px] xl:text-sm text-black/70">Compliant</span>
+      <span className="text-[12px] xl:text-sm font-bold text-black dark:text-white">SOC 2</span>
+      <span className="text-[11px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 
@@ -674,7 +685,7 @@ const handleMicClick = useCallback(async () => {
   
   <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
     <svg
-      className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black shrink-0"
+      className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -687,8 +698,8 @@ const handleMicClick = useCallback(async () => {
     </svg>
 
     <div className="flex flex-col leading-tight">
-      <span className="text-[12px] xltext-sm font-bold text-black">GDPR</span>
-      <span className="text-[11px] xl:text-sm text-black/70">Compliant</span>
+      <span className="text-[12px] xltext-sm font-bold text-black dark:text-white">GDPR</span>
+      <span className="text-[11px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 </div> </div></div>
@@ -765,7 +776,7 @@ const handleMicClick = useCallback(async () => {
           `}</style>
           <div className="hero-marquee-track flex items-center py-8" style={{ width: 'max-content' }}>
             {[
-              { line1: "No Credit Card", line2: "Required" },
+             
               { line1: "Set-up in", line2: "60 Seconds" },
               { line1: "Cancel", line2: "Anytime" },
               { line1: "1 Month", line2: "Free Trial" },
@@ -778,7 +789,7 @@ const handleMicClick = useCallback(async () => {
               { line1: "Appointment", line2: "Booked" },
               { line1: "Quote", line2: "Sent" },
               { line1: "Missed Call", line2: "Recovered" },
-              { line1: "No Credit Card", line2: "Required" },
+              
               { line1: "Set-up in", line2: "60 Seconds" },
               { line1: "Cancel", line2: "Anytime" },
               { line1: "1 Month", line2: "Free Trial" },
@@ -794,7 +805,7 @@ const handleMicClick = useCallback(async () => {
             ].map((item, i) => (
               <span key={i} className="flex items-center text-white whitespace-nowrap">
                 <span className="flex flex-col leading-tight px-5 md:px-7">
-                  <span className="text-[20px] md:text-[24px] text-black">{item.line1} {item.line2}</span>
+                  <span className="text-[20px] md:text-[24px] text-black dark:text-white">{item.line1} {item.line2}</span>
                   {/* <span className="text-[12px] md:text-[24px] font-semibold text-black">{item.line2}</span> */}
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mx-1 select-none" />

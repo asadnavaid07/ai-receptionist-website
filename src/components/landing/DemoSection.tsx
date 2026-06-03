@@ -22,8 +22,8 @@ export default function DemoSection({ countryConfig, demoRef, customAgent, vibeB
       aria-label="Callacy AI – AI Phone Agent Platform for Business"
       className="relative flex items-center justify-center pt-16 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-red-700/10 via-red-800/5 to-background" />
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="absolute inset-0 bg-background " />
+      <div className="relative z-10 w-full  mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div id="demo-section" className="w-full">
           <Suspense fallback={<div className="w-full rounded-2xl bg-gray-100" />}>
             <ConversationDemo

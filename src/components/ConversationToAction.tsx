@@ -115,7 +115,7 @@ export default function ConversationToAction() {
       </video>
 
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/55 pointer-events-none" />
+      <div className="absolute inset-0  pointer-events-none" />
 
       <div className="relative flex justify-center items-center flex-col z-10 max-w-7xl mx-auto">
         {/* Heading */}

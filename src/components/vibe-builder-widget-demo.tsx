@@ -561,6 +561,7 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const tokenResolveRef = useRef<((token: string) => void) | null>(null);
+  const cachedTurnstileTokenRef = useRef<string>('');
 
   const wsRef = useRef<WebSocket | null>(null);
   const inputCtxRef = useRef<AudioContext | null>(null);
@@ -582,6 +583,8 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
   const fakeCompletionCorrectedRef = useRef(false);
   const vibeCapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const vibeCapFiredRef = useRef(false);
+  const preAcquiredStreamRef = useRef<MediaStream | null>(null);
+  const preAcquiredMicErrorRef = useRef<string | null>(null);
 
   const updateState = useCallback((s: SessionState) => {
     stateRef.current = s;
@@ -637,25 +640,71 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
   }, [sessionState, createdAgentName]);
 
   // ─── Turnstile invisible widget setup ────────────────────────────────────────
-  useEffect(() => {
+  const initTurnstile = useCallback(() => {
     if (!TURNSTILE_SITE_KEY || !window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
-    widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
-      sitekey: TURNSTILE_SITE_KEY,
-      size: 'invisible',
-      callback: (token: string) => {
-        if (tokenResolveRef.current) { tokenResolveRef.current(token); tokenResolveRef.current = null; }
-      },
-      'expired-callback': () => { tokenResolveRef.current = null; },
-      'error-callback': () => { tokenResolveRef.current = null; },
-    });
+    try {
+      widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        appearance: 'interaction-only',
+        // No execution:'execute' — defaults to 'render' so challenge runs immediately on mount.
+        // This pre-warms the token before the user clicks Build, avoiding 403 on fast paths.
+        callback: (token: string) => {
+          cachedTurnstileTokenRef.current = token;
+          if (tokenResolveRef.current) { tokenResolveRef.current(token); tokenResolveRef.current = null; }
+        },
+        'expired-callback': () => {
+          cachedTurnstileTokenRef.current = '';
+          if (tokenResolveRef.current) { tokenResolveRef.current(''); tokenResolveRef.current = null; }
+        },
+        'error-callback': (code: unknown) => {
+          console.warn('[VBD] Turnstile error:', code);
+          cachedTurnstileTokenRef.current = '';
+          if (tokenResolveRef.current) { tokenResolveRef.current(''); tokenResolveRef.current = null; }
+        },
+      });
+    } catch (e) {
+      console.warn('[VBD] Turnstile render failed:', e);
+    }
   }, []);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return;
+    // Retry until window.turnstile is available — script may load after component mounts
+    const tryInit = () => {
+      if (window.turnstile) { initTurnstile(); return true; }
+      return false;
+    };
+    if (!tryInit()) {
+      const interval = setInterval(() => { if (tryInit()) clearInterval(interval); }, 200);
+      return () => clearInterval(interval);
+    }
+    return () => {
+      if (widgetIdRef.current && window.turnstile) {
+        try { window.turnstile.remove(widgetIdRef.current); } catch { /* ignore */ }
+        widgetIdRef.current = null;
+      }
+    };
+  }, [initTurnstile]);
 
   const getTurnstileToken = useCallback((): Promise<string> => {
     if (!TURNSTILE_SITE_KEY || !widgetIdRef.current || !window.turnstile) {
       return Promise.resolve('');
     }
+    // Use pre-warmed token if available (challenge ran on mount)
+    if (cachedTurnstileTokenRef.current) {
+      const token = cachedTurnstileTokenRef.current;
+      cachedTurnstileTokenRef.current = '';
+      // Reset so next call gets a fresh challenge
+      try { window.turnstile!.reset(widgetIdRef.current!); } catch { /* ignore */ }
+      return Promise.resolve(token);
+    }
+    // Token not cached yet — execute and wait (fallback for slow loads)
+    try { window.turnstile!.reset(widgetIdRef.current!); } catch { /* ignore */ }
     return new Promise((resolve) => {
-      const timeout = setTimeout(() => { tokenResolveRef.current = null; resolve(''); }, 12000);
+      const timeout = setTimeout(() => {
+        tokenResolveRef.current = null;
+        resolve('');
+      }, 5000);
       tokenResolveRef.current = (token: string) => { clearTimeout(timeout); resolve(token); };
       try {
         window.turnstile!.execute(widgetIdRef.current!);
@@ -670,18 +719,38 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
 
   useImperativeHandle(ref, () => ({
     open: async (website?: string) => {
+      // Request mic FIRST — open() is called directly from a button click (user gesture).
+      // The auto-start path calls startSession() from a useEffect (outside user gesture),
+      // so we must acquire the stream here and pass it via a ref.
+      try {
+        preAcquiredStreamRef.current = await navigator.mediaDevices.getUserMedia({
+          audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        preAcquiredMicErrorRef.current = null;
+      } catch (micErr) {
+        preAcquiredStreamRef.current = null;
+        const mName = micErr instanceof Error ? (micErr as Error).name : '';
+        preAcquiredMicErrorRef.current = mName === 'NotAllowedError'
+          ? "Microphone permission denied — please allow mic access and try again. You can also type your responses below."
+          : mName === 'NotFoundError'
+          ? "No microphone found — please connect one. You can also type your responses below."
+          : "Could not access microphone. You can still type your responses below.";
+      }
+
       try {
         const res = await fetch(`${APP_BASE}/api/demo-rate-status`);
         if (res.ok) {
           const data = await res.json() as { vbdAllowed: boolean; callAllowed: boolean };
           if (!data.vbdAllowed) {
+            preAcquiredStreamRef.current?.getTracks().forEach(t => t.stop());
+            preAcquiredStreamRef.current = null;
             setSignupModalIsRateLimit(true);
             setShowSignupModal(true);
             return;
           }
         }
       } catch { /* network error — fail open */ }
-      if (website) pendingWebsiteRef.current = website;
+      if (website) pendingWebsiteRef.current = /^https?:\/\//i.test(website) ? website : `https://${website}`;
       autoStartRef.current = true;
       setIsOpen(true);
     },
@@ -838,11 +907,48 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
     if (buildAnimStallRef.current) { clearTimeout(buildAnimStallRef.current); buildAnimStallRef.current = null; }
     fakeCompletionCorrectedRef.current = false;
 
+    // Use stream pre-acquired in open() (auto-start path from useEffect — outside user gesture).
+    // For direct button clicks ("Build My AI Agent"), open() wasn't called so we request fresh
+    // here, which works because startSession() is still within the button-click gesture.
+    let pendingStream: MediaStream | null = preAcquiredStreamRef.current;
+    let pendingMicError: string | null = preAcquiredMicErrorRef.current;
+    preAcquiredStreamRef.current = null;
+    preAcquiredMicErrorRef.current = null;
+
+    if (!pendingStream && !pendingMicError) {
+      try {
+        pendingStream = await navigator.mediaDevices.getUserMedia({
+          audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+      } catch (micErr) {
+        const mName = micErr instanceof Error ? (micErr as Error).name : '';
+        if (mName === 'NotAllowedError') pendingMicError = "Microphone permission denied — please allow mic access and try again. You can also type your responses below.";
+        else if (mName === 'NotFoundError') pendingMicError = "No microphone found — please connect one. You can also type your responses below.";
+        else pendingMicError = "Could not access microphone. You can still type your responses below.";
+      }
+    }
+
+    // Abort if user closed the modal while we were awaiting mic permission
+    if (stateRef.current !== "connecting") {
+      if (pendingStream) pendingStream.getTracks().forEach(t => t.stop());
+      return;
+    }
+
     // Get Turnstile bot-check token (invisible, resolves silently)
     let tsParam = '';
     if (TURNSTILE_SITE_KEY) {
       const token = await getTurnstileToken();
-      if (token) tsParam = `&ts=${encodeURIComponent(token)}`;
+      if (token) {
+        tsParam = `&ts=${encodeURIComponent(token)}`;
+      }
+      // Empty token means Turnstile crashed (e.g. error 9bfkb), timed out, or was blocked
+      // by a privacy extension — fall through without ts param rather than hard-failing.
+    }
+
+    // Abort if user closed the modal while we were awaiting Turnstile (can take up to 12s)
+    if (stateRef.current !== "connecting") {
+      if (pendingStream) pendingStream.getTracks().forEach(t => t.stop());
+      return;
     }
 
     const wsBase = `${APP_WS_BASE}/api/vibe-builder-demo`;
@@ -868,15 +974,12 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
 
         if (msg.type === "ready") {
           updateState("ready");
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({
-              audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-            });
-            streamRef.current = stream;
+          if (pendingStream) {
+            streamRef.current = pendingStream;
             const inCtx = new AudioContext();
             inputCtxRef.current = inCtx;
             const nativeRate = inCtx.sampleRate;
-            const source = inCtx.createMediaStreamSource(stream);
+            const source = inCtx.createMediaStreamSource(pendingStream);
             const processor = inCtx.createScriptProcessor(512, 1, 1);
             processorRef.current = processor;
             source.connect(processor);
@@ -891,14 +994,10 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
               const b64 = float32ToPCM16Base64(e.inputBuffer.getChannelData(0), nativeRate);
               ws.send(JSON.stringify({ type: "audio", data: b64 }));
             };
-            setTimeout(() => textInputRef.current?.focus(), 200);
-          } catch (micErr) {
-            updateState("error");
-            const mName = micErr instanceof Error ? (micErr as Error).name : '';
-            if (mName === 'NotAllowedError') setErrorMsg("Microphone permission denied — please allow mic access and try again. You can also type your responses below.");
-            else if (mName === 'NotFoundError') setErrorMsg("No microphone found — please connect one. You can also type your responses below.");
-            else setErrorMsg("Could not access microphone. You can still type your responses below.");
+          } else if (pendingMicError) {
+            setErrorMsg(pendingMicError);
           }
+          setTimeout(() => textInputRef.current?.focus(), 200);
 
           // pendingWebsiteRef was already consumed in the WS URL (?website=…)
           // — no need to re-send it as a text message here.
@@ -1089,10 +1188,10 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
         updateState("error");
         setBuildAnim(null); // Clear animation overlay on connection error
         if (buildAnimStallRef.current) { clearTimeout(buildAnimStallRef.current); buildAnimStallRef.current = null; }
-        // Fast failure (< 800ms) almost always means HTTP 429 rate limit rejection
+        // Fast failure (< 800ms) means HTTP 429 rate limit or token rejection
         const isLikelyRateLimit = Date.now() - wsOpenTime < 800;
         if (isLikelyRateLimit) {
-          setErrorMsg("You've reached the demo limit. Please wait a few minutes and try again.");
+          setErrorMsg("Demo limit reached. Please wait a few minutes and try again.");
           setSignupModalIsRateLimit(true);
           setShowSignupModal(true);
         } else {
@@ -1109,10 +1208,10 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
       if (buildAnimStallRef.current) { clearTimeout(buildAnimStallRef.current); buildAnimStallRef.current = null; }
       if (e.code === 1000 || e.code === 1001) { disconnect(); updateState("idle"); }
       else if (e.code === 1006 && Date.now() - wsOpenTime < 800) {
-        // 1006 abnormal closure within 800ms = rate limit at HTTP level
+        // 1006 abnormal closure within 800ms = rate limit or token rejection at HTTP level
         disconnect();
         updateState("error");
-        setErrorMsg("You've reached the demo limit. Please wait a few minutes and try again.");
+        setErrorMsg("Demo limit reached. Please wait a few minutes and try again.");
         setSignupModalIsRateLimit(true);
         setShowSignupModal(true);
       }
@@ -1238,7 +1337,7 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
       {isOpen && (
         <div
           className="fixed inset-0 z-[9000] flex items-center justify-center p-4"
-          style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(6px)" }}
+          style={{ background: "rgba(0,0,0,0.1)", backdropFilter: "blur(6px)" }}
           onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
         >
           {sessionState === "idle" ? (

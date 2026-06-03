@@ -169,21 +169,21 @@ export default function HealthcarePage() {
       />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
 
         {/* ── SECTION 1: HERO ── */}
-        <section className="py-24 mt-16 bg-white">
+        <section className="py-24 mt-16 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6 leading-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight">
                 AI Receptionist for Healthcare{" "}
                 <span className="text-red-600">That Never Misses a Call</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
                 Your patients deserve fast, helpful answers whenever they call. Callacy AI is built
                 specifically for healthcare practices that handles calls, books appointments, and
                 keeps your front desk focused on what matters most.
@@ -195,7 +195,7 @@ export default function HealthcarePage() {
                   </Button>
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
+              <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-green-500" />
                   <span className="font-medium">HIPAA Compliant</span>
@@ -214,7 +214,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 2: PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -225,10 +225,10 @@ export default function HealthcarePage() {
               <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
                 The Problem
               </p>
-              <h2 className="text-4xl sm:text-5xl font-bold text-black mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-6">
                 Healthcare Calls Shouldn't Slow Down Your Team
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">
                 Phone lines are the lifeline of any clinic, but they are also the biggest source of
                 stress for your front desk. Here is what happens when patient calls go unanswered or
                 mishandled.
@@ -243,13 +243,13 @@ export default function HealthcarePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white p-6 border border-gray-200 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  className="bg-white dark:bg-gray-900 p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black">{card.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{card.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -281,12 +281,12 @@ export default function HealthcarePage() {
                       I need to book an appointment for my child — it's urgent.
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       Of course. I have slots available today at 2 PM and 4 PM. Which works better for you?
                     </p>
                   </div>
@@ -359,12 +359,12 @@ export default function HealthcarePage() {
                       Can I reschedule my Tuesday appointment to Thursday?
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       Done. I've moved your appointment to Thursday at 10 AM. You'll receive a confirmation shortly.
                     </p>
                   </div>
@@ -399,12 +399,12 @@ export default function HealthcarePage() {
                       This is Sarah Jones — I need a refill for my blood pressure medication.
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       Got it, Sarah. I've logged your request and sent it to your doctor. Expect a callback within 2 hours.
                     </p>
                   </div>
@@ -433,7 +433,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 6: FEATURES GRID ── */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -444,7 +444,7 @@ export default function HealthcarePage() {
               <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
                 Features
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 Everything Your Practice Needs
               </h2>
             </motion.div>
@@ -457,13 +457,13 @@ export default function HealthcarePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20 flex items-center justify-center mb-4">
                     <feature.icon className="w-6 h-6 text-red-500" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -471,7 +471,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 7: COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -479,7 +479,7 @@ export default function HealthcarePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 AI Receptionist vs Traditional Receptionist Team
               </h2>
             </motion.div>
@@ -489,10 +489,10 @@ export default function HealthcarePage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-green-700">Callacy AI</h3>
@@ -517,7 +517,7 @@ export default function HealthcarePage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
@@ -545,7 +545,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 8: HOW IT HANDLES CALLS ── */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <motion.div
@@ -556,7 +556,7 @@ export default function HealthcarePage() {
                 <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
                   Your AI Healthcare Agent
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-black mb-8">
+                <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
                   Your AI Receptionist Handles Healthcare Calls Like Your Best Staff Member
                 </h2>
                 <div className="space-y-8">
@@ -585,7 +585,7 @@ export default function HealthcarePage() {
                         <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
                           {item.title}
                         </h3>
-                        <p className="text-gray-600 leading-relaxed">{item.body}</p>
+                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{item.body}</p>
                       </div>
                     </div>
                   ))}
@@ -596,22 +596,22 @@ export default function HealthcarePage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200"
+                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700"
               >
-                <h3 className="text-xl font-bold text-center text-black mb-8">Automated Call Flow</h3>
+                <h3 className="text-xl font-bold text-center text-black dark:text-white mb-8">Automated Call Flow</h3>
                 <div className="space-y-6">
                   {[
-                    { icon: PhoneIncoming, color: "bg-blue-500", label: "Incoming Call", desc: "Patient dials your clinic number. Callacy answers instantly on the first ring." },
-                    { icon: Zap, color: "bg-purple-500", label: "AI Logic", desc: "Callacy listens, understands intent, and decides the right action in real time." },
-                    { icon: CalendarCheck, color: "bg-green-500", label: "Outcome", desc: "An appointment is booked, a message is taken, or the call is routed to staff." },
+                    { icon: PhoneIncoming, color: "bg-blue-50 dark:bg-blue-900/20", label: "Incoming Call", desc: "Patient dials your clinic number. Callacy answers instantly on the first ring." },
+                    { icon: Zap, color: "bg-purple-50 dark:bg-purple-900/20", label: "AI Logic", desc: "Callacy listens, understands intent, and decides the right action in real time." },
+                    { icon: CalendarCheck, color: "bg-green-50 dark:bg-green-900/20", label: "Outcome", desc: "An appointment is booked, a message is taken, or the call is routed to staff." },
                   ].map((step, i) => (
                     <div key={i}>
                       <div className="text-center">
                         <div className={`w-16 h-16 ${step.color} rounded-full flex items-center justify-center mx-auto mb-3`}>
                           <step.icon className="w-8 h-8 text-white" />
                         </div>
-                        <h4 className="font-semibold text-black mb-1">{step.label}</h4>
-                        <p className="text-gray-600 text-sm">{step.desc}</p>
+                        <h4 className="font-semibold text-black dark:text-white mb-1">{step.label}</h4>
+                        <p className="text-gray-600 dark:text-gray-300 text-sm">{step.desc}</p>
                       </div>
                       {i < 2 && (
                         <div className="flex justify-center my-3">
@@ -627,7 +627,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 9: HOW CALLACY WORKS ── */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -635,7 +635,7 @@ export default function HealthcarePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 How Callacy Works
               </h2>
             </motion.div>
@@ -653,8 +653,8 @@ export default function HealthcarePage() {
                   <div className="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-black">{step.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold mb-3 text-black dark:text-white">{step.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -682,7 +682,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 11: FAQ ── */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -690,7 +690,7 @@ export default function HealthcarePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 Frequently Asked Questions
               </h2>
             </motion.div>
@@ -703,24 +703,24 @@ export default function HealthcarePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-gray-800 transition-colors"
                   >
-                    <h3 className="text-lg font-medium pr-4 text-black">{faq.question}</h3>
+                    <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-500" />
+                        <ChevronUp className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-500" />
+                        <ChevronDown className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -749,7 +749,7 @@ export default function HealthcarePage() {
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
-                    className="bg-white text-red-600 hover:bg-gray-100 px-10 py-4 text-lg font-bold"
+                    className="bg-white dark:bg-gray-900 text-red-600 hover:bg-gray-100 dark:bg-gray-800 px-10 py-4 text-lg font-bold"
                   >
                     Start Free Trial
                   </Button>
@@ -758,7 +758,7 @@ export default function HealthcarePage() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-white text-white hover:bg-white/10 px-10 py-4 text-lg font-bold"
+                    className="border-white text-white hover:bg-white dark:bg-gray-900/10 px-10 py-4 text-lg font-bold"
                   >
                     Book a Demo
                   </Button>

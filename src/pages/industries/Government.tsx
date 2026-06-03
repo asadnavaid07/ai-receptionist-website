@@ -192,10 +192,10 @@ const howItWorks = [
       <meta name="description" content="AI receptionist for government offices that answers every community call 24/7, books appointments, handles routine enquiries, and escalates urgent matters to the right officer instantly." />
        
       <PublicHeader />
-        <div className="min-h-screen bg-white text-black">
+        <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white text-black">
+        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -203,10 +203,10 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Government</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Running a government office means every call matters. Whether it is a simple enquiry or something that needs urgent attention, your community expects to be heard. Callacy keeps every call covered around the clock so your team can focus on the work that truly needs them.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -226,10 +226,10 @@ const howItWorks = [
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7</span>
               </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Every call answered, whenever it comes in</span>
                 </p>
               </motion.div>
@@ -238,10 +238,10 @@ const howItWorks = [
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                 <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s</span>
               </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-yellow-600 font-medium">Faster than any front desk officer</span>
                 </p>
               </motion.div>
@@ -250,10 +250,10 @@ const howItWorks = [
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98%</span>
               </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Conversations your community can rely on</span>
                 </p>
               </motion.div>
@@ -262,7 +262,7 @@ const howItWorks = [
         </section>
 
         {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -274,7 +274,7 @@ const howItWorks = [
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
                Your Phones Are Busier Than Your Team Can Handle
               </h1>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                From local councils in regional NSW to busy state and federal offices, the story is the same. Phones ring constantly, staff are pulled in every direction, and community members are left waiting for answers they needed yesterday. This is where most government offices lose time, and community trust:
               </p>
             </motion.div>
@@ -287,13 +287,13 @@ const howItWorks = [
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -301,7 +301,7 @@ const howItWorks = [
         </section>
 
         {/* Features Grid */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -320,13 +320,13 @@ const howItWorks = [
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
                     <need.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 text-sm">{need.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -334,7 +334,7 @@ const howItWorks = [
         </section>
 
         {/* Why Government Agencies Choose Callacy */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -345,7 +345,7 @@ const howItWorks = [
               <h2 className="text-3xl sm:text-5xl font-bold mb-8">
                 Why Government Agencies Across Australia Choose Callacy
               </h2>
-              <div className="space-y-5 text-gray-600 text-lg leading-relaxed">
+              <div className="space-y-5 text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
                 <p>
                   When your phones are ringing and your team is already stretched, something always gets missed. A community member calling about an urgent matter ends up in a voicemail. A routine booking request pulls an officer away from more important work. Over time, those missed calls add up to lost trust.
                 </p>
@@ -361,7 +361,7 @@ const howItWorks = [
         </section>
 
         {/* Comparison Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -379,10 +379,10 @@ const howItWorks = [
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-green-700">
@@ -421,7 +421,7 @@ const howItWorks = [
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
@@ -463,7 +463,7 @@ const howItWorks = [
         </section>
 
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-4 items-stretch">
               <motion.div
@@ -483,7 +483,7 @@ const howItWorks = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Natural conversation flow</span>
                       </h3>
-                      <p className="text-gray-600">Community members speak the way they normally would, without scripted prompts or confusing phone menus. The AI understands government and council terminology, context, and tone.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Community members speak the way they normally would, without scripted prompts or confusing phone menus. The AI understands government and council terminology, context, and tone.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -494,7 +494,7 @@ const howItWorks = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600">Calls are automatically directed to the correct department, officer, or team member based on what the caller actually needs.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Calls are automatically directed to the correct department, officer, or team member based on what the caller actually needs.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -505,7 +505,7 @@ const howItWorks = [
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">Seamless integration</span>
                       </h3>
-                      <p className="text-gray-600">Connects directly with your existing agency management tools so every call outcome is captured accurately and nothing falls through the cracks.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Connects directly with your existing agency management tools so every call outcome is captured accurately and nothing falls through the cracks.</p>
                     </div>
                   </div>
                 </div>
@@ -515,20 +515,20 @@ const howItWorks = [
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-blue-600 font-medium">Incoming Call</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">A community member dials your office number.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">A community member dials your office number.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -536,13 +536,13 @@ const howItWorks = [
                   </div>
                   
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-purple-600 font-medium">AI Logic</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">The AI listens, understands the reason for the call, and decides the right action.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">The AI listens, understands the reason for the call, and decides the right action.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -550,13 +550,13 @@ const howItWorks = [
                   </div>
                   
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-green-600 font-medium">Outcome</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">An appointment is booked, a message is recorded, or the call is transferred to the right staff member.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">An appointment is booked, a message is recorded, or the call is transferred to the right staff member.</p>
                   </div>
                 </div>
               </motion.div>
@@ -565,7 +565,7 @@ const howItWorks = [
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -586,11 +586,11 @@ const howItWorks = [
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
                   <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -598,7 +598,7 @@ const howItWorks = [
         </section>
 
         {/* Handles the Full Range */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -617,9 +617,9 @@ const howItWorks = [
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
                 >
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-4"></div>
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
                   <h3 className="font-medium">{workflow}</h3>
                 </motion.div>
               ))}
@@ -628,7 +628,7 @@ const howItWorks = [
         </section>
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -639,7 +639,7 @@ const howItWorks = [
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Works With Your Existing Tools
               </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Connects with the platforms your office already runs on.
               </p>
             </motion.div>
@@ -652,7 +652,7 @@ const howItWorks = [
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
@@ -665,7 +665,7 @@ const howItWorks = [
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -686,24 +686,24 @@ const howItWorks = [
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-600" />
+                        <ChevronUp className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-600" />
+                        <ChevronDown className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -713,7 +713,7 @@ const howItWorks = [
         </section>
 
         {/* Bottom Hero Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -722,15 +722,15 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
                 Every Call Deserves an Answer
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Missed calls mean community members who needed help and did not get it. Whether you run a local council, a state agency, or a federal department, Callacy keeps your phones covered around the clock. Give your team a break and give Australians the service standard they deserve.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
+                  <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>

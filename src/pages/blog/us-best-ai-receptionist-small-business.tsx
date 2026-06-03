@@ -446,7 +446,7 @@ export default function USBestAIReceptionistSmallBusiness() {
         {/* Full-width title area */}
         <div className="hero-top smb-wrap">
           <Link href="/blog" className="back-link">← Back to Blog</Link>
-         <h1 className="title">8 Best AI Receptionist for <em>Small Business</em> in 2026</h1>
+         <h2 className="title">8 Best AI Receptionist for <em>Small Business</em> in 2026</h2>
         </div>
 
         {/* Full-width hero image */}
@@ -546,11 +546,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           />
 
           <div className="tool">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">01</span>
               <span className="tool-name">Smith.ai</span>
               <span className="tool-tag">Best AI + Human Hybrid</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>From $95/month (AI-only), $292+/month with human agents</dd>
               <dt>Best For</dt><dd>Law firms, agencies, and high-stakes professional services</dd>
@@ -559,11 +559,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           </div>
 
           <div className="tool">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">02</span>
               <span className="tool-name">Dialzara</span>
               <span className="tool-tag">Best Budget Option</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>From $29/month (60 minutes) up to $199/month</dd>
               <dt>Best For</dt><dd>Businesses testing AI reception on a tight budget</dd>
@@ -572,11 +572,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           </div>
 
           <div className="tool">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">03</span>
               <span className="tool-name">Rosie</span>
               <span className="tool-tag">Best for Simple Setups</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>From $49/month (250 minutes)</dd>
               <dt>Best For</dt><dd>Solo operators and very small teams</dd>
@@ -585,11 +585,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           </div>
 
           <div className="tool">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">04</span>
               <span className="tool-name">Goodcall</span>
               <span className="tool-tag">Best for Custom Workflows</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>From $59/month</dd>
               <dt>Best For</dt><dd>Tech-forward small businesses that want fine-grained control</dd>
@@ -598,11 +598,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           </div>
 
           <div className="tool featured">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">05</span>
               <span className="tool-name">Callacy</span>
               <span className="tool-tag">★ Best Overall</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>Custom plans built around call volume</dd>
               <dt>Best For</dt><dd>Small and mid-sized businesses that want a human-sounding AI receptionist</dd>
@@ -612,11 +612,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           </div>
 
           <div className="tool">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">06</span>
               <span className="tool-name">My AI Front Desk</span>
               <span className="tool-tag">Best Multi-Channel</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>Free tier available; paid plans from $65/month</dd>
               <dt>Best For</dt><dd>Businesses that want phone, SMS, web chat, and email handled by one AI</dd>
@@ -625,11 +625,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           </div>
 
           <div className="tool">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">07</span>
               <span className="tool-name">RingCentral AI Receptionist</span>
               <span className="tool-tag">Best for RingCentral Users</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>Bundled with RingCentral plans</dd>
               <dt>Best For</dt><dd>Companies already using RingCentral for VoIP</dd>
@@ -638,11 +638,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           </div>
 
           <div className="tool">
-            <div className="tool-head">
+            <h3 className="tool-head">
               <span className="rank">08</span>
               <span className="tool-name">Trillet</span>
               <span className="tool-tag">Best New Entrant</span>
-            </div>
+            </h3>
             <dl className="tool-meta">
               <dt>Pricing</dt><dd>From $49/month (150 minutes)</dd>
               <dt>Best For</dt><dd>Small businesses that want modern features without enterprise pricing</dd>

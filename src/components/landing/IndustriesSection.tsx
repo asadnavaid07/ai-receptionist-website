@@ -75,7 +75,7 @@ export default function IndustriesSection({ isUS }: Props) {
 
   return (
     <section id="industries" className="py-24 cv-auto relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950" />
+      <div className="absolute inset-0 bg-background" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-red-700/10 via-transparent to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-rose-500/5 via-transparent to-transparent" />
 
@@ -121,7 +121,7 @@ export default function IndustriesSection({ isUS }: Props) {
                   "from-blue-500/20 to-cyan-500/20"
                 } rounded-[2rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
 
-                <div className="h-full relative rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+                <div className="h-full relative rounded-3xl border border-slate-200 dark:border-white/10  overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                   <div className={`h-2 w-full bg-gradient-to-r ${
                     industry.color === "rose" ? "from-rose-500 to-orange-500" :
                     industry.color === "amber" ? "from-amber-500 to-yellow-500" :

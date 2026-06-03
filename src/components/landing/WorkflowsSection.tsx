@@ -45,7 +45,7 @@ export default function WorkflowsSection({ isUS }: Props) {
 
   return (
     <section id="workflows" className="py-24 cv-auto relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-rose-50/30 to-slate-50 dark:from-slate-900 dark:via-rose-900/10 dark:to-slate-900" />
+      <div className="absolute inset-0 bg-background" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <m.div

@@ -199,10 +199,10 @@ export default function ElectricianIndustry() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
 
         {/* Hero Section */}
-        <section className="py-20 mt-16 bg-white text-black">
+        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -210,10 +210,10 @@ export default function ElectricianIndustry() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">Answering Service for Electricians</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 If you are an electrician or electrical contractor who stays busy on job sites and keeps missing incoming calls, you are losing high-paying customers every single day. Every unanswered call is a contract walking straight to your competitor. Callacy's AI receptionist picks up every call, books every job, and runs your front desk around the clock so you never lose another lead to voicemail.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -229,29 +229,29 @@ export default function ElectricianIndustry() {
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7</span>
                 </div>
-                <p className="text-gray-600"><span className="text-green-600 font-medium">Call coverage, always on</span></p>
+                <p className="text-gray-600 dark:text-gray-300"><span className="text-green-600 font-medium">Call coverage, always on</span></p>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">62%</span>
                 </div>
-                <p className="text-gray-600"><span className="text-yellow-600 font-medium">Callers who skip voicemail</span></p>
+                <p className="text-gray-600 dark:text-gray-300"><span className="text-yellow-600 font-medium">Callers who skip voicemail</span></p>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}>
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">0</span>
                 </div>
-                <p className="text-gray-600"><span className="text-green-600 font-medium">Calls missed, ever</span></p>
+                <p className="text-gray-600 dark:text-gray-300"><span className="text-green-600 font-medium">Calls missed, ever</span></p>
               </motion.div>
             </div>
           </div>
         </section>
 
         {/* Problem Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -263,7 +263,7 @@ export default function ElectricianIndustry() {
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
                 Electrical Contractor Calls Should Not Slow Down Your Business
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Phone calls are the lifeline of any electrical contracting business and also the biggest source of stress for solo electricians. When your hands are full, every missed call is a paid job going to someone else. Most callers will not leave a voicemail. Here is what electrical contractors deal with every single day.
               </p>
             </motion.div>
@@ -275,13 +275,13 @@ export default function ElectricianIndustry() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -299,9 +299,9 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Hi, my panel keeps tripping. Can someone come out?</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Of course! I can book a visit for you. Morning or afternoon this week?</p>
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Of course! I can book a visit for you. Morning or afternoon this week?</p>
                   </div>
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
@@ -333,21 +333,21 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Caller:James Whitfield</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Request:	Panel inspection, tripping breaker</p>
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Request:	Panel inspection, tripping breaker</p>
                   </div>
                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Urgency:	High</p>
                   </div>
-                   <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Slot:	Tomorrow 9 AM</p>
+                   <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Slot:	Tomorrow 9 AM</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Booked: High Priority  </p>
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Booked: High Priority  </p>
                   </div>
                 </div>
               </motion.div>
@@ -366,9 +366,9 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Hi, do you handle commercial panel upgrades in the downtown area?</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">Yes we do. Can I get your name and the property address to get you scheduled?</p>
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Yes we do. Can I get your name and the property address to get you scheduled?</p>
                   </div>
                 </div>
               </motion.div>
@@ -381,10 +381,10 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Business Needs Grid */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-              <p className="text-sm font-medium text-gray-500 mb-3 uppercase tracking-widest">CORE FEATURES</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">CORE FEATURES</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Electrical Business Needs</h2>
             </motion.div>
 
@@ -396,13 +396,13 @@ export default function ElectricianIndustry() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-yellow-500/10 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-yellow-50 dark:bg-yellow-900/20/10 flex items-center justify-center mb-4">
                     <need.icon className="w-6 h-6 text-yellow-600" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 text-sm">{need.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -410,14 +410,14 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Comparison Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-              <p className="text-sm font-medium text-gray-500 mb-3 uppercase tracking-widest">COMPARISON</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">COMPARISON</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">Traditional answering services for electricians rely on human operators working fixed shifts. That means hold times, inconsistency, and coverage gaps. An AI powered call answering solution runs around the clock at a fraction of the cost.</p>
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Traditional answering services for electricians rely on human operators working fixed shifts. That means hold times, inconsistency, and coverage gaps. An AI powered call answering solution runs around the clock at a fraction of the cost.</p>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -425,10 +425,10 @@ export default function ElectricianIndustry() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
@@ -455,7 +455,7 @@ export default function ElectricianIndustry() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
@@ -485,11 +485,11 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Use Cases + Flowchart */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-4 items-stretch">
               <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <p className="text-sm font-medium text-gray-500 mb-3 uppercase tracking-widest">YOUR AI RECEPTIONIST</p>
+                <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">YOUR AI RECEPTIONIST</p>
                 <h2 className="text-3xl sm:text-5xl font-bold mb-8">
                   <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">Your AI Receptionist Handles Calls Like Your Best Staff Member</span>
                 </h2>
@@ -502,7 +502,7 @@ export default function ElectricianIndustry() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Instant confirmation flow</span>
                       </h3>
-                      <p className="text-gray-600">Every booked job triggers an automatic confirmation to the customer and a summary alert directly to you. No manual follow-up, no missed confirmations, no double-bookings.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Every booked job triggers an automatic confirmation to the customer and a summary alert directly to you. No manual follow-up, no missed confirmations, no double-bookings.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -513,7 +513,7 @@ export default function ElectricianIndustry() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600">Calls routed by job type, location, or crew availability so the right team member always gets the right call. A commercial job in the downtown area goes to your commercial crew, not your residential team.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Calls routed by job type, location, or crew availability so the right team member always gets the right call. A commercial job in the downtown area goes to your commercial crew, not your residential team.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -524,7 +524,7 @@ export default function ElectricianIndustry() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">System integration</span>
                       </h3>
-                      <p className="text-gray-600">Connects directly with your scheduling and CRM tools so every booked job syncs without manual entry. Your calendar stays accurate. Your team stays informed.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Connects directly with your scheduling and CRM tools so every booked job syncs without manual entry. Your calendar stays accurate. Your team stays informed.</p>
                     </div>
                   </div>
                 </div>
@@ -534,38 +534,38 @@ export default function ElectricianIndustry() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">Automated Call Flow</span>
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2"><span className="text-blue-600 font-medium">Incoming Call</span></h4>
-                    <p className="text-gray-600 text-sm">A homeowner, commercial client, or new caller rings your business.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">A homeowner, commercial client, or new caller rings your business.</p>
                   </div>
                   <div className="flex justify-center">
                     <ArrowDown className="w-6 h-6 text-gray-400" />
                   </div>
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2"><span className="text-purple-600 font-medium">AI Logic</span></h4>
-                    <p className="text-gray-600 text-sm">AI processes intent: booking, pricing query, emergency, or routing request.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">AI processes intent: booking, pricing query, emergency, or routing request.</p>
                   </div>
                   <div className="flex justify-center">
                     <ArrowDown className="w-6 h-6 text-gray-400" />
                   </div>
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2"><span className="text-green-600 font-medium">Outcome</span></h4>
-                    <p className="text-gray-600 text-sm">Job booked, message logged, or call escalated to the right team member.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">Job booked, message logged, or call escalated to the right team member.</p>
                   </div>
                 </div>
               </motion.div>
@@ -574,12 +574,12 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-              <p className="text-sm font-medium text-gray-500 mb-3 uppercase tracking-widest">HOW IT WORKS</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">HOW IT WORKS</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">Getting set up with a round-the-clock phone answering service for your electrical contracting business takes less than 24 hours. No technical knowledge required and no extra hardware needed.</p>
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Getting set up with a round-the-clock phone answering service for your electrical contracting business takes less than 24 hours. No technical knowledge required and no extra hardware needed.</p>
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -592,11 +592,11 @@ export default function ElectricianIndustry() {
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-yellow-500 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-yellow-50 dark:bg-yellow-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
                   <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -604,7 +604,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Workflows Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Electrical Contractor Workflows</h2>
@@ -618,10 +618,10 @@ export default function ElectricianIndustry() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
                 >
-                  <div className="w-2 h-2 bg-yellow-500 rounded-full mb-4"></div>
-                  <p className="font-medium text-gray-800">{workflow}</p>
+                  <div className="w-2 h-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-full mb-4"></div>
+                  <p className="font-medium text-gray-800 dark:text-gray-100">{workflow}</p>
                 </motion.div>
               ))}
             </div>
@@ -629,11 +629,11 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Integrations */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Works With Your Existing Tools</h2>
-              <p className="text-gray-600">Callacy connects with the tools your electrical business already uses.</p>
+              <p className="text-gray-600 dark:text-gray-300">Callacy connects with the tools your electrical business already uses.</p>
             </motion.div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
@@ -644,10 +644,10 @@ export default function ElectricianIndustry() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="text-center p-4 border border-gray-200 rounded-2xl hover:border-gray-400 transition-colors"
+                  className="text-center p-4 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-400 transition-colors"
                 >
                   <div className="text-3xl mb-2">{integration.logo}</div>
-                  <p className="text-sm font-medium text-gray-700">{integration.name}</p>
+                  <p className="text-sm font-medium text-gray-700 dark:text-gray-200">{integration.name}</p>
                 </motion.div>
               ))}
             </div>
@@ -655,7 +655,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* FAQ */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
@@ -669,11 +669,11 @@ export default function ElectricianIndustry() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors"
+                    className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 dark:bg-gray-800 transition-colors"
                   >
                     <span className="font-semibold text-lg pr-4">{faq.question}</span>
                     {expandedFaq === index
@@ -682,7 +682,7 @@ export default function ElectricianIndustry() {
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -702,7 +702,7 @@ export default function ElectricianIndustry() {
                 Every missed call is a missed customer and a missed paycheck. With a professional AI answering service handling every inquiry day or night, your electrical contracting business stays responsive, competitive and fully booked.
               </p>
               <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-10 py-4 text-lg font-semibold">
+                <Button size="lg" className="bg-white dark:bg-gray-900 text-black dark:text-white hover:bg-gray-100 dark:bg-gray-800 px-10 py-4 text-lg font-semibold">
                   Start Free Today
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>

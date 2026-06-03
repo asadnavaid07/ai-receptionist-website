@@ -43,7 +43,7 @@ export default function FeaturesSection({ isUS }: Props) {
     <section
       id="features"
       aria-label="From Conversation to Action – Callacy AI Core Features"
-      className="py-24 cv-auto relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"
+      className="py-24 cv-auto relative overflow-hidden bg-background"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <m.div
@@ -139,7 +139,7 @@ export default function FeaturesSection({ isUS }: Props) {
           className="mt-12 grid md:grid-cols-3 gap-4"
         >
           <Link href="/voice-workflow-automation">
-            <div className="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg">
+            <div className="p-5  rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center">
                   <GitBranch className="w-5 h-5 text-white" />
@@ -157,7 +157,7 @@ export default function FeaturesSection({ isUS }: Props) {
             </div>
           </Link>
           <Link href="/missed-call-automation">
-            <div className="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg">
+            <div className="p-5  rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
                   <Headphones className="w-5 h-5 text-white" />
@@ -175,7 +175,7 @@ export default function FeaturesSection({ isUS }: Props) {
             </div>
           </Link>
           <Link href="/white-label-ai-calling">
-            <div className="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg">
+            <div className="p-5  rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
                   <Shield className="w-5 h-5 text-white" />

@@ -189,10 +189,10 @@ export default function Hvac() {
       <meta name="description" content="Your customers call when their heat fails, their AC stops, and their patience runs out. Our AI answering service for HVAC companies answers every call 24/7 so you never lose a lead to voicemail again." />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
 
         {/* Hero Section */}
-        <section className="py-20 mt-16 bg-white text-black">
+        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -200,10 +200,10 @@ export default function Hvac() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for HVAC: Every Call Answered, Every Job Booked</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Your customers call when their heat fails, their AC stops, and their patience runs out. Our AI answering service for HVAC companies answers every call 24 hours a day, 7 days a week, so you never lose a lead to voicemail again.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -223,10 +223,10 @@ export default function Hvac() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">No Hold Times</span>
                 </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Every caller reaches a live response instantly</span>
                 </p>
               </motion.div>
@@ -235,10 +235,10 @@ export default function Hvac() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">HVAC-Trained AI</span>
                 </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-yellow-600 font-medium">Built for the language and workflows of HVAC</span>
                 </p>
               </motion.div>
@@ -247,10 +247,10 @@ export default function Hvac() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Live in 48 Hours</span>
                 </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Up and running faster than hiring a receptionist</span>
                 </p>
               </motion.div>
@@ -259,7 +259,7 @@ export default function Hvac() {
         </section>
 
         {/* Bottleneck Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -280,13 +280,13 @@ export default function Hvac() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -304,9 +304,9 @@ export default function Hvac() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">My furnace stopped working, and it is freezing inside.</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">I am sorry to hear that. Let us get this sorted right away. Can I get your address and confirm which system you have?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I am sorry to hear that. Let us get this sorted right away. Can I get your address and confirm which system you have?</p>
                   </div>
                 </div>
               </motion.div>
@@ -333,9 +333,9 @@ export default function Hvac() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">Do you service the Lakewood area? And how much does an AC tune-up cost?</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">I noticed your system was last serviced over a year ago. Would you like to schedule a maintenance visit while I have you on the line?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I noticed your system was last serviced over a year ago. Would you like to schedule a maintenance visit while I have you on the line?</p>
                   </div>
                 </div>
               </motion.div>
@@ -354,9 +354,9 @@ export default function Hvac() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">My AC unit is making a grinding noise and it's 95 degrees in here.</p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 text-sm">I have flagged this as an emergency and notified your on-call technician. You will receive a text with their estimated arrival within the next few minutes.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I have flagged this as an emergency and notified your on-call technician. You will receive a text with their estimated arrival within the next few minutes.</p>
                   </div>
                 </div>
               </motion.div>
@@ -369,7 +369,7 @@ export default function Hvac() {
         </section>
 
         {/* Everything Your HVAC Business Needs */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -388,13 +388,13 @@ export default function Hvac() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
                     <need.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 text-sm">{need.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -402,7 +402,7 @@ export default function Hvac() {
         </section>
 
         {/* Comparison Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -420,10 +420,10 @@ export default function Hvac() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
@@ -450,7 +450,7 @@ export default function Hvac() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
@@ -480,7 +480,7 @@ export default function Hvac() {
         </section>
 
         {/* Your AI HVAC Receptionist */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-4 items-stretch">
               <motion.div
@@ -500,7 +500,7 @@ export default function Hvac() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Natural conversation flow</span>
                       </h3>
-                      <p className="text-gray-600">The AI answers every call with a warm, professional greeting and guides the caller naturally through the conversation, collecting system details, service history, issue description, and location without ever sounding scripted or robotic.</p>
+                      <p className="text-gray-600 dark:text-gray-300">The AI answers every call with a warm, professional greeting and guides the caller naturally through the conversation, collecting system details, service history, issue description, and location without ever sounding scripted or robotic.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -511,7 +511,7 @@ export default function Hvac() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600">Based on what the caller shares, the AI classifies the call as an emergency dispatch, routine scheduling, a billing question, or a general inquiry, and routes it to the appropriate destination immediately, with no manual sorting needed.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Based on what the caller shares, the AI classifies the call as an emergency dispatch, routine scheduling, a billing question, or a general inquiry, and routes it to the appropriate destination immediately, with no manual sorting needed.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -522,7 +522,7 @@ export default function Hvac() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">Systems integration</span>
                       </h3>
-                      <p className="text-gray-600">Every call result syncs directly with your dispatch board, CRM, and scheduling software, so whether an appointment was booked, an emergency flagged, or a message taken, your team wakes up to a pre-filled schedule and zero missed requests.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Every call result syncs directly with your dispatch board, CRM, and scheduling software, so whether an appointment was booked, an emergency flagged, or a message taken, your team wakes up to a pre-filled schedule and zero missed requests.</p>
                     </div>
                   </div>
                 </div>
@@ -532,20 +532,20 @@ export default function Hvac() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-blue-600 font-medium">Incoming Call</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Answered within 1 ring. AI identifies call type.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">Answered within 1 ring. AI identifies call type.</p>
                   </div>
 
                   <div className="flex justify-center">
@@ -553,13 +553,13 @@ export default function Hvac() {
                   </div>
 
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-purple-600 font-medium">AI Logic</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Emergency: dispatch alert sent immediately. Scheduling: appointment booked into calendar. Inquiry: question answered and call closed.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">Emergency: dispatch alert sent immediately. Scheduling: appointment booked into calendar. Inquiry: question answered and call closed.</p>
                   </div>
 
                   <div className="flex justify-center">
@@ -567,13 +567,13 @@ export default function Hvac() {
                   </div>
 
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-green-600 font-medium">Outcome</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Full transcript delivered to your team. Zero missed requests.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">Full transcript delivered to your team. Zero missed requests.</p>
                   </div>
                 </div>
               </motion.div>
@@ -582,7 +582,7 @@ export default function Hvac() {
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -603,11 +603,11 @@ export default function Hvac() {
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
                   <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -615,7 +615,7 @@ export default function Hvac() {
         </section>
 
         {/* Built for Real HVAC Workflows */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -634,9 +634,9 @@ export default function Hvac() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
                 >
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-4"></div>
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
                   <h3 className="font-medium">{workflow}</h3>
                 </motion.div>
               ))}
@@ -645,7 +645,7 @@ export default function Hvac() {
         </section>
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -656,7 +656,7 @@ export default function Hvac() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Works With Your Existing Tools
               </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Seamless integration with the software your HVAC business already uses.
               </p>
             </motion.div>
@@ -669,7 +669,7 @@ export default function Hvac() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
@@ -682,7 +682,7 @@ export default function Hvac() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -703,24 +703,24 @@ export default function Hvac() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-600" />
+                        <ChevronUp className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-600" />
+                        <ChevronDown className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -730,7 +730,7 @@ export default function Hvac() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -739,15 +739,15 @@ export default function Hvac() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
                 Stop Missing Calls. Stop Losing Jobs.
               </h2>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Every unanswered call is a missed appointment and a missed review. With our AI receptionist for HVAC companies, your phone line never goes dark, and your customers always get the fast, professional response they expect while your team gets the breathing room they deserve.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
+                  <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Your Free Trial
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>

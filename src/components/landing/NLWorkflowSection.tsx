@@ -140,7 +140,7 @@ export default function NLWorkflowSection({ isUS }: Props) {
       className="py-32 cv-auto relative overflow-hidden"
     >
       {/* Background layers */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-red-50/50 to-rose-50/30 dark:from-slate-950 dark:via-red-950/20 dark:to-slate-950" />
+      <div className="absolute inset-0 bg-background" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-700/25 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-700/15 to-transparent" />
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

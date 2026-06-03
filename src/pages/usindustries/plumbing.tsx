@@ -193,10 +193,10 @@ export default function PlumbingPage() {
       />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
 
         {/* ── HERO ── */}
-        <section className="py-20 mt-16 bg-white text-black">
+        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -207,12 +207,12 @@ export default function PlumbingPage() {
               <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-4">
                 Built for Plumbing Businesses
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                   The AI Receptionist for Plumbing That Never Drops a Call
                 </span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 While you're under a sink or up on a roof, your AI voice
                 receptionist for plumbers picks up every call, books jobs, and
                 handles the routine stuff all on its own.
@@ -248,12 +248,12 @@ export default function PlumbingPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                 >
-                  <div className="text-3xl font-bold text-black mb-2">
+                  <div className="text-3xl font-bold text-black dark:text-white mb-2">
                     <span className={`bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
                       {stat.value}
                     </span>
                   </div>
-                  <p className="text-gray-600">
+                  <p className="text-gray-600 dark:text-gray-300">
                     <span className={`${stat.textColor} font-medium`}>{stat.sub}</span>
                   </p>
                 </motion.div>
@@ -263,7 +263,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── PROBLEM ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -284,13 +284,13 @@ export default function PlumbingPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -322,12 +322,12 @@ export default function PlumbingPage() {
                       I have a burst pipe — is someone available tonight?
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       Absolutely. I can arrange an emergency call-out for tonight. Can I confirm your address?
                     </p>
                   </div>
@@ -393,12 +393,12 @@ export default function PlumbingPage() {
                       How much does it cost to clear a blocked drain?
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       Our standard drain clearing starts at $120. Would you like to book a technician this week?
                     </p>
                   </div>
@@ -433,12 +433,12 @@ export default function PlumbingPage() {
                       I need someone to fix my hot water system urgently.
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       Understood. I'm marking this as urgent and routing it to your nearest available technician right now.
                     </p>
                   </div>
@@ -463,7 +463,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── BUSINESS NEEDS ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -484,13 +484,13 @@ export default function PlumbingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
                     <need.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 text-sm">{need.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -498,7 +498,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── COMPARISON ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -518,10 +518,10 @@ export default function PlumbingPage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
@@ -552,7 +552,7 @@ export default function PlumbingPage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
@@ -586,7 +586,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── CALL HANDLING ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-4 items-stretch">
               <motion.div
@@ -608,7 +608,7 @@ export default function PlumbingPage() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Natural conversation flow</span>
                       </h3>
-                      <p className="text-gray-600">
+                      <p className="text-gray-600 dark:text-gray-300">
                         Callers talk naturally, without confusing menus or robotic prompts.
                         Your AI voice receptionist for plumbers understands plumbing terms,
                         urgency, and context on the spot.
@@ -623,7 +623,7 @@ export default function PlumbingPage() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600">
+                      <p className="text-gray-600 dark:text-gray-300">
                         Calls are automatically directed to the right technician, job type,
                         or department based on what the caller actually needs — not just
                         which button they pressed.
@@ -638,7 +638,7 @@ export default function PlumbingPage() {
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">Seamless integration</span>
                       </h3>
-                      <p className="text-gray-600">
+                      <p className="text-gray-600 dark:text-gray-300">
                         Connects directly with your existing scheduling and job management
                         software, so every booking and message lands exactly where it should
                         with nothing falling through the cracks.
@@ -652,7 +652,7 @@ export default function PlumbingPage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
@@ -661,13 +661,13 @@ export default function PlumbingPage() {
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-blue-600 font-medium">Incoming Call</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">Customer dials your plumbing business number.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">Customer dials your plumbing business number.</p>
                   </div>
 
                   <div className="flex justify-center">
@@ -675,13 +675,13 @@ export default function PlumbingPage() {
                   </div>
 
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-purple-600 font-medium">AI Logic</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">
                       The AI listens, understands intent, and decides the right action —
                       whether that is booking, routing, or escalating.
                     </p>
@@ -692,13 +692,13 @@ export default function PlumbingPage() {
                   </div>
 
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-green-600 font-medium">Outcome</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">
                       An appointment is booked, a message is taken, or the call is routed
                       to the right staff member or technician.
                     </p>
@@ -710,7 +710,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── HOW CALLACY WORKS ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -733,11 +733,11 @@ export default function PlumbingPage() {
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
                   <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -745,7 +745,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── WORKFLOWS ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -766,9 +766,9 @@ export default function PlumbingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
                 >
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-4" />
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4" />
                   <h3 className="font-medium">{workflow}</h3>
                 </motion.div>
               ))}
@@ -777,7 +777,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── INTEGRATIONS ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -788,7 +788,7 @@ export default function PlumbingPage() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Works With Your Existing Tools
               </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Seamless integration with the software your plumbing business already uses.
               </p>
             </motion.div>
@@ -801,7 +801,7 @@ export default function PlumbingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
@@ -814,7 +814,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -835,24 +835,24 @@ export default function PlumbingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-600" />
+                        <ChevronUp className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-600" />
+                        <ChevronDown className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -862,7 +862,7 @@ export default function PlumbingPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -871,10 +871,10 @@ export default function PlumbingPage() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
                 Stop Missing Valuable Calls
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Every missed call is a missed booking and a missed opportunity. With
                 your AI receptionist for plumbing, you're responsive around the clock.
                 Give your team the support they deserve and your customers the
@@ -889,7 +889,7 @@ export default function PlumbingPage() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-black text-black hover:bg-black hover:text-white px-8 py-4"
+                    className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4"
                   >
                     Start Free Trial
                   </Button>

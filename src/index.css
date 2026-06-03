@@ -130,15 +130,15 @@
 
 .dark {
 
-  --background: hsl(220 15% 5%);
+  --background: hsl(0 0% 0%);
 
   --foreground: hsl(0 0% 95%);
 
-  --card: hsl(220 15% 8%);
+  --card: hsl(0 0% 4%);
 
   --card-foreground: hsl(0 0% 95%);
 
-  --popover: hsl(220 15% 5%);
+  --popover: hsl(0 0% 0%);
 
   --popover-foreground: hsl(0 0% 95%);
 
@@ -146,29 +146,29 @@
 
   --primary-foreground: hsl(0 0% 100%);
 
-  --secondary: hsl(220 10% 15%);
+  --secondary: hsl(0 0% 10%);
 
   --secondary-foreground: hsl(0 0% 95%);
 
-  --muted: hsl(220 10% 15%);
+  --muted: hsl(0 0% 10%);
 
-  --muted-foreground: hsl(220 10% 60%);
+  --muted-foreground: hsl(0 0% 55%);
 
-  --accent: hsl(25 80% 15%);
+  --accent: hsl(0 0% 12%);
 
-  --accent-foreground: hsl(25 95% 60%);
+  --accent-foreground: hsl(0 0% 90%);
 
   --destructive: hsl(0 84% 60%);
 
   --destructive-foreground: hsl(0 0% 100%);
 
-  --border: hsl(220 10% 18%);
+  --border: hsl(0 0% 14%);
 
-  --input: hsl(220 10% 12%);
+  --input: hsl(0 0% 8%);
 
   --ring: hsl(0 72% 51%);
 
-  --glass-bg: hsla(220, 15%, 10%, 0.85);
+  --glass-bg: hsla(0, 0%, 4%, 0.85);
 
   --glass-border: hsla(0, 0%, 100%, 0.08);
 
@@ -264,90 +264,3 @@
     animation: slideText 20s linear infinite;
 }
 
-.bubble-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 800px;
-    overflow: visible;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.bubble {
-    position: absolute;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(252, 165, 165, 0.08));
-    backdrop-filter: blur(2px);
-    border: 2px solid rgba(220, 38, 38, 0.2);
-    animation: bubbleFloat 8s ease-in-out infinite;
-    opacity: 0.8;
-}
-
-.bubble::before {
-    content: '';
-    position: absolute;
-    top: 10%;
-    left: 15%;
-    width: 30%;
-    height: 30%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
-    border-radius: 50%;
-}
-
-.bubble-shadow {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 0, 0, 0.1), transparent);
-    filter: blur(20px);
-    animation: shadowMove 8s ease-in-out infinite;
-}
-
-.bubble-1 {
-    width: 100px;
-    height: 100px;
-    top: 50px;
-    left: 50px;
-    animation-delay: 0s;
-}
-
-.bubble-1 .bubble-shadow {
-    width: 120px;
-    height: 30px;
-    top: 110px;
-    left: -10px;
-    animation-delay: 0.2s;
-}
-
-.bubble-2 {
-    width: 70px;
-    height: 70px;
-    top: 200px;
-    right: 100px;
-    animation-delay: 2s;
-}
-
-.bubble-2 .bubble-shadow {
-    width: 90px;
-    height: 25px;
-    top: 80px;
-    left: -10px;
-    animation-delay: 2.2s;
-}
-
-.bubble-3 {
-    width: 90px;
-    height: 90px;
-    top: 400px;
-    left: 200px;
-    animation-delay: 4s;
-}
-
-.bubble-3 .bubble-shadow {
-    width: 110px;
-    height: 30px;
-    top: 100px;
-    left: -10px;
-    animation-delay: 4.2s;
-}

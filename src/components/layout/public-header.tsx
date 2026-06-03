@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
@@ -6,6 +6,8 @@ import {
   X,
   ChevronDown,
   ChevronRight,
+  Sun,
+  Moon,
   Stethoscope,
   Building2,
   Landmark,
@@ -55,7 +57,7 @@ const globalIndustries: NavItem[] = [
   { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2 },
   { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark },
   { name: "Legal", href: "/au/industries/legal", icon: Scale },
-  { name: "Education", href: "/au/industry/education", icon: GraduationCap },
+  // { name: "Education", href: "/au/industry/education", icon: GraduationCap },
   { name: "E-commerce & Retail", href: "/au/industries/e-commerce", icon: ShoppingCart },
   { name: "Hospitality & Travel", href: "/au/industries/hospital-travel", icon: Plane },
   { name: "Tradies", href: "/au/industries/tradies", icon: Wrench },
@@ -120,6 +122,24 @@ export default function PublicHeader({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [location] = useLocation();
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const stored = localStorage.getItem("callacy-theme");
+    if (stored) return stored === "dark";
+    return document.documentElement.classList.contains("dark");
+  });
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("callacy-theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("callacy-theme", "light");
+    }
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark((d) => !d);
  
   const isAU =
   location === "/au" ||
@@ -159,7 +179,7 @@ const navLinks: NavLink[] = [
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/50">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background  border-b border-border/50">
       <div className="max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-2 2xl:px-0">
         <div className="flex items-center justify-between h-20">
 
@@ -192,13 +212,13 @@ const navLinks: NavLink[] = [
                       <ChevronDown className={`w-4 h-4 ${isOpen ? "rotate-180" : ""}`} />
                     </button>
 
-                    <div className={`absolute top-full left-0  w-56 bg-white border rounded-lg shadow-lg transition ${
+                    <div className={`absolute top-full left-0  w-56 bg-background border rounded-lg shadow-lg transition ${
                       isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
                     }`}>
 
                       {link.items?.map((item) => (
                         <Link key={item.name} href={item.href}>
-                          <span className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                          <span className="flex items-center gap-2 px-4 py-2  cursor-pointer">
                             {item.icon && <item.icon className="w-4 h-4" />}
                             {item.name}
                           </span>
@@ -239,7 +259,15 @@ const navLinks: NavLink[] = [
           </div>
 
           {/* ACTIONS */}
-          <div className="hidden md:flex gap-4">
+          <div className="hidden md:flex items-center gap-3">
+            {/* Theme toggle */}
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="w-9 h-9 flex items-center justify-center rounded-md border border-border/60 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
             <a href={`${APP_BASE}/login`}>
               <Button variant="outline">Sign In</Button>
             </a>
@@ -277,7 +305,7 @@ const navLinks: NavLink[] = [
 
       {/* MOBILE DRAWER */}
       <div
-        className={`fixed top-0 left-0 z-50 h-full w-72 bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed top-0 left-0 z-50 h-full w-72 bg-background shadow-2xl flex flex-col transition-transform duration-300 ease-in-out md:hidden ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -291,7 +319,7 @@ const navLinks: NavLink[] = [
           </Link>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="p-1.5 rounded-md text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded-md text-gray-500 transition-colors"
             aria-label="Close menu"
           >
             <X className="w-5 h-5" />
@@ -308,7 +336,7 @@ const navLinks: NavLink[] = [
                     onClick={() =>
                       setOpenDropdown(openDropdown === link.name ? null : link.name)
                     }
-                    className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-gray-800 hover:bg-gray-50 rounded-lg transition-colors"
+                    className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-gray-800  rounded-lg transition-colors"
                   >
                     {link.name}
                     <ChevronRight
@@ -323,7 +351,7 @@ const navLinks: NavLink[] = [
                       {link.items?.map((item) => (
                         <Link key={item.name} href={item.href}>
                           <span
-                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md cursor-pointer transition-colors"
+                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-gray-600  rounded-md cursor-pointer transition-colors"
                             onClick={() => setMobileMenuOpen(false)}
                           >
                             {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
@@ -360,7 +388,15 @@ const navLinks: NavLink[] = [
         </nav>
 
         {/* Drawer footer actions */}
-        <div className="px-4 py-5 border-t border-gray-100 flex flex-col gap-3">
+        <div className="px-4 py-5 border-t border-gray-100 dark:border-slate-700 flex flex-col gap-3">
+          {/* Theme toggle row */}
+          <button
+            onClick={toggleTheme}
+            className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+          >
+            <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
           <a href={`${APP_BASE}/login`} className="w-full">
             <Button variant="outline" className="w-full">Sign In</Button>
           </a>

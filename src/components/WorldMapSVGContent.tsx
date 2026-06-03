@@ -98,16 +98,18 @@ function positionFor(routeIndex: number, elapsed: number) {
 const Traveler = ({
   pos,
   scale,
+  isDark,
 }: {
   pos: any;
   scale: number;
+  isDark: boolean;
 }) => (
   <g transform={`translate(${pos[0]}, ${pos[1]}) scale(${scale})`}>
     <circle r="12" fill="url(#bloomGrad)" opacity="0.7" />
     <circle r="5" fill="url(#bloomGrad)" />
     <rect x="-22" y="-0.5" width="44" height="1" fill="url(#streakH)" />
     <rect x="-0.5" y="-22" width="1" height="44" fill="url(#streakV)" />
-    <circle r="1.6" fill="#ffffff" />
+    <circle r="1.6" fill={isDark ? "#ff4d4d" : "#ffffff"} />
   </g>
 );
 
@@ -120,12 +122,27 @@ const EXTRA_LINES = [
 const segPath = (seg:any) =>
   `M ${seg.from[0]},${seg.from[1]} Q ${seg.ctrl[0]},${seg.ctrl[1]} ${seg.to[0]},${seg.to[1]}`;
 
+const LIGHT_BG = "radial-gradient(ellipse 60% 90% at 80% 50%, #ffa8b6 0%, #ffbac5 25%, #ffd0d8 50%, #ffe6ea 75%, #ffffff 100%), #ffffff";
+const DARK_BG  = "#1a0505";
+
 export default function WorldMapBackground()
  {
   const [positions, setPositions] = useState(ROUTES.map((r) => r[0].from));
   const [pulse, setPulse] = useState(1);
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
+  );
  const rafRef = useRef<number | null>(null);
 const startRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = document.documentElement;
+    const obs = new MutationObserver(() =>
+      setIsDark(el.classList.contains("dark"))
+    );
+    obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
 
  useEffect(() => {
   const tick = (ts: number) => {
@@ -158,7 +175,7 @@ const startRef = useRef<number | null>(null);
   };
 }, []);
   return (
-    <div style={styles.wrapper}>
+    <div style={{ ...styles.wrapper, background: isDark ? DARK_BG : LIGHT_BG }}>
       <svg
         style={styles.svg}
         viewBox="-650 -30 1700 550"
@@ -167,61 +184,61 @@ const startRef = useRef<number | null>(null);
       >
         <defs>
           <pattern id="dotPattern" x="0" y="0" width="1.6" height="1.6" patternUnits="userSpaceOnUse">
-            <circle cx="0.5" cy="0.5" r="0.55" fill="#d83a4d" opacity="1" />
+            <circle cx="0.5" cy="0.5" r="0.55" fill={isDark ? "#ff4d4d" : "#d83a4d"} opacity="1" />
           </pattern>
           <radialGradient id="bloomGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%"  stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="20%" stopColor="#ffffff" stopOpacity="0.85" />
-            <stop offset="55%" stopColor="#ffffff" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%"  stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="1" />
+            <stop offset="20%" stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0.85" />
+            <stop offset="55%" stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0.35" />
+            <stop offset="100%" stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0" />
           </radialGradient>
           <linearGradient id="streakH" x1="0" y1="0.5" x2="1" y2="0.5">
-            <stop offset="0%"   stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="45%"  stopColor="#ffffff" stopOpacity="0.9" />
-            <stop offset="50%"  stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="55%"  stopColor="#ffffff" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%"   stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0" />
+            <stop offset="45%"  stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0.9" />
+            <stop offset="50%"  stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="1" />
+            <stop offset="55%"  stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0.9" />
+            <stop offset="100%" stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="streakV" x1="0.5" y1="0" x2="0.5" y2="1">
-            <stop offset="0%"   stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="45%"  stopColor="#ffffff" stopOpacity="0.9" />
-            <stop offset="50%"  stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="55%"  stopColor="#ffffff" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%"   stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0" />
+            <stop offset="45%"  stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0.9" />
+            <stop offset="50%"  stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="1" />
+            <stop offset="55%"  stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0.9" />
+            <stop offset="100%" stopColor={isDark ? "#ff4d4d" : "#ffffff"} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"  stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="80%" stopColor="#ffffff" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%"  stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="1" />
+            <stop offset="50%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="1" />
+            <stop offset="80%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0.4" />
+            <stop offset="100%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"  stopColor="#ffffff" stopOpacity="0.85" />
-            <stop offset="40%" stopColor="#ffffff" stopOpacity="0.3" />
-            <stop offset="80%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%"  stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0.85" />
+            <stop offset="40%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0.3" />
+            <stop offset="80%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="fadeBottom" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%"  stopColor="#ffffff" stopOpacity="0.85" />
-            <stop offset="35%" stopColor="#ffffff" stopOpacity="0.4" />
-            <stop offset="70%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%"  stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0.85" />
+            <stop offset="35%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0.4" />
+            <stop offset="70%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0" />
           </linearGradient>
           <linearGradient id="fadeRight" x1="1" y1="0" x2="0" y2="0">
-            <stop offset="0%"  stopColor="#ffffff" stopOpacity="0.35" />
-            <stop offset="40%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%"  stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0.35" />
+            <stop offset="40%" stopColor={isDark ? "#000000" : "#ffffff"} stopOpacity="0" />
           </linearGradient>
         </defs>
 
         <path fill="url(#dotPattern)" fillRule="evenodd" d={WORLD_PATH} />
 
-        <g fill="none" stroke="rgba(255, 255, 255, 0.85)" strokeWidth="0.6">
+        <g fill="none" stroke={isDark ? "rgba(255, 77, 77, 0.85)" : "rgba(255, 255, 255, 0.85)"} strokeWidth="0.6">
           {ROUTES.flat().map((seg, i) => <path key={`r${i}`} d={segPath(seg)} />)}
         </g>
-        <g fill="none" stroke="rgba(255, 255, 255, 0.85)" strokeWidth="0.6">
+        <g fill="none" stroke={isDark ? "rgba(255, 77, 77, 0.85)" : "rgba(255, 255, 255, 0.85)"} strokeWidth="0.6">
           {EXTRA_LINES.map((d, i) => <path key={`e${i}`} d={d} />)}
         </g>
 
         {positions.map((pos, i) => (
-          <Traveler key={`t${i}`} pos={pos} scale={SCALE[i] * pulse} />
+          <Traveler key={`t${i}`} pos={pos} scale={SCALE[i] * pulse} isDark={isDark} />
         ))}
 
         <rect x="-650" y="-30" width="1100" height="550" fill="url(#fadeLeft)" />
@@ -245,8 +262,6 @@ const styles: {
     width: "100%",
     minHeight: "100vh",
     overflow: "hidden",
-    background:
-      "radial-gradient(ellipse 60% 90% at 80% 50%, #ffa8b6 0%, #ffbac5 25%, #ffd0d8 50%, #ffe6ea 75%, #ffffff 100%), #ffffff",
   },
   svg: {
     position: "absolute",

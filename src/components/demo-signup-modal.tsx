@@ -20,7 +20,7 @@ export function DemoSignupModal({ agentName, isRateLimit, onClose }: {
   return (
     <div
       className="fixed inset-0 z-[9500] flex items-center justify-center p-4"
-      style={{ background: "rgba(2,2,10,0.92)", backdropFilter: "blur(24px)" }}
+      style={{ background: "rgba(2,2,10,0.2)", backdropFilter: "blur(3px)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -42,7 +42,7 @@ export function DemoSignupModal({ agentName, isRateLimit, onClose }: {
         {/* Close button */}
         <button onClick={onClose}
           className="absolute top-4 right-4 w-7 h-7 rounded-lg flex items-center justify-center text-white/20 hover:text-white/50 hover:bg-white/5 transition-all z-10">
-          <X className="w-3.5 h-3.5" />
+          <X className="w-5 h-5" />
         </button>
 
         <div className="px-7 pt-7 pb-6">

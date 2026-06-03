@@ -197,10 +197,10 @@ const howItWorks = [
       <meta name="description" content="Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care." />
        
       <PublicHeader />
-        <div className="min-h-screen bg-white text-black">
+        <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white text-black">
+        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -208,10 +208,10 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Healthcare Providers</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Transform your medical practice with a 24/7 AI receptionist built for Australian healthcare providers. Every patient call is answered with accuracy, warmth, and speed. From appointment scheduling to emergency triage, Callacy keeps your front desk running around the clock, even when your team is not available.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -232,10 +232,10 @@ const howItWorks = [
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Availability</span>
               </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Patient calls answered any time, day or night</span>
                 </p>
               </motion.div>
@@ -244,10 +244,10 @@ const howItWorks = [
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                 <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Latency</span>
               </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-yellow-600 font-medium">Faster response than any human receptionist</span>
                 </p>
               </motion.div>
@@ -256,10 +256,10 @@ const howItWorks = [
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
               </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Reliable conversations your patients can count on</span>
                 </p>
               </motion.div>
@@ -268,10 +268,10 @@ const howItWorks = [
         </section>
 
         {/* Trust Header */}
-        {/* <section className="py-6   border-b border-gray-200">
+        {/* <section className="py-6   border-b border-gray-200 dark:border-gray-700">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-6">
-              <p className="text-sm text-gray-600">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
+              <p className="text-sm text-gray-600 dark:text-gray-300">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
             </div>
             <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
               <div className="flex items-center gap-2">
@@ -298,7 +298,7 @@ const howItWorks = [
        
 
         {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -310,7 +310,7 @@ const howItWorks = [
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
                Healthcare Calls Should Not Slow Down Your Team
               </h1>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                Phone lines are the backbone of every Australian medical practice, but they are also the number one source of front desk pressure. Here is where most clinics lose patients and valuable time:
               </p>
             </motion.div>
@@ -323,13 +323,13 @@ const howItWorks = [
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -342,7 +342,7 @@ const howItWorks = [
 
         {/* ── Feature Showcase 3 ── */}
        
-          <section className="py-20 bg-white text-black">
+          <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -361,19 +361,19 @@ const howItWorks = [
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
                     <need.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 text-sm">{need.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-         <section className="py-20 bg-white text-black">
+         <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -391,10 +391,10 @@ const howItWorks = [
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-green-700">
@@ -429,7 +429,7 @@ const howItWorks = [
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
@@ -466,7 +466,7 @@ const howItWorks = [
           </div>
         </section>
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -495,7 +495,7 @@ Natural conversation flow</span>
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-blue-600 font-medium">Natural conversation flow</span>
                       </h3>
-                      <p className="text-gray-600">Patients speak naturally, without rigid scripts or robotic prompts. The AI understands medical terminology, context, and tone, so every conversation feels genuine.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Patients speak naturally, without rigid scripts or robotic prompts. The AI understands medical terminology, context, and tone, so every conversation feels genuine.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -506,7 +506,7 @@ Natural conversation flow</span>
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-purple-600 font-medium">Intelligent routing</span>
                       </h3>
-                      <p className="text-gray-600">Each call is automatically routed to the appropriate department, doctor, or staff member based on the patient's needs.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Each call is automatically routed to the appropriate department, doctor, or staff member based on the patient's needs.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -517,7 +517,7 @@ Natural conversation flow</span>
                       <h3 className="text-lg font-semibold mb-2">
                         <span className="text-green-600 font-medium">Seamless integration</span>
                       </h3>
-                      <p className="text-gray-600">Callacy connects directly with your existing practice management software, so nothing gets missed and no data needs to be entered twice.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Callacy connects directly with your existing practice management software, so nothing gets missed and no data needs to be entered twice.</p>
                     </div>
                   </div>
                 </div>
@@ -527,20 +527,20 @@ Natural conversation flow</span>
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-blue-600 font-medium">Incoming Call</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">A patient calls your clinic number.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">A patient calls your clinic number.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -548,13 +548,13 @@ Natural conversation flow</span>
                   </div>
                   
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-purple-600 font-medium">AI Logic</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">The system listens, identifies intent, and selects the appropriate response path.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">The system listens, identifies intent, and selects the appropriate response path.</p>
                   </div>
                   
                   <div className="flex justify-center">
@@ -562,13 +562,13 @@ Natural conversation flow</span>
                   </div>
                   
                   <div className="text-center">
-                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
                     <h4 className="font-semibold text-lg mb-2">
                       <span className="text-green-600 font-medium">Outcome</span>
                     </h4>
-                    <p className="text-gray-600 text-sm">An appointment is booked, a message is recorded, or the call is transferred to the right staff member.</p>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm">An appointment is booked, a message is recorded, or the call is transferred to the right staff member.</p>
                   </div>
                 </div>
               </motion.div>
@@ -579,7 +579,7 @@ Natural conversation flow</span>
    
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -600,11 +600,11 @@ Natural conversation flow</span>
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
                   <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -612,7 +612,7 @@ Natural conversation flow</span>
         </section>
 
         {/* Built for Real Healthcare Workflows */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -631,9 +631,9 @@ Natural conversation flow</span>
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
                 >
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-4"></div>
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
                   <h3 className="font-medium">{workflow}</h3>
                 </motion.div>
               ))}
@@ -645,7 +645,7 @@ Natural conversation flow</span>
       
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -656,7 +656,7 @@ Natural conversation flow</span>
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Works With Your Existing Tools
               </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Callacy integrates seamlessly with the software your clinic already relies on.
               </p>
             </motion.div>
@@ -669,7 +669,7 @@ Natural conversation flow</span>
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
@@ -682,7 +682,7 @@ Natural conversation flow</span>
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -703,24 +703,24 @@ Natural conversation flow</span>
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-600" />
+                        <ChevronUp className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-600" />
+                        <ChevronDown className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -730,7 +730,7 @@ Natural conversation flow</span>
         </section>
 
         {/* Bottom Hero Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -739,16 +739,16 @@ Natural conversation flow</span>
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
                 Stop Missing Calls That Matter
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Every missed call is a missed patient and a missed opportunity to grow your practice. With Callacy's AI receptionist for healthcare providers across Australia, your clinic stays accessible, responsive, and professional at every hour of the day. Give your front desk team the support they need and give your patients the experience they expect.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
+                  <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>

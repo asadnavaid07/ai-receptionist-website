@@ -170,21 +170,21 @@ export default function RealEstatePage() {
       />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
 
         {/* ── HERO ── */}
-        <section className="py-24 mt-16 bg-white">
+        <section className="py-24 mt-16 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6 leading-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight">
                 AI Receptionist for{" "}
                 <span className="text-red-600">Real Estate</span>
               </h1>
-              <p className="text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
                 Buyers make decisions fast, and they rarely call twice. Callacy keeps your real estate
                 business responsive around the clock, handling buyer inquiries, rental questions, and
                 seller calls so your team stays focused on what actually moves the needle: closing deals.
@@ -203,8 +203,8 @@ export default function RealEstatePage() {
                   { label: "98% Accuracy", sub: "Dependable lead capture, every single call" },
                 ].map((stat, i) => (
                   <div key={i} className="text-center">
-                    <p className="font-bold text-black text-lg">{stat.label}</p>
-                    <p className="text-gray-500 text-sm mt-1">{stat.sub}</p>
+                    <p className="font-bold text-black dark:text-white text-lg">{stat.label}</p>
+                    <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">{stat.sub}</p>
                   </div>
                 ))}
               </div>
@@ -213,7 +213,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -221,10 +221,10 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl sm:text-5xl font-bold text-black mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-6">
                 Real Estate Calls Are Costing You More Than You Think
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
                 The phone is still the fastest path to a deal in real estate. But between showings,
                 client meetings, and paperwork, nobody has time to answer every ring. Here is where
                 most agencies quietly bleed leads:
@@ -239,13 +239,13 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white p-6 border border-gray-200 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  className="bg-white dark:bg-gray-900 p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black">{card.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{card.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -277,12 +277,12 @@ export default function RealEstatePage() {
                       Is the property on Maple Street still available?
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       It is! Would you like to schedule a viewing? I have openings tomorrow at 10 AM or 2 PM. Which works better for you?
                     </p>
                   </div>
@@ -351,12 +351,12 @@ export default function RealEstatePage() {
                       What is the rental price for the 2-bedroom on Oak Ave?
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       That unit is listed at $2,400/month. Want me to book a showing for you this week?
                     </p>
                   </div>
@@ -391,12 +391,12 @@ export default function RealEstatePage() {
                       We need to move in by the first of next month. Is that possible?
                     </p>
                   </div>
-                  <div className="bg-white rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
                     </p>
-                    <p className="text-gray-900 text-sm">
+                    <p className="text-gray-900 dark:text-white text-sm">
                       Understood. I will mark this as time-sensitive and have an agent follow up within the hour to confirm availability.
                     </p>
                   </div>
@@ -421,7 +421,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── FEATURES GRID ── */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -429,7 +429,7 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 Built Around How Real Estate Actually Works
               </h2>
             </motion.div>
@@ -442,13 +442,13 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20 flex items-center justify-center mb-4">
                     <feature.icon className="w-6 h-6 text-red-500" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -456,7 +456,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -464,7 +464,7 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 Callacy vs. a Traditional Reception Team
               </h2>
             </motion.div>
@@ -474,10 +474,10 @@ export default function RealEstatePage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-green-700">Callacy AI</h3>
@@ -502,7 +502,7 @@ export default function RealEstatePage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
@@ -530,7 +530,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── HOW IT HANDLES CALLS ── */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -538,7 +538,7 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 Conversations That Sound Like Your Best Agent
               </h2>
             </motion.div>
@@ -572,14 +572,14 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-4 p-6 border border-gray-200 rounded-2xl"
+                  className="flex items-start gap-4 p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
                 >
                   <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <Check className="w-4 h-4 text-white" />
                   </div>
                   <div>
                     <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>{item.title}</h3>
-                    <p className="text-gray-600 leading-relaxed text-sm">{item.body}</p>
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">{item.body}</p>
                   </div>
                 </motion.div>
               ))}
@@ -588,7 +588,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── HOW A CALL BECOMES A DEAL ── */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -596,7 +596,7 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 How a Call Becomes a Closed Deal
               </h2>
             </motion.div>
@@ -630,8 +630,8 @@ export default function RealEstatePage() {
                   <div className="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
                     {step.id}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-black">{step.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold mb-3 text-black dark:text-white">{step.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -639,7 +639,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── WORKFLOW ITEMS ── */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -647,10 +647,10 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 What Callacy Handles for Your Agency
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 This is not just AI customer support for real estate. It is a complete front-of-house
                 communication layer built for the pace of the property market.
               </p>
@@ -664,10 +664,10 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.06 }}
-                  className="p-4 border border-gray-200 rounded-xl hover:border-red-300 transition-colors"
+                  className="p-4 border border-gray-200 dark:border-gray-700 rounded-xl hover:border-red-300 transition-colors"
                 >
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-3" />
-                  <p className="text-sm font-medium text-gray-800">{item}</p>
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-3" />
+                  <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{item}</p>
                 </motion.div>
               ))}
             </div>
@@ -706,7 +706,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── INTEGRATIONS ── */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -714,7 +714,7 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 Integrates With the Tools You Already Use
               </h2>
             </motion.div>
@@ -727,12 +727,12 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-gray-400 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-400 transition-colors flex items-center gap-4"
                 >
-                  <div className="w-12 h-12 rounded-lg border border-gray-200 flex items-center justify-center text-2xl">
+                  <div className="w-12 h-12 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
                   </div>
-                  <span className="font-medium text-black">{integration.name}</span>
+                  <span className="font-medium text-black dark:text-white">{integration.name}</span>
                 </motion.div>
               ))}
             </div>
@@ -740,7 +740,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -748,7 +748,7 @@ export default function RealEstatePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
                 Frequently Asked Questions
               </h2>
             </motion.div>
@@ -761,24 +761,24 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
-                  className="border border-gray-200 rounded-2xl overflow-hidden bg-white"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-900"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-gray-800 transition-colors"
                   >
-                    <h3 className="text-lg font-medium pr-4 text-black">{faq.question}</h3>
+                    <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-500" />
+                        <ChevronUp className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-500" />
+                        <ChevronDown className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -807,7 +807,7 @@ export default function RealEstatePage() {
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
-                    className="bg-white text-red-600 hover:bg-gray-100 px-10 py-4 text-lg font-bold"
+                    className="bg-white dark:bg-gray-900 text-red-600 hover:bg-gray-100 dark:bg-gray-800 px-10 py-4 text-lg font-bold"
                   >
                     Start Free Trial
                   </Button>

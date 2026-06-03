@@ -194,10 +194,10 @@ export default function LawFirm() {
   return (
     <>
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white text-black">
+        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -205,12 +205,12 @@ export default function LawFirm() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                   AI Receptionist for Law Firms
                 </span>
               </h1>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Running a law firm means every call counts. A missed call is not just an inconvenience — it is a client who has moved on. Callacy gives your firm a dedicated virtual receptionist that picks up every call, qualifies every lead, and keeps your schedule full without adding to your payroll.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -226,29 +226,29 @@ export default function LawFirm() {
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Coverage</span>
                 </div>
-                <p className="text-gray-600">Always available, even outside office hours</p>
+                <p className="text-gray-600 dark:text-gray-300">Always available, even outside office hours</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Pickup Time</span>
                 </div>
-                <p className="text-gray-600">No ring goes unanswered</p>
+                <p className="text-gray-600 dark:text-gray-300">No ring goes unanswered</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                <div className="text-3xl font-bold text-black mb-2">
+                <div className="text-3xl font-bold text-black dark:text-white mb-2">
                   <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
                 </div>
-                <p className="text-gray-600">Dependable conversations on every call</p>
+                <p className="text-gray-600 dark:text-gray-300">Dependable conversations on every call</p>
               </motion.div>
             </div>
           </div>
         </section>
 
         {/* Bottleneck Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <p className="text-red-500 text-sm font-medium mb-4">THE PROBLEM</p>
@@ -265,13 +265,13 @@ export default function LawFirm() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600">{card.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -287,7 +287,7 @@ export default function LawFirm() {
         
 
         {/* Business Needs */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">What Callacy Does for Your Firm</h2>
@@ -301,13 +301,13 @@ export default function LawFirm() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 rounded-2xl"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
                     <need.icon className="w-6 h-6 text-red-500" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 text-sm">{need.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -315,7 +315,7 @@ export default function LawFirm() {
         </section>
 
         {/* AI vs Traditional */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -324,7 +324,7 @@ export default function LawFirm() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-8">
-              <motion.div className="bg-green-50 border-2 border-green-500 rounded-2xl p-8">
+              <motion.div className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8">
                 <h3 className="text-2xl font-bold text-green-700 mb-6">Callacy AI</h3>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3"><Check className="text-green-600" /> Around the clock availability</div>
@@ -335,7 +335,7 @@ export default function LawFirm() {
                 </div>
               </motion.div>
 
-              <motion.div className="bg-red-50 border-2 border-red-300 rounded-2xl p-8">
+              <motion.div className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8">
                 <h3 className="text-2xl font-bold text-red-700 mb-6">In-House Team</h3>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3"><AlertTriangle className="text-red-500" /> Office hours only</div>
@@ -350,7 +350,7 @@ export default function LawFirm() {
         </section>
 
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -362,52 +362,52 @@ export default function LawFirm() {
                     <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold">Natural conversation flow</h4>
-                      <p className="text-gray-600">clients speak freely without rigid menus or robotic prompts. Callacy understands legal context and responds the way a professional at your firm would.</p>
+                      <p className="text-gray-600 dark:text-gray-300">clients speak freely without rigid menus or robotic prompts. Callacy understands legal context and responds the way a professional at your firm would.</p>
                     </div>
                   </div>
                   <div className="flex gap-4">
                     <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold">Intelligent routing</h4>
-                      <p className="text-gray-600">Each Call is automatically routed to the right attorney or team member based on the caller's needs.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Each Call is automatically routed to the right attorney or team member based on the caller's needs.</p>
                     </div>
                   </div>
                   <div className="flex gap-4">
                     <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold">Seamless integration</h4>
-                      <p className="text-gray-600">Callacy connects with your existing practice management software, so every call outcome is captured instantly, no manual entry needed.</p>
+                      <p className="text-gray-600 dark:text-gray-300">Callacy connects with your existing practice management software, so every call outcome is captured instantly, no manual entry needed.</p>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Automated Call Flow Visual */}
-              <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+              <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
                 <h3 className="text-xl font-bold text-center mb-8 text-purple-600">Automated Call Flow</h3>
                 <div className="space-y-6 text-center">
                   <div>
-                    <div className="w-20 h-20 bg-blue-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full mx-auto mb-3 flex items-center justify-center">
                       <PhoneIncoming className="w-10 h-10 text-white" />
                     </div>
                     <p className="font-medium">Incoming Call</p>
-                    <p className="text-sm text-gray-600"> A client calls your firm.</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-300"> A client calls your firm.</p>
                   </div>
                   <ArrowDown className="w-6 h-6 text-gray-400 mx-auto" />
                   <div>
-                    <div className="w-20 h-20 bg-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full mx-auto mb-3 flex items-center justify-center">
                       <Zap className="w-10 h-10 text-white" />
                     </div>
                     <p className="font-medium">AI Logic</p>
-                    <p className="text-sm text-gray-600">Callacy listens, identifies the intent, and selects the right response path.</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Callacy listens, identifies the intent, and selects the right response path.</p>
                   </div>
                   <ArrowDown className="w-6 h-6 text-gray-400 mx-auto" />
                   <div>
-                    <div className="w-20 h-20 bg-green-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full mx-auto mb-3 flex items-center justify-center">
                       <CalendarCheck className="w-10 h-10 text-white" />
                     </div>
                     <p className="font-medium">Outcome</p>
-                    <p className="text-sm text-gray-600">A consultation is booked, a message is logged, or the Call is transferred to the right person.</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">A consultation is booked, a message is logged, or the Call is transferred to the right person.</p>
                   </div>
                 </div>
               </div>
@@ -416,17 +416,17 @@ export default function LawFirm() {
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">How Callacy Works</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {howItWorks.map((step, index) => (
                 <motion.div key={index} className="text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}>
-                  <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mx-auto mb-6">
                     {step.id}
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -434,13 +434,13 @@ export default function LawFirm() {
         </section>
 
         {/* Workflows */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">Handles the Full Range of Legal Inquiries</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {lawFirmWorkflows.map((workflow, index) => (
-                <div key={index} className="p-6 border border-gray-200 rounded-2xl hover:border-red-500 transition-colors">
-                  <div className="w-2 h-2 bg-red-500 rounded-full mb-4"></div>
+                <div key={index} className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors">
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
                   <p className="font-medium">{workflow}</p>
                 </div>
               ))}
@@ -449,14 +449,14 @@ export default function LawFirm() {
         </section>
 
         {/* Integrations */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">Connects With the Tools You Already Use</h2>
-            <p className="text-center text-gray-600 mb-12">Easy integration with the platforms your law firm already relies on.</p>
+            <p className="text-center text-gray-600 dark:text-gray-300 mb-12">Easy integration with the platforms your law firm already relies on.</p>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {integrations.map((item, index) => (
-                <div key={index} className="p-6 border border-gray-200 rounded-2xl flex items-center gap-4 hover:border-gray-400 transition-colors">
+                <div key={index} className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl flex items-center gap-4 hover:border-gray-400 transition-colors">
                   <div className="text-3xl">{item.logo}</div>
                   <span className="font-medium">{item.name}</span>
                 </div>
@@ -466,21 +466,21 @@ export default function LawFirm() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
-                <div key={index} className="border border-gray-200 rounded-2xl overflow-hidden">
+                <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden">
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50"
+                    className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 dark:bg-gray-800"
                   >
                     <h3 className="font-medium pr-6">{faq.question}</h3>
                     {expandedFaq === index ? <ChevronUp /> : <ChevronDown />}
                   </button>
                   {expandedFaq === index && (
-                    <div className="px-6 pb-6 text-gray-600">{faq.answer}</div>
+                    <div className="px-6 pb-6 text-gray-600 dark:text-gray-300">{faq.answer}</div>
                   )}
                 </div>
               ))}
@@ -489,10 +489,10 @@ export default function LawFirm() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6">Your Firm Deserves Better Than a Missed Call</h2>
-            <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto">
               Every unanswered call is a person who needed legal help and didn't get it from you. Let Callacy handle the phones so your attorneys can focus on what they do best.
             </p>
             <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">

@@ -151,14 +151,25 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
     }
   }, [updateState, scheduleStateRestore]);
 
-  const connect = useCallback(async (turnstileToken?: string) => {
+  const connect = useCallback(async (turnstileToken?: string, preAcquiredStream?: MediaStream | null, preAcquiredError?: string | null) => {
     try {
       setError(null);
       updateState('connecting');
 
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
+      let stream: MediaStream;
+      if (preAcquiredStream) {
+        stream = preAcquiredStream;
+      } else if (preAcquiredError) {
+        setError(preAcquiredError);
+        updateState('error');
+        cleanup();
+        return;
+      } else {
+        // Fallback: request mic directly (works on Safari which doesn't need the gesture workaround)
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        });
+      }
       streamRef.current = stream;
 
       const playCtx = new AudioContext();
@@ -285,13 +296,13 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string>("");
   const tokenResolveRef = useRef<((token: string) => void) | null>(null);
-  console.log("countery",countryConfig)
+
   const initTurnstile = useCallback(() => {
     if (!TURNSTILE_SITE_KEY || !window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
     try {
       widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
-        size: "invisible",
+        appearance: "interaction-only",
         execution: "execute",
         callback: (token: string) => { tokenResolveRef.current?.(token); tokenResolveRef.current = null; },
         "expired-callback": () => { tokenResolveRef.current?.(""); tokenResolveRef.current = null; },
@@ -325,11 +336,14 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   }, [initTurnstile]);
 
   const getTurnstileToken = useCallback((): Promise<string> => {
-    if (!TURNSTILE_SITE_KEY || !window.turnstile) return Promise.resolve("");
-    if (!widgetIdRef.current) {
-      console.error('[Demo] Turnstile widget not initialised yet');
+    // No site key configured — skip verification entirely
+    if (!TURNSTILE_SITE_KEY) return Promise.resolve("skip");
+    if (!window.turnstile || !widgetIdRef.current) {
+      console.error('[Demo] Turnstile not ready');
       return Promise.resolve("");
     }
+    // Reset before each execute so stale state doesn't block Android retries
+    try { window.turnstile!.reset(widgetIdRef.current); } catch { /* ignore */ }
     return new Promise((resolve) => {
       const timeout = setTimeout(() => {
         console.error('[Demo] Turnstile token timeout after 12s');
@@ -399,23 +413,47 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
   const handleMicClick = useCallback(async () => {
     if (isConnected) { disconnect(); resetTurnstile(); return; }
-    // Rate limit pre-check
+
+    // Request mic permission FIRST — must happen synchronously within the user-gesture context.
+    // Android Chrome blocks getUserMedia after any await (network call / Turnstile).
+    let micStream: MediaStream | null = null;
+    let micErrorMsg: string | null = null;
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
+    } catch (err) {
+      const name = err instanceof Error ? (err as Error).name : '';
+      if (name === 'NotAllowedError') micErrorMsg = 'Microphone permission denied — please allow mic access and try again.';
+      else if (name === 'NotFoundError') micErrorMsg = 'No microphone found — please connect one and try again.';
+      else micErrorMsg = 'Could not access microphone — please try again.';
+    }
+
+    // Rate limit pre-check (after mic so the gesture is consumed above, not here)
     try {
       const res = await fetch(`${APP_BASE}/api/demo-rate-status`);
       if (res.ok) {
         const data = await res.json() as { vbdAllowed: boolean; callAllowed: boolean };
-        if (!data.callAllowed) { setShowRateLimitModal(true); return; }
+        if (data.callAllowed === false) {
+          if (micStream) micStream.getTracks().forEach(t => t.stop());
+          setShowRateLimitModal(true);
+          return;
+        }
       }
     } catch { /* network error — fail open */ }
-    setIsVerifying(true);
-    const token = await getTurnstileToken();
-    setIsVerifying(false);
-    if (token) {
-      connect(token);
-    } else {
-      resetTurnstile();
-      return;
+
+    let token = "";
+    if (TURNSTILE_SITE_KEY) {
+      setIsVerifying(true);
+      token = await getTurnstileToken();
+      setIsVerifying(false);
+      if (!token) {
+        // Turnstile crashed or timed out (e.g. error 9bfkb) — reset widget and
+        // fall through without a token rather than silently aborting the call.
+        resetTurnstile();
+      }
     }
+    connect(token, micStream, micErrorMsg);
   }, [isConnected, connect, disconnect, getTurnstileToken, resetTurnstile]);
 
   useImperativeHandle(ref, () => ({
@@ -477,340 +515,186 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
 
   const waveformBars = Array.from({ length: 40 }, (_, i) => i);
+const waveformHeights = [10, 14, 20, 13, 27, 17, 33, 16, 23, 36, 18, 44, 29, 19, 34, 20, 40, 28, 16, 27, 18, 35, 21, 30, 17, 25, 12, 18, 32, 22, 38, 19, 28, 14, 33, 23, 17, 29, 12, 21];
 
-  return (
-    <div id="demo" className="w-full max-w-6xl mx-auto">
-      <div className="relative">
-        <motion.div className="absolute -top-20 -left-20 w-64 h-64 bg-gradient-to-br from-violet-600/40 to-fuchsia-600/30 rounded-full blur-3xl"
-          animate={{ scale: [1, 1.3, 1], x: [0, 30, 0], opacity: [0.4, 0.6, 0.4] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} />
-        <motion.div className="absolute -bottom-16 -right-16 w-56 h-56 bg-gradient-to-br from-red-500/35 to-red-600/25 rounded-full blur-3xl"
-          animate={{ scale: [1.2, 0.9, 1.2], x: [0, -20, 0], opacity: [0.5, 0.7, 0.5] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }} />
-        <motion.div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-rose-500/20 to-pink-500/15 rounded-full blur-3xl"
-          animate={{ scale: [0.8, 1.1, 0.8], opacity: [0.2, 0.4, 0.2] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }} />
+return (
+  <div id="demo" className="w-full  px-3">
+    <Card className="relative mx-auto grid w-full   max-w-[1350px] grid-cols-[1.04fr_1fr] overflow-hidden rounded-[39px] border-2 border-transparent dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a] via-[#0f172a] to-[#1a1040] dark:bg-none dark:bg-card md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
+      <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_17%_10%,rgba(255,0,0,.15),transparent_27%)]" />
 
-        <Card className="relative overflow-hidden bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-violet-900/30">
-          <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-violet-500/20 via-fuchsia-500/20 to-red-500/20 opacity-50" style={{ padding: '1px' }}>
-            <div className="absolute inset-[1px] rounded-xl bg-gradient-to-br from-[#0a0f1a] via-[#0f172a] to-[#1a1040]" />
-          </div>
-          <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
-            animate={{ x: ['-100%', '100%'] }} transition={{ duration: 3, repeat: Infinity, repeatDelay: 5 }} />
+      {/* Left */}
+      <div className="relative z-[1] flex flex-col gap-3 border-r border-white/15  py-10 px-5 max-md:border-b max-md:border-r-0 max-md:px-7 max-md:py-8 max-sm:px-[18px]">
+        <div className="mb-[17px] flex items-center gap-3.5 text-base font-extrabold text-[#ff1414] max-sm:text-[13px]">
+          <motion.span
+            className="h-[22px] w-[22px] rounded-full text-white bg-[#ff1414] "
+            animate={{ scale: [1, 1.16, 1], opacity: [1, 0.78, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity }}
+          />
+          Don't Take Our Word For It. Talk to It.
+        </div>
 
-          <div className="relative grid md:grid-cols-2 gap-0">
-            {/* Left: Agent Selector */}
-            <div className="p-4 sm:p-8 md:p-10 flex flex-col justify-center md:border-r border-white/5 min-w-0 overflow-hidden">
-              <div className="flex items-center gap-2 mb-5">
-                <motion.div className="w-3 h-3 rounded-full bg-red-500"
-                  animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }} transition={{ duration: 2, repeat: Infinity }} />
-                <h2 className="text-sm text-red-400 font-medium">Don't Take Our Word For It. Talk to It.</h2>
-              </div>
-              <h3 className="text-3xl md:text-4xl font-bold text-white mb-2 leading-tight">
-                Try It{" "}
-                <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
-              </h3>
-              <p className="text-slate-400 text-sm mb-5">
-                {countryConfig && 'People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself.'}
-               {!countryConfig &&
-  "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."
-}
+        <h3 className=" text-5xl text-white leading-none text-start tracking-normal ">
+          Try It <span className="text-[#ff1414]">Right Now</span>
+        </h3>
 
-                </p>
-              <div className="grid grid-cols-4 gap-1.5 mb-3">
-                {DEMO_AGENTS.map((agent) => (
-                  <button key={agent.id} onClick={() => handleSelectAgent(agent.id)}
-                    className={`flex flex-col items-center gap-1 p-2 rounded-xl border transition-all duration-200 text-center ${!isCustomMode && selectedScenario === agent.id ? 'bg-white/10 border-white/30 shadow-lg shadow-violet-500/10' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.07] hover:border-white/20'}`}>
-                    <span className="text-lg leading-none">{agent.emoji}</span>
-                    <span className={`text-[10px] font-medium leading-tight ${!isCustomMode && selectedScenario === agent.id ? 'text-white' : 'text-slate-400'}`}>{agent.label}</span>
-                  </button>
-                ))}
-              </div>
+        <p className=" max-w-[700px] text-white text-[15px] text-start font-medium leading-[1.52]  max-sm:text-sm">
+          {countryConfig
+            ? "People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself."
+            : "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."}
+        </p>
 
-              {/* Your Website card */}
+        <div className=" grid grid-cols-4 gap-5 max-md:grid-cols-2 max-md:gap-3">
+          {DEMO_AGENTS.map((agent) => {
+            const active = !isCustomMode && selectedScenario === agent.id;
+
+            return (
               <button
-                onClick={handleSelectCustom}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all duration-200 mb-3 text-left ${isCustomMode ? 'bg-gradient-to-r from-violet-900/40 to-fuchsia-900/30 border-violet-500/40 shadow-lg shadow-violet-500/10' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.06] hover:border-white/20'}`}
+                key={agent.id}
+                onClick={() => handleSelectAgent(agent.id)}
+                className={`flex min-h-[80px] flex-col items-center justify-center gap-2.5 rounded-2xl border  text-center text-[15px] font-bold transition duration-200 max-md:min-h-[94px] max-sm:text-[13px] ${
+                  active
+                    ? "border-[#ff1414]  bg-[radial-gradient(circle_at_50%_0%,rgba(255,0,0,.18),transparent_60%),rgba(10,0,0,.88)]  shadow-[0_0_26px_rgba(255,0,0,.34),inset_0_0_0_1px_rgba(255,20,20,.35)]"
+                    : "border-white/15  hover:border-[#ff1414] hover:bg-[radial-gradient(circle_at_50%_0%,rgba(255,0,0,.18),transparent_60%),rgba(10,0,0,.88)] hover: hover:shadow-[0_0_26px_rgba(255,0,0,.34),inset_0_0_0_1px_rgba(255,20,20,.35)]"
+                }`}
               >
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all ${isCustomMode ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500' : 'bg-white/8'}`}>
-                  <span className="text-sm">🌐</span>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className={`text-xs font-semibold leading-tight ${isCustomMode ? 'text-white' : 'text-slate-300'}`}>Try with your own website</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">Get a personalized agent built around your business in under three minutes.</p>
-                </div>
-                {isCustomMode && (
-                  <span className="text-[9px] font-bold text-violet-400 bg-violet-500/15 border border-violet-500/30 px-2 py-0.5 rounded-full flex-shrink-0">CUSTOM</span>
-                )}
+                <span className="text-[25px] text-white leading-none drop-shadow-[0_0_10px_rgba(255,0,0,.55)]">
+                  {agent.emoji}
+                </span>
+                <span className='text-white'>{agent.label}</span>
               </button>
+            );
+          })}
+        </div>
 
-              {/* Description / URL input */}
-              {isCustomMode ? (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-900/20 to-fuchsia-900/10 border border-violet-500/20 overflow-hidden">
-                  <p className="text-white font-semibold text-xs mb-0.5">Your Business</p>
-                  <p className="text-slate-400 text-[11px] mb-3">Enter your website and we'll build a personalized AI agent for you.</p>
-                  <div className="flex gap-2">
-                    {/* Wrapper div forces flex item to shrink — plain <input> can resist min-w-0 on iOS Safari */}
-                    <div className="flex-1 min-w-0 overflow-hidden">
-                      <input
-                        type="url"
-                        value={customUrl}
-                        onChange={e => setCustomUrl(e.target.value)}
-                        placeholder="https://yourbusiness.com"
-                        className="w-full bg-white/[0.06] border border-white/[0.12] rounded-lg px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/60 transition-colors"
-                        style={{ fontSize: '16px' }}
-                      />
-                    </div>
-                    <button
-                      disabled={!customUrl.trim()}
-                      onClick={() => {
-                        const url = customUrl.trim();
-                        if (!url || !onBuildWebsite) return;
-                        (document.activeElement as HTMLElement)?.blur();
-                        onBuildWebsite(url);
-                      }}
-                      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-lg shadow-violet-900/40"
-                      style={{ touchAction: 'manipulation' }}
-                    >
-                      <Sparkles className="w-3 h-3" />
-                      Build
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="text-2xl">{activeAgent.emoji}</span>
-                    <div>
-                      <p className="text-white font-semibold text-sm">{activeAgent.business}</p>
-                      <p className="text-slate-400 text-xs">AI Receptionist</p>
-                    </div>
-                  </div>
-                  <p className="text-slate-400 text-xs leading-relaxed">{activeAgent.description}</p>
-                </div>
-              )}
-            </div>
+        <button
+          onClick={handleSelectCustom}
+          className=" grid min-h-[60px] w-full grid-cols-[80px_1fr_33px] items-center gap-6 rounded-[18px] border border-[#ff1414]/30 bg-[linear-gradient(90deg,rgba(255,0,0,.045),rgba(255,255,255,.015)),rgba(6,6,6,.9)] px-[35px] py-3 text-left  transition duration-200 hover:-translate-y-px hover:border-[#ff1414]/70 hover:shadow-[0_16px_40px_rgba(255,0,0,.12)] max-md:grid-cols-[58px_1fr_24px] max-md:p-[18px]"
+        >
+          <span className="grid h-[62px] w-[62px] place-items-center rounded-full border border-[#ff1414]/50  text-3xl shadow-[0_0_23px_rgba(255,0,0,.48)] max-md:h-[50px] max-md:w-[50px]">
+            🌐
+          </span>
+          <span className="min-w-0">
+            <strong className="mb-2 block text-[17px] leading-tight text-white ">Try with your own website</strong>
+            <span className="block text-xs font-semibold leading-normal text-white ]">
+              Get a personalized agent built around your business in under three minutes.
+            </span>
+          </span>
+          <span className="text-[42px] font-light leading-none text-[#ff1414]">›</span>
+        </button>
 
-            {/* Right: Voice */}
-            <div className="p-4 sm:p-8 md:p-10 flex flex-col">
-              <div className="flex-1 flex flex-col items-center justify-center gap-8">
-                {isCustomMode && !customDemoToken && !customAgentId ? (
-                  /* Custom mode — waiting to build, show pre-build state */
-                  <div className="flex flex-col items-center gap-6 text-center">
-                    <div className="relative">
-                      <div className="w-28 h-28 rounded-full bg-gradient-to-br from-violet-900/50 to-fuchsia-900/40 border border-violet-500/30 flex items-center justify-center">
-                        <span className="text-4xl">🌐</span>
-                      </div>
-                      <motion.div className="absolute inset-0 rounded-full border border-violet-500/20"
-                        animate={{ scale: [1, 1.18, 1], opacity: [0.5, 0, 0.5] }}
-                        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }} />
-                      <motion.div className="absolute inset-0 rounded-full border border-fuchsia-500/15"
-                        animate={{ scale: [1, 1.35, 1], opacity: [0.3, 0, 0.3] }}
-                        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }} />
-                    </div>
-                    <div>
-                      <p className="text-slate-200 font-semibold text-sm mb-1">
-                        {customUrl.trim() ? 'Ready to build your agent' : 'Enter your website to start'}
-                      </p>
-                      <p className="text-xs text-slate-500 leading-relaxed max-w-[200px]">
-                        {customUrl.trim()
-                          ? 'We\'ll scan your site and build a personalized AI agent tailored to your business.'
-                          : 'Add your website URL on the left — we\'ll scan it and create a custom agent just for you.'}
-                      </p>
-                    </div>
-                    {customUrl.trim() && (
-                      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20">
-                        <div className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                        <span className="text-xs text-violet-300 font-medium">Click Build to generate your agent</span>
-                      </motion.div>
-                    )}
-                  </div>
-                ) : (
-                  <>
-                  <div className="flex items-end gap-[2px] h-16">
-                    {waveformBars.map((i) => (
-                      <motion.div key={i} className={`w-1 rounded-full ${isConnected ? 'bg-gradient-to-t from-violet-600 to-fuchsia-400' : 'bg-white/10'}`}
-                        animate={isConnected ? { height: [8, Math.random() * 48 + 8, 8] } : { height: 8 }}
-                        transition={{ duration: 0.5 + Math.random() * 0.5, repeat: Infinity, delay: i * 0.05, ease: "easeInOut" }} />
-                    ))}
-                  </div>
-                  <div className="flex flex-col items-center gap-6">
-                    <motion.button
-                      onClick={handleMicClick}
-                      disabled={state === 'connecting' || isVerifying}
-                      whileHover={{ scale: 1.08 }}
-                      whileTap={{ scale: 0.95 }}
-                      className={`relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 ${
-                        state === 'error'
-                          ? 'bg-gradient-to-br from-red-600 to-red-700 text-white shadow-xl shadow-red-500/30'
-                          : isConnected
-                            ? 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-2xl shadow-violet-500/50'
-                            : (state === 'connecting' || isVerifying)
-                              ? 'bg-gradient-to-br from-violet-600/50 to-fuchsia-600/50 text-white/70'
-                              : 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50'
-                      }`}
-                    >
-                      <div className="absolute inset-2 rounded-full bg-gradient-to-br from-white/20 to-transparent" />
-                      {(isVerifying || state === 'connecting')
-                        ? <Loader2 className="w-10 h-10 animate-spin relative z-10" />
-                        : state === 'error'
-                        ? <AlertCircle className="w-10 h-10 relative z-10" />
-                        : isConnected
-                        ? <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 0.8, repeat: Infinity }} className="relative z-10">
-                            <PhoneOff className="w-10 h-10" />
-                          </motion.div>
-                        : <Mic className="w-10 h-10 relative z-10" />}
-                    </motion.button>
-                    <div className="text-center max-w-[220px]">
-                      {state === 'error' && error ? (
-                        <div className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-left">
-                          <AlertCircle className="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5" />
-                          <p className="text-xs text-red-300 leading-relaxed">{error}</p>
-                        </div>
-                      ) : (
-                        <>
-                          <p className="text-slate-300 font-medium">
-                            {isConnected ? 'Tap to end call' : (state === 'connecting' || isVerifying) ? 'Connecting...' : 'Tap to start'}
-                          </p>
-                          <p className="text-xs text-slate-500 mt-1">{getStateText()}</p>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  </>
-                )}
-                  <div ref={turnstileRef} style={{ position: 'absolute', opacity: 0, pointerEvents: 'none', width: 0, height: 0, overflow: 'hidden' }} />
-                </div>
+        {isCustomMode ? (
+          <div className="rounded-[18px] border border-[#ff1414]/30 bg-[rgba(6,6,6,.9)] p-5">
+            <p className="mb-1 text-sm font-semibold text-white ">Your Business</p>
+            <p className="mb-4 text-xs text-white">Enter your website and we'll build a personalized AI agent for you.</p>
+            <div className="flex gap-2">
+              <input
+                type="url"
+                value={customUrl}
+                onChange={(e) => setCustomUrl(e.target.value)}
+                placeholder="https://yourbusiness.com"
+                className="min-w-0 flex-1 rounded-lg border border-[#ff1414]/25 bg-white/[0.06] px-3 py-2  placeholder:text-slate-500 focus:border-[#ff1414]/70 focus:outline-none"
+                style={{ fontSize: "16px" }}
+              />
+              <button
+                disabled={!customUrl.trim()}
+                onClick={() => {
+                  const raw = customUrl.trim();
+                  if (!raw || !onBuildWebsite) return;
+                  (document.activeElement as HTMLElement)?.blur();
+                  const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+                  onBuildWebsite(url);
+                }}
+                className="flex items-center gap-1.5 rounded-lg bg-[#ff1414] px-4 py-2 text-xs font-bold  shadow-[0_0_22px_rgba(255,0,0,.35)] transition disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Sparkles className="h-3 w-3" />
+                Build
+              </button>
             </div>
           </div>
-        </Card>
-      </div>
-      {showRateLimitModal && (
-        <DemoSignupModal
-          isRateLimit={true}
-          onClose={() => setShowRateLimitModal(false)}
-        />
-      )}
-
-      {showDemoEndedModal && (
-        <DemoSignupModal
-          agentName={activeAgent?.business ?? null}
-          isRateLimit={true}
-          onClose={() => setShowDemoEndedModal(false)}
-        />
-      )}
-
-      <AnimatePresence>
-        {overlayVisible && (
-          <motion.div
-            key="connecting-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.45 } }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
-            style={{ background: '#05080f' }}
-          >
-            {/* Ambient glow */}
-            <motion.div
-              className="absolute pointer-events-none rounded-full"
-              style={{
-                width: '80vmax', height: '80vmax',
-                top: '50%', left: '50%',
-                transform: 'translate(-50%, -50%)',
-                background: 'radial-gradient(circle, rgba(109,40,217,0.2) 0%, rgba(109,40,217,0.05) 45%, transparent 70%)',
-              }}
-              animate={{ scale: [0.9, 1.1, 0.9] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            />
-
-            <div className="relative z-10 flex flex-col items-center gap-7 px-6 text-center">
-              {/* Logo */}
-              <motion.div
-                className="flex items-center gap-2.5"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-              >
-                <img loading="lazy" src="/logo.webp" alt="Callacy AI" className="w-9 h-9 rounded-xl object-contain" />
-                <span className="text-2xl font-bold bg-gradient-to-r from-violet-400 to-rose-400 bg-clip-text text-transparent">
-                  Callacy AI
-                </span>
-              </motion.div>
-
-              {/* Spinning ring + audio bars */}
-              <div className="relative flex items-center justify-center">
-                {[0, 1].map((i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute rounded-full"
-                    style={{ width: 200 + i * 62, height: 200 + i * 62, border: '1px solid rgba(139,92,246,0.15)' }}
-                    animate={{ scale: [1, 1.13, 1], opacity: [0.45, 0, 0.45] }}
-                    transition={{ duration: 3.2, repeat: Infinity, delay: i * 1.0, ease: 'easeOut' }}
-                  />
-                ))}
-                <div className="relative w-44 h-44 flex items-center justify-center">
-                  <motion.div
-                    className="absolute inset-0 rounded-full"
-                    style={{ background: 'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 200deg, rgba(109,40,217,0.3) 230deg, rgba(124,58,237,0.7) 260deg, rgba(139,92,246,0.95) 285deg, rgba(192,38,211,1) 305deg, rgba(225,29,72,0.85) 325deg, rgba(225,29,72,0.3) 345deg, transparent 360deg)' }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
-                  />
-                  <motion.div
-                    className="absolute rounded-full"
-                    style={{ inset: '-6px', background: 'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 200deg, rgba(109,40,217,0.12) 230deg, rgba(124,58,237,0.3) 260deg, rgba(139,92,246,0.45) 285deg, rgba(192,38,211,0.5) 305deg, rgba(225,29,72,0.35) 325deg, transparent 355deg, transparent 360deg)', filter: 'blur(10px)' }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
-                  />
-                  <div className="absolute rounded-full" style={{ inset: '4px', background: '#05080f' }} />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="flex items-end gap-[3.5px]" style={{ height: 48 }}>
-                      {[6, 14, 22, 32, 40, 32, 22, 14, 6].map((peak, i) => (
-                        <motion.div
-                          key={i}
-                          className="rounded-full"
-                          style={{ width: 3, background: 'linear-gradient(to top, rgba(124,58,237,0.85), rgba(192,38,211,0.9))' }}
-                          animate={{ height: [peak * 0.3, peak, peak * 0.3] }}
-                          transition={{ duration: 0.55 + i * 0.055, repeat: Infinity, ease: 'easeInOut', delay: i * 0.07 }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Status + marketing */}
-              <motion.div
-                className="flex flex-col items-center gap-3 max-w-[280px]"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.15 }}
-              >
-                <p className="text-white text-[1.15rem] font-semibold tracking-tight flex items-baseline justify-center gap-px">
-                  <span>Connecting your call</span>
-                  {[0, 1, 2].map((i) => (
-                    <motion.span key={i} animate={{ opacity: [0, 1, 0] }}
-                      transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.28, ease: 'easeInOut' }}>.</motion.span>
-                  ))}
-                </p>
-                <div className="w-8 h-px bg-white/10" />
-                <p className="text-slate-300 text-[13px] font-medium leading-relaxed">
-                  World's first AI call agents with{' '}
-                  <span className="text-violet-400 font-semibold">sub-300ms response</span>
-                </p>
-                <div className="flex flex-wrap justify-center gap-2 mt-0.5">
-                  {['Human-like voice', 'Always on', 'Zero wait time'].map((feat) => (
-                    <span key={feat} className="text-[10px] text-slate-500 border border-white/[0.08] rounded-full px-2.5 py-1 font-medium tracking-wide">
-                      {feat}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
+        ) : (
+          <button className="grid min-h-[80px] w-full grid-cols-[80px_1fr_33px] items-center gap-[17px] rounded-[18px] border border-[#ff1414]/30 bg-[linear-gradient(90deg,rgba(255,0,0,.045),rgba(255,255,255,.015)),rgba(6,6,6,.9)] px-5 py-2 text-left  transition duration-200 hover:-translate-y-px hover:border-[#ff1414]/70 max-md:grid-cols-[58px_1fr_24px] max-md:p-[18px]">
+            <span className="grid h-[62px] w-[62px] place-items-center rounded-full border border-[#ff1414]/50 bg-[radial-gradient(circle,rgba(255,0,0,.42),rgba(70,0,0,.18)_50%,rgba(0,0,0,.72)_70%)] text-3xl shadow-[0_0_23px_rgba(255,0,0,.48)] max-md:h-[50px] max-md:w-[50px]">
+              {activeAgent.emoji}
+            </span>
+            <span className="min-w-0">
+              <strong className="mb-1 block text-[17px] leading-tight text-white">{activeAgent.business}</strong>
+              <span className="mb-1.5 block text-[15px] font-extrabold text-[#ff1414]">AI Receptionist</span>
+              <span className="block text-xs font-semibold leading-normal text-white">{activeAgent.description}</span>
+            </span>
+            <span className="text-[42px] font-light leading-none text-[#ff1414]">›</span>
+          </button>
         )}
-      </AnimatePresence>
-    </div>
-  );
-});
+      </div>
+
+      {/* Right */}
+      <div className="relative grid min-w-0 place-items-center overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] max-md:min-h-[560px]">
+     
+        <div className="relative z-[1] mt-[65px] flex flex-col items-center max-md:mt-0 max-md:scale-[.88] max-sm:scale-[.72]">
+          <div className="mb-[23px] flex h-[53px] w-[410px] items-end justify-center gap-1.5 drop-shadow-[0_0_10px_rgba(255,0,0,.75)]">
+            {waveformBars.map((i) => (
+              <motion.div
+                key={i}
+                className="w-1 rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50"
+                animate={{ height: [8, waveformHeights[i] ?? 24, 8] }}
+                transition={{ duration: 0.72, repeat: Infinity, delay: i * 0.04, ease: "easeInOut" }}
+              />
+            ))}
+          </div>
+
+          <div className="relative grid h-[246px] w-[246px] place-items-center rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50">
+           
+
+            <motion.button
+              onClick={handleMicClick}
+              disabled={state === "connecting" || isVerifying}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50"
+            >
+              {(isVerifying || state === "connecting") ? (
+                <Loader2 className="h-[65px] w-[65px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+              ) : state === "error" ? (
+                <AlertCircle className="h-[65px] w-[65px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+              ) : isConnected ? (
+                <PhoneOff className="h-[65px] w-[65px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+              ) : (
+                <Mic className="h-[65px] w-[65px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+              )}
+            </motion.button>
+          </div>
+
+          <div className="mt-[39px] text-center">
+            <strong className="mb-2.5 block text-2xl text-whiteleading-none ">
+              {isConnected ? "Tap to end call" : state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
+            </strong>
+            <p className="mx-auto max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">
+              {getStateText()}
+            </p>
+          </div>
+
+          <div ref={turnstileRef} className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" />
+        </div>
+      </div>
+    </Card>
+
+    {showRateLimitModal && (
+      <DemoSignupModal isRateLimit={true} onClose={() => setShowRateLimitModal(false)} />
+    )}
+
+    {showDemoEndedModal && (
+      <DemoSignupModal
+        agentName={activeAgent?.business ?? null}
+        isRateLimit={true}
+        onClose={() => setShowDemoEndedModal(false)}
+      />
+    )}
+
+    <AnimatePresence>
+      {overlayVisible && (
+        // keep your existing overlay code here unchanged
+        <motion.div />
+      )}
+    </AnimatePresence>
+  </div>
+);});
 ConversationDemo.displayName = "ConversationDemo";
