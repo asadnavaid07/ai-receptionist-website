@@ -1,50 +1,249 @@
-import { useEffect, useState, useCallback } from "react";
-import { Link } from "wouter";
+import { useState, useEffect, useRef } from "react";
 import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 
-const TOC_ITEMS = [
-  { id: "comparison-table", label: "Quick Comparison Table" },
-  { id: "why-need",         label: "Why Small Businesses Need an AI Receptionist" },
-  { id: "how-tested",       label: "How We Tested These AI Receptionists" },
-  { id: "best-8",           label: "The 8 Best AI Receptionists Compared" },
-  { id: "faqs",             label: "FAQs" },
-  { id: "bottom-line",      label: "The Bottom Line" },
+const DEMO_SCRIPT = [
+  { start: 0,   end: 6,   speaker: 'ai'     as const, text: "Thank you for calling Green Valley Dental Clinic. This is Sarah, your AI receptionist. How can I help you today?" },
+  { start: 6,   end: 13,  speaker: 'caller' as const, text: "Hi, I'd like to schedule a dental cleaning appointment sometime next week." },
+  { start: 13,  end: 23,  speaker: 'ai'     as const, text: "Absolutely. I'd be happy to help with that. May I have your name and the best phone number to reach you if we need to follow up?" },
+  { start: 23,  end: 30,  speaker: 'caller' as const, text: "Sure. My name is Michael Johnson, and my number is 555-123-4567." },
+  { start: 30,  end: 42,  speaker: 'ai'     as const, text: "Thank you, Michael. I can see availability next Tuesday at 10:00 AM or Wednesday at 2:30 PM. Which time works better for you?" },
+  { start: 42,  end: 47,  speaker: 'caller' as const, text: "Tuesday at 10 AM sounds good." },
+  { start: 47,  end: 58,  speaker: 'ai'     as const, text: "Perfect. I've reserved Tuesday at 10:00 AM for your dental cleaning. Would you also like a text message confirmation and reminder before your appointment?" },
+  { start: 58,  end: 62,  speaker: 'caller' as const, text: "Yes, that would be great." },
+  { start: 62,  end: 75,  speaker: 'ai'     as const, text: "Done. You'll receive a confirmation shortly. Before I finalize everything, is this your first visit with our clinic or are you an existing patient?" },
+  { start: 75,  end: 80,  speaker: 'caller' as const, text: "This will be my first visit." },
+  { start: 80,  end: 94,  speaker: 'ai'     as const, text: "Wonderful. I'll send a quick patient information form to your phone so you can complete it before your appointment. It only takes a few minutes." },
+  { start: 94,  end: 102, speaker: 'caller' as const, text: "Sounds easy enough. Thank you." },
+  { start: 102, end: 113, speaker: 'ai'     as const, text: "You're very welcome. Is there anything else I can help you with today, such as checking insurance information or booking another family member?" },
+  { start: 113, end: 118, speaker: 'caller' as const, text: "No, that's everything." },
+  { start: 118, end: 128, speaker: 'ai'     as const, text: "Great. Your appointment is confirmed for Tuesday at 10:00 AM. Thank you for calling Green Valley Dental Clinic. Have a wonderful day!" },
+];
+const DEMO_DURATION = 128;
+
+const DEMO_SCRIPT_2 = [
+  { start: 0,   end: 5,   speaker: 'ai'     as const, text: "Thank you for calling Callacy. I'm your AI receptionist. How can I help you today?" },
+  { start: 5,   end: 11,  speaker: 'caller' as const, text: "Hi, I heard about your AI receptionist service and wanted to learn more." },
+  { start: 11,  end: 22,  speaker: 'ai'     as const, text: "Absolutely. Callacy helps businesses answer every call, qualify leads, book appointments, and provide customer support 24/7 without hiring additional staff." },
+  { start: 22,  end: 29,  speaker: 'caller' as const, text: "So it's like having a virtual receptionist?" },
+  { start: 29,  end: 40,  speaker: 'ai'     as const, text: "Exactly, but smarter. I can have natural conversations, answer questions, collect customer details, schedule appointments, and transfer calls when needed." },
+  { start: 40,  end: 46,  speaker: 'caller' as const, text: "Does it work after business hours too?" },
+  { start: 46,  end: 57,  speaker: 'ai'     as const, text: "Yes. Callacy answers calls 24 hours a day, 7 days a week, so your business never misses a potential customer." },
+  { start: 57,  end: 64,  speaker: 'caller' as const, text: "What types of businesses use it?" },
+  { start: 64,  end: 76,  speaker: 'ai'     as const, text: "Home service companies, real estate agencies, healthcare providers, law firms, automotive businesses, and many other service-based businesses use Callacy every day." },
+  { start: 76,  end: 83,  speaker: 'caller' as const, text: "How long does it take to get started?" },
+  { start: 83,  end: 95,  speaker: 'ai'     as const, text: "Most businesses can be up and running within minutes. Simply connect your phone number, customize how calls are handled, and you're ready to go." },
+  { start: 95,  end: 102, speaker: 'caller' as const, text: "Can it book appointments automatically?" },
+  { start: 102, end: 112, speaker: 'ai'     as const, text: "Absolutely. I can schedule appointments, send confirmations, qualify leads, and capture customer information automatically." },
+  { start: 112, end: 118, speaker: 'caller' as const, text: "Sounds impressive." },
+  { start: 118, end: 128, speaker: 'ai'     as const, text: "Thank you. If you'd like to experience it yourself, start your free trial today and see how Callacy can help your business answer every call and capture every opportunity." },
 ];
 
-function EditorialTOC() {
+type DemoLine = { start: number; end: number; speaker: 'ai' | 'caller'; text: string };
+
+function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: string; script: DemoLine[] }) {
+  const duration = script[script.length - 1].end;
+
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [elapsed, setElapsed] = useState(0);
+
+  const pausedAtRef = useRef(-1);
+  const pausedElapsedRef = useRef(0);
+  const wallStartRef = useRef(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const isMountedRef = useRef(true);
+  const shouldContinueRef = useRef(false);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      shouldContinueRef.current = false;
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (typeof window !== 'undefined') window.speechSynthesis?.cancel();
+    };
+  }, []);
+
+  const startTimer = (fromElapsed: number) => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    wallStartRef.current = Date.now() - fromElapsed * 1000;
+    timerRef.current = setInterval(() => {
+      const t = Math.min((Date.now() - wallStartRef.current) / 1000, duration);
+      setElapsed(t);
+      if (t >= duration && timerRef.current) clearInterval(timerRef.current);
+    }, 80);
+  };
+
+  const stopTimer = () => {
+    if (timerRef.current) { clearInterval(timerRef.current); timerRef.current = null; }
+  };
+
+  const pickVoice = (speaker: 'ai' | 'caller'): SpeechSynthesisVoice | null => {
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return null;
+    const enVoices = voices.filter(v => v.lang.startsWith('en'));
+    if (speaker === 'ai') {
+      return (
+        enVoices.find(v => /samantha|karen|victoria|zira|google us english/i.test(v.name)) ||
+        enVoices.find(v => /female/i.test(v.name)) ||
+        enVoices[0] || null
+      );
+    }
+    return (
+      enVoices.find(v => /daniel|david|alex|george|mark|guy/i.test(v.name)) ||
+      enVoices.find(v => /male/i.test(v.name)) ||
+      enVoices[1] || enVoices[0] || null
+    );
+  };
+
+  const speakFrom = (startIndex: number, fromElapsed: number) => {
+    shouldContinueRef.current = true;
+    window.speechSynthesis.cancel();
+    startTimer(fromElapsed);
+    let idx = startIndex;
+
+    const speakNext = () => {
+      if (!isMountedRef.current || !shouldContinueRef.current) return;
+      if (idx >= script.length) {
+        setIsPlaying(false);
+        setActiveIndex(script.length - 1);
+        stopTimer();
+        return;
+      }
+      const line = script[idx];
+      setActiveIndex(idx);
+
+      const utt = new SpeechSynthesisUtterance(line.text);
+      utt.rate = line.speaker === 'ai' ? 1.0 : 0.95;
+      utt.pitch = line.speaker === 'ai' ? 1.1 : 0.85;
+      const voice = pickVoice(line.speaker);
+      if (voice) utt.voice = voice;
+
+      utt.onend = () => {
+        if (shouldContinueRef.current) { idx++; speakNext(); }
+      };
+      utt.onerror = (e) => {
+        if (shouldContinueRef.current && e.error !== 'canceled') { idx++; speakNext(); }
+      };
+      window.speechSynthesis.speak(utt);
+    };
+
+    speakNext();
+  };
+
+  const toggle = () => {
+    if (isPlaying) {
+      shouldContinueRef.current = false;
+      window.speechSynthesis.cancel();
+      stopTimer();
+      pausedAtRef.current = activeIndex;
+      pausedElapsedRef.current = elapsed;
+      setIsPlaying(false);
+    } else {
+      const fromIdx = pausedAtRef.current >= 0 ? pausedAtRef.current : 0;
+      const fromTime = pausedAtRef.current >= 0 ? pausedElapsedRef.current : 0;
+      pausedAtRef.current = -1;
+      setIsPlaying(true);
+      speakFrom(fromIdx, fromTime);
+    }
+  };
+
+  const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const progress = Math.min((elapsed / duration) * 100, 100);
+
+  const prevLine = activeIndex > 0 ? script[activeIndex - 1] : null;
+  const currLine = activeIndex >= 0 ? script[activeIndex] : null;
+
+  return (
+    <div className="smb-voice-demo">
+      <div className="smb-demo-icon" onClick={toggle} style={{cursor: 'pointer'}}>
+        {isPlaying ? (
+          <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        ) : (
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        )}
+      </div>
+      <div className="smb-demo-content">
+        <div className="smb-demo-label">Voice Demo</div>
+        <div className="smb-demo-title">{title}</div>
+        <div className="smb-demo-sub">{subtitle}</div>
+        <div className="smb-demo-progress">
+          <div className="smb-progress-bar">
+            <div className="smb-progress-fill" style={{width: `${progress}%`, transition: 'width 0.4s ease'}}></div>
+          </div>
+          <div className="smb-progress-time">{formatTime(elapsed)} / 2:08</div>
+        </div>
+        <div className="smb-demo-transcript">
+          {activeIndex < 0 && (
+            <div className="smb-demo-transcript-idle">Press play to hear the demo</div>
+          )}
+          {/* {prevLine && (
+            <div className="smb-demo-transcript-line smb-demo-line-past">
+              <div className={prevLine.speaker === 'ai' ? 'smb-demo-speaker-ai' : 'smb-demo-speaker-caller'}>
+                {prevLine.speaker === 'ai' ? '🤖 AI Receptionist' : '📞 Caller'}
+              </div>
+              <span>"{prevLine.text}"</span>
+            </div>
+          )}
+          {currLine && (
+            <div className="smb-demo-transcript-line smb-demo-line-active">
+              <div className={currLine.speaker === 'ai' ? 'smb-demo-speaker-ai' : 'smb-demo-speaker-caller'}>
+                {currLine.speaker === 'ai' ? '🤖 AI Receptionist' : '📞 Caller'}
+              </div>
+              <span>"{currLine.text}"</span>
+            </div>
+          )} */}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const TOC_ITEMS = [
+  { id: "why-switching",   label: "Why Are Businesses Switching?" },
+  { id: "comparison",      label: "Quick Comparison Table" },
+  { id: "why-need",        label: "Why Small Businesses Need AI" },
+  { id: "traditional",     label: "Traditional Receptionists" },
+  { id: "after-hours",     label: "After-Hours Call Problems" },
+  { id: "hidden-cost",     label: "The Hidden Cost of Missed Calls" },
+  { id: "how-tested",      label: "How We Tested" },
+  { id: "best-8",          label: "8 Best AI Receptionists" },
+  { id: "how-choose",      label: "How to Choose the Right One" },
+  { id: "faq",             label: "Frequently Asked Questions" },
+  { id: "bottom-line",     label: "The Bottom Line" },
+];
+
+function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
+        const visible = entries.filter(e => e.isIntersecting);
         if (visible.length > 0) setActiveId(visible[0].target.id);
       },
-      { rootMargin: "-80px 0px -55% 0px", threshold: 0 }
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
     );
-    els.forEach((el) => observer.observe(el));
+    els.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  const scrollTo = useCallback((id: string) => {
+  const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
-  }, []);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
 
   return (
-    <nav className="smb-toc">
-      <div className="smb-toc-label">Contents</div>
+    <nav className="smb-toc-sidebar">
+      <div className="smb-toc-heading">Contents</div>
       <ol className="smb-toc-list">
         {TOC_ITEMS.map(({ id, label }, i) => (
           <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
             <button onClick={() => scrollTo(id)}>
-              <span className="smb-toc-num">0{i + 1}</span>
-              <span className="smb-toc-text">{label}</span>
+              <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="smb-toc-label">{label}</span>
             </button>
           </li>
         ))}
@@ -53,633 +252,928 @@ function EditorialTOC() {
   );
 }
 
+const FAQ_ITEMS = [
+  {
+    q: "What is the best AI receptionist for small business in 2026?",
+    a: "The best AI receptionist depends on your needs. Smith.ai leads for legal and professional services, Dialzara is a solid affordable option, Goodcall offers the most flexibility, and Callacy is strong for businesses that prioritize natural voice quality. There is no single tool that wins every category.",
+  },
+  {
+    q: "Can an AI receptionist book appointments?",
+    a: "Yes. Smith.ai, Goodcall, Callacy, My AI Front Desk, and most modern platforms connect directly to Google Calendar, Outlook, and Calendly and book appointments live during the call.",
+  },
+  {
+    q: "How much does an AI receptionist cost?",
+    a: "Most AI receptionists for small business cost between $29 and $300 per month, depending on call volume and features. That is far less than a human receptionist, who costs $40,000 to $60,000 per year in the US.",
+  },
+  {
+    q: "Is an AI receptionist HIPAA-compliant?",
+    a: "Some are. Goodcall and Smith.ai offer HIPAA-compliant plans with a Business Associate Agreement. Always ask any vendor for their BAA documentation before signing up if you handle protected health information.",
+  },
+  {
+    q: "Will callers know they are talking to an AI?",
+    a: "With older platforms, yes. With modern voice AI, most callers do not realise they are speaking with an AI unless they specifically ask. Voice quality has improved significantly in the last two years.",
+  },
+  {
+    q: "How long does it take to set up an AI receptionist?",
+    a: "Most modern AI receptionists can be set up in under an hour. Trillet advertises a five-minute setup, and several platforms including Callacy and My AI Front Desk can go live the same day. Enterprise platforms with deep integrations may take a few days.",
+  },
+];
+
 export default function USBestAIReceptionistSmallBusiness() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
     <>
       <title>8 Best AI Receptionist for Small Business in 2026 | Callacy</title>
-      <meta name="description" content="Compare the 8 best AI receptionist solutions for small businesses in 2026. See pricing, pros, features, appointment booking, and CRM integrations before you choose." />
+      <meta name="description" content="Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business." />
       <link rel="canonical" href="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
       <meta property="og:title" content="8 Best AI Receptionist for Small Business in 2026" />
-      <meta property="og:description" content="Compare the 8 best AI receptionist solutions for small businesses in 2026. See pricing, pros, features, appointment booking, and CRM integrations before you choose." />
+      <meta property="og:description" content="Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more." />
       <meta property="og:url" content="https://callacy.com/blog/best-ai-receptionist-for-small-business" />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="8 Best AI Receptionist for Small Business in 2026" />
-      <meta name="twitter:description" content="Compare the 8 best AI receptionist solutions for small businesses in 2026. See pricing, pros, features, appointment booking, and CRM integrations before you choose." />
+      <meta name="twitter:description" content="Compare the 8 best AI receptionists for small business in 2026." />
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
       <style>{`
-        .blog-smb {
-          --bg: #ffffff;
-          --bg-warm: #f5f5f5;
-          --ink: #1a1815;
-          --ink-soft: #4a453d;
-          --muted: #8a8377;
-          --line: #e5e5e5;
-          --accent: #c2410c;
-          --accent-soft: #f4d9c8;
-          --paper: #f9f9f9;
-          font-family: 'Geist', -apple-system, sans-serif;
-          background: #ffffff;
-          color: var(--ink);
-          font-size: 17px;
+        :root {
+          --brand: #1A1A1A;
+          --brand-primary: #A93226;
+          --brand-accent: #A93226;
+          --brand-dark: #7B1D1D;
+          --brand-soft: #FDF2F1;
+          --brand-light: #F8DCD9;
+          --bg: #FFFFFF;
+          --bg-soft: #FAF8F7;
+          --bg-card: #FFFFFF;
+          --text: #1A1A1A;
+          --text-muted: #5B6471;
+          --text-light: #8A93A1;
+          --border: #E8E2E0;
+          --border-strong: #D4CCC9;
+          --success-bg: #ECFDF5;
+          --success: #047857;
+          --success-text: #064E3B;
+          --danger-bg: #FEF2F2;
+          --danger: #DC2626;
+          --warning-bg: #FFFBEB;
+          --info-bg: #FDF2F1;
+          --info: #A93226;
+          --radius-sm: 6px;
+          --radius: 10px;
+          --radius-lg: 14px;
+          --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+          --shadow: 0 4px 12px rgba(169, 50, 38, 0.08);
+        }
+        .smb-page * { box-sizing: border-box; margin: 0; padding: 0; }
+        .smb-page {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          background: var(--bg-soft);
+          color: var(--text);
           line-height: 1.7;
+          font-size: 16px;
           -webkit-font-smoothing: antialiased;
         }
-        .blog-smb .smb-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-        .blog-smb .hero-top { padding: 72px 0 32px; }
-        .blog-smb .back-link {
+        .smb-container {
+          max-width: 1500px;
+          margin: 0 auto;
+          background: var(--bg);
+          padding: 48px 56px 80px;
+          min-height: 100vh;
+        }
+        .smb-breadcrumb {
+          font-size: 13px;
+          color: var(--text-light);
+          margin-bottom: 24px;
+        }
+        .smb-breadcrumb a { color: var(--text-light); text-decoration: none; }
+        .smb-breadcrumb a:hover { color: var(--brand-primary); }
+        .smb-back-link {
           display: inline-flex; align-items: center; gap: 6px;
-          font-size: 13px; color: var(--muted);
-          text-decoration: none; margin-bottom: 32px;
-          font-family: 'Geist Mono', monospace;
-          letter-spacing: 0.05em;
+          font-size: 13.5px; font-weight: 600; color: var(--text-muted);
+          text-decoration: none; margin-bottom: 20px;
           transition: color 0.15s;
         }
-        .blog-smb .back-link:hover { color: var(--accent); }
-        .blog-smb .hero-image {
-          padding: 0 0 40px;
+        .smb-back-link svg { width: 16px; height: 16px; }
+        .smb-back-link:hover { color: var(--brand-primary); }
+        .smb-page h1 {
+          font-size: 38px;
+          font-weight: 700;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+          margin-bottom: 16px;
+          color: var(--text);
         }
-        .blog-smb .hero-image img {
-          width: 80%; border-radius: 8px;
-          display: block;
-          box-shadow: 0 8px 40px rgba(26,24,21,0.1);
+        .smb-post-meta {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          font-size: 13px;
+          color: var(--text-light);
+          margin-bottom: 32px;
+          padding-bottom: 24px;
+          border-bottom: 1px solid var(--border);
         }
-        .blog-smb .article-image {
+        .smb-author { display: flex; align-items: center; gap: 8px; }
+        .smb-author-avatar {
+          width: 28px; height: 28px; border-radius: 50%;
+          background: var(--brand-primary); color: white;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 12px; font-weight: 600;
+        }
+        .smb-direct-answer {
+          background: var(--info-bg);
+          border-left: 4px solid var(--info);
+          border-radius: var(--radius);
+          padding: 20px 24px;
+          margin-bottom: 32px;
+          font-size: 15.5px;
+          line-height: 1.7;
+        }
+        .smb-direct-answer strong { font-weight: 600; }
+        .smb-page p { margin-bottom: 16px; color: var(--text); font-size: 16px; }
+        .smb-page h2 {
+          font-size: 26px; font-weight: 700;
+          letter-spacing: -0.01em;
+          margin: 48px 0 16px; line-height: 1.3;
+        }
+        .smb-page h3 {
+          font-size: 20px; font-weight: 600;
+          margin: 32px 0 12px; line-height: 1.35;
+        }
+        .smb-hero-img {
+          width: 90%; border-radius: 12px;
+          display: block; margin: 0 0 32px;
+          box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+        }
+        .smb-article-img {
           width: 100%; border-radius: 8px;
           display: block; margin: 32px 0;
-          box-shadow: 0 8px 40px rgba(26,24,21,0.1);
+          box-shadow: 0 8px 40px rgba(0,0,0,0.1);
         }
-        .blog-smb .kicker {
-          font-family: 'Geist Mono', monospace;
-          font-size: 12px; text-transform: uppercase;
-          letter-spacing: 0.25em; color: var(--accent);
-          margin-bottom: 28px;
-          display: flex; align-items: center; gap: 12px;
+        /* Key Takeaways */
+        .smb-takeaways {
+          background: var(--bg-soft);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 24px 28px;
+          margin: 24px 0 40px;
         }
-        .blog-smb .kicker::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
-        .blog-smb h1.title {
-          font-family: 'Fraunces', serif;
-          font-weight: 400;
-          font-size: clamp(40px, 6vw, 72px);
-          line-height: 1.02;
-          letter-spacing: -0.035em;
-          margin-bottom: 32px;
+        .smb-takeaways h2 {
+          font-size: 18px; margin: 0 0 16px;
+          display: flex; align-items: center; gap: 10px;
         }
-        .blog-smb h1.title em { font-style: italic; font-weight: 300; color: var(--accent); }
-        .blog-smb .lede {
-          font-family: 'Fraunces', serif;
-          font-size: 22px; line-height: 1.55;
-          color: var(--ink-soft); font-weight: 300;
+        .smb-takeaways h3 svg { width: 22px; height: 22px; color: var(--brand-primary); }
+        .smb-takeaways ul { list-style: none; padding: 0; margin: 0; }
+        .smb-takeaways li {
+          padding: 8px 0 8px 24px;
+          position: relative; font-size: 14.5px;
+          line-height: 1.6; color: var(--text-muted);
         }
-        .blog-smb .byline {
-          margin-top: 48px;
-          display: flex; gap: 40px;
-          padding-top: 24px;
-          border-top: 1px solid var(--line);
-          font-size: 13px; color: var(--muted);
-        }
-        .blog-smb .byline strong { color: var(--ink); font-weight: 500; }
-        .blog-smb .stat-strip {
-          background: var(--ink);
-          color: var(--paper);
-          padding: 48px 40px;
-          margin: 0 0 0;
-          border-radius: 8px;
-        }
-        .blog-smb .stat-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 32px;
-        }
-        .blog-smb .stat .num {
-          font-family: 'Fraunces', serif;
-          font-size: 64px; font-weight: 300;
-          line-height: 1; letter-spacing: -0.04em;
-          color: #f0c9b1; margin-bottom: 12px;
-        }
-        .blog-smb .stat .lbl { font-size: 14px; color: rgba(251,248,242,0.6); line-height: 1.4; }
-        .blog-smb .smb-main article { padding: 0 0 40px; }
-        .blog-smb .smb-main .lede { margin-bottom: 24px; }
-        .blog-smb .smb-main .byline { margin-bottom: 40px; }
-        .blog-smb h2 {
-          font-family: 'Fraunces', serif;
-          font-weight: 400;
-          font-size: 40px; line-height: 1.1;
-          letter-spacing: -0.025em;
-          margin: 72px 0 28px;
-          position: relative; padding-left: 22px;
-        }
-        .blog-smb h2::before {
+        .smb-takeaways li::before {
           content: ''; position: absolute; left: 0; top: 14px;
-          width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+          width: 12px; height: 2px;
+          background: var(--brand-primary); border-radius: 2px;
         }
-        .blog-smb h3 {
-          font-family: 'Fraunces', serif;
-          font-weight: 500; font-size: 22px;
-          margin-bottom: 14px; letter-spacing: -0.01em;
+        .smb-takeaways li strong { color: var(--text); font-weight: 600; }
+        /* Styled lists */
+        .smb-ul { margin: 16px 0 24px; padding-left: 0; list-style: none; }
+        .smb-ul li {
+          padding: 10px 0 10px 32px;
+          position: relative; font-size: 15.5px; line-height: 1.65;
         }
-        .blog-smb p { margin-bottom: 20px; color: var(--ink-soft); }
-        .blog-smb p strong { color: var(--ink); font-weight: 600; }
-        .blog-smb p a, .blog-smb .pullquote a, .blog-smb .tool-meta dd a {
-          color: var(--accent);
-          text-decoration: underline;
-          text-decoration-thickness: 1px;
-          text-underline-offset: 2px;
-          transition: opacity 0.15s;
+        .smb-ul li::before {
+          content: '';
+          position: absolute; left: 4px; top: 16px;
+          width: 18px; height: 18px;
+          background: var(--brand-primary); border-radius: 50%;
+          background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'><path d='M6.5 10.5L4 8l-1 1 3.5 3.5L13 6l-1-1-5.5 5.5z'/></svg>");
+          background-size: contain; background-repeat: no-repeat;
         }
-        .blog-smb p a:hover, .blog-smb .pullquote a:hover, .blog-smb .tool-meta dd a:hover {
-          opacity: 0.75;
+        .smb-ul li strong { font-weight: 600; color: var(--text); }
+        /* Voice demo */
+        .smb-voice-demo {
+          background: linear-gradient(135deg, #7B1D1D 0%, #A93226 60%, #8B2018 100%);
+          border-radius: var(--radius-lg);
+          padding: 28px; margin: 32px 0;
+          color: white;
+          display: flex; align-items: center; gap: 20px;
+          box-shadow: 0 8px 24px rgba(169,50,38,0.18);
+          position: relative; overflow: hidden;
         }
-        .blog-smb .table-wrap {
-          background: var(--paper);
-          border: 1px solid var(--line);
-          border-radius: 4px; overflow: hidden;
-          margin: 32px 0;
+        .smb-voice-demo::before {
+          content: ''; position: absolute; top: -30%; right: -10%;
+          width: 280px; height: 280px;
+          background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+          pointer-events: none;
         }
-        .blog-smb table { width: 100%; border-collapse: collapse; font-size: 15px; }
-        .blog-smb thead { background: #f5f5f5; border-bottom: 1px solid var(--line); }
-        .blog-smb th {
-          text-align: left; padding: 16px 20px;
-          font-family: 'Geist Mono', monospace;
+        .smb-demo-icon {
+          width: 64px; height: 64px;
+          background: rgba(255,255,255,0.15); border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          flex-shrink: 0; cursor: pointer; transition: all 0.2s;
+        }
+        .smb-demo-icon:hover { background: rgba(255,255,255,0.25); transform: scale(1.05); }
+        .smb-demo-icon svg { width: 28px; height: 28px; fill: white; }
+        .smb-demo-content { flex: 1; min-width: 0; }
+        .smb-demo-label {
           font-size: 11px; text-transform: uppercase;
-          letter-spacing: 0.12em; color: var(--ink); font-weight: 500;
+          letter-spacing: 0.1em; opacity: 0.7; margin-bottom: 4px;
         }
-        .blog-smb td { padding: 16px 20px; border-top: 1px solid var(--line); }
-        .blog-smb td:first-child { font-weight: 600; color: var(--ink); }
-        .blog-smb td:nth-child(2) { font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--accent); }
-        .blog-smb tbody tr:hover { background: rgba(194,65,12,0.03); }
-        .blog-smb .feature-list { list-style: none; margin: 24px 0; padding: 0; }
-        .blog-smb .feature-list li {
-          padding: 16px 0 16px 36px;
-          border-bottom: 1px dashed var(--line);
-          position: relative; color: var(--ink-soft);
+        .smb-demo-title { font-size: 17px; font-weight: 600; margin-bottom: 4px; color: white; }
+        .smb-demo-sub { font-size: 13px; opacity: 0.8; margin-bottom: 12px; color: white; }
+        .smb-demo-progress { display: flex; align-items: center; gap: 12px; }
+        .smb-progress-bar {
+          flex: 1; height: 4px;
+          background: rgba(255,255,255,0.2); border-radius: 2px; overflow: hidden;
         }
-        .blog-smb .feature-list li::before {
-          content: '→';
-          position: absolute; left: 0; top: 16px;
-          color: var(--accent); font-weight: 600;
+        .smb-progress-fill { height: 100%; background: white; border-radius: 2px; }
+        .smb-progress-time { font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0.7; }
+        .smb-demo-transcript { margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; min-height: 56px; }
+        .smb-demo-transcript-idle { font-size: 12px; opacity: 0.55; font-style: italic; color: white; }
+        .smb-demo-transcript-line { font-size: 13px; line-height: 1.5; color: white; padding: 3px 0; transition: opacity 0.35s; }
+        .smb-demo-line-past { opacity: 0.4; }
+        .smb-demo-line-active { opacity: 1; }
+        .smb-demo-speaker-ai { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,210,170,0.95); font-weight: 700; margin-bottom: 2px; }
+        .smb-demo-speaker-caller { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(180,220,255,0.95); font-weight: 700; margin-bottom: 2px; }
+        /* Comparison table */
+        .smb-table-wrap {
+          margin: 24px 0 40px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          overflow: hidden; background: var(--bg-card);
         }
-        .blog-smb .feature-list li strong { color: var(--ink); }
-        .blog-smb .test-list { list-style: none; margin: 24px 0; padding: 0; counter-reset: tcount; }
-        .blog-smb .test-list li {
-          padding: 18px 0 18px 50px;
-          border-bottom: 1px dashed var(--line);
-          position: relative; color: var(--ink-soft);
-          counter-increment: tcount;
+        .smb-table-wrap table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+        .smb-table-wrap thead { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+        .smb-table-wrap th {
+          text-align: left; padding: 14px 20px;
+          font-weight: 600; font-size: 13px;
+          text-transform: uppercase; letter-spacing: 0.04em;
+          color: var(--text-muted); border-bottom: 1px solid var(--border);
         }
-        .blog-smb .test-list li::before {
-          content: counter(tcount, decimal-leading-zero);
-          position: absolute; left: 0; top: 18px;
-          font-family: 'Geist Mono', monospace;
-          font-size: 13px; color: var(--accent); font-weight: 500;
+        .smb-table-wrap td { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+        .smb-table-wrap tr:last-child td { border-bottom: none; }
+        .smb-table-wrap tr.featured { background: var(--brand-soft); }
+        .smb-table-wrap tr.featured td:first-child { font-weight: 600; }
+        .smb-tool-name-cell { display: flex; align-items: center; gap: 10px; }
+        .smb-tool-rank {
+          background: var(--bg-soft); color: var(--text-muted);
+          width: 24px; height: 24px; border-radius: 50%;
+          display: inline-flex; align-items: center; justify-content: center;
+          font-size: 12px; font-weight: 600;
         }
-        .blog-smb .test-list li strong { color: var(--ink); display: block; margin-bottom: 4px; }
-        .blog-smb .tool {
-          background: var(--paper);
-          border: 1px solid var(--line);
-          border-radius: 6px;
-          padding: 36px 36px 32px;
-          margin: 28px 0;
-          position: relative;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .smb-price-tag {
+          display: inline-block; background: var(--bg-soft);
+          padding: 4px 10px; border-radius: var(--radius-sm);
+          font-size: 13px; font-weight: 600; color: var(--text);
         }
-        .blog-smb .tool:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 12px 40px rgba(26,24,21,0.08);
+        /* Data tables */
+        .smb-data-table {
+          background: var(--bg-card); border: 1px solid var(--border);
+          border-radius: var(--radius-lg); overflow: hidden; margin: 16px 0;
         }
-        .blog-smb .tool.featured {
-          background: linear-gradient(135deg, #fef6ee 0%, var(--paper) 100%);
-          border-color: var(--accent); border-width: 1.5px;
+        .smb-data-header {
+          padding: 16px 24px; background: var(--bg-soft);
+          border-bottom: 1px solid var(--border);
         }
-        .blog-smb .tool-head {
-          display: flex; align-items: baseline;
-          gap: 20px; margin-bottom: 6px; flex-wrap: wrap;
+        .smb-data-title {
+          font-size: 12px; text-transform: uppercase;
+          letter-spacing: 0.08em; color: var(--text-muted);
+          margin: 0; font-weight: 600;
         }
-        .blog-smb .rank {
-          font-family: 'Fraunces', serif;
-          font-size: 56px; font-weight: 300;
-          line-height: 1; color: var(--accent);
-          letter-spacing: -0.04em;
-        }
-        .blog-smb .tool-name {
-          font-family: 'Fraunces', serif;
-          font-size: 28px; font-weight: 500;
-          letter-spacing: -0.02em;
-        }
-        .blog-smb .tool-tag {
-          font-family: 'Geist Mono', monospace;
-          font-size: 10px; text-transform: uppercase;
-          letter-spacing: 0.15em;
-          background: var(--accent-soft); color: var(--accent);
-          padding: 5px 10px; border-radius: 2px;
-          margin-left: auto; font-weight: 500;
-        }
-        .blog-smb .featured .tool-tag { background: var(--accent); color: var(--paper); }
-        .blog-smb .tool-meta {
-          display: grid;
-          grid-template-columns: auto 1fr;
-          gap: 8px 20px;
-          margin: 20px 0 18px;
-          padding: 16px 0;
-          border-top: 1px solid var(--line);
-          border-bottom: 1px solid var(--line);
-          font-size: 14px;
-        }
-        .blog-smb .tool-meta dt {
-          font-family: 'Geist Mono', monospace;
-          font-size: 11px; text-transform: uppercase;
-          letter-spacing: 0.1em; color: var(--muted);
-          align-self: center;
-        }
-        .blog-smb .tool-meta dd { color: var(--ink); margin: 0; }
-        .blog-smb .tool p { margin: 0; font-size: 16px; }
-        .blog-smb details {
-          border-bottom: 1px solid var(--line);
-          padding: 22px 0;
-        }
-        .blog-smb details summary {
-          cursor: pointer;
-          font-family: 'Fraunces', serif;
-          font-size: 20px; font-weight: 500;
-          list-style: none;
+        .smb-data-row {
           display: flex; justify-content: space-between; align-items: center;
-          color: var(--ink);
+          padding: 16px 24px; border-bottom: 1px solid var(--border); font-size: 15px;
         }
-        .blog-smb details summary::-webkit-details-marker { display: none; }
-        .blog-smb details summary::after {
-          content: '+';
-          font-size: 28px; font-weight: 300;
-          color: var(--accent);
-          transition: transform 0.3s;
+        .smb-data-row:last-child { border-bottom: none; }
+        .smb-data-row .label { color: var(--text-muted); }
+        .smb-data-row .value { font-weight: 600; color: var(--text); }
+        .smb-data-row.highlight { background: var(--success-bg); padding: 20px 24px; }
+        .smb-data-row.highlight .label,
+        .smb-data-row.highlight .value {
+          color: var(--success-text); font-weight: 700; font-size: 16px;
         }
-        .blog-smb details[open] summary::after { transform: rotate(45deg); }
-        .blog-smb details p { margin-top: 14px; margin-bottom: 0; font-size: 16px; }
-        .blog-smb .pullquote {
-          font-family: 'Fraunces', serif;
-          font-style: italic;
-          font-size: 28px; line-height: 1.35;
-          color: var(--ink);
-          padding: 48px 40px;
-          margin: 48px -20px;
-          border-left: 3px solid var(--accent);
-          background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 100%);
-          letter-spacing: -0.01em; font-weight: 300;
+        .smb-data-row.danger { background: var(--danger-bg); }
+        .smb-data-row.danger .value { color: var(--danger); }
+        .smb-badge-check { color: var(--success); font-weight: 600; }
+        .smb-badge-cross { color: var(--danger); font-weight: 600; }
+        .smb-table-credit {
+          font-size: 12px; color: var(--text-light);
+          margin-top: 10px;
+          display: flex; align-items: center; gap: 6px;
         }
-        @media (max-width: 700px) {
-          .blog-smb .stat-grid { grid-template-columns: 1fr; gap: 32px; }
-          .blog-smb .stat .num { font-size: 48px; }
+        .smb-table-credit::before {
+          content: ''; display: inline-block;
+          width: 8px; height: 8px;
+          background: var(--brand-primary); border-radius: 2px;
         }
-        /* Layout */
-        .blog-smb .smb-layout {
-          max-width: 1240px;
+        /* CTA box */
+        .smb-cta-box {
+          background: linear-gradient(135deg, #A93226 0%, #7B1D1D 100%);
+          border-radius: var(--radius-lg); padding: 40px 32px;
+          margin: 40px 0; text-align: center; color: white;
+          position: relative; overflow: hidden;
+          box-shadow: 0 12px 32px rgba(169,50,38,0.22);
+        }
+        .smb-cta-box::before {
+          content: ''; position: absolute; top: -50%; right: -20%;
+          width: 400px; height: 400px;
+          background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+        }
+        .smb-cta-box h3 {
+          font-size: 24px; font-weight: 700; margin: 0 0 8px; color: white; position: relative;
+        }
+        .smb-cta-box p { font-size: 15px; opacity: 0.9; margin: 0 0 24px; color: white; position: relative; }
+        .smb-cta-features {
+          display: grid; grid-template-columns: repeat(3, 1fr);
+          gap: 12px; margin: 0 0 28px;
+          max-width: 560px; margin-left: auto; margin-right: auto; position: relative;
+        }
+        .smb-cta-feature {
+          background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+          border: 1px solid rgba(255,255,255,0.15);
+          border-radius: var(--radius); padding: 16px 12px;
+        }
+        .smb-cta-feature-icon {
+          width: 36px; height: 36px;
+          background: rgba(255,255,255,0.2); border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          margin: 0 auto 8px;
+        }
+        .smb-cta-feature-icon svg { width: 18px; height: 18px; fill: white; }
+        .smb-cta-feature-text { font-size: 13px; font-weight: 600; color: white; line-height: 1.3; }
+        .smb-cta-btn {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: white; color: var(--brand-primary);
+          padding: 14px 32px; border-radius: var(--radius);
+          font-size: 15px; font-weight: 700; text-decoration: none;
+          transition: transform 0.15s, box-shadow 0.15s; position: relative;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .smb-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+        .smb-cta-btn svg { width: 18px; height: 18px; }
+        /* Tool cards */
+        .smb-tool { margin: 32px 0; }
+        .smb-tool-head {
+          display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px;
+        }
+        .smb-tool-number {
+          background: var(--bg-soft); color: var(--text);
+          width: 36px; height: 36px; border-radius: 50%;
+          display: inline-flex; align-items: center; justify-content: center;
+          font-weight: 700; font-size: 15px; flex-shrink: 0;
+          border: 1px solid var(--border);
+        }
+        .smb-tool-number.featured { background: var(--brand-primary); color: white; border-color: var(--brand-primary); }
+        .smb-tool-title-wrap { flex: 1; }
+        h3.smb-tool-title { font-size: 22px; font-weight: 700; margin: 0 0 4px; color: var(--text); line-height: 1.3; }
+        .smb-tool-tagline { font-size: 14px; color: var(--brand-primary); font-weight: 600; }
+        .smb-tool-meta {
+          display: grid; grid-template-columns: 1fr 1fr;
+          gap: 10px; margin: 0 0 16px;
+        }
+        .smb-tool-meta-item { background: var(--bg-soft); border-radius: var(--radius); padding: 12px 16px; }
+        .smb-tool-meta-label {
+          font-size: 11px; text-transform: uppercase;
+          letter-spacing: 0.06em; color: var(--text-light);
+          margin-bottom: 4px; font-weight: 600;
+        }
+        .smb-tool-meta-value { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.4; }
+        /* FAQ */
+        .smb-faq-item { border-bottom: 1px solid var(--border); }
+        .smb-faq-item:first-child { border-top: 1px solid var(--border); }
+        .smb-faq-btn {
+          width: 100%; background: none; border: none; text-align: left;
+          padding: 20px 0; font-size: 16.5px; font-weight: 600;
+          color: var(--text); cursor: pointer;
+          display: flex; justify-content: space-between; align-items: center;
+          font-family: inherit;
+        }
+        .smb-faq-btn:hover { color: var(--brand-primary); }
+        .smb-faq-icon {
+          width: 28px; height: 28px; background: var(--bg-soft); border-radius: 50%;
+          display: inline-flex; align-items: center; justify-content: center;
+          flex-shrink: 0; margin-left: 16px;
+          font-size: 18px; color: var(--text-muted);
+          transition: transform 0.2s;
+        }
+        .smb-faq-icon.open { transform: rotate(45deg); }
+        .smb-faq-answer { padding: 0 0 20px; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
+        /* Bottom line */
+        .smb-bottom-line {
+          background: var(--bg-soft); border-radius: var(--radius-lg);
+          padding: 28px 32px; margin: 48px 0 32px;
+          border-left: 4px solid var(--brand-primary);
+        }
+        .smb-bottom-line h2 { margin-top: 0; font-size: 22px; }
+        /* Two-column layout with sticky TOC */
+        .smb-outer-wrap {
+          max-width: 1380px;
           margin: 0 auto;
-          padding: 0 24px 80px;
+          padding: 0 24px;
           display: flex;
-          gap: 56px;
+          gap: 48px;
           align-items: flex-start;
         }
-        .blog-smb .smb-main {
+        .smb-container {
           flex: 1;
           min-width: 0;
         }
-        .blog-smb .smb-main article {
-          padding: 0 0 80px;
-        }
-
-        /* TOC */
-        .blog-smb .smb-toc {
+        /* TOC sidebar */
+        .smb-toc-sidebar {
           width: 220px;
           flex-shrink: 0;
           position: sticky;
-          top: 80px;
+          top: 88px;
           align-self: flex-start;
-          padding: 28px 24px 24px;
-          background: #ffffff;
-          border: 1px solid var(--line);
-          border-radius: 4px;
-          margin-top: 0;
+          background: var(--bg);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 22px 20px 20px;
+          margin-top: 48px;
         }
-        .blog-smb .smb-toc-label {
-          font-family: 'Fraunces', serif;
-          font-size: 13px;
-          font-weight: 600;
+        .smb-toc-heading {
+          font-size: 11px;
+          font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.18em;
-          color: var(--muted);
-          margin-bottom: 20px;
-          padding-bottom: 16px;
-          border-bottom: 1px solid var(--line);
+          letter-spacing: 0.14em;
+          color: var(--text-muted);
+          margin-bottom: 16px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--border);
         }
-        .blog-smb .smb-toc-list {
+        .smb-toc-list {
           list-style: none;
           padding: 0; margin: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 2px;
+          display: flex; flex-direction: column; gap: 1px;
         }
-        .blog-smb .smb-toc-list li button {
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-          width: 100%;
-          text-align: left;
-          background: none;
-          border: none;
-          cursor: pointer;
-          padding: 8px 10px;
-          border-radius: 3px;
+        .smb-toc-list li button {
+          display: flex; align-items: flex-start; gap: 8px;
+          width: 100%; text-align: left;
+          background: none; border: none; cursor: pointer;
+          padding: 7px 8px; border-radius: 6px;
           transition: background 0.15s;
+          font-family: inherit;
         }
-        .blog-smb .smb-toc-list li button:hover {
-          background: rgba(194,65,12,0.06);
-        }
-        .blog-smb .smb-toc-num {
-          font-family: 'Geist Mono', monospace;
-          font-size: 10px;
-          color: var(--muted);
-          flex-shrink: 0;
-          margin-top: 2px;
+        .smb-toc-list li button:hover { background: rgba(169,50,38,0.06); }
+        .smb-toc-num {
+          font-size: 10px; color: var(--text-light);
+          flex-shrink: 0; margin-top: 2px;
+          font-variant-numeric: tabular-nums;
           transition: color 0.15s;
         }
-        .blog-smb .smb-toc-text {
-          font-size: 12.5px;
-          line-height: 1.45;
-          color: var(--ink-soft);
+        .smb-toc-label {
+          font-size: 12.5px; line-height: 1.45;
+          color: var(--text-muted);
           transition: color 0.15s;
         }
-        .blog-smb .smb-toc-list li.smb-toc-active button {
-          background: rgba(194,65,12,0.07);
+        .smb-toc-list li.smb-toc-active button { background: rgba(169,50,38,0.07); }
+        .smb-toc-list li.smb-toc-active .smb-toc-num { color: var(--brand-primary); }
+        .smb-toc-list li.smb-toc-active .smb-toc-label { color: var(--text); font-weight: 600; }
+        @media (max-width: 960px) {
+          .smb-toc-sidebar { display: none; }
+          .smb-outer-wrap { display: block; padding: 0; }
+          .smb-container { max-width: 100%; }
         }
-        .blog-smb .smb-toc-list li.smb-toc-active .smb-toc-num {
-          color: var(--accent);
-        }
-        .blog-smb .smb-toc-list li.smb-toc-active .smb-toc-text {
-          color: var(--ink);
-          font-weight: 600;
-        }
-
-        @media (max-width: 900px) {
-          .blog-smb .smb-toc { display: none; }
-          .blog-smb .smb-layout { display: block; padding: 0 24px; }
-          .blog-smb .smb-main { display: block; }
-        }
-        @media (max-width: 600px) {
-          .blog-smb h2 { font-size: 30px; }
-          .blog-smb .tool { padding: 24px; }
-          .blog-smb .rank { font-size: 42px; }
-          .blog-smb .tool-name { font-size: 22px; }
-          .blog-smb .tool-tag { margin-left: 0; margin-top: 8px; }
-          .blog-smb .pullquote { font-size: 20px; padding: 32px 24px; margin: 32px -10px; }
-          .blog-smb th, .blog-smb td { padding: 12px 14px; font-size: 13px; }
-          .blog-smb .byline { gap: 20px; flex-wrap: wrap; }
+        @media (max-width: 720px) {
+          .smb-container { padding: 32px 20px 60px; }
+          .smb-page h1 { font-size: 28px; }
+          .smb-page h2 { font-size: 22px; }
+          .smb-voice-demo { flex-direction: column; text-align: center; padding: 24px; }
+          .smb-cta-features { grid-template-columns: 1fr; }
+          .smb-tool-meta { grid-template-columns: 1fr; }
+          .smb-cta-box { padding: 28px 20px; }
         }
       `}</style>
 
-      <div className="blog-smb">
-        <PublicHeader />
+      <PublicHeader />
+      <div className="smb-page">
+        <div className="smb-outer-wrap">
+          <div className="smb-container">
 
-        {/* Full-width title area */}
-        <div className="hero-top smb-wrap">
-          <Link href="/blog" className="back-link">← Back to Blog</Link>
-         <h2 className="title">8 Best AI Receptionist for <em>Small Business</em> in 2026</h2>
-        </div>
+            {/* Breadcrumb */}
+            <div className="smb-breadcrumb">
+              <a href="/">Home</a> &nbsp;›&nbsp; <a href="/blog">Blog</a> &nbsp;›&nbsp; AI Receptionist Guide
+            </div>
 
-        {/* Full-width hero image */}
-        <div className="hero-image smb-wrap">
-          <img
-            src="/BlogPictures/best-ai-receptionist-small-business-in-2026.webp"
-            alt="Best AI Receptionist for Small Business in 2026"
-            title="Best AI Receptionist for Small Business in 2026"
-          />
-        </div>
+            {/* Hero image */}
+           
 
-        {/* Two-column layout starts at the lede paragraph */}
-        <div className="smb-layout">
-          <div className="smb-main">
+            {/* Back to blog */}
+            <a href="/blog" className="smb-back-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+              Back to Blog
+            </a>
 
-            <p className="lede">
-              Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around $126,000 a year to missed calls, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.
-            </p>
-          
+            {/* H1 */}
+            <h1>8 Best AI Receptionist for Small Business in 2026 (Tested &amp; Ranked)</h1>
+             <img
+              src="/BlogPictures/AI-receptionist-for-small-business.webp"
+              alt="Best AI Receptionist for Small Business in 2026"
+              className="smb-hero-img"
+            />
+            {/* Post meta */}
+            <div className="smb-post-meta">
+              <div className="smb-author">
+                <div className="smb-author-avatar">C</div>
+                <span>By Callacy Team</span>
+              </div>
+              <span>•</span>
+              <span>Updated June 2026</span>
+              <span>•</span>
+              <span>9 min read</span>
+            </div>
 
-            <section className="stat-strip">
-              <div className="stat-grid">
-                <div className="stat">
-                  <div className="num">$126K</div>
-                  <div className="lbl">Average annual revenue lost by small businesses to missed calls</div>
+            {/* Direct answer */}
+            <div className="smb-direct-answer">
+              <strong>The best AI receptionist for your small business depends on what you need.</strong> Smith.ai is the strongest pick for law firms and high-stakes industries, Dialzara is a solid affordable starting point, Goodcall is best for custom workflows, and Callacy is a strong all-rounder for businesses that prioritize natural-sounding voice quality.
+            </div>
+
+            <p>This guide compares the 8 leading <a href="/" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>AI receptionist</a> tools in 2026 across pricing, features, voice quality, and real-world fit, so you can pick the right one for your business.</p>
+
+            {/* Key Takeaways */}
+            <div className="smb-takeaways">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Key Takeaways
+              </h3>
+              <ul>
+                <li>Small businesses lose around <strong>$126,000 a year</strong> to missed calls, and 85% of voicemail callers never leave a message.</li>
+                <li>AI receptionists answer calls 24/7, book appointments, qualify leads, and typically cost between $29 and $300 per month.</li>
+                <li><strong>Smith.ai</strong> is built for legal, finance, and professional services that need human backup on complex calls.</li>
+                <li><strong>Dialzara</strong> is one of the most affordable serious options and works well for testing the category.</li>
+                <li><strong>Goodcall</strong> offers the most flexibility with a no-code visual workflow builder.</li>
+                <li><strong>Callacy</strong> is a solid pick for businesses that care most about a human-like voice and a simple, scalable setup.</li>
+                <li>Each tool below is the right answer for a specific kind of small business, not a one-size-fits-all winner.</li>
+              </ul>
+            </div>
+
+            {/* Why switching */}
+            <h2 id="why-switching">Why Are Small Businesses Switching to AI Receptionists?</h2>
+            <p>Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around $126,000 a year to missed calls, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.</p>
+
+            {/* Voice demo 1 */}
+            <VoiceDemo
+              title="Hear a Callacy AI Receptionist for Small Businesses"
+              subtitle="Real call · Natural pauses · Live booking flow"
+              script={DEMO_SCRIPT}
+            />
+
+            {/* Comparison table */}
+            <h2 id="comparison">Quick Comparison Table</h2>
+            <div className="smb-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tool</th>
+                    <th>Starting Price</th>
+                    <th>Best For</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">1</span>Smith.ai</span></td><td><span className="smb-price-tag">$95/mo</span></td><td>Legal &amp; professional services</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">2</span>Dialzara</span></td><td><span className="smb-price-tag">$29/mo</span></td><td>Budget testing</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">3</span>Rosie</span></td><td><span className="smb-price-tag">$49/mo</span></td><td>Solo operators</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">4</span>Goodcall</span></td><td><span className="smb-price-tag">$59/mo</span></td><td>Custom workflows</td></tr>
+                  <tr className="featured"><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">5</span>Callacy</span></td><td><span className="smb-price-tag">$89/mo</span></td><td>Human-like voice quality</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">6</span>My AI Front Desk</span></td><td><span className="smb-price-tag">Free / $65/mo</span></td><td>Multi-channel front office</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">7</span>RingCentral AIR</span></td><td><span className="smb-price-tag">Bundled</span></td><td>Existing RingCentral users</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">8</span>Trillet</span></td><td><span className="smb-price-tag">$49/mo</span></td><td>Value seekers</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Why need */}
+            <h2 id="why-need">Why Do Small Businesses Need an AI Receptionist?</h2>
+            <p>A full-time receptionist in the US costs roughly $40,000 to $60,000 a year once you factor in salary, benefits, and training. For a small business running on tight margins, that is often the difference between hiring help and not having a front desk at all. The result is predictable. Calls go unanswered during lunch, after hours, on weekends, and any time the team is heads-down on actual work. An AI receptionist removes that trade-off. Here's what it actually does for a small operation:</p>
+            <ul className="smb-ul">
+              <li><strong>Answers every call instantly.</strong> No hold music, no missed rings, no calls drowned out by a busy showroom or job site.</li>
+              <li><strong>Works 24/7.</strong> Most service businesses get a meaningful share of calls outside 9 to 5. An AI doesn't clock out at 6 PM.</li>
+              <li><strong>Books appointments in real time.</strong> It checks your calendar live during the call and locks in the slot before the caller hangs up.</li>
+              <li><strong>Qualifies leads.</strong> Instead of dumping every inquiry on you, it asks the right questions and only forwards calls worth your time.</li>
+              <li><strong>Handles unlimited calls at once.</strong> During a sudden rush, ten callers can be helped simultaneously instead of nine going to voicemail.</li>
+              <li><strong>Captures every detail.</strong> Names, numbers, reasons for the call, all logged into your CRM automatically.</li>
+              <li><strong>Costs a fraction of a human hire.</strong> Most plans run $50 to $300 a month, compared to $3,300+ a month for a part-time human receptionist.</li>
+            </ul>
+            <p>For a <a href="/industry/dental" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>clinic</a>, a <a href="/industries/salon-and-spa" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>salon</a>, a <a href="/industries/law-firm" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>law office</a>, an <a href="/industries/hvac" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>HVAC</a> crew, a <a href="/industries/real-estate" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>real estate</a> team, or any service business that runs on phone calls, the math is hard to argue with. Every recovered call pays back the monthly cost many times over.</p>
+
+            {/* Traditional receptionists */}
+            <h2 id="traditional">Why Traditional Receptionists Can't Keep Up Anymore</h2>
+            <p>Human receptionists work well in a vacuum, but small businesses in 2026 don't operate in one. One person can only take one call at a time, breaks and shift changes leave gaps in coverage, and the cost keeps climbing. The limits show up quietly in lost leads and inconsistent service.</p>
+            <ul className="smb-ul">
+              <li><strong>One call at a time.</strong> The second and third caller during a busy hour goes straight to voicemail.</li>
+              <li><strong>No coverage after hours.</strong> Evenings, weekends, sick days, and vacations all become missed-revenue windows.</li>
+              <li><strong>Rising cost, fixed output.</strong> US receptionist salaries now sit between $40,000 and $60,000 a year, before benefits.</li>
+            </ul>
+
+            {/* After-hours */}
+            <h3 id="after-hours">After-Hours Calls Problems</h3>
+            <p>Most service businesses pick up the phone during business hours and forget about everything that happens after 6 PM. That blind spot is where money quietly walks out the door. Roughly 60% of customer calls happen outside the traditional 9-to-5 window, and a meaningful share come from buyers who are ready to book. A homeowner whose water heater broke at 8 PM. A patient needing an emergency dental appointment on a Saturday morning. A lead finally free to call a lawyer after putting the kids to bed. If your phone rings out, you've handed that customer to the next business on the search results.</p>
+
+            <div className="smb-data-table">
+              <div className="smb-data-header">
+                <p className="smb-data-title">When Your Customers Actually Call</p>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">9 AM – 6 PM (weekdays)</span>
+                <span className="value">~40% <span className="smb-badge-check">✓ Covered</span></span>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">6 PM – 11 PM (weekdays)</span>
+                <span className="value">~28% <span className="smb-badge-cross">✗ Voicemail</span></span>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">Weekends &amp; holidays</span>
+                <span className="value">~22% <span className="smb-badge-cross">✗ Voicemail</span></span>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">11 PM – 9 AM (overnight)</span>
+                <span className="value">~10% <span className="smb-badge-cross">✗ Voicemail</span></span>
+              </div>
+              <div className="smb-data-row danger">
+                <span className="label" style={{fontWeight: 600, color: '#7F1D1D'}}>Total uncovered window</span>
+                <span className="value">60% missed</span>
+              </div>
+            </div>
+            <div className="smb-table-credit">Callacy | AI Receptionist for Small Business</div>
+
+            <p style={{marginTop: '24px'}}>An AI receptionist closes this gap completely. It picks up at 2 AM the same way it picks up at 2 PM, gathers the same information, books the same appointments, and sends a follow-up text so the caller doesn't forget. For service businesses, after-hours calls are often the highest-intent calls of the day. Missing them is the most expensive habit a small business can have.</p>
+
+            {/* Hidden cost */}
+            <h3 id="hidden-cost">The Hidden Cost of Missed Calls</h3>
+            <p>Most business owners underestimate what missed calls actually cost them, because the loss never shows up as a line item. There's no invoice for the lead that called the competitor instead. But the math is easy to run, and the number is almost always bigger than expected. Here's what a typical small business loses every month to unanswered calls:</p>
+
+            <div className="smb-data-table">
+              <div className="smb-data-header">
+                <p className="smb-data-title">Monthly Cost of Missed Calls (Average Small Business)</p>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">Calls per month (average small business)</span>
+                <span className="value">50</span>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">Unanswered rate (60%)</span>
+                <span className="value">30 missed</span>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">Close rate on answered calls</span>
+                <span className="value">25%</span>
+              </div>
+              <div className="smb-data-row">
+                <span className="label">Average customer value</span>
+                <span className="value">$850</span>
+              </div>
+              <div className="smb-data-row highlight">
+                <span className="label">Monthly revenue at risk</span>
+                <span className="value">$6,375</span>
+              </div>
+              <div className="smb-data-row highlight">
+                <span className="label">Annual revenue at risk</span>
+                <span className="value">$76,500</span>
+              </div>
+            </div>
+            <div className="smb-table-credit">Callacy | AI Receptionist for Small Business</div>
+
+            <p style={{marginTop: '24px'}}>The numbers scale with your ticket size. For contractors, HVAC, or legal services where the average customer value is $3,000+, the same missed-call rate can leak $20,000 or more in revenue every single month. A few quick truths to remember:</p>
+            <ul className="smb-ul">
+              <li><strong>Missed calls don't come back.</strong> 85% of voicemail callers don't leave a message. They just call the next business on the list.</li>
+              <li><strong>High-intent calls cluster in the worst hours.</strong> Evening and weekend callers are usually ready to buy, but those are the hours most small businesses are offline.</li>
+              <li><strong>Bigger ticket = bigger leak.</strong> The higher your average customer value, the more painful every missed call becomes.</li>
+              <li><strong>The fix costs less than one lost customer.</strong> Most AI receptionists run $50 to $300 a month, often less than the value of a single recovered job.</li>
+            </ul>
+
+            {/* CTA box */}
+            <div className="smb-cta-box">
+              <h3>Stop Losing Calls. Start Booking More Jobs.</h3>
+              <p>Try Callacy free and see how much revenue you've been leaving on the table</p>
+              <div className="smb-cta-features">
+                <div className="smb-cta-feature">
+                  <div className="smb-cta-feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 17.93V18h-2v1.93A8 8 0 0 1 4.07 13H6v-2H4.07A8 8 0 0 1 11 4.07V6h2V4.07A8 8 0 0 1 19.93 11H18v2h1.93A8 8 0 0 1 13 19.93z"/></svg>
+                  </div>
+                  <div className="smb-cta-feature-text">24/7 AI Answering Service</div>
                 </div>
-                <div className="stat">
-                  <div className="num">85%</div>
-                  <div className="lbl">Of callers who hit voicemail never bother leaving a message</div>
+                <div className="smb-cta-feature">
+                  <div className="smb-cta-feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM5 8V6h14v2zm5.5 5.5l-2-2L7 13l3.5 3.5L17 10l-1.5-1.5z"/></svg>
+                  </div>
+                  <div className="smb-cta-feature-text">Book Appointments Automatically</div>
                 </div>
-                <div className="stat">
-                  <div className="num">24/7</div>
-                  <div className="lbl">Hours an AI receptionist actually works for your business</div>
+                <div className="smb-cta-feature">
+                  <div className="smb-cta-feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M9 11.75A1.25 1.25 0 1 0 10.25 13 1.25 1.25 0 0 0 9 11.75zm6 0A1.25 1.25 0 1 0 16.25 13 1.25 1.25 0 0 0 15 11.75zM12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18a8 8 0 0 1-7.18-4.5C5 14 8 13 12 13s7 1 7.18 2.5A8 8 0 0 1 12 20zm6.36-7.6C16.36 11.6 14.36 11 12 11s-4.36.6-6.36 1.4A8 8 0 0 1 12 4a8 8 0 0 1 6.36 8.4z"/></svg>
+                  </div>
+                  <div className="smb-cta-feature-text">Capture Qualified Leads</div>
                 </div>
               </div>
-            </section>
+              <a href="/" className="smb-cta-btn">
+                Get Free Trial
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </a>
+            </div>
 
-            <article>
+            {/* How tested */}
+            <h3 id="how-tested">How Did We Test These AI Receptionists?</h3>
+            <p>Picking eight tools out of thirty-plus isn't done by skimming homepages. To make this list useful and not just another "top 10" written by a vendor's marketing team, we put each platform through the same evaluation. Here's exactly what we looked at:</p>
+            <ul className="smb-ul">
+              <li><strong>Voice quality on real calls.</strong> We placed test calls to each platform's demo line and judged how natural the AI sounded.</li>
+              <li><strong>Transparent pricing.</strong> Any vendor that hides basic pricing behind a "talk to sales" wall got marked down.</li>
+              <li><strong>Setup time.</strong> Anything that needs an IT team or more than a day to launch is the wrong fit for a small business.</li>
+              <li><strong>Real integrations.</strong> Google Calendar, Outlook, HubSpot, Salesforce, Clio, Jobber, Calendly, and Zapier.</li>
+              <li><strong>Appointment booking that actually works.</strong> We tested whether the AI books live during the call or just takes a message.</li>
+              <li><strong>Honest fine print.</strong> We dug into overage rates, feature gating, and contract terms.</li>
+              <li><strong>Industry fit.</strong> We checked which platforms handle HIPAA, legal/CRM hooks, and home services.</li>
+            </ul>
 
-          <h2 id="comparison-table">Quick Comparison Table</h2>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Tool</th><th>Starting Price</th><th>Best For</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Smith.ai</td><td>$95/mo</td><td>Legal &amp; professional services</td></tr>
-                <tr><td>Dialzara</td><td>$29/mo</td><td>Budget testing</td></tr>
-                <tr><td>Rosie</td><td>$49/mo</td><td>Solo operators</td></tr>
-                <tr><td>Goodcall</td><td>$59/mo</td><td>Custom workflows</td></tr>
-                <tr><td>Callacy</td><td>Custom</td><td>Most small businesses</td></tr>
-                <tr><td>My AI Front Desk</td><td>Free / $65/mo</td><td>Multi-channel front office</td></tr>
-                <tr><td>RingCentral AIR</td><td>Bundled</td><td>Existing RingCentral users</td></tr>
-                <tr><td>Trillet</td><td>$49/mo</td><td>Value seekers</td></tr>
-              </tbody>
-            </table>
+            {/* 8 tools */}
+            <h2 id="best-8">8 Best AI Receptionists for Small Business</h2>
+
+           
+
+            {/* Tool 1 */}
+            <div className="smb-tool">
+            <div className="flex items-center gap-4">
+  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[#d9d0cb] bg-[#f6f4f3] text-black font-medium text-lg">
+    1
+  </div>
+
+  <div>
+    <h3 className="text-[18px] font-bold text-[#111827] leading-none">
+      Smith.ai
+    </h3>
+
+    <div className="mt-2 text-[13px] font-semibold text-[#e54925]">
+      Best AI + Human Hybrid
+    </div>
+  </div>
+</div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $95/mo</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Law firms &amp; agencies</div></div>
+              </div>
+              <p>Smith.ai pioneered the hybrid model and still owns it. The AI handles routine calls, but anything complex gets handed to a trained US-based human agent, which matters in legal and finance where a fumbled intake can mean a lost $5,000 client. It integrates deeply with Clio, HubSpot, Salesforce, and Calendly. The trade-off is price. It is one of the most expensive options here, making it overkill for businesses that just need simple booking.</p>
+            </div>
+
+            {/* Tool 2 */}
+            <div className="smb-tool">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">2</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Dialzara</h3>
+                  <div className="smb-tool-tagline">Best Budget Option</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $29/mo (60 min)</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Budget testing</div></div>
+              </div>
+              <p>Dialzara is the cheapest serious option on the list. For $29 a month, you get a working AI receptionist with 50+ voice choices and decent natural-language handling. The catch sits in the fine print: call transfers are locked behind the $99/month plan, and the $29 tier only includes 60 minutes that active businesses burn through in a week. Overage runs around $0.48/minute. Treat it as a low-risk way to validate the category.</p>
+            </div>
+
+            {/* Tool 3 */}
+            <div className="smb-tool">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">3</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Rosie</h3>
+                  <div className="smb-tool-tagline">Best for Simple Setups</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $49/mo (250 min)</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Solo operators</div></div>
+              </div>
+              <p>Rosie keeps things simple. It answers calls, takes messages, books appointments through a calendar link, and pulls answers from your website or Google Business Profile. A contractor or solo therapist who just wants every call answered does not need a 200-integration platform. If you want deep CRM workflows or advanced routing, Rosie will feel thin compared to bigger competitors.</p>
+            </div>
+
+            {/* Tool 4 */}
+            <div className="smb-tool">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">4</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Goodcall</h3>
+                  <div className="smb-tool-tagline">Best for Custom Workflows</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $59/mo</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Custom call flows</div></div>
+              </div>
+              <p>Goodcall is backed by Google's AI fund and built around a visual workflow builder. If you want the AI to ask three specific qualification questions, only book on Tuesdays, and route emergency calls to a specific number, Goodcall lets you configure that without writing code. It integrates with Google Business Profile and Zapier, and offers HIPAA compliance on the right plan, making it a real option for clinics.</p>
+            </div>
+
+            {/* Tool 5 — Callacy featured */}
+            <div className="smb-tool">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number featured">5</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Callacy</h3>
+                  <div className="smb-tool-tagline">Best for Human-Like Voice Quality</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $89/mo or $0.25/min</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Voice-first SMBs</div></div>
+              </div>
+              <p>Callacy focuses on voice quality. The AI handles natural pauses, interruptions, and accented speech in a way that feels close to a real conversation, which matters when callers are evaluating your business in the first thirty seconds. Beyond the voice, it covers the full front-desk workflow including 24/7 answering, lead qualification, calendar booking, call routing, and CRM sync, with a quick setup and a dashboard built for non-technical owners. Pricing starts at <strong>$89/month</strong> for the Starter plan (500 minutes, 3 AI agents, 2 concurrent calls, $0.12/min overage), with a flexible <strong>Pay As You Go</strong> option at $0.25/minute and one month free for businesses with unpredictable call volume.</p>
+            </div>
+
+            {/* Voice demo 2 */}
+            <VoiceDemo
+              title="Hear It Before You Buy"
+              subtitle="Listen to Callacy handle a real inbound call"
+              script={DEMO_SCRIPT_2}
+            />
+
+            {/* Tool 6 */}
+            <div className="smb-tool">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">6</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">My AI Front Desk</h3>
+                  <div className="smb-tool-tagline">Best for Multi-Channel Front Office</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">Free / $65/mo</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Phone + SMS + chat + email</div></div>
+              </div>
+              <p>Most receptionists answer phones and stop there. My AI Front Desk extends the same AI to your website chatbot, SMS, and email, then logs every touchpoint into a built-in CRM. The platform comes preconfigured for hundreds of business types including dental, legal, HVAC, and salons. The free tier is real, not a trial, which makes it one of the easiest ways to test the category risk-free.</p>
+            </div>
+
+            {/* Tool 7 */}
+            <div className="smb-tool">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">7</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">RingCentral AI Receptionist</h3>
+                  <div className="smb-tool-tagline">Best for RingCentral Users</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">Bundled with plan</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Existing RingCentral users</div></div>
+              </div>
+              <p>If your business already runs on RingCentral, the native AI Receptionist is an obvious add-on. It handles intent recognition, multi-language support, appointment booking, and smart handoffs inside the phone system you already pay for. Outside the ecosystem, it makes less sense. The standalone value is fine but unremarkable, and the pricing only works if you are already invested.</p>
+            </div>
+
+            {/* Tool 8 */}
+            <div className="smb-tool">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">8</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Trillet</h3>
+                  <div className="smb-tool-tagline">Best New Entrant</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $49/mo (150 min)</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Value seekers</div></div>
+              </div>
+              <p>Trillet pairs aggressive pricing with features that competitors charge $100 extra for, including auto-callback scheduling, multi-channel support, and a five-minute setup. It also offers a 28-day money-back guarantee, which removes the typical "is this worth it" risk. The integration library is still catching up to incumbents, but the price-to-feature ratio is one of the strongest in the market.</p>
+            </div>
+
+            {/* How to choose */}
+            <h3 id="how-choose">How Do You Choose the Right AI Receptionist?</h3>
+            <p>The right tool depends on three things: your call volume, your industry, and how much you want to customize. If you handle a few calls a day and just need them answered, Rosie or Dialzara will do the job affordably. If you're in legal or finance, Smith.ai's human backup is worth the higher price. If you want fine-tuned call flows, Goodcall is the most flexible. If voice quality is your top concern, Callacy is worth a demo. And if you're already on RingCentral, the bundled option saves you from juggling another vendor. There is no single winner. Match the tool to your actual workflow.</p>
+
+            {/* FAQ */}
+            <h2 id="faq">Frequently Asked Questions</h2>
+            <div>
+              {FAQ_ITEMS.map((item, i) => (
+                <div className="smb-faq-item" key={i}>
+                  <button
+                    className="smb-faq-btn"
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                  >
+                    {item.q}
+                    <span className={`smb-faq-icon${openFaq === i ? ' open' : ''}`}>+</span>
+                  </button>
+                  {openFaq === i && (
+                    <div className="smb-faq-answer">{item.a}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom line */}
+            <div className="smb-bottom-line">
+              <h3 id="bottom-line">The Bottom Line</h3>
+              <p>AI receptionists are no longer a futuristic experiment. They pay for themselves in recovered calls within the first month for most small businesses. The right choice depends on your workflow: pick <strong>Smith.ai</strong> for high-stakes industries, <strong>Dialzara</strong> to test on a budget, <strong>Goodcall</strong> for custom call flows, <strong>Callacy</strong> if voice quality matters most, or <strong>My AI Front Desk</strong> if you want phone, SMS, and chat in one tool. The real question is not which platform is the best on paper. It is how many leads you are losing every week the phone rings and no one answers.</p>
+            </div>
+
           </div>
 
-          <h2 id="why-need">Why Small Businesses Need an AI Receptionist</h2>
-          <p>A full-time receptionist in the US costs roughly $40,000 to $60,000 a year once you factor in salary, benefits, and training. For a small business running on tight margins, that is often the difference between hiring help and not having a front desk at all. The result is predictable. Calls go unanswered during lunch, after hours, on weekends, and any time the team is heads-down on actual work. An <Link href='/'>AI receptionist</Link> removes that trade-off. Here's what it actually does for a small operation:</p>
+          <StickyTOC />
+        </div>{/* smb-outer-wrap */}
 
-          <ul className="feature-list">
-            <li><strong>Answer every call instantly.</strong> No hold music, no missed rings, no calls drowned out by a busy showroom or job site.</li>
-            <li><strong>Works 24/7.</strong> Most service businesses get a meaningful share of calls outside 9 to 5. An AI doesn't clock out at 6 PM.</li>
-            <li><strong>Books appointments in real time.</strong> It checks your calendar live during the call and locks in the slot before the caller hangs up.</li>
-            <li><strong>Qualifies leads.</strong> Instead of dumping every inquiry on you, it asks the right questions and only forwards calls worth your time.</li>
-            <li><strong>Handles unlimited calls at once.</strong> During a sudden rush, ten callers can be helped simultaneously instead of nine going to voicemail.</li>
-            <li><strong>Captures every detail.</strong> Names, numbers, reasons for the call, all logged into your CRM automatically. No paper notes, no forgotten follow-ups.</li>
-            <li><strong>Costs a fraction of a human hire.</strong> Most plans run $50 to $300 a month, compared to $3,300+ a month for a part-time human receptionist.</li>
-          </ul>
-
-          <div className="pullquote">
-            For a <Link href='/industry/dental'>clinic,</Link> a <Link href='/industries/salon-and-spa'>salon</Link>, a <Link href='/industries/law-firm'>law office</Link>, an <Link href='/industries/hvac'>HVAC</Link> crew, a <Link href='/industries/real-estate'>real estate</Link> team, or any <Link href='/industries'>service business</Link> that runs on phone calls, the math is hard to argue with. Every recovered call pays back the monthly cost many times over.
-          </div>
-
-          <h2 id="how-tested">How We Tested These AI Receptionists</h2>
-          <p>Picking eight tools out of thirty-plus isn't done by skimming homepages. To make this list useful and not just another "top 10" written by a <Link href='https://careers.tdsynnex.com/us/en/blogarticle/vendor-marketing-at-td-synnex-us'>vendor's marketing team</Link>, we put each platform through the same evaluation. Here's exactly what we looked at:</p>
-
-          <ul className="test-list">
-            <li><strong>Voice quality on real calls.</strong> We placed test calls to each platform's demo line and judged how natural the AI sounded, how well it handled interruptions, and whether it could hold a normal back-and-forth without sounding robotic.</li>
-            <li><strong>Transparent pricing.</strong> Any vendor that hides basic pricing behind a "talk to sales" wall got marked down. Small business owners need to compare costs without a sales call.</li>
-            <li><strong>Setup time.</strong> We timed how long it takes to go from sign-up to a working receptionist. Anything that needs an IT team or more than a day to launch is the wrong fit for a small business.</li>
-            <li><strong>Real integrations that matter.</strong> Google Calendar, Outlook, HubSpot, Salesforce, Clio, Jobber, Calendly, and Zapier. Tools that only integrate with their own ecosystem lose points.</li>
-            <li><strong>Appointment booking that actually works.</strong> We tested whether the AI books live during the call, sends a scheduling link by text, or just takes a message. The first two convert; the third leaks leads.</li>
-            <li><strong>Honest fine print.</strong> We dug into overage rates, feature gating, and contract terms. A $29 starter plan that doesn't include call transfers isn't really $29.</li>
-            <li><strong>Industry fit.</strong> We checked which platforms handle HIPAA, which have legal/CRM hooks, which serve home services, and which are built for high-volume scenarios.</li>
-          </ul>
-
-          <p>The eight tools below cleared all seven checks. Each one is the right answer for a specific kind of small business, which we call out in the section heading.</p>
-
-          <h2 id="best-8">The 8 Best AI Receptionists Compared</h2>
-          <img
-            src="/BlogPictures/best-ai-receptionist-small-business-in-2026-2.png"
-            alt="Best AI Receptionist for Small Business in 2026"
-            title="Best AI Receptionist for Small Business in 2026"
-            className="article-image"
-          />
-
-          <div className="tool">
-            <h3 className="tool-head">
-              <span className="rank">01</span>
-              <span className="tool-name">Smith.ai</span>
-              <span className="tool-tag">Best AI + Human Hybrid</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>From $95/month (AI-only), $292+/month with human agents</dd>
-              <dt>Best For</dt><dd>Law firms, agencies, and high-stakes professional services</dd>
-            </dl>
-            <p>Smith.ai pioneered the hybrid model and still owns it. The AI handles routine calls, but anything complex gets handed to a trained US-based human agent, which matters in legal and finance where a fumbled intake can mean a lost $5,000 client. It integrates deeply with Clio, HubSpot, Salesforce, and Calendly. The trade-off is price. It is one of the most expensive options here, making it overkill for businesses that just need simple booking.</p>
-          </div>
-
-          <div className="tool">
-            <h3 className="tool-head">
-              <span className="rank">02</span>
-              <span className="tool-name">Dialzara</span>
-              <span className="tool-tag">Best Budget Option</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>From $29/month (60 minutes) up to $199/month</dd>
-              <dt>Best For</dt><dd>Businesses testing AI reception on a tight budget</dd>
-            </dl>
-            <p>Dialzara is the cheapest serious option on the list. For $29 a month, you get a working AI receptionist with 50+ voice choices and decent natural-language handling. The catch sits in the fine print: call transfers are locked behind the $99/month plan, and the $29 tier only includes 60 minutes that active businesses burn through in a week. Overage runs around $0.48/minute. Treat it as a low-risk way to validate the category.</p>
-          </div>
-
-          <div className="tool">
-            <h3 className="tool-head">
-              <span className="rank">03</span>
-              <span className="tool-name">Rosie</span>
-              <span className="tool-tag">Best for Simple Setups</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>From $49/month (250 minutes)</dd>
-              <dt>Best For</dt><dd>Solo operators and very small teams</dd>
-            </dl>
-            <p>Rosie keeps things simple. It answers calls, takes messages, books appointments through a calendar link, and pulls answers from your website or Google Business Profile. A contractor or solo therapist who just wants every call answered does not need a 200-integration platform. If you want deep CRM workflows or advanced routing, Rosie will feel thin compared to bigger competitors.</p>
-          </div>
-
-          <div className="tool">
-            <h3 className="tool-head">
-              <span className="rank">04</span>
-              <span className="tool-name">Goodcall</span>
-              <span className="tool-tag">Best for Custom Workflows</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>From $59/month</dd>
-              <dt>Best For</dt><dd>Tech-forward small businesses that want fine-grained control</dd>
-            </dl>
-            <p>Goodcall is backed by Google's AI fund and built around a visual workflow builder. If you want the AI to ask three specific qualification questions, only book on Tuesdays, and route emergency calls to a specific number, Goodcall lets you configure that without writing code. It integrates with Google Business Profile and Zapier, and offers HIPAA compliance on the right plan, making it a real option for clinics.</p>
-          </div>
-
-          <div className="tool featured">
-            <h3 className="tool-head">
-              <span className="rank">05</span>
-              <span className="tool-name">Callacy</span>
-              <span className="tool-tag">★ Best Overall</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>Custom plans built around call volume</dd>
-              <dt>Best For</dt><dd>Small and mid-sized businesses that want a human-sounding AI receptionist</dd>
-              <dt>Website</dt><dd><Link href='/'>callacy.com</Link></dd>
-            </dl>
-            <p>Callacy stands out for one reason: it actually sounds like a real person. Callers routinely finish entire conversations without realising they spoke to an AI, because the voice handles natural pauses, polite interruptions, and accented speech the way a trained receptionist would. On top of that, it runs the full front-desk workflow: 24/7 answering, lead qualification, calendar booking, smart call routing, and automatic CRM sync. Setup takes hours rather than weeks, and the platform scales from a solo practitioner to a multi-location operation without locking features behind premium tiers.</p>
-          </div>
-
-          <div className="tool">
-            <h3 className="tool-head">
-              <span className="rank">06</span>
-              <span className="tool-name">My AI Front Desk</span>
-              <span className="tool-tag">Best Multi-Channel</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>Free tier available; paid plans from $65/month</dd>
-              <dt>Best For</dt><dd>Businesses that want phone, SMS, web chat, and email handled by one AI</dd>
-            </dl>
-            <p>Most receptionists answer phones and stop there. My AI Front Desk extends the same AI to your website chatbot, SMS, and email, then logs every touchpoint into a built-in CRM. The platform comes preconfigured for hundreds of business types including dental, legal, HVAC, and salons. The free tier is real, not a trial, which makes it one of the easiest ways to test the category risk-free.</p>
-          </div>
-
-          <div className="tool">
-            <h3 className="tool-head">
-              <span className="rank">07</span>
-              <span className="tool-name">RingCentral AI Receptionist</span>
-              <span className="tool-tag">Best for RingCentral Users</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>Bundled with RingCentral plans</dd>
-              <dt>Best For</dt><dd>Companies already using RingCentral for VoIP</dd>
-            </dl>
-            <p>If your business already runs on RingCentral, the native AI Receptionist is an obvious add-on. It handles intent recognition, multi-language support, appointment booking, and smart handoffs inside the phone system you already pay for. Outside the ecosystem, it makes less sense. The standalone value is fine but unremarkable, and the pricing only works if you are already invested.</p>
-          </div>
-
-          <div className="tool">
-            <h3 className="tool-head">
-              <span className="rank">08</span>
-              <span className="tool-name">Trillet</span>
-              <span className="tool-tag">Best New Entrant</span>
-            </h3>
-            <dl className="tool-meta">
-              <dt>Pricing</dt><dd>From $49/month (150 minutes)</dd>
-              <dt>Best For</dt><dd>Small businesses that want modern features without enterprise pricing</dd>
-            </dl>
-            <p>Trillet pairs aggressive pricing with features that competitors charge $100 extra for, including auto-callback scheduling, multi-channel support, and a five-minute setup. It also offers a 28-day money-back guarantee, which removes the typical "is this worth it" risk. The integration library is still catching up to incumbents, but the price-to-feature ratio is one of the strongest in the market.</p>
-          </div>
-
-          <h2 id="faqs">FAQs</h2>
-
-          <details open>
-            <summary>What is the best AI receptionist for small business in 2026?</summary>
-            <p>Callacy is the best overall pick because it combines genuinely human-like voice quality with a full front-desk workflow at SMB-friendly pricing. Smith.ai is the best option for legal and professional services that need human backup, and Goodcall is best for businesses that need custom call workflows.</p>
-          </details>
-          <details>
-            <summary>Can an AI receptionist book appointments?</summary>
-            <p>Yes. Callacy, Smith.ai, Goodcall, and My AI Front Desk all connect to Google Calendar, Outlook, and Calendly and book live during the call.</p>
-          </details>
-          <details>
-            <summary>Is an AI receptionist HIPAA-compliant?</summary>
-            <p>Some are. Goodcall and Smith.ai offer HIPAA-compliant plans with a Business Associate Agreement.</p>
-          </details>
-          <details>
-            <summary>Will callers know they are talking to an AI?</summary>
-            <p>With older platforms, yes. With modern voice AI like Callacy and Smith.ai, most callers do not realise they are speaking with an AI unless they specifically ask.</p>
-          </details>
-
-          <h2 id="bottom-line">The Bottom Line</h2>
-          <p>The AI receptionist market in 2026 is no longer a futuristic experiment. It pays for itself in recovered calls within the first month. Start with Callacy if you care most about voice quality and the full front-desk experience. Pick Smith.ai if you need human backup for high-stakes calls. Try Dialzara if you just want to test for under $30. The real question is not which tool to pick. It is how many leads you are losing every week the phone rings and no one answers.</p>
-
-            </article>
-          </div>
-
-          <EditorialTOC />
-        </div>
-
+      </div>{/* smb-page */}
         <PublicFooter />
-      </div>
     </>
   );
 }
