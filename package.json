@@ -7,36 +7,8 @@
     "dev": "vite",
     "generate-webp": "node scripts/generate-webp.mjs",
     "prebuild": "node scripts/generate-webp.mjs",
-    "build": "tsc -b && vite build && react-snap && node scripts/post-build.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/post-build.mjs",
     "preview": "vite preview"
-  },
-  "reactSnap": {
-    "source": "dist",
-    "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox"],
-    "include": [
-      "/",
-      "/pricing",
-      "/contact-us",
-      "/blog",
-      "/blog/best-ai-receptionist-small-business-in-2026",
-      "/solutions/ai-phone-answering",
-      "/solutions/ai-outbound-calling",
-      "/solutions/ai-lead-qualification",
-      "/solutions/ai-call-center",
-      "/solutions/ai-workflow-automation",
-      "/solutions/missed-call-automation",
-      "/solutions/white-label-ai-calling",
-      "/industries/real-estate",
-      "/industries/healthcare",
-      "/industries/legal",
-      "/industries/home-services",
-      "/industries/automotive",
-      "/industries/financial-services",
-      "/au",
-      "/au/pricing",
-      "/au/contact",
-      "/au/blog"
-    ]
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.1",
@@ -70,12 +42,14 @@
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
+    "puppeteer": "^25.1.0",
     "sharp": "^0.34.5",
     "svgo": "^4.0.1",
     "tailwindcss": "^3.4.15",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.6.3",
     "vite": "^5.4.10",
-    "vite-plugin-image-optimizer": "^2.0.3"
+    "vite-plugin-image-optimizer": "^2.0.3",
+    "vite-plugin-prerender": "^1.0.8"
   }
 }
