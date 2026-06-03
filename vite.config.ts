@@ -21,13 +21,6 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-   vitePrerenderPlugin({
-      staticDir: path.join(__dirname, "dist"),
-      routes: [
-        "/",
-        "/blog/best-ai-receptionist-small-business-in-2026",
-      ],
-    }),
   
   build: {
     target: "esnext",
