@@ -59,7 +59,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                 </div>
 
                 <img
-                  src="/BlogPictures/signs-your-business-needs-ai-receptionist.png"
+                  src="/BlogPictures/signs-your-business-needs-ai-receptionist.webp"
                   alt="signs-your-business-needs-ai-receptionist"
                   title="signs-your-business-needs-ai-receptionist"
                   className="w-full rounded-2xl shadow-xl"
