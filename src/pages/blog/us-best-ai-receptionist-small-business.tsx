@@ -748,6 +748,33 @@ export default function USBestAIReceptionistSmallBusiness() {
           .smb-tool-meta { grid-template-columns: 1fr; }
           .smb-cta-box { padding: 28px 20px; }
         }
+
+        /* ── Dark mode ── */
+        .dark { --brand: #F0F0F0; --brand-soft: #2D1515; --brand-light: #3D1A1A;
+          --bg: #111111; --bg-soft: #1A1A1A; --bg-card: #1C1C1C;
+          --text: #F0F0F0; --text-muted: #9CA3AF; --text-light: #6B7280;
+          --border: #2D2D2D; --border-strong: #3D3D3D;
+          --success-bg: #052e16; --success: #34D399; --success-text: #A7F3D0;
+          --danger-bg: #3B0A0A; --danger: #F87171;
+          --warning-bg: #2D1800; --info-bg: #2A1010; --info: #E57373; }
+        .dark .smb-page { background: var(--bg-soft); }
+        .dark .smb-container { background: var(--bg); }
+        .dark .smb-toc-sidebar { background: var(--bg); }
+        .dark .smb-takeaways { background: #1A1A1A; border-color: #2D2D2D; }
+        .dark .smb-direct-answer { background: #2A1010; }
+        .dark .smb-table-wrap { background: #1C1C1C; border-color: #2D2D2D; }
+        .dark .smb-table-wrap thead { background: #252525; }
+        .dark .smb-table-wrap td, .dark .smb-table-wrap th { border-color: #2D2D2D; }
+        .dark .smb-table-wrap tr.featured { background: #2D1515; }
+        .dark .smb-data-table { background: #1C1C1C; border-color: #2D2D2D; }
+        .dark .smb-data-header { background: #252525; border-color: #2D2D2D; }
+        .dark .smb-data-row { border-color: #2D2D2D; }
+        .dark .smb-tool { border-color: #2D2D2D; }
+        .dark .smb-tool-number { background: #252525; border-color: #2D2D2D; color: #F0F0F0; }
+        .dark .smb-tool-meta-item { background: #1C1C1C; }
+        .dark .smb-faq-item { border-color: #2D2D2D; }
+        .dark .smb-faq-icon { background: #252525; }
+        .dark .smb-bottom-line { background: #1A1A1A; }
       `}</style>
 
       <PublicHeader />
@@ -997,12 +1024,12 @@ export default function USBestAIReceptionistSmallBusiness() {
             {/* Tool 1 */}
             <div className="smb-tool">
             <div className="flex items-center gap-4">
-  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[#d9d0cb] bg-[#f6f4f3] text-black font-medium text-lg">
+  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[#d9d0cb] dark:border-[#3D3D3D] bg-[#f6f4f3] dark:bg-[#252525] text-black dark:text-white font-medium text-lg">
     1
   </div>
 
   <div>
-    <h3 className="text-[18px] font-bold text-[#111827] leading-none">
+    <h3 className="text-[18px] font-bold text-[#111827] dark:text-white leading-none">
       Smith.ai
     </h3>
 

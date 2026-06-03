@@ -46,6 +46,15 @@ const blogPosts = [
     readTime: "28 min",
   },
   {
+    slug: "/blog/phone-answering-mistakes-small-businesses",
+    title: "10 Phone Answering Mistakes Small Businesses Make in 2026",
+    excerpt: "Phone answering mistakes are costing small businesses thousands in lost revenue. Discover the 10 most common call handling errors and exactly how to fix them in 2026.",
+    icon: Phone,
+    color: "from-red-500 to-rose-500",
+    category: "Guide",
+    readTime: "8 min",
+  },
+  {
     slug: "/blog/best-ai-receptionist-small-business-in-2026",
     title: "Best AI Receptionist for Small Business in 2026",
     excerpt: "Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company.",
