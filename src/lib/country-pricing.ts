@@ -86,7 +86,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
     },
     pageTitle: "AI Phone Agents for UK Businesses | Callacy AI",
     metaDescription:
-      "Callacy AI brings intelligent AI phone agents to UK businesses. Handle inbound & outbound calls 24/7. Plans from £69/month excl. VAT. Start with 1st month free (capped at 90 min), no credit card required.",
+      "Callacy AI brings intelligent AI phone agents to UK businesses. Handle inbound & outbound calls 24/7. Plans from £69/month excl. VAT. Start with 1st month free (capped at 90 min),",
     ogDescription:
       "AI phone agents for UK businesses. Plans from £69/month GBP excl. VAT.",
   },
@@ -116,7 +116,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
     },
     pageTitle: "AI Phone Agents for Australian Businesses | Callacy AI",
     metaDescription:
-      "Callacy AI brings intelligent AI phone agents to Australian businesses. Handle inbound & outbound calls 24/7. Plans from A$129/month excl. GST. Start with 1st month free (capped at 90 min), no credit card required.",
+      "Callacy AI brings intelligent AI phone agents to Australian businesses. Handle inbound & outbound calls 24/7. Plans from A$129/month excl. GST. Start with 1st month free (capped at 90 min).",
     ogDescription:
       "AI phone agents for Australian businesses. Plans from A$129/month AUD excl. GST.",
   },
