@@ -121,7 +121,7 @@ export default function Security() {
         </div>
       </section>
 
-      <section className="py-24 px-4 bg-slate-50/50 dark:bg-slate-900/50">
+      <section className="py-24 px-4 bg-slate-50/50 dark:bg-black">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">Certifications & Compliance</motion.h2>

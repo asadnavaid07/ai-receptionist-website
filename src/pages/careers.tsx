@@ -187,7 +187,7 @@ export default function Careers() {
       </section>
 
       {/* ── Perks ── */}
-      <section aria-label="Callacy AI benefits and perks" className="py-16 px-4 bg-slate-50/50 dark:bg-slate-900/50">
+      <section aria-label="Callacy AI benefits and perks" className="py-16 px-4 bg-slate-50/50 dark:bg-black">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
             <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">Why Callacy AI</motion.h2>

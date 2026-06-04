@@ -266,7 +266,7 @@ export default function WhatIsTheBestAIAnsweringService() {
 
                 <div className="not-prose overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-8">
                   <table className="w-full text-sm">
-                    <thead className="bg-slate-50 dark:bg-slate-800">
+                    <thead className="bg-slate-50 dark:bg-black">
                       <tr>
                         <th className="px-4 py-3 text-left font-semibold text-gray-700 dark:text-gray-300">Feature</th>
                         <th className="px-4 py-3 text-left font-semibold text-violet-600 dark:text-violet-400">AI Answering Service</th>

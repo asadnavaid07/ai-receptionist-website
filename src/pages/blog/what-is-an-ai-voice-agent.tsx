@@ -299,7 +299,7 @@ export default function WhatIsAnAIVoiceAgent() {
                 <div className="not-prose overflow-x-auto my-6">
                   <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
                     <thead>
-                      <tr className="bg-gray-100 dark:bg-gray-800">
+                      <tr className="bg-gray-100 dark:bg-black">
                         <th className="text-left px-4 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Feature</th>
                         <th className="text-left px-4 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">AI Voice Agent</th>
                         <th className="text-left px-4 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Human Receptionist</th>
@@ -315,7 +315,7 @@ export default function WhatIsAnAIVoiceAgent() {
                         ["Multilingual Support", "Built-in for most platforms", "Depends on hiring"],
                         ["Consistency", "Same quality every call", "Varies by mood and fatigue"],
                       ].map(([feature, ai, human], i) => (
-                        <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-gray-900" : "bg-gray-50 dark:bg-gray-900/50"}>
+                        <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-black" : "bg-gray-50 dark:bg-black/50"}>
                           <td className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 font-medium text-gray-800 dark:text-gray-200">{feature}</td>
                           <td className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">{ai}</td>
                           <td className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">{human}</td>

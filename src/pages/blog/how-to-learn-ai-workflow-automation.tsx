@@ -95,7 +95,7 @@ export default function HowToLearnAIWorkflowAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -148,7 +148,7 @@ export default function HowToLearnAIWorkflowAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -200,7 +200,7 @@ export default function HowToLearnAIWorkflowAutomation() {
               </p>
 
               <div className="space-y-8">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Workflow className="w-5 h-5 text-purple-500" />
                     Workflows, Triggers, Actions, and Conditions
@@ -210,7 +210,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Database className="w-5 h-5 text-purple-500" />
                     APIs and How Applications Communicate
@@ -220,7 +220,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Lightbulb className="w-5 h-5 text-purple-500" />
                     Large Language Models and Prompting
@@ -230,7 +230,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Code className="w-5 h-5 text-purple-500" />
                     No-Code, Low-Code, and Full-Code Approaches
@@ -240,7 +240,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Zap className="w-5 h-5 text-purple-500" />
                     Data Flow Between Steps
@@ -254,7 +254,7 @@ export default function HowToLearnAIWorkflowAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -270,35 +270,35 @@ export default function HowToLearnAIWorkflowAutomation() {
               </p>
 
               <div className="space-y-6">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 text-purple-600 dark:text-purple-400">Zapier</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     Zapier is the most widely used automation platform in the world, and for good reason. Its interface is clean and approachable, its documentation is excellent, and it integrates with thousands of apps. Zapier has added strong AI features, allowing you to include steps that call AI models directly in your workflows without writing any code. If you are a complete beginner, Zapier is the right starting point. The free tier is limited but sufficient to learn the fundamentals, and the community around it means answers to almost any question are easy to find.
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 text-purple-600 dark:text-purple-400">Make (formerly Integromat)</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     Make is more powerful and more flexible than Zapier, and it is priced more competitively. The visual canvas in Make shows your entire workflow as a network of connected modules, which makes complex automations easier to understand and maintain. Make handles loops, iterators, and advanced data manipulation much more gracefully. Once you are comfortable with the basics on Zapier, Make is the natural next step. Most professional automation freelancers end up doing the majority of their client work here.
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 text-purple-600 dark:text-purple-400">n8n</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     n8n is an open-source automation platform that you can self-host on your own server. This is the choice for people who want full control over their data and infrastructure, or who want to avoid the per-task pricing models of Zapier and Make. n8n requires more technical setup but offers tremendous flexibility. Its community is large and active, and the number of available integrations continues to grow. If you are building automations for clients with data privacy requirements, n8n is often the right tool.
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 text-purple-600 dark:text-purple-400">LangChain and CrewAI</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     LangChain and CrewAI are Python frameworks for building AI agents. Where Zapier and Make connect existing apps together, LangChain and CrewAI let you build AI systems that can reason through complex problems, use tools autonomously, and complete multi-step tasks without human input at each stage. A CrewAI system might have one agent that researches a topic online, a second that writes a draft based on that research, and a third that reviews and refines the output before delivering a finished result. These frameworks require Python knowledge but unlock a completely different level of capability.
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 text-purple-600 dark:text-purple-400">Claude, ChatGPT, and Gemini APIs</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     These serve as the intelligence layer inside your automations. You call these APIs from Zapier, Make, n8n, or your own code to give your workflows the ability to understand language, make judgments, and generate contextually appropriate outputs. Each model has different strengths, and the best automation builders typically develop familiarity with more than one model over time.
@@ -337,7 +337,7 @@ export default function HowToLearnAIWorkflowAutomation() {
               </p>
 
               <div className="space-y-8">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">1</div>
                     <h3 className="text-xl font-semibold">Phase 1: Foundations</h3>
@@ -347,7 +347,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">2</div>
                     <h3 className="text-xl font-semibold">Phase 2: Practice</h3>
@@ -357,7 +357,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">3</div>
                     <h3 className="text-xl font-semibold">Phase 3: Advanced Work and Specialization</h3>
@@ -371,7 +371,7 @@ export default function HowToLearnAIWorkflowAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -405,7 +405,7 @@ export default function HowToLearnAIWorkflowAutomation() {
               </p>
 
               <div className="space-y-6">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Target className="w-5 h-5 text-purple-500" />
                     Intelligent Email Response System
@@ -415,7 +415,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Calendar className="w-5 h-5 text-purple-500" />
                     AI-Powered Content Scheduler
@@ -425,7 +425,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Users className="w-5 h-5 text-purple-500" />
                     Multi-Channel Customer Support System
@@ -435,7 +435,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <TrendingUp className="w-5 h-5 text-purple-500" />
                     Lead Qualification Automation
@@ -449,7 +449,7 @@ export default function HowToLearnAIWorkflowAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -465,7 +465,7 @@ export default function HowToLearnAIWorkflowAutomation() {
               </p>
 
               <div className="space-y-6">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2 text-red-600 dark:text-red-400">
                     <AlertTriangle className="w-5 h-5" />
                     Choosing the wrong tool for the job
@@ -475,7 +475,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2 text-red-600 dark:text-red-400">
                     <AlertTriangle className="w-5 h-5" />
                     Skipping proper testing
@@ -485,7 +485,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2 text-red-600 dark:text-red-400">
                     <AlertTriangle className="w-5 h-5" />
                     Ignoring error handling
@@ -495,7 +495,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2 text-red-600 dark:text-red-400">
                     <AlertTriangle className="w-5 h-5" />
                     Over-automating
@@ -505,7 +505,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2 text-red-600 dark:text-red-400">
                     <AlertTriangle className="w-5 h-5" />
                     Building without documentation
@@ -535,7 +535,7 @@ export default function HowToLearnAIWorkflowAutomation() {
               </p>
 
               <div className="space-y-6">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Users className="w-5 h-5 text-purple-500" />
                     Full-time employment
@@ -545,7 +545,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <DollarSign className="w-5 h-5 text-purple-500" />
                     Freelancing
@@ -555,7 +555,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <TrendingUp className="w-5 h-5 text-purple-500" />
                     Pricing your services effectively
@@ -565,7 +565,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <Target className="w-5 h-5 text-purple-500" />
                     Building a productized service
@@ -575,7 +575,7 @@ export default function HowToLearnAIWorkflowAutomation() {
                   </p>
                 </div>
 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="text-xl font-semibold mb-3 flex items-center gap-2">
                     <TrendingUp className="w-5 h-5 text-purple-500" />
                     Building your reputation
@@ -589,7 +589,7 @@ export default function HowToLearnAIWorkflowAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

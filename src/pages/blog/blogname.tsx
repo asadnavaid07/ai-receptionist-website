@@ -57,14 +57,14 @@ export default function BlogPostTemplate() {
               </p>
               
               <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="font-semibold text-lg mb-2">Key Point 1</h3>
                   <p className="text-muted-foreground">
                     Explanation of the first key point with supporting details.
                   </p>
                 </div>
                 
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                   <h3 className="font-semibold text-lg mb-2">Key Point 2</h3>
                   <p className="text-muted-foreground">
                     Explanation of the second key point with supporting details.

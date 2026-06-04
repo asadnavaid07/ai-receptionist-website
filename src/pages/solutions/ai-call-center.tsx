@@ -21,7 +21,7 @@ function PainCard({ title, description, color, delay }: { title: string; descrip
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay }}
-      className="group p-8 rounded-3xl border border-border/60 bg-white dark:bg-slate-800 shadow-sm hover:shadow-lg transition-all"
+      className="group p-8 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
     >
       <div className={`w-12 h-12 rounded-2xl ${color} flex items-center justify-center mb-6`}>
         <span className="text-2xl font-black text-white">✕</span>
@@ -40,7 +40,7 @@ function FeatureCard({ title, description, icon: Icon, gradient, delay }: { titl
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay }}
-      className="p-8 rounded-3xl border border-border/60 bg-white dark:bg-slate-800 shadow-sm hover:shadow-lg transition-all group"
+      className="p-8 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all group"
     >
       <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform`}>
         <Icon size={22} className="text-white" />
@@ -54,7 +54,7 @@ function FeatureCard({ title, description, icon: Icon, gradient, delay }: { titl
 /* ─── FAQ Item ─── */
 function FAQItem({ question, answer, isOpen, onToggle }: { question: string; answer: string; isOpen: boolean; onToggle: () => void }) {
   return (
-    <div className="rounded-2xl border border-border/60 bg-white dark:bg-slate-800 overflow-hidden shadow-sm">
+    <div className="rounded-2xl border border-border/60 bg-white dark:bg-black overflow-hidden shadow-sm">
       <button
         onClick={onToggle}
         className="w-full p-6 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
@@ -213,7 +213,7 @@ export default function AICallCenterPage() {
           </section>
 
           {/* ─── PAIN POINTS ─── */}
-          <section className="py-24 bg-slate-50 dark:bg-slate-900/50 px-4 sm:px-6 lg:px-8">
+          <section className="py-24 bg-slate-50 dark:bg-black px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
               <div className="text-center mb-16">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-sm font-medium mb-4">
@@ -272,7 +272,7 @@ export default function AICallCenterPage() {
           </section>
 
           {/* ─── FEATURES ─── */}
-          <section className="py-24 bg-slate-50 dark:bg-slate-900/50 px-4 sm:px-6 lg:px-8">
+          <section className="py-24 bg-slate-50 dark:bg-black px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
               <div className="text-center mb-16">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-sm font-medium mb-4">
@@ -318,7 +318,7 @@ export default function AICallCenterPage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-slate-800 shadow-sm hover:shadow-lg transition-all"
+                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
                     >
                       <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
                         {uc.icon}
@@ -337,7 +337,7 @@ export default function AICallCenterPage() {
           </section>
 
           {/* ─── COMPARISON ─── */}
-          <section className="py-24 bg-slate-50 dark:bg-slate-900/50 px-4 sm:px-6 lg:px-8">
+          <section className="py-24 bg-slate-50 dark:bg-black px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-5xl">
               <div className="text-center mb-16">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-sm font-medium mb-4">
@@ -351,11 +351,11 @@ export default function AICallCenterPage() {
                 </h2>
                 <p className="text-muted-foreground">Same job, very different numbers. Here's how an always-on automated line stacks up against running a full phone team.</p>
               </div>
-              <div className="overflow-hidden rounded-3xl border border-border/60 bg-white dark:bg-slate-800 shadow-sm">
+              <div className="overflow-hidden rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-border/50 bg-slate-50 dark:bg-slate-900/50">
+                      <tr className="border-b border-border/50 bg-slate-50 dark:bg-black">
                         <th className="p-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Feature</th>
                         <th className="p-6 text-sm font-semibold uppercase tracking-wider text-primary">Callacy AI Call Center</th>
                         <th className="p-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Traditional Call Center</th>
@@ -432,7 +432,7 @@ export default function AICallCenterPage() {
           </section>
 
           {/* ─── FAQ ─── */}
-          <section className="py-24 bg-slate-50 dark:bg-slate-900/50 px-4 sm:px-6 lg:px-8">
+          <section className="py-24 bg-slate-50 dark:bg-black px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl">
               <div className="text-center mb-16">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-600 dark:text-fuchsia-400 text-sm font-medium mb-4">
@@ -473,7 +473,7 @@ export default function AICallCenterPage() {
                   <a
                     key={i}
                     href={link.href}
-                    className="p-6 rounded-2xl border border-border/60 bg-white dark:bg-slate-800 hover:shadow-md transition-all flex items-center justify-between group"
+                    className="p-6 rounded-2xl border border-border/60 bg-white dark:bg-black hover:shadow-md transition-all flex items-center justify-between group"
                   >
                     <span className={`font-bold text-sm ${link.color}`}>{link.title}</span>
                     <ArrowRight className={`${link.color} group-hover:translate-x-1 transition-transform`} size={16} />

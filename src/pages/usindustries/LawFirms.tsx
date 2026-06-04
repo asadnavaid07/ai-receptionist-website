@@ -192,10 +192,10 @@ export default function RealEsate() {
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -262,7 +262,7 @@ export default function RealEsate() {
         </section>
 
         {/* Bottleneck Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -311,7 +311,7 @@ export default function RealEsate() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">Hi, you've reached [Firm Name]. Are you an existing client, or are you looking to speak with someone about a new matter?</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">I can set up a callback with our intake team. What's the best number and time to reach you?</p>
                   </div>
@@ -342,7 +342,7 @@ export default function RealEsate() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">Can I ask what kind of legal matter you're reaching out about today?</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Got it. We can have someone from our team call you back within the hour. Does that work?</p>
                   </div>
@@ -363,7 +363,7 @@ export default function RealEsate() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">I need to speak to someone today. My court date was just moved to tomorrow.</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Understood. I'm flagging this as urgent right now and will have your attorney notified immediately.</p>
                   </div>
@@ -379,7 +379,7 @@ export default function RealEsate() {
         </section>
 
         {/* Everything Your Practice Needs */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -413,7 +413,7 @@ export default function RealEsate() {
         </section>
 
         {/* Comparison Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -491,7 +491,7 @@ export default function RealEsate() {
         </section>
 
         {/* Your AI Receptionist — 3 blocks + flowchart */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -552,7 +552,7 @@ export default function RealEsate() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
@@ -602,7 +602,7 @@ export default function RealEsate() {
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -635,7 +635,7 @@ export default function RealEsate() {
         </section>
 
         {/* Built for Real Legal Workflows */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -666,7 +666,7 @@ export default function RealEsate() {
         </section>
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -703,7 +703,7 @@ export default function RealEsate() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -728,7 +728,7 @@ export default function RealEsate() {
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -751,7 +751,7 @@ export default function RealEsate() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}

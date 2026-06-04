@@ -164,10 +164,10 @@ export default function HealthcarePage() {
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* ── SECTION 1: HERO ── */}
-        <section className="py-24 mt-16 bg-white dark:bg-gray-900">
+        <section className="py-24 mt-16 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -209,7 +209,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 2: PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+        <section className="py-20 bg-gray-50 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -238,7 +238,7 @@ export default function HealthcarePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white dark:bg-gray-900 p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  className="bg-white dark:bg-black p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
@@ -276,7 +276,7 @@ export default function HealthcarePage() {
                       I need to book an appointment for my child — it's urgent.
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -354,7 +354,7 @@ export default function HealthcarePage() {
                       Can I reschedule my Tuesday appointment to Thursday?
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -394,7 +394,7 @@ export default function HealthcarePage() {
                       This is Sarah Jones — I need a refill for my blood pressure medication.
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -428,7 +428,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 6: FEATURES GRID ── */}
-        <section className="py-20 bg-white dark:bg-gray-900">
+        <section className="py-20 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -466,7 +466,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 7: COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+        <section className="py-20 bg-gray-50 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -540,7 +540,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 8: HOW IT HANDLES CALLS ── */}
-        <section className="py-20 bg-white dark:bg-gray-900">
+        <section className="py-20 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <motion.div
@@ -591,7 +591,7 @@ export default function HealthcarePage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700"
+                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700"
               >
                 <h3 className="text-xl font-bold text-center text-black dark:text-white mb-8">Automated Call Flow</h3>
                 <div className="space-y-6">
@@ -622,7 +622,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 9: HOW CALLACY WORKS ── */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+        <section className="py-20 bg-gray-50 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -677,7 +677,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 11: FAQ ── */}
-        <section className="py-20 bg-white dark:bg-gray-900">
+        <section className="py-20 bg-white dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -702,7 +702,7 @@ export default function HealthcarePage() {
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-gray-800 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-black transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -744,7 +744,7 @@ export default function HealthcarePage() {
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
-                    className="bg-white dark:bg-gray-900 text-red-600 hover:bg-gray-100 dark:bg-gray-800 px-10 py-4 text-lg font-bold"
+                    className="bg-white dark:bg-black text-red-600 hover:bg-gray-100 dark:bg-black px-10 py-4 text-lg font-bold"
                   >
                     Start Free Trial
                   </Button>
@@ -753,7 +753,7 @@ export default function HealthcarePage() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-white text-white hover:bg-white dark:bg-gray-900/10 px-10 py-4 text-lg font-bold"
+                    className="border-white text-white hover:bg-white dark:bg-black/10 px-10 py-4 text-lg font-bold"
                   >
                     Book a Demo
                   </Button>

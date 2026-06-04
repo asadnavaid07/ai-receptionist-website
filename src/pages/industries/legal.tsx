@@ -194,10 +194,10 @@ export default function LawFirm() {
   return (
     <>
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -248,7 +248,7 @@ export default function LawFirm() {
         </section>
 
         {/* Bottleneck Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <p className="text-red-500 text-sm font-medium mb-4">THE PROBLEM</p>
@@ -287,7 +287,7 @@ export default function LawFirm() {
         
 
         {/* Business Needs */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">What Callacy Does for Your Firm</h2>
@@ -315,7 +315,7 @@ export default function LawFirm() {
         </section>
 
         {/* AI vs Traditional */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -350,7 +350,7 @@ export default function LawFirm() {
         </section>
 
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -383,7 +383,7 @@ export default function LawFirm() {
               </div>
 
               {/* Automated Call Flow Visual */}
-              <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
+              <div className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
                 <h3 className="text-xl font-bold text-center mb-8 text-purple-600">Automated Call Flow</h3>
                 <div className="space-y-6 text-center">
                   <div>
@@ -416,7 +416,7 @@ export default function LawFirm() {
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">How Callacy Works</h2>
             <div className="grid md:grid-cols-3 gap-8">
@@ -434,7 +434,7 @@ export default function LawFirm() {
         </section>
 
         {/* Workflows */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">Handles the Full Range of Legal Inquiries</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -449,7 +449,7 @@ export default function LawFirm() {
         </section>
 
         {/* Integrations */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">Connects With the Tools You Already Use</h2>
             <p className="text-center text-gray-600 dark:text-gray-300 mb-12">Easy integration with the platforms your law firm already relies on.</p>
@@ -466,7 +466,7 @@ export default function LawFirm() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
             <div className="space-y-4">
@@ -474,7 +474,7 @@ export default function LawFirm() {
                 <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden">
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 dark:bg-gray-800"
+                    className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 dark:bg-black"
                   >
                     <h3 className="font-medium pr-6">{faq.question}</h3>
                     {expandedFaq === index ? <ChevronUp /> : <ChevronDown />}
@@ -489,7 +489,7 @@ export default function LawFirm() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6">Your Firm Deserves Better Than a Missed Call</h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto">

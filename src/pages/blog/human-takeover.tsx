@@ -101,7 +101,7 @@ export default function HumanTakeover() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -168,7 +168,7 @@ export default function HumanTakeover() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -196,7 +196,7 @@ export default function HumanTakeover() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-12 h-12 mb-4 rounded-xl bg-blue-500/10 flex items-center justify-center">
                     <item.icon className="w-6 h-6 text-blue-500" />
@@ -237,7 +237,7 @@ export default function HumanTakeover() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -254,11 +254,11 @@ export default function HumanTakeover() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-2 text-blue-600 dark:text-blue-400">Internal Trust</h3>
                 <p className="text-muted-foreground">Your team trusts the AI won't mess up because they can always fix it mid-stream</p>
               </div>
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-2 text-cyan-600 dark:text-cyan-400">External Confidence</h3>
                 <p className="text-muted-foreground">Customers sense the AI is backed by real people ready to ensure their satisfaction</p>
               </div>
@@ -271,7 +271,7 @@ export default function HumanTakeover() {
             <h2 className="text-2xl font-bold text-center mb-8">Explore More Features</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <Link href="/au/blogai-call-escalation">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <AlertTriangle className="w-6 h-6 text-white" />
@@ -285,7 +285,7 @@ export default function HumanTakeover() {
                 </div>
               </Link>
               <Link href="/au/blogvoice-based-automation">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
                       <Zap className="w-6 h-6 text-white" />

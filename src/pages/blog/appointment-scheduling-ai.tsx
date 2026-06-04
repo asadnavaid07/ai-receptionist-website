@@ -102,7 +102,7 @@ export default function AppointmentSchedulingAI() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -169,7 +169,7 @@ export default function AppointmentSchedulingAI() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -182,7 +182,7 @@ export default function AppointmentSchedulingAI() {
               </h2>
             </motion.div>
 
-            <div className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 max-w-2xl mx-auto">
+            <div className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 max-w-2xl mx-auto">
               <div className="space-y-4">
                 <div className="flex gap-3">
                   <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-sm font-medium">C</div>
@@ -241,7 +241,7 @@ export default function AppointmentSchedulingAI() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-12 h-12 mb-4 rounded-xl bg-indigo-500/10 flex items-center justify-center">
                     <item.icon className="w-6 h-6 text-indigo-500" />
@@ -254,7 +254,7 @@ export default function AppointmentSchedulingAI() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -268,15 +268,15 @@ export default function AppointmentSchedulingAI() {
             </motion.div>
 
             <div className="space-y-6">
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-3 text-indigo-600 dark:text-indigo-400">Salon Booking</h3>
                 <p className="text-muted-foreground">A client calls at 9 PM: "Hi, I'd like to make an appointment for a haircut with Jessie." The AI has Jessie's calendar, sees she's free tomorrow 2 PM and Friday 4 PM. It offers those, client picks Friday 4 PM. AI books it, says "Done! See you Friday at 4. Don't forget to wear a mask per our policy." Also sends a text confirmation. Two days later the client needs to move it — calls, says "I want to reschedule my haircut." AI finds the appointment, offers Monday slots with Jessie. Client rebooks. Everyone's happy, and the salon staff did nothing manually.</p>
               </div>
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-3 text-blue-600 dark:text-blue-400">Consulting Firm</h3>
                 <p className="text-muted-foreground">Prospects can schedule a sales call. Instead of back-and-forth emails, prospects just call a number, the AI qualifies them ("would you like 30 or 60 minutes? what topic?" collects info) then books on a salesperson's calendar. The salesperson wakes up to find a new meeting on his calendar with details of the prospect's needs. No friction in capturing leads.</p>
               </div>
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-3 text-cyan-600 dark:text-cyan-400">Medical Clinic</h3>
                 <p className="text-muted-foreground">Patients often call to schedule. They used to have 2 receptionists on phones; now AI does the heavy lifting. Patients actually comment how easy it was: "I just told the system when I wanted to come, and it found a slot." The receptionists now deal with more critical tasks like insurance verification, and are less stressed.</p>
               </div>
@@ -289,7 +289,7 @@ export default function AppointmentSchedulingAI() {
             <h2 className="text-2xl font-bold text-center mb-8">Explore More Features</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <Link href="/au/blog/ai-call-routing">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
                       <Zap className="w-6 h-6 text-white" />
@@ -303,7 +303,7 @@ export default function AppointmentSchedulingAI() {
                 </div>
               </Link>
               <Link href="/au/blog/human-takeover">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
                       <Headphones className="w-6 h-6 text-white" />

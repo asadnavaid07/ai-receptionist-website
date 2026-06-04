@@ -105,7 +105,7 @@ export default function LiveHumanCallJumpIn() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -174,7 +174,7 @@ export default function LiveHumanCallJumpIn() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-12 h-12 mb-4 rounded-xl bg-emerald-500/10 flex items-center justify-center">
                     <item.icon className="w-6 h-6 text-emerald-500" />
@@ -187,7 +187,7 @@ export default function LiveHumanCallJumpIn() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -229,7 +229,7 @@ export default function LiveHumanCallJumpIn() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-12 h-12 mb-4 rounded-xl bg-teal-500/10 flex items-center justify-center">
                     <item.icon className="w-6 h-6 text-teal-500" />

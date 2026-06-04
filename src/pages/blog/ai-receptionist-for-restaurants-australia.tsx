@@ -272,29 +272,29 @@ export default function AIReceptionistForRestaurantsAustralia() {
                 <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-gray-200 dark:border-gray-700">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+                      <tr className="bg-gray-50 dark:bg-black border-b border-gray-200 dark:border-gray-700">
                         <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white w-1/3">Dimension</th>
                         <th className="text-left px-6 py-4 font-semibold text-green-700 dark:text-green-400 w-1/3">AI Receptionist</th>
                         <th className="text-left px-6 py-4 font-semibold text-red-600 dark:text-red-400 w-1/3">Traditional Front Desk</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Speed and Availability</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Answers instantly, 24/7, never on hold</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Limited to staffed hours, often delayed</td>
                       </tr>
-                      <tr className="bg-gray-50/50 dark:bg-gray-800/50">
+                      <tr className="bg-gray-50/50 dark:bg-black/50">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Scalability During Rush Hours</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Handles many calls at once without strain</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">One call at a time, easily overwhelmed</td>
                       </tr>
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Consistency in Responses</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Identical, accurate answers every time</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Varies by staff member and stress level</td>
                       </tr>
-                      <tr className="bg-gray-50/50 dark:bg-gray-800/50">
+                      <tr className="bg-gray-50/50 dark:bg-black/50">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Long-Term Operational Efficiency</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Frees staff, lowers cost per interaction</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Ties up paid labour on routine queries</td>

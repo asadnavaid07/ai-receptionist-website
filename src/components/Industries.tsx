@@ -55,7 +55,7 @@ function SolutionCard({ title, description, icon: Icon, href, index, gradient }:
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
       whileHover={{ y: -5 }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/60 bg-white dark:bg-slate-800 p-8 shadow-sm hover:shadow-lg transition-all"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/60 bg-white dark:bg-black p-8 shadow-sm hover:shadow-lg transition-all"
     >
       <div>
         <div className={`mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} shadow-lg`}>
@@ -139,7 +139,7 @@ function FAQSection() {
   ];
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900/50">
+    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-black">
       <div className="mx-auto max-w-3xl">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mb-4">Frequently Asked Questions About AI Voice Solutions</h2>
@@ -351,7 +351,7 @@ export default function IndustriesPage() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="relative hidden lg:block"
               >
-                <div className="rounded-3xl overflow-hidden shadow-2xl border border-border/60 bg-white dark:bg-slate-800">
+                <div className="rounded-3xl overflow-hidden shadow-2xl border border-border/60 bg-white dark:bg-black">
                   <div className="bg-slate-100 dark:bg-slate-900 p-4 border-b border-border/50 flex items-center gap-2">
                     <div className="flex gap-1.5 leading-none">
                       <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
@@ -362,7 +362,7 @@ export default function IndustriesPage() {
                       Callacy.ai/dashboard/voice-analytics
                     </div>
                   </div>
-                  <div className="p-8 space-y-6 bg-slate-50 dark:bg-slate-800/50">
+                  <div className="p-8 space-y-6 bg-slate-50 dark:bg-black/50">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 rounded-xl border border-border/50 bg-white dark:bg-slate-700">
                         <div className="text-xs text-muted-foreground mb-1 font-medium">AVG LATENCY</div>
@@ -404,7 +404,7 @@ export default function IndustriesPage() {
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -right-6 top-1/4 p-4 rounded-2xl bg-white dark:bg-slate-800 border border-border/60 shadow-xl"
+                  className="absolute -right-6 top-1/4 p-4 rounded-2xl bg-white dark:bg-black border border-border/60 shadow-xl"
                 >
                   <div className="flex items-center gap-3">
                     <BarChart3 className="text-emerald-500" size={18} />
@@ -415,7 +415,7 @@ export default function IndustriesPage() {
                 <motion.div
                   animate={{ y: [0, 15, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute -left-10 bottom-1/4 p-4 rounded-2xl bg-white dark:bg-slate-800 border border-border/60 shadow-xl"
+                  className="absolute -left-10 bottom-1/4 p-4 rounded-2xl bg-white dark:bg-black border border-border/60 shadow-xl"
                 >
                   <div className="flex items-center gap-3">
                     <Globe className="text-violet-500" size={18} />
@@ -427,7 +427,7 @@ export default function IndustriesPage() {
           </section>
 
           {/* Industries Grid */}
-          <section className="py-24 bg-slate-50 dark:bg-slate-900/50 px-4 sm:px-6 lg:px-8">
+          <section className="py-24 bg-slate-50 dark:bg-black px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
               <div className="text-center mb-16">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-sm font-medium mb-4">
@@ -501,7 +501,7 @@ export default function IndustriesPage() {
           </section>
 
           {/* How It Works */}
-          <section className="py-32 bg-slate-50 dark:bg-slate-900/50 px-4 sm:px-6 lg:px-8 relative">
+          <section className="py-32 bg-slate-50 dark:bg-black px-4 sm:px-6 lg:px-8 relative">
             <div className="mx-auto max-w-7xl">
               <div className="text-center mb-24">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm font-medium mb-4">
@@ -568,7 +568,7 @@ export default function IndustriesPage() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-6 rounded-2xl border border-border/60 bg-white dark:bg-slate-800 hover:shadow-md transition-all cursor-default"
+                    className="p-6 rounded-2xl border border-border/60 bg-white dark:bg-black hover:shadow-md transition-all cursor-default"
                   >
                     <div className="flex items-center gap-3">
                       <div className={`h-2 w-2 rounded-full flex-shrink-0 ${item.color.split(" ")[1]}`} />

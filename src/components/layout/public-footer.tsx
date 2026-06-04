@@ -14,8 +14,8 @@ export default function PublicFooter() {
   const p = (path: string) => isUS ? `/au${path}` : path;
 
     return (
-     <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 border-t border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 bg-background border-t border-border/50">
+        <div className="max-w-7xl mx-auto  px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-6 gap-8 mb-12">
             <div>
               <div className="flex items-center gap-2 mb-4">

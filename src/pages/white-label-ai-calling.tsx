@@ -81,7 +81,7 @@ export default function WhiteLabelAiCalling() {
         </section>
 
         {/* Launch Your Own Platform */}
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -113,7 +113,7 @@ export default function WhiteLabelAiCalling() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 text-center"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 text-center"
                 >
                   <div className={`w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center`}>
                     <item.icon className="w-7 h-7 text-white" />
@@ -156,7 +156,7 @@ export default function WhiteLabelAiCalling() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-4 p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="flex items-start gap-4 p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
                     <item.icon className="w-6 h-6 text-blue-500" />
@@ -178,7 +178,7 @@ export default function WhiteLabelAiCalling() {
         </section>
 
         {/* Why Agencies Choose Callacy */}
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -204,7 +204,7 @@ export default function WhiteLabelAiCalling() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 text-center"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 text-center"
                 >
                   <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-green-500/10 flex items-center justify-center">
                     <item.icon className="w-6 h-6 text-green-500" />
@@ -228,7 +228,7 @@ export default function WhiteLabelAiCalling() {
             <h2 className="text-2xl font-bold text-center mb-8">Explore More</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <Link href="/voice-workflow-automation">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-rose-500 flex items-center justify-center">
                       <Workflow className="w-6 h-6 text-white" />
@@ -242,7 +242,7 @@ export default function WhiteLabelAiCalling() {
                 </div>
               </Link>
               <Link href="/missed-call-automation">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
                       <Headphones className="w-6 h-6 text-white" />

@@ -219,21 +219,21 @@ export default function BestAIReceptionistForSmallBusiness() {
                 <div className="not-prose overflow-x-auto my-6">
                   <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
                     <thead>
-                      <tr className="bg-gray-100 dark:bg-gray-800">
+                      <tr className="bg-gray-100 dark:bg-black">
                         <th className="text-left px-5 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Option</th>
                         <th className="text-left px-5 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Monthly cost</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">Full-time receptionist (US)</td>
                         <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">$3,750–$4,000 (with benefits)</td>
                       </tr>
-                      <tr className="bg-gray-50 dark:bg-gray-900/50">
+                      <tr className="bg-gray-50 dark:bg-black/50">
                         <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">Traditional answering service (100 calls)</td>
                         <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">$500–$800 (more during busy season)</td>
                       </tr>
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-5 py-3 text-gray-700 dark:text-gray-300">AI receptionist (small business)</td>
                         <td className="px-5 py-3 font-semibold text-primary">$25–$200</td>
                       </tr>

@@ -39,7 +39,7 @@ export default function PublicPageLayout({ children, title, description, activeN
   }, [title, description]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-foreground">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:bg-black text-foreground">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-rose-500/5 rounded-full blur-3xl" />

@@ -369,7 +369,7 @@ export default function BestAIPhoneAnsweringService() {
                 <div className="not-prose overflow-x-auto my-6">
                   <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
                     <thead>
-                      <tr className="bg-gray-100 dark:bg-gray-800">
+                      <tr className="bg-gray-100 dark:bg-black">
                         <th className="text-left px-4 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Service</th>
                         <th className="text-left px-4 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Starting Price</th>
                         <th className="text-left px-4 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Free Trial</th>
@@ -388,7 +388,7 @@ export default function BestAIPhoneAnsweringService() {
                         ["Greetmate", "On request", "Demo available", "Healthcare and HIPAA"],
                         ["Slang.ai / Loman.ai", "$199+/month", "Demo available", "Restaurants"],
                       ].map(([service, price, trial, bestFor], i) => (
-                        <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-gray-900" : "bg-gray-50 dark:bg-gray-900/50"}>
+                        <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-black" : "bg-gray-50 dark:bg-black/50"}>
                           <td className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 font-medium text-gray-800 dark:text-gray-200">{service}</td>
                           <td className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">{price}</td>
                           <td className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">{trial}</td>

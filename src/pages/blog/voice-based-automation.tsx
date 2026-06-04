@@ -101,7 +101,7 @@ export default function VoiceBasedAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -168,7 +168,7 @@ export default function VoiceBasedAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -196,7 +196,7 @@ export default function VoiceBasedAutomation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-12 h-12 mb-4 rounded-xl bg-purple-500/10 flex items-center justify-center">
                     <item.icon className="w-6 h-6 text-purple-500" />
@@ -235,7 +235,7 @@ export default function VoiceBasedAutomation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="text-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="text-center p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-purple-500/10 flex items-center justify-center">
                     <item.icon className="w-7 h-7 text-purple-500" />
@@ -248,7 +248,7 @@ export default function VoiceBasedAutomation() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -262,15 +262,15 @@ export default function VoiceBasedAutomation() {
             </motion.div>
 
             <div className="space-y-6">
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-3 text-purple-600 dark:text-purple-400">Insurance Company</h3>
                 <p className="text-muted-foreground">A policyholder calls: "I want to file a claim for a fender bender." The AI collects incident details, policy number, and initiates the claim in the backend, then emails the caller a claim number and next steps. A process that once required a 15-minute agent call is done in 5 minutes with the AI, and it's all correctly documented.</p>
               </div>
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-3 text-violet-600 dark:text-violet-400">Tech Support</h3>
                 <p className="text-muted-foreground">A user calls about a software bug. The AI logs the bug report: "I've created a ticket #12345 for the issue you described. Our team will investigate, and you'll receive an update via email." The AI also attaches the call summary to the ticket for the support engineer to review.</p>
               </div>
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-3 text-fuchsia-600 dark:text-fuchsia-400">Retail Newsletter</h3>
                 <p className="text-muted-foreground">A caller asks to be added to the newsletter. The AI confirms their email and adds them to the MailChimp list instantly: "You're all set! Check your inbox for a welcome message." What could have been a forgotten note or a manual entry is now done automatically.</p>
               </div>
@@ -284,7 +284,7 @@ export default function VoiceBasedAutomation() {
             <div className="grid md:grid-cols-2 gap-6">
              
               <Link href="/white-label-ai-calling">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-purple-500/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-purple-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center">
                       <Shield className="w-6 h-6 text-white" />

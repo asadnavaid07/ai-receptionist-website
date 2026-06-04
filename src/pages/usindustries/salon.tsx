@@ -192,10 +192,10 @@ const businessNeeds = [
     <>
 
       <PublicHeader />
-        <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
+        <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -292,7 +292,7 @@ const businessNeeds = [
         {/* AI vs Traditional Comparison */}
 
         {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -339,7 +339,7 @@ const businessNeeds = [
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">Hi, I'd like to book a deep tissue massage for this Saturday.</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Absolutely! I have 11 AM and 3 PM available. Which works better for you?</p>
                   </div>
@@ -368,7 +368,7 @@ const businessNeeds = [
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">I need to check a product option before my keratin treatment.</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">No problem! I've flagged that for your stylist and added it to your appointment notes.</p>
                   </div>
@@ -389,7 +389,7 @@ const businessNeeds = [
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">We need to move in by the first of next month, is that possible?</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Absolutely. I'll flag this as urgent and have an agent call you back within the hour to confirm availability.</p>
                   </div>
@@ -402,7 +402,7 @@ const businessNeeds = [
             </div>
           </div>
         </section>
-          <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+          <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -433,7 +433,7 @@ const businessNeeds = [
             </div>
           </div>
         </section>
-         <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+         <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -526,7 +526,7 @@ const businessNeeds = [
           </div>
         </section>
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -586,7 +586,7 @@ const businessNeeds = [
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
@@ -638,7 +638,7 @@ const businessNeeds = [
         {/* ── Feature Showcase 1 ── */}
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -671,7 +671,7 @@ const businessNeeds = [
         </section>
 
         {/* Built for Real Healthcare Workflows */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -703,7 +703,7 @@ const businessNeeds = [
         {/* Everything Your Business Needs */}
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -740,7 +740,7 @@ const businessNeeds = [
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -765,7 +765,7 @@ const businessNeeds = [
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -788,7 +788,7 @@ const businessNeeds = [
         </section>
 
         {/* Bottom Hero Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}

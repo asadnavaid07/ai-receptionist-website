@@ -185,10 +185,10 @@ const howItWorks = [
     <>
 
       <PublicHeader />
-        <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
+        <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -255,7 +255,7 @@ const howItWorks = [
         </section>
 
         {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -294,7 +294,7 @@ const howItWorks = [
         </section>
 
         {/* Features Grid */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -327,7 +327,7 @@ const howItWorks = [
         </section>
 
         {/* Why Security Businesses Choose Callacy */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -354,7 +354,7 @@ const howItWorks = [
         </section>
 
         {/* Comparison Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -456,7 +456,7 @@ const howItWorks = [
         </section>
 
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-4 items-stretch">
               <motion.div
@@ -508,7 +508,7 @@ const howItWorks = [
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
@@ -558,7 +558,7 @@ const howItWorks = [
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -591,7 +591,7 @@ const howItWorks = [
         </section>
 
         {/* Built for Real Security Workflows */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -621,7 +621,7 @@ const howItWorks = [
         </section>
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -658,7 +658,7 @@ const howItWorks = [
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -683,7 +683,7 @@ const howItWorks = [
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -706,7 +706,7 @@ const howItWorks = [
         </section>
 
         {/* Bottom Hero Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}

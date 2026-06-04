@@ -142,9 +142,11 @@ export default function About() {
       title="About Callacy – Built for Businesses Too Busy to Miss a Call"
       description="Callacy was built to ensure no business ever loses a customer just because they were too busy to pick up the phone. AI voice agents that answer, book, and act 24/7."
     >
+      <div className="dark:bg-black">
       {/* Hero */}
       <section aria-label="About Callacy" className="relative py-24 px-4">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <motion.div initial="initial" animate="animate" variants={stagger}>
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
               <Award className="w-4 h-4" />
@@ -207,7 +209,7 @@ export default function About() {
       </section>
 
       {/* The Problem */}
-      <section aria-label="Problems Callacy solves" className="py-24 px-4 bg-slate-50/50 dark:bg-slate-900/50">
+      <section aria-label="Problems Callacy solves" className="py-24 px-4 bg-slate-50/50 dark:bg-black">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-700/10 border border-red-700/20 text-red-700 text-sm font-semibold mb-6">
@@ -330,7 +332,7 @@ export default function About() {
       </section>
 
       {/* Industries */}
-      <section aria-label="Industries Callacy serves" className="py-24 px-4 bg-slate-50/50 dark:bg-slate-900/50">
+      <section aria-label="Industries Callacy serves" className="py-24 px-4 bg-slate-50/50 dark:bg-black">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
@@ -392,7 +394,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section aria-label="Callacy company values" className="py-24 px-4 bg-slate-50/50 dark:bg-slate-900/50">
+      <section aria-label="Callacy company values" className="py-24 px-4 bg-slate-50/50 dark:bg-black">
         <div className="max-w-6xl mx-auto">
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">Our Values</motion.h2>
@@ -444,6 +446,7 @@ export default function About() {
           </motion.div>
         </div>
       </section>
+      </div>
     </PublicPageLayout>
   );
 }

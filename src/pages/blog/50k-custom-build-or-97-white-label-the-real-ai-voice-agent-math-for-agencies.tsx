@@ -368,7 +368,7 @@ export default function AIVoiceAgentMathBlog() {
             </p>
             <table className="w-full border-collapse border border-slate-300 dark:border-slate-600 my-6">
               <thead>
-                <tr className="bg-slate-100 dark:bg-slate-800">
+                <tr className="bg-slate-100 dark:bg-black">
                   <th className="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left">Cost Category</th>
                   <th className="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left">Year 1 (Development & Deployment)</th>
                   <th className="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left">Year 2 (Maintenance & Ops)</th>
@@ -430,7 +430,7 @@ export default function AIVoiceAgentMathBlog() {
             </p>
             <table className="w-full border-collapse border border-slate-300 dark:border-slate-600 my-6">
               <thead>
-                <tr className="bg-slate-100 dark:bg-slate-800">
+                <tr className="bg-slate-100 dark:bg-black">
                   <th className="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left">Cost Category</th>
                   <th className="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left">Year 1 (Subscription & Usage)</th>
                   <th className="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left">Year 2 (Subscription & Usage)</th>

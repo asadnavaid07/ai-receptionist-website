@@ -443,7 +443,7 @@ export default function Blog() {
       <meta name="twitter:card" content="summary_large_image" />
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute top-1/4 right-1/4 w-80 h-80 bg-rose-500/5 rounded-full blur-3xl" />
@@ -487,7 +487,7 @@ export default function Blog() {
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                   activeCategory === cat.name
                     ? "bg-gradient-to-r from-primary to-rose-500 text-white shadow-lg shadow-primary/25"
-                    : "bg-white dark:bg-slate-800 text-muted-foreground hover:text-foreground border border-slate-200 dark:border-slate-700 hover:border-primary/50"
+                    : "bg-white dark:bg-black text-muted-foreground hover:text-foreground border border-slate-200 dark:border-slate-700 hover:border-primary/50"
                 }`}
               >
                 <cat.icon className="w-4 h-4" />
@@ -506,7 +506,7 @@ export default function Blog() {
               <Link href={featuredPost.slug}>
                 <article className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-rose-500 to-pink-600 p-1 cursor-pointer">
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-rose-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative bg-white dark:bg-slate-900 rounded-[22px] p-8 md:p-12">
+                  <div className="relative bg-white dark:bg-black rounded-[22px] p-8 md:p-12">
                     <div className="flex flex-col md:flex-row gap-8 items-start">
                       <div className={`flex-shrink-0 w-20 h-20 rounded-2xl bg-gradient-to-br ${featuredPost.color} flex items-center justify-center shadow-xl`}>
                         <featuredPost.icon className="w-10 h-10 text-white" />
@@ -559,7 +559,7 @@ export default function Blog() {
                   transition={{ delay: i * 0.05 }}
                 >
                   <Link href={post.slug}>
-                    <article className="group h-full relative overflow-hidden rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 hover:border-primary/30 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 flex flex-col">
+                    <article className="group h-full relative overflow-hidden rounded-2xl bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-700/50 hover:border-primary/30 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 flex flex-col">
                       <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${post.color} opacity-0 group-hover:opacity-100 transition-opacity`} />
                       <div className="p-6 flex flex-col flex-1 h-full">
                         <div className="flex items-center justify-between gap-4 mb-4">

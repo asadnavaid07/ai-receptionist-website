@@ -318,42 +318,42 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="bg-white dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
+                      <tr className="bg-white dark:bg-black border-b border-slate-100 dark:border-slate-700">
                         <td className="px-4 py-3 font-medium">Annual cost</td>
                         <td className="px-4 py-3">$588 – $5,988</td>
                         <td className="px-4 py-3">$47,000 – $62,000 fully loaded</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-700">
+                      <tr className="bg-slate-50 dark:bg-black/60 border-b border-slate-100 dark:border-slate-700">
                         <td className="px-4 py-3 font-medium">Availability</td>
                         <td className="px-4 py-3">24/7/365</td>
                         <td className="px-4 py-3">Business hours with PTO and sick days</td>
                       </tr>
-                      <tr className="bg-white dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
+                      <tr className="bg-white dark:bg-black border-b border-slate-100 dark:border-slate-700">
                         <td className="px-4 py-3 font-medium">Emergency response time</td>
                         <td className="px-4 py-3">Under 2 seconds</td>
                         <td className="px-4 py-3">Depends on staffing availability</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-700">
+                      <tr className="bg-slate-50 dark:bg-black/60 border-b border-slate-100 dark:border-slate-700">
                         <td className="px-4 py-3 font-medium">Concurrent call capacity</td>
                         <td className="px-4 py-3">Unlimited</td>
                         <td className="px-4 py-3">One caller at a time</td>
                       </tr>
-                      <tr className="bg-white dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
+                      <tr className="bg-white dark:bg-black border-b border-slate-100 dark:border-slate-700">
                         <td className="px-4 py-3 font-medium">Appointment booking</td>
                         <td className="px-4 py-3">Automated with FSM write-back</td>
                         <td className="px-4 py-3">Manual data entry, error-prone</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-700">
+                      <tr className="bg-slate-50 dark:bg-black/60 border-b border-slate-100 dark:border-slate-700">
                         <td className="px-4 py-3 font-medium">Lead capture rate</td>
                         <td className="px-4 py-3">Consistent across every call</td>
                         <td className="px-4 py-3">Variable by mood, fatigue, shift</td>
                       </tr>
-                      <tr className="bg-white dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
+                      <tr className="bg-white dark:bg-black border-b border-slate-100 dark:border-slate-700">
                         <td className="px-4 py-3 font-medium">Scalability for growth</td>
                         <td className="px-4 py-3">Instant, no hiring needed</td>
                         <td className="px-4 py-3">Requires hiring + training cycles</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/60">
+                      <tr className="bg-slate-50 dark:bg-black/60">
                         <td className="px-4 py-3 font-medium">Cost as % of average SF job</td>
                         <td className="px-4 py-3">0.1-1% per job</td>
                         <td className="px-4 py-3">5-15% per job</td>

@@ -90,7 +90,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 An AI agent is typically built around a loop:
               </p>
               
-              <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 mb-8">
+              <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 p-6 mb-8">
                 <ol className="space-y-4 text-lg">
                   <li className="flex items-start gap-3">
                     <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</span>
@@ -156,7 +156,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
@@ -174,7 +174,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
@@ -192,7 +192,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
@@ -210,7 +210,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
@@ -228,7 +228,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
@@ -300,7 +300,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
                   <p className="text-muted-foreground">{item.description}</p>
@@ -334,7 +334,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
@@ -352,7 +352,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
@@ -370,7 +370,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
@@ -388,7 +388,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
@@ -437,7 +437,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
@@ -484,7 +484,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
@@ -518,7 +518,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
-                className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
@@ -546,7 +546,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
@@ -574,7 +574,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5 }}
-                className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
@@ -602,7 +602,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.6 }}
-                className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center">
@@ -629,7 +629,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.7 }}
-                className="p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
@@ -679,7 +679,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <Clock className="w-8 h-8 text-primary" />
@@ -695,7 +695,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <Shield className="w-8 h-8 text-primary" />
@@ -711,7 +711,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <UserCheck className="w-8 h-8 text-primary" />
@@ -727,7 +727,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <Globe className="w-8 h-8 text-primary" />

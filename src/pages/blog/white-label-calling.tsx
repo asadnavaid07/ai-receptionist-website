@@ -101,7 +101,7 @@ export default function WhiteLabelCalling() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -156,7 +156,7 @@ export default function WhiteLabelCalling() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-12 h-12 mb-4 rounded-xl bg-pink-500/10 flex items-center justify-center">
                     <item.icon className="w-6 h-6 text-pink-500" />
@@ -169,7 +169,7 @@ export default function WhiteLabelCalling() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -195,7 +195,7 @@ export default function WhiteLabelCalling() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="text-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700"
+                  className="text-center p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700"
                 >
                   <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-pink-500/10 flex items-center justify-center">
                     <item.icon className="w-7 h-7 text-pink-500" />
@@ -240,7 +240,7 @@ export default function WhiteLabelCalling() {
           </div>
         </section>
 
-        <section className="py-16 bg-slate-50 dark:bg-slate-900/50">
+        <section className="py-16 bg-slate-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -254,11 +254,11 @@ export default function WhiteLabelCalling() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-2 text-pink-600 dark:text-pink-400">Set Your Own Pricing</h3>
                 <p className="text-muted-foreground">You control your profit margins. Maybe Callacy charges you per minute and you bill per lead or per appointment — you can come up with creative packages.</p>
               </div>
-              <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
                 <h3 className="font-semibold text-lg mb-2 text-rose-600 dark:text-rose-400">Unlimited Growth</h3>
                 <p className="text-muted-foreground">Unlimited subaccounts means your growth isn't artificially limited. If one client suddenly scales up usage massively, you handle it without negotiating new terms.</p>
               </div>
@@ -272,7 +272,7 @@ export default function WhiteLabelCalling() {
             <div className="grid md:grid-cols-2 gap-6">
               
               <Link href="/voice-workflow-automation">
-                <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-pink-500/50 transition-colors cursor-pointer group">
+                <div className="p-6 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-pink-500/50 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
                       <MessageSquare className="w-6 h-6 text-white" />

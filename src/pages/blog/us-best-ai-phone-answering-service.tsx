@@ -289,7 +289,7 @@ export default function USBestAIPhoneAnsweringService() {
                 <div className="not-prose my-8 overflow-x-auto">
                   <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
                     <thead>
-                      <tr className="bg-slate-100 dark:bg-slate-800">
+                      <tr className="bg-slate-100 dark:bg-black">
                         <th className="text-left px-4 py-3 font-semibold text-gray-900 dark:text-white">Factor</th>
                         <th className="text-left px-4 py-3 font-semibold text-violet-600 dark:text-violet-400">AI Phone Answering Service</th>
                         <th className="text-left px-4 py-3 font-semibold text-gray-600 dark:text-gray-400">Human Receptionist</th>
@@ -301,7 +301,7 @@ export default function USBestAIPhoneAnsweringService() {
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">24/7/365</td>
                         <td className="px-4 py-3 text-gray-500">Business hours, with PTO and sick days</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Annual cost</td>
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">$350 – $25,000+</td>
                         <td className="px-4 py-3 text-gray-500">$55,000 – $70,000 fully loaded</td>
@@ -311,7 +311,7 @@ export default function USBestAIPhoneAnsweringService() {
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">Unlimited</td>
                         <td className="px-4 py-3 text-gray-500">One at a time</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Response time</td>
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">Under 2 seconds</td>
                         <td className="px-4 py-3 text-gray-500">Often 4+ rings</td>
@@ -321,7 +321,7 @@ export default function USBestAIPhoneAnsweringService() {
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">Identical every call</td>
                         <td className="px-4 py-3 text-gray-500">Varies by mood, fatigue, shift</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Recruitment, turnover, training</td>
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">None</td>
                         <td className="px-4 py-3 text-gray-500">Ongoing, expensive</td>
@@ -331,7 +331,7 @@ export default function USBestAIPhoneAnsweringService() {
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">Under 1 hour to a few days</td>
                         <td className="px-4 py-3 text-gray-500">Weeks of hiring plus onboarding</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Emotional nuance</td>
                         <td className="px-4 py-3 text-gray-500">Limited, improving fast</td>
                         <td className="px-4 py-3 text-violet-600 dark:text-violet-400 font-medium">Strong</td>

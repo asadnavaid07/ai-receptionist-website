@@ -278,7 +278,7 @@ export default function BestAIAppointmentBookingHealthcare() {
                 <h2 id="comparison">AI Appointment Booking vs Traditional Scheduling</h2>
                 <table className="w-full border-collapse border border-gray-300 dark:border-gray-700 my-6">
                   <thead>
-                    <tr className="bg-gray-100 dark:bg-gray-800">
+                    <tr className="bg-gray-100 dark:bg-black">
                       <th className="border border-gray-300 dark:border-gray-700 p-3 text-left">Factor</th>
                       <th className="border border-gray-300 dark:border-gray-700 p-3 text-left">AI Appointment Booking</th>
                       <th className="border border-gray-300 dark:border-gray-700 p-3 text-left">Traditional Scheduling</th>

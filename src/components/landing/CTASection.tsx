@@ -59,7 +59,7 @@ export default function CTASection({ isUS, email, setEmail }: Props) {
           </div>
 
           <p className="text-sm text-muted-foreground mt-4">
-            1 month free · No credit card required.{" "}
+            1 month free.{" "}
             <span className="text-xs opacity-60">(Trial capped at 90 min)</span>
           </p>
         </m.div>

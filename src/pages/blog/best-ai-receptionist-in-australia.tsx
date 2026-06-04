@@ -181,39 +181,39 @@ export default function BestAIReceptionistInAustralia() {
                 <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-gray-200 dark:border-gray-700">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+                      <tr className="bg-gray-50 dark:bg-black border-b border-gray-200 dark:border-gray-700">
                         <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white w-1/3">Feature</th>
                         <th className="text-left px-6 py-4 font-semibold text-green-700 dark:text-green-400 w-1/3">AI Receptionist</th>
                         <th className="text-left px-6 py-4 font-semibold text-red-600 dark:text-red-400 w-1/3">Hiring Staff</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Availability</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">24/7</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Business hours only</td>
                       </tr>
-                      <tr className="bg-gray-50/50 dark:bg-gray-800/50">
+                      <tr className="bg-gray-50/50 dark:bg-black/50">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Missed Calls</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Rare</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Common during busy periods</td>
                       </tr>
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Monthly Cost</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Predictable</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Salary + benefits</td>
                       </tr>
-                      <tr className="bg-gray-50/50 dark:bg-gray-800/50">
+                      <tr className="bg-gray-50/50 dark:bg-black/50">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Appointment Booking</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Instant</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Manual</td>
                       </tr>
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Scalability</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Easy</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Requires hiring</td>
                       </tr>
-                      <tr className="bg-gray-50/50 dark:bg-gray-800/50">
+                      <tr className="bg-gray-50/50 dark:bg-black/50">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Call Handling Speed</td>
                         <td className="px-6 py-4 text-green-700 dark:text-green-400">Immediate</td>
                         <td className="px-6 py-4 text-red-600 dark:text-red-400">Depends on workload</td>

@@ -192,10 +192,10 @@ const howItWorks = [
       <meta name="description" content="Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care." />
       
       <PublicHeader />
-        <div className="min-h-screen bg-white text-black">
+        <div className="min-h-screen bg-white/80 dark:bg-black">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white text-black">
+        <section className="py-20 mt-16 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -293,7 +293,7 @@ const howItWorks = [
        
 
         {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -337,7 +337,7 @@ const howItWorks = [
 
         {/* ── Feature Showcase 3 ── */}
         
-          <section className="py-20 bg-white text-black">
+          <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -368,7 +368,7 @@ const howItWorks = [
             </div>
           </div>
         </section>
-         <section className="py-20 bg-white text-black">
+         <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -461,7 +461,7 @@ const howItWorks = [
           </div>
         </section>
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 ">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -521,7 +521,7 @@ const howItWorks = [
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
+                className=" rounded-2xl p-8 border border-gray-200 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
@@ -571,7 +571,7 @@ const howItWorks = [
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -604,7 +604,7 @@ const howItWorks = [
         </section>
 
         {/* Built for Real Healthcare Workflows */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -637,7 +637,7 @@ const howItWorks = [
       
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -674,7 +674,7 @@ const howItWorks = [
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -727,7 +727,7 @@ const howItWorks = [
          {/* ── Feature Showcase 3 ── */}
         
         {/* Bottom Hero Section */}
-        <section className="py-20 bg-white text-black">
+        <section className="py-20 bg-white/80 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}

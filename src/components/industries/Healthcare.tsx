@@ -168,13 +168,13 @@ export default function HealthcareIndustry() {
       <meta name="description" content="Transform your medical practice with a 24/7 AI receptionist built for Australian healthcare providers. Every patient call is answered with accuracy, warmth, and speed." />
       
       <PublicHeader />
-        <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
+        <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
         
         {/* Trust Header */}
        
 
         {/* Hero Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -213,7 +213,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* Conversation Examples */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800 text-black dark:text-white">
+        <section className="py-20 bg-gray-50 dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -232,12 +232,12 @@ export default function HealthcareIndustry() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-6"
+                className="bg-white dark:bg-black rounded-2xl border border-gray-200 dark:border-gray-700 p-6"
               >
                 <div className="space-y-4">
                   <div className="flex gap-3">
                     <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 w-6 mt-1">P</span>
-                    <div className="bg-gray-100 dark:bg-gray-800 rounded-xl px-4 py-3 text-sm text-gray-700 dark:text-gray-200 flex-1">
+                    <div className="bg-gray-100 dark:bg-black rounded-xl px-4 py-3 text-sm text-gray-700 dark:text-gray-200 flex-1">
                       What time is my appointment tomorrow?
                     </div>
                   </div>
@@ -255,13 +255,13 @@ export default function HealthcareIndustry() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-6"
+                className="bg-white dark:bg-black rounded-2xl border border-gray-200 dark:border-gray-700 p-6"
               >
                 <p className="text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wide">Take Messages with 99.8% Transcription Accuracy</p>
                 <div className="space-y-4">
                   <div className="flex gap-3">
                     <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 w-6 mt-1">P</span>
-                    <div className="bg-gray-100 dark:bg-gray-800 rounded-xl px-4 py-3 text-sm text-gray-700 dark:text-gray-200 flex-1">
+                    <div className="bg-gray-100 dark:bg-black rounded-xl px-4 py-3 text-sm text-gray-700 dark:text-gray-200 flex-1">
                       I need to reschedule my appointment. I am not able to make it on Friday.
                     </div>
                   </div>
@@ -278,7 +278,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -311,7 +311,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* Built for Real Healthcare Workflows */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -341,7 +341,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* Everything Your Business Needs */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -374,7 +374,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* Comparison Table */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800 text-black dark:text-white">
+        <section className="py-20 bg-gray-50 dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -385,8 +385,8 @@ export default function HealthcareIndustry() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">AI Healthcare Receptionist vs Traditional Reception Team</h2>
             </motion.div>
 
-            <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-              <div className="grid grid-cols-3 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+            <div className="bg-white dark:bg-black rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <div className="grid grid-cols-3 bg-gray-50 dark:bg-black border-b border-gray-200 dark:border-gray-700">
                 <div className="p-4 font-semibold text-gray-700 dark:text-gray-200">Feature</div>
                 <div className="p-4 font-semibold text-red-500 text-center">Callacy AI</div>
                 <div className="p-4 font-semibold text-gray-500 dark:text-gray-400 text-center">Traditional Team</div>
@@ -398,7 +398,7 @@ export default function HealthcareIndustry() {
                 { feature: "Reliability", ai: "No sick days, no staff turnover", traditional: "Affected by absences and resignations" },
                 { feature: "Cost", ai: "Up to 90% lower running costs", traditional: "Ongoing salary and overhead expenses" },
               ].map((row, index) => (
-                <div key={index} className={`grid grid-cols-3 border-b border-gray-100 dark:border-gray-800 ${index % 2 === 0 ? "" : "bg-gray-50 dark:bg-gray-800/50"}`}>
+                <div key={index} className={`grid grid-cols-3 border-b border-gray-100 dark:border-gray-800 ${index % 2 === 0 ? "" : "bg-gray-50 dark:bg-black/50"}`}>
                   <div className="p-4 text-sm font-medium text-gray-700 dark:text-gray-200">{row.feature}</div>
                   <div className="p-4 text-sm text-green-700 text-center flex items-center justify-center gap-1">
                     <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
@@ -412,7 +412,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -449,7 +449,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -474,7 +474,7 @@ export default function HealthcareIndustry() {
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-gray-800 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -497,7 +497,7 @@ export default function HealthcareIndustry() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 bg-white dark:bg-gray-900 text-black dark:text-white border-t border-gray-200 dark:border-gray-700">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white border-t border-gray-200 dark:border-gray-700">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
               Stop Missing Calls That Matter

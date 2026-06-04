@@ -165,10 +165,10 @@ export default function RealEstatePage() {
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* ── HERO ── */}
-        <section className="py-24 mt-16 bg-white dark:bg-gray-900">
+        <section className="py-24 mt-16 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -208,7 +208,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+        <section className="py-20 bg-gray-50 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -234,7 +234,7 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white dark:bg-gray-900 p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
+                  className="bg-white dark:bg-black p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
@@ -272,7 +272,7 @@ export default function RealEstatePage() {
                       Is the property on Maple Street still available?
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -346,7 +346,7 @@ export default function RealEstatePage() {
                       What is the rental price for the 2-bedroom on Oak Ave?
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -386,7 +386,7 @@ export default function RealEstatePage() {
                       We need to move in by the first of next month. Is that possible?
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-gray-900 rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -416,7 +416,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── FEATURES GRID ── */}
-        <section className="py-20 bg-white dark:bg-gray-900">
+        <section className="py-20 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -451,7 +451,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+        <section className="py-20 bg-gray-50 dark:bg-black">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -525,7 +525,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── HOW IT HANDLES CALLS ── */}
-        <section className="py-20 bg-white dark:bg-gray-900">
+        <section className="py-20 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -583,7 +583,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── HOW A CALL BECOMES A DEAL ── */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+        <section className="py-20 bg-gray-50 dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -634,7 +634,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── WORKFLOW ITEMS ── */}
-        <section className="py-20 bg-white dark:bg-gray-900">
+        <section className="py-20 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -701,7 +701,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── INTEGRATIONS ── */}
-        <section className="py-20 bg-white dark:bg-gray-900">
+        <section className="py-20 bg-white dark:bg-black">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -735,7 +735,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+        <section className="py-20 bg-gray-50 dark:bg-black">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -756,11 +756,11 @@ export default function RealEstatePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
-                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-900"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-black"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-gray-800 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-black transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -802,7 +802,7 @@ export default function RealEstatePage() {
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
-                    className="bg-white dark:bg-gray-900 text-red-600 hover:bg-gray-100 dark:bg-gray-800 px-10 py-4 text-lg font-bold"
+                    className="bg-white dark:bg-black text-red-600 hover:bg-gray-100 dark:bg-black px-10 py-4 text-lg font-bold"
                   >
                     Start Free Trial
                   </Button>

@@ -278,24 +278,24 @@ export default function HowDoesAnAIReceptionistWork() {
                 <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-gray-200 dark:border-gray-700">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+                      <tr className="bg-gray-50 dark:bg-black border-b border-gray-200 dark:border-gray-700">
                         <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white w-1/3">Pricing Model</th>
                         <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white w-1/3">Best For</th>
                         <th className="text-left px-6 py-4 font-semibold text-gray-900 dark:text-white w-1/3">What to Watch</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Pay-per-minute</td>
                         <td className="px-6 py-4 text-gray-600 dark:text-gray-300">Low or seasonal call volume</td>
                         <td className="px-6 py-4 text-amber-600 dark:text-amber-400">Costs spike in busy months</td>
                       </tr>
-                      <tr className="bg-gray-50/50 dark:bg-gray-800/50">
+                      <tr className="bg-gray-50/50 dark:bg-black/50">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Monthly subscription</td>
                         <td className="px-6 py-4 text-gray-600 dark:text-gray-300">Steady, predictable volume</td>
                         <td className="px-6 py-4 text-amber-600 dark:text-amber-400">Overage fees past the cap</td>
                       </tr>
-                      <tr className="bg-white dark:bg-gray-900">
+                      <tr className="bg-white dark:bg-black">
                         <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">Tiered / feature-based</td>
                         <td className="px-6 py-4 text-gray-600 dark:text-gray-300">Growing or complex needs</td>
                         <td className="px-6 py-4 text-amber-600 dark:text-amber-400">Add-ons and setup fees</td>

@@ -68,7 +68,7 @@ export default function GDPR() {
         </div>
       </section>
 
-      <section className="py-16 px-4 pb-24 bg-slate-50/50 dark:bg-slate-900/50">
+      <section className="py-16 px-4 pb-24 bg-slate-50/50 dark:bg-black">
         <div className="max-w-4xl mx-auto">
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
             <motion.h2 variants={fadeInUp} className="text-3xl font-bold mb-4">Our GDPR Commitments</motion.h2>

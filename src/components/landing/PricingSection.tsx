@@ -109,7 +109,7 @@ export default function PricingSection({ isUS, countryConfig, pricing }: Props) 
           </m.h3>
           <m.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {isUS
-              ? "Whether you are a small business owner tired of missing calls after hours or an enterprise team managing high call volumes across multiple locations, Callacy has a plan built around your actual needs. Every new account starts with one full month free, capped at 90 minutes, no credit card required. Flat monthly rates. Transparent overage pricing. No surprise charges at the end of the month."
+              ? "Whether you are a small business owner tired of missing calls after hours or an enterprise team managing high call volumes across multiple locations, Callacy has a plan built around your actual needs. Every new account starts with one full month free, capped at 90 minutes. Flat monthly rates. Transparent overage pricing. No surprise charges at the end of the month."
               : <span>Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).</span>}
           </m.p>
           <m.div variants={fadeInUp} className="mt-4 inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary">
@@ -139,7 +139,8 @@ export default function PricingSection({ isUS, countryConfig, pricing }: Props) 
         >
           {plans.map((plan, index) => (
             <m.div key={index} variants={fadeInUp}>
-              <Card className={`h-full relative ${plan.popular ? "border-primary bg-primary/5" : "bg-card/50 border-border/50"}`}>
+              <Card className={`h-full relative group overflow-hidden ${plan.popular ? "border-primary bg-primary/5" : "bg-card/50 border-border/50"} hover:shadow-xl transition-all duration-300`}>
+                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${plan.popular ? "from-red-500 to-red-700" : "from-slate-400 to-slate-600"} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
                 {plan.popular && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                     <span className="bg-gradient-to-r from-red-700 to-red-800 text-white text-xs font-semibold px-3 py-1 rounded-full">

@@ -49,7 +49,8 @@ export default function HowItWorksSection({ isUS }: Props) {
             className="relative flex flex-col md:flex-row items-center gap-8 mb-16"
           >
             <div className="flex-1 md:text-right order-2 md:order-1">
-              <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all">
+              <div className="bg-background rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all group relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-600 to-red-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="flex items-center gap-3 mb-4 md:justify-end">
                   <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 text-xs font-bold rounded-full">5 MIN</span>
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center shadow-lg">
@@ -63,9 +64,9 @@ export default function HowItWorksSection({ isUS }: Props) {
                     : "Start from an industry template, tune the personality, and pick a voice that fits the brand. Done."}
                 </p>
                 <div className="flex flex-wrap gap-2 md:justify-end">
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Industry Templates</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Custom Prompts</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Voice Selection</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Industry Templates</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Custom Prompts</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Voice Selection</span>
                 </div>
               </div>
             </div>
@@ -96,7 +97,8 @@ export default function HowItWorksSection({ isUS }: Props) {
             </div>
 
             <div className="flex-1">
-              <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all">
+              <div className="bg-background rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all group relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-rose-500 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-lg">
                     <MessageSquare className="w-6 h-6 text-white" />
@@ -110,9 +112,9 @@ export default function HowItWorksSection({ isUS }: Props) {
                     : "Run real simulated calls through our testing suite. 30+ edge cases checked automatically, with live previews and voice samples."}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Live Preview</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Edge Case Testing</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Voice Samples</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Live Preview</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Edge Case Testing</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Voice Samples</span>
                 </div>
               </div>
             </div>
@@ -127,7 +129,8 @@ export default function HowItWorksSection({ isUS }: Props) {
             className="relative flex flex-col md:flex-row items-center gap-8 mb-16"
           >
             <div className="flex-1 md:text-right order-2 md:order-1">
-              <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all">
+              <div className="bg-background rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all group relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-orange-500 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="flex items-center gap-3 mb-4 md:justify-end">
                   <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-600 text-xs font-bold rounded-full">1 CLICK</span>
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg">
@@ -141,9 +144,9 @@ export default function HowItWorksSection({ isUS }: Props) {
                     : "One click to go live on phone, web, SMS, and API. Instant global availability."}
                 </p>
                 <div className="flex flex-wrap gap-2 md:justify-end">
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Phone Calls</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Web Widget</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">SMS & API</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Phone Calls</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Web Widget</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">SMS & API</span>
                 </div>
               </div>
             </div>
@@ -174,7 +177,8 @@ export default function HowItWorksSection({ isUS }: Props) {
             </div>
 
             <div className="flex-1">
-              <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all">
+              <div className="bg-background rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all group relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-500 to-green-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-lg">
                     <Globe className="w-6 h-6 text-white" />
@@ -188,9 +192,9 @@ export default function HowItWorksSection({ isUS }: Props) {
                     : "Handle thousands of concurrent calls. Watch sentiment scores, call summaries, and workflow outcomes in real time, with optimization tips that improve performance as you grow."}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Live Dashboard</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Call Analytics</span>
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs">Auto-Optimization</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Live Dashboard</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Call Analytics</span>
+                  <span className="px-2 py-1 bg-slate-100 dark:bg-black rounded text-xs">Auto-Optimization</span>
                 </div>
               </div>
             </div>
@@ -204,19 +208,19 @@ export default function HowItWorksSection({ isUS }: Props) {
           viewport={{ once: true }}
           className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"
         >
-          <div className="p-6 bg-white/80 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="text-3xl font-bold text-primary mb-1">99.9%</div>
             <div className="text-sm text-muted-foreground">Uptime SLA</div>
           </div>
-          <div className="p-6 bg-white/80 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="text-3xl font-bold text-primary mb-1">&lt;1s</div>
             <div className="text-sm text-muted-foreground">Response Time</div>
           </div>
-          <div className="p-6 bg-white/80 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="text-3xl font-bold text-primary mb-1">10M+</div>
             <div className="text-sm text-muted-foreground">Calls Handled</div>
           </div>
-          <div className="p-6 bg-white/80 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="text-3xl font-bold text-primary mb-1">12x</div>
             <div className="text-sm text-muted-foreground">ROI Improvement</div>
           </div>

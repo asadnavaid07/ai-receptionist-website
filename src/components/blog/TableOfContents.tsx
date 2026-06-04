@@ -71,7 +71,7 @@ export default function TableOfContents() {
         maxHeight: "calc(100vh - 8rem)",
       }}
     >
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-lg overflow-hidden">
+      <div className="bg-white dark:bg-black border border-slate-200 dark:border-slate-700 rounded-2xl shadow-lg overflow-hidden">
         <button
           onClick={() => setIsOpen((v) => !v)}
           className="flex items-center gap-2 w-full px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"

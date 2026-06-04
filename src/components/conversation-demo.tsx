@@ -536,31 +536,31 @@ const waveformHeights = [10, 14, 20, 13, 27, 17, 33, 16, 23, 36, 18, 44, 29, 19,
 
 return (
   <div id="demo" className="w-full  px-3">
-    <Card className="relative mx-auto grid w-full   max-w-[1350px] grid-cols-[1.04fr_1fr] overflow-hidden rounded-[39px] border-2 border-transparent dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a] via-[#0f172a] to-[#1a1040] dark:bg-none dark:bg-card md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
+    <Card className="relative mx-auto grid w-full   max-w-6xl  grid-cols-[1.04fr_1fr] overflow-hidden rounded-[39px] border-2  dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 dark:bg-none dark:bg-black backdrop-blur-xl border-white/10 shadow-2xl shadow-violet-900/30 md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
       <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_17%_10%,rgba(255,0,0,.15),transparent_27%)]" />
 
       {/* Left */}
       <div className="relative z-[1] flex flex-col gap-3 border-r border-white/15  py-10 px-5 max-md:border-b max-md:border-r-0 max-md:px-7 max-md:py-8 max-sm:px-[18px]">
-        <div className="mb-[17px] flex items-center gap-3.5 text-base font-extrabold text-[#ff1414] max-sm:text-[13px]">
+        <div className=" flex items-center gap-3.5 text-sm text-red-400 font-medium max-sm:text-[13px]">
           <motion.span
-            className="h-[22px] w-[22px] rounded-full text-white bg-[#ff1414] "
+            className="h-3 w-3 rounded-full text-white bg-red-500 "
             animate={{ scale: [1, 1.16, 1], opacity: [1, 0.78, 1] }}
             transition={{ duration: 1.8, repeat: Infinity }}
           />
           Don't Take Our Word For It. Talk to It.
         </div>
 
-        <h3 className="text-3xl sm:text-4xl md:text-5xl text-white leading-none text-start tracking-normal">
-          Try It <span className="text-[#ff1414]">Right Now</span>
+        <h3 className="text-3xl md:text-4xl font-bold text-white   leading-tight">
+          Try It <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
         </h3>
 
-        <p className=" max-w-[700px] text-white text-[15px] text-start font-medium leading-[1.52]  max-sm:text-sm">
+        <p className=" text-slate-400 text-sm mb-5 ">
           {countryConfig
             ? "People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself."
             : "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."}
         </p>
 
-        <div className=" grid grid-cols-4 gap-5 max-md:grid-cols-2 max-md:gap-3">
+        <div className="grid grid-cols-4 gap-1.5 mb-3">
           {DEMO_AGENTS.map((agent) => {
             const active = !isCustomMode && selectedScenario === agent.id;
 
@@ -568,16 +568,10 @@ return (
               <button
                 key={agent.id}
                 onClick={() => handleSelectAgent(agent.id)}
-                className={`flex min-h-[80px] flex-col items-center justify-center gap-2.5 rounded-2xl border  text-center text-[15px] font-bold transition duration-200 max-md:min-h-[94px] max-sm:text-[13px] ${
-                  active
-                    ? "border-[#ff1414]  bg-[radial-gradient(circle_at_50%_0%,rgba(255,0,0,.18),transparent_60%),rgba(10,0,0,.88)]  shadow-[0_0_26px_rgba(255,0,0,.34),inset_0_0_0_1px_rgba(255,20,20,.35)]"
-                    : "border-white/15  hover:border-[#ff1414] hover:bg-[radial-gradient(circle_at_50%_0%,rgba(255,0,0,.18),transparent_60%),rgba(10,0,0,.88)] hover: hover:shadow-[0_0_26px_rgba(255,0,0,.34),inset_0_0_0_1px_rgba(255,20,20,.35)]"
-                }`}
+               className={`flex flex-col items-center gap-1 p-2 rounded-xl border transition-all duration-200 text-center ${!isCustomMode && selectedScenario === agent.id ? 'bg-white/10 border-white/30 shadow-lg shadow-violet-500/10' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.07] hover:border-white/20'}`}
               >
-                <span className="text-[25px] text-white leading-none drop-shadow-[0_0_10px_rgba(255,0,0,.55)]">
-                  {agent.emoji}
-                </span>
-                <span className='text-white'>{agent.label}</span>
+                 <span className="text-lg leading-none">{agent.emoji}</span>
+                    <span className={`text-[10px] font-medium leading-tight ${!isCustomMode && selectedScenario === agent.id ? 'text-white' : 'text-slate-400'}`}>{agent.label}</span>
               </button>
             );
           })}
@@ -585,88 +579,95 @@ return (
 
         <button
           onClick={handleSelectCustom}
-          className=" grid min-h-[60px] w-full grid-cols-[80px_1fr_33px] items-center gap-6 rounded-[18px] border border-[#ff1414]/30 bg-[linear-gradient(90deg,rgba(255,0,0,.045),rgba(255,255,255,.015)),rgba(6,6,6,.9)] px-[35px] py-3 text-left  transition duration-200 hover:-translate-y-px hover:border-[#ff1414]/70 hover:shadow-[0_16px_40px_rgba(255,0,0,.12)] max-md:grid-cols-[58px_1fr_24px] max-md:p-[18px]"
+        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all duration-200 mb-3 text-left ${isCustomMode ? 'bg-gradient-to-r from-violet-900/40 to-fuchsia-900/30 border-violet-500/40 shadow-lg shadow-violet-500/10' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.06] hover:border-white/20'}`}
         >
-          <span className="grid h-[62px] w-[62px] place-items-center rounded-full border border-[#ff1414]/50  text-3xl shadow-[0_0_23px_rgba(255,0,0,.48)] max-md:h-[50px] max-md:w-[50px]">
-            🌐
-          </span>
-          <span className="min-w-0">
-            <strong className="mb-2 block text-[17px] leading-tight text-white ">Try with your own website</strong>
-            <span className="block text-xs font-semibold leading-normal text-white ]">
-              Get a personalized agent built around your business in under three minutes.
-            </span>
-          </span>
-          <span className="text-[42px] font-light leading-none text-[#ff1414]">›</span>
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all ${isCustomMode ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500' : 'bg-white/8'}`}>
+                  <span className="text-sm">🌐</span>
+                </div>
+                          <div className="flex-1 min-w-0">
+                  <p className={`text-xs font-semibold leading-tight ${isCustomMode ? 'text-white' : 'text-slate-300'}`}>Try with your own website</p>
+                  <p className="text-[10px] text-slate-500 mt-0.5">Get a personalized agent built around your business in under three minutes.</p>
+                </div>
+ {isCustomMode && (
+                  <span className="text-[9px] font-bold text-violet-400 bg-violet-500/15 border border-violet-500/30 px-2 py-0.5 rounded-full flex-shrink-0">CUSTOM</span>
+                )}
         </button>
 
-        {isCustomMode ? (
-          <div className="rounded-[18px] border border-[#ff1414]/30  d p-5">
-            <p className="mb-1 text-sm font-semibold text-white ">Your Business</p>
-            <p className="mb-4 text-xs text-white">Enter your website and we'll build a personalized AI agent for you.</p>
-            <div className="flex gap-2">
-             <input
-  type="url"
-  value={customUrl}
-  onChange={(e) => setCustomUrl(e.target.value)}
-  placeholder="https://yourbusiness.com"
-  className="min-w-0 flex-1 rounded-lg border border-[#ff1414]/25 bg-black text-red-500 placeholder:text-red-500/40 px-3 py-2 focus:border-[#ff1414]/70 focus:outline-none focus:ring-1 focus:ring-[#ff1414]/30"
-  style={{ fontSize: "16px" }}
-/>
-              <button
-                disabled={!customUrl.trim()}
-                onClick={() => {
-                  const raw = customUrl.trim();
-                  if (!raw || !onBuildWebsite) return;
-                  (document.activeElement as HTMLElement)?.blur();
-                  const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-                  onBuildWebsite(url);
-                }}
-                className="flex items-center gap-1.5 rounded-lg text-white bg-[#ff1414] px-4 py-2 text-xs font-bold  shadow-[0_0_22px_rgba(255,0,0,.35)] transition disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <Sparkles className="h-3 w-3" />
-                Build
-              </button>
+         {isCustomMode ? (
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-900/20 to-fuchsia-900/10 border border-violet-500/20 overflow-hidden">
+                  <p className="text-white font-semibold text-xs mb-0.5">Your Business</p>
+                  <p className="text-slate-400 text-[11px] mb-3">Enter your website and we'll build a personalized AI agent for you.</p>
+                  <div className="flex gap-2">
+                    {/* Wrapper div forces flex item to shrink — plain <input> can resist min-w-0 on iOS Safari */}
+                    <div className="flex-1 min-w-0 overflow-hidden">
+                      <input
+                        type="url"
+                        value={customUrl}
+                        onChange={e => setCustomUrl(e.target.value)}
+                        placeholder="https://yourbusiness.com"
+                        className="w-full bg-white/[0.06] border border-white/[0.12] rounded-lg px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/60 transition-colors"
+                        style={{ fontSize: '16px' }}
+                      />
+                    </div>
+                    <button
+                      disabled={!customUrl.trim()}
+                      onClick={() => {
+                        const url = customUrl.trim();
+                        if (!url || !onBuildWebsite) return;
+                        (document.activeElement as HTMLElement)?.blur();
+                        onBuildWebsite(url);
+                      }}
+                      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-lg shadow-violet-900/40"
+                      style={{ touchAction: 'manipulation' }}
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      Build
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-2xl">{activeAgent.emoji}</span>
+                    <div>
+                      <p className="text-white font-semibold text-sm">{activeAgent.business}</p>
+                      <p className="text-slate-400 text-xs">AI Receptionist</p>
+                    </div>
+                  </div>
+                  <p className="text-slate-400 text-xs leading-relaxed">{activeAgent.description}</p>
+                </div>
+              )}
             </div>
-          </div>
-        ) : (
-          <button className="grid min-h-[80px] w-full grid-cols-[80px_1fr_33px] items-center gap-[17px] rounded-[18px] border border-[#ff1414]/30 bg-[linear-gradient(90deg,rgba(255,0,0,.045),rgba(255,255,255,.015)),rgba(6,6,6,.9)] px-5 py-2 text-left  transition duration-200 hover:-translate-y-px hover:border-[#ff1414]/70 max-md:grid-cols-[58px_1fr_24px] max-md:p-[18px]">
-            <span className="grid h-[62px] w-[62px] place-items-center rounded-full border border-[#ff1414]/50 bg-[radial-gradient(circle,rgba(255,0,0,.42),rgba(70,0,0,.18)_50%,rgba(0,0,0,.72)_70%)] text-3xl shadow-[0_0_23px_rgba(255,0,0,.48)] max-md:h-[50px] max-md:w-[50px]">
-              {activeAgent.emoji}
-            </span>
-            <span className="min-w-0">
-              <strong className="mb-1 block text-[17px] leading-tight text-white">{activeAgent.business}</strong>
-              <span className="mb-1.5 block text-[15px] font-extrabold text-[#ff1414]">AI Receptionist</span>
-              <span className="block text-xs font-semibold leading-normal text-white">{activeAgent.description}</span>
-            </span>
-            <span className="text-[42px] font-light leading-none text-[#ff1414]">›</span>
-          </button>
-        )}
-      </div>
 
       {/* Right */}
       <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0 md:min-h-[520px]">
 
         <div className="relative z-[1] flex flex-col items-center">
           {/* Waveform — full width, capped */}
-          <div className="mb-6 flex h-[44px] w-full max-w-[340px] sm:max-w-[410px] items-end justify-center gap-[3px] px-4 drop-shadow-[0_0_10px_rgba(255,0,0,.75)]">
-            {waveformBars.map((i) => (
-              <motion.div
-                key={i}
-                className="w-[3px] rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700"
-                animate={{ height: [8, waveformHeights[i] ?? 24, 8] }}
-                transition={{ duration: 0.72, repeat: Infinity, delay: i * 0.04, ease: "easeInOut" }}
-              />
-            ))}
-          </div>
+        <div className="flex items-end gap-[2px] h-16">
+                    {waveformBars.map((i) => (
+                      <motion.div key={i} className={`w-1 rounded-full ${isConnected ? 'bg-gradient-to-t from-violet-600 to-fuchsia-400' : 'bg-white/10'}`}
+                        animate={isConnected ? { height: [8, Math.random() * 48 + 8, 8] } : { height: 8 }}
+                        transition={{ duration: 0.5 + Math.random() * 0.5, repeat: Infinity, delay: i * 0.05, ease: "easeInOut" }} />
+                    ))}
+                  </div>
 
           {/* Mic button ring — responsive size */}
-          <div className="relative grid h-[180px] w-[180px] sm:h-[220px] sm:w-[220px] md:h-[246px] md:w-[246px] place-items-center rounded-full bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 shadow-xl shadow-violet-500/30">
+          <div className="relative grid my-4 place-items-center rounded-full ">
             <motion.button
               onClick={handleMicClick}
               disabled={state === "connecting" || isVerifying}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className="relative h-24 w-24 sm:h-28 sm:w-28 rounded-full flex items-center justify-center bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 shadow-xl shadow-violet-500/30 disabled:opacity-70"
+           className={`relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 ${
+                        state === 'error'
+                          ? 'bg-gradient-to-br from-red-600 to-red-700 text-white shadow-xl shadow-red-500/30'
+                          : isConnected
+                            ? 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-2xl shadow-violet-500/50'
+                            : (state === 'connecting' || isVerifying)
+                              ? 'bg-gradient-to-br from-violet-600/50 to-fuchsia-600/50 text-white/70'
+                              : 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50'
+                      }`}
             >
               {(isVerifying || state === "connecting") ? (
                 <Loader2 className="h-10 w-10 sm:h-[50px] sm:w-[50px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
@@ -680,8 +681,8 @@ return (
             </motion.button>
           </div>
 
-          <div className="mt-6 text-center">
-            <strong className="mb-2 block text-xl sm:text-2xl text-white leading-none">
+          <div className="text-center">
+            <strong className="text-slate-300 font-medium">
               {isConnected ? "Tap to end call" : state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
             </strong>
             <p className="mx-auto max-w-[260px] sm:max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">

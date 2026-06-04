@@ -315,7 +315,7 @@ export default function TopAIReceptionistSydney() {
                 <div className="not-prose my-8 overflow-x-auto">
                   <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
                     <thead>
-                      <tr className="bg-slate-100 dark:bg-slate-800">
+                      <tr className="bg-slate-100 dark:bg-black">
                         <th className="text-left px-4 py-3 font-semibold text-gray-900 dark:text-white">Factor</th>
                         <th className="text-left px-4 py-3 font-semibold text-blue-600 dark:text-blue-400">AI Receptionist</th>
                         <th className="text-left px-4 py-3 font-semibold text-gray-600 dark:text-gray-400">Traditional Reception</th>
@@ -327,7 +327,7 @@ export default function TopAIReceptionistSydney() {
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">24/7/365</td>
                         <td className="px-4 py-3 text-gray-500">Business hours only</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Annual cost</td>
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">$1,200 – $36,000</td>
                         <td className="px-4 py-3 text-gray-500">$68,000 – $85,000 fully loaded</td>
@@ -337,7 +337,7 @@ export default function TopAIReceptionistSydney() {
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">Unlimited</td>
                         <td className="px-4 py-3 text-gray-500">One at a time</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Response time</td>
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">Under 2 seconds</td>
                         <td className="px-4 py-3 text-gray-500">Often 4+ rings</td>
@@ -347,7 +347,7 @@ export default function TopAIReceptionistSydney() {
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">Identical every call</td>
                         <td className="px-4 py-3 text-gray-500">Varies by mood, shift, fatigue</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Sick leave, turnover, recruitment</td>
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">None</td>
                         <td className="px-4 py-3 text-gray-500">Ongoing reality</td>
@@ -357,7 +357,7 @@ export default function TopAIReceptionistSydney() {
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">Hours to days</td>
                         <td className="px-4 py-3 text-gray-500">Weeks of recruitment plus training</td>
                       </tr>
-                      <tr className="bg-slate-50 dark:bg-slate-800/50">
+                      <tr className="bg-slate-50 dark:bg-black/50">
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Emotional nuance</td>
                         <td className="px-4 py-3 text-gray-500">Limited</td>
                         <td className="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">Strong</td>

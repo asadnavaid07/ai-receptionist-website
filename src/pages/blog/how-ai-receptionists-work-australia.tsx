@@ -355,7 +355,7 @@ export default function HowAIReceptionistsWorkAustralia() {
                         ["Emotional nuance", "Limited, improving fast", "Strong"],
                         ["Peak load handling", "Free and instant", "Expensive and slow"],
                       ].map(([factor, ai, human], i) => (
-                        <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-slate-800" : "bg-slate-50 dark:bg-slate-900"}>
+                        <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-black" : "bg-slate-50 dark:bg-slate-900"}>
                           <td className="p-4 font-medium text-gray-900 dark:text-white">{factor}</td>
                           <td className="p-4 text-emerald-700 dark:text-emerald-400 font-medium">{ai}</td>
                           <td className="p-4 text-gray-500 dark:text-gray-400">{human}</td>
