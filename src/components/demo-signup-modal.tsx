@@ -149,7 +149,7 @@ export function DemoSignupModal({ agentName, isRateLimit, onClose }: {
             </p>
 
             <p className="text-[10px] sm:text-[11px] text-white/40 mt-1 font-medium tracking-wide">
-              90 min included · No credit card required
+              90 min included · 
             </p>
           </div>
         </div>

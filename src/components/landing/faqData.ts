@@ -87,7 +87,7 @@ export const FAQ_CATEGORIES = [
       },
       {
         question: "Is there a free trial?",
-        answer: "Yes. Every new account starts with free trial minutes so you can experience Callacy's full call quality before committing. No credit card required to start.",
+        answer: "Yes. Every new account starts with free trial minutes so you can experience Callacy's full call quality before committing. ",
       },
       {
         question: "How does billing work for calls?",
@@ -198,7 +198,7 @@ export const usFAQ_CATEGORIES = [
       },
       {
         question: "Is there a free trial?",
-        answer: "Yes. Every new account starts with free trial minutes so you can experience Callacy's full call quality before committing. No credit card required to start.",
+        answer: "Yes. Every new account starts with free trial minutes so you can experience Callacy's full call quality before committing.",
       },
       {
         question: "How does billing work for calls?",

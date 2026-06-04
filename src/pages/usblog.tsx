@@ -230,6 +230,15 @@ const blogPosts = [
     category: "Guide",
     readTime: "28 min",
   },
+   {
+    slug: "/blog/callacy-vs-smith-ai",
+    title: "Callacy vs Smith.ai: Compare Features, Pricing & ROI",
+    excerpt: "Comparing Callacy vs Smith.ai for your business? Read this unbiased breakdown of features, pricing, lead capture, and ROI before you decide. Written for USA businesses in 2026.",
+    icon: Mic,
+    color: "from-violet-500 to-purple-500",
+    category: "Guide",
+    readTime: "28 min",
+  },
 ];
 
 const categories = [

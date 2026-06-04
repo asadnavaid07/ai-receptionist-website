@@ -126,6 +126,7 @@ const USAIReceptionistPlumbingBusinessesSanFrancisco = lazy(() => import("@/page
 const USHowToChooseBestAIVoiceAgentBusiness = lazy(() => import("@/pages/blog/us-how-to-choose-best-ai-voice-agent-business"));
 const PhoneAnsweringMistakes = lazy(() => import("@/pages/blog/phone-answering-mistakes-small-businesses"));
 const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
+const CallacyvsSmithai = lazy(() => import("@/pages/blog/callacy-vs-smith-ai"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
@@ -478,6 +479,7 @@ export default function App() {
           <Route path="/blog/ai-receptionist-plumbing-businesses-san-francisco">{() => <USAIReceptionistPlumbingBusinessesSanFrancisco />}</Route>
           <Route path="/blog/how-to-choose-best-ai-voice-agent-business">{() => <USHowToChooseBestAIVoiceAgentBusiness />}</Route>
           <Route path="/blog/phone-answering-mistakes-small-businesses">{() => <PhoneAnsweringMistakes />}</Route>
+            <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>
