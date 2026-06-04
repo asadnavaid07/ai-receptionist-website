@@ -203,8 +203,8 @@ const businessNeeds = [
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Real Estate That Works Around the Clock</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
+                <span >AI Receptionist for Real Estate That Works Around the Clock</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
               Callacy answers every buyer inquiry, viewing request, and after-hours call instantly, so your agents stay focused on closing deals rather than chasing the phone.

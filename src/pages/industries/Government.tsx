@@ -201,8 +201,8 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Government</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
+                <span className="">AI Receptionist for Government</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Running a government office means every call matters. Whether it is a simple enquiry or something that needs urgent attention, your community expects to be heard. Callacy keeps every call covered around the clock so your team can focus on the work that truly needs them.

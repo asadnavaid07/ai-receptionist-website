@@ -203,8 +203,8 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Financial Services</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
+                <span className="">AI Receptionist for Financial Services</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 AI receptionist for the financial industry that answers every inbound call 24/7, qualifies leads, books consultations, and routes urgent callers to the right advisor, so your team can focus on closing deals instead of chasing phones.

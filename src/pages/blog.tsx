@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/au/blog/how-to-customize-ai-receptionist-for-your-business",
+    title: "How to Customize an AI Receptionist for Your Business",
+    excerpt: "Most businesses never get full value from their AI receptionist because they skip customization. Here's exactly how to set it up for lead capture, bookings, and real revenue growth.",
+    icon: Phone,
+    color: "from-red-500 to-rose-500",
+    category: "Guide",
+    readTime: "16 min",
+  },
+  {
     slug: "/au/blog/top-ai-receptionist-sydney",
     title: "Top AI Receptionist in Sydney",
     excerpt: "Compare the top AI receptionists in Sydney for 2026. Discover the best AI voice agents, features, pricing, and solutions for Australian businesses.",

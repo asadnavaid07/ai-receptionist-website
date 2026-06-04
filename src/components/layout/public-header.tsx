@@ -57,7 +57,7 @@ const globalIndustries: NavItem[] = [
   { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2 },
   { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark },
   { name: "Legal", href: "/au/industries/legal", icon: Scale },
-  // { name: "Education", href: "/au/industry/education", icon: GraduationCap },
+  { name: "Education", href: "/au/industry/education", icon: GraduationCap },
   { name: "E-commerce & Retail", href: "/au/industries/e-commerce", icon: ShoppingCart },
   { name: "Hospitality & Travel", href: "/au/industries/hospital-travel", icon: Plane },
   { name: "Tradies", href: "/au/industries/tradies", icon: Wrench },
@@ -65,8 +65,7 @@ const globalIndustries: NavItem[] = [
   { name: "Recruitment & HR", href: "/au/industries/recruitment-hr", icon: Users },
   { name: "Government", href: "/au/industries/government", icon: Globe },
   { name: "Security", href: "/au/industries/security", icon: Shield },
-  // { name: "Plumbing", href: "/au/industries/plumbing", icon: Droplets },
-  //  { name: "Electricians", href: "/au/industries/electrician", icon: Zap },
+  
 ];
 
 const usIndustries: NavItem[] = [

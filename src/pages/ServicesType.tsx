@@ -204,7 +204,7 @@ const howItWorks = [
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for {formattedSlug}</span>
+                 <span className="text-red-600">AI Receptionist for {formattedSlug}</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
                 Transform your healthcare practice with a 24/7 AI receptionist for healthcare that handles every patient call with care, speed, and accuracy. From appointment booking to emergency triage, Callacy keeps your front desk running even when your team is off the clock.

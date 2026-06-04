@@ -125,6 +125,7 @@ const BestAIReceptionistDentalClinics = lazy(() => import("@/pages/blog/best-ai-
 const USAIReceptionistPlumbingBusinessesSanFrancisco = lazy(() => import("@/pages/blog/us-ai-receptionist-plumbing-businesses-san-francisco"))
 const USHowToChooseBestAIVoiceAgentBusiness = lazy(() => import("@/pages/blog/us-how-to-choose-best-ai-voice-agent-business"));
 const PhoneAnsweringMistakes = lazy(() => import("@/pages/blog/phone-answering-mistakes-small-businesses"));
+const HowToCustomizeAIReceptionist = lazy(() => import("@/pages/blog/how-to-customize-ai-receptionist-for-your-business"));
 const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
 const CallacyvsSmithai = lazy(() => import("@/pages/blog/callacy-vs-smith-ai"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
@@ -437,6 +438,7 @@ export default function App() {
           <Route path="/au/blog/how-to-build-ai-receptionists">{() => <HowToBuildAIReceptionists />}</Route>
           <Route path="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers">{() => <HowAIReceptionistsHelpHospitals />}</Route>
           <Route path="/au/blog/how-to-learn-ai-workflow-automation">{() => <HowtoLearnAIWorkflowAutomation />}</Route>
+          <Route path="/au/blog/how-to-customize-ai-receptionist-for-your-business">{() => <HowToCustomizeAIReceptionist />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-small-business">{() => <BestAIReceptionistForSmallBusiness />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>

@@ -201,8 +201,8 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Ecommerce</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
+                <span className="">AI Receptionist for Ecommerce</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Running an online store means your customers expect answers fast, around the clock. Callacy gives your ecommerce and retail business a dedicated virtual receptionist that picks up every call, qualifies every enquiry, and keeps your orders flowing without growing your team.
