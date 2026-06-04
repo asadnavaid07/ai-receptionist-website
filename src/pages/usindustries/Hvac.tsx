@@ -190,8 +190,9 @@ export default function Hvac() {
       <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -199,7 +200,7 @@ export default function Hvac() {
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for HVAC: Every Call Answered, Every Job Booked</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist for HVAC: Every Call Answered, Every Job Booked</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Your customers call when their heat fails, their AC stops, and their patience runs out. Our AI answering service for HVAC companies answers every call 24 hours a day, 7 days a week, so you never lose a lead to voicemail again.
@@ -222,7 +223,7 @@ export default function Hvac() {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">No Hold Times</span>
+                  <span className="text-white">No Hold Times</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Every caller reaches a live response instantly</span>
@@ -234,7 +235,7 @@ export default function Hvac() {
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">HVAC-Trained AI</span>
+                  <span className="text-white">HVAC-Trained AI</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-yellow-600 font-medium">Built for the language and workflows of HVAC</span>
@@ -246,7 +247,7 @@ export default function Hvac() {
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Live in 48 Hours</span>
+                  <span className="text-white">Live in 48 Hours</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Up and running faster than hiring a receptionist</span>
@@ -409,7 +410,7 @@ export default function Hvac() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
               </h2>
             </motion.div>
 
@@ -425,7 +426,7 @@ export default function Hvac() {
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
-                    <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Callacy AI</span>
+                    <span className="text-white">Callacy AI</span>
                   </h3>
                 </div>
                 <div className="space-y-4">
@@ -455,7 +456,7 @@ export default function Hvac() {
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
-                    <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Traditional Team</span>
+                    <span className="text-white">Traditional Team</span>
                   </h3>
                 </div>
                 <div className="space-y-4">
@@ -487,7 +488,7 @@ export default function Hvac() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl sm:text-5xl font-bold mb-8">
-                  <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI HVAC Receptionist Handles Calls Like Your Best Staff Member</span>
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Your AI HVAC Receptionist Handles Calls Like Your Best Staff Member</span>
                 </h2>
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
@@ -533,7 +534,7 @@ export default function Hvac() {
                 className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">

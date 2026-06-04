@@ -784,7 +784,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               </h2>
               <p className="text-white/80 mb-8 max-w-2xl mx-auto">
                 Start your free trial today and experience the power of intelligent phone automation. 
-                No credit card required, setup in minutes.
+                
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">

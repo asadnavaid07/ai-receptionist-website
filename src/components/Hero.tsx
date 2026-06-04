@@ -730,7 +730,7 @@ const handleMicClick = useCallback(async () => {
       alt="star"
       width="100"
       height="100"
-      className="max-w-[30px] md:max-w-[50px]"
+      className="max-w-[30px] md:max-w-[40px]"
     />
   </div>
 

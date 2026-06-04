@@ -160,7 +160,7 @@ export default function PricingSection() {
             Simple, Transparent Pricing
           </h2>
           <p className="mt-4 text-gray-400 text-base max-w-xl mx-auto">
-            Start with a <span className="text-white font-semibold">1 month free</span>, no credit card required. Scale as you grow.
+            Start with a <span className="text-white font-semibold">1 month free</span>. Scale as you grow.
           </p>
         </motion.div>
 

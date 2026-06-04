@@ -178,8 +178,9 @@ export default function RealEsate() {
       <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -187,7 +188,7 @@ export default function RealEsate() {
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent capitalize">AI Receptionist for Education</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent capitalize">AI Receptionist for Education</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Callacy is a 24/7 AI receptionist built for schools, colleges, and educational institutions. It handles every admissions call, appointment request, and parent inquiry automatically so your staff can focus on what matters.
@@ -210,7 +211,7 @@ export default function RealEsate() {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7</span>
+                  <span className="text-white">24/7</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Call Answering</span>
@@ -222,7 +223,7 @@ export default function RealEsate() {
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">99.8%</span>
+                  <span className="text-white">99.8%</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-yellow-600 font-medium">Transcription Accuracy</span>
@@ -234,7 +235,7 @@ export default function RealEsate() {
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">60%</span>
+                  <span className="text-white">60%</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300">
                   <span className="text-green-600 font-medium">Cost Reduction</span>
@@ -402,7 +403,7 @@ export default function RealEsate() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">Callacy AI vs Traditional Reception</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Callacy AI vs Traditional Reception</span>
               </h2>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">See why schools and colleges are switching to Callacy's virtual receptionist for education instead of relying on traditional front desk teams.</p>
             </motion.div>
@@ -419,7 +420,7 @@ export default function RealEsate() {
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-green-700">
-                    <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Callacy AI</span>
+                    <span className="text-white">Callacy AI</span>
                   </h3>
                 </div>
                 <div className="space-y-4">
@@ -461,7 +462,7 @@ export default function RealEsate() {
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-red-700">
-                    <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Traditional Team</span>
+                    <span className="text-white">Traditional Team</span>
                   </h3>
                 </div>
                 <div className="space-y-4">
@@ -513,7 +514,7 @@ export default function RealEsate() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl sm:text-5xl font-bold mb-4">
-                  <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI School Receptionist Handles Every Call Professionally</span>
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Your AI School Receptionist Handles Every Call Professionally</span>
                 </h2>
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
@@ -559,7 +560,7 @@ export default function RealEsate() {
                 className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">

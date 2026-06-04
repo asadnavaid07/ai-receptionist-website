@@ -323,7 +323,7 @@ export default function About() {
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="https://app.callacy.com/signup" className="inline-flex items-center justify-center px-8 py-3 rounded-xl bg-white text-red-700 font-semibold hover:bg-red-50 transition-colors shadow-lg">
-                Start Free Trial — No Credit Card
+                Start Free Trial 
               </a>
               <Link href="/docs" className="inline-flex items-center justify-center px-8 py-3 rounded-xl border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors">
                 Read the Docs

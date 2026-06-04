@@ -192,8 +192,9 @@ export default function PlumbingPage() {
       <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* ── HERO ── */}
-        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -204,7 +205,7 @@ export default function PlumbingPage() {
                 Built for Plumbing Businesses
               </p>
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
                   The AI Receptionist for Plumbing That Never Drops a Call
                 </span>
               </h1>
@@ -233,10 +234,10 @@ export default function PlumbingPage() {
             {/* Statistics */}
             <div className="grid md:grid-cols-4 gap-6 text-center">
               {[
-                { value: "24/7", sub: "Always answering", color: "from-green-500 via-emerald-500 to-teal-500", textColor: "text-green-600" },
-                { value: "30s", sub: "Average answer time", color: "from-yellow-500 via-orange-500 to-red-500", textColor: "text-yellow-600" },
-                { value: "0", sub: "Missed calls", color: "from-green-500 via-emerald-500 to-teal-500", textColor: "text-green-600" },
-                { value: "60%", sub: "Less admin work", color: "from-blue-500 via-purple-500 to-pink-500", textColor: "text-blue-600" },
+                { value: "24/7", sub: "Always answering", color: "from-red-600 to-red-800", textColor: "text-green-600" },
+                { value: "30s", sub: "Average answer time", color: "from-red-600 to-red-800", textColor: "text-yellow-600" },
+                { value: "0", sub: "Missed calls", color: "from-red-600 to-red-800", textColor: "text-green-600" },
+                { value: "60%", sub: "Less admin work", color: "from-red-600 to-red-800", textColor: "text-blue-600" },
               ].map((stat, i) => (
                 <motion.div
                   key={i}
@@ -503,7 +504,7 @@ export default function PlumbingPage() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
                   AI Receptionist vs Traditional Reception Team
                 </span>
               </h2>
@@ -521,7 +522,7 @@ export default function PlumbingPage() {
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
-                    <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">
+                    <span className="text-white">
                       Callacy AI
                     </span>
                   </h3>
@@ -555,7 +556,7 @@ export default function PlumbingPage() {
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
-                    <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
+                    <span className="text-white">
                       Traditional Reception
                     </span>
                   </h3>
@@ -591,7 +592,7 @@ export default function PlumbingPage() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl sm:text-5xl font-bold mb-4">
-                  <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
                     Your AI Receptionist for Plumbing Handles Calls Like Your Best Staff Member
                   </span>
                 </h2>
@@ -651,7 +652,7 @@ export default function PlumbingPage() {
                 className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
                     Automated Call Flow
                   </span>
                 </h3>

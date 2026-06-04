@@ -878,7 +878,7 @@ function useSectionSEO(activeSection: string) {
         "description": "Set up your Callacy AI account, generate an API key, and make your first API call in three steps.",
         "totalTime": "PT5M",
         "step": [
-          { "@type": "HowToStep", "position": 1, "name": "Create an account", "text": "Sign up at callacy.com/signup. New accounts receive 1st month free (capped at 90 min) with no credit card required." },
+          { "@type": "HowToStep", "position": 1, "name": "Create an account", "text": "Sign up at callacy.com/signup. New accounts receive 1st month free (capped at 90 min)." },
           { "@type": "HowToStep", "position": 2, "name": "Generate an API key", "text": "Go to Settings → API Keys in your dashboard and click Create New Key. Copy the key immediately — it is only shown once." },
           { "@type": "HowToStep", "position": 3, "name": "Make your first API call", "text": "Send a GET request to /v1/agent with your Bearer token to list agents and verify connectivity. Then create an AI agent and place your first outbound call." },
         ],

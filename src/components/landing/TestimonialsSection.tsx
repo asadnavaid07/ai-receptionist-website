@@ -64,7 +64,7 @@ export default function TestimonialsSection({ isUS }: Props) {
           viewport={{ once: true }}
           className="mb-12"
         >
-          <div className="relative bg-gradient-to-br from-red-700/10 via-red-800/10 to-pink-500/10 rounded-3xl p-8 md:p-12 border border-primary/20">
+          <div className="relative bg-gradient-to-br from-red-700/10 via-red-800/10 to-pink-500/10 dark:bg-black dark:from-black dark:via-black rounded-3xl p-8 md:p-12 border border-primary/20">
             <div className="absolute top-6 right-8 text-8xl text-primary/10 font-serif">"</div>
             <div className="flex flex-col md:flex-row items-center gap-8">
               <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center text-white text-3xl font-bold shadow-xl flex-shrink-0">

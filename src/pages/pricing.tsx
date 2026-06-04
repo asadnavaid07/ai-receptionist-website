@@ -74,7 +74,7 @@ const benefits = [
 const pricingFaqs = [
   {
     question: "How does the free trial work?",
-    answer: "Every new account gets 1 month free, capped at 90 minutes. No credit card required. You'll get full access to all features. After the trial, choose a plan that fits your needs or continue on Pay As You Go."
+    answer: "Every new account gets 1 month free, capped at 90 minutes.You'll get full access to all features. After the trial, choose a plan that fits your needs or continue on Pay As You Go."
   },
   {
     question: "What counts as a minute?",
@@ -603,7 +603,7 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
               </Link>
             </div>
             <p className="text-sm text-muted-foreground mt-6">
-              No credit card required · 1 month free · Cancel anytime <span className="text-xs opacity-60">(Trial capped at 90 min)</span>
+           1 month free · Cancel anytime <span className="text-xs opacity-60">(Trial capped at 90 min)</span>
             </p>
           </motion.div>
         </div>

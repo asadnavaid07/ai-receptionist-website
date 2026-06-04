@@ -197,7 +197,7 @@ export default function NLWorkflowSection({ isUS }: Props) {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </a>
-            <p className="text-muted-foreground text-sm mt-4">No credit card needed.</p>
+           
           </m.div>
 
           {/* Right — dark terminal card */}

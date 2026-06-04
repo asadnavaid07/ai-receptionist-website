@@ -106,7 +106,7 @@ export function DemoSignupModal({ agentName, isRateLimit, onClose }: {
 
       <p className="text-sm sm:text-[12.5px] text-white/90 leading-relaxed mb-5 sm:mb-6">
         {isRateLimit
-          ? "You've used your free demo sessions. Sign up now to build and activate your own AI agent — no credit card needed."
+          ? "You've used your free demo sessions. Sign up now to build and activate your own AI agent."
           : "Sign up to edit, polish, and activate it on a real phone number. Your first month is on us."}
       </p>
 
@@ -224,10 +224,7 @@ export function DemoSignupModal({ agentName, isRateLimit, onClose }: {
         <ChevronRight className="w-4 h-4 relative" />
       </button>
 
-      <p className="text-center text-[10px] text-white/25 mt-3 flex items-center justify-center gap-1.5">
-        <Lock className="w-2.5 h-2.5" />
-        No credit card · Cancel anytime
-      </p>
+     
     </div>
   </div>
 </div>

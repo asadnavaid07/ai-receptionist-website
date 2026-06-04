@@ -547,7 +547,7 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
                   lineHeight: 1.5,
                 }}
               >
-                Free trial capped at 90 min/month · No credit card required
+                Free trial capped at 90 min/month.
               </p>
             </div>
 

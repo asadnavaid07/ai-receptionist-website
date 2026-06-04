@@ -155,7 +155,7 @@ export default function AICustomerSupportPage() {
 
   const faqs = [
     { question: "What exactly is an AI custom agent for phone handling?", answer: "An AI custom agent is a voice-powered system that uses natural language processing to manage inbound calls the way a trained receptionist would. It responds immediately, understands what the caller needs, and takes the right action, whether that is booking an appointment, answering a question, or transferring the call." },
-    { question: "Can I create my own AI agent for free before committing?", answer: "Yes. You can start building and testing your custom AI agent at no cost during the free trial period. No credit card is needed to get started, and there is no setup fee at any stage." },
+    { question: "Can I create my own AI agent for free before committing?", answer: "Yes. You can start building and testing your custom AI agent at no cost during the free trial period.There is no setup fee at any stage." },
     { question: "Does the agent sound natural on calls?", answer: "The voices used are engineered for near-zero latency and natural phrasing, making it genuinely difficult for callers to distinguish the AI from a human representative." },
     { question: "Which CRMs do custom AI agents for business connect with?", answer: "The agent integrates with HubSpot, Salesforce, GoHighLevel, Zapier, Calendly, and Segment out of the box. Custom integrations are also available for enterprise setups." },
     { question: "How long does it take to go live?", answer: "Most businesses are fully operational within a few minutes of setup. The onboarding process is designed to be straightforward, with no technical background required." },

@@ -198,8 +198,9 @@ export default function ElectricianIndustry() {
       <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -207,7 +208,7 @@ export default function ElectricianIndustry() {
               className="text-center mb-12"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">Answering Service for Electricians</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Answering Service for Electricians</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 If you are an electrician or electrical contractor who stays busy on job sites and keeps missing incoming calls, you are losing high-paying customers every single day. Every unanswered call is a contract walking straight to your competitor. Callacy's AI receptionist picks up every call, books every job, and runs your front desk around the clock so you never lose another lead to voicemail.
@@ -226,19 +227,19 @@ export default function ElectricianIndustry() {
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7</span>
+                  <span className="text-white">24/7</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300"><span className="text-green-600 font-medium">Call coverage, always on</span></p>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">62%</span>
+                  <span className="text-white">62%</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300"><span className="text-yellow-600 font-medium">Callers who skip voicemail</span></p>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}>
                 <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">0</span>
+                  <span className="text-white">0</span>
                 </div>
                 <p className="text-gray-600 dark:text-gray-300"><span className="text-green-600 font-medium">Calls missed, ever</span></p>
               </motion.div>
@@ -411,7 +412,7 @@ export default function ElectricianIndustry() {
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">COMPARISON</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
               </h2>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Traditional answering services for electricians rely on human operators working fixed shifts. That means hold times, inconsistency, and coverage gaps. An AI powered call answering solution runs around the clock at a fraction of the cost.</p>
             </motion.div>
@@ -428,7 +429,7 @@ export default function ElectricianIndustry() {
                     <Check className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
-                    <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">Callacy AI</span>
+                    <span className="text-white">Callacy AI</span>
                   </h3>
                 </div>
                 <div className="space-y-4">
@@ -458,7 +459,7 @@ export default function ElectricianIndustry() {
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold">
-                    <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Traditional Reception Team</span>
+                    <span className="text-white">Traditional Reception Team</span>
                   </h3>
                 </div>
                 <div className="space-y-4">
@@ -487,7 +488,7 @@ export default function ElectricianIndustry() {
               <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                 <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">YOUR AI RECEPTIONIST</p>
                 <h2 className="text-3xl sm:text-5xl font-bold mb-8">
-                  <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">Your AI Receptionist Handles Calls Like Your Best Staff Member</span>
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Your AI Receptionist Handles Calls Like Your Best Staff Member</span>
                 </h2>
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
@@ -533,7 +534,7 @@ export default function ElectricianIndustry() {
                 className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">Automated Call Flow</span>
+                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
                 </h3>
                 <div className="space-y-6">
                   <div className="text-center">

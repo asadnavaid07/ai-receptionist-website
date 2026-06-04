@@ -266,10 +266,10 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
 }
 
 const DEMO_AGENTS = [
-  { id: 'callacy',        emoji: '🤖', label: 'Callacy',   business: 'Callacy AI Platform', description: 'Ask anything about the platform, the features, or how it would work for your business' },
-  { id: 'plumbing',       emoji: '🔧', label: 'Plumbing',  business: "Mike's Plumbing",     description: 'Book a job or report an emergency with a 24/7 plumbing response agent.' },
-  { id: 'dentist',        emoji: '🦷', label: 'Dental',    business: 'Bright Smile Dental', description: 'Book appointments and ask about treatments. Warm and reassuring tone for nervous patients.' },
-  { id: 'car_dealership', emoji: '🚗', label: 'Car Sales', business: 'Apex Motors',         description: 'Book test drives, handle service bookings, trade-in enquiries, and finance questions.' },
+  { id: 'callacy',        emoji: '🤖', img: '/callgirl3.webp',activeimg:'/logo.webp', label: 'Callacy',   business: 'Callacy AI Platform', description: 'Ask anything about the platform, the features, or how it would work for your business' },
+  { id: 'plumbing',       emoji: '🔧', img: null,         label: 'Plumbing',  business: "Mike's Plumbing",     description: 'Book a job or report an emergency with a 24/7 plumbing response agent.' },
+  { id: 'dentist',        emoji: '🦷', img: null,         label: 'Dental',    business: 'Bright Smile Dental', description: 'Book appointments and ask about treatments. Warm and reassuring tone for nervous patients.' },
+  { id: 'car_dealership', emoji: '🚗', img: null,         label: 'Car Sales', business: 'Apex Motors',         description: 'Book test drives, handle service bookings, trade-in enquiries, and finance questions.' },
 ] as const;
 
 type DemoScenario = typeof DEMO_AGENTS[number]['id'];
@@ -283,9 +283,10 @@ interface ConversationDemoProps {
   customAgentId?: string;
   customDemoToken?: string;
   countryConfig?:any;
+  isUS ?: boolean;
 }
 
-export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationDemoProps>(function ConversationDemoInner({ onBuildWebsite, customAgentId, customDemoToken, countryConfig }, ref) {
+export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationDemoProps>(function ConversationDemoInner({ onBuildWebsite, customAgentId, customDemoToken, countryConfig,isUS }, ref) {
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
@@ -532,16 +533,15 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
 
   const waveformBars = Array.from({ length: 40 }, (_, i) => i);
-const waveformHeights = [10, 14, 20, 13, 27, 17, 33, 16, 23, 36, 18, 44, 29, 19, 34, 20, 40, 28, 16, 27, 18, 35, 21, 30, 17, 25, 12, 18, 32, 22, 38, 19, 28, 14, 33, 23, 17, 29, 12, 21];
 
 return (
   <div id="demo" className="w-full  px-3">
-    <Card className="relative mx-auto grid w-full   max-w-6xl  grid-cols-[1.04fr_1fr] overflow-hidden rounded-[39px] border-2  dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 dark:bg-none dark:bg-black backdrop-blur-xl border-white/10 shadow-2xl shadow-violet-900/30 md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
-      <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_17%_10%,rgba(255,0,0,.15),transparent_27%)]" />
+    <Card className="relative mx-auto grid w-full   max-w-6xl  grid-cols-[1.04fr_1fr] overflow-hidden  border-[0.25px]  dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 dark:bg-none dark:bg-black backdrop-blur-xl border-white/10 shadow-2xl shadow-violet-900/30 md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
+      <div className="pointer-events-none absolute inset-0 rounded-[inherit] " />
 
       {/* Left */}
-      <div className="relative z-[1] flex flex-col gap-3 border-r border-white/15  py-10 px-5 max-md:border-b max-md:border-r-0 max-md:px-7 max-md:py-8 max-sm:px-[18px]">
-        <div className=" flex items-center gap-3.5 text-sm text-red-400 font-medium max-sm:text-[13px]">
+      <div className="relative z-[1] flex flex-col gap-3 border-r border-white/15  py-7 px-5 max-md:border-b max-md:border-r-0 max-md:px-7 max-md:py-8 max-sm:px-[18px]">
+        <div className=" flex items-center gap-2 text-sm text-red-400 font-medium max-sm:text-[13px]">
           <motion.span
             className="h-3 w-3 rounded-full text-white bg-red-500 "
             animate={{ scale: [1, 1.16, 1], opacity: [1, 0.78, 1] }}
@@ -554,13 +554,15 @@ return (
           Try It <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
         </h3>
 
-        <p className=" text-slate-400 text-sm mb-5 ">
-          {countryConfig
-            ? "People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself."
-            : "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."}
+        <p className=" text-slate-400 text-sm mb-2 ">
+          {isUS ? (
+            "People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself."
+          ) : (
+            "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."
+          )}
         </p>
 
-        <div className="grid grid-cols-4 gap-1.5 mb-3">
+        <div className="grid grid-cols-4 gap-1.5 ">
           {DEMO_AGENTS.map((agent) => {
             const active = !isCustomMode && selectedScenario === agent.id;
 
@@ -568,10 +570,12 @@ return (
               <button
                 key={agent.id}
                 onClick={() => handleSelectAgent(agent.id)}
-               className={`flex flex-col items-center gap-1 p-2 rounded-xl border transition-all duration-200 text-center ${!isCustomMode && selectedScenario === agent.id ? 'bg-white/10 border-white/30 shadow-lg shadow-violet-500/10' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.07] hover:border-white/20'}`}
+               className={`flex flex-col justify-center items-center gap-1 p-2 rounded-xl border transition-all duration-200 text-center ${!isCustomMode && selectedScenario === agent.id ? 'bg-white/10 border-white/30 shadow-lg shadow-violet-500/10' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.07] hover:border-white/20'}`}
               >
-                 <span className="text-lg leading-none">{agent.emoji}</span>
-                    <span className={`text-[10px] font-medium leading-tight ${!isCustomMode && selectedScenario === agent.id ? 'text-white' : 'text-slate-400'}`}>{agent.label}</span>
+                {agent.img
+                  ? <img src={agent.img} alt={agent.label} className="w-10 h-10 rounded-md object-contain" />
+                  : <span className="text-2xl leading-none">{agent.emoji}</span>}
+                <span className={`text-[10px] font-medium leading-tight ${!isCustomMode && selectedScenario === agent.id ? 'text-white' : 'text-slate-400'}`}>{agent.label}</span>
               </button>
             );
           })}
@@ -627,20 +631,22 @@ return (
                 </div>
               ) : (
                 <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="text-2xl">{activeAgent.emoji}</span>
+                  <div className="flex items-center gap-3 ">
+                     {activeAgent.img
+                  ? <img src={activeAgent.activeimg} alt={activeAgent.label} className="w-12 h-12 rounded-md object-contain" />
+                  : <span className="text-2xl leading-none">{activeAgent.emoji}</span>}
                     <div>
                       <p className="text-white font-semibold text-sm">{activeAgent.business}</p>
-                      <p className="text-slate-400 text-xs">AI Receptionist</p>
+                      <p className="text-slate-400 text-xs text-start">AI Receptionist</p>
                     </div>
                   </div>
-                  <p className="text-slate-400 text-xs leading-relaxed">{activeAgent.description}</p>
+                  <p className="text-slate-400 text-xs text-start leading-relaxed">{activeAgent.description}</p>
                 </div>
               )}
             </div>
 
       {/* Right */}
-      <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0 md:min-h-[520px]">
+      <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0">
 
         <div className="relative z-[1] flex flex-col items-center">
           {/* Waveform — full width, capped */}

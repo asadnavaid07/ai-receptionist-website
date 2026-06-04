@@ -168,8 +168,9 @@ export default function RealEstatePage() {
       <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
 
         {/* ── HERO ── */}
-        <section className="py-24 mt-16 bg-white dark:bg-black">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="relative py-24 mt-16 bg-white dark:bg-black">
+          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}

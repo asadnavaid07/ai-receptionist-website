@@ -305,7 +305,7 @@ export default function StopOutboundCallsSpamBlog() {
               </button>
             </div>
             <p className="mt-4 text-sm opacity-75">
-              1 month free · No credit card required
+              
             </p>
           </motion.div>
         </motion.div>

@@ -13,9 +13,10 @@ interface Props {
   demoRef: RefObject<ConversationDemoHandle>;
   customAgent: { demoToken: string; agentName: string } | null;
   vibeBuilderRef: RefObject<VibeBuilderWidgetDemoHandle>;
+  isUS : boolean;
 }
 
-export default function DemoSection({ countryConfig, demoRef, customAgent, vibeBuilderRef }: Props) {
+export default function DemoSection({ countryConfig, demoRef, customAgent, vibeBuilderRef,isUS }: Props) {
   return (
     <section
       id="hero"
@@ -29,6 +30,7 @@ export default function DemoSection({ countryConfig, demoRef, customAgent, vibeB
             <ConversationDemo
               countryConfig={countryConfig}
               ref={demoRef}
+              isUS={isUS}
               onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
               customDemoToken={customAgent?.demoToken}
             />

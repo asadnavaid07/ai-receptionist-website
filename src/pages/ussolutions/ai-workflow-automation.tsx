@@ -162,7 +162,7 @@ const useCases = [
     },
     {
       question: "Is there a free AI workflow automation option to try first?",
-      answer: "Yes. You can run a free trial against your real call volume with no credit card and no setup fee required. See how it performs on actual calls before you decide anything",
+      answer: "Yes. You can run a free trial against your real call volume  and no setup fee required. See how it performs on actual calls before you decide anything",
     },
     {
       question: "How is this different from a phone tree or IVR?",
