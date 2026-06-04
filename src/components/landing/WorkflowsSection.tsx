@@ -83,8 +83,9 @@ export default function WorkflowsSection({ isUS }: Props) {
               <m.div
                 key={i}
                 whileHover={{ scale: 1.02, x: 5 }}
-                className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
+                className="flex items-center gap-4 p-4 bg-background backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group relative overflow-hidden"
               >
+                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
                   <item.icon className="w-6 h-6 text-white" />
                 </div>
@@ -103,7 +104,7 @@ export default function WorkflowsSection({ isUS }: Props) {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="bg-white/90 dark:bg-slate-800/90 backdrop-blur rounded-3xl p-8 border-2 border-primary/20 shadow-2xl">
+            <div className="bg-background backdrop-blur rounded-3xl p-8 border-2 border-primary/20 shadow-2xl">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -182,8 +183,9 @@ export default function WorkflowsSection({ isUS }: Props) {
               <m.div
                 key={i}
                 whileHover={{ scale: 1.02, x: -5 }}
-                className="flex items-center gap-4 p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group"
+                className="flex items-center gap-4 p-4 bg-background backdrop-blur rounded-xl border border-slate-200 dark:border-slate-700 shadow-lg cursor-pointer group relative overflow-hidden"
               >
+                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
                   <item.icon className="w-6 h-6 text-white" />
                 </div>
@@ -215,7 +217,7 @@ export default function WorkflowsSection({ isUS }: Props) {
             <m.div
               key={i}
               whileHover={{ scale: 1.1, y: -2 }}
-              className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 bg-background rounded-full border border-slate-200 dark:border-slate-700 shadow-sm"
             >
               <div className={`w-3 h-3 rounded-full ${node.color}`} />
               <span className="text-sm font-medium">{node.label}</span>
@@ -232,7 +234,7 @@ export default function WorkflowsSection({ isUS }: Props) {
           className="grid md:grid-cols-3 gap-8"
         >
           <m.div variants={fadeInUp}>
-            <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
+            <Card className="h-full bbg-background backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
               <CardHeader>
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center mb-4">
                   <PhoneIncoming className="w-6 h-6 text-white" />
@@ -250,7 +252,7 @@ export default function WorkflowsSection({ isUS }: Props) {
           </m.div>
 
           <m.div variants={fadeInUp}>
-            <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
+            <Card className="h-full bg-background backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
               <CardHeader>
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center mb-4">
                   <PhoneOutgoing className="w-6 h-6 text-white" />
@@ -268,7 +270,7 @@ export default function WorkflowsSection({ isUS }: Props) {
           </m.div>
 
           <m.div variants={fadeInUp}>
-            <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
+            <Card className="h-full bg-background backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
               <CardHeader>
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center mb-4">
                   <Plug className="w-6 h-6 text-white" />

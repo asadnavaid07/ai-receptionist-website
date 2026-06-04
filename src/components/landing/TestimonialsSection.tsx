@@ -105,7 +105,8 @@ export default function TestimonialsSection({ isUS }: Props) {
         >
           {secondaryTestimonials.map((testimonial, index) => (
             <m.div key={index} variants={fadeInUp}>
-              <Card className="h-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-xl transition-all">
+              <Card className="h-full bg-white/80 dark:bg-black backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-xl transition-all group relative overflow-hidden">
+                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${testimonial.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4 mb-4">
                     <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${testimonial.color} flex items-center justify-center text-white font-bold shadow-lg flex-shrink-0`}>
