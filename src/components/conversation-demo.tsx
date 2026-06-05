@@ -19,7 +19,6 @@ declare global {
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
 
 type ConversationState = 'idle' | 'connecting' | 'live' | 'speaking' | 'error';
-console.log("turnstile key",TURNSTILE_SITE_KEY )
 interface TranscriptMessage {
   id: string;
   role: 'user' | 'assistant';
