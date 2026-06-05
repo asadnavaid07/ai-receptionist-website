@@ -98,12 +98,23 @@ export default function WorkflowsSection({ isUS }: Props) {
           </m.div>
 
           {/* Center — Flow Visualization */}
-          <m.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
+         <m.div
+  initial={{ opacity: 0, scale: 0.9 }}
+  whileInView={{ opacity: 1, scale: 1 }}
+  viewport={{ once: true }}
+  whileHover={{
+    scale: 1.02,
+    rotateX: 4,
+    rotateY: -4,
+    boxShadow: "0px 30px 80px rgba(255, 0, 0, 0.15)",
+  }}
+  transition={{
+    type: "spring",
+    stiffness: 200,
+    damping: 15,
+  }}
+  className="relative will-change-transform"
+>
             <div className="bg-background backdrop-blur rounded-3xl p-8 border-2 border-primary/20 shadow-2xl">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
@@ -226,67 +237,104 @@ export default function WorkflowsSection({ isUS }: Props) {
         </m.div>
 
         {/* Feature Cards */}
-        <m.div
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-          className="grid md:grid-cols-3 gap-8"
-        >
-          <m.div variants={fadeInUp}>
-            <Card className="h-full bbg-background backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center mb-4">
-                  <PhoneIncoming className="w-6 h-6 text-white" />
-                </div>
-                <CardTitle className="text-lg">Inbound Campaigns</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base">
-                  {isUS
-                    ? " Every incoming call gets handled by an agent who knows your business, answers your most common questions, follows your exact process, and only escalates what genuinely needs a person. Queue times go down. Resolution rates go up."
-                    : "Seamlessly integrate Knowledgebase Q&A customer support with specific processes, eliminating queue time and achieving partial or complete automation of your most voluminous use cases."}
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </m.div>
+     <m.div
+  initial="initial"
+  whileInView="animate"
+  viewport={{ once: true }}
+  variants={staggerContainer}
+  className="grid md:grid-cols-3 gap-8"
+>
+  {/* CARD 1 */}
+  <m.div
+    variants={fadeInUp}
+    whileHover={{
+      y: -10,
+      scale: 1.03,
+      boxShadow: "0 0 40px rgba(220, 38, 38, 0.35)",
+    }}
+    className="relative"
+  >
+    {/* glow layer */}
+    <div className="absolute inset-0 rounded-xl opacity-0 hover:opacity-100 transition-opacity duration-300 bg-red-500/10 blur-2xl -z-10" />
 
-          <m.div variants={fadeInUp}>
-            <Card className="h-full bg-background backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center mb-4">
-                  <PhoneOutgoing className="w-6 h-6 text-white" />
-                </div>
-                <CardTitle className="text-lg">Outbound Campaigns</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base">
-                  {isUS
-                    ? "Callacy reaches out so your team does not have to. Re-engagement calls, appointment reminders, follow-up sequences, intelligent, natural-sounding, and completely automated. No robocalls. No scripts that feel like scripts."
-                    : "End Robocalls. Take an automated, yet humanized and intelligent approach for SMS, chat and phone calling for always-on or specific campaigns."}
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </m.div>
+    <Card className="h-full bg-background backdrop-blur border-slate-200 dark:border-slate-700 transition-all duration-300 hover:border-red-500/50">
+      <CardHeader>
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center mb-4">
+          <PhoneIncoming className="w-6 h-6 text-white" />
+        </div>
+        <CardTitle className="text-lg">Inbound Campaigns</CardTitle>
+      </CardHeader>
 
-          <m.div variants={fadeInUp}>
-            <Card className="h-full bg-background backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center mb-4">
-                  <Plug className="w-6 h-6 text-white" />
-                </div>
-                <CardTitle className="text-lg">Integrations</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base">
-                  {isUS
-                    ? "Works with any carrier and plugs into the tools your team already uses, so nothing needs to be rebuilt from scratch."
-                    : "APIs are available to connect your IVR with our Virtual PBX, supporting any carrier, as well as text for SMS and WhatsApp."}
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </m.div>
-        </m.div>
+      <CardContent>
+        <CardDescription className="text-base">
+          {isUS
+            ? " Every incoming call gets handled by an agent who knows your business, answers your most common questions, follows your exact process, and only escalates what genuinely needs a person. Queue times go down. Resolution rates go up."
+            : "Seamlessly integrate Knowledgebase Q&A customer support with specific processes, eliminating queue time and achieving partial or complete automation of your most voluminous use cases."}
+        </CardDescription>
+      </CardContent>
+    </Card>
+  </m.div>
+
+  {/* CARD 2 */}
+  <m.div
+    variants={fadeInUp}
+    whileHover={{
+      y: -10,
+      scale: 1.03,
+      boxShadow: "0 0 40px rgba(236, 72, 153, 0.35)",
+    }}
+    className="relative"
+  >
+    <div className="absolute inset-0 rounded-xl opacity-0 hover:opacity-100 transition-opacity duration-300 bg-pink-500/10 blur-2xl -z-10" />
+
+    <Card className="h-full bg-background backdrop-blur border-slate-200 dark:border-slate-700 transition-all duration-300 hover:border-pink-500/50">
+      <CardHeader>
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center mb-4">
+          <PhoneOutgoing className="w-6 h-6 text-white" />
+        </div>
+        <CardTitle className="text-lg">Outbound Campaigns</CardTitle>
+      </CardHeader>
+
+      <CardContent>
+        <CardDescription className="text-base">
+          {isUS
+            ? "Callacy reaches out so your team does not have to. Re-engagement calls, appointment reminders, follow-up sequences, intelligent, natural-sounding, and completely automated. No robocalls. No scripts that feel like scripts."
+            : "End Robocalls. Take an automated, yet humanized and intelligent approach for SMS, chat and phone calling for always-on or specific campaigns."}
+        </CardDescription>
+      </CardContent>
+    </Card>
+  </m.div>
+
+  {/* CARD 3 */}
+  <m.div
+    variants={fadeInUp}
+    whileHover={{
+      y: -10,
+      scale: 1.03,
+      boxShadow: "0 0 40px rgba(251, 191, 36, 0.35)",
+    }}
+    className="relative"
+  >
+    <div className="absolute inset-0 rounded-xl opacity-0 hover:opacity-100 transition-opacity duration-300 bg-yellow-400/10 blur-2xl -z-10" />
+
+    <Card className="h-full bg-background backdrop-blur border-slate-200 dark:border-slate-700 transition-all duration-300 hover:border-yellow-500/50">
+      <CardHeader>
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center mb-4">
+          <Plug className="w-6 h-6 text-white" />
+        </div>
+        <CardTitle className="text-lg">Integrations</CardTitle>
+      </CardHeader>
+
+      <CardContent>
+        <CardDescription className="text-base">
+          {isUS
+            ? "Works with any carrier and plugs into the tools your team already uses, so nothing needs to be rebuilt from scratch."
+            : "APIs are available to connect your IVR with our Virtual PBX, supporting any carrier, as well as text for SMS and WhatsApp."}
+        </CardDescription>
+      </CardContent>
+    </Card>
+  </m.div>
+</m.div>
       </div>
     </section>
   );

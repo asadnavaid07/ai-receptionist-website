@@ -55,18 +55,23 @@ export default function FAQSection({ isUS, activeFaqCategory, setActiveFaqCatego
           {/* Category Tabs */}
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {categories.map((cat, idx) => (
-              <button
-                key={idx}
-                onClick={() => setActiveFaqCategory(idx)}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 border ${
-                  activeFaqCategory === idx
-                    ? "bg-gradient-to-r from-red-700 to-red-800 text-white border-transparent shadow-lg shadow-red-900/20"
-                    : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-red-700/40"
-                }`}
-              >
-                <span>{cat.icon}</span>
-                {cat.label}
-              </button>
+            <button
+  key={idx}
+  onClick={() => setActiveFaqCategory(idx)}
+  className={`relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border overflow-hidden group ${
+    activeFaqCategory === idx
+      ? "bg-gradient-to-r from-red-700 to-red-800 text-white border-transparent shadow-lg shadow-red-900/20"
+      : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-red-700/40 hover:shadow-[0_0_20px_rgba(220,38,38,0.15)]"
+  }`}
+>
+  {/* glow layer */}
+  <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 bg-red-500/10 blur-xl" />
+
+  <span className="relative flex items-center gap-2">
+    <span>{cat.icon}</span>
+    {cat.label}
+  </span>
+</button>
             ))}
           </div>
 
@@ -98,10 +103,22 @@ export default function FAQSection({ isUS, activeFaqCategory, setActiveFaqCatego
               { value: "24/7", label: "AI Call Coverage" },
               { value: "100%", label: "White-label Ready" },
             ].map((stat, i) => (
-              <div key={i} className="text-center p-4 rounded-xl bg-muted/30 border border-border">
-                <div className="text-2xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent mb-1">{stat.value}</div>
-                <div className="text-xs text-muted-foreground">{stat.label}</div>
-              </div>
+              <div
+  key={i}
+  className="relative group text-center p-4 rounded-xl bg-muted/30 border border-border transition-all duration-300 hover:scale-105 hover:border-red-500/40 hover:shadow-[0_0_25px_rgba(220,38,38,0.15)]"
+>
+  {/* glow layer */}
+  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 bg-red-500/10 blur-2xl rounded-xl" />
+
+  <div className="relative">
+    <div className="text-2xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent mb-1">
+      {stat.value}
+    </div>
+    <div className="text-xs text-muted-foreground">
+      {stat.label}
+    </div>
+  </div>
+</div>
             ))}
           </div>
         </m.div>

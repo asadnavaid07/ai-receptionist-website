@@ -203,28 +203,52 @@ export default function HowItWorksSection({ isUS }: Props) {
 
         {/* Stats Strip */}
         <m.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"
-        >
-          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
-            <div className="text-3xl font-bold text-primary mb-1">99.9%</div>
-            <div className="text-sm text-muted-foreground">Uptime SLA</div>
-          </div>
-          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
-            <div className="text-3xl font-bold text-primary mb-1">&lt;1s</div>
-            <div className="text-sm text-muted-foreground">Response Time</div>
-          </div>
-          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
-            <div className="text-3xl font-bold text-primary mb-1">10M+</div>
-            <div className="text-sm text-muted-foreground">Calls Handled</div>
-          </div>
-          <div className="p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700">
-            <div className="text-3xl font-bold text-primary mb-1">12x</div>
-            <div className="text-sm text-muted-foreground">ROI Improvement</div>
-          </div>
-        </m.div>
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"
+>
+  {/* 1 */}
+  <m.div whileHover={{ y: -10, scale: 1.05 }} className="relative group">
+    {/* glow layer */}
+    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-300 bg-primary/20 blur-2xl" />
+
+    <div className="relative p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_0_35px_rgba(59,130,246,0.35)]">
+      <div className="text-3xl font-bold text-primary mb-1">99.9%</div>
+      <div className="text-sm text-muted-foreground">Uptime SLA</div>
+    </div>
+  </m.div>
+
+  {/* 2 */}
+  <m.div whileHover={{ y: -10, scale: 1.05 }} className="relative group">
+    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-300 bg-primary/20 blur-2xl" />
+
+    <div className="relative p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_0_35px_rgba(59,130,246,0.35)]">
+      <div className="text-3xl font-bold text-primary mb-1">&lt;1s</div>
+      <div className="text-sm text-muted-foreground">Response Time</div>
+    </div>
+  </m.div>
+
+  {/* 3 */}
+  <m.div whileHover={{ y: -10, scale: 1.05 }} className="relative group">
+    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-300 bg-primary/20 blur-2xl" />
+
+    <div className="relative p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_0_35px_rgba(59,130,246,0.35)]">
+      <div className="text-3xl font-bold text-primary mb-1">10M+</div>
+      <div className="text-sm text-muted-foreground">Calls Handled</div>
+    </div>
+  </m.div>
+
+  {/* 4 */}
+  <m.div whileHover={{ y: -10, scale: 1.05 }} className="relative group">
+    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-300 bg-primary/20 blur-2xl" />
+
+    <div className="relative p-6 bg-white/80 dark:bg-black rounded-2xl border border-slate-200 dark:border-slate-700 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_0_35px_rgba(59,130,246,0.35)]">
+      <div className="text-3xl font-bold text-primary mb-1">12x</div>
+      <div className="text-sm text-muted-foreground">ROI Improvement</div>
+    </div>
+  </m.div>
+</m.div>
       </div>
     </section>
   );

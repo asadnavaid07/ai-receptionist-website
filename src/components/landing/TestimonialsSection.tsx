@@ -60,40 +60,61 @@ export default function TestimonialsSection({ isUS }: Props) {
 
         {/* Featured Testimonial */}
         <m.div
-          {...getAnimation(shouldReduce, fadeInUp)}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
-          <div className="relative bg-gradient-to-br from-red-700/10 via-red-800/10 to-pink-500/10 dark:bg-black dark:from-black dark:via-black rounded-3xl p-8 md:p-12 border border-primary/20">
-            <div className="absolute top-6 right-8 text-8xl text-primary/10 font-serif">"</div>
-            <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center text-white text-3xl font-bold shadow-xl flex-shrink-0">
-                SC
-              </div>
-              <div className="flex-1 text-center md:text-left">
-                <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
-                  {isUS
-                    ? "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, and the front desk can finally focus on the people standing in front of them. It is basically a receptionist that never takes a break."
-                    : "Callacy has completely changed how we handle patient calls. We don't lose appointment requests anymore, and the front desk can actually focus on the patients standing in front of them. It's basically a receptionist that never takes a break."}
-                </p>
-                <div className="flex items-center justify-center md:justify-start gap-4">
-                  <div>
-                    <div className="font-bold text-lg">Dr. Sarah Chen</div>
-                    <div className="text-muted-foreground">Medical Director, Wellness Medical Group</div>
-                  </div>
-                  <div className="hidden md:flex gap-1">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} className="w-5 h-5 text-yellow-500 fill-current" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-green-500 text-white text-sm font-medium rounded-full shadow-lg">
-              40% increase in bookings
+  {...getAnimation(shouldReduce, fadeInUp)}
+  viewport={{ once: true }}
+  className="mb-12"
+  whileHover={{ y: -8, scale: 1.01 }}
+>
+  <div className="relative group bg-gradient-to-br from-red-700/10 via-red-800/10 to-pink-500/10 dark:bg-black dark:from-black dark:via-black rounded-3xl p-8 md:p-12 border border-primary/20 transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-[0_0_60px_rgba(220,38,38,0.25)]">
+
+    {/* glow aura */}
+    <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-300 bg-red-500/10 blur-3xl -z-10" />
+
+    {/* quote mark */}
+    <div className="absolute top-6 right-8 text-8xl text-primary/10 font-serif">
+      "
+    </div>
+
+    <div className="flex flex-col md:flex-row items-center gap-8">
+      {/* avatar */}
+      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center text-white text-3xl font-bold shadow-xl flex-shrink-0 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.5)]">
+        SC
+      </div>
+
+      {/* content */}
+      <div className="flex-1 text-center md:text-left">
+        <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
+          {isUS
+            ? "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, and the front desk can finally focus on the people standing in front of them. It is basically a receptionist that never takes a break."
+            : "Callacy has completely changed how we handle patient calls. We don't lose appointment requests anymore, and the front desk can actually focus on the patients standing in front of them. It's basically a receptionist that never takes a break."}
+        </p>
+
+        <div className="flex items-center justify-center md:justify-start gap-4">
+          <div>
+            <div className="font-bold text-lg">Dr. Sarah Chen</div>
+            <div className="text-muted-foreground">
+              Medical Director, Wellness Medical Group
             </div>
           </div>
-        </m.div>
+
+          <div className="hidden md:flex gap-1">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star
+                key={star}
+                className="w-5 h-5 text-yellow-500 fill-current"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* badge */}
+    <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-green-500 text-white text-sm font-medium rounded-full shadow-lg transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(34,197,94,0.5)]">
+      40% increase in bookings
+    </div>
+  </div>
+</m.div>
 
         {/* Other Testimonials */}
         <m.div

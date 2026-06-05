@@ -725,13 +725,66 @@ const handleMicClick = useCallback(async () => {
   style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
 >
   <div className="text-6xl text-red-200">
-    <img
-      src="/Hero/star.webp"
-      alt="star"
-      width="100"
-      height="100"
-      className="max-w-[30px] md:max-w-[40px]"
-    />
+    <svg
+      width={64}
+      height={64}
+      viewBox="0 0 64 64"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="spark" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ff6b57" />
+          <stop offset="100%" stopColor="#ff1f1f" />
+        </linearGradient>
+
+        <mask id="cutout">
+          <rect width="64" height="64" fill="white" />
+
+          {/* Inner transparent hole */}
+          <path
+            d="M24 16
+               C25.4 23 28 25.6 35 27
+               C28 28.4 25.4 31 24 38
+               C22.6 31 20 28.4 13 27
+               C20 25.6 22.6 23 24 16Z"
+            fill="black"
+          />
+        </mask>
+
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="1.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* Main sparkle with transparent center */}
+      <path
+        d="M24 5
+           C26.5 20 31 24.5 46 27
+           C31 29.5 26.5 34 24 49
+           C21.5 34 17 29.5 2 27
+           C17 24.5 21.5 20 24 5Z"
+        fill="url(#spark)"
+        mask="url(#cutout)"
+        filter="url(#glow)"
+      />
+
+      {/* Small sparkle */}
+      <path
+        d="M50 10
+           C50.8 13.5 52.5 15.2 56 16
+           C52.5 16.8 50.8 18.5 50 22
+           C49.2 18.5 47.5 16.8 44 16
+           C47.5 15.2 49.2 13.5 50 10Z"
+        fill="#ff3a2e"
+      />
+
+      {/* Tiny dot */}
+      <circle cx="54" cy="8" r="1.4" fill="#ff3a2e" />
+    </svg>
   </div>
 
   <div>
