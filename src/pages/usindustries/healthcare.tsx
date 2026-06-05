@@ -166,7 +166,7 @@ export default function HealthcarePage() {
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed text-black dark:text-white">
 
         {/* Breadcrumb */}
         <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
@@ -579,86 +579,125 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 8: HOW IT HANDLES CALLS ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Your AI Healthcare Agent
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-                  Your AI Receptionist Handles Healthcare Calls Like Your Best Staff Member
-                </h2>
-                <div className="space-y-8">
-                  {[
-                    {
-                      title: "Natural Conversation Flow",
-                      body: "Callacy does not sound like a robot. It holds real, natural conversations with patients, understands context, responds with empathy, and keeps callers comfortable throughout the interaction.",
-                      color: "text-blue-600",
-                    },
-                    {
-                      title: "Intelligent Routing",
-                      body: "Not every call needs the same response. Callacy listens carefully and routes each call to the appropriate destination, whether a booking queue, an urgent care line, or a specific staff member.",
-                      color: "text-purple-600",
-                    },
-                    {
-                      title: "Seamless Integration",
-                      body: "Callacy connects with your existing practice management software so appointment data, patient notes, and call records flow directly into the tools your team already uses every day.",
-                      color: "text-green-600",
-                    },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-4">
-                      <div className="w-8 h-8 bg-black dark:bg-red-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                        <Check className="w-4 h-4 text-white" />
-                      </div>
-                      <div>
-                        <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
-                          {item.title}
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{item.body}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+      <section className="py-20 bg-white dark:bg-[#050000]">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Your AI Healthcare Agent
+        </p>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-white/[0.03] rounded-2xl p-8 border border-gray-200 dark:border-white/10"
-              >
-                <h3 className="text-xl font-bold text-center text-black dark:text-white mb-8">Automated Call Flow</h3>
-                <div className="space-y-6">
-                  {[
-                    { icon: PhoneIncoming, color: "bg-blue-50 dark:bg-blue-900/20", label: "Incoming Call", desc: "Patient dials your clinic number. Callacy answers instantly on the first ring." },
-                    { icon: Zap, color: "bg-purple-50 dark:bg-purple-900/20", label: "AI Logic", desc: "Callacy listens, understands intent, and decides the right action in real time." },
-                    { icon: CalendarCheck, color: "bg-green-50 dark:bg-green-900/20", label: "Outcome", desc: "An appointment is booked, a message is taken, or the call is routed to staff." },
-                  ].map((step, i) => (
-                    <div key={i}>
-                      <div className="text-center">
-                        <div className={`w-16 h-16 ${step.color} rounded-full flex items-center justify-center mx-auto mb-3`}>
-                          <step.icon className="w-8 h-8 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-black dark:text-white mb-1">{step.label}</h4>
-                        <p className="text-gray-600 dark:text-gray-300 text-sm">{step.desc}</p>
-                      </div>
-                      {i < 2 && (
-                        <div className="flex justify-center my-3">
-                          <div className="w-0.5 h-6 bg-gray-300" />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Your AI Receptionist Handles Healthcare Calls Like Your Best Staff Member
+        </h2>
+
+        <div className="space-y-8">
+          {[
+            {
+              title: "Natural Conversation Flow",
+              body: "Callacy does not sound like a robot. It holds real, natural conversations with patients, understands context, responds with empathy, and keeps callers comfortable throughout the interaction.",
+              color: "text-blue-600 dark:text-red-300",
+            },
+            {
+              title: "Intelligent Routing",
+              body: "Not every call needs the same response. Callacy listens carefully and routes each call to the appropriate destination, whether a booking queue, an urgent care line, or a specific staff member.",
+              color: "text-purple-600 dark:text-red-300",
+            },
+            {
+              title: "Seamless Integration",
+              body: "Callacy connects with your existing practice management software so appointment data, patient notes, and call records flow directly into the tools your team already uses every day.",
+              color: "text-green-600 dark:text-red-300",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_20px_rgba(239,68,68,0.25)]">
+                <Check className="w-4 h-4 text-white dark:text-red-300" />
+              </div>
+
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
             </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-[#0d0505] dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg:
+                  "bg-blue-50 text-blue-600 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/25",
+                label: "Incoming Call",
+                desc: "Patient dials your clinic number. Callacy answers instantly on the first ring.",
+              },
+              {
+                icon: Zap,
+                iconBg:
+                  "bg-purple-50 text-purple-600 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/25",
+                label: "AI Logic",
+                desc: "Callacy listens, understands intent, and decides the right action in real time.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg:
+                  "bg-green-50 text-green-600 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/25",
+                label: "Outcome",
+                desc: "An appointment is booked, a message is taken, or the call is routed to staff.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
+                </div>
+
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
         {/* ── SECTION 9: HOW CALLACY WORKS ── */}
         <section className="py-20 bg-gray-50 dark:bg-transparent">
