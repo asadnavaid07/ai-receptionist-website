@@ -249,7 +249,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
         setError(msg); updateState('error'); cleanup();
       };
       ws.onclose = (e) => {
-        console.error(`[LiveVoice] ws.onclose code=${e.code} reason="${e.reason}" wasClean=${e.wasClean} stateAtClose=${stateRef.current}`);
+        console.error(`[LiveVoice] issue=${e} ws.onclose code=${e.code} reason="${e.reason}" wasClean=${e.wasClean} stateAtClose=${stateRef.current}`);
         if (stateRef.current === 'connecting') { setError('Voice agent unavailable — please try again.'); updateState('error'); cleanup(); }
         else if (stateRef.current !== 'idle' && stateRef.current !== 'error') { cleanup(); updateState('idle'); }
       };

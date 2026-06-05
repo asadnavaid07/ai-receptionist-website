@@ -32,9 +32,9 @@ export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for Real State | Callacy AI",
-    description: "Every missed call is a missed listing, property viewing, or commission. Callacy AI receptionist handles buyer inquiries, rental questions, and seller calls 24/7, so your team can focus on closing deals instead of chasing phones. ",
-    canonical: "https://callacy.com/industries/realstate",
+    title: "AI Phone Agents for Salon and Spa | Callacy AI",
+    description: "Your salon gets a 24/7 AI receptionist that picks up every call",
+    canonical: "https://callacy.com/industries/salon-spa",
   });
  const formattedSlug = slug
   ?.split("-")
