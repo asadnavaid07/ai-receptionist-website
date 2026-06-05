@@ -70,7 +70,6 @@ const globalIndustries: NavItem[] = [
 
 const usIndustries: NavItem[] = [
   { name: "Healthcare", href: "/industries/healthcare", icon: Stethoscope },
-  { name: "Dental", href: "/industry/dental", icon: Smile },
   { name: "Law Firm", href: "/industries/law-firm", icon: Scale },
   { name: "Real Estate", href: "/industries/real-estate", icon: Building2 },
   { name: "HVAC", href: "/industries/hvac", icon: Wind },
@@ -78,6 +77,7 @@ const usIndustries: NavItem[] = [
   { name: "Education", href: "/industries/education", icon: GraduationCap },
   { name: "Electricians", href: "/industries/electrician", icon: Zap },
   { name: "Roofing", href: "/industry/roofing", icon: Home },
+  { name: "Dental", href: "/industry/dental", icon: Smile },
   { name: "Locksmith", href: "/industries/locksmith", icon: Lock },
   { name: "Automotive Repair", href: "/industries/automotive", icon: Car },
   { name: "Insurance", href: "/industry/insurance", icon: Shield },
