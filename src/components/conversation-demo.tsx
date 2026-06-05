@@ -718,7 +718,9 @@ return (
             )}
           </div>
 
-          <div ref={turnstileRef} className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" />
+          {/* Turnstile mount — interaction-only widget renders nothing until Cloudflare
+              escalates to a challenge; when it does, it must be visible + clickable. */}
+          <div ref={turnstileRef} className="fixed left-1/2 top-4 z-[10000] -translate-x-1/2" />
         </div>
       </div>
     </Card>
