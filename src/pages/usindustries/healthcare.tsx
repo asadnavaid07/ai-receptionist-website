@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   Check,
@@ -17,6 +17,8 @@ import {
   AlertCircle,
   PhoneIncoming,
   Lock,
+  Phone,
+  ArrowRight,
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
@@ -164,19 +166,34 @@ export default function HealthcarePage() {
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+
+        {/* Breadcrumb */}
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li><a href="/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li className="text-black dark:text-white">Healthcare</li>
+          </ol>
+        </nav>
 
         {/* ── SECTION 1: HERO ── */}
-        <section className="py-24 mt-16 bg-white dark:bg-black">
+        <section className="py-16 bg-white dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                <Phone className="w-3.5 h-3.5" />
+                Healthcare
+              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight">
                 AI Receptionist for Healthcare{" "}
-                <span className="text-red-600">That Never Misses a Call</span>
+                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">That Never Misses a Call</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
                 Your patients deserve fast, helpful answers whenever they call. Callacy AI is built
@@ -184,10 +201,10 @@ export default function HealthcarePage() {
                 keeps your front desk focused on what matters most.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white px-10 py-4 text-lg">
-                    Free Signup
-                  </Button>
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
+                  Free Signup
+                  <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
               <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
@@ -209,7 +226,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 2: PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50 dark:bg-black">
+        <section className="py-20 bg-gray-50 dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -231,28 +248,39 @@ export default function HealthcarePage() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {painPoints.map((card, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-white dark:bg-black p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
-                >
-                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
-                    <card.icon className="w-6 h-6 text-red-500" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
-                </motion.div>
-              ))}
+              {painPoints.map((card, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-orange-500 to-amber-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-red-500 to-rose-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                      <card.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* ── SECTION 3: FEATURE — ANSWER CALLS ANYTIME ── */}
-        <section className="bg-black text-white py-20">
+        <section className="bg-black dark:bg-transparent text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -276,7 +304,7 @@ export default function HealthcarePage() {
                       I need to book an appointment for my child — it's urgent.
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -311,7 +339,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 4: FEATURE — AUTOMATE ROUTINE CALLS ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -354,7 +382,7 @@ export default function HealthcarePage() {
                       Can I reschedule my Tuesday appointment to Thursday?
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -370,7 +398,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 5: FEATURE — TRANSCRIPTION ACCURACY ── */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -394,7 +422,7 @@ export default function HealthcarePage() {
                       This is Sarah Jones — I need a refill for my blood pressure medication.
                     </p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
                       Callacy AI
@@ -428,7 +456,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 6: FEATURES GRID ── */}
-        <section className="py-20 bg-white dark:bg-black">
+        <section className="py-20 bg-white dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -445,28 +473,39 @@ export default function HealthcarePage() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-300 hover:shadow-md transition-all"
-                >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20 flex items-center justify-center mb-4">
-                    <feature.icon className="w-6 h-6 text-red-500" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
-                </motion.div>
-              ))}
+              {features.map((feature, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-orange-500 to-amber-600",
+                  "from-cyan-500 to-blue-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                      <feature.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* ── SECTION 7: COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50 dark:bg-black">
+        <section className="py-20 bg-gray-50 dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -484,13 +523,13 @@ export default function HealthcarePage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-emerald-950/20 border-2 border-green-500 dark:border-emerald-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-green-500 dark:hover:border-emerald-400/70"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30">
                     <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-green-700">Callacy AI</h3>
+                  <h3 className="text-2xl font-bold text-green-700 dark:text-emerald-400">Callacy AI</h3>
                 </div>
                 <div className="space-y-4">
                   {[
@@ -501,8 +540,8 @@ export default function HealthcarePage() {
                     "Up to 60% reduction in front desk costs",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-green-700 font-medium">{item}</span>
+                      <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <span className="text-green-800 dark:text-emerald-300 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -512,13 +551,13 @@ export default function HealthcarePage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-950/20 border-2 border-red-300 dark:border-red-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-red-400 dark:hover:border-red-400/70"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700">Traditional Team</h3>
+                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Team</h3>
                 </div>
                 <div className="space-y-4">
                   {[
@@ -530,7 +569,7 @@ export default function HealthcarePage() {
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-red-700 font-medium">{item}</span>
+                      <span className="text-red-800 dark:text-red-300 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -540,7 +579,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 8: HOW IT HANDLES CALLS ── */}
-        <section className="py-20 bg-white dark:bg-black">
+        <section className="py-20 bg-white dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <motion.div
@@ -573,7 +612,7 @@ export default function HealthcarePage() {
                     },
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-4">
-                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <div className="w-8 h-8 bg-black dark:bg-red-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                         <Check className="w-4 h-4 text-white" />
                       </div>
                       <div>
@@ -591,7 +630,7 @@ export default function HealthcarePage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700"
+                className="bg-gray-50 dark:bg-white/[0.03] rounded-2xl p-8 border border-gray-200 dark:border-white/10"
               >
                 <h3 className="text-xl font-bold text-center text-black dark:text-white mb-8">Automated Call Flow</h3>
                 <div className="space-y-6">
@@ -622,7 +661,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 9: HOW CALLACY WORKS ── */}
-        <section className="py-20 bg-gray-50 dark:bg-black">
+        <section className="py-20 bg-gray-50 dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -636,28 +675,37 @@ export default function HealthcarePage() {
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 }}
-                  className="text-center"
-                >
-                  <div className="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
-                    {step.id}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-black dark:text-white">{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{step.description}</p>
-                </motion.div>
-              ))}
+              {howItWorks.map((step, index) => {
+                const palette = [
+                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
+                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
+                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
+                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
+                ];
+                const p = palette[index % palette.length];
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.15 }}
+                    className="text-center group"
+                  >
+                    <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mb-6 mx-auto shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
+                      {String(step.id).padStart(2, "0")}
+                    </div>
+                    <h3 className={`text-xl font-semibold mb-3 ${p.color}`}>{step.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{step.description}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* ── SECTION 10: TRUST STRIP ── */}
-        <section className="py-16 bg-black text-white">
+        <section className="py-16 bg-black dark:bg-transparent text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -677,7 +725,7 @@ export default function HealthcarePage() {
         </section>
 
         {/* ── SECTION 11: FAQ ── */}
-        <section className="py-20 bg-white dark:bg-black">
+        <section className="py-20 bg-white dark:bg-transparent">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -698,11 +746,11 @@ export default function HealthcarePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
-                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-black transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-transparent transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -744,7 +792,7 @@ export default function HealthcarePage() {
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
-                    className="bg-white dark:bg-black text-red-600 hover:bg-gray-100 dark:bg-black px-10 py-4 text-lg font-bold"
+                    className="bg-white text-red-600 hover:bg-gray-100 px-10 py-4 text-lg font-bold"
                   >
                     Start Free Trial
                   </Button>
@@ -753,7 +801,7 @@ export default function HealthcarePage() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-white text-white hover:bg-white dark:bg-black/10 px-10 py-4 text-lg font-bold"
+                    className="border-white text-white hover:bg-white/10 px-10 py-4 text-lg font-bold"
                   >
                     Book a Demo
                   </Button>
