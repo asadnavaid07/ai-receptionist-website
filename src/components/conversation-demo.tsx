@@ -189,8 +189,8 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
       }
       const tsParam = turnstileToken ? `&ts=${encodeURIComponent(turnstileToken)}` : '';
       console.log('[Demo] ts token at connect:', turnstileToken ? `${turnstileToken.slice(0, 12)}… (len ${turnstileToken.length})` : '(EMPTY — no token)');
-      console.log('[Demo] WS URL:', `${APP_WS_BASE}/api/gemini-live?${wsParams}${tsParam}`);
-      const ws = new WebSocket(`${APP_WS_BASE}/api/gemini-live?${wsParams}${tsParam}`);
+      console.log('[Demo] WS URL:', `${APP_WS_BASE}/api/voice-live?${wsParams}${tsParam}`);
+      const ws = new WebSocket(`${APP_WS_BASE}/api/voice-live?${wsParams}${tsParam}`);
       wsRef.current = ws;
 
       ws.onmessage = async (event) => {
