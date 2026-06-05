@@ -1,4 +1,4 @@
-﻿﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
+﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Mic, PhoneOff, Loader2, AlertCircle, Sparkles } from "lucide-react";
@@ -19,7 +19,7 @@ declare global {
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
 
 type ConversationState = 'idle' | 'connecting' | 'live' | 'speaking' | 'error';
-
+console.log("turnstile key",TURNSTILE_SITE_KEY )
 interface TranscriptMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -188,6 +188,8 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
         wsParams = `scenario=${encodeURIComponent(scenario)}`;
       }
       const tsParam = turnstileToken ? `&ts=${encodeURIComponent(turnstileToken)}` : '';
+      console.log('[Demo] ts token at connect:', turnstileToken ? `${turnstileToken.slice(0, 12)}… (len ${turnstileToken.length})` : '(EMPTY — no token)');
+      console.log('[Demo] WS URL:', `${APP_WS_BASE}/api/gemini-live?${wsParams}${tsParam}`);
       const ws = new WebSocket(`${APP_WS_BASE}/api/gemini-live?${wsParams}${tsParam}`);
       wsRef.current = ws;
 
@@ -448,14 +450,18 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
     let token = "";
     if (TURNSTILE_SITE_KEY) {
+      console.log('[Demo] TURNSTILE_SITE_KEY present:', `${TURNSTILE_SITE_KEY.slice(0, 10)}…`);
       setIsVerifying(true);
       token = await getTurnstileToken();
       setIsVerifying(false);
+      console.log('[Demo] ts token from Turnstile:', token ? `${token.slice(0, 12)}… (len ${token.length})` : '(EMPTY)');
       if (!token) {
         // Turnstile crashed or timed out (e.g. error 9bfkb) — reset widget and
         // fall through without a token rather than silently aborting the call.
         resetTurnstile();
       }
+    } else {
+      console.log('[Demo] No TURNSTILE_SITE_KEY configured — connecting without ts token');
     }
     connect(token, micStream, micErrorMsg);
   }, [isConnected, connect, disconnect, getTurnstileToken, resetTurnstile]);
