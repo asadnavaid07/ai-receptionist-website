@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
@@ -195,11 +195,22 @@ export default function ElectricianIndustry() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+
+        {/* Breadcrumb */}
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li><a href="/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li className="text-black dark:text-white">Electricians</li>
+          </ol>
+        </nav>
 
         {/* Hero Section */}
-        <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
-          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+        <section className="relative py-16 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0"  />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -207,48 +218,45 @@ export default function ElectricianIndustry() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Answering Service for Electricians</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                <Phone className="w-3.5 h-3.5" />
+                Electricians
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">Answering Service for
+                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent"> Electricians</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 If you are an electrician or electrical contractor who stays busy on job sites and keeps missing incoming calls, you are losing high-paying customers every single day. Every unanswered call is a contract walking straight to your competitor. Callacy's AI receptionist picks up every call, books every job, and runs your front desk around the clock so you never lose another lead to voicemail.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-8 py-4">
-                    Get Started Free
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
+                  Get Started Free
+                  <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
             </motion.div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">24/7</span>
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-green-500" />
+                  <span className="font-medium">HIPAA Compliant</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300"><span className="text-green-600 font-medium">Call coverage, always on</span></p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">62%</span>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-blue-500" />
+                  <span className="font-medium">24/7 Available</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300"><span className="text-yellow-600 font-medium">Callers who skip voicemail</span></p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}>
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">0</span>
+                <div className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <span className="font-medium">Set Up in Minutes</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300"><span className="text-green-600 font-medium">Calls missed, ever</span></p>
-              </motion.div>
-            </div>
+              </div>
           </div>
         </section>
 
         {/* Problem Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -256,8 +264,8 @@ export default function ElectricianIndustry() {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTOM LINE</p>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+              <p className="text-red-500 dark:text-white text-sm font-medium mb-4">THE BOTTOM LINE</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white  mb-8">
                 Electrical Contractor Calls Should Not Slow Down Your Business
               </h2>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
@@ -266,27 +274,38 @@ export default function ElectricianIndustry() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bottleneckCards.map((card, index) => (
+              {bottleneckCards.map((card, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-orange-500 to-amber-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-red-500 to-rose-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
-                    <card.icon className="w-6 h-6 text-red-500" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <card.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
                   <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Feature Showcase 1 */}
-        <section className="bg-black text-white py-20">
+        <section className="bg-black dark:bg-transparent text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
@@ -296,7 +315,7 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Hi, my panel keeps tripping. Can someone come out?</p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Of course! I can book a visit for you. Morning or afternoon this week?</p>
                   </div>
@@ -316,7 +335,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Feature Showcase 2 */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
@@ -330,7 +349,7 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Caller:James Whitfield</p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Request:	Panel inspection, tripping breaker</p>
                   </div>
@@ -338,11 +357,11 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Urgency:	High</p>
                   </div>
-                   <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Slot:	Tomorrow 9 AM</p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Booked: High Priority  </p>
                   </div>
@@ -353,7 +372,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Feature Showcase 3 */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
@@ -363,7 +382,7 @@ export default function ElectricianIndustry() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
                     <p className="text-white text-sm font-medium">Hi, do you handle commercial panel upgrades in the downtown area?</p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Yes we do. Can I get your name and the property address to get you scheduled?</p>
                   </div>
@@ -378,7 +397,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Business Needs Grid */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">CORE FEATURES</p>
@@ -386,28 +405,39 @@ export default function ElectricianIndustry() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businessNeeds.map((need, index) => (
+              {businessNeeds.map((need, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-orange-500 to-amber-600",
+                  "from-cyan-500 to-blue-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-yellow-50 dark:bg-yellow-900/20/10 flex items-center justify-center mb-4">
-                    <need.icon className="w-6 h-6 text-yellow-600" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <need.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
                   <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Comparison Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">COMPARISON</p>
@@ -422,15 +452,13 @@ export default function ElectricianIndustry() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-emerald-950/20 border-2 border-green-500 dark:border-emerald-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-green-500 dark:hover:border-emerald-400/70"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30">
                     <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold">
-                    <span className="text-white">Callacy AI</span>
-                  </h3>
+                  <h3 className="text-2xl font-bold text-green-700 dark:text-emerald-400">Callacy AI</h3>
                 </div>
                 <div className="space-y-4">
                   {[
@@ -440,9 +468,9 @@ export default function ElectricianIndustry() {
                     "No training needed, no turnover risk",
                     "Up to 60% cost reduction"
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                      <span className="text-green-600 font-medium">{item}</span>
+                    <div key={i} className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <span className="text-green-800 dark:text-emerald-300 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -452,15 +480,13 @@ export default function ElectricianIndustry() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-950/20 border-2 border-red-300 dark:border-red-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-red-400 dark:hover:border-red-400/70"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold">
-                    <span className="text-white">Traditional Reception Team</span>
-                  </h3>
+                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Reception Team</h3>
                 </div>
                 <div className="space-y-4">
                   {[
@@ -470,9 +496,9 @@ export default function ElectricianIndustry() {
                     "High training time and ongoing salary costs",
                     "Quality drops across different shift changes"
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                      <span className="text-red-600 font-medium">{item}</span>
+                    <div key={i} className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                      <span className="text-red-800 dark:text-red-300 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -482,96 +508,163 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Use Cases + Flowchart */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
-              <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">YOUR AI RECEPTIONIST</p>
-                <h2 className="text-3xl sm:text-5xl font-bold mb-8">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Your AI Receptionist Handles Calls Like Your Best Staff Member</span>
-                </h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-blue-600 font-medium">Instant confirmation flow</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Every booked job triggers an automatic confirmation to the customer and a summary alert directly to you. No manual follow-up, no missed confirmations, no double-bookings.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-purple-600 font-medium">Intelligent routing</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Calls routed by job type, location, or crew availability so the right team member always gets the right call. A commercial job in the downtown area goes to your commercial crew, not your residential team.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-green-600 font-medium">System integration</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Connects directly with your scheduling and CRM tools so every booked job syncs without manual entry. Your calendar stays accurate. Your team stays informed.</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+        <section className="py-14 bg-white dark:bg-[#050000] text-black dark:text-white">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-10 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-sm font-medium text-gray-500 dark:text-red-400 mb-3 uppercase tracking-widest">
+          YOUR AI RECEPTIONIST
+        </p>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
-              >
-                <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
-                </h3>
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <PhoneIncoming className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2"><span className="text-blue-600 font-medium">Incoming Call</span></h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">A homeowner, commercial client, or new caller rings your business.</p>
-                  </div>
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Zap className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2"><span className="text-purple-600 font-medium">AI Logic</span></h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">AI processes intent: booking, pricing query, emergency, or routing request.</p>
-                  </div>
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CalendarCheck className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2"><span className="text-green-600 font-medium">Outcome</span></h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">Job booked, message logged, or call escalated to the right team member.</p>
-                  </div>
-                </div>
-              </motion.div>
+        <h2 className="text-3xl sm:text-4xl font-bold mb-7">
+          <span className="text-black dark:text-white">
+            Your AI Receptionist Handles Calls Like Your Best Staff Member
+          </span>
+        </h2>
+
+        <div className="space-y-6">
+          <div className="flex items-start gap-4">
+            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
+              <Check className="w-4 h-4 text-white dark:text-red-300" />
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
+                Instant confirmation flow
+              </h3>
+
+              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                Every booked job triggers an automatic confirmation to the
+                customer and a summary alert directly to you. No manual
+                follow-up, no missed confirmations, and no double-bookings.
+              </p>
             </div>
           </div>
-        </section>
+
+          <div className="flex items-start gap-4">
+            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
+              <Check className="w-4 h-4 text-white dark:text-red-300" />
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
+                Intelligent routing
+              </h3>
+
+              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                Calls routed by job type, location, or crew availability so the
+                right team member always gets the right call. A commercial job
+                downtown goes to your commercial crew, not your residential
+                team.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4">
+            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
+              <Check className="w-4 h-4 text-white dark:text-red-300" />
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
+                System integration
+              </h3>
+
+              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                Connects directly with your scheduling and CRM tools so every
+                booked job syncs automatically without manual entry. Your
+                calendar stays accurate and your team stays informed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-2xl p-5 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-[#120404] dark:shadow-[0_0_45px_rgba(220,38,38,0.08)] overflow-hidden h-full flex flex-col justify-center"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.12),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-lg font-bold text-center text-black dark:text-white mb-5">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-3">
+            <div>
+              <div className="text-center">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
+                  <PhoneIncoming className="w-5 h-5" strokeWidth={1.8} />
+                </div>
+
+                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
+                  Incoming Call
+                </h4>
+
+                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
+                  A homeowner, commercial client, or new caller rings your
+                  business.
+                </p>
+              </div>
+
+              <div className="flex justify-center my-2">
+                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
+              </div>
+            </div>
+
+            <div>
+              <div className="text-center">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
+                  <Zap className="w-5 h-5" strokeWidth={1.8} />
+                </div>
+
+                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
+                  AI Logic
+                </h4>
+
+                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
+                  AI processes intent: booking, pricing query, emergency, or
+                  routing request.
+                </p>
+              </div>
+
+              <div className="flex justify-center my-2">
+                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
+              </div>
+            </div>
+
+            <div>
+              <div className="text-center">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
+                  <CalendarCheck className="w-5 h-5" strokeWidth={1.8} />
+                </div>
+
+                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
+                  Outcome
+                </h4>
+
+                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
+                  Job booked, message logged, or call escalated to the right
+                  team member.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">HOW IT WORKS</p>
@@ -601,7 +694,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Workflows Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Electrical Contractor Workflows</h2>
@@ -615,7 +708,7 @@ export default function ElectricianIndustry() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors"
                 >
                   <div className="w-2 h-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-full mb-4"></div>
                   <p className="font-medium text-gray-800 dark:text-gray-100">{workflow}</p>
@@ -626,7 +719,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Integrations */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Works With Your Existing Tools</h2>
@@ -641,7 +734,7 @@ export default function ElectricianIndustry() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="text-center p-4 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-400 transition-colors"
+                  className="text-center p-4 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-400 transition-colors"
                 >
                   <div className="text-3xl mb-2">{integration.logo}</div>
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-200">{integration.name}</p>
@@ -652,7 +745,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* FAQ */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
@@ -666,7 +759,7 @@ export default function ElectricianIndustry() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
@@ -689,7 +782,7 @@ export default function ElectricianIndustry() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-20 bg-black text-white">
+        <section className="py-20 bg-black dark:bg-transparent text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <h2 className="text-4xl sm:text-5xl font-bold mb-6">
@@ -699,7 +792,7 @@ export default function ElectricianIndustry() {
                 Every missed call is a missed customer and a missed paycheck. With a professional AI answering service handling every inquiry day or night, your electrical contracting business stays responsive, competitive and fully booked.
               </p>
               <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-white dark:bg-black text-black dark:text-white hover:bg-gray-100 dark:bg-black px-10 py-4 text-lg font-semibold">
+                <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-10 py-4 text-lg font-semibold">
                   Start Free Today
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
