@@ -406,6 +406,14 @@ const blogPosts = [
     color: "from-blue-500 to-cyan-500",
     category: "Guide",
     readTime: "30 min"
+  }, {
+    slug: "/au/blog/ai-receptionist-medical-clinics-australia",
+    title: "AI Receptionist for Medical Clinics Australia | 24/7 Appointment Booking",
+    excerpt: "Australian medical clinics miss 23% of calls during business hours and far more after 6 PM. See how AI receptionists handle appointment booking 24/7, what it costs vs a human receptionist, and what the Privacy Act requires before you deploy one",
+    icon: Phone,
+    color: "from-blue-500 to-cyan-500",
+    category: "Guide",
+    readTime: "30 min"
   },
 
 ];

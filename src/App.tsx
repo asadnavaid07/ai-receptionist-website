@@ -74,6 +74,7 @@ const USBestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/us-best-ai
 const USBestAIReceptionistSmallBusiness = lazy(() => import("@/pages/blog/us-best-ai-receptionist-small-business"))
 const USHowToBuildAIVoiceAgent = lazy(() => import("@/pages/blog/us-how-to-build-ai-voice-agent"))
 const USWhatAreTheBestAIVoiceAgents = lazy(() => import("@/pages/blog/us-what-are-the-best-ai-voice-agents"))
+const AUaireceptionistmedicalclinicsaustralia = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"))
 const UsElectrician = lazy(() => import("@/pages/usindustries/electrician"))
 const UsRealestate = lazy(() => import("@/pages/usindustries/realestate"));
 const UsHealthcare = lazy(() => import("@/pages/usindustries/healthcare"));
@@ -484,7 +485,7 @@ export default function App() {
           <Route path="/blog/phone-answering-mistakes-small-businesses">{() => <PhoneAnsweringMistakes />}</Route>
             <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
-
+ <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>
         </Switch>
