@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
@@ -175,11 +175,22 @@ export default function RealEsate() {
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+
+        {/* Breadcrumb */}
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li><a href="/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li className="text-black dark:text-white">Locksmith</li>
+          </ol>
+        </nav>
 
         {/* Top Hero Section */}
-        <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
-          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+        <section className="relative py-16 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0"  />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -187,66 +198,45 @@ export default function RealEsate() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist for Locksmith</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                <Phone className="w-3.5 h-3.5" />
+                Locksmith
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for
+                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent"> Locksmith</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Locksmith customers do not shop around. They call the first number they find, and if no one answers, they move on to the next. The locksmith AI receptionist makes sure the number is always yours, answers on the first ring, and has a technician on the way before the customer even checks their watch.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-8 py-4">
-                    Start Free Trial
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
+                  Start Free Trial
+                  <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
             </motion.div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">24/7/365</span>
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-green-500" />
+                  <span className="font-medium">HIPAA Compliant</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Always Answering</span>
-                </p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">No Per-Call Fees</span>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-blue-500" />
+                  <span className="font-medium">24/7 Available</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-yellow-600 font-medium">Flat monthly pricing</span>
-                </p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">Live Dispatch</span>
+                <div className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <span className="font-medium">Set Up in Minutes</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Tech notified before call ends</span>
-                </p>
-              </motion.div>
-            </div>
+              </div>
           </div>
         </section>
 
         {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -254,35 +244,46 @@ export default function RealEsate() {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 text-sm font-medium mb-4">THE REAL PROBLEM</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+              <p className="text-red-500 dark:text-white text-sm font-medium mb-4">THE REAL PROBLEM</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white  mb-8">
                 Unanswered Calls Are Costing You Jobs
               </h1>
             </motion.div>
 
             {/* Problem Cards Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bottleneckCards.map((card, index) => (
+              {bottleneckCards.map((card, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-orange-500 to-amber-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-red-500 to-rose-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
-                    <card.icon className="w-6 h-6 text-red-500" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <card.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
                   <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Feature Showcase 1 */}
-        <section className="bg-black text-white py-20">
+        <section className="bg-black dark:bg-transparent text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
@@ -292,7 +293,7 @@ export default function RealEsate() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller — 2:43 AM</p>
                     <p className="text-white text-sm font-medium">Hi, I have locked my keys in my car outside the shopping centre on Miller Road. I really need someone out here as soon as possible.</p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">We can absolutely help right now. What is the make and model of your car, and can you give me the closest entrance so I can get the nearest technician heading your way?</p>
                   </div>
@@ -307,7 +308,7 @@ export default function RealEsate() {
         </section>
 
         {/* Feature Showcase 2 */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
@@ -321,7 +322,7 @@ export default function RealEsate() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">Do you cover the Northgate area? My tenant just moved out, and I want the locks rekeyed before the new one moves in. No rush at all.</p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">Yes, Northgate is within our coverage area. Would a morning or afternoon slot work better for you later this week?</p>
                   </div>
@@ -332,7 +333,7 @@ export default function RealEsate() {
         </section>
 
         {/* Feature Showcase 3 */}
-        <section className="bg-black text-white py-20 border-t border-white/10">
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
@@ -342,7 +343,7 @@ export default function RealEsate() {
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
                     <p className="text-white text-sm font-medium">I have been locked out of my house since this morning. My children are inside with a neighbour, and I need to get back in as soon as possible.</p>
                   </div>
-                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
                     <p className="text-gray-900 dark:text-white text-sm">That is our top priority right now. I am marking this as urgent. What is your full address? Your technician will arrive in about 20 minutes and you will get a text update shortly.</p>
                   </div>
@@ -357,7 +358,7 @@ export default function RealEsate() {
         </section>
 
         {/* Business Needs */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -369,28 +370,39 @@ export default function RealEsate() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businessNeeds.map((need, index) => (
+              {businessNeeds.map((need, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-orange-500 to-amber-600",
+                  "from-cyan-500 to-blue-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
-                    <need.icon className="w-6 h-6 text-red-500" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <need.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
                   <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Comparison */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -409,41 +421,28 @@ export default function RealEsate() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
+                className="bg-green-50 dark:bg-emerald-950/20 border-2 border-green-500 dark:border-emerald-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-green-500 dark:hover:border-emerald-400/70"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30">
                     <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-green-700">
-                    <span className="text-white">Callacy AI</span>
-                  </h3>
+                  <h3 className="text-2xl font-bold text-green-700 dark:text-emerald-400">Callacy AI</h3>
                 </div>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Unlimited call capacity</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Answers on the first ring every time</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">No sick days or unexpected absences</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Scales as your business grows</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">No disruption from staff turnover</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">From $49/mo flat rate</span>
-                  </div>
+                  {[
+                    "Unlimited call capacity",
+                    "Answers on the first ring every time",
+                    "No sick days or unexpected absences",
+                    "Scales as your business grows",
+                    "No disruption from staff turnover",
+                    "From $49/mo flat rate",
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <span className="text-green-800 dark:text-emerald-300 font-medium">{item}</span>
+                    </div>
+                  ))}
                 </div>
               </motion.div>
 
@@ -451,41 +450,28 @@ export default function RealEsate() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
+                className="bg-red-50 dark:bg-red-950/20 border-2 border-red-300 dark:border-red-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-red-400 dark:hover:border-red-400/70"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700">
-                    <span className="text-white">Traditional Team</span>
-                  </h3>
+                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Team</h3>
                 </div>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Limited by staff count</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Hold times and missed calls</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Staff absences disrupt service</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Must hire more staff to scale</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">High recurring risk from turnover</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">$1,800 or more per month</span>
-                  </div>
+                  {[
+                    "Limited by staff count",
+                    "Hold times and missed calls",
+                    "Staff absences disrupt service",
+                    "Must hire more staff to scale",
+                    "High recurring risk from turnover",
+                    "$1,800 or more per month",
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                      <span className="text-red-800 dark:text-red-300 font-medium">{item}</span>
+                    </div>
+                  ))}
                 </div>
               </motion.div>
             </div>
@@ -493,117 +479,157 @@ export default function RealEsate() {
         </section>
 
         {/* Check Blocks + Flowchart */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-            </motion.div>
+        <section className="py-14 bg-white dark:bg-[#050000] text-black dark:text-white">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-10 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <h2 className="text-3xl sm:text-4xl font-bold mb-7">
+          <span className="text-black dark:text-white">
+            Handles Every Type of Locksmith Call Like Your Best Staff Member
+          </span>
+        </h2>
 
-            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <h2 className="text-3xl sm:text-5xl font-bold mb-4">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Handles Every Type of Locksmith Call Like Your Best Staff Member</span>
-                </h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-blue-600 font-medium">Natural conversation flow</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Callacy understands locksmith terminology and urgency naturally. Customers speak normally and the AI collects every detail needed without sounding like a form being filled out.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-purple-600 font-medium">Intelligent routing</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Residential jobs, commercial security calls, and emergencies are each handled differently. The right technician or team member gets notified with a full job brief the moment a call wraps up.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-green-600 font-medium">System integration</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Connects directly with your job management platform, calendar, and dispatch system so every booking flows in automatically without any manual data entry from your team.</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+        <div className="space-y-6">
+          <div className="flex items-start gap-4">
+            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
+              <Check className="w-4 h-4 text-white dark:text-red-300" />
+            </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
-              >
-                <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
-                </h3>
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <PhoneIncoming className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-blue-600 font-medium">Incoming Call</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">A customer calls with a lockout, break-in, or security inquiry.</p>
-                  </div>
+            <div>
+              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
+                Natural conversation flow
+              </h3>
 
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Zap className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-purple-600 font-medium">AI Logic</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">AI triages urgency, collects job details, and routes to emergency dispatch, booking, or FAQ resolution.</p>
-                  </div>
-
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CalendarCheck className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-green-600 font-medium">Outcome</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">Tech dispatched, job logged, or appointment booked. Full transcript saved instantly.</p>
-                  </div>
-                </div>
-              </motion.div>
+              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                Callacy understands locksmith terminology and urgency naturally.
+                Customers speak normally and the AI collects every detail needed
+                without sounding like a form being filled out.
+              </p>
             </div>
           </div>
-        </section>
+
+          <div className="flex items-start gap-4">
+            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
+              <Check className="w-4 h-4 text-white dark:text-red-300" />
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
+                Intelligent routing
+              </h3>
+
+              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                Residential jobs, commercial security calls, and emergencies are
+                each handled differently. The right technician or team member
+                gets notified with a full job brief the moment a call wraps up.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4">
+            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
+              <Check className="w-4 h-4 text-white dark:text-red-300" />
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
+                System integration
+              </h3>
+
+              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                Connects directly with your job management platform, calendar,
+                and dispatch system so every booking flows in automatically
+                without any manual data entry from your team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-2xl p-5 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-[#120404] dark:shadow-[0_0_45px_rgba(220,38,38,0.08)] overflow-hidden h-full flex flex-col justify-center"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.12),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-lg font-bold text-center text-black dark:text-white mb-5">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-3">
+            <div>
+              <div className="text-center">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
+                  <PhoneIncoming className="w-5 h-5" strokeWidth={1.8} />
+                </div>
+
+                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
+                  Incoming Call
+                </h4>
+
+                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
+                  A customer calls with a lockout, break-in, or security inquiry.
+                </p>
+              </div>
+
+              <div className="flex justify-center my-2">
+                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
+              </div>
+            </div>
+
+            <div>
+              <div className="text-center">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
+                  <Zap className="w-5 h-5" strokeWidth={1.8} />
+                </div>
+
+                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
+                  AI Logic
+                </h4>
+
+                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
+                  AI triages urgency, collects job details, and routes to
+                  emergency dispatch, booking, or FAQ resolution.
+                </p>
+              </div>
+
+              <div className="flex justify-center my-2">
+                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
+              </div>
+            </div>
+
+            <div>
+              <div className="text-center">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
+                  <CalendarCheck className="w-5 h-5" strokeWidth={1.8} />
+                </div>
+
+                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
+                  Outcome
+                </h4>
+
+                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
+                  Tech dispatched, job logged, or appointment booked. Full
+                  transcript saved instantly.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -616,28 +642,37 @@ export default function RealEsate() {
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => (
+              {howItWorks.map((step, index) => {
+                const palette = [
+                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
+                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
+                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
+                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
+                ];
+                const p = palette[index % palette.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center"
+                  transition={{ delay: index * 0.15 }}
+                  className="text-center group"
                 >
-                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
-                    {step.id}
+                  <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mb-6 mx-auto shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
+                    {String(step.id).padStart(2, "0")}
                   </div>
-                  <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
+                  <h3 className={`text-xl font-semibold mb-4 ${p.color}`}>{step.title}</h3>
                   <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Locksmith Workflows */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -656,7 +691,7 @@ export default function RealEsate() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors"
                 >
                   <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
                   <h3 className="font-medium">{workflow}</h3>
@@ -667,7 +702,7 @@ export default function RealEsate() {
         </section>
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -691,7 +726,7 @@ export default function RealEsate() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
@@ -704,7 +739,7 @@ export default function RealEsate() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -726,11 +761,11 @@ export default function RealEsate() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-transparent transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -753,7 +788,7 @@ export default function RealEsate() {
         </section>
 
         {/* Bottom CTA Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
