@@ -1,4 +1,4 @@
-﻿﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
+﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Mic, PhoneOff, Loader2, AlertCircle, Sparkles } from "lucide-react";
@@ -19,7 +19,7 @@ declare global {
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
 
 type ConversationState = 'idle' | 'connecting' | 'live' | 'speaking' | 'error';
-
+console.log("turnstile key",TURNSTILE_SITE_KEY )
 interface TranscriptMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -188,6 +188,8 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
         wsParams = `scenario=${encodeURIComponent(scenario)}`;
       }
       const tsParam = turnstileToken ? `&ts=${encodeURIComponent(turnstileToken)}` : '';
+      console.log('[Demo] ts token at connect:', turnstileToken ? `${turnstileToken.slice(0, 12)}… (len ${turnstileToken.length})` : '(EMPTY — no token)');
+      console.log('[Demo] WS URL:', `${APP_WS_BASE}/api/gemini-live?${wsParams}${tsParam}`);
       const ws = new WebSocket(`${APP_WS_BASE}/api/gemini-live?${wsParams}${tsParam}`);
       wsRef.current = ws;
 
@@ -232,19 +234,22 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
           }
           if (msg.type === 'error') {
             const raw = (msg.message as string) || '';
+            console.error('[LiveVoice] server error frame:', msg);
             const safe = /quota|rate.?limit|limit|exceeded/i.test(raw) ? 'Too many requests — please try again in a moment.' : 'Voice agent unavailable — please try again.';
             setError(safe); updateState('error'); cleanup();
           }
-        } catch (e) { console.error('[LiveVoice] parse error', e); }
+        } catch (e) { console.error('[LiveVoice] parse error', e, 'raw:', event.data); }
       };
 
       const wsConnectTime = Date.now();
-      ws.onerror = () => {
+      ws.onerror = (e) => {
+        console.error('[LiveVoice] ws.onerror', e);
         const elapsed = Date.now() - wsConnectTime;
         const msg = elapsed < 900 ? 'Too many requests — please try again in a moment.' : 'Voice connection failed — please try again.';
         setError(msg); updateState('error'); cleanup();
       };
-      ws.onclose = () => {
+      ws.onclose = (e) => {
+        console.error(`[LiveVoice] ws.onclose code=${e.code} reason="${e.reason}" wasClean=${e.wasClean} stateAtClose=${stateRef.current}`);
         if (stateRef.current === 'connecting') { setError('Voice agent unavailable — please try again.'); updateState('error'); cleanup(); }
         else if (stateRef.current !== 'idle' && stateRef.current !== 'error') { cleanup(); updateState('idle'); }
       };
@@ -382,12 +387,11 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     }
   }, [error]);
 
-  // Overlay: show instantly on click (preparing), through connecting + live, hide when first audio fires
+  // Overlay: show through connecting + live, hide exactly when first audio fires
   const firstAudioFiredRef = useRef(false);
   const [overlayVisible, setOverlayVisible] = useState(false);
-  const [preparing, setPreparing] = useState(false);
   useEffect(() => {
-    if (preparing || isVerifying || state === 'connecting') {
+    if (isVerifying || state === 'connecting') {
       firstAudioFiredRef.current = false;
       setOverlayVisible(true);
     } else if (state === 'speaking' && !firstAudioFiredRef.current) {
@@ -398,7 +402,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
       firstAudioFiredRef.current = false;
     }
     // state === 'live' && !firstAudioFiredRef.current → keep overlay visible
-  }, [preparing, isVerifying, state]);
+  }, [isVerifying, state]);
 
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
 
@@ -415,9 +419,6 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
   const handleMicClick = useCallback(async () => {
     if (isConnected) { disconnect(); resetTurnstile(); return; }
-
-    // Show the connecting loader instantly, before any awaits (mic/rate-check/turnstile).
-    setPreparing(true);
 
     // Request mic permission FIRST — must happen synchronously within the user-gesture context.
     // Android Chrome blocks getUserMedia after any await (network call / Turnstile).
@@ -441,7 +442,6 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
         const data = await res.json() as { vbdAllowed: boolean; callAllowed: boolean };
         if (data.callAllowed === false) {
           if (micStream) micStream.getTracks().forEach(t => t.stop());
-          setPreparing(false);
           setShowRateLimitModal(true);
           return;
         }
@@ -450,16 +450,19 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
     let token = "";
     if (TURNSTILE_SITE_KEY) {
+      console.log('[Demo] TURNSTILE_SITE_KEY present:', `${TURNSTILE_SITE_KEY.slice(0, 10)}…`);
       setIsVerifying(true);
       token = await getTurnstileToken();
       setIsVerifying(false);
+      console.log('[Demo] ts token from Turnstile:', token ? `${token.slice(0, 12)}… (len ${token.length})` : '(EMPTY)');
       if (!token) {
         // Turnstile crashed or timed out (e.g. error 9bfkb) — reset widget and
         // fall through without a token rather than silently aborting the call.
         resetTurnstile();
       }
+    } else {
+      console.log('[Demo] No TURNSTILE_SITE_KEY configured — connecting without ts token');
     }
-    setPreparing(false);
     connect(token, micStream, micErrorMsg);
   }, [isConnected, connect, disconnect, getTurnstileToken, resetTurnstile]);
 
@@ -542,7 +545,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
 return (
   <div id="demo" className="w-full  px-3">
-    <Card className="relative mx-auto grid w-full   max-w-6xl  grid-cols-[1.04fr_1fr] overflow-hidden border dark:border-[#ff1414]/40 bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 dark:bg-none dark:bg-black backdrop-blur-xl border-white/10 shadow-2xl shadow-violet-900/30 md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
+    <Card className="relative mx-auto grid w-full   max-w-6xl  grid-cols-[1.04fr_1fr] overflow-hidden  border-[0.25px]  dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 dark:bg-none dark:bg-black backdrop-blur-xl border-white/10 shadow-2xl shadow-violet-900/30 md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
       <div className="pointer-events-none absolute inset-0 rounded-[inherit] " />
 
       {/* Left */}
@@ -668,7 +671,7 @@ return (
           <div className="relative grid my-4 place-items-center rounded-full ">
             <motion.button
               onClick={handleMicClick}
-              disabled={preparing || state === "connecting" || isVerifying}
+              disabled={state === "connecting" || isVerifying}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
            className={`relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 ${
@@ -681,7 +684,7 @@ return (
                               : 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50'
                       }`}
             >
-              {(preparing || isVerifying || state === "connecting") ? (
+              {(isVerifying || state === "connecting") ? (
                 <Loader2 className="h-10 w-10 sm:h-[50px] sm:w-[50px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
               ) : state === "error" ? (
                 <AlertCircle className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
@@ -695,7 +698,7 @@ return (
 
           <div className="text-center">
             <strong className="text-slate-300 font-medium">
-              {isConnected ? "Tap to end call" : preparing || state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
+              {isConnected ? "Tap to end call" : state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
             </strong>
             <p className="mx-auto max-w-[260px] sm:max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">
               {getStateText()}
@@ -721,7 +724,9 @@ return (
             )}
           </div>
 
-          <div ref={turnstileRef} className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" />
+          {/* Turnstile mount — interaction-only widget renders nothing until Cloudflare
+              escalates to a challenge; when it does, it must be visible + clickable. */}
+          <div ref={turnstileRef} className="fixed left-1/2 top-4 z-[10000] -translate-x-1/2" />
         </div>
       </div>
     </Card>
