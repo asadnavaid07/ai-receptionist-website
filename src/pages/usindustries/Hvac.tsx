@@ -814,7 +814,7 @@ export default function Hvac() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
-                    Start Your Free Trial
+                    Start Free Trial
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </a>

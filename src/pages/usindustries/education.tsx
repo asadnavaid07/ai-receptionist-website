@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
@@ -196,7 +196,7 @@ export default function RealEsate() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-8 py-4">
-                    Book a Free Demo
+                    Start Free Trial
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </a>
@@ -269,7 +269,7 @@ export default function RealEsate() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-red-500 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
                     <card.icon className="w-6 h-6 text-red-500" />
@@ -380,7 +380,7 @@ export default function RealEsate() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl"
                 >
                   <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
                     <need.icon className="w-6 h-6 text-red-500" />
@@ -557,7 +557,7 @@ export default function RealEsate() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700 h-full flex flex-col justify-center"
+                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-white/10 h-full flex flex-col justify-center"
               >
                 <h3 className="text-xl font-bold text-center mb-8">
                   <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
@@ -660,7 +660,7 @@ export default function RealEsate() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors"
                 >
                   <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
                   <h3 className="font-medium">{workflow}</h3>
@@ -695,7 +695,7 @@ export default function RealEsate() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
@@ -730,7 +730,7 @@ export default function RealEsate() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
@@ -775,7 +775,7 @@ export default function RealEsate() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
-                    Start Your Free Trial
+                    Start  Free Trial
                   </Button>
                 </a>
               </div>

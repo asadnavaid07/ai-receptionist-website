@@ -194,10 +194,21 @@ export default function LawFirm() {
   return (
     <>
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
+                {/* Breadcrumb */}
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><a href="/au" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li><a href="/au/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li className="text-black dark:text-white">Legal</li>
+          </ol>
+        </nav>
+
+        <section className="py-16 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -205,20 +216,21 @@ export default function LawFirm() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                <Phone className="w-3.5 h-3.5" />
+                Legal
+              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
-                <span >
-                  AI Receptionist for Law Firms
-                </span>
+                AI Receptionist for <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">Law Firms</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Running a law firm means every call counts. A missed call is not just an inconvenience — it is a client who has moved on. Callacy gives your firm a dedicated virtual receptionist that picks up every call, qualifies every lead, and keeps your schedule full without adding to your payroll.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-8 py-4">
-                    Start Free Trial
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
+                  Start Free Trial
+                  <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
             </motion.div>
@@ -248,7 +260,7 @@ export default function LawFirm() {
         </section>
 
         {/* Bottleneck Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <p className="text-red-500 text-sm font-medium mb-4">THE PROBLEM</p>
@@ -259,21 +271,26 @@ export default function LawFirm() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bottleneckCards.map((card, index) => (
+              {bottleneckCards.map((card, index) => {
+                const gradients = ["from-rose-500 to-pink-600","from-violet-500 to-purple-600","from-orange-500 to-amber-600","from-blue-500 to-indigo-600","from-emerald-500 to-teal-600","from-red-500 to-rose-600"];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-red-500 transition-colors"
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
-                    <card.icon className="w-6 h-6 text-red-500" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <card.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -287,35 +304,39 @@ export default function LawFirm() {
         
 
         {/* Business Needs */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">What Callacy Does for Your Firm</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businessNeeds.map((need, index) => (
+              {businessNeeds.map((need, index) => {
+                const gradients = ["from-rose-500 to-pink-600","from-violet-500 to-purple-600","from-orange-500 to-amber-600","from-blue-500 to-indigo-600","from-emerald-500 to-teal-600","from-red-500 to-rose-600"];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl"
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
-                    <need.icon className="w-6 h-6 text-red-500" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <need.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{need.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{need.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* AI vs Traditional */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -350,7 +371,7 @@ export default function LawFirm() {
         </section>
 
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -383,7 +404,7 @@ export default function LawFirm() {
               </div>
 
               {/* Automated Call Flow Visual */}
-              <div className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
+              <div className="bg-gray-50 dark:bg-transparent rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
                 <h3 className="text-xl font-bold text-center mb-8 text-purple-600">Automated Call Flow</h3>
                 <div className="space-y-6 text-center">
                   <div>
@@ -416,25 +437,34 @@ export default function LawFirm() {
         </section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">How Callacy Works</h2>
             <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => (
-                <motion.div key={index} className="text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}>
-                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mx-auto mb-6">
-                    {step.id}
+              {howItWorks.map((step, index) => {
+                const palette = [
+                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
+                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
+                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
+                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
+                ];
+                const p = palette[index % palette.length];
+                return (
+                <motion.div key={index} className="text-center group" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.15 }}>
+                  <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mx-auto mb-6 shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
+                    {String(step.id).padStart(2, "0")}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+                  <h3 className={`text-xl font-semibold mb-3 ${p.color}`}>{step.title}</h3>
                   <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Workflows */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">Handles the Full Range of Legal Inquiries</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -449,7 +479,7 @@ export default function LawFirm() {
         </section>
 
         {/* Integrations */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">Connects With the Tools You Already Use</h2>
             <p className="text-center text-gray-600 dark:text-gray-300 mb-12">Easy integration with the platforms your law firm already relies on.</p>
@@ -466,7 +496,7 @@ export default function LawFirm() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
             <div className="space-y-4">
@@ -474,7 +504,7 @@ export default function LawFirm() {
                 <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden">
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 dark:bg-black"
+                    className="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 dark:bg-transparent"
                   >
                     <h3 className="font-medium pr-6">{faq.question}</h3>
                     {expandedFaq === index ? <ChevronUp /> : <ChevronDown />}
@@ -489,7 +519,7 @@ export default function LawFirm() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-4xl sm:text-5xl font-bold mb-6">Your Firm Deserves Better Than a Missed Call</h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto">

@@ -793,7 +793,7 @@ export default function ElectricianIndustry() {
               </p>
               <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-10 py-4 text-lg font-semibold">
-                  Start Free Today
+                  Start Free Trial
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </a>

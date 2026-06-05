@@ -836,15 +836,7 @@ export default function HealthcarePage() {
                     Start Free Trial
                   </Button>
                 </a>
-                <a href="https://app.callacy.com/demo" target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-white text-white hover:bg-white/10 px-10 py-4 text-lg font-bold"
-                  >
-                    Book a Demo
-                  </Button>
-                </a>
+                
               </div>
               <div className="flex flex-wrap justify-center gap-6 text-sm text-red-100">
                 <div className="flex items-center gap-2">
