@@ -217,8 +217,8 @@ function buildComparisonFeatures(pricing: CountryPricingConfig) {
   },
   {
     name: "Transcriptions",
-    payg: false,
-    starter: false,
+    payg: true,
+    starter: true,
     professional: true,
     enterprise: true
   },
@@ -416,7 +416,19 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
                 popular: false,
               },
             ].map((plan, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <motion.div
+  key={index}
+  variants={fadeInUp}
+  whileHover={{
+    scale: 1.05,
+    y: -10,
+    boxShadow: "0px 20px 40px rgba(0,0,0,0.15)",
+    transition: {
+      duration: 0.3,
+      ease: "easeOut"
+    }
+  }}
+>
                 <Card className={`h-full relative ${plan.popular ? "border-primary bg-primary/5" : "bg-card/50 border-border/50"}`}>
                   {plan.popular && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
