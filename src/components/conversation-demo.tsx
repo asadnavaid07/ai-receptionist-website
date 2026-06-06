@@ -79,7 +79,7 @@ function pcm16Base64ToFloat32(base64: string): Float32Array {
 function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToken, onTranscript, onStateChange }: UseLiveVoiceOptions) {
   const [state, setState] = useState<ConversationState>('idle');
   const [error, setError] = useState<string | null>(null);
-
+  const silentGainRef = useRef<GainNode | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const inputCtxRef = useRef<AudioContext | null>(null);
   const playbackCtxRef = useRef<AudioContext | null>(null);
@@ -138,7 +138,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
       const src = ctx.createBufferSource();
       src.buffer = buf;
       src.connect(ctx.destination);
-      const startTime = Math.max(nextStartRef.current, ctx.currentTime + 0.01);
+      const startTime = Math.max(nextStartRef.current, ctx.currentTime + 0.08);
       src.start(startTime);
       nextStartRef.current = startTime + buf.duration;
       activeSourcesRef.current.push(src);
@@ -201,19 +201,25 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
             if (inputCtx.state !== 'running') await inputCtx.resume();
             const nativeRate = inputCtx.sampleRate;
 
-            const source = inputCtx.createMediaStreamSource(stream);
-            const processor = inputCtx.createScriptProcessor(512, 1, 1);
-            processorRef.current = processor;
+        const source = inputCtx.createMediaStreamSource(stream);
+const processor = inputCtx.createScriptProcessor(2048, 1, 1);
+processorRef.current = processor;
 
-            processor.onaudioprocess = (e) => {
-              if (ws.readyState !== WebSocket.OPEN) return;
-              const raw = e.inputBuffer.getChannelData(0);
-              const pcmB64 = float32ToPCM16Base64(raw, nativeRate);
-              ws.send(JSON.stringify({ type: 'audio', data: pcmB64 }));
-            };
+const silentGain = inputCtx.createGain();
+silentGain.gain.value = 0;
+silentGainRef.current = silentGain;
+processor.onaudioprocess = (e) => {
+  if (ws.readyState !== WebSocket.OPEN) return;
 
-            source.connect(processor);
-            processor.connect(inputCtx.destination);
+  const raw = e.inputBuffer.getChannelData(0);
+  const pcmB64 = float32ToPCM16Base64(raw, nativeRate);
+
+  ws.send(JSON.stringify({ type: "audio", data: pcmB64 }));
+};
+
+source.connect(processor);
+processor.connect(silentGain);
+silentGain.connect(inputCtx.destination);
             updateState('live');
             return;
           }
@@ -349,7 +355,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     // Reset before each execute so stale state doesn't block Android retries
     try { window.turnstile!.reset(widgetIdRef.current); } catch { /* ignore */ }
     return new Promise((resolve) => {
-      const TS_TIMEOUT_MS = 3500;
+      const TS_TIMEOUT_MS = 1200;
       const timeout = setTimeout(() => {
         console.error(`[Demo] Turnstile token timeout after ${TS_TIMEOUT_MS}ms`);
         tokenResolveRef.current = null;
@@ -417,59 +423,58 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     setIsCustomMode(true);
   }, [isConnected, disconnect, resetTurnstile]);
 
-  const handleMicClick = useCallback(async () => {
-    if (isConnected) { disconnect(); resetTurnstile(); return; }
+const handleMicClick = useCallback(async () => {
+  if (isConnected) {
+    disconnect();
+    resetTurnstile();
+    return;
+  }
 
-    // Show the connecting loader instantly, before any awaits (mic/rate-check/turnstile).
-    setPreparing(true);
+  setPreparing(true);
 
-    // Request mic permission FIRST — must happen synchronously within the user-gesture context.
-    // Android Chrome blocks getUserMedia after any await (network call / Turnstile).
-    let micStream: MediaStream | null = null;
-    let micErrorMsg: string | null = null;
-    try {
-      micStream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
-    } catch (err) {
-      const name = err instanceof Error ? (err as Error).name : '';
-      if (name === 'NotAllowedError') micErrorMsg = 'Microphone permission denied — please allow mic access and try again.';
-      else if (name === 'NotFoundError') micErrorMsg = 'No microphone found — please connect one and try again.';
-      else micErrorMsg = 'Could not access microphone — please try again.';
-    }
+  let micStream: MediaStream | null = null;
+  let micErrorMsg: string | null = null;
 
-    // Rate limit pre-check (after mic so the gesture is consumed above, not here)
-    try {
-      const res = await fetch(`${APP_BASE}/api/demo-rate-status`);
-      if (res.ok) {
-        const data = await res.json() as { vbdAllowed: boolean; callAllowed: boolean };
-        if (data.callAllowed === false) {
-          if (micStream) micStream.getTracks().forEach(t => t.stop());
-          setPreparing(false);
-          setShowRateLimitModal(true);
-          return;
-        }
-      }
-    } catch { /* network error — fail open */ }
-
-    let token = "";
-    if (TURNSTILE_SITE_KEY) {
-      
-      setIsVerifying(true);
-      token = await getTurnstileToken();
-      setIsVerifying(false);
-     
-      if (!token) {
-        // Turnstile crashed or timed out (e.g. error 9bfkb) — reset widget and
-        // fall through without a token rather than silently aborting the call.
-        resetTurnstile();
-      }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      },
+    });
+  } catch (err) {
+    const name = err instanceof Error ? err.name : "";
+    if (name === "NotAllowedError") {
+      micErrorMsg = "Microphone permission denied — please allow mic access and try again.";
+    } else if (name === "NotFoundError") {
+      micErrorMsg = "No microphone found — please connect one and try again.";
     } else {
-      console.log('[Demo] No TURNSTILE_SITE_KEY configured — connecting without ts token');
+      micErrorMsg = "Could not access microphone — please try again.";
     }
+  }
+
+  if (micErrorMsg || !micStream) {
     setPreparing(false);
-    connect(token, micStream, micErrorMsg);
-  }, [isConnected, connect, disconnect, getTurnstileToken, resetTurnstile]);
+    connect("", null, micErrorMsg);
+    return;
+  }
+
+  // Start call immediately after mic permission
+  setPreparing(false);
+  connect("", micStream, null);
+
+  // Run rate check in background, don't block WebSocket
+  fetch(`${APP_BASE}/api/demo-rate-status`)
+    .then((res) => res.ok ? res.json() : null)
+    .then((data: { callAllowed?: boolean } | null) => {
+      if (data?.callAllowed === false) {
+        disconnect();
+        setShowRateLimitModal(true);
+      }
+    })
+    .catch(() => {});
+}, [isConnected, connect, disconnect, resetTurnstile]);
 
   useImperativeHandle(ref, () => ({
     start: () => {
