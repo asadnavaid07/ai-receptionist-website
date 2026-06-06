@@ -47,6 +47,15 @@ const blogPosts = [
     readTime: "28 min",
   },
   {
+    slug: "/blog/ai-voice-agent-vs-traditional-ivr-small-business",
+    title: "AI Voice Agent vs Traditional IVR Systems",
+    excerpt: "Traditional IVR routes calls. AI voice agents resolve them. Here's what that difference actually means for small businesses losing customers to outdated phone systems in 2026.",
+    icon: Phone,
+    color: "from-blue-500 to-indigo-500",
+    category: "Comparison",
+    readTime: "10 min",
+  },
+  {
     slug: "/blog/callacy-vs-avoca",
     title: "Callacy vs Avoca: Which AI Receptionist Is Right for Your Business in 2026",
     excerpt: "Callacy and Avoca are both AI receptionists, but they serve very different businesses. Here's an honest side-by-side comparison to help you choose the right one.",

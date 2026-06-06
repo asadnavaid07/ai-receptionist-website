@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/au/blog/ai-receptionist-medical-clinics-australia",
+    title: "AI Receptionist for Medical Clinics Australia: Appointment Booking 24/7",
+    excerpt: "Australian medical clinics miss 23% of calls during business hours and far more after 6 PM. See how AI receptionists handle appointment booking 24/7, what it costs, and what the Privacy Act requires.",
+    icon: Phone,
+    color: "from-emerald-500 to-teal-500",
+    category: "Guide",
+    readTime: "11 min",
+  },
+  {
     slug: "/au/blog/how-to-customize-ai-receptionist-for-your-business",
     title: "How to Customize an AI Receptionist for Your Business",
     excerpt: "Most businesses never get full value from their AI receptionist because they skip customization. Here's exactly how to set it up for lead capture, bookings, and real revenue growth.",

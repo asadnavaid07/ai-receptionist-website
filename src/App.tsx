@@ -130,6 +130,8 @@ const HowToCustomizeAIReceptionist = lazy(() => import("@/pages/blog/how-to-cust
 const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
 const CallacyvsSmithai = lazy(() => import("@/pages/blog/callacy-vs-smith-ai"));
 const CallacyvsAvoca = lazy(() => import("@/pages/blog/callacy-vs-avoca"));
+const AIReceptionistMedicalClinicsAU = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"));
+const AIVoiceAgentVsIVR = lazy(() => import("@/pages/blog/ai-voice-agent-vs-traditional-ivr-small-business"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
 const Tradies =lazy(() => import("@/pages/industries/Tradies"));
@@ -441,6 +443,7 @@ export default function App() {
           <Route path="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers">{() => <HowAIReceptionistsHelpHospitals />}</Route>
           <Route path="/au/blog/how-to-learn-ai-workflow-automation">{() => <HowtoLearnAIWorkflowAutomation />}</Route>
           <Route path="/au/blog/how-to-customize-ai-receptionist-for-your-business">{() => <HowToCustomizeAIReceptionist />}</Route>
+          <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AIReceptionistMedicalClinicsAU />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-small-business">{() => <BestAIReceptionistForSmallBusiness />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
@@ -485,6 +488,7 @@ export default function App() {
           <Route path="/blog/phone-answering-mistakes-small-businesses">{() => <PhoneAnsweringMistakes />}</Route>
             <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
+            <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
  <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>
