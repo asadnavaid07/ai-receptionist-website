@@ -32,8 +32,8 @@ export default function TestimonialsSection({ isUS }: Props) {
   ];
 
   return (
-    <section id="testimonials" className="py-24 cv-auto relative overflow-hidden">
-      <div className="absolute inset-0 bg-background" />
+    <section id="testimonials" className="py-24 cv-auto relative overflow-hidden ">
+      <div className="absolute inset-0 bg-background dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <m.div

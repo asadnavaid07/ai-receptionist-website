@@ -137,10 +137,10 @@ export default function NLWorkflowSection({ isUS }: Props) {
     <section
       id="nl-workflow"
       aria-label="Natural Language Workflow Automation – Build AI Workflows in Plain English"
-      className="py-32 cv-auto relative overflow-hidden"
+      className="py-32 cv-auto relative overflow-hidden "
     >
       {/* Background layers */}
-      <div className="absolute inset-0 bg-background" />
+      <div className="absolute inset-0 bg-background dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-700/25 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-700/15 to-transparent" />
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

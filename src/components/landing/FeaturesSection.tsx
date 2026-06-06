@@ -43,9 +43,9 @@ export default function FeaturesSection({ isUS }: Props) {
     <section
       id="features"
       aria-label="From Conversation to Action – Callacy AI Core Features"
-      className="py-24 cv-auto relative overflow-hidden bg-background"
+      className="py-24 cv-auto relative overflow-hidden bg-background dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 ">
         <m.div
           {...getAnimation(shouldReduce, fadeInUp)}
           viewport={{ once: true }}
@@ -140,7 +140,7 @@ export default function FeaturesSection({ isUS }: Props) {
           className="mt-12 grid md:grid-cols-3 gap-4"
         >
           <Link href="/voice-workflow-automation">
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg relative overflow-hidden">
+            <div className="p-5 h-[200px] flex justify-center flex-col items-start rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-600 to-red-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center">
@@ -159,7 +159,7 @@ export default function FeaturesSection({ isUS }: Props) {
             </div>
           </Link>
           <Link href="/missed-call-automation">
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg relative overflow-hidden">
+            <div className="p-5 rounded-2xl h-[200px] flex justify-center flex-col items-start  border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-600 to-red-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
@@ -178,7 +178,7 @@ export default function FeaturesSection({ isUS }: Props) {
             </div>
           </Link>
           <Link href="/white-label-ai-calling">
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg relative overflow-hidden">
+            <div className="p-5 rounded-2xl border h-[200px] flex justify-center flex-col items-start  border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all cursor-pointer group hover:shadow-lg relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-600 to-red-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">

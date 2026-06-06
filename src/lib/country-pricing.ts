@@ -114,11 +114,11 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
       period: "/month",
       overageRate: "A$0.14/min",
     },
-    pageTitle: "AI Phone Agents for Australian Businesses | Callacy AI",
+    pageTitle: "Callacy AI Receptionist Australia | 24/7 Call Answering",
     metaDescription:
-      "Callacy AI brings intelligent AI phone agents to Australian businesses. Handle inbound & outbound calls 24/7. Plans from A$129/month excl. GST. Start with 1st month free (capped at 90 min).",
+      "Callacy is the AI virtual receptionist Australian businesses trust to answer every call, book jobs, and chase leads even after hours. Set up in minutes.",
     ogDescription:
-      "AI phone agents for Australian businesses. Plans from A$129/month AUD excl. GST.",
+      "Callacy is the AI virtual receptionist Australian businesses trust to answer every call, book jobs, and chase leads even after hours. Set up in minutes.",
   },
   nz: {
     country: "nz",

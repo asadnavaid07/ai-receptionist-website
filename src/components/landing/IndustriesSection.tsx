@@ -105,7 +105,7 @@ export default function IndustriesSection({ isUS }: Props) {
 
   return (
     <section id="industries" className="py-24 cv-auto relative overflow-hidden">
-      <div className="absolute inset-0 bg-background" />
+      <div className="absolute inset-0 bg-background dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-red-700/10 via-transparent to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-rose-500/5 via-transparent to-transparent" />
 
@@ -202,13 +202,14 @@ export default function IndustriesSection({ isUS }: Props) {
           whileInView="animate"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          className="mt-20 flex flex-wrap justify-center gap-4"
         >
           {navIndustries.map((item) => (
             <m.div
               key={item.href}
               variants={fadeInUp}
               whileHover={{ y: -4 }}
+              className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]"
             >
               <Link href={item.href}>
                 <a className="group relative block p-5 rounded-2xl bg-white/60 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-primary/30 transition-all duration-300 shadow-sm cursor-pointer">

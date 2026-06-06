@@ -91,7 +91,7 @@ export default function PricingSection({ isUS, countryConfig, pricing }: Props) 
   ];
 
   return (
-    <section id="pricing" aria-label="Callacy AI Pricing Plans" className="py-24 cv-auto bg-card/30">
+    <section id="pricing" aria-label="Callacy AI Pricing Plans" className="py-24 cv-auto dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <m.div
           initial="initial"
@@ -139,15 +139,17 @@ export default function PricingSection({ isUS, countryConfig, pricing }: Props) 
         >
           {plans.map((plan, index) => (
             <m.div key={index} variants={fadeInUp}>
-              <Card className={`h-full relative group overflow-hidden ${plan.popular ? "border-primary bg-primary/5" : "bg-card/50 border-border/50"} hover:shadow-xl transition-all duration-300`}>
-                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${plan.popular ? "from-red-500 to-red-700" : "from-slate-400 to-slate-600"} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-                {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="bg-gradient-to-r from-red-700 to-red-800 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                      Most Popular
-                    </span>
-                  </div>
-                )}
+             <Card
+  className={`
+    h-full relative group overflow-hidden
+    transform-gpu transition-all duration-500 ease-out
+    hover:scale-105 hover:-translate-y-2
+    hover:shadow-[0_20px_50px_rgba(0,0,0,0.25)]
+    ${plan.popular
+      ? "border-primary bg-primary/5"
+      : "bg-card/50 border-border/50"}
+  `}
+>
                 <CardHeader className="text-center pb-4">
                   <CardTitle className="text-xl">{plan.name}</CardTitle>
                   <CardDescription>{plan.description}</CardDescription>

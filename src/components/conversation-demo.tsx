@@ -187,8 +187,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
         wsParams = `scenario=${encodeURIComponent(scenario)}`;
       }
       const tsParam = turnstileToken ? `&ts=${encodeURIComponent(turnstileToken)}` : '';
-      console.log('[Demo] ts token at connect:', turnstileToken ? `${turnstileToken.slice(0, 12)}… (len ${turnstileToken.length})` : '(EMPTY — no token)');
-      console.log('[Demo] WS URL:', `${APP_WS_BASE}/api/voice-live?${wsParams}${tsParam}`);
+    
       const ws = new WebSocket(`${APP_WS_BASE}/api/voice-live?${wsParams}${tsParam}`);
       wsRef.current = ws;
 
@@ -387,11 +386,12 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     }
   }, [error]);
 
-  // Overlay: show through connecting + live, hide exactly when first audio fires
+  // Overlay: show instantly on click (preparing) through connecting + live, hide when first audio fires
   const firstAudioFiredRef = useRef(false);
   const [overlayVisible, setOverlayVisible] = useState(false);
+  const [preparing, setPreparing] = useState(false);
   useEffect(() => {
-    if (isVerifying || state === 'connecting') {
+    if (preparing || isVerifying || state === 'connecting') {
       firstAudioFiredRef.current = false;
       setOverlayVisible(true);
     } else if (state === 'speaking' && !firstAudioFiredRef.current) {
@@ -402,7 +402,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
       firstAudioFiredRef.current = false;
     }
     // state === 'live' && !firstAudioFiredRef.current → keep overlay visible
-  }, [isVerifying, state]);
+  }, [preparing, isVerifying, state]);
 
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
 
@@ -419,6 +419,9 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
   const handleMicClick = useCallback(async () => {
     if (isConnected) { disconnect(); resetTurnstile(); return; }
+
+    // Show the connecting loader instantly, before any awaits (mic/rate-check/turnstile).
+    setPreparing(true);
 
     // Request mic permission FIRST — must happen synchronously within the user-gesture context.
     // Android Chrome blocks getUserMedia after any await (network call / Turnstile).
@@ -442,6 +445,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
         const data = await res.json() as { vbdAllowed: boolean; callAllowed: boolean };
         if (data.callAllowed === false) {
           if (micStream) micStream.getTracks().forEach(t => t.stop());
+          setPreparing(false);
           setShowRateLimitModal(true);
           return;
         }
@@ -463,6 +467,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     } else {
       console.log('[Demo] No TURNSTILE_SITE_KEY configured — connecting without ts token');
     }
+    setPreparing(false);
     connect(token, micStream, micErrorMsg);
   }, [isConnected, connect, disconnect, getTurnstileToken, resetTurnstile]);
 
@@ -544,7 +549,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   const waveformBars = Array.from({ length: 40 }, (_, i) => i);
 
 return (
-  <div id="demo" className="w-full  px-3">
+  <div id="demo" className="w-full  py-16 dark:bg-black dark:bg-[radial-gradient(ellipse_120%_70%_at_50%_0%,rgba(185,10,10,0.35),transparent_70%)] dark:bg-fixed">
     <Card className="relative mx-auto grid w-full   max-w-6xl  grid-cols-[1.04fr_1fr] overflow-hidden  border-[0.25px]  dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 dark:bg-none dark:bg-black backdrop-blur-xl border-white/10 shadow-2xl shadow-violet-900/30 md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
       <div className="pointer-events-none absolute inset-0 rounded-[inherit] " />
 
@@ -592,7 +597,7 @@ return (
 
         <button
           onClick={handleSelectCustom}
-        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all duration-200 mb-3 text-left ${isCustomMode ? 'bg-gradient-to-r from-violet-900/40 to-fuchsia-900/30 border-violet-500/40 shadow-lg shadow-violet-500/10' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.06] hover:border-white/20'}`}
+        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all duration-200 mb-3 text-left ${isCustomMode ? 'bg-gradient-to-r from-violet-900/40 to-fuchsia-900/30 border-violet-500/40 shadow-lg shadow-violet-500/10 dark:bg-black  dark:from-black dark:to-black' : 'bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.06] hover:border-white/20'}`}
         >
           <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all ${isCustomMode ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500' : 'bg-white/8'}`}>
                   <span className="text-sm">🌐</span>
@@ -602,12 +607,12 @@ return (
                   <p className="text-[10px] text-slate-500 mt-0.5">Get a personalized agent built around your business in under three minutes.</p>
                 </div>
  {isCustomMode && (
-                  <span className="text-[9px] font-bold text-violet-400 bg-violet-500/15 border border-violet-500/30 px-2 py-0.5 rounded-full flex-shrink-0">CUSTOM</span>
+                  <span className="text-[9px] font-bold text-violet-400 bg-violet-500/15 dark:bg-black  border border-violet-500/30 px-2 py-0.5 rounded-full flex-shrink-0">CUSTOM</span>
                 )}
         </button>
 
          {isCustomMode ? (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-900/20 to-fuchsia-900/10 border border-violet-500/20 overflow-hidden">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-900/20 to-fuchsia-900/10 dark:bg-none dark:bg-black border border-violet-500/20 overflow-hidden">
                   <p className="text-white font-semibold text-xs mb-0.5">Your Business</p>
                   <p className="text-slate-400 text-[11px] mb-3">Enter your website and we'll build a personalized AI agent for you.</p>
                   <div className="flex gap-2">
@@ -671,7 +676,7 @@ return (
           <div className="relative grid my-4 place-items-center rounded-full ">
             <motion.button
               onClick={handleMicClick}
-              disabled={state === "connecting" || isVerifying}
+              disabled={preparing || state === "connecting" || isVerifying}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
            className={`relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 ${
@@ -679,12 +684,12 @@ return (
                           ? 'bg-gradient-to-br from-red-600 to-red-700 text-white shadow-xl shadow-red-500/30'
                           : isConnected
                             ? 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-2xl shadow-violet-500/50'
-                            : (state === 'connecting' || isVerifying)
+                            : (preparing || state === 'connecting' || isVerifying)
                               ? 'bg-gradient-to-br from-violet-600/50 to-fuchsia-600/50 text-white/70'
                               : 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50'
                       }`}
             >
-              {(isVerifying || state === "connecting") ? (
+              {(preparing || isVerifying || state === "connecting") ? (
                 <Loader2 className="h-10 w-10 sm:h-[50px] sm:w-[50px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
               ) : state === "error" ? (
                 <AlertCircle className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
@@ -698,7 +703,7 @@ return (
 
           <div className="text-center">
             <strong className="text-slate-300 font-medium">
-              {isConnected ? "Tap to end call" : state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
+              {isConnected ? "Tap to end call" : preparing || state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
             </strong>
             <p className="mx-auto max-w-[260px] sm:max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">
               {getStateText()}
