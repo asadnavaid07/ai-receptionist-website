@@ -19,16 +19,16 @@ declare global {
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
   const features = [
     {
+      icon: CheckCircle,
+      text: "Real Time Conversation",
+    },
+    {
       icon: Clock,
       text: "Human Response Latency",
     },
     {
       icon: Mic,
       text: "No Scripted Responses",
-    },
-    {
-      icon: CheckCircle,
-      text: "Natural Interruptions",
     },
   ];
 type ConversationState = 'idle' | 'connecting' | 'live' | 'speaking' | 'error';
@@ -797,7 +797,7 @@ return (
               <Icon className="h-3 w-3 text-white" />
             </div>
 
-            <span className="text-[12px] ">
+            <span className="text-[11px] ">
               {feature.text}
             </span>
           </div>

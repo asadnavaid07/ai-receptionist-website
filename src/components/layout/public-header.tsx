@@ -97,18 +97,18 @@ const solutions: NavItem[]=[
         { name: "AI Custom Agents", href: "/au/solutions/ai-custom-agents" },
         { name: "AI Communication Platform", href: "/au/solutions/ai-communication-platform" },
          { name: "AI Text Messaging", href: "/au/solutions/ai-text-messaging" },
-  { name: "AI Email Responder", href: "/au/solutions/ai-email-responder" },
-  { name: "Smart Scheduling", href: "/au/solutions/smart-scheduling" },
-  { name: "Customer CRM", href: "/au/solutions/customer-crm" },
-  { name: "Train Your Agent", href: "/au/solutions/train-your-agent" },
-  { name: "Live Call Transfers", href: "/au/solutions/live-call-transfers" },
-  { name: "Jobs Manager", href: "/au/solutions/jobs-manager" },
-  { name: "Invoicing", href: "/au/solutions/invoicing" },
-  { name: "Quoting", href: "/au/solutions/quoting" },
-  { name: "Analytics Dashboard", href: "/au/solutions/analytics-dashboard" },
-  { name: "API Integrations", href: "/au/solutions/api-integrations" },
-  { name: "Multilingual Support", href: "/au/solutions/multilingual-support" },
-  { name: "Call Transcripts", href: "/au/solutions/call-transcripts" },
+  { name: "AI Email Responder", href: "/au/solution/ai-email-responder" },
+  { name: "Smart Scheduling", href: "/au/solution/smart-scheduling" },
+  { name: "Customer CRM", href: "/au/solution/customer-crm" },
+  { name: "Train Your Agent", href: "/au/solution/train-your-agent" },
+  { name: "Live Call Transfers", href: "/au/solution/live-call-transfers" },
+  { name: "Jobs Manager", href: "/au/solution/jobs-manager" },
+  { name: "Invoicing", href: "/au/solution/invoicing" },
+  { name: "Quoting", href: "/au/solution/quoting" },
+  { name: "Analytics Dashboard", href: "/au/solution/analytics-dashboard" },
+  { name: "API Integrations", href: "/au/solution/api-integrations" },
+  { name: "Multilingual Support", href: "/au/solution/multilingual-support" },
+  { name: "Call Transcripts", href: "/au/solution/call-transcripts" },
     
 ]
 const usSolutions:NavItem[]=[
@@ -123,18 +123,18 @@ const usSolutions:NavItem[]=[
         { name: "AI Call Center", href: "/solutions/ai-call-center" },
         { name: "AI Custom Agents", href: "/solutions/ai-custom-agents" },
         { name: "AI Communication Platform", href: "/solutions/ai-communication-platform" },
- { name: "AI Email Responder", href: "/solutions/ai-email-responder" },
-  { name: "Smart Scheduling", href: "/solutions/smart-scheduling" },
-  { name: "Customer CRM", href: "/solutions/customer-crm" },
-  { name: "Train Your Agent", href: "/solutions/train-your-agent" },
-  { name: "Live Call Transfers", href: "/solutions/live-call-transfers" },
-  { name: "Jobs Manager", href: "/solutions/jobs-manager" },
-  { name: "Invoicing", href: "/solutions/invoicing" },
-  { name: "Quoting", href: "/solutions/quoting" },
-  { name: "Analytics Dashboard", href: "/solutions/analytics-dashboard" },
-  { name: "API Integrations", href: "/solutions/api-integrations" },
-  { name: "Multilingual Support", href: "/solutions/multilingual-support" },
-  { name: "Call Transcripts", href: "/solutions/call-transcripts" },
+ { name: "AI Email Responder", href: "/solution/ai-email-responder" },
+  { name: "Smart Scheduling", href: "/solution/smart-scheduling" },
+  { name: "Customer CRM", href: "/solution/customer-crm" },
+  { name: "Train Your Agent", href: "/solution/train-your-agent" },
+  { name: "Live Call Transfers", href: "/solution/live-call-transfers" },
+  { name: "Jobs Manager", href: "/solution/jobs-manager" },
+  { name: "Invoicing", href: "/solution/invoicing" },
+  { name: "Quoting", href: "/solution/quoting" },
+  { name: "Analytics Dashboard", href: "/solution/analytics-dashboard" },
+  { name: "API Integrations", href: "/solution/api-integrations" },
+  { name: "Multilingual Support", href: "/solution/multilingual-support" },
+  { name: "Call Transcripts", href: "/solution/call-transcripts" },
 ]
 export default function PublicHeader({
   countryconfig,
@@ -150,8 +150,8 @@ export default function PublicHeader({
     if (stored) return stored === "dark";
     return document.documentElement.classList.contains("dark");
   });
-const leftColumn = solutions.slice(0, 13);
-const rightColumn = solutions.slice(13);
+const leftColumn = solutions.slice(0, 12);
+const rightColumn = solutions.slice(12);
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add("dark");
@@ -247,7 +247,7 @@ const navLinks: NavLink[] = [
       <div className="p-4 border-r">
         {leftColumn.map((item) => (
           <Link key={item.name} href={item.href}>
-            <span className="flex items-center px-1 py-2 rounded-lg hover:bg-accent cursor-pointer">
+            <span className="flex items-center text-md px-1 py-2 rounded-lg hover:bg-accent cursor-pointer">
               {item.name}
             </span>
           </Link>

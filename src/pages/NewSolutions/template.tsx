@@ -508,12 +508,12 @@ export default function Template({countryconfig}: {countryconfig: any}) {
   slug,
 });
   return (
-    <div className="bg-gray-100 dark:bg-black text-gray-900 dark:text-white/[0.92] py-6 px-4 min-h-screen antialiased">
+    <div className=" dark:bg-black  py-6 px-4 min-h-screen antialiased">
        <PublicHeader/>
       <div className="max-w-7xl mt-6 mx-auto rounded-2xl overflow-hidden bg-background   ">
         <Hero  />
         <Problem />
-        <LiveDemo />
+        {/* <LiveDemo /> */}
         <Features />
         <UseCases />
         <Comparison />
