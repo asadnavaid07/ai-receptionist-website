@@ -231,7 +231,7 @@ export default function ElectricianIndustry() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
-                  Get Started Free
+                  Start Free Trail
                   <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
