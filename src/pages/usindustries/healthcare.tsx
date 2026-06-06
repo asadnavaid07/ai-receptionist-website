@@ -597,26 +597,44 @@ export default function HealthcarePage() {
 
         <div className="space-y-8">
           {[
-            {
-              title: "Natural Conversation Flow",
-              body: "Callacy does not sound like a robot. It holds real, natural conversations with patients, understands context, responds with empathy, and keeps callers comfortable throughout the interaction.",
-              color: "text-blue-600 dark:text-red-300",
-            },
-            {
-              title: "Intelligent Routing",
-              body: "Not every call needs the same response. Callacy listens carefully and routes each call to the appropriate destination, whether a booking queue, an urgent care line, or a specific staff member.",
-              color: "text-purple-600 dark:text-red-300",
-            },
-            {
-              title: "Seamless Integration",
-              body: "Callacy connects with your existing practice management software so appointment data, patient notes, and call records flow directly into the tools your team already uses every day.",
-              color: "text-green-600 dark:text-red-300",
-            },
-          ].map((item, i) => (
+  {
+    title: "Natural Conversation Flow",
+    body: "Callacy does not sound like a robot. It holds real, natural conversations with patients, understands context, responds with empathy, and keeps callers comfortable throughout the interaction.",
+    color: "text-blue-600 dark:text-blue-300",
+    bg: "bg-blue-600 dark:bg-blue-500/15",
+    border: "dark:border-blue-500/30",
+    icon: "text-white dark:text-blue-300",
+    glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+  },
+  {
+    title: "Intelligent Routing",
+    body: "Not every call needs the same response. Callacy listens carefully and routes each call to the appropriate destination, whether a booking queue, an urgent care line, or a specific staff member.",
+    color: "text-purple-600 dark:text-purple-300",
+    bg: "bg-purple-600 dark:bg-purple-500/15",
+    border: "dark:border-purple-500/30",
+    icon: "text-white dark:text-purple-300",
+    glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+  },
+  {
+    title: "Seamless Integration",
+    body: "Callacy connects with your existing practice management software so appointment data, patient notes, and call records flow directly into the tools your team already uses every day.",
+    color: "text-green-600 dark:text-green-300",
+    bg: "bg-green-600 dark:bg-green-500/15",
+    border: "dark:border-green-500/30",
+    icon: "text-white dark:text-green-300",
+    glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+  },
+].map((item, i) => (
             <div key={i} className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_20px_rgba(239,68,68,0.25)]">
-                <Check className="w-4 h-4 text-white dark:text-red-300" />
-              </div>
+          <div
+  className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+    ${item.bg}
+    ${item.border}
+    dark:border
+    ${item.glow}`}
+>
+  <Check className={`w-4 h-4 ${item.icon}`} />
+</div>
 
               <div>
                 <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
@@ -635,7 +653,7 @@ export default function HealthcarePage() {
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
-        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-[#0d0505] dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
       >
         <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
 
@@ -649,21 +667,21 @@ export default function HealthcarePage() {
               {
                 icon: PhoneIncoming,
                 iconBg:
-                  "bg-blue-50 text-blue-600 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/25",
+                  "bg-background text-blue-600 ",
                 label: "Incoming Call",
                 desc: "Patient dials your clinic number. Callacy answers instantly on the first ring.",
               },
               {
                 icon: Zap,
                 iconBg:
-                  "bg-purple-50 text-purple-600 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/25",
+                  "bg-background text-purple-600",
                 label: "AI Logic",
                 desc: "Callacy listens, understands intent, and decides the right action in real time.",
               },
               {
                 icon: CalendarCheck,
                 iconBg:
-                  "bg-green-50 text-green-600 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/25",
+                  "bg-background text-green-600 ",
                 label: "Outcome",
                 desc: "An appointment is booked, a message is taken, or the call is routed to staff.",
               },
@@ -702,45 +720,109 @@ export default function HealthcarePage() {
         {/* ── SECTION 9: HOW CALLACY WORKS ── */}
         <section className="py-20 bg-gray-50 dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                How Callacy Works
-              </h2>
-            </motion.div>
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    className="text-center mb-12"
+  >
+    <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
+      How Callacy Works
+    </h2>
+    <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+      From the first ring to the final outcome, Callacy handles every patient
+      call with speed, accuracy, and care.
+    </p>
+  </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => {
-                const palette = [
-                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
-                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
-                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
-                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
-                ];
-                const p = palette[index % palette.length];
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.15 }}
-                    className="text-center group"
-                  >
-                    <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mb-6 mx-auto shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
-                      {String(step.id).padStart(2, "0")}
-                    </div>
-                    <h3 className={`text-xl font-semibold mb-3 ${p.color}`}>{step.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{step.description}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
+  <div className="grid md:grid-cols-3 gap-6">
+    {howItWorks.map((step, index) => {
+      const palette = [
+        {
+          number: "text-rose-600 dark:text-rose-300",
+          title: "text-rose-600 dark:text-rose-300",
+          bg: "bg-rose-50 dark:bg-rose-500/10",
+          border: "border-rose-200 dark:border-rose-500/25",
+          badge: "bg-rose-100 dark:bg-rose-500/15",
+        },
+        {
+          number: "text-violet-600 dark:text-violet-300",
+          title: "text-violet-600 dark:text-violet-300",
+          bg: "bg-violet-50 dark:bg-violet-500/10",
+          border: "border-violet-200 dark:border-violet-500/25",
+          badge: "bg-violet-100 dark:bg-violet-500/15",
+        },
+        {
+          number: "text-emerald-600 dark:text-emerald-300",
+          title: "text-emerald-600 dark:text-emerald-300",
+          bg: "bg-emerald-50 dark:bg-emerald-500/10",
+          border: "border-emerald-200 dark:border-emerald-500/25",
+          badge: "bg-emerald-100 dark:bg-emerald-500/15",
+        },
+      ];
+
+      const p = palette[index % palette.length];
+
+      return (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: index * 0.15 }}
+          className={`
+            group relative overflow-hidden  flex justify-center items-center flex-col rounded-3xl border p-7
+            bg-white dark:bg-black
+            border-gray-200 dark:border-gray-800
+            shadow-sm hover:shadow-xl dark:hover:shadow-none
+            transition-all duration-300 hover:-translate-y-1
+          `}
+        >
+          <div
+            className={`
+              absolute inset-x-0 top-0 h-1
+              ${index === 0 ? "bg-rose-500" : ""}
+              ${index === 1 ? "bg-violet-500" : ""}
+              ${index === 2 ? "bg-emerald-500" : ""}
+            `}
+          />
+
+          <div
+            className={`
+              mb-8 flex h-16 w-16 items-center justify-center rounded-2xl
+              border ${p.border} ${p.badge}
+              transition-all duration-300 group-hover:scale-105
+            `}
+          >
+            <span className={`text-xl font-bold ${p.number}`}>
+              {String(step.id).padStart(2, "0")}
+            </span>
           </div>
+
+          <div
+            className={`
+              mb-5 inline-flex rounded-full px-3 py-1 text-xs font-semibold
+              ${p.bg} ${p.title}
+            `}
+          >
+            Step {String(step.id).padStart(2, "0")}
+          </div>
+
+          <h3 className={`text-xl font-bold mb-4 leading-snug ${p.title}`}>
+            {step.title}
+          </h3>
+
+          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+            {step.description}
+          </p>
+
+
+
+        </motion.div>
+      );
+    })}
+  </div>
+</div>
         </section>
 
         {/* ── SECTION 10: TRUST STRIP ── */}

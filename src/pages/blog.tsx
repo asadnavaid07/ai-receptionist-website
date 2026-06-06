@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/au/blog/ai-receptionist-vs-virtual-assistant-australia",
+    title: "AI Receptionist vs Virtual Assistant: 7 Key Differences",
+    excerpt: "AI receptionist vs virtual assistant: two different tools for two different problems. See the 7 key differences in cost, availability, and function, and find out which one your Australian business actually needs.",
+    icon: Phone,
+    color: "from-blue-500 to-indigo-500",
+    category: "Comparison",
+    readTime: "12 min",
+  },
+  {
     slug: "/au/blog/ai-receptionist-medical-clinics-australia",
     title: "AI Receptionist for Medical Clinics Australia: Appointment Booking 24/7",
     excerpt: "Australian medical clinics miss 23% of calls during business hours and far more after 6 PM. See how AI receptionists handle appointment booking 24/7, what it costs, and what the Privacy Act requires.",

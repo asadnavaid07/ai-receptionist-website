@@ -236,26 +236,20 @@ export default function LawFirm() {
             </motion.div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Coverage</span>
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-green-500" />
+                  <span className="font-medium">HIPAA Compliant</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">Always available, even outside office hours</p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Pickup Time</span>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-blue-500" />
+                  <span className="font-medium">24/7 Available</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">No ring goes unanswered</p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
+                <div className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <span className="font-medium">Set Up in Minutes</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">Dependable conversations on every call</p>
-              </motion.div>
-            </div>
+              </div>
           </div>
         </section>
 

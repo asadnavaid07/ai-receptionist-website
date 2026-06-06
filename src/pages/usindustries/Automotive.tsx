@@ -193,7 +193,8 @@ export default function AutomotiveIndustry() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+           <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+
 
         {/* Top Hero Section */}
         <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">

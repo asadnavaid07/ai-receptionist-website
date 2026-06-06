@@ -65,7 +65,7 @@ const globalIndustries: NavItem[] = [
   { name: "Recruitment & HR", href: "/au/industries/recruitment-hr", icon: Users },
   { name: "Government", href: "/au/industries/government", icon: Globe },
   { name: "Security", href: "/au/industries/security", icon: Shield },
-  
+   
 ];
 
 const usIndustries: NavItem[] = [
@@ -95,8 +95,20 @@ const solutions: NavItem[]=[
         { name: "AI Crm Platform", href: "/au/solutions/ai-crm-platform" },
         { name: "AI Call Center", href: "/au/solutions/ai-call-center" },
         { name: "AI Custom Agents", href: "/au/solutions/ai-custom-agents" },
-        { name: "AI Communication Platform", href: "/au/solutions/ai-communication-platform" }
-      
+        { name: "AI Communication Platform", href: "/au/solutions/ai-communication-platform" },
+         { name: "AI Text Messaging", href: "/au/solutions/ai-text-messaging" },
+  { name: "AI Email Responder", href: "/au/solutions/ai-email-responder" },
+  { name: "Smart Scheduling", href: "/au/solutions/smart-scheduling" },
+  { name: "Customer CRM", href: "/au/solutions/customer-crm" },
+  { name: "Train Your Agent", href: "/au/solutions/train-your-agent" },
+  { name: "Live Call Transfers", href: "/au/solutions/live-call-transfers" },
+  { name: "Jobs Manager", href: "/au/solutions/jobs-manager" },
+  { name: "Invoicing", href: "/au/solutions/invoicing" },
+  { name: "Quoting", href: "/au/solutions/quoting" },
+  { name: "Analytics Dashboard", href: "/au/solutions/analytics-dashboard" },
+  { name: "API Integrations", href: "/au/solutions/api-integrations" },
+  { name: "Multilingual Support", href: "/au/solutions/multilingual-support" },
+  { name: "Call Transcripts", href: "/au/solutions/call-transcripts" },
     
 ]
 const usSolutions:NavItem[]=[
@@ -111,7 +123,18 @@ const usSolutions:NavItem[]=[
         { name: "AI Call Center", href: "/solutions/ai-call-center" },
         { name: "AI Custom Agents", href: "/solutions/ai-custom-agents" },
         { name: "AI Communication Platform", href: "/solutions/ai-communication-platform" },
-
+ { name: "AI Email Responder", href: "/solutions/ai-email-responder" },
+  { name: "Smart Scheduling", href: "/solutions/smart-scheduling" },
+  { name: "Customer CRM", href: "/solutions/customer-crm" },
+  { name: "Train Your Agent", href: "/solutions/train-your-agent" },
+  { name: "Live Call Transfers", href: "/solutions/live-call-transfers" },
+  { name: "Jobs Manager", href: "/solutions/jobs-manager" },
+  { name: "Invoicing", href: "/solutions/invoicing" },
+  { name: "Quoting", href: "/solutions/quoting" },
+  { name: "Analytics Dashboard", href: "/solutions/analytics-dashboard" },
+  { name: "API Integrations", href: "/solutions/api-integrations" },
+  { name: "Multilingual Support", href: "/solutions/multilingual-support" },
+  { name: "Call Transcripts", href: "/solutions/call-transcripts" },
 ]
 export default function PublicHeader({
   countryconfig,
@@ -127,7 +150,8 @@ export default function PublicHeader({
     if (stored) return stored === "dark";
     return document.documentElement.classList.contains("dark");
   });
-
+const leftColumn = solutions.slice(0, 13);
+const rightColumn = solutions.slice(13);
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add("dark");
@@ -211,27 +235,50 @@ const navLinks: NavLink[] = [
                       <ChevronDown className={`w-4 h-4 ${isOpen ? "rotate-180" : ""}`} />
                     </button>
 
-                    <div className={`absolute top-full left-0  w-56 bg-background border rounded-lg shadow-lg transition ${
-                      isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-                    }`}>
+                   <div
+  className={`absolute top-full left-0  bg-background border rounded-xl shadow-xl transition ${
+    isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+  }`}
+>
+  {link.name === "Solutions" ? (
+    <div className="grid grid-cols-2 w-[500px]">
+      
+      {/* Left Column */}
+      <div className="p-4 border-r">
+        {leftColumn.map((item) => (
+          <Link key={item.name} href={item.href}>
+            <span className="flex items-center px-1 py-2 rounded-lg hover:bg-accent cursor-pointer">
+              {item.name}
+            </span>
+          </Link>
+        ))}
+      </div>
 
-                      {link.items?.map((item) => (
-                        <Link key={item.name} href={item.href}>
-                          <span className="flex items-center gap-2 px-4 py-2  cursor-pointer">
-                            {item.icon && <item.icon className="w-4 h-4" />}
-                            {item.name}
-                          </span>
-                        </Link>
-                      ))}
-                      {link.name === "Industries" && (
-                        <Link href={isAU ? "/au/industries" : "/industries"}>
-                          <span className="flex items-center gap-2 px-4 py-2 border-t mt-1 text-primary font-medium hover:bg-primary/5 cursor-pointer">
-                            <Globe className="w-4 h-4" />
-                            View All Industries →
-                          </span>
-                        </Link>
-                      )}
-                    </div>
+      {/* Right Column */}
+      <div className="p-4">
+        {rightColumn.map((item) => (
+          <Link key={item.name} href={item.href}>
+            <span className="flex items-center px-3 py-2 rounded-lg hover:bg-accent cursor-pointer">
+              {item.name}
+            </span>
+          </Link>
+        ))}
+      </div>
+
+    </div>
+  ) : (
+    <>
+      {link.items?.map((item) => (
+        <Link key={item.name} href={item.href}>
+          <span className="flex items-center gap-2 px-4 w-[200px] py-2 cursor-pointer">
+            {item.icon && <item.icon className="w-4 h-4" />}
+            {item.name}
+          </span>
+        </Link>
+      ))}
+    </>
+  )}
+</div>
                   </div>
                 );
               }
@@ -239,7 +286,7 @@ const navLinks: NavLink[] = [
               return (
                 <Link
                   key={link.name}
-                  href={link.isAnchor ? "/#features" : (link.href ?? "#")}
+                  href={link.isAnchor ? "/#solutions" : (link.href ?? "#")}
                 >
                   <span
                     className="cursor-pointer"

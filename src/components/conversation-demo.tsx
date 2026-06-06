@@ -1,10 +1,10 @@
-﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
+﻿﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { Mic, PhoneOff, Loader2, AlertCircle, Sparkles } from "lucide-react";
+import {  PhoneOff, Loader2, AlertCircle, Sparkles } from "lucide-react";
 import { APP_BASE, APP_WS_BASE } from "@/lib/api";
 import { DemoSignupModal } from "./demo-signup-modal";
-
+import { Clock, Mic, CheckCircle } from "lucide-react";
 declare global {
   interface Window {
     turnstile?: {
@@ -17,7 +17,20 @@ declare global {
 }
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
-
+  const features = [
+    {
+      icon: Clock,
+      text: "Near-zero latency",
+    },
+    {
+      icon: Mic,
+      text: "Natural interruptions",
+    },
+    {
+      icon: CheckCircle,
+      text: "Complex questions handled",
+    },
+  ];
 type ConversationState = 'idle' | 'connecting' | 'live' | 'speaking' | 'error';
 interface TranscriptMessage {
   id: string;
@@ -665,80 +678,134 @@ return (
             </div>
 
       {/* Right */}
-      <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0">
+      <div className="relative flex min-w-0 flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0 min-h-[520px]">
 
-        <div className="relative z-[1] flex flex-col items-center">
-          {/* Waveform — full width, capped */}
-        <div className="flex items-end gap-[2px] h-16">
-                    {waveformBars.map((i) => (
-                      <motion.div key={i} className={`w-1 rounded-full ${isConnected ? 'bg-gradient-to-t from-violet-600 to-fuchsia-400' : 'bg-white/10'}`}
-                        animate={isConnected ? { height: [8, Math.random() * 48 + 8, 8] } : { height: 8 }}
-                        transition={{ duration: 0.5 + Math.random() * 0.5, repeat: Infinity, delay: i * 0.05, ease: "easeInOut" }} />
-                    ))}
-                  </div>
+  <div className="relative z-[1] flex flex-1 flex-col items-center justify-center">
+    {/* Waveform */}
+    <div className="flex items-end gap-[2px] h-16">
+      {waveformBars.map((i) => (
+        <motion.div
+          key={i}
+          className={`w-1 rounded-full ${
+            isConnected
+              ? "bg-gradient-to-t from-violet-600 to-fuchsia-400"
+              : "bg-white/10"
+          }`}
+          animate={
+            isConnected
+              ? { height: [8, Math.random() * 48 + 8, 8] }
+              : { height: 8 }
+          }
+          transition={{
+            duration: 0.5 + Math.random() * 0.5,
+            repeat: Infinity,
+            delay: i * 0.05,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+    </div>
 
-          {/* Mic button ring — responsive size */}
-          <div className="relative grid my-4 place-items-center rounded-full ">
-            <motion.button
-              onClick={handleMicClick}
-              disabled={preparing || state === "connecting" || isVerifying}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-           className={`relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 ${
-                        state === 'error'
-                          ? 'bg-gradient-to-br from-red-600 to-red-700 text-white shadow-xl shadow-red-500/30'
-                          : isConnected
-                            ? 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-2xl shadow-violet-500/50'
-                            : (preparing || state === 'connecting' || isVerifying)
-                              ? 'bg-gradient-to-br from-violet-600/50 to-fuchsia-600/50 text-white/70'
-                              : 'bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50'
-                      }`}
-            >
-              {(preparing || isVerifying || state === "connecting") ? (
-                <Loader2 className="h-10 w-10 sm:h-[50px] sm:w-[50px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
-              ) : state === "error" ? (
-                <AlertCircle className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
-              ) : isConnected ? (
-                <PhoneOff className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
-              ) : (
-                <Mic className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
-              )}
-            </motion.button>
+    {/* Mic Button */}
+    <div className="relative grid my-4 place-items-center rounded-full">
+      <motion.button
+        onClick={handleMicClick}
+        disabled={preparing || state === "connecting" || isVerifying}
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.96 }}
+        className={`relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 ${
+          state === "error"
+            ? "bg-gradient-to-br from-red-600 to-red-700 text-white shadow-xl shadow-red-500/30"
+            : isConnected
+            ? "bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-2xl shadow-violet-500/50"
+            : preparing || state === "connecting" || isVerifying
+            ? "bg-gradient-to-br from-violet-600/50 to-fuchsia-600/50 text-white/70"
+            : "bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700 text-white shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/50"
+        }`}
+      >
+        {preparing || isVerifying || state === "connecting" ? (
+          <Loader2 className="h-10 w-10 sm:h-[50px] sm:w-[50px] animate-spin drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+        ) : state === "error" ? (
+          <AlertCircle className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+        ) : isConnected ? (
+          <PhoneOff className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+        ) : (
+          <Mic className="h-10 w-10 sm:h-[50px] sm:w-[50px] drop-shadow-[0_0_8px_rgba(255,255,255,.55)]" />
+        )}
+      </motion.button>
+    </div>
+
+    <div className="text-center">
+      <strong className="text-slate-300 font-medium">
+        {isConnected
+          ? "Tap to end call"
+          : preparing || state === "connecting" || isVerifying
+          ? "Connecting..."
+          : "Tap to start"}
+      </strong>
+
+      <p className="mx-auto max-w-[260px] sm:max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">
+        {getStateText()}
+      </p>
+
+      {isConnected && (
+        <div className="mt-4 flex flex-col items-center gap-1">
+          <div
+            className={`text-2xl font-bold tabular-nums ${
+              secondsLeft <= 30 ? "text-red-400" : "text-white/80"
+            }`}
+          >
+            {Math.floor(secondsLeft / 60)}:
+            {String(secondsLeft % 60).padStart(2, "0")}
           </div>
 
-          <div className="text-center">
-            <strong className="text-slate-300 font-medium">
-              {isConnected ? "Tap to end call" : preparing || state === "connecting" || isVerifying ? "Connecting..." : "Tap to start"}
-            </strong>
-            <p className="mx-auto max-w-[260px] sm:max-w-[310px] text-sm font-semibold leading-[1.45] text-[#8e8e8e]">
-              {getStateText()}
-            </p>
-
-            {/* Countdown timer — only shown while connected */}
-            {isConnected && (
-              <div className="mt-4 flex flex-col items-center gap-1">
-                <div className={`text-2xl font-bold tabular-nums ${secondsLeft <= 30 ? 'text-red-400' : 'text-white/80'}`}>
-                  {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
-                </div>
-                {/* Progress bar */}
-                <div className="w-32 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-1000 ${secondsLeft <= 30 ? 'bg-red-500' : 'bg-violet-500'}`}
-                    style={{ width: `${(secondsLeft / CALL_LIMIT) * 100}%` }}
-                  />
-                </div>
-                <span className={`text-[11px] font-medium ${secondsLeft <= 30 ? 'text-red-400' : 'text-white/40'}`}>
-                  {secondsLeft <= 30 ? 'Demo ending soon' : 'Demo time remaining'}
-                </span>
-              </div>
-            )}
+          <div className="w-32 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-all duration-1000 ${
+                secondsLeft <= 30 ? "bg-red-500" : "bg-violet-500"
+              }`}
+              style={{ width: `${(secondsLeft / CALL_LIMIT) * 100}%` }}
+            />
           </div>
 
-          {/* Turnstile mount — interaction-only widget renders nothing until Cloudflare
-              escalates to a challenge; when it does, it must be visible + clickable. */}
-          <div ref={turnstileRef} className="fixed left-1/2 top-4 z-[10000] -translate-x-1/2" />
+          <span
+            className={`text-[11px] font-medium ${
+              secondsLeft <= 30 ? "text-red-400" : "text-white/40"
+            }`}
+          >
+            {secondsLeft <= 30 ? "Demo ending soon" : "Demo time remaining"}
+          </span>
         </div>
-      </div>
+      )}
+    </div>
+
+    <div
+      ref={turnstileRef}
+      className="fixed left-1/2 top-4 z-[10000] -translate-x-1/2"
+    />
+  </div>
+
+  {/* Features Bottom */}
+  <div className="relative z-[1] w-full px-4 pb-8">
+    <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-5 sm:gap-8">
+      {features.map((feature, index) => {
+        const Icon = feature.icon;
+
+        return (
+          <div key={index} className="flex items-center gap-2 text-white">
+            <div className="flex h-5 w-5 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700">
+              <Icon className="h-3 w-3 text-white" />
+            </div>
+
+            <span className="text-[12px] font-semibold">
+              {feature.text}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</div>
     </Card>
 
     {showRateLimitModal && (

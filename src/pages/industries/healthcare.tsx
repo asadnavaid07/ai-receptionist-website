@@ -778,20 +778,20 @@ Natural conversation flow</span>
                 </a>
               </div>
               
-              <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
-                <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-green-500" />
-                  <span>GDPR Compliant</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-blue-500" />
-                  <span>HIPAA Ready</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
-                  <span>24/7 Support</span>
-                </div>
-              </div>
+             <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+                             <div className="flex items-center gap-2">
+                               <Shield className="w-4 h-4 text-green-500" />
+                               <span className="font-medium">HIPAA Compliant</span>
+                             </div>
+                             <div className="flex items-center gap-2">
+                               <Clock className="w-4 h-4 text-blue-500" />
+                               <span className="font-medium">24/7 Available</span>
+                             </div>
+                             <div className="flex items-center gap-2">
+                               <Zap className="w-4 h-4 text-yellow-500" />
+                               <span className="font-medium">Set Up in Minutes</span>
+                             </div>
+                           </div>
             </motion.div>
           </div>
         </section>

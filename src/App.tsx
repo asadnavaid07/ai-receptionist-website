@@ -103,6 +103,7 @@ const UsWorkflow = lazy(() => import("@/pages/ussolutions/ai-workflow-automation
 const UsCrm = lazy(() => import("@/pages/ussolutions/ai-crm-platform"));
 const UsCallcenter = lazy(() => import("@/pages/ussolutions/ai-call-center"));
 const UsCallagent = lazy(() => import("@/pages/ussolutions/ai-custom-agents"));
+// const AITextMessaging = lazy(() => import("@/pages/NewSolutions/template"));
 const Aublogbestaiforbusinessintegrationaustralia = lazy(() => import("@/pages/blog/best-ai-for-business-integration-australia"));
 const AiCommunication = lazy(() => import("@/pages/ussolutions/ai-communication-platform"));
 const Aubloghowaireceptionistsworkaustralia = lazy(() => import("@/pages/blog/best-ai-appointment-booking-healthcare"));
@@ -131,6 +132,7 @@ const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-r
 const CallacyvsSmithai = lazy(() => import("@/pages/blog/callacy-vs-smith-ai"));
 const CallacyvsAvoca = lazy(() => import("@/pages/blog/callacy-vs-avoca"));
 const AIReceptionistMedicalClinicsAU = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"));
+const AIReceptionistVsVirtualAssistantAU = lazy(() => import("@/pages/blog/ai-receptionist-vs-virtual-assistant-australia"));
 const AIVoiceAgentVsIVR = lazy(() => import("@/pages/blog/ai-voice-agent-vs-traditional-ivr-small-business"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
@@ -148,7 +150,8 @@ const AUaiWorkflow=lazy(()=>import("@/pages/solutions/ai-workflow-automation"));
 const AUcrm=lazy(()=>import("@/pages/solutions/ai-crm-platform"));
 const AIcallcenter=lazy(()=>import("@/pages/solutions/ai-call-center"));
 const AUCustom=lazy(()=>import("@/pages/solutions/ai-custom-agents"));
-const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platform"))
+const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platform"));
+const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -377,8 +380,10 @@ export default function App() {
           <Route path="/solutions/ai-call-center">{() => <UsCallcenter />}</Route>
           <Route path="/solutions/ai-communication-platform">{() => <AiCommunication />}</Route>
           <Route path="/solutions/ai-custom-agents">{() => <UsCallagent />}</Route>
+          {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
-          {/* <Route path="/solutions/:slug">{() => <UsSolutions />}</Route> */}
+          <Route path="/au/solutions/:slug">{() => <NewSolution countryconfig='au' />}</Route>
+          <Route path="/solutions/:slug">{() => <NewSolution countryconfig='us' />}</Route>
           <Route path="/au/solutions/ai-phone-answering">{() => <AUSolutions />}</Route>
           <Route path="/au/solutions/ai-outbound-calling">{() => <AuOutbound />}</Route>
           <Route path="/au/solutions/ai-appointment-booking">{() => <AuAppointment />}</Route>
@@ -444,6 +449,7 @@ export default function App() {
           <Route path="/au/blog/how-to-learn-ai-workflow-automation">{() => <HowtoLearnAIWorkflowAutomation />}</Route>
           <Route path="/au/blog/how-to-customize-ai-receptionist-for-your-business">{() => <HowToCustomizeAIReceptionist />}</Route>
           <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AIReceptionistMedicalClinicsAU />}</Route>
+          <Route path="/au/blog/ai-receptionist-vs-virtual-assistant-australia">{() => <AIReceptionistVsVirtualAssistantAU />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-small-business">{() => <BestAIReceptionistForSmallBusiness />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
