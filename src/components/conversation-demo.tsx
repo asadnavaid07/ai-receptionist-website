@@ -350,11 +350,12 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     // Reset before each execute so stale state doesn't block Android retries
     try { window.turnstile!.reset(widgetIdRef.current); } catch { /* ignore */ }
     return new Promise((resolve) => {
+      const TS_TIMEOUT_MS = 3500;
       const timeout = setTimeout(() => {
-        console.error('[Demo] Turnstile token timeout after 12s');
+        console.error(`[Demo] Turnstile token timeout after ${TS_TIMEOUT_MS}ms`);
         tokenResolveRef.current = null;
         resolve("");
-      }, 12000);
+      }, TS_TIMEOUT_MS);
       tokenResolveRef.current = (token: string) => { clearTimeout(timeout); resolve(token); };
       try {
         window.turnstile!.execute(widgetIdRef.current);
@@ -449,11 +450,11 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
 
     let token = "";
     if (TURNSTILE_SITE_KEY) {
-      console.log('[Demo] TURNSTILE_SITE_KEY present:', `${TURNSTILE_SITE_KEY.slice(0, 10)}…`);
+      
       setIsVerifying(true);
       token = await getTurnstileToken();
       setIsVerifying(false);
-      console.log('[Demo] ts token from Turnstile:', token ? `${token.slice(0, 12)}… (len ${token.length})` : '(EMPTY)');
+     
       if (!token) {
         // Turnstile crashed or timed out (e.g. error 9bfkb) — reset widget and
         // fall through without a token rather than silently aborting the call.
