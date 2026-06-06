@@ -20,7 +20,7 @@ const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
   const features = [
     {
       icon: Clock,
-      text: "Near-zero latency",
+      text: "Human live response",
     },
     {
       icon: Mic,
@@ -28,7 +28,7 @@ const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
     },
     {
       icon: CheckCircle,
-      text: "Complex questions handled",
+      text: "No Scripted Response",
     },
   ];
 type ConversationState = 'idle' | 'connecting' | 'live' | 'speaking' | 'error';
@@ -793,7 +793,7 @@ return (
 
         return (
           <div key={index} className="flex items-center gap-2 text-white">
-            <div className="flex h-5 w-5 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-700">
+            <div className="flex h-5 w-5 items-center justify-center rounded-full border border-white/20 dark:bg-black">
               <Icon className="h-3 w-3 text-white" />
             </div>
 
