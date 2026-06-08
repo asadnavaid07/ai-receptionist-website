@@ -29,7 +29,29 @@ import {
   Sparkles,
   UtensilsCrossed,
 } from "lucide-react";
-
+import {
+  Phone,
+  PhoneCall,
+  Calendar,
+  UserCheck,
+  Headphones,
+  Workflow,
+  Database,
+ 
+  Bot,
+  MessageSquare,
+  Mail,
+  Clock,
+  
+  ArrowRightLeft,
+  Briefcase,
+  FileText,
+  Receipt,
+  BarChart3,
+  Plug,
+  Languages,
+  ScrollText,
+} from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 const APP_BASE = "https://app.callacy.com";
@@ -84,58 +106,57 @@ const usIndustries: NavItem[] = [
   { name: "Salons & Spa", href: "/industries/salon-and-spa", icon: Sparkles },
   { name: "Restaurants", href: "/industries/resturant", icon: UtensilsCrossed },
 ];
-const solutions: NavItem[]=[
-   
-        { name: "AI Phone Answering", href: "/au/solutions/ai-phone-answering" },
-        { name: "AI Outbound Calling", href: "/au/solutions/ai-outbound-calling" },
-        { name: "AI Appointment Booking", href: "/au/solutions/ai-appointment-booking" },
-        { name: "AI Lead Qualification", href: "/au/solutions/ai-lead-qualification" },
-        { name: "AI Customer Support", href: "/au/solutions/ai-customer-support" },
-        { name: "AI Workflow Automation", href: "/au/solutions/ai-workflow-automation" },
-        { name: "AI Crm Platform", href: "/au/solutions/ai-crm-platform" },
-        { name: "AI Call Center", href: "/au/solutions/ai-call-center" },
-        { name: "AI Custom Agents", href: "/au/solutions/ai-custom-agents" },
-        { name: "AI Communication Platform", href: "/au/solutions/ai-communication-platform" },
-         { name: "AI Text Messaging", href: "/au/solutions/ai-text-messaging" },
-  { name: "AI Email Responder", href: "/au/solution/ai-email-responder" },
-  { name: "Smart Scheduling", href: "/au/solution/smart-scheduling" },
-  { name: "Customer CRM", href: "/au/solution/customer-crm" },
-  { name: "Train Your Agent", href: "/au/solution/train-your-agent" },
-  { name: "Live Call Transfers", href: "/au/solution/live-call-transfers" },
-  { name: "Jobs Manager", href: "/au/solution/jobs-manager" },
-  { name: "Invoicing", href: "/au/solution/invoicing" },
-  { name: "Quoting", href: "/au/solution/quoting" },
-  { name: "Analytics Dashboard", href: "/au/solution/analytics-dashboard" },
-  { name: "API Integrations", href: "/au/solution/api-integrations" },
-  { name: "Multilingual Support", href: "/au/solution/multilingual-support" },
-  { name: "Call Transcripts", href: "/au/solution/call-transcripts" },
-    
-]
-const usSolutions:NavItem[]=[
+const solutions: NavItem[] = [
+  { name: "AI Phone Answering", href: "/au/solutions/ai-phone-answering", icon: Phone },
+  { name: "AI Outbound Calling", href: "/au/solutions/ai-outbound-calling", icon: PhoneCall },
+  { name: "AI Appointment Booking", href: "/au/solutions/ai-appointment-booking", icon: Calendar },
+  { name: "AI Lead Qualification", href: "/au/solutions/ai-lead-qualification", icon: UserCheck },
+  { name: "AI Customer Support", href: "/au/solutions/ai-customer-support", icon: Headphones },
+  { name: "AI Workflow Automation", href: "/au/solutions/ai-workflow-automation", icon: Workflow },
+  { name: "AI CRM Platform", href: "/au/solutions/ai-crm-platform", icon: Database },
+  { name: "AI Call Center", href: "/au/solutions/ai-call-center", icon: Building2 },
+  { name: "AI Custom Agents", href: "/au/solutions/ai-custom-agents", icon: Bot },
+  { name: "AI Text Messaging", href: "/au/solutions/ai-text-messaging", icon: MessageSquare },
+  
+  { name: "AI Email Responder", href: "/au/solution/ai-email-responder", icon: Mail },
+  { name: "Smart Scheduling", href: "/au/solution/smart-scheduling", icon: Clock },
+  { name: "Customer CRM", href: "/au/solution/customer-crm", icon: Users },
+  { name: "Train Your Agent", href: "/au/solution/train-your-agent", icon: GraduationCap },
+  { name: "Live Call Transfers", href: "/au/solution/live-call-transfers", icon: ArrowRightLeft },
+  { name: "Jobs Manager", href: "/au/solution/jobs-manager", icon: Briefcase },
+  { name: "Invoicing", href: "/au/solution/invoicing", icon: Receipt },
+  { name: "Quoting", href: "/au/solution/quoting", icon: FileText },
+  { name: "Analytics Dashboard", href: "/au/solution/analytics-dashboard", icon: BarChart3 },
+  { name: "API Integrations", href: "/au/solution/api-integrations", icon: Plug },
+  { name: "Multilingual Support", href: "/au/solution/multilingual-support", icon: Languages },
+  { name: "Call Transcripts", href: "/au/solution/call-transcripts", icon: ScrollText },
+  { name: "AI Communication Platform", href: "/au/solutions/ai-communication-platform", icon: MessageSquare },
+];
+const usSolutions: NavItem[] = [
+  { name: "AI Phone Answering", href: "/solutions/ai-phone-answering", icon: Phone },
+  { name: "AI Outbound Calling", href: "/solutions/ai-outbound-calling", icon: PhoneCall },
+  { name: "AI Appointment Booking", href: "/solutions/ai-appointment-booking", icon: Calendar },
+  { name: "AI Lead Qualification", href: "/solutions/ai-lead-qualification", icon: UserCheck },
+  { name: "AI Customer Support", href: "/solutions/ai-customer-support", icon: Headphones },
+  { name: "AI Workflow Automation", href: "/solutions/ai-workflow-automation", icon: Workflow },
+  { name: "AI Crm Platform", href: "/solutions/ai-crm-platform", icon: Database },
+  { name: "AI Call Center", href: "/solutions/ai-call-center", icon: Building2 },
+  { name: "AI Custom Agents", href: "/solutions/ai-custom-agents", icon: Bot },
+  { name: "AI Communication Platform", href: "/solutions/ai-communication-platform", icon: MessageSquare },
 
-        { name: "AI Phone Answering", href: "/solutions/ai-phone-answering" },
-        { name: "AI Outbound Calling", href: "/solutions/ai-outbound-calling" },
-        { name: "AI Appointment Booking", href: "/solutions/ai-appointment-booking" },
-        { name: "AI Lead Qualification", href: "/solutions/ai-lead-qualification" },
-        { name: "AI Customer Support", href: "/solutions/ai-customer-support" },
-        { name: "AI Workflow Automation", href: "/solutions/ai-workflow-automation" },
-        { name: "AI Crm Platform", href: "/solutions/ai-crm-platform" },
-        { name: "AI Call Center", href: "/solutions/ai-call-center" },
-        { name: "AI Custom Agents", href: "/solutions/ai-custom-agents" },
-        { name: "AI Communication Platform", href: "/solutions/ai-communication-platform" },
- { name: "AI Email Responder", href: "/solution/ai-email-responder" },
-  { name: "Smart Scheduling", href: "/solution/smart-scheduling" },
-  { name: "Customer CRM", href: "/solution/customer-crm" },
-  { name: "Train Your Agent", href: "/solution/train-your-agent" },
-  { name: "Live Call Transfers", href: "/solution/live-call-transfers" },
-  { name: "Jobs Manager", href: "/solution/jobs-manager" },
-  { name: "Invoicing", href: "/solution/invoicing" },
-  { name: "Quoting", href: "/solution/quoting" },
-  { name: "Analytics Dashboard", href: "/solution/analytics-dashboard" },
-  { name: "API Integrations", href: "/solution/api-integrations" },
-  { name: "Multilingual Support", href: "/solution/multilingual-support" },
-  { name: "Call Transcripts", href: "/solution/call-transcripts" },
-]
+  { name: "AI Email Responder", href: "/solution/ai-email-responder", icon: Mail },
+  { name: "Smart Scheduling", href: "/solution/smart-scheduling", icon: Clock },
+  { name: "Customer CRM", href: "/solution/customer-crm", icon: Users },
+  { name: "Train Your Agent", href: "/solution/train-your-agent", icon: GraduationCap },
+  { name: "Live Call Transfers", href: "/solution/live-call-transfers", icon: ArrowRightLeft },
+  { name: "Jobs Manager", href: "/solution/jobs-manager", icon: Briefcase },
+  { name: "Invoicing", href: "/solution/invoicing", icon: Receipt },
+  { name: "Quoting", href: "/solution/quoting", icon: FileText },
+  { name: "Analytics Dashboard", href: "/solution/analytics-dashboard", icon: BarChart3 },
+  { name: "API Integrations", href: "/solution/api-integrations", icon: Plug },
+  { name: "Multilingual Support", href: "/solution/multilingual-support", icon: Languages },
+  { name: "Call Transcripts", href: "/solution/call-transcripts", icon: ScrollText },
+];
 export default function PublicHeader({
   countryconfig,
 }: {
@@ -236,47 +257,44 @@ const navLinks: NavLink[] = [
                     </button>
 
                    <div
-  className={`absolute top-full left-0  bg-background border rounded-xl shadow-xl transition ${
+  className={`absolute top-full left-full -translate-x-1/2 bg-background border rounded-xl shadow-xl transition ${
     isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
   }`}
 >
   {link.name === "Solutions" ? (
-    <div className="grid grid-cols-2 w-[500px]">
-      
-      {/* Left Column */}
-      <div className="p-4 border-r">
-        {leftColumn.map((item) => (
-          <Link key={item.name} href={item.href}>
-            <span className="flex items-center text-md px-1 py-2 rounded-lg hover:bg-accent cursor-pointer">
-              {item.name}
-            </span>
-          </Link>
-        ))}
-      </div>
-
-      {/* Right Column */}
-      <div className="p-4">
-        {rightColumn.map((item) => (
-          <Link key={item.name} href={item.href}>
-            <span className="flex items-center px-3 py-2 rounded-lg hover:bg-accent cursor-pointer">
-              {item.name}
-            </span>
-          </Link>
-        ))}
-      </div>
-
-    </div>
+    <div className="grid grid-cols-3 w-[720px] mt-1 mr-10 max-w-[90vw] p-4 gap-4">
+    {solutions.map((item) => (
+     <Link key={item.name} href={item.href}>
+     <span className="flex items-center gap-3 px-1 py-2 text-md rounded-lg hover:bg-accent">
+       {item.icon && (
+         <item.icon className="w-4 h-4 shrink-0 text-primary" />
+       )}
+       {item.name}
+     </span>
+   </Link>
+    ))}
+  </div>
   ) : (
-    <>
-      {link.items?.map((item) => (
-        <Link key={item.name} href={item.href}>
-          <span className="flex items-center gap-2 px-4 w-[200px] py-2 cursor-pointer">
-            {item.icon && <item.icon className="w-4 h-4" />}
-            {item.name}
+    <div className="py-2 w-[220px]">
+      <div className="grid grid-cols-1 gap-x-1 px-2">
+        {link.items?.map((item) => (
+          <Link key={item.name} href={item.href}>
+            <span className="flex items-center gap-2 px-2 py-2 cursor-pointer hover:bg-accent rounded-lg">
+              {item.icon && <item.icon className="w-4 h-4 shrink-0 text-primary" />}
+              <span className="text-md">{item.name}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      {link.name === "Industries" && (
+        <Link href={isAU ? "/au/industries" : "/industries"}>
+          <span className="flex items-center gap-2 px-4 py-2.5 mx-2 text-sm text-primary font-medium hover:bg-primary/5 rounded-lg cursor-pointer border-t border-border mt-2">
+            <Globe className="w-4 h-4 shrink-0" />
+            View All Industries →
           </span>
         </Link>
-      ))}
-    </>
+      )}
+    </div>
   )}
 </div>
                   </div>
@@ -393,11 +411,11 @@ const navLinks: NavLink[] = [
                   </button>
 
                   {openDropdown === link.name && (
-                    <div className="ml-3 mb-1 border-l border-gray-100 pl-3">
+                    <div className="ml-3 mb-1 border-l border-gray-100 dark:border-gray-800 pl-3">
                       {link.items?.map((item) => (
                         <Link key={item.name} href={item.href}>
                           <span
-                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm  rounded-md cursor-pointer transition-colors"
+                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm rounded-md cursor-pointer transition-colors hover:bg-accent"
                             onClick={() => setMobileMenuOpen(false)}
                           >
                             {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
@@ -408,7 +426,7 @@ const navLinks: NavLink[] = [
                       {link.name === "Industries" && (
                         <Link href={isAU ? "/au/industries" : "/industries"}>
                           <span
-                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-primary font-medium hover:bg-primary/5 rounded-md cursor-pointer transition-colors border-t border-gray-100 mt-1 pt-3"
+                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-primary font-medium hover:bg-primary/5 rounded-md cursor-pointer transition-colors border-t border-gray-100 dark:border-gray-800 mt-1 pt-3"
                             onClick={() => setMobileMenuOpen(false)}
                           >
                             <Globe className="w-4 h-4 shrink-0" />
