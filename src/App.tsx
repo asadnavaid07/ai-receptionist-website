@@ -131,6 +131,7 @@ const HowToCustomizeAIReceptionist = lazy(() => import("@/pages/blog/how-to-cust
 const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
 const CallacyvsSmithai = lazy(() => import("@/pages/blog/callacy-vs-smith-ai"));
 const CallacyvsAvoca = lazy(() => import("@/pages/blog/callacy-vs-avoca"));
+const CallacyVsGoodcall = lazy(() => import("@/pages/blog/callacy-vs-goodcall-ai-receptionist"));
 const AIReceptionistMedicalClinicsAU = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"));
 const AIReceptionistVsVirtualAssistantAU = lazy(() => import("@/pages/blog/ai-receptionist-vs-virtual-assistant-australia"));
 const AIVoiceAgentVsIVR = lazy(() => import("@/pages/blog/ai-voice-agent-vs-traditional-ivr-small-business"));
@@ -494,6 +495,7 @@ export default function App() {
           <Route path="/blog/phone-answering-mistakes-small-businesses">{() => <PhoneAnsweringMistakes />}</Route>
             <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
+            <Route path="/blog/callacy-vs-goodcall-ai-receptionist">{() => <CallacyVsGoodcall />}</Route>
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
  <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
           {/* Fallback 404 handler */}

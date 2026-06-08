@@ -65,6 +65,15 @@ const blogPosts = [
     readTime: "10 min",
   },
   {
+    slug: "/blog/callacy-vs-goodcall-ai-receptionist",
+    title: "Callacy vs Goodcall",
+    excerpt: "Callacy and Goodcall both promise to handle your business calls with AI. Here's an honest side-by-side breakdown of voice quality, pricing, integrations, and real-world fit.",
+    icon: Phone,
+    color: "from-red-500 to-rose-500",
+    category: "Comparison",
+    readTime: "12 min",
+  },
+  {
     slug: "/blog/phone-answering-mistakes-small-businesses",
     title: "10 Phone Answering Mistakes Small Businesses Make in 2026",
     excerpt: "Phone answering mistakes are costing small businesses thousands in lost revenue. Discover the 10 most common call handling errors and exactly how to fix them in 2026.",
