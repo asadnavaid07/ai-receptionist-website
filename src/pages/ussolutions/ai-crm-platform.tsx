@@ -9,6 +9,7 @@ import {
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
+import ProcessSteps from "@/components/Solution/ProcessSteps";
 
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
@@ -250,24 +251,7 @@ export default function AICustomerSupportPage() {
                 </h2>
                 <p className="text-muted-foreground">Deploying an AI voice agent that understands your business rules takes minutes, not weeks. No code, no complex setup, and no IT team required to go live.</p>
               </div>
-              <div className="grid gap-8 lg:grid-cols-4">
-                {steps.map((s, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15 }}
-                    className="flex flex-col items-center text-center group"
-                  >
-                    <div className={`mb-8 flex h-16 w-16 items-center justify-center rounded-full ${s.bg} border ${s.border} shadow-md group-hover:shadow-lg transition-all duration-300`}>
-                      <span className={`text-sm font-mono font-bold ${s.color}`}>{s.num}</span>
-                    </div>
-                    <h3 className={`text-lg font-bold mb-3 ${s.color}`}>{s.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed px-2">{s.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
+              <ProcessSteps steps={steps}/>
             </div>
           </section>
 

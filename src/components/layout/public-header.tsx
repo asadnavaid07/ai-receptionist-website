@@ -263,7 +263,7 @@ const navLinks: NavLink[] = [
 >
   {link.name === "Solutions" ? (
     <div className="grid grid-cols-3 w-[720px] mt-1 mr-10 max-w-[90vw] p-4 gap-4">
-    {solutions.map((item) => (
+    {solutionsList.map((item) => (
      <Link key={item.name} href={item.href}>
      <span className="flex items-center gap-3 px-1 py-2 text-md rounded-lg hover:bg-accent">
        {item.icon && (

@@ -13,6 +13,7 @@ import PublicFooter from "@/components/layout/public-footer";
 import { FaTooth } from "react-icons/fa";
 
 import { useSEO } from "@/lib/seo";
+import ProcessSteps from "@/components/Solution/ProcessSteps";
 function PainCard({ icon: Icon, stat, title, description, color }: { icon: any; stat: string; title: string; description: string; color: string }) {
   return (
     <motion.div
@@ -288,24 +289,7 @@ const useCases = [
                   Getting started with AI phone answering takes minutes, not months. Here is how Callacy handles every call from the first ring to the final follow-up.
                 </p>
               </div>
-              <div className="grid gap-8 lg:grid-cols-4">
-                {steps.map((s, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15 }}
-                    className="flex flex-col items-center text-center group"
-                  >
-                    <div className={`mb-8 flex h-16 w-16 items-center justify-center rounded-full ${s.bg} border ${s.border} shadow-md group-hover:shadow-lg transition-all`}>
-                      <span className={`text-sm font-mono font-bold ${s.color}`}>{s.num}</span>
-                    </div>
-                    <h3 className={`text-lg font-bold mb-3 ${s.color}`}>{s.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed px-2">{s.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
+              <ProcessSteps steps={steps}/>
             </div>
           </section>
 
