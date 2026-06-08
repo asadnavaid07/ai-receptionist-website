@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
+﻿﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import {  PhoneOff, Loader2, AlertCircle, Sparkles } from "lucide-react";
@@ -677,7 +677,7 @@ return (
             </div>
 
       {/* Right */}
-      <div className="relative flex min-w-0 flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0 min-h-[500px]">
+      <div className="relative flex min-w-0 flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_49%_50%,rgba(255,12,12,.2),transparent_18%),radial-gradient(circle_at_60%_25%,rgba(255,0,0,.13),transparent_28%),#040000] py-10 md:py-0 ">
 
   <div className="relative z-[1] flex flex-1 flex-col items-center justify-center">
     {/* Waveform */}
