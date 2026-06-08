@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/au/blog/callacy-vs-vozi",
+    title: "Callacy vs Vozi: Which AI Receptionist Is Best in Australia?",
+    excerpt: "Compare Callacy and Vozi AI receptionists. Explore pricing, features, voice quality, industry coverage, and which suits Australian businesses best.",
+    icon: Phone,
+    color: "from-red-500 to-rose-500",
+    category: "Guide",
+    readTime: "12 min",
+  },
+  {
     slug: "/au/blog/ai-receptionist-vs-virtual-assistant-australia",
     title: "AI Receptionist vs Virtual Assistant: 7 Key Differences",
     excerpt: "AI receptionist vs virtual assistant: two different tools for two different problems. See the 7 key differences in cost, availability, and function, and find out which one your Australian business actually needs.",

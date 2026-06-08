@@ -152,7 +152,8 @@ const AUcrm=lazy(()=>import("@/pages/solutions/ai-crm-platform"));
 const AIcallcenter=lazy(()=>import("@/pages/solutions/ai-call-center"));
 const AUCustom=lazy(()=>import("@/pages/solutions/ai-custom-agents"));
 const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platform"));
-const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"))
+const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"));
+const Callacyvsvozi=lazy(()=>import("@/pages/blog/callacy-vs-vozi"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -498,6 +499,8 @@ export default function App() {
             <Route path="/blog/callacy-vs-goodcall-ai-receptionist">{() => <CallacyVsGoodcall />}</Route>
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
  <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
+ <Route path="/au/blog/callacy-vs-vozi">{() => <Callacyvsvozi  />}</Route>
+  
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>
         </Switch>
