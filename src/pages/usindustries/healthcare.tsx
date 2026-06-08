@@ -19,6 +19,8 @@ import {
   Lock,
   Phone,
   ArrowRight,
+  PhoneCall,
+  Brain,
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
@@ -116,18 +118,21 @@ export default function HealthcarePage() {
   const howItWorks = [
     {
       id: 1,
+      icon: <PhoneCall className="w-7 h-7" />,
       title: "It Answers Every Incoming Call",
       description:
         "The moment a patient calls, Callacy picks up. No delays, no queues, no missed connections. Every call is answered with a consistent, professional greeting tailored to your practice.",
     },
     {
       id: 2,
+      icon: <Brain className="w-7 h-7" />,
       title: "Understands and Responds Intelligently",
       description:
         "Callacy listens to what the patient needs and responds with accurate, relevant information. It can answer common questions, collect details, or guide the caller through scheduling.",
     },
     {
       id: 3,
+      icon: <CalendarCheck className="w-7 h-7" />,
       title: "Books, Routes, or Resolves Instantly",
       description:
         "Based on the call, Callacy either books the appointment, escalates to a staff member, or resolves the query on the spot without any manual involvement from your team.",
@@ -207,17 +212,17 @@ export default function HealthcarePage() {
                   <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+              <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-green-500" />
+                  <Shield className="w-6 h-6 text-green-500" />
                   <span className="font-medium">HIPAA Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-blue-500" />
+                  <Clock className="w-6 h-6 text-blue-500" />
                   <span className="font-medium">24/7 Available</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <Zap className="w-6 h-6 text-yellow-500" />
                   <span className="font-medium">Set Up in Minutes</span>
                 </div>
               </div>
@@ -735,93 +740,97 @@ export default function HealthcarePage() {
     </p>
   </motion.div>
 
-  <div className="grid md:grid-cols-3 gap-6">
-    {howItWorks.map((step, index) => {
-      const palette = [
-        {
-          number: "text-rose-600 dark:text-rose-300",
-          title: "text-rose-600 dark:text-rose-300",
-          bg: "bg-rose-50 dark:bg-rose-500/10",
-          border: "border-rose-200 dark:border-rose-500/25",
-          badge: "bg-rose-100 dark:bg-rose-500/15",
-        },
-        {
-          number: "text-violet-600 dark:text-violet-300",
-          title: "text-violet-600 dark:text-violet-300",
-          bg: "bg-violet-50 dark:bg-violet-500/10",
-          border: "border-violet-200 dark:border-violet-500/25",
-          badge: "bg-violet-100 dark:bg-violet-500/15",
-        },
-        {
-          number: "text-emerald-600 dark:text-emerald-300",
-          title: "text-emerald-600 dark:text-emerald-300",
-          bg: "bg-emerald-50 dark:bg-emerald-500/10",
-          border: "border-emerald-200 dark:border-emerald-500/25",
-          badge: "bg-emerald-100 dark:bg-emerald-500/15",
-        },
-      ];
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative items-stretch">
+  {howItWorks.map((step, index) => {
+    const palette = [
+      {
+        gradient: "from-blue-500 to-indigo-600",
+        shadow: "shadow-blue-500/30",
+        glow: "group-hover:shadow-blue-500/20",
+        label:
+          "bg-blue-50 dark:bg-blue-950/40 border-blue-200/80 dark:border-blue-800/50",
+        tag: "text-blue-600 dark:text-blue-400",
+      },
+      {
+        gradient: "from-violet-500 to-purple-600",
+        shadow: "shadow-violet-500/30",
+        glow: "group-hover:shadow-violet-500/20",
+        label:
+          "bg-violet-50 dark:bg-violet-950/40 border-violet-200/80 dark:border-violet-800/50",
+        tag: "text-violet-600 dark:text-violet-400",
+      },
+      {
+        gradient: "from-amber-500 to-orange-500",
+        shadow: "shadow-amber-500/30",
+        glow: "group-hover:shadow-amber-500/20",
+        label:
+          "bg-amber-50 dark:bg-amber-950/40 border-amber-200/80 dark:border-amber-800/50",
+        tag: "text-amber-600 dark:text-amber-400",
+      },
+    ];
 
-      const p = palette[index % palette.length];
+    const p = palette[index % palette.length];
 
-      return (
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.15 }}
-          className={`
-            group relative overflow-hidden  flex justify-center items-center flex-col rounded-3xl border p-7
-            bg-white dark:bg-black
-            border-gray-200 dark:border-gray-800
-            shadow-sm hover:shadow-xl dark:hover:shadow-none
-            transition-all duration-300 hover:-translate-y-1
-          `}
-        >
-          <div
-            className={`
-              absolute inset-x-0 top-0 h-1
-              ${index === 0 ? "bg-rose-500" : ""}
-              ${index === 1 ? "bg-violet-500" : ""}
-              ${index === 2 ? "bg-emerald-500" : ""}
-            `}
-          />
+    return (
+      <motion.div
+  key={index}
+  initial={{ opacity: 0, y: 24 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ delay: index * 0.15 }}
+  whileHover={{ y: -6 }}
+  className={`
+    group relative flex h-full flex-col items-center overflow-hidden rounded-2xl
+    border border-border/60
+    bg-background
+    p-7 text-center
+    shadow-md hover:shadow-xl ${p.glow}
+    transition-all duration-300
+  `}
+>
+  {/* Top Gradient Line */}
+  
 
-          <div
-            className={`
-              mb-8 flex h-16 w-16 items-center justify-center rounded-2xl
-              border ${p.border} ${p.badge}
-              transition-all duration-300 group-hover:scale-105
-            `}
-          >
-            <span className={`text-xl font-bold ${p.number}`}>
-              {String(step.id).padStart(2, "0")}
-            </span>
-          </div>
+  {/* Background Watermark Number */}
+  <span
+    className={`absolute -bottom-4 -right-2 text-8xl font-black leading-none select-none opacity-[0.07] ${p.tag} pointer-events-none`}
+  >
+    {String(step.id).padStart(2, "0")}
+  </span>
 
-          <div
-            className={`
-              mb-5 inline-flex rounded-full px-3 py-1 text-xs font-semibold
-              ${p.bg} ${p.title}
-            `}
-          >
-            Step {String(step.id).padStart(2, "0")}
-          </div>
-
-          <h3 className={`text-xl font-bold mb-4 leading-snug ${p.title}`}>
-            {step.title}
-          </h3>
-
-          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            {step.description}
-          </p>
-
-
-
-        </motion.div>
-      );
-    })}
+  {/* Icon Box */}
+  <div
+    className={`
+      relative z-10 mb-6 flex h-16 w-16 items-center justify-center rounded-2xl
+      bg-gradient-to-br ${p.gradient}
+      text-white shadow-xl ${p.shadow}
+      ring-4 ring-white dark:ring-slate-950
+      transition-transform duration-300 group-hover:scale-110
+    `}
+  >
+    {step.icon}
   </div>
+
+  {/* Step Label */}
+  <p
+    className={`mb-2 text-[10px] font-extrabold uppercase tracking-widest ${p.tag}`}
+  >
+    Step {String(step.id).padStart(2, "0")}
+  </p>
+
+  {/* Title */}
+  <h3 className="relative z-10 mb-3 text-xl font-bold leading-snug text-foreground">
+    {step.title}
+  </h3>
+
+  {/* Description */}
+  <p className="relative z-10 text-sm leading-relaxed text-muted-foreground">
+    {step.description}
+  </p>
+</motion.div>
+    );
+  })}
+</div>
 </div>
         </section>
 
