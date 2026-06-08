@@ -19,11 +19,15 @@ import {
   AlertCircle,
   PhoneIncoming,
   ArrowDown,
+  Brain,
+  BookOpen,
+  PhoneCall,
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
 export default function PlumbingPage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -76,18 +80,21 @@ export default function PlumbingPage() {
 
   const howItWorks = [
     {
+      icon: <PhoneCall className="w-6 h-6" />,
       id: 1,
       title: "It Answers Every Call",
       description:
         "Your AI voice receptionist for plumbers picks up within 30 seconds, day or night, under your business name.",
     },
     {
+      icon: <Brain className="w-6 h-6" />,
       id: 2,
       title: "Understands the Request",
       description:
         "It listens, identifies booking, emergency, FAQ, or human escalation — and responds accordingly.",
     },
     {
+      icon: <BookOpen className="w-6 h-6" />,
       id: 3,
       title: "Books, Routes, or Notifies",
       description:
@@ -758,33 +765,7 @@ export default function PlumbingPage() {
               </h2>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => {
-                const palette = [
-                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
-                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
-                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
-                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
-                ];
-                const p = palette[index % palette.length];
-                return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 }}
-                  className="text-center group"
-                >
-                  <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mb-6 mx-auto shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
-                    {String(step.id).padStart(2, "0")}
-                  </div>
-                  <h3 className={`text-xl font-semibold mb-4 ${p.color}`}>{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
-                </motion.div>
-                );
-              })}
-            </div>
+            <HowItWorksCards items={howItWorks} />
           </div>
         </section>
 

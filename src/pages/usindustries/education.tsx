@@ -21,13 +21,16 @@ import {
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  ArrowDown
+  ArrowDown,
+  Brain,
+  BookOpen
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
 export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -77,16 +80,19 @@ export default function RealEsate() {
 
   const howItWorks = [
     {
+      icon: <PhoneCall className="w-6 h-6" />,
       id: 1,
       title: "Answers Every Call",
       description: "Callacy picks up every incoming call to your school or college instantly with no wait and no voicemail."
     },
     {
+      icon: <Brain className="w-6 h-6" />,
       id: 2,
       title: "Understands and Routes",
       description: "The AI identifies call intent, whether admissions, scheduling, fee queries, or emergencies, and acts accordingly."
     },
     {
+      icon: <BookOpen className="w-6 h-6" />,
       id: 3,
       title: "Books or Notes",
       description: "Schedules appointments, records messages, or notifies the right staff instantly for a real-time response."
@@ -619,24 +625,7 @@ export default function RealEsate() {
               <p className="text-gray-600 dark:text-gray-300">Getting your school's AI phone answering service live takes minutes, not weeks.</p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center"
-                >
-                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
-                    {step.id}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
-                </motion.div>
-              ))}
-            </div>
+            <HowItWorksCards items={howItWorks} />
           </div>
         </section>
 

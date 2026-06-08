@@ -19,11 +19,15 @@ import {
   TrendingUp,
   Phone,
   ArrowRight,
+  PhoneCall,
+  BookOpen,
+  Brain,
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
 export default function RealEstatePage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -638,49 +642,26 @@ export default function RealEstatePage() {
               </h2>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
+           <HowItWorksCards items={[
                 {
+                  icon: <PhoneCall className="w-6 h-6" />,
                   id: 1,
                   title: "Answered on the first ring",
                   description: "Zero hold time. Zero missed leads. A warm, professional greeting the moment the phone rings.",
                 },
                 {
+                  icon: <Brain className="w-6 h-6" />,
                   id: 2,
                   title: "Intent understood. Response personalized.",
                   description: "Callacy's conversational AI processes what the caller actually needs, whether it is a viewing request, price inquiry, or rental availability, and responds accordingly in plain English.",
                 },
                 {
+                  icon: <BookOpen className="w-6 h-6" />,
                   id: 3,
                   title: "Action taken immediately",
                   description: "Viewing booked. Lead captured. Call routed. Everything is logged in your CRM before the caller hangs up.",
                 },
-              ].map((step, index) => {
-                const palette = [
-                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
-                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
-                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
-                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
-                ];
-                const p = palette[index % palette.length];
-                return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 }}
-                  className="text-center group"
-                >
-                  <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mb-6 mx-auto shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
-                    {String(step.id).padStart(2, "0")}
-                  </div>
-                  <h3 className={`text-xl font-semibold mb-3 ${p.color}`}>{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{step.description}</p>
-                </motion.div>
-                );
-              })}
-            </div>
+              ]} />
           </div>
         </section>
 

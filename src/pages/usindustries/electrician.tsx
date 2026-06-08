@@ -18,12 +18,16 @@ import {
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  ArrowDown
+  ArrowDown,
+  PhoneCall,
+  Brain,
+  BookOpen
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
 export default function ElectricianIndustry() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -75,18 +79,19 @@ export default function ElectricianIndustry() {
 
   const howItWorks = [
     {
+      icon: <PhoneCall className="w-6 h-6" />,
       id: 1,
       title: "It answers every call",
       description:
         "Picks up instantly using your business name, days, nights, weekends and holidays included. No hold, no voicemail, and no missed opportunity regardless of the time or how busy your site is."
     },
-    {
+    {icon: <Brain className="w-6 h-6" />,
       id: 2,
       title: "Understands and books",
       description:
         "Qualifies the lead, collects job details, detects urgency level, and locks the appointment directly into your schedule. All before the caller hangs up."
     },
-    {
+    {icon: <BookOpen className="w-6 h-6" />,
       id: 3,
       title: "Notifies you instantly",
       description:
@@ -672,24 +677,7 @@ export default function ElectricianIndustry() {
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Getting set up with a round-the-clock phone answering service for your electrical contracting business takes less than 24 hours. No technical knowledge required and no extra hardware needed.</p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center"
-                >
-                  <div className="w-16 h-16 rounded-full bg-yellow-50 dark:bg-yellow-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
-                    {step.id}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
-                </motion.div>
-              ))}
-            </div>
+            <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 

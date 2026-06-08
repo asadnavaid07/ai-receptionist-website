@@ -21,12 +21,16 @@ import {
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  ArrowDown
+  ArrowDown,
+  PhoneCallIcon,
+  Brain,
+  BookOpen
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
 export default function AutomotiveIndustry() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -77,19 +81,19 @@ export default function AutomotiveIndustry() {
   ];
 
   const howItWorks = [
-    {
+    {icon: <PhoneCallIcon className="w-6 h-6" />,
       id: 1,
       title: "It answers every incoming call",
       description:
         "The moment your shop phone rings, Callacy picks up in your shop's name, instantly and professionally. No hold, no voicemail, and no missed opportunity regardless of the time or how busy your floor is."
     },
-    {
+    {icon: <Brain className="w-6 h-6" />,
       id: 2,
       title: "Understands intent and speaks naturally",
       description:
         "Callacy identifies what the caller needs, whether that is booking an appointment, asking about services, getting a price estimate, or flagging an emergency, and responds with accurate, conversational answers that feel like speaking to a real person."
     },
-    {
+    {icon: <BookOpen className="w-6 h-6" />,
       id: 3,
       title: "Books, routes, or resolves instantly",
       description:
@@ -601,24 +605,7 @@ export default function AutomotiveIndustry() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center"
-                >
-                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
-                    {step.id}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
-                </motion.div>
-              ))}
-            </div>
+            <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 
