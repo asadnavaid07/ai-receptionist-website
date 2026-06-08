@@ -21,13 +21,16 @@ import {
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  ArrowDown
+  ArrowDown,
+  Scale,
+  Briefcase
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
 export default function LawFirm() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -81,22 +84,25 @@ export default function LawFirm() {
   const howItWorks = [
     {
       id: 1,
-      title: "A call comes in",
+      icon: <PhoneCall className="w-7 h-7" />,
+      title: "A Call Comes In",
       description:
-        "Callacy answers instantly with a professional greeting. No hold, no voicemail"
+        "Callacy answers instantly with a professional greeting. No hold, no voicemail.",
     },
     {
       id: 2,
-      title: "AI understands the intent",
+      icon: <Scale className="w-7 h-7" />,
+      title: "AI Understands the Intent",
       description:
-        "It identifies whether the caller is a new prospect, existing client, or urgent matter using natural legal language."
+        "It identifies whether the caller is a new prospect, existing client, or urgent matter using natural legal language.",
     },
     {
       id: 3,
-      title: "The right action happens",
+      icon: <Briefcase className="w-7 h-7" />,
+      title: "The Right Action Happens",
       description:
-        "Consultation booked, lead captured in CRM, or call routed to the right attorney with full context."
-    }
+        "Consultation booked, lead captured in CRM, or call routed to the right attorney with full context.",
+    },
   ];
 
   const lawFirmWorkflows = [
@@ -434,26 +440,7 @@ export default function LawFirm() {
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">How Callacy Works</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => {
-                const palette = [
-                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
-                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
-                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
-                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
-                ];
-                const p = palette[index % palette.length];
-                return (
-                <motion.div key={index} className="text-center group" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.15 }}>
-                  <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mx-auto mb-6 shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
-                    {String(step.id).padStart(2, "0")}
-                  </div>
-                  <h3 className={`text-xl font-semibold mb-3 ${p.color}`}>{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
-                </motion.div>
-                );
-              })}
-            </div>
+           <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 
