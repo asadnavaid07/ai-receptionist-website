@@ -1,4 +1,4 @@
-﻿﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
+﻿import { useState, useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import {  PhoneOff, Loader2, AlertCircle, Sparkles } from "lucide-react";
@@ -102,6 +102,8 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
   const activeSourcesRef = useRef<AudioBufferSourceNode[]>([]);
   const stateRef = useRef<ConversationState>('idle');
   const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const readyReceivedRef = useRef(false);
+  const inputPipelineStartedRef = useRef(false);
 
   const updateState = useCallback((s: ConversationState) => {
     stateRef.current = s;
@@ -123,13 +125,15 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
     if (silenceTimerRef.current) { clearTimeout(silenceTimerRef.current); silenceTimerRef.current = null; }
     try { processorRef.current?.disconnect(); } catch { /* ignore */ }
     processorRef.current = null;
-    try { inputCtxRef.current?.close(); } catch { /* ignore */ }
+    silentGainRef.current = null;
     inputCtxRef.current = null;
     try { playbackCtxRef.current?.close(); } catch { /* ignore */ }
     playbackCtxRef.current = null;
     if (streamRef.current) { streamRef.current.getTracks().forEach(t => t.stop()); streamRef.current = null; }
     if (wsRef.current) { try { wsRef.current.close(); } catch { /* ignore */ } wsRef.current = null; }
     nextStartRef.current = 0;
+    readyReceivedRef.current = false;
+    inputPipelineStartedRef.current = false;
   }, [clearAudioQueue]);
 
   const scheduleStateRestore = useCallback(() => {
@@ -151,7 +155,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
       const src = ctx.createBufferSource();
       src.buffer = buf;
       src.connect(ctx.destination);
-      const startTime = Math.max(nextStartRef.current, ctx.currentTime + 0.08);
+      const startTime = Math.max(nextStartRef.current, ctx.currentTime + 0.01);
       src.start(startTime);
       nextStartRef.current = startTime + buf.duration;
       activeSourcesRef.current.push(src);
@@ -163,34 +167,51 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
     }
   }, [updateState, scheduleStateRestore]);
 
+  const startInputPipeline = useCallback((stream: MediaStream, ws: WebSocket) => {
+    if (inputPipelineStartedRef.current) return;
+    inputPipelineStartedRef.current = true;
+
+    const ctx = playbackCtxRef.current;
+    if (!ctx) return;
+    inputCtxRef.current = ctx;
+    if (ctx.state !== 'running') void ctx.resume();
+
+    const nativeRate = ctx.sampleRate;
+    const source = ctx.createMediaStreamSource(stream);
+    const processor = ctx.createScriptProcessor(2048, 1, 1);
+    processorRef.current = processor;
+
+    const silentGain = ctx.createGain();
+    silentGain.gain.value = 0;
+    silentGainRef.current = silentGain;
+    processor.onaudioprocess = (e) => {
+      if (ws.readyState !== WebSocket.OPEN) return;
+      const raw = e.inputBuffer.getChannelData(0);
+      const pcmB64 = float32ToPCM16Base64(raw, nativeRate);
+      ws.send(JSON.stringify({ type: "audio", data: pcmB64 }));
+    };
+
+    source.connect(processor);
+    processor.connect(silentGain);
+    silentGain.connect(ctx.destination);
+    updateState('live');
+  }, [updateState]);
+
   const connect = useCallback(async (turnstileToken?: string, preAcquiredStream?: MediaStream | null, preAcquiredError?: string | null) => {
     try {
       setError(null);
       updateState('connecting');
+      readyReceivedRef.current = false;
+      inputPipelineStartedRef.current = false;
 
-      let stream: MediaStream;
-      if (preAcquiredStream) {
-        stream = preAcquiredStream;
-      } else if (preAcquiredError) {
+      if (preAcquiredError) {
         setError(preAcquiredError);
         updateState('error');
         cleanup();
         return;
-      } else {
-        // Fallback: request mic directly (works on Safari which doesn't need the gesture workaround)
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-        });
       }
-      streamRef.current = stream;
 
-      const playCtx = new AudioContext();
-      playbackCtxRef.current = playCtx;
-      if (playCtx.state !== 'running') await playCtx.resume();
-
-      // Always connect to app.callacy.com — this is the Cloudflare Pages public site
-      // demoToken takes priority (Vibe Builder custom agent) — sent as demoToken= so the server's
-      // ephemeral token lookup fires. agentId= is for whitelisted DB agents. scenario= is the fallback.
+      // Open WebSocket immediately — don't wait for mic or AudioContext first.
       let wsParams: string;
       if (demoToken) {
         wsParams = `demoToken=${encodeURIComponent(demoToken)}`;
@@ -200,40 +221,45 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
         wsParams = `scenario=${encodeURIComponent(scenario)}`;
       }
       const tsParam = turnstileToken ? `&ts=${encodeURIComponent(turnstileToken)}` : '';
-    
       const ws = new WebSocket(`${APP_WS_BASE}/api/voice-live?${wsParams}${tsParam}`);
       wsRef.current = ws;
+
+      // Reuse pre-warmed context or create one; resume without blocking WS handshake.
+      const playCtx = playbackCtxRef.current ?? new AudioContext({ latencyHint: 'interactive' });
+      playbackCtxRef.current = playCtx;
+      if (playCtx.state !== 'running') void playCtx.resume();
+
+      const attachStream = (stream: MediaStream) => {
+        streamRef.current = stream;
+        if (readyReceivedRef.current) startInputPipeline(stream, ws);
+      };
+
+      // Acquire mic in parallel with WS connect (desktop getUserMedia can take several seconds).
+      const micPromise: Promise<MediaStream> = preAcquiredStream
+        ? Promise.resolve(preAcquiredStream)
+        : navigator.mediaDevices.getUserMedia({
+            audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          });
+
+      micPromise.then(attachStream).catch((err) => {
+        console.error('[LiveVoice] mic error', err);
+        const name = err instanceof Error ? err.name : '';
+        if (name === 'NotAllowedError') setError('Microphone permission denied — please allow mic access and try again.');
+        else if (name === 'NotFoundError') setError('No microphone found — please connect one and try again.');
+        else setError('Could not access microphone — please try again.');
+        updateState('error');
+        cleanup();
+      });
 
       ws.onmessage = async (event) => {
         try {
           const msg = JSON.parse(event.data as string);
 
           if (msg.type === 'ready') {
-            const inputCtx = new AudioContext();
-            inputCtxRef.current = inputCtx;
-            if (inputCtx.state !== 'running') await inputCtx.resume();
-            const nativeRate = inputCtx.sampleRate;
-
-        const source = inputCtx.createMediaStreamSource(stream);
-const processor = inputCtx.createScriptProcessor(2048, 1, 1);
-processorRef.current = processor;
-
-const silentGain = inputCtx.createGain();
-silentGain.gain.value = 0;
-silentGainRef.current = silentGain;
-processor.onaudioprocess = (e) => {
-  if (ws.readyState !== WebSocket.OPEN) return;
-
-  const raw = e.inputBuffer.getChannelData(0);
-  const pcmB64 = float32ToPCM16Base64(raw, nativeRate);
-
-  ws.send(JSON.stringify({ type: "audio", data: pcmB64 }));
-};
-
-source.connect(processor);
-processor.connect(silentGain);
-silentGain.connect(inputCtx.destination);
-            updateState('live');
+            readyReceivedRef.current = true;
+            const stream = streamRef.current;
+            if (stream) startInputPipeline(stream, ws);
+            else updateState('live');
             return;
           }
 
@@ -272,19 +298,25 @@ silentGain.connect(inputCtx.destination);
       };
     } catch (err) {
       console.error('[LiveVoice] connect error', err);
-      const name = err instanceof Error ? (err as Error).name : '';
-      if (name === 'NotAllowedError') setError('Microphone permission denied — please allow mic access and try again.');
-      else if (name === 'NotFoundError') setError('No microphone found — please connect one and try again.');
-      else setError('Could not access microphone — please try again.');
+      setError('Voice connection failed — please try again.');
       updateState('error');
       cleanup();
     }
-  }, [scenario, agentId, demoToken, onTranscript, updateState, cleanup, clearAudioQueue, playChunk, scheduleStateRestore]);
+  }, [scenario, agentId, demoToken, onTranscript, updateState, cleanup, clearAudioQueue, playChunk, scheduleStateRestore, startInputPipeline]);
 
   const disconnect = useCallback(() => { cleanup(); updateState('idle'); setError(null); }, [cleanup, updateState]);
   useEffect(() => () => { cleanup(); }, [cleanup]);
 
-  return { state, error, connect, disconnect, isConnected: state === 'live' || state === 'speaking' };
+  const preWarmAudio = useCallback(() => {
+    if (!playbackCtxRef.current) {
+      playbackCtxRef.current = new AudioContext({ latencyHint: 'interactive' });
+    }
+    if (playbackCtxRef.current.state !== 'running') {
+      void playbackCtxRef.current.resume();
+    }
+  }, []);
+
+  return { state, error, connect, disconnect, preWarmAudio, isConnected: state === 'live' || state === 'speaking' };
 }
 
 const DEMO_AGENTS = [
@@ -393,7 +425,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     }
   }, []);
 
-  const { state, error, connect, disconnect, isConnected } = useLiveVoiceConversation({
+  const { state, error, connect, disconnect, preWarmAudio, isConnected } = useLiveVoiceConversation({
     scenario: selectedScenario,
     agentId: customAgentId,
     demoToken: customDemoToken,
@@ -405,22 +437,17 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
     }
   }, [error]);
 
-  // Overlay: show instantly on click (preparing) through connecting + live, hide when first audio fires
-  const firstAudioFiredRef = useRef(false);
+  // Overlay: show during preparing/connecting, hide as soon as call is live
   const [overlayVisible, setOverlayVisible] = useState(false);
   const [preparing, setPreparing] = useState(false);
   useEffect(() => {
     if (preparing || isVerifying || state === 'connecting') {
-      firstAudioFiredRef.current = false;
       setOverlayVisible(true);
-    } else if (state === 'speaking' && !firstAudioFiredRef.current) {
-      firstAudioFiredRef.current = true;
+    } else if (state === 'live' || state === 'speaking') {
       setOverlayVisible(false);
     } else if (state === 'idle' || state === 'error') {
       setOverlayVisible(false);
-      firstAudioFiredRef.current = false;
     }
-    // state === 'live' && !firstAudioFiredRef.current → keep overlay visible
   }, [preparing, isVerifying, state]);
 
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
@@ -443,41 +470,13 @@ const handleMicClick = useCallback(async () => {
     return;
   }
 
+  preWarmAudio();
   setPreparing(true);
 
-  let micStream: MediaStream | null = null;
-  let micErrorMsg: string | null = null;
-
-  try {
-    micStream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true,
-      },
-    });
-  } catch (err) {
-    const name = err instanceof Error ? err.name : "";
-    if (name === "NotAllowedError") {
-      micErrorMsg = "Microphone permission denied — please allow mic access and try again.";
-    } else if (name === "NotFoundError") {
-      micErrorMsg = "No microphone found — please connect one and try again.";
-    } else {
-      micErrorMsg = "Could not access microphone — please try again.";
-    }
-  }
-
-  if (micErrorMsg || !micStream) {
-    setPreparing(false);
-    connect("", null, micErrorMsg);
-    return;
-  }
-
-  // Start call immediately after mic permission
+  // WebSocket + mic run in parallel inside connect — don't block on getUserMedia first.
+  connect("", null, null);
   setPreparing(false);
-  connect("", micStream, null);
 
-  // Run rate check in background, don't block WebSocket
   fetch(`${APP_BASE}/api/demo-rate-status`)
     .then((res) => res.ok ? res.json() : null)
     .then((data: { callAllowed?: boolean } | null) => {
@@ -487,7 +486,7 @@ const handleMicClick = useCallback(async () => {
       }
     })
     .catch(() => {});
-}, [isConnected, connect, disconnect, resetTurnstile]);
+}, [isConnected, connect, disconnect, resetTurnstile, preWarmAudio]);
 
   useImperativeHandle(ref, () => ({
     start: () => {
@@ -709,6 +708,7 @@ return (
     {/* Mic Button */}
     <div className="relative grid my-4 place-items-center rounded-full">
       <motion.button
+        onPointerDown={preWarmAudio}
         onClick={handleMicClick}
         disabled={preparing || state === "connecting" || isVerifying}
         whileHover={{ scale: 1.04 }}
