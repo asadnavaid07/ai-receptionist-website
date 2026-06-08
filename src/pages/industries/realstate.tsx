@@ -222,7 +222,7 @@ const businessNeeds = [
                 <Phone className="w-3.5 h-3.5" />
                 Real Estate
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 AI Receptionist for Real Estate <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">That Works Around the Clock</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
@@ -265,8 +265,8 @@ const businessNeeds = [
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+              <p className="text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-8">
                Phone Calls Shouldn't Cost You Listings
               </h1>
             </motion.div>

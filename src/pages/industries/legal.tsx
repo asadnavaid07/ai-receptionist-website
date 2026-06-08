@@ -226,7 +226,7 @@ export default function LawFirm() {
                 <Phone className="w-3.5 h-3.5" />
                 Legal
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 AI Receptionist for <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">Law Firms</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
@@ -263,8 +263,8 @@ export default function LawFirm() {
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div className="text-center mb-16">
-              <p className="text-red-500 text-sm font-medium mb-4">THE PROBLEM</p>
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+              <p className=" text-sm font-medium mb-4">THE PROBLEM</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-8">
                 Your Front Desk Cannot Do It All
               </h2>
               <p>Legal work demands focus. But when your staff is constantly fielding calls, transferring lines, and manually booking appointments, the real work suffers. These are the pressure points most law firms deal with every day:</p>

@@ -226,7 +226,7 @@ const howItWorks = [
                 <Phone className="w-3.5 h-3.5" />
                 Healthcare
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-red-600 mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
                 AI Receptionist for <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">Healthcare Providers</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
@@ -322,8 +322,8 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+              <p className="text-white text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-8">
                Healthcare Calls Should Not Slow Down Your Team
               </h1>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
