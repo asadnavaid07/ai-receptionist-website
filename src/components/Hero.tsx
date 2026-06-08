@@ -559,15 +559,12 @@ const handleMicClick = useCallback(async () => {
       <div className="relative flex flex-col lg:gap-2 xl:gap-2 2xl:gap-4 z-10">
 
         {headline ? (
-          <h1 className="text-[2.6rem] font-[900]  leading-[40px] md:text-[54px] xl:text-[54px] md:font-bold 2xl:text-6xl text-black dark:text-white md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
-            {headline.includes('Answers Every Call Like a Human') ? (
-              <>
-                {headline.split('Answers Every Call Like a Human')[0]}
-                <span className="text-red-600">Answers Every Call Like a Human</span>
-                {headline.split('Answers Every Call Like a Human')[1]}
-              </>
-            ) : headline}
-          </h1>
+          <h1 className="text-[2.6rem] font-[900] leading-[40px] md:text-[54px] xl:text-[54px] md:font-bold 2xl:text-[59px] text-black dark:text-white md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
+          Forget Hiring a Receptionist.{" "}
+          <span className="text-red-600">
+            Get a Complete Front Desk!
+          </span>
+        </h1>
         ) : (
           <>
             <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black dark:text-white leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
@@ -585,7 +582,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className="mt-3 text-[17px] sm:text-[15px] md:text-[18px] lg:text-[21px] 2xl:text-[24px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
+        <p className="mt-3 text-[17px] sm:text-[15px] md:text-[18px] lg:text-[20px] 2xl:text-[20px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
           {description ? description : (
             <>
               Handles inbound & outbound calls, books appointments,

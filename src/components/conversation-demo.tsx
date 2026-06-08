@@ -582,12 +582,12 @@ return (
         </div>
 
         <h3 className="text-3xl md:text-4xl font-bold text-white   leading-tight">
-          Try It <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
+          Try {isUS ? "Callacy":"It"} <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
         </h3>
 
         <p className=" text-slate-400 text-sm mb-2 ">
           {isUS ? (
-            "People expect a robotic voice on the other end. What they get with Callacy is a conversation that feels completely real. Pick an industry below, tap the mic, and hear exactly how it sounds before you commit to anything. No sign-up. No pitch. Just 30 seconds to decide for yourself."
+            "People want a real voice on the other end. So do their customers. Pick a scenario below, and Callacy will run a real call with you, start to finish. No sign-up, no card, no waiting room."
           ) : (
             "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."
           )}

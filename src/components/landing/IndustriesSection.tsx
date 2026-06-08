@@ -70,7 +70,7 @@ export default function IndustriesSection({ isUS }: Props) {
       subtitle: "Patient Experience",
       href: isUS ? "/industries/healthcare" : "/au/industries/healthcare",
       description: isUS
-        ? "Patient Experience Callacy handles patient scheduling, answers intake questions, routes prescription refill requests, and covers every after-hours call with HIPAA-compliant logging built in as standard. Your front desk gets to focus on the patients standing right in front of them. Intelligent scheduling, patient intake triage, prescription refills, HIPAA-compliant logging."
+        ? "Patient scheduling, intake triage, prescription refill routing, after-hours coverage, and full HIPAA-compliant logging. Your front desk focuses on patients standing right in front of them while Callacy handles the rest."
         : "Handles patient conversations end-to-end, from booking to follow-up, with HIPAA-compliant logging baked in.",
       color: "rose",
       features: ["Intelligent scheduling", "Patient intake triage", "Prescription refills", "HIPAA-compliant logging"],
@@ -81,7 +81,7 @@ export default function IndustriesSection({ isUS }: Props) {
       subtitle: "Property Management",
       href: isUS ? "/industries/real-estate" : "/au/industries/real-estate",
       description: isUS
-        ? "Property Management Qualifies every buyer and seller lead from the first ring, books property showings automatically, and handles tenant and maintenance requests while your agents are out on site or in meetings. No lead sits unanswered. Lead pre-qualification, Automated showings, Maintenance requests, Multi-property sync"
+        ? "Qualifies every buyer and seller lead from the first ring, books showings automatically, dispatches maintenance, and syncs across all your properties. No lead sits unanswered while your agents are on the road."
         : "Qualifies leads, schedules showings, fields tenant requests — keeping your pipeline moving while you're in meetings.",
       color: "amber",
       features: ["Lead pre-qualification", "Automated showings", "Maintenance requests", "Multi-property sync"],
@@ -92,7 +92,7 @@ export default function IndustriesSection({ isUS }: Props) {
       subtitle: isUS ? "Law Firms & Intake" : "Lending & Services",
       href: isUS ? "/industries/law-firm" : "/au/industries/financial-services",
       description: isUS
-        ? "Captures every potential client call, runs structured intake, books consultations, and routes urgent matters to the right attorney — with a complete record of every conversation. Client intake, consultation booking, conflict checks, and full call logging."
+        ? "Captures every potential client call, runs structured intake, books consultations, runs conflict checks, and routes urgent matters to the right attorney with a complete record of every conversation."
         : "Compliant conversations around inquiries, payments, and collections — with intelligent exception handling and full audit trails.",
       color: "blue",
       features: isUS
@@ -125,7 +125,7 @@ export default function IndustriesSection({ isUS }: Props) {
           </m.h3>
           <m.p variants={fadeInUp} className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
             {isUS
-              ? "A patient calling about a prescription is not the same conversation as a homeowner calling about a leaking pipe at midnight. Callacy knows the difference. The voice, the tone, the questions it asks, and the way it routes every call, all of it configured around how your specific industry actually talks to people on the phone."
+              ? "A patient calling about a prescription is not the same conversation as a homeowner calling about a leaking pipe at midnight. Callacy knows the difference. The voice, the tools, the workflows, and the integrations- all of it configured around how your specific industry actually runs its front office."
               : "Different industries, different conversations, same intelligent voice underneath. See how Callacy adapts to your work environment."}
           </m.p>
         </m.div>
@@ -197,12 +197,13 @@ export default function IndustriesSection({ isUS }: Props) {
         </m.div>
 
         {/* Secondary Industries Grid */}
+        {isUS && <p className="p-5 text-center">Pick the agent that fits your business and customize it in minutes. Each one comes pre-trained on how your industry actually talks to customers. Or build your own from scratch with Custom Agents.</p>}
         <m.div
           initial="initial"
           whileInView="animate"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="mt-20 flex flex-wrap justify-center gap-4"
+          className="mt-10 flex flex-wrap justify-center gap-4"
         >
           {navIndustries.map((item) => (
             <m.div

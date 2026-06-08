@@ -175,7 +175,7 @@ export default function NLWorkflowSection({ isUS }: Props) {
 
             <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
               {isUS
-                ? "You already know what you want your business to do. Write it down the way you would explain it to a new hire over coffee. Callacy reads it, pulls out every step and condition, and compiles it into a real working automation in under 60 seconds. No flowcharts. No developers. No back-and-forth."
+                ? "Tell Callacy what you want your business to do. The way you would tell a new hire on their first morning over coffee. Callacy reads it, pulls out every step and condition, and turns it into a working automation in under 60 seconds. No flowcharts. No developers. No back and forth."
                 : "Type a workflow the way you'd explain it to a teammate over coffee. Callacy reads it, compiles it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real follow-ups."}
             </p>
 

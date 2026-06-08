@@ -166,9 +166,9 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             countryConfig={countryConfig}
             customDemoToken={customAgent?.demoToken}
 
-            eyebrow={isUS ? "Our AI receptionist is always Ready" : undefined}
-            headline={isUS ? "The AI Receptionist That Answers Every Call Like a Human" : undefined}
-            description={isUS ? "Callacy is an affordable AI receptionist and virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot." : undefined}
+            eyebrow={isUS ? "The Complete AI Communication Platform" : undefined}
+            headline={isUS ? "Forget Hiring a Receptionist. Get a Complete Front Desk!" : undefined}
+            description={isUS ? "Callacy doesn't just answer calls, it runs your entire front office. It books jobs, sends quotes and invoices, transfers calls to staff members, allocates bookings, follows up with customers, automates custom workflows, and runs campaigns 24/7." : undefined}
           />
         </div>
 

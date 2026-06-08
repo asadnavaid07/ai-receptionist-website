@@ -12,7 +12,9 @@ export default function TestimonialsSection({ isUS }: Props) {
   const shouldReduce = useShouldReduceAnimations();
   const secondaryTestimonials = [
     {
-      quote: "Our lead response time used to be measured in hours. Now it's measured in seconds. We've booked 40% more showings since switching.",
+      quote: isUS
+        ? "Our lead response time used to be measured in hours. Now it's measured in seconds. The CRM and dialer work together automatically, and we've booked 40% more showings since switching."
+        : "Our lead response time used to be measured in hours. Now it's measured in seconds. We've booked 40% more showings since switching.",
       name: "Marcus Johnson",
       initials: "MJ",
       title: "Broker",
@@ -85,7 +87,7 @@ export default function TestimonialsSection({ isUS }: Props) {
       <div className="flex-1 text-center md:text-left">
         <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
           {isUS
-            ? "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, and the front desk can finally focus on the people standing in front of them. It is basically a receptionist that never takes a break."
+            ? "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, the CRM stays updated on its own, and invoicing happens before I even open my laptop. It replaced four different tools we were paying for."
             : "Callacy has completely changed how we handle patient calls. We don't lose appointment requests anymore, and the front desk can actually focus on the patients standing in front of them. It's basically a receptionist that never takes a break."}
         </p>
 

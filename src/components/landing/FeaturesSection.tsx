@@ -53,7 +53,10 @@ export default function FeaturesSection({ isUS }: Props) {
         >
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-700/10 to-red-800/10 border border-primary/20 text-primary text-sm font-medium mb-6">
             <Zap className="w-4 h-4" />
-            Callacy is Classy..!!
+            {isUS ?"Callacy Closes It..!!":"Callacy is Classy..!!"
+
+            }
+            
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-slate-900 dark:text-white">
             From Conversation to Action —{" "}
@@ -63,7 +66,7 @@ export default function FeaturesSection({ isUS }: Props) {
           </h2>
           <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
             {isUS
-              ? "Ordinary phone tools stop when the call ends. Callacy keeps going. Every call is processed in real context, the words, the tone, the intent, and the right action fires while the caller is still on the line. Nobody on your team has to chase anything down. Nobody has to remember to follow up. The work is already done before anyone hangs up."
+              ? "Ordinary phone tools stop working the second the call ends. Callacy keeps going. Every call gets processed in real context. The words. The tone. The intent. The action that fits. Then it acts on what the caller actually needed, while they are still on the line."
               : "Callacy actually does something about what it hears. Every call gets understood in context, and the right action fires the moment it's needed. No human chasing required."}
           </p>
         </m.div>
