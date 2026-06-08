@@ -236,17 +236,17 @@ export default function LawFirm() {
             </motion.div>
 
             {/* Statistics */}
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+            <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-green-500" />
+                  <Shield className="w-6 h-6 text-green-500" />
                   <span className="font-medium">HIPAA Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-blue-500" />
+                  <Clock className="w-6 h-6 text-blue-500" />
                   <span className="font-medium">24/7 Available</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <Zap className="w-6 h-6 text-yellow-500" />
                   <span className="font-medium">Set Up in Minutes</span>
                 </div>
               </div>

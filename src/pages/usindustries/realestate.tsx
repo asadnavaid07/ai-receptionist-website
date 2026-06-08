@@ -213,17 +213,17 @@ export default function RealEstatePage() {
                   <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+              <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-green-500" />
+                  <Shield className="w-6 h-6 text-green-500" />
                   <span className="font-medium">HIPAA Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-blue-500" />
+                  <Clock className="w-6 h-6 text-blue-500" />
                   <span className="font-medium">24/7 Available</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <Zap className="w-6 h-6 text-yellow-500" />
                   <span className="font-medium">Set Up in Minutes</span>
                 </div>
               </div>
@@ -572,61 +572,93 @@ export default function RealEstatePage() {
 
         {/* ── HOW IT HANDLES CALLS ── */}
         <section className="py-20 bg-white dark:bg-transparent">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                Conversations That Sound Like Your Best Agent
-              </h2>
-            </motion.div>
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="text-center mb-16"
+    >
+      <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+        AI Real Estate Conversations
+      </p>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              {[
-                {
-                  title: "Natural, context-aware dialogue",
-                  body: "Callacy understands real estate language, including square footage, freehold, escrow, closing costs, and HOA fees, so conversations flow naturally without the robotic back-and-forth buyers hate.",
-                  color: "text-blue-600",
-                },
-                {
-                  title: "Smart call routing",
-                  body: "Buying inquiries go to sales. Rental questions go to leasing. Maintenance requests go to the property manager. Callacy's AI call center for real estate logic automatically routes every call.",
-                  color: "text-purple-600",
-                },
-                {
-                  title: "Works with your existing stack",
-                  body: "Whether you are running HubSpot, Salesforce, or a custom MLS setup, Callacy connects cleanly. It is a true AI CRM platform for real estate agents, not another tool your team has to manage separately.",
-                  color: "text-green-600",
-                },
-                {
-                  title: "Workflow automation that removes the busywork",
-                  body: "From follow-up reminders to post-call summaries, Callacy's AI workflow automation for realtors keeps deals moving without anyone falling through the cracks.",
-                  color: "text-orange-600",
-                },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-4 p-6 border border-gray-200 dark:border-white/10 rounded-2xl"
-                >
-                  <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <Check className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>{item.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">{item.body}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+      <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white">
+        Conversations That Sound Like Your Best Agent
+      </h2>
+    </motion.div>
+
+    <div className="grid md:grid-cols-2 gap-8">
+      {[
+        {
+          title: "Natural, Context-Aware Dialogue",
+          body: "Callacy understands real estate language, including square footage, freehold, escrow, closing costs, and HOA fees, so conversations flow naturally without the robotic back-and-forth buyers hate.",
+          color: "text-blue-600 dark:text-blue-300",
+          bg: "bg-blue-600 dark:bg-blue-500/15",
+          border: "dark:border-blue-500/30",
+          icon: "text-white dark:text-blue-300",
+          glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+        },
+        {
+          title: "Smart Call Routing",
+          body: "Buying inquiries go to sales. Rental questions go to leasing. Maintenance requests go to the property manager. Callacy automatically routes every call to the right destination.",
+          color: "text-purple-600 dark:text-purple-300",
+          bg: "bg-purple-600 dark:bg-purple-500/15",
+          border: "dark:border-purple-500/30",
+          icon: "text-white dark:text-purple-300",
+          glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+        },
+        {
+          title: "Works With Your Existing Stack",
+          body: "Whether you are running HubSpot, Salesforce, or a custom MLS setup, Callacy connects cleanly. It works alongside the tools your agents already use every day.",
+          color: "text-green-600 dark:text-green-300",
+          bg: "bg-green-600 dark:bg-green-500/15",
+          border: "dark:border-green-500/30",
+          icon: "text-white dark:text-green-300",
+          glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+        },
+        {
+          title: "Workflow Automation That Removes Busywork",
+          body: "From follow-up reminders to post-call summaries, Callacy keeps deals moving without anyone falling through the cracks.",
+          color: "text-orange-600 dark:text-orange-300",
+          bg: "bg-orange-600 dark:bg-orange-500/15",
+          border: "dark:border-orange-500/30",
+          icon: "text-white dark:text-orange-300",
+          glow: "dark:shadow-[0_0_20px_rgba(249,115,22,0.25)]",
+        },
+      ].map((item, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: i * 0.1 }}
+          className="flex items-start gap-4 p-6 border border-gray-200 dark:border-white/10 rounded-2xl bg-white dark:bg-black/30"
+        >
+          <div
+            className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+              ${item.bg}
+              ${item.border}
+              dark:border
+              ${item.glow}`}
+          >
+            <Check className={`w-4 h-4 ${item.icon}`} />
           </div>
-        </section>
+
+          <div>
+            <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+              {item.title}
+            </h3>
+
+            <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+              {item.body}
+            </p>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
 
         {/* ── HOW A CALL BECOMES A DEAL ── */}
         <section className="py-20 bg-gray-50 dark:bg-transparent">

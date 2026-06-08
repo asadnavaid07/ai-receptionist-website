@@ -237,17 +237,17 @@ export default function Hvac() {
             </motion.div>
 
             {/* Statistics */}
-           <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+           <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-green-500" />
+                  <Shield className="w-6 h-6 text-green-500" />
                   <span className="font-medium">HIPAA Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-blue-500" />
+                  <Clock className="w-6 h-6 text-blue-500" />
                   <span className="font-medium">24/7 Available</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <Zap className="w-6 h-6 text-yellow-500" />
                   <span className="font-medium">Set Up in Minutes</span>
                 </div>
               </div>
@@ -494,77 +494,74 @@ export default function Hvac() {
         </section>
 
         {/* Your AI HVAC Receptionist */}
-      <section className="py-14 bg-white dark:bg-[#050000] text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-[#050000]">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="grid lg:grid-cols-2 gap-10 items-start">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-3xl sm:text-4xl font-bold mb-7">
-          <span className="text-black dark:text-white">
-            Your AI HVAC Receptionist Handles Calls Like Your Best Staff Member
-          </span>
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Intelligent Call Flow
+        </p>
+
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Your AI HVAC Receptionist Handles Calls Like Your Best Staff Member
         </h2>
 
-        <div className="space-y-6">
-          <div className="flex items-start gap-4">
-            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
-              <Check className="w-4 h-4 text-white dark:text-red-300" />
+        <div className="space-y-8">
+          {[
+            {
+              title: "Natural Conversation Flow",
+              body: "The AI answers every call with a warm, professional greeting and guides the caller naturally through the conversation, collecting system details, service history, issue description, and location without ever sounding scripted or robotic.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Routing",
+              body: "Based on what the caller shares, the AI classifies the call as an emergency dispatch, routine scheduling, a billing question, or a general inquiry and routes it to the correct destination immediately.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Systems Integration",
+              body: "Every call result syncs directly with your dispatch board, CRM, and scheduling software so appointments, emergency requests, and service notes are automatically updated.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                ${item.bg}
+                ${item.border}
+                dark:border
+                ${item.glow}`}
+              >
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
+
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
             </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
-                Natural conversation flow
-              </h3>
-
-              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                The AI answers every call with a warm, professional greeting and
-                guides the caller naturally through the conversation, collecting
-                system details, service history, issue description, and location
-                without ever sounding scripted or robotic.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
-              <Check className="w-4 h-4 text-white dark:text-red-300" />
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
-                Intelligent routing
-              </h3>
-
-              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                Based on what the caller shares, the AI classifies the call as
-                an emergency dispatch, routine scheduling, a billing question,
-                or a general inquiry, and routes it to the appropriate
-                destination immediately, with no manual sorting needed.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
-              <Check className="w-4 h-4 text-white dark:text-red-300" />
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
-                Systems integration
-              </h3>
-
-              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                Every call result syncs directly with your dispatch board, CRM,
-                and scheduling software, so whether an appointment was booked,
-                an emergency flagged, or a message taken, your team wakes up to
-                a pre-filled schedule and zero missed requests.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </motion.div>
 
@@ -572,72 +569,60 @@ export default function Hvac() {
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
-        className="relative rounded-2xl p-5 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-[#120404] dark:shadow-[0_0_45px_rgba(220,38,38,0.08)] overflow-hidden h-full flex flex-col justify-center"
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
       >
-        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.12),transparent_45%)]" />
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
 
         <div className="relative z-10">
-          <h3 className="text-lg font-bold text-center text-black dark:text-white mb-5">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
             Automated Call Flow
           </h3>
 
-          <div className="space-y-3">
-            <div>
-              <div className="text-center">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
-                  <PhoneIncoming className="w-5 h-5" strokeWidth={1.8} />
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "Answered within the first ring. Callacy immediately identifies the service request.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "Emergency dispatch, routine service booking, maintenance scheduling, and billing requests are processed automatically.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "Appointments booked, technicians dispatched, messages delivered, and transcripts synced to your systems.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
                 </div>
 
-                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
-                  Incoming Call
-                </h4>
-
-                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
-                  Answered within 1 ring. AI identifies call type.
-                </p>
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
               </div>
-
-              <div className="flex justify-center my-2">
-                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
-              </div>
-            </div>
-
-            <div>
-              <div className="text-center">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
-                  <Zap className="w-5 h-5" strokeWidth={1.8} />
-                </div>
-
-                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
-                  AI Logic
-                </h4>
-
-                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
-                  Emergency dispatch, scheduling, billing questions, and
-                  service requests are handled automatically.
-                </p>
-              </div>
-
-              <div className="flex justify-center my-2">
-                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
-              </div>
-            </div>
-
-            <div>
-              <div className="text-center">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
-                  <CalendarCheck className="w-5 h-5" strokeWidth={1.8} />
-                </div>
-
-                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
-                  Outcome
-                </h4>
-
-                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
-                  Full transcript delivered to your team. Zero missed requests.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </motion.div>

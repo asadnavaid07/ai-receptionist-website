@@ -21,13 +21,16 @@ import {
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  ArrowDown
+  ArrowDown,
+  Brain,
+  BookOpen
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
 export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -77,16 +80,17 @@ export default function RealEsate() {
 
   const howItWorks = [
     {
+      icon: <PhoneCall className="w-6 h-6" />,
       id: 1,
       title: "Forward Your Number",
       description: "Point your existing business number to Callacy. Your number stays exactly the same, your customers notice nothing different, and it works with any phone provider you currently use."
     },
-    {
+    {icon:<Brain className="w-6 h-6" />,
       id: 2,
       title: "Configure Your Preferences",
       description: "Enter your service area, call-out rates, team availability, and routing rules. The whole setup takes about five minutes, and everything is adjustable from the dashboard whenever you need it."
     },
-    {
+    {icon: <BookOpen className="w-6 h-6" />,
       id: 3,
       title: "Answer, Book, and Grow",
       description: "Every call handled, every job logged, every customer looked after. You focus on the work in front of you while Callacy keeps the phone covered around the clock without missing a beat."
@@ -218,17 +222,17 @@ export default function RealEsate() {
             </motion.div>
 
             {/* Statistics */}
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+            <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-green-500" />
+                  <Shield className="w-6 h-6 text-green-500" />
                   <span className="font-medium">HIPAA Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-blue-500" />
+                  <Clock className="w-6 h-6 text-blue-500" />
                   <span className="font-medium">24/7 Available</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-yellow-500" />
+                  <Zap className="w-6 h-6 text-yellow-500" />
                   <span className="font-medium">Set Up in Minutes</span>
                 </div>
               </div>
@@ -479,74 +483,74 @@ export default function RealEsate() {
         </section>
 
         {/* Check Blocks + Flowchart */}
-        <section className="py-14 bg-white dark:bg-[#050000] text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-[#050000]">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="grid lg:grid-cols-2 gap-10 items-start">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-3xl sm:text-4xl font-bold mb-7">
-          <span className="text-black dark:text-white">
-            Handles Every Type of Locksmith Call Like Your Best Staff Member
-          </span>
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          YOUR AI LOCKSMITH RECEPTIONIST
+        </p>
+
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Handles Every Type of Locksmith Call Like Your Best Staff Member
         </h2>
 
-        <div className="space-y-6">
-          <div className="flex items-start gap-4">
-            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
-              <Check className="w-4 h-4 text-white dark:text-red-300" />
+        <div className="space-y-8">
+          {[
+            {
+              title: "Natural Conversation Flow",
+              body: "Callacy understands locksmith terminology and urgency naturally. Customers speak normally and the AI collects every detail needed without sounding like a form being filled out.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Routing",
+              body: "Residential jobs, commercial security calls, and emergencies are each handled differently. The right technician or team member gets notified with a full job brief the moment a call wraps up.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "System Integration",
+              body: "Connects directly with your job management platform, calendar, and dispatch system so every booking flows in automatically without any manual data entry from your team.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                ${item.bg}
+                ${item.border}
+                dark:border
+                ${item.glow}`}
+              >
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
+
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
             </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
-                Natural conversation flow
-              </h3>
-
-              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                Callacy understands locksmith terminology and urgency naturally.
-                Customers speak normally and the AI collects every detail needed
-                without sounding like a form being filled out.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
-              <Check className="w-4 h-4 text-white dark:text-red-300" />
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
-                Intelligent routing
-              </h3>
-
-              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                Residential jobs, commercial security calls, and emergencies are
-                each handled differently. The right technician or team member
-                gets notified with a full job brief the moment a call wraps up.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-8 h-8 bg-red-600 dark:bg-red-500/15 dark:border dark:border-red-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1 dark:shadow-[0_0_18px_rgba(239,68,68,0.22)]">
-              <Check className="w-4 h-4 text-white dark:text-red-300" />
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-2 text-red-600 dark:text-red-300">
-                System integration
-              </h3>
-
-              <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                Connects directly with your job management platform, calendar,
-                and dispatch system so every booking flows in automatically
-                without any manual data entry from your team.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </motion.div>
 
@@ -554,73 +558,60 @@ export default function RealEsate() {
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
-        className="relative rounded-2xl p-5 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-[#120404] dark:shadow-[0_0_45px_rgba(220,38,38,0.08)] overflow-hidden h-full flex flex-col justify-center"
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
       >
-        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.12),transparent_45%)]" />
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
 
         <div className="relative z-10">
-          <h3 className="text-lg font-bold text-center text-black dark:text-white mb-5">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
             Automated Call Flow
           </h3>
 
-          <div className="space-y-3">
-            <div>
-              <div className="text-center">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
-                  <PhoneIncoming className="w-5 h-5" strokeWidth={1.8} />
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "A customer calls with a lockout, break-in, lost key, or commercial security inquiry.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "AI triages urgency, collects job details, confirms location, and routes to emergency dispatch, booking, or FAQ resolution.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "Technician dispatched, job logged, appointment booked, or full transcript saved instantly for your team.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
                 </div>
 
-                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
-                  Incoming Call
-                </h4>
-
-                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
-                  A customer calls with a lockout, break-in, or security inquiry.
-                </p>
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
               </div>
-
-              <div className="flex justify-center my-2">
-                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
-              </div>
-            </div>
-
-            <div>
-              <div className="text-center">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
-                  <Zap className="w-5 h-5" strokeWidth={1.8} />
-                </div>
-
-                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
-                  AI Logic
-                </h4>
-
-                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
-                  AI triages urgency, collects job details, and routes to
-                  emergency dispatch, booking, or FAQ resolution.
-                </p>
-              </div>
-
-              <div className="flex justify-center my-2">
-                <div className="w-px h-5 bg-gradient-to-b from-red-500/40 to-transparent" />
-              </div>
-            </div>
-
-            <div>
-              <div className="text-center">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2 border border-red-500/20 bg-red-500/10 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.12)]">
-                  <CalendarCheck className="w-5 h-5" strokeWidth={1.8} />
-                </div>
-
-                <h4 className="text-base font-semibold text-black dark:text-white mb-1">
-                  Outcome
-                </h4>
-
-                <p className="text-xs text-gray-600 dark:text-white/65 leading-relaxed max-w-xs mx-auto">
-                  Tech dispatched, job logged, or appointment booked. Full
-                  transcript saved instantly.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </motion.div>
@@ -641,33 +632,7 @@ export default function RealEsate() {
               <p className="text-gray-600 dark:text-gray-300">No new hardware, no technical headaches. You can be live and answering calls in under ten minutes from the moment you sign up.</p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => {
-                const palette = [
-                  { color: "text-rose-600 dark:text-rose-400",    bg: "bg-rose-50 dark:bg-rose-950/30",    border: "border-rose-200 dark:border-rose-900",    glow: "group-hover:shadow-rose-500/30" },
-                  { color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50 dark:bg-violet-950/30", border: "border-violet-200 dark:border-violet-900", glow: "group-hover:shadow-violet-500/30" },
-                  { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-900", glow: "group-hover:shadow-emerald-500/30" },
-                  { color: "text-blue-600 dark:text-blue-400",     bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-900",     glow: "group-hover:shadow-blue-500/30" },
-                ];
-                const p = palette[index % palette.length];
-                return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 }}
-                  className="text-center group"
-                >
-                  <div className={`w-16 h-16 rounded-full ${p.bg} border ${p.border} flex items-center justify-center text-xl font-mono font-bold ${p.color} mb-6 mx-auto shadow-md ${p.glow} group-hover:shadow-lg group-hover:scale-105 transition-all duration-300`}>
-                    {String(step.id).padStart(2, "0")}
-                  </div>
-                  <h3 className={`text-xl font-semibold mb-4 ${p.color}`}>{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
-                </motion.div>
-                );
-              })}
-            </div>
+           <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 

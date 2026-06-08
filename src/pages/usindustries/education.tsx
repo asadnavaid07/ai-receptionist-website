@@ -503,114 +503,141 @@ export default function RealEsate() {
         </section>
 
         {/* AI Receptionist Check Blocks + Flowchart */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-            </motion.div>
+        <section className="py-20 bg-white dark:bg-[#050000]">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Intelligent Call Flow
+        </p>
 
-            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <h2 className="text-3xl sm:text-5xl font-bold mb-4">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Your AI School Receptionist Handles Every Call Professionally</span>
-                </h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-blue-600 font-medium">Smooth intake flow</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Admissions officers and counselors receive full call summaries with student details, not just voicemails or missed calls.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-purple-600 font-medium">Intelligent routing</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Calls about admissions go to the admissions office, fee inquiries to accounts, and emergencies get immediate escalation to the right staff member.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-green-600 font-medium">System integration</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Connects directly with your school management system, scheduling tools, and CRM so every booking and note flows into your existing workflow.</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Your AI School Receptionist Handles Every Call Professionally
+        </h2>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-white/10 h-full flex flex-col justify-center"
+        <div className="space-y-8">
+          {[
+            {
+              title: "Smooth Intake Flow",
+              body: "Admissions officers and counselors receive full call summaries with student details, not just voicemails or missed calls.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Routing",
+              body: "Calls about admissions go to the admissions office, fee inquiries to accounts, and emergencies get immediate escalation to the right staff member.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "System Integration",
+              body: "Connects directly with your school management system, scheduling tools, and CRM so every booking and note flows into your existing workflow.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                ${item.bg}
+                ${item.border}
+                dark:border
+                ${item.glow}`}
               >
-                <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
+
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
                 </h3>
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <PhoneIncoming className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-blue-600 font-medium">Incoming Call</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">A student, parent, or vendor calls your school or college.</p>
-                  </div>
 
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Zap className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-purple-600 font-medium">AI Logic</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">AI processes intent: admissions inquiry, scheduling request, fee question, or emergency escalation.</p>
-                  </div>
-
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CalendarCheck className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-green-600 font-medium">Outcome</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">Appointment booked, message logged, or call routed. Full transcript delivered. Zero missed.</p>
-                  </div>
-                </div>
-              </motion.div>
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
             </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "A student, parent, or vendor calls your school or college. Callacy answers instantly.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "AI processes intent: admissions inquiry, scheduling request, fee question, or emergency escalation.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "Appointment booked, message logged, or call routed. Full transcript delivered. Zero missed calls.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
+                </div>
+
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
         {/* How Callacy Works */}
         <section className="py-20 bg-white dark:bg-black text-black dark:text-white">

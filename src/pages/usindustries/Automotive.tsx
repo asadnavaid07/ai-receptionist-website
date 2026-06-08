@@ -495,103 +495,141 @@ export default function AutomotiveIndustry() {
         </section>
 
         {/* Use Cases + Flowchart */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">SEE IT IN ACTION</p>
-                <h2 className="text-3xl sm:text-5xl font-bold mb-8">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Your AI Receptionist Handles Calls Like Your Best Staff Member</span>
-                </h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-blue-600 font-medium">Missed cancellation flow</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">A customer calls to cancel their 10 AM appointment. Callacy takes the cancellation, updates the schedule instantly, and reopens that slot for the next caller looking to get in. Your team handles zero of this interaction.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-purple-600 font-medium">Intelligent routing</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">A caller needs multiple vehicles serviced under a tight timeline. Callacy identifies the scope, captures every relevant detail, and routes the inquiry directly to the right contact at your shop without any manual handoff needed.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-green-600 font-medium">Questions integration</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">A new caller asks about pricing, turnaround time, and whether your shop handles a specific vehicle type. Callacy answers every question accurately and offers to book the appointment before the conversation ends.</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+        <section className="py-20 bg-white dark:bg-[#050000]">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          SEE IT IN ACTION
+        </p>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-white/10 h-full flex flex-col justify-center"
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Your AI Receptionist Handles Calls Like Your Best Staff Member
+        </h2>
+
+        <div className="space-y-8">
+          {[
+            {
+              title: "Missed Cancellation Flow",
+              body: "A customer calls to cancel their 10 AM appointment. Callacy takes the cancellation, updates the schedule instantly, and reopens that slot for the next caller looking to get in. Your team handles none of the admin work.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Routing",
+              body: "A caller needs multiple vehicles serviced under a tight timeline. Callacy identifies the scope, captures every relevant detail, and routes the inquiry directly to the correct contact at your shop.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Questions Integration",
+              body: "A new caller asks about pricing, turnaround time, and whether your shop handles a specific vehicle type. Callacy answers accurately and offers to book the appointment before ending the conversation.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                ${item.bg}
+                ${item.border}
+                dark:border
+                ${item.glow}`}
               >
-                <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Automated Call Flow</span>
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
+
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
                 </h3>
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <PhoneIncoming className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-blue-600 font-medium">Incoming Call</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">A customer, fleet manager, or new caller rings your shop.</p>
-                  </div>
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Zap className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-purple-600 font-medium">AI Logic</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">AI processes intent: booking, service query, emergency, or routing request.</p>
-                  </div>
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CalendarCheck className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-green-600 font-medium">Outcome</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">Appointment confirmed, message logged, or call escalated to the right team member.</p>
-                  </div>
-                </div>
-              </motion.div>
+
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
             </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "A customer, fleet manager, or new caller contacts your shop for service, repairs, or pricing information.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "AI processes intent: booking request, service inquiry, cancellation, fleet management request, or emergency escalation.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "Appointment confirmed, schedule updated, message logged, or inquiry routed to the correct team member automatically.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
+                </div>
+
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
         {/* How Callacy Works */}
         <section className="py-20 bg-white dark:bg-black text-black dark:text-white">

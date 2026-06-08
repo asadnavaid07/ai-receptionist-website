@@ -58,9 +58,7 @@ export default function HowItWorksCards({
               transition-all duration-300
             `}
           >
-            <div
-              className={`absolute left-0 right-0 top-0 h-[3px] bg-gradient-to-r ${p.gradient}`}
-            />
+           
 
             <span
               className={`absolute -bottom-4 -right-2 text-8xl font-black leading-none select-none opacity-[0.07] ${p.tag}`}
