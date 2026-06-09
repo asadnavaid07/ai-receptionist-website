@@ -3,26 +3,36 @@ export const FAQ_CATEGORIES = [
     label: "AI Calling",
     icon: "📞",
     items: [
-      {
-        question: "How does Callacy handle incoming calls?",
-        answer: "Every call gets picked up on the first ring by a natural-sounding voice agent. It works out what the caller actually wants, gathers the details, books appointments, answers common questions, and only loops in a human when the conversation genuinely needs one. No hold music, no IVR maze.",
-      },
-      {
-        question: "How natural does the voice actually sound?",
-        answer: "Most callers don't realize they're talking to AI for the first minute or two, and many never do. Try the live demo above and judge for yourself — it's literally the same engine that's on the phones.",
-      },
-      {
-        question: "What happens if the AI can't handle something?",
-        answer: "It does the smart thing — it escalates. Either to a teammate by SMS or email with a full call summary, or by transferring the call live to whoever's available. Nothing gets dropped.",
-      },
-      {
-        question: "Can a human jump into a live call?",
-        answer: "Yes. Any team member can take over mid-call without the caller missing a beat. The AI hands off cleanly and stays around in case it's needed again.",
-      },
-      {
-        question: "Can I keep my existing phone number?",
-        answer: "Yes. Port your number across, or use a fresh one Callacy provides. Whatever works for your setup.",
-      },
+       {
+    question: "Will my customers know they're talking to AI?",
+    answer:
+      "Most don't. Callacy sounds natural, with proper conversational flow and an Aussie accent if you want one. If you'd rather be upfront, you can have it introduce itself as your virtual assistant.",
+  },
+  {
+    question: "What if a caller wants a real person?",
+    answer:
+      "It transfers them live, mid-call, with no awkward hold. Your team picks up with the customer's name and what they've already said on screen. You set the rules for when transfers happen, and Callacy makes the call in real time.",
+  },
+  {
+    question: "Can I keep my existing phone number?",
+    answer:
+      "Yes. Landline, mobile, or 1300, you port it across or just forward it. Most operators have Callacy answering their existing number within twenty minutes of signing up.",
+  },
+  {
+    question: "How long does setup actually take?",
+    answer:
+      "About forty-five minutes from sign-up to live calls. Pick a template, type a few specifics in plain English, choose a voice, test it yourself. No code, no developer, no three-week onboarding.",
+  },
+  {
+    question: "What if Callacy doesn't know an answer?",
+    answer:
+      "It takes a detailed message, books a callback, and pings the right person on your team with full context. Callers never hit a dead end, and Callacy gets sharper at handling the same questions over time.",
+  },
+  {
+    question: "Is this overkill for a small business?",
+    answer:
+      "Solo operators get the most out of it. The Pay As You Go plan has no monthly commitment, so you only pay for minutes you actually use. Most sole traders break even after the second job they would've otherwise missed.",
+  },
     ],
   },
   {

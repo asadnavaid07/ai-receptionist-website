@@ -14,21 +14,21 @@ export default function TestimonialsSection({ isUS }: Props) {
     {
       quote: isUS
         ? "Our lead response time used to be measured in hours. Now it's measured in seconds. The CRM and dialer work together automatically, and we've booked 40% more showings since switching."
-        : "Our lead response time used to be measured in hours. Now it's measured in seconds. We've booked 40% more showings since switching.",
-      name: "Marcus Johnson",
-      initials: "MJ",
-      title: "Broker",
-      company: "Premier Realty",
-      metric: "40% more showings",
+        : "Our front desk used to drown in the phone. Now they barely touch it. Bookings happen automatically, scripts get routed where they need to go, and the team can actually look after the patients standing right in front of them.",
+      name:isUS? "Marcus Johnson":"Dr. Priya Kapoor ",
+      initials:isUS?"MJ":"PK",
+      title:isUS? "Broker":"Practice Manager",
+      company: isUS?"Premier Realty":"North Shore Family Clinic",
+      metric: isUS ?"40% more showings":"70% fewer phone interruptions",
       color: "from-orange-500 to-amber-500",
     },
     {
-      quote: "After-hours calls used to either go to voicemail or wake somebody up. Emergencies get routed straight through now, and the routine stuff is handled without anyone losing sleep.",
-      name: "Linda Martinez",
-      initials: "LM",
-      title: "Owner",
-      company: "QuickFix Plumbing",
-      metric: "24/7 coverage",
+      quote:isUS? "After-hours calls used to either go to voicemail or wake somebody up. Emergencies get routed straight through now, and the routine stuff is handled without anyone losing sleep.":"We were watching inquiries walk to the agent who answered fastest. Callacy answers fastest. Every time. Our conversion on first-call leads has more than doubled since switching",
+      name:isUS? "Linda Martinez":"Liam Bennett",
+      initials:isUS?"LM":"LB",
+      title:isUS? "Owner":"Director",
+      company: isUS?"QuickFix Plumbing":"Bennett Property Group",
+      metric:isUS? "24/7 coverage":"2x first-call conversion",
       color: "from-red-700 to-red-800",
     },
   ];
@@ -80,7 +80,7 @@ export default function TestimonialsSection({ isUS }: Props) {
     <div className="flex flex-col md:flex-row items-center gap-8">
       {/* avatar */}
       <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center text-white text-3xl font-bold shadow-xl flex-shrink-0 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.5)]">
-        SC
+      {isUS?"SC":"MS"}
       </div>
 
       {/* content */}
@@ -88,14 +88,15 @@ export default function TestimonialsSection({ isUS }: Props) {
         <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
           {isUS
             ? "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, the CRM stays updated on its own, and invoicing happens before I even open my laptop. It replaced four different tools we were paying for."
-            : "Callacy has completely changed how we handle patient calls. We don't lose appointment requests anymore, and the front desk can actually focus on the patients standing in front of them. It's basically a receptionist that never takes a break."}
+            : "We were missing roughly four jobs a week from after-hours callouts going to voicemail. That number is now zero. Callacy answers, takes the details, and dispatches the right tradie. The whole thing pays for itself by Wednesday."}
         </p>
 
         <div className="flex items-center justify-center md:justify-start gap-4">
           <div>
-            <div className="font-bold text-lg">Dr. Sarah Chen</div>
+            <div className="font-bold text-lg">{isUS?"Dr. Sarah Chen":"Mick Sullivan"}</div>
             <div className="text-muted-foreground">
-              Medical Director, Wellness Medical Group
+              {isUS ?"Medical Director, Wellness Medical Group":"Owner, Sullivan & Sons Electrical"
+              }
             </div>
           </div>
 
@@ -113,7 +114,7 @@ export default function TestimonialsSection({ isUS }: Props) {
 
     {/* badge */}
     <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-green-500 text-white text-sm font-medium rounded-full shadow-lg transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(34,197,94,0.5)]">
-      40% increase in bookings
+      {isUS ? "40% increase in bookings" : "Zero missed callouts"}
     </div>
   </div>
 </m.div>

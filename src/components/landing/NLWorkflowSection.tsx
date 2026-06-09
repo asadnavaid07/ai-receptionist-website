@@ -59,8 +59,8 @@ const auSteps = [
   {
     step: "01",
     icon: <MessageSquare className="w-6 h-6" />,
-    title: "Describe in Plain English",
-    desc: "Write your workflow like you're explaining it to a colleague. No code, no diagrams, just sentences.",
+    title: "Brief Callacy in Plain English",
+    desc: "Tell Callacy what the front desk needs to do. Mention the tone, timing, exceptions, and anything else that matters. No code or technical setup required.",
     gradient: "from-blue-500 to-indigo-600",
     shadow: "shadow-blue-500/30",
     glow: "group-hover:shadow-blue-500/20",
@@ -70,8 +70,8 @@ const auSteps = [
   {
     step: "02",
     icon: <Brain className="w-6 h-6" />,
-    title: "Callacy Compiles the Plan",
-    desc: "The system pulls out the tasks, timings, logic, and people involved, and stitches them into a structured plan in seconds.",
+    title: "Callacy Builds the Logic",
+    desc: "The system reads what you wrote, pulls out every task and condition, lines up the contacts and timing, and stitches it into a working automation. You see exactly what was understood. Edit anything before it goes live.",
     gradient: "from-violet-500 to-purple-600",
     shadow: "shadow-violet-500/30",
     glow: "group-hover:shadow-violet-500/20",
@@ -81,8 +81,8 @@ const auSteps = [
   {
     step: "03",
     icon: <Clock className="w-6 h-6" />,
-    title: "Auto-Schedules & Runs",
-    desc: "One-time or recurring. Daily, weekly, or on a specific date, running in whatever timezone your business lives in.",
+    title: "Lock the Schedule",
+    desc: "One-off. Daily. Weekly. Triggered by something happening. Whatever the schedule looks like, it runs on the right days and times. AEST and AEDT are handled automatically. Public holidays are respected without you having to remember.",
     gradient: "from-amber-500 to-orange-500",
     shadow: "shadow-amber-500/30",
     glow: "group-hover:shadow-amber-500/20",
@@ -92,8 +92,8 @@ const auSteps = [
   {
     step: "04",
     icon: <Phone className="w-6 h-6" />,
-    title: "Real Calls, Real Actions",
-    desc: "The agent places real outbound calls, books appointments, sends follow-ups, and updates your CRM. Hands stay off the wheel.",
+    title: "Real Calls. Real Outcomes.",
+    desc: "Callacy makes the calls. Books the jobs. Sends the quotes. Updates the CRM. Closes the loop with customers. You watch the dashboard or just check in at the end of the week. Either way, the front desk runs itself.",
     gradient: "from-emerald-500 to-teal-500",
     shadow: "shadow-emerald-500/30",
     glow: "group-hover:shadow-emerald-500/20",
@@ -162,21 +162,21 @@ export default function NLWorkflowSection({ isUS }: Props) {
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-700/10 border border-red-700/25 text-red-700 dark:text-red-400 text-sm font-semibold mb-7">
               <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-              Natural Language Workflow Automation
+              {isUS ?"Natural Language Workflow Automation":"No code. No flowcharts. No fluff."}
             </div>
 
             <h2 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-foreground leading-[1.08] mb-6">
               Just{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-                Describe It{" "}
+                {isUS?"Describe":"Type"} It{" "}
               </span>
-              Callacy Does the Rest
+              Callacy {isUS ?"Does":"Builds"} the Rest
             </h2>
 
             <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
               {isUS
                 ? "Tell Callacy what you want your business to do. The way you would tell a new hire on their first morning over coffee. Callacy reads it, pulls out every step and condition, and turns it into a working automation in under 60 seconds. No flowcharts. No developers. No back and forth."
-                : "Type a workflow the way you'd explain it to a teammate over coffee. Callacy reads it, compiles it into a real multi-step automation, and runs it on autopilot. Real calls, real schedules, real follow-ups."}
+                : "Forget boxes and arrows. Forget hiring a developer. Open Callacy, type out what you need the front desk to do (the way you would brief a new staff member), and the system compiles a working automation inside a minute. No formal language required. No technical knowledge. Just the actual thing you want done."}
             </p>
 
             <div className="flex flex-wrap gap-6 mb-10">
@@ -221,9 +221,15 @@ export default function NLWorkflowSection({ isUS }: Props) {
 
               <div className="px-6 pt-5 pb-4">
                 <p className="text-xs text-slate-500 font-mono uppercase tracking-widest mb-3">Your instruction</p>
-                <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-light">
-                  "Every Monday at 9 AM, call all leads from last week who didn't book. Remind them of our offer, and if they're interested, book them in. If no one picks up, send a follow-up SMS two hours later"
-                </p>
+                {isUS ? (
+                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-light">
+                    "Every Monday at 9 AM, call all leads from last week who didn't book. Remind them of our offer, and if they're interested, book them in. If no one picks up, send a follow-up SMS two hours later"
+                  </p>
+                ) : (
+                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-light">
+                    "Every Monday morning, ring the customers we serviced last week. Ask how the work is holding up. If they mention anything broken, flag it to me directly and book a callback for the same week"
+                  </p>
+                )}
               </div>
 
               <div className="mx-6 mb-4 flex items-center gap-3">
@@ -260,10 +266,17 @@ export default function NLWorkflowSection({ isUS }: Props) {
         <div className="mb-24">
           <div className="text-center mb-16">
             <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-3">How it works</p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-              From idea to autopilot in{" "}
-              <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">4 steps</span>
-            </h3>
+            {isUS ? (
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+                From idea to autopilot in{" "}
+                <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">4 steps</span>
+              </h3>
+            ) : (
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+                Live in Four Steps.{" "}
+                <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent"> Off the Tools the Same Day</span>
+              </h3>
+            )}
           </div>
 
           <m.div

@@ -25,15 +25,17 @@ export default function CTASection({ isUS, email, setEmail }: Props) {
           viewport={{ once: true }}
         >
           <h3 className="text-3xl sm:text-4xl font-bold mb-4">
-            Ready to Stop{" "}
+            {isUS
+              ? "Ready to Stop Missing Calls?"
+              : "Every Missed Call Is a Customer"}{" "}
             <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-              Missing Calls?
+              {isUS ? "Get Your Free Month Today" : "Who Just Rangs Your Competitor"}
             </span>
           </h3>
           <p className="text-lg text-muted-foreground mb-8">
             {isUS
               ? "Every call your business misses today is a customer who made a quiet decision to try someone else. Callacy makes sure that does not happen tomorrow or any day after that. Set up your AI receptionist in the time it takes to make a coffee, hear the voice before you commit to anything, and go live the same day."
-              : "Thousands of businesses already have. Drop your email below, and we'll have your AI receptionist live in the time it takes to make a coffee."}
+              : "Callacy answers before that decision gets made. Setup takes the same time as a coffee break. Listen to the voice before you commit to anything. Be alive by lunch."}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">

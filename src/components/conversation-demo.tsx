@@ -104,6 +104,10 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
   const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const readyReceivedRef = useRef(false);
   const inputPipelineStartedRef = useRef(false);
+  // Audio chunks that arrive before the mic is granted are buffered here and
+  // flushed once the input pipeline starts — so the AI never speaks before the
+  // user has accepted mic permission.
+  const pendingAudioRef = useRef<string[]>([]);
 
   const updateState = useCallback((s: ConversationState) => {
     stateRef.current = s;
@@ -134,6 +138,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
     nextStartRef.current = 0;
     readyReceivedRef.current = false;
     inputPipelineStartedRef.current = false;
+    pendingAudioRef.current = [];
   }, [clearAudioQueue]);
 
   const scheduleStateRestore = useCallback(() => {
@@ -195,7 +200,14 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
     processor.connect(silentGain);
     silentGain.connect(ctx.destination);
     updateState('live');
-  }, [updateState]);
+
+    // Mic is live — flush any greeting audio that arrived while we waited.
+    if (pendingAudioRef.current.length) {
+      const queued = pendingAudioRef.current;
+      pendingAudioRef.current = [];
+      queued.forEach(playChunk);
+    }
+  }, [updateState, playChunk]);
 
   const connect = useCallback(async (turnstileToken?: string, preAcquiredStream?: MediaStream | null, preAcquiredError?: string | null) => {
     try {
@@ -258,12 +270,18 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
           if (msg.type === 'ready') {
             readyReceivedRef.current = true;
             const stream = streamRef.current;
+            // Only go live once the mic is granted; otherwise stay 'connecting'
+            // until attachStream fires startInputPipeline.
             if (stream) startInputPipeline(stream, ws);
-            else updateState('live');
             return;
           }
 
-          if (msg.type === 'audio') { playChunk(msg.data as string); return; }
+          if (msg.type === 'audio') {
+            // Hold greeting audio until the mic is live (permission accepted).
+            if (!inputPipelineStartedRef.current) pendingAudioRef.current.push(msg.data as string);
+            else playChunk(msg.data as string);
+            return;
+          }
           if (msg.type === 'transcript') {
             onTranscript?.({ id: `${Date.now()}-${Math.random()}`, role: msg.role as 'user' | 'assistant', content: msg.text as string, timestamp: new Date() });
             return;
@@ -325,6 +343,15 @@ const DEMO_AGENTS = [
   { id: 'dentist',        emoji: '🦷', img: null,         label: 'Dental',    business: 'Bright Smile Dental', description: 'Book appointments and ask about treatments. Warm and reassuring tone for nervous patients.' },
   { id: 'car_dealership', emoji: '🚗', img: null,         label: 'Car Sales', business: 'Apex Motors',         description: 'Book test drives, handle service bookings, trade-in enquiries, and finance questions.' },
 ] as const;
+
+// AU-version copy for the active-agent panel. Tiles render label/emoji/img only,
+// so we just override the business name + description shown in the panel below.
+const AU_AGENT_COPY: Record<string, { business: string; description: string }> = {
+  callacy:        { business: 'Callacy AI Platform',       description: 'Ask anything about the platform. Pricing, features, set-up, integrations, or how it would actually run inside your business.' },
+  plumbing:       { business: "Sully's Emergency Plumbing", description: 'Book a callout or report a burst pipe. Triages call 24/7 and dispatches the right tradie based on urgency.' },
+  dentist:        { business: 'Coastline Dental Co.',       description: 'Book check-ups, ask about treatments, or sort out billing. Calm, reassuring tone for the patients who get nervous on the phone.' },
+  car_dealership: { business: 'Hawthorn Auto Group',        description: 'Book test drives, check stock, handle trade-in enquiries, and answer finance questions. Knows the lot and prices on the spot.' },
+};
 
 type DemoScenario = typeof DEMO_AGENTS[number]['id'];
 
@@ -451,6 +478,7 @@ export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationD
   }, [preparing, isVerifying, state]);
 
   const activeAgent = DEMO_AGENTS.find(a => a.id === selectedScenario) ?? DEMO_AGENTS[0];
+  const activeCopy = isUS ? activeAgent : (AU_AGENT_COPY[activeAgent.id] ?? activeAgent);
 
   const handleSelectAgent = useCallback((id: DemoScenario) => {
     if (isConnected) { disconnect(); resetTurnstile(); }
@@ -473,7 +501,8 @@ const handleMicClick = useCallback(async () => {
   preWarmAudio();
   setPreparing(true);
 
-  // WebSocket + mic run in parallel inside connect — don't block on getUserMedia first.
+  // WebSocket + mic request run in parallel inside connect (fast). The hook holds
+  // the AI greeting / "live" state until the mic permission is actually granted.
   connect("", null, null);
   setPreparing(false);
 
@@ -578,18 +607,24 @@ return (
             animate={{ scale: [1, 1.16, 1], opacity: [1, 0.78, 1] }}
             transition={{ duration: 1.8, repeat: Infinity }}
           />
-          Don't Take Our Word For It. Talk to It.
+          {!isUS ?"Don't Take Our Word For It. Talk to It.":"Don't Take Our Word For It. Talk to It."
+
+          }
+          
         </div>
 
         <h3 className="text-3xl md:text-4xl font-bold text-white   leading-tight">
-          Try {isUS ? "Callacy":"It"} <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">Right Now</span>
+          {isUS ? "Try Callacy":"Try It "}
+
+           <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">{
+           isUS?"Right Now":"Right Now"}</span>
         </h3>
 
         <p className=" text-slate-400 text-sm mb-2 ">
           {isUS ? (
             "People want a real voice on the other end. So do their customers. Pick a scenario below, and Callacy will run a real call with you, start to finish. No sign-up, no card, no waiting room."
           ) : (
-            "Pick an industry, tap the mic, and have a real conversation. No sign-up, no waiting. Just hear how Callacy sounds before you commit to anything."
+            "Pick an industry, tap the mic, and have a real conversation. No sign-up, no card, no waiting. Just hear how Callacy sounds before you commit to anything."
           )}
         </p>
 
@@ -621,7 +656,7 @@ return (
                 </div>
                           <div className="flex-1 min-w-0">
                   <p className={`text-xs font-semibold leading-tight ${isCustomMode ? 'text-white' : 'text-slate-300'}`}>Try with your own website</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">Get a personalized agent built around your business in under three minutes.</p>
+                  <p className="text-[10px] text-slate-500 mt-0.5">{isUS ? "Get a personalized agent built around your business in under three minutes." : "Drop in your URL and Callacy builds a personalized agent around what you actually do. Live in under three minutes."}</p>
                 </div>
  {isCustomMode && (
                   <span className="text-[9px] font-bold text-violet-400 bg-violet-500/15 dark:bg-black  border border-violet-500/30 px-2 py-0.5 rounded-full flex-shrink-0">CUSTOM</span>
@@ -667,11 +702,11 @@ return (
                   ? <img src={activeAgent.activeimg} alt={activeAgent.label} className="w-12 h-12 rounded-md object-contain" />
                   : <span className="text-2xl leading-none">{activeAgent.emoji}</span>}
                     <div>
-                      <p className="text-white font-semibold text-sm">{activeAgent.business}</p>
+                      <p className="text-white font-semibold text-sm">{activeCopy.business}</p>
                       <p className="text-slate-400 text-xs text-start">AI Receptionist</p>
                     </div>
                   </div>
-                  <p className="text-slate-400 text-xs text-start leading-relaxed">{activeAgent.description}</p>
+                  <p className="text-slate-400 text-xs text-start leading-relaxed">{activeCopy.description}</p>
                 </div>
               )}
             </div>

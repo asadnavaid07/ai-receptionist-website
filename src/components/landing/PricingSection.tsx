@@ -110,7 +110,7 @@ export default function PricingSection({ isUS, countryConfig, pricing }: Props) 
           <m.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {isUS
               ? "Whether you are a small business owner tired of missing calls after hours or an enterprise team managing high call volumes across multiple locations, Callacy has a plan built around your actual needs. Every new account starts with one full month free, capped at 90 minutes. Flat monthly rates. Transparent overage pricing. No surprise charges at the end of the month."
-              : <span>Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).</span>}
+              : "Sole tradie or multi-location operator. Family clinic or national franchise. Callacy has a plan that fits your call volume and grows when you do. Every account starts with one full month free, capped at ninety minutes of calls. After that, flat monthly rates and honest overage pricing. No hidden charges. No bill shock at the end of the month."}
           </m.p>
           <m.div variants={fadeInUp} className="mt-4 inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary">
             <Check className="w-4 h-4 text-green-500" />

@@ -30,18 +30,102 @@ interface Props {
 }
 
 const globalIndustries = [
-  { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope, description: "Patient scheduling, intake triage, prescription refills", color: "from-rose-500 to-rose-600" },
-  { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2, description: "Lead qualification, showings, property inquiries", color: "from-amber-500 to-orange-500" },
-  { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark, description: "Loan inquiries, payment reminders, compliance", color: "from-blue-500 to-indigo-600" },
-  { name: "Legal", href: "/au/industries/legal", icon: Scale, description: "Client intake, consultation scheduling, case updates", color: "from-red-500 to-red-600" },
-  { name: "Education", href: "/au/industry/education", icon: GraduationCap, description: "Enrolment inquiries, course info, parent communications", color: "from-emerald-500 to-emerald-600" },
-  { name: "E-commerce & Retail", href: "/au/industries/e-commerce", icon: ShoppingCart, description: "Order status, returns, customer support at scale", color: "from-purple-500 to-purple-600" },
-  { name: "Hospitality & Travel", href: "/au/industries/hospital-travel", icon: Plane, description: "Bookings, reservations, itinerary planning", color: "from-cyan-500 to-cyan-600" },
-  { name: "Tradies", href: "/au/industries/tradies", icon: Wrench, description: "Job booking, quote requests, technician dispatch", color: "from-orange-500 to-amber-600" },
-  { name: "Automotive", href: "/au/industries/automotive", icon: Car, description: "Service booking, maintenance reminders, parts inquiries", color: "from-yellow-500 to-orange-500" },
-  { name: "Recruitment & HR", href: "/au/industries/recruitment-hr", icon: Users, description: "Candidate screening, interview scheduling, intake", color: "from-indigo-500 to-indigo-600" },
-  { name: "Government", href: "/au/industries/government", icon: Globe, description: "Service inquiries, appointment booking, routing", color: "from-green-500 to-emerald-600" },
-  { name: "Security", href: "/au/industries/security", icon: Shield, description: "Site queries, dispatch coordination, after-hours cover", color: "from-slate-500 to-slate-600" },
+  {
+    name: "Healthcare",
+    href: "/au/industries/healthcare",
+    icon: Stethoscope,
+    description:
+      "Patient bookings, repeat scripts, after-hours triage, and intake that respects Medicare and the Australian Privacy Principles. Your reception team gets back to looking after the people standing in front of them.",
+    color: "from-rose-500 to-rose-600",
+  },
+  {
+    name: "Real Estate",
+    href: "/au/industries/real-estate",
+    icon: Building2,
+    description:
+      "Buyer inquiries qualified before they reach an agent. Open inspections booked at any hour. Property management calls are routed to the right person based on whether it's maintenance, leasing, or a bond question.",
+    color: "from-amber-500 to-orange-500",
+  },
+  {
+    name: "Financial Services",
+    href: "/au/industries/financial-services",
+    icon: Landmark,
+    description:
+      "Client onboarding, appointment booking with advisers, and intake that captures what compliance needs without making the caller feel like they're being interviewed. Sensitive details handled with care.",
+    color: "from-blue-500 to-indigo-600",
+  },
+  {
+    name: "Legal",
+    href: "/au/industries/legal",
+    icon: Scale,
+    description:
+      "First-contact intake, conflict screening, and consultation booking. Callers get the case basics out of the way so when a partner picks up, the conversation goes straight to the point.",
+    color: "from-red-500 to-red-600",
+  },
+  {
+    name: "Education",
+    href: "/au/industry/education",
+    icon: GraduationCap,
+    description:
+      "Enrolment queries, term dates, fee questions, and parent communications. Calls are routed to the right department on the first ring instead of being passed around three times.",
+    color: "from-emerald-500 to-emerald-600",
+  },
+  {
+    name: "E-commerce & Retail",
+    href: "/au/industries/e-commerce",
+    icon: ShoppingCart,
+    description:
+      "Order inquiries, returns and refunds, stock questions, and after-hours support that doesn't make customers wait until Monday. The phone never goes to voicemail again.",
+    color: "from-purple-500 to-purple-600",
+  },
+  {
+    name: "Hospitality & Travel",
+    href: "/au/industries/hospital-travel",
+    icon: Plane,
+    description:
+      "Reservations, booking changes, group inquiries, and itinerary questions. Even on the busiest Friday night, the phone gets answered before the third ring.",
+    color: "from-cyan-500 to-cyan-600",
+  },
+  {
+    name: "Tradies",
+    href: "/au/industries/tradies",
+    icon: Wrench,
+    description:
+      "Plumbers, sparkies, builders, painters. Emergency callouts triaged, job booking handled on the spot, and quotes priced before the customer hangs up. The right tradie dispatched based on location and skill set.",
+    color: "from-orange-500 to-amber-600",
+  },
+  {
+    name: "Automotive",
+    href: "/au/industries/automotive",
+    icon: Car,
+    description:
+      "Service bookings, parts inquiries, rego inspections, and quote requests. Workshop staff stop dropping tools to answer the phone every twenty minutes.",
+    color: "from-yellow-500 to-orange-500",
+  },
+  {
+    name: "Recruitment & HR",
+    href: "/au/industries/recruitment-hr",
+    icon: Users,
+    description:
+      "Candidate screening calls, interview scheduling, and reference checks. Initial conversations are handled at scale, so your team only speaks to the ones who genuinely make the shortlist.",
+    color: "from-indigo-500 to-indigo-600",
+  },
+  {
+    name: "Government",
+    href: "/au/industries/government",
+    icon: Globe,
+    description:
+      "Citizen queries routed to the right department, appointment booking for services, and information requests answered without callers being stuck on hold for forty minutes.",
+    color: "from-green-500 to-emerald-600",
+  },
+  {
+    name: "Security",
+    href: "/au/industries/security",
+    icon: Shield,
+    description:
+      "Alarm callouts, monitoring queries, patrol requests, and service scheduling. Emergencies escalated instantly, routine questions handled without waking anyone up.",
+    color: "from-slate-500 to-slate-600",
+  },
 ];
 
 const usIndustries = [
@@ -66,38 +150,39 @@ export default function IndustriesSection({ isUS }: Props) {
   const primaryIndustries = [
     {
       icon: Stethoscope,
-      title: "Healthcare",
-      subtitle: "Patient Experience",
+      title:isUS? "Healthcare":"Clinical Practices",
+      subtitle:isUS? "Patient Experience":"Clinical Practices",
       href: isUS ? "/industries/healthcare" : "/au/industries/healthcare",
       description: isUS
         ? "Patient scheduling, intake triage, prescription refill routing, after-hours coverage, and full HIPAA-compliant logging. Your front desk focuses on patients standing right in front of them while Callacy handles the rest."
-        : "Handles patient conversations end-to-end, from booking to follow-up, with HIPAA-compliant logging baked in.",
+        : "Patient bookings, repeat scripts, after-hours triage, Medicare-aware intake. Every call logged in line with the Australian Privacy Principles. Your reception team stops fielding endless phone queues and gets back to looking after the people standing in front of them.",
       color: "rose",
-      features: ["Intelligent scheduling", "Patient intake triage", "Prescription refills", "HIPAA-compliant logging"],
-    },
+      features: isUS?["Intelligent scheduling", "Patient intake triage", "Prescription refills", "HIPAA-compliant logging"]
+    :['Bulk billing routing','Repeat scripts ','Telehealth triage','APP compliant']},
     {
       icon: Building2,
       title: "Real Estate",
-      subtitle: "Property Management",
+      subtitle: isUS ? "Property Management" : "Property Management & Sales",
       href: isUS ? "/industries/real-estate" : "/au/industries/real-estate",
       description: isUS
         ? "Qualifies every buyer and seller lead from the first ring, books showings automatically, dispatches maintenance, and syncs across all your properties. No lead sits unanswered while your agents are on the road."
-        : "Qualifies leads, schedules showings, fields tenant requests — keeping your pipeline moving while you're in meetings.",
+        : "Buyer inquiries qualified before they get to an agent. Inspections booked at any hour. Maintenance calls routed to the on-call tradie. Bond questions answered automatically. Leads that used to walk to the next agent on the list stop walking.",
       color: "amber",
-      features: ["Lead pre-qualification", "Automated showings", "Maintenance requests", "Multi-property sync"],
+      features: isUS?["Lead pre-qualification", "Automated showings", "Maintenance requests", "Multi-property sync"]
+      :['Lead qualification ','Open inspections','Maintenance dispatch','Lease enquiries'],
     },
     {
       icon: isUS ? Scale : Landmark,
-      title: isUS ? "Legal" : "Financial",
-      subtitle: isUS ? "Law Firms & Intake" : "Lending & Services",
-      href: isUS ? "/industries/law-firm" : "/au/industries/financial-services",
+      title: isUS ? "Legal" : "Trades & Services:",
+      subtitle: isUS ? "Law Firms & Intake" : "Job Booking & Dispatch",
+      href: isUS ? "/industries/law-firm" : "/au/industries/tradies",
       description: isUS
         ? "Captures every potential client call, runs structured intake, books consultations, runs conflict checks, and routes urgent matters to the right attorney with a complete record of every conversation."
-        : "Compliant conversations around inquiries, payments, and collections — with intelligent exception handling and full audit trails.",
+        : "lumbers. Sparkies. Builders. Cleaners. The trades that live or die by the phone get a system that books jobs the way you actually run them. Job sheets created on the spot. The right person dispatched based on location and workload. Quotes sent before the call wraps up.",
       color: "blue",
       features: isUS
         ? ["Client intake", "Consultation booking", "Conflict checks", "Full call logging"]
-        : ["Loan pre-screening", "Payment reminders", "Fraud alert checks", "Complete audit trails"],
+        : ["Emergency dispatch", "Quote on call ", "Job sheet auto-creation", "Skill-based routing"],
     },
   ];
 
@@ -126,7 +211,7 @@ export default function IndustriesSection({ isUS }: Props) {
           <m.p variants={fadeInUp} className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
             {isUS
               ? "A patient calling about a prescription is not the same conversation as a homeowner calling about a leaking pipe at midnight. Callacy knows the difference. The voice, the tools, the workflows, and the integrations- all of it configured around how your specific industry actually runs its front office."
-              : "Different industries, different conversations, same intelligent voice underneath. See how Callacy adapts to your work environment."}
+              : "A patient ringing about a script needs a different response than a homeowner ringing about a burst pipe at midnight. Callacy understands the difference. Voice, urgency, routing, and follow-up all shape themselves around how your industry does business day to day."}
           </m.p>
         </m.div>
 
@@ -198,6 +283,7 @@ export default function IndustriesSection({ isUS }: Props) {
 
         {/* Secondary Industries Grid */}
         {isUS && <p className="p-5 text-center">Pick the agent that fits your business and customize it in minutes. Each one comes pre-trained on how your industry actually talks to customers. Or build your own from scratch with Custom Agents.</p>}
+         {!isUS && <p className="p-5 text-center">Whether you take calls all day or only when the system pings, Callacy is built around how your industry actually works. Each agent comes pre-trained for your sector. Tweak the wording, lock in your offers, pick a voice. You're answering live the same morning.</p>}
         <m.div
           initial="initial"
           whileInView="animate"
@@ -220,7 +306,7 @@ export default function IndustriesSection({ isUS }: Props) {
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1">{item.name} Agent</h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{item.description}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 ">{item.description}</p>
                     </div>
                   </div>
                 </a>

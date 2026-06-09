@@ -568,26 +568,22 @@ const handleMicClick = useCallback(async () => {
         ) : (
           <>
             <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black dark:text-white leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
-              World’s First{" "}
-              <span className="]">
-                Intelligent
-              </span>
+              Your AI Front Desk{" "}
+            
             </h1>
             <h2 className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl xl:text-6xl md:font-bold md:leading-[52px] tracking-tight ">
-              Phone AI That Thinks
-              
-              Speaks & Acts
+              for Aussie Businesses
             </h2>
           </>
         )}
 
         {/* Paragraph */}
-        <p className="xl:mt-3 text-[17px] sm:text-[15px] md:text-[18px] xl:text-[20px] 2xl:text-[20px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
+        <p className="xl:mt-3 text-[17px] sm:text-[15px] md:text-[18px] x 2xl:text-[20px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
           {description ? description : (
             <>
-              Handles inbound & outbound calls, books appointments,
-              qualifies leads, escalates issues and automates business workflows
-              <span className="font-bold text-[#D21323]"> 24/7</span>
+             Callacy doesn't just answer the phone. It runs the front office. Bookings on the calendar. Quotes in the inbox. Invoices going out as soon as jobs wrap. Calls transferred to the right team member when something needs a real person. Customers followed up automatically. All under one platform,
+
+              <span className="font-bold text-[#D21323]"> built for the way Australian businesses actually run.</span>
             </>
           )}
          
@@ -820,7 +816,7 @@ const handleMicClick = useCallback(async () => {
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-[95%]  lg:top-[73%] ${countryConfig?.country === "au" ? "xl:top-[70%]" : "xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-[95%]  lg:top-[73%] ${countryConfig?.country === "au" ? "xl:top-[77%]" : "xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

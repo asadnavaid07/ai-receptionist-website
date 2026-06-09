@@ -37,13 +37,17 @@ export default function FAQSection({ isUS, activeFaqCategory, setActiveFaqCatego
             <span>Got Questions?</span>
           </m.div>
           <m.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
-            Everything You Were Going{" "}
+            {isUS
+              ? "Frequently Asked Questions"
+              : "What Operators Always"}{" "}
             <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-              to Ask Anyway
+              {isUS ? "Frequently Asked Questions" : "Want to Know First"}
             </span>
           </m.h3>
           <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Quick answers on calling, automation, business features, and getting started.
+            {isUS
+              ? "Quick answers on calling, automation, business features, and getting started."
+              : "Plain answers on calls, automations, business features, and what setup actually looks like"}
           </m.p>
         </m.div>
 
