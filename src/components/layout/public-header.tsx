@@ -256,59 +256,136 @@ const navLinks: NavLink[] = [
                       <ChevronDown className={`w-4 h-4 ${isOpen ? "rotate-180" : ""}`} />
                     </button>
 
-                   <div
-  className={`absolute top-full left-full -translate-x-1/2 bg-background border rounded-xl shadow-xl transition ${
-    isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+                 <div
+  className={`absolute top-full z-50 mt-1 overflow-hidden rounded-3xl border border-white/10 bg-white/95 shadow-2xl backdrop-blur-xl dark:bg-black/95 transition-all duration-200 ${
+    link.name === "Solutions"
+      ? "left-1/2 -translate-x-[35%]"
+      : "left-1/2 -translate-x-1/2"
+  } ${
+    isOpen
+      ? "opacity-100 translate-y-0"
+      : "opacity-0 translate-y-2 pointer-events-none"
   }`}
 >
   {link.name === "Solutions" ? (
-    <div className="grid grid-cols-2 w-[500px] p-4 gap-8">
+    <div className="w-[500px] p-4">
+      <div className="grid grid-cols-2 gap-3">
+        {[
+          {
+            title: "Never Miss a Call",
+            icon: Phone,
+            items: solutionsList.filter((item) =>
+              [
+                "AI Receptionist",
+                "AI Phone Answering",
+                "AI Customer Support",
+                "Live Call Transfers",
+                "Call Transcripts",
+              ].includes(item.name)
+            ),
+          },
+          {
+            title: "Win More Customers",
+            icon: UserCheck,
+            items: solutionsList.filter((item) =>
+              [
+                "AI Lead Qualification",
+                "AI Outbound Calling",
+                "AI Email Responder",
+              ].includes(item.name)
+            ),
+          },
+          {
+            title: "Book More Jobs",
+            icon: Calendar,
+            items: solutionsList.filter((item) =>
+              [
+                "AI Appointment Booking",
+                "Smart Scheduling",
+                "Jobs Manager",
+                "Quoting",
+                "Invoicing","Multilingual Support",
+                "AI Call Center",
+                
+              ].includes(item.name)
+            ),
+          },
+          {
+            title: "Run Your Business",
+            icon: Workflow,
+            items: solutionsList.filter((item) =>
+              [
+                "Customer CRM",
+                "AI Workflow Automation",
+                "Analytics Dashboard",
+                "API Integrations",
+                "Train Your Agent",
+                "AI Custom Agents",
+                "AI Communication Platform",
+              ].includes(item.name)
+            ),
+          },
+        ].map((group) => {
+          const GroupIcon = group.icon;
 
-    {/* Left Column */}
-    <div className="space-y-1">
-      {solutionsList.slice(0, 11).map((item) => {
-        const Icon = item.icon;
-  
-        return (
-          <Link key={item.name} href={item.href}>
-            <span className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-accent cursor-pointer">
-            {Icon && <Icon className="w-4 h-4 shrink-0 text-primary" />}
-              <span>{item.name}</span>
-            </span>
-          </Link>
-        );
-      })}
+          return (
+            <div
+              key={group.title}
+              className="rounded-2xl   p-2 transition-all duration-300 hover:border-primary/30 hover:bg-primary/5  dark:"
+            >
+              <div className="mb-1 flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20  text-primary">
+                  <GroupIcon className="h-5 w-5" />
+                </div>
+
+                <div>
+                  <h4 className="text-[15px] font-semibold text-foreground">
+                    {group.title}
+                  </h4>
+                  <div className="mt-2 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <Link key={item.name} href={item.href}>
+                      <span className="group/item flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-sm text-foreground/85 transition hover:bg-primary/8 hover:text-primary dark:hover:bg-white/5">
+                        <span className="flex items-center gap-3">
+                          {Icon && (
+                            <Icon className="h-4 w-4 shrink-0 text-primary" />
+                          )}
+                          {item.name}
+                        </span>
+
+                        <ChevronRight className="h-3.5 w-3.5 opacity-0 transition group-hover/item:translate-x-0.5 group-hover/item:opacity-100" />
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
-  
-    {/* Right Column */}
-    <div className="space-y-1">
-      {solutionsList.slice(11).map((item) => {
-        const Icon = item.icon;
-  
-        return (
-          <Link key={item.name} href={item.href}>
-            <span className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-accent cursor-pointer">
-            {Icon && <Icon className="w-4 h-4 shrink-0 text-primary" />}
-              <span>{item.name}</span>
-            </span>
-          </Link>
-        );
-      })}
-    </div>
-  
-  </div>
   ) : (
     <div className="py-2 w-[220px]">
       <div className="grid grid-cols-1 gap-x-1 px-2">
         {link.items?.map((item) => (
           <Link key={item.name} href={item.href}>
-            <span className="flex items-center gap-2 px-2 py-2 cursor-pointer hover:bg-accent rounded-lg">
-              {item.icon && <item.icon className="w-4 h-4 shrink-0 text-primary" />}
+            <span className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-accent rounded-lg">
+              {item.icon && (
+                <item.icon className="w-4 h-4 shrink-0 text-primary" />
+              )}
               <span className="text-md">{item.name}</span>
             </span>
           </Link>
         ))}
       </div>
+
       {link.name === "Industries" && (
         <Link href={isAU ? "/au/industries" : "/industries"}>
           <span className="flex items-center gap-2 px-4 py-2.5 mx-2 text-sm text-primary font-medium hover:bg-primary/5 rounded-lg cursor-pointer border-t border-border mt-2">
