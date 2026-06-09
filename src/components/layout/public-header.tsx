@@ -272,7 +272,7 @@ const navLinks: NavLink[] = [
         return (
           <Link key={item.name} href={item.href}>
             <span className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-accent cursor-pointer">
-              <Icon className="w-4 h-4 shrink-0 text-primary" />
+            {Icon && <Icon className="w-4 h-4 shrink-0 text-primary" />}
               <span>{item.name}</span>
             </span>
           </Link>
@@ -288,7 +288,7 @@ const navLinks: NavLink[] = [
         return (
           <Link key={item.name} href={item.href}>
             <span className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-accent cursor-pointer">
-              <Icon className="w-4 h-4 shrink-0 text-primary" />
+            {Icon && <Icon className="w-4 h-4 shrink-0 text-primary" />}
               <span>{item.name}</span>
             </span>
           </Link>
