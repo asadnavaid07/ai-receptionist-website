@@ -299,14 +299,14 @@ export default function IndustriesSection({ isUS }: Props) {
               className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]"
             >
               <Link href={item.href}>
-                <a className="group relative block p-5 rounded-2xl bg-white/60 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-primary/30 transition-all duration-300 shadow-sm cursor-pointer">
-                  <div className="flex items-start gap-4">
+                <a className="group flex items-center justify-center relative flex-col p-5 rounded-2xl bg-white/60 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-primary/30 transition-all duration-300 shadow-sm cursor-pointer">
+                  <div className="flex items-center flex-col justify-center gap-4">
                     <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shrink-0 shadow-lg shadow-black/10`}>
                       <item.icon className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1">{item.name} Agent</h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 ">{item.description}</p>
+                      <h4 className="text-sm text-center font-bold text-slate-900 dark:text-white mb-1">{item.name} Agent</h4>
+                      <p className="text-xs text-center text-slate-500 dark:text-slate-400 ">{item.description}</p>
                     </div>
                   </div>
                 </a>
