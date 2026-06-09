@@ -262,17 +262,40 @@ const navLinks: NavLink[] = [
   }`}
 >
   {link.name === "Solutions" ? (
-    <div className="grid grid-cols-3 w-[720px] mt-1 mr-10 max-w-[90vw] p-4 gap-4">
-    {solutionsList.map((item) => (
-     <Link key={item.name} href={item.href}>
-     <span className="flex items-center gap-3 px-1 py-2 text-md rounded-lg hover:bg-accent">
-       {item.icon && (
-         <item.icon className="w-4 h-4 shrink-0 text-primary" />
-       )}
-       {item.name}
-     </span>
-   </Link>
-    ))}
+    <div className="grid grid-cols-2 w-[500px] p-4 gap-8">
+
+    {/* Left Column */}
+    <div className="space-y-1">
+      {solutionsList.slice(0, 11).map((item) => {
+        const Icon = item.icon;
+  
+        return (
+          <Link key={item.name} href={item.href}>
+            <span className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-accent cursor-pointer">
+              <Icon className="w-4 h-4 shrink-0 text-primary" />
+              <span>{item.name}</span>
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  
+    {/* Right Column */}
+    <div className="space-y-1">
+      {solutionsList.slice(11).map((item) => {
+        const Icon = item.icon;
+  
+        return (
+          <Link key={item.name} href={item.href}>
+            <span className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-accent cursor-pointer">
+              <Icon className="w-4 h-4 shrink-0 text-primary" />
+              <span>{item.name}</span>
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  
   </div>
   ) : (
     <div className="py-2 w-[220px]">
