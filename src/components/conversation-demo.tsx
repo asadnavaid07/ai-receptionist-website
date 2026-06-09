@@ -821,8 +821,8 @@ return (
   </div>
 
   {/* Features Bottom */}
-  <div className="relative z-[1] w-full px-4 pb-8">
-    <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-5 sm:gap-8">
+  <div className="relative z-[1] w-[50%] md:w-full mt-8 md:mt-0 mx-auto px-4 pb-8">
+    <div className="mx-auto flex max-w-5xl flex-wrap items-center md:justify-center gap-5 sm:gap-8">
       {features.map((feature, index) => {
         const Icon = feature.icon;
 
@@ -832,7 +832,7 @@ return (
               <Icon className="h-3 w-3 text-white" />
             </div>
 
-            <span className="text-[11px] ">
+            <span className="text-[11px] text-start ">
               {feature.text}
             </span>
           </div>

@@ -21,7 +21,7 @@ export default function DemoSection({ countryConfig, demoRef, customAgent, vibeB
     <section
       id="hero"
       aria-label="Callacy AI – AI Phone Agent Platform for Business"
-      className="relative flex items-center justify-center pt-16 overflow-hidden"
+      className="relative flex items-center justify-center md:pt-16 overflow-hidden"
     >
       <div className="absolute inset-0 bg-background " />
       <div className="relative z-10 w-full  mx-auto px-4 sm:px-6 lg:px-0 text-center">
