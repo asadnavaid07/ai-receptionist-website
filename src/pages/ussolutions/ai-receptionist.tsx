@@ -7,6 +7,8 @@ import {
   ChevronDown, Phone, Stethoscope, Wrench, ShoppingBag,
   Building2,
   House,
+  Mic,
+  Scale,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
@@ -39,7 +41,7 @@ function FeatureCard({ title, description, icon: Icon, gradient, delay }: { titl
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay }}
-      className="p-8 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all group"
+      className="p-8 rounded-3xl border border-border/60 flex justify-center items-center flex-col bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all group"
     >
       <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform`}>
         <Icon size={22} className="text-white" />
@@ -107,41 +109,43 @@ export default function AIPhoneAnsweringPage() {
   ];
 
   const steps = [
-    { num: "01", title: "Inbound Call Received", desc: "Your AI answering service picks up on the first ring, every time. No hold music. No missed opportunities.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
-    { num: "02", title: "Intelligent Conversation", desc: "The virtual receptionist understands caller intent, answers frequently asked questions, and qualifies the lead using your exact business rules.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
-    { num: "03", title: "Smart Routing and Booking", desc: "The AI either schedules the appointment directly into your calendar or routes the call to the right team member based on context and urgency.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
-    { num: "04", title: "Real-Time CRM Sync", desc: "Every call outcome, caller detail, and action taken is pushed instantly to your CRM and team dashboard. Nothing falls through the cracks.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
+    { num: "01", title: "Describe in Plain English", desc: "Write your workflow like you are explaining it to someone on your team. No code, no diagrams, no technical knowledge needed. Just say what you want to happen and when.", color: "text-rose-600", border: "border-rose-200 dark:border-rose-900", bg: "bg-rose-50 dark:bg-rose-950/30" },
+    { num: "02", title: "Callacy Compiles the Plan", desc: "The system reads your instruction, extracts every task, timing, condition, and contact involved, and stitches it all into a structured automation in seconds.", color: "text-violet-600", border: "border-violet-200 dark:border-violet-900", bg: "bg-violet-50 dark:bg-violet-950/30" },
+    { num: "03", title: "Auto-Schedules and Runs", desc: "One-time or recurring. Daily, weekly, or on a specific date. It runs on whatever schedule your business needs, adjusted automatically for your timezone.", color: "text-blue-600", border: "border-blue-200 dark:border-blue-900", bg: "bg-blue-50 dark:bg-blue-950/30" },
+    { num: "04", title: "Real Calls, Real Actions", desc: "Your agent places actual outbound calls, locks in appointments, sends follow-ups, and keeps your records current. Hands stay off the wheel the entire time.", color: "text-emerald-600", border: "border-emerald-200 dark:border-emerald-900", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
   ];
 
   const features = [
-    { title: "Human-Like Voice Quality", description: "Ultra-low latency voice technology that sounds natural, warm, and professional on every call.", icon: Mic2, gradient: "from-rose-500 to-pink-600" },
-    { title: "Appointment Booking Automation", description: "Direct integration with Calendly, HubSpot, and custom scheduling tools so every qualified caller gets booked without human involvement.", icon: Calendar, gradient: "from-violet-500 to-purple-600" },
-    { title: "24/7 Availability", description: "Round-the-clock AI phone answering means no overtime costs, no shift gaps, and no calls sent to voicemail after hours.", icon: Clock, gradient: "from-blue-500 to-indigo-600" },
-    { title: "Live Call Handoff", description: "When a call requires human judgment, Callacy transfers it seamlessly to your team with full context already shared.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
+    { title: "Hints at canceling", description: "A ticket opens, and the right person on your team gets a heads-up before the call even ends.", icon: Mic2, gradient: "from-rose-500 to-pink-600" },
+    { title: "Sounds like a high-value lead", description: "Your sales team gets an instant alert so they can step in at exactly the right moment.", icon: Calendar, gradient: "from-violet-500 to-purple-600" },
+    { title: "Gets frustrated or urgent", description: "The call escalates live. A human takes over with full context, no awkward handoff.", icon: Clock, gradient: "from-blue-500 to-indigo-600" },
+    { title: "Wants to book something", description: "The appointment is added straight to your calendar. Confirmed, locked in, done.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
+    { title: "Calls when no one is around", description: "Callacy steps in seamlessly. A human can always jump in. It is just never required.", icon: Phone, gradient: "from-emerald-500 to-teal-600" },
+    { title: "Reports a problem", description: "The details are logged, and a follow-up is automatically sent through the appropriate channel.", icon: Mic, gradient: "from-emerald-500 to-teal-600" },
   ];
 
 const useCases = [
   {
     icon: Building2,
-    title: "Real Estate Agencies",
+    title: "Real Estate ",
     description:
-      "A serious buyer does not leave a voicemail and wait. They call the next agent on their list. Callacy's AI phone answering picks up every call instantly, asks the right qualifying questions, and books the showing before your competitor even calls back.",
+      "Qualifies every buyer and seller lead from the first ring, books showings automatically, dispatches maintenance, and syncs across all your properties. No lead sits unanswered while your agents are on the road.",
     gradient: "from-rose-500 to-pink-600",
     slug:"/industries/real-estate"
   },
   {
-    icon: FaTooth,
-    title: "Dental Practices",
+    icon: Stethoscope,
+    title: "Healthcare",
     description:
-      "Most patients call during their lunch break, the same time your front desk is overwhelmed. Callacy handles new patient intake, appointment requests, and basic insurance questions simultaneously, so no one gets put on hold and no call goes to voicemail.",
+      "Patient scheduling, intake triage, prescription refill routing, after-hours coverage, and full HIPAA-compliant logging. Your front desk focuses on patients standing right in front of them while Callacy handles the rest.",
     gradient: "from-blue-500 to-indigo-600",
     slug:"/industry/dental"
   },
   {
-    icon: House ,
-    title: "Roofing Companies",
+    icon: Scale  ,
+    title: "Legal",
     description:
-      "When a homeowner's roof is leaking, they are not filling out a contact form. They are calling, and they want an answer right away. Callacy captures that urgency, qualifies the job on the spot, and notifies the right person before the lead goes cold.",
+      "Captures every potential client call, runs structured intake, books consultations, runs conflict checks, and routes urgent matters to the right attorney with a complete record of every conversation.",
     gradient: "from-emerald-500 to-teal-600",
     slug:"/industry/roofing"
   },
@@ -157,26 +161,32 @@ const useCases = [
   ];
 
   const faqs = [
-    {
-      question: "What exactly is AI phone answering?",
-      answer: "AI phone answering is a voice AI system that uses natural language processing to answer inbound calls, interact with callers naturally, handle common requests, and take action, all without a human receptionist. Callacy's system operates 24 hours a day, picks up on the first ring, and processes calls simultaneously at any volume.",
-    },
-    {
-      question: "Does the AI sound natural enough to represent my brand?",
-      answer: "Yes. Callacy uses ultra-low latency voice models trained to sound warm and professional. Most callers cannot distinguish it from a human receptionist. You can also configure the tone, terminology, and responses to match your brand voice exactly.",
-    },
-    {
-      question: "Can the AI transfer calls to my team when needed?",
-      answer: "Absolutely. Callacy includes live call handoff functionality. When a situation requires human judgment, the system transfers the call to the right person on your team, along with a full summary of the conversation so far.",
-    },
-    {
-      question: "Which CRM platforms does Callacy integrate with?",
-      answer: "Callacy integrates directly with HubSpot, Salesforce, GoHighLevel, Zapier, Calendly, and Segment. Custom integrations are also available for enterprise accounts.",
-    },
-    {
-      question: "How quickly can I get started?",
-      answer: "Most businesses are live within one business day. There is no setup fee, and the onboarding process is fully guided. You configure your business rules, connect your CRM, and Callacy handles the rest.",
-    },
+   
+          {
+            question: "How does Callacy handle incoming calls?",
+            answer: "The moment your line rings, Callacy picks up. It greets the caller in a natural voice, listens carefully, works out what they actually need, and takes the right action, booking, answering, routing, or escalating. There is no hold music, no press-one-for-this, no maze. Just a conversation that goes somewhere useful.",
+          },
+          {
+            question: "How natural does the voice actually sound?",
+            answer: "Natural enough that most callers never think to ask. Callacy voices are built on real human speech patterns. The tone adjusts based on context. It responds the way a sharp, experienced receptionist would, not the way a recorded script reads. The fastest way to know is to use the live demo at the top of this page. You will hear it in under 30 seconds.",
+          },
+          {
+            question: "What happens if the AI cannot handle something?",
+            answer: "It recognizes the limit and escalates cleanly. The call transfers to a live person on your team, with full context already shared, so nobody starts cold. The caller never experiences a jarring handoff or a moment of silence.",
+          },
+          {
+            question: "Can a human jump into a live call?",
+            answer: " Yes, at any point. Your team can monitor active calls and step in whenever they want. The caller does not notice a thing. Callacy holds its position until someone takes over.",
+          },
+          {
+            question: "Can I keep my existing phone number?",
+            answer: "Yes. Port your current business number across in a few minutes, or use the free number that comes with every plan. Either way, you are live and answering fast.",
+          },
+          {
+            question: "Is this only for large businesses? ",
+            answer: "Not at all. Callacy works just as well for a solo operator running a handful of calls a day as it does for an enterprise team fielding thousands. The setup is the same. The price scales with your actual usage",
+          },
+       
   ];
 
   const integrations = ["HubSpot", "Salesforce", "Zapier", "GoHighLevel", "Calendly", "Segment"];
@@ -187,7 +197,7 @@ const useCases = [
     { stat: "42%",      label: "More Leads Captured",           color: "text-blue-500",    bg: "bg-blue-500/10" },
     { stat: "78%",      label: "Cost Reduction vs. Staffing",   color: "text-emerald-500", bg: "bg-emerald-500/10" },
   ];
-  useSEO({ title: "AI Phone Answering for Businesses | Callacy", description: "Callacy", canonical: "https://callacy.com/solutions/ai-phone-answering" });
+  useSEO({ title: "AI Receptionist for Businesses | Callacy", description: "Callacy", canonical: "https://callacy.com/solutions/ai-receptionist" });
 
   return (
     <>
@@ -223,9 +233,9 @@ const useCases = [
                   AI Voice Solution
                 </div>
                 <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
-                The AI Receptionist That Answers{""} 
+                The AI Receptionist That Answers {""} 
                   <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">
-                  Every Call Like a Human
+                   Every Call Like a Human
                   </span>
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
@@ -311,7 +321,7 @@ const useCases = [
                   Callacy combines conversational AI with deep integrations to give you a complete automated call handling solution that scales with your business.
                 </p>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {features.map((f, i) => (
                   <FeatureCard key={i} title={f.title} description={f.description} icon={f.icon} gradient={f.gradient} delay={i * 0.1} />
                 ))}
@@ -486,18 +496,16 @@ const useCases = [
               <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "40px 40px" }} />
               <div className="relative z-10 mx-auto max-w-3xl">
                 <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl mb-6">
-                  Start Automating Your Inbound Calls Today
+                Ready to Stop Missing Calls?
                 </h2>
                 <p className="mb-10 text-lg text-white/80 leading-relaxed">
-                  Over 1,500 businesses already use Callacy's AI phone answering to capture every lead, answer every call, and fill their calendars without adding headcount. You are one step away from doing the same.
+                Every call your business misses today is a customer who made a quiet decision to try someone else. Callacy makes sure that does not happen tomorrow or any day after that. Set up your AI receptionist in the time it takes to make a coffee, hear the voice before you commit to anything, and go live the same day.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
                   <a href="https://app.callacy.com/signup" className="rounded-full bg-white px-10 py-5 text-sm font-bold text-red-700 shadow-2xl transition-all hover:scale-105 active:scale-95">
                     Start Free Trial
                   </a>
-                  <a href="https://app.callacy.com/demo" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 bg-white/10 px-10 py-5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20">
-                    Book a Private Demo
-                  </a>
+                 
                 </div>
               </div>
               <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />

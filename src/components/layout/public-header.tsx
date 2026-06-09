@@ -133,6 +133,7 @@ const solutions: NavItem[] = [
   { name: "AI Communication Platform", href: "/au/solutions/ai-communication-platform", icon: MessageSquare },
 ];
 const usSolutions: NavItem[] = [
+  { name: "AI Receptionist", href: "/solutions/ai-receptionist", icon: Workflow },
   { name: "AI Phone Answering", href: "/solutions/ai-phone-answering", icon: Phone },
   { name: "AI Outbound Calling", href: "/solutions/ai-outbound-calling", icon: PhoneCall },
   { name: "AI Appointment Booking", href: "/solutions/ai-appointment-booking", icon: Calendar },
@@ -171,8 +172,7 @@ export default function PublicHeader({
     if (stored) return stored === "dark";
     return document.documentElement.classList.contains("dark");
   });
-const leftColumn = solutions.slice(0, 12);
-const rightColumn = solutions.slice(12);
+
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add("dark");

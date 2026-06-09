@@ -153,7 +153,8 @@ const AIcallcenter=lazy(()=>import("@/pages/solutions/ai-call-center"));
 const AUCustom=lazy(()=>import("@/pages/solutions/ai-custom-agents"));
 const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platform"));
 const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"));
-const Callacyvsvozi=lazy(()=>import("@/pages/blog/callacy-vs-vozi"))
+const Callacyvsvozi=lazy(()=>import("@/pages/blog/callacy-vs-vozi"));
+const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -382,6 +383,7 @@ export default function App() {
           <Route path="/solutions/ai-call-center">{() => <UsCallcenter />}</Route>
           <Route path="/solutions/ai-communication-platform">{() => <AiCommunication />}</Route>
           <Route path="/solutions/ai-custom-agents">{() => <UsCallagent />}</Route>
+          <Route path="/solutions/ai-receptionist">{() => <AIreceptionistUs />}</Route>
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
           <Route path="/au/solution/:slug">{() => <NewSolution countryconfig='au' />}</Route>
