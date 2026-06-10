@@ -300,7 +300,7 @@ export default function Blog() {
   
   const featuredPost = blogPosts.find(post => post.featured);
   const regularPosts = filteredPosts.filter(post => !post.featured);
-  useSEO({ title: "Blog | AI Phone Agent Insights & Resources | Callacy", description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.", canonical: "https://callacy.com/blog" });
+  useSEO({ title: "Tips and Guides for Small Businesses I Blogs", description: "Guides, tips, and real-world insights on AI phone answering, front office automation, and growing your small business without missing a call.", canonical: "https://callacy.com/blog" });
 
   return (
     <>

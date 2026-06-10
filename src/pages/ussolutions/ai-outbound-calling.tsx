@@ -84,8 +84,8 @@ export default function AIOutboundPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Outbound Calling for Businesses | Callacy",
-    description: "AI outbound calling that contacts every prospect, qualifies every lead, and books every appointment automatically — 24/7, at a fraction of the cost of a human team.",
+    title: "AI Outbound Calling for Business Growth | Callacy",
+    description: "Follow up with leads, confirm appointments, and re-engage customers automatically. Your AI agent makes outbound calls so your team does not have to.",
     canonical: "https://callacy.com/solutions/ai-outbound-calling",
   });
 

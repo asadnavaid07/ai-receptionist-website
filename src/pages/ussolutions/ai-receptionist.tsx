@@ -199,7 +199,7 @@ const useCases = [
     { stat: "42%",      label: "More Leads Captured",           color: "text-blue-500",    bg: "bg-blue-500/10" },
     { stat: "78%",      label: "Cost Reduction vs. Staffing",   color: "text-emerald-500", bg: "bg-emerald-500/10" },
   ];
-  useSEO({ title: "AI Receptionist for Businesses | Callacy", description: "Callacy", canonical: "https://callacy.com/solutions/ai-receptionist" });
+  useSEO({ title: "AI Receptionist for Small Businesses | Callacy", description: "Every call answered, every caller greeted professionally. Callacy's AI receptionist handles your phones 24/7 so no call ever goes unanswered.", canonical: "https://callacy.com/solutions/ai-receptionist" });
 
   return (
     <>

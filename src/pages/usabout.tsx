@@ -139,8 +139,9 @@ const values = [
 export default function About() {
   return (
     <PublicPageLayout
-      title="About Callacy – Built for Businesses Too Busy to Miss a Call"
-      description="Callacy was built to ensure no business ever loses a customer just because they were too busy to pick up the phone. AI voice agents that answer, book, and act 24/7."
+      title="About Us | Callacy "
+      description="Meet the team behind Callacy. We build AI-powered front office tools that help small and medium businesses handle every call, chat, and message automatically. 
+"
     >
       <div className="dark:bg-black">
       {/* Hero */}

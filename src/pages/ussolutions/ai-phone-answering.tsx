@@ -187,7 +187,7 @@ const useCases = [
     { stat: "42%",      label: "More Leads Captured",           color: "text-blue-500",    bg: "bg-blue-500/10" },
     { stat: "78%",      label: "Cost Reduction vs. Staffing",   color: "text-emerald-500", bg: "bg-emerald-500/10" },
   ];
-  useSEO({ title: "AI Phone Answering for Businesses | Callacy", description: "Callacy", canonical: "https://callacy.com/solutions/ai-phone-answering" });
+  useSEO({ title: "24/7 AI Phone Answering Service for Businesses | Callacy", description: "Calls answered instantly, day or night, with a natural human-like voice. No hold music, no missed calls, no voicemail black holes.", canonical: "https://callacy.com/solutions/ai-phone-answering" });
 
   return (
     <>

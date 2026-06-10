@@ -89,8 +89,8 @@ export default function AICallCenterPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Call Center Software | Build a Smarter Call Center | Callacy",
-    description: "Build a smarter AI call center that works around the clock. Callacy answers every inbound call on the first ring, qualifies leads, and books appointments automatically.",
+    title: "AI Call Center for Small and Medium Businesses | Callacy",
+    description: "Handle high call volumes without hiring a team. Callacy's AI call center answers, routes, and manages every call automatically around the clock.",
     canonical: "https://callacy.com/solutions/ai-call-center",
   });
 

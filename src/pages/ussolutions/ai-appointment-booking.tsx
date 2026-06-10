@@ -89,8 +89,8 @@ export default function AIAppointmentBookingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Appointment Booking for Businesses | Callacy",
-    description: "AI appointment booking that answers every call instantly, qualifies every caller, and confirms every slot automatically — 24/7, with no setup fee.",
+    title: "AI Appointment Booking for Small Businesses | Callacy",
+    description: "Appointments booked, rescheduled, and confirmed automatically via phone, chat, and SMS. Your calendar stays full without any back and forth.",
     canonical: "https://callacy.com/solutions/ai-appointment-booking",
   });
 

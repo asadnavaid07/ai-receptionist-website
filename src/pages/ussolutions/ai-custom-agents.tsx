@@ -84,9 +84,9 @@ export default function AICustomerSupportPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Custom Agent | Build Your Own AI Agent | Callacy",
-    description: "Build your own AI custom agent and never miss a business opportunity again. Put your phones on autopilot with a purpose-built AI agent that picks up every call, qualifies leads, and fills your calendar 24/7.",
-    canonical: "https://callacy.com/solutions/ai-customer-support",
+    title: "Build Custom AI Agents for Your Business | Callacy",
+    description: "Create AI agents trained on your business, your services, and your tone. A front desk that sounds exactly like your brand, available 24/7.",
+    canonical: "https://callacy.com/solutions/ai-custom-agents",
   });
 
   const painPoints = [

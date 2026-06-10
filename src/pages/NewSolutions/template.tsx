@@ -494,17 +494,75 @@ function Footer() {
   );
 }
 
+/* ──────────── PER-SLUG SEO ──────────── */
+// Meta title + description for each slug served by this single /solution/:slug
+// template. Add a new entry here to give another solution slug its own SEO.
+const SOLUTION_META: Record<string, { title: string; description: string }> = {
+  "live-call-transfers": {
+    title: "Smart Live Call Transfers for Business | Callacy",
+    description: "Important calls routed to the right person instantly. Callacy transfers live calls based on caller intent so your team only handles what matters.",
+  },
+  "call-transcripts": {
+    title: "Automatic Call Transcripts for Every Business Call | Callacy",
+    description: "Every call recorded and transcribed automatically. Search, review, and act on any conversation without taking a single note.",
+  },
+  "automated-email": {
+    title: "Automated Email Follow-Ups for Business | Callacy",
+    description: "Follow-up emails sent automatically after every call, chat, or inquiry. Keep leads warm and customers informed without lifting a finger.",
+  },
+  "smart-scheduling": {
+    title: "Smart AI Scheduling for Business Appointments | Callacy",
+    description: "Scheduling made effortless. Callacy finds the best available time, books it, and sends reminders to reduce no-shows automatically.",
+  },
+  "jobs-manager": {
+    title: "AI Jobs Manager for Service Businesses | Callacy",
+    description: "Track every job request from first call to completion. Callacy keeps your jobs organized, updated, and moving without manual work.",
+  },
+  "automated-invoicing": {
+    title: "Automated Invoicing for Service Businesses | Callacy",
+    description: "Invoices generated and sent automatically after every completed job. Get paid faster without chasing customers or creating invoices manually.",
+  },
+  "automated-quoting": {
+    title: "Instant Automated Quotes for Service Businesses | Callacy",
+    description: "Quotes sent to customers automatically based on their job request. Speed up your sales process and win more jobs before competitors respond.",
+  },
+  "multilingual-support": {
+    title: "Multilingual AI Phone Answering for Businesses | Callacy",
+    description: "Serve customers in their own language. Callacy's AI handles calls and chats in multiple languages so you never lose a customer due to a language barrier.",
+  },
+  "train-your-agent": {
+    title: "Train Your AI Agent on Your Business | Callacy",
+    description: "Teach your AI agent your services, FAQs, pricing, and tone. A fully customized front desk that handles every conversation the way you would.",
+  },
+  "analytics-dashboard": {
+    title: "AI Front Office Analytics Dashboard | Callacy",
+    description: "See every call, chat, booking, and lead in one dashboard. Track performance, spot trends, and make smarter business decisions with real data.",
+  },
+  "api-integrations": {
+    title: "API Integrations for the Callacy AI Platform | Callacy",
+    description: "Connect Callacy to the tools you already use. Seamless integrations with your CRM, calendar, and business apps via a simple API.",
+  },
+  "customer-crm": {
+    title: "Built-In CRM for Small and Medium Businesses | Callacy",
+    description: "Every lead and customer automatically saved and organized. Track conversations, follow-ups, and history across every channel without a separate CRM tool.",
+  },
+};
+
 /* ──────────── PAGE ──────────── */
 export default function Template({countryconfig}: {countryconfig: any}) {
    const { slug } = useParams();
+   const meta = (slug && SOLUTION_META[slug]) || {
+     title: `Solution, ${slug}`,
+     description:
+       "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.",
+   };
    useSEO({
-  title: `Solution, ${slug}`,
-  description:
-    "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.",
+  title: meta.title,
+  description: meta.description,
  canonical:
   'https://callacy.com' +
   (countryconfig === 'au' ? '/au' : '') +
-  '/solutions/' +
+  '/solution/' +
   slug,
 });
   return (

@@ -84,8 +84,8 @@ export default function AICustomerSupportPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Customer Support for Businesses | Callacy",
-    description: "Stop losing customers to slow support. Callacy's AI customer support assistant answers on the first ring, qualifies callers, and books appointments 24 hours a day, at a fraction of the cost of a receptionist.",
+    title: "AI Customer Support for Small Businesses | Callacy",
+    description: "Customer questions answered instantly via phone, chat, and SMS. Deliver fast, consistent support without hiring a full support team.",
     canonical: "https://callacy.com/solutions/ai-customer-support",
   });
 

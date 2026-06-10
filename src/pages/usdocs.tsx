@@ -499,7 +499,7 @@ const SITE = "https://callacy.com";
 
 const seoMeta: Record<string, { title: string; description: string; keywords: string }> = {
   "getting-started": {
-    title: "Getting Started – Callacy AI API Documentation | AI Phone Agent API",
+    title: "Platform Setup Guides | Callacy",
     description: "Start building with the Callacy AI API. Create and manage AI phone agents, initiate outbound calls, and access real-time call data. RESTful API with JSON responses, Bearer token auth, and multi-language SDK examples.",
     keywords: "AI phone agent API, voice AI API, Callacy API documentation, REST API phone calls, AI calling API, voice agent developer docs",
   },
@@ -779,8 +779,8 @@ function useSectionSEO(activeSection: string) {
   useEffect(() => {
     const meta = seoMeta[activeSection];
     const defaultMeta = {
-      title: "Callacy AI Documentation – AI Phone Agent Platform",
-      description: "Comprehensive documentation for the Callacy AI platform — API reference, agent configuration, campaigns, appointments, contacts CRM, quotes, invoices, pricing engine, and automation workflows.",
+      title: "Platform Setup Guides | Callacy ",
+      description: "Full documentation for the Callacy platform. Set up your AI phone agent, configure automations, manage contacts, and integrate via API with step-by-step guides. ",
       keywords: "Callacy AI documentation, AI phone agent docs, voice AI platform docs",
     };
     const { title, description, keywords } = meta || defaultMeta;

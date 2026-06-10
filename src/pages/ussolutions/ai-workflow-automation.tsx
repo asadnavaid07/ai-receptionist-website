@@ -187,7 +187,7 @@ const useCases = [
     { stat: "42%",      label: "More Leads Captured",           color: "text-blue-500",    bg: "bg-blue-500/10" },
     { stat: "78%",      label: "Cost Reduction vs. Staffing",   color: "text-emerald-500", bg: "bg-emerald-500/10" },
   ];
-  useSEO({ title: "AI Workflow Automation for Businesses | Callacy", description: "Ai workflow automation platform that keeps your phones covered when your team is not around. Real conversations, real outcomes, real leads added to your calendar before the morning shift starts.", canonical: "https://callacy.com/solutions/ai-workflow-automation" });
+  useSEO({ title: "AI Workflow Automation for Small Businesses | Callacy", description: "Repetitive front office tasks handled automatically. From call follow-ups to appointment reminders, Callacy keeps your business running without manual effort.", canonical: "https://callacy.com/solutions/ai-workflow-automation" });
 
   return (
     <>

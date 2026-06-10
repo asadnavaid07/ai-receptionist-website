@@ -89,9 +89,9 @@ export default function AICustomerSupportPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Communication Platform for Businesses | Callacy",
-    description: "Callacy is an AI communication platform that turns your phone lines into round-the-clock revenue engines. Every inbound call gets answered in under a second, every lead gets qualified, and every appointment gets booked without adding a single person to your payroll.",
-    canonical: "https://callacy.com/solutions/ai-customer-support",
+    title: "All-in-One AI Communication Platform for SMBs | Callacy",
+    description: "Phone, chat, SMS, and email managed from one platform. Every customer conversation handled and tracked in one place automatically.",
+    canonical: "https://callacy.com/solutions/ai-communication-platform",
   });
 
   const painPoints = [

@@ -84,8 +84,8 @@ export default function AILeadQualificationPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Lead Qualification for Businesses | Callacy",
-    description: "AI lead qualification that answers every inbound call, scores prospects in real time, books appointments automatically, and syncs clean data to your CRM around the clock.",
+    title: "AI Lead Qualification for Small Businesses | Callacy",
+    description: "Every inbound lead scored and qualified automatically before it reaches your team. Focus your time on prospects who are ready to buy.",
     canonical: "https://callacy.com/solutions/ai-lead-qualification",
   });
 

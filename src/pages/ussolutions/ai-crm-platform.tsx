@@ -84,9 +84,9 @@ export default function AICustomerSupportPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI CRM Platform with Voice AI | Never Miss a Call | Callacy",
-    description: "Never miss a call again. Callacy is the AI CRM platform that answers on the first ring, qualifies leads through natural conversation, and books appointments 24/7.",
-    canonical: "https://callacy.com/solutions/ai-customer-support",
+    title: "Built-In CRM for Small and Medium Businesses | Callacy",
+    description: "Every lead and customer automatically saved and organized. Track conversations, follow-ups, and history across every channel without a separate CRM tool.",
+    canonical: "https://callacy.com/solutions/ai-crm-platform",
   });
 
   const painPoints = [
