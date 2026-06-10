@@ -434,7 +434,7 @@ export default function App() {
           <Route path="/industries/roofing">{() => <USroofing />}</Route>
           <Route path="/industries/insurance">{() => <USinsurance />}</Route>
           <Route path="/au/industry/:slug">{() => <ServicesType />}</Route>
-          {/* <Route path="/industry/:slug">{() => <ServicesType />}</Route> */}
+          <Route path="/industry/:slug">{() => <ServicesType />}</Route>
           <Route path="/au/industries/real-estate">{() => <RealEsate />}</Route>
           <Route path="/au/industries/automotive">{() => <Automotive />}</Route>
            <Route path="/au/industries/security">{() => <Ausecurity />}</Route>

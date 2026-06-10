@@ -52,6 +52,24 @@ import {
   Languages,
   ScrollText,
 } from "lucide-react";
+import {
+  Activity,
+  BatteryCharging,
+  Bone,
+
+  CarFront,
+  CircleDot,
+  Fan,
+  Footprints,
+ 
+  House,
+  KeyRound,
+  PawPrint,
+  
+  ShieldCheck,
+  SmilePlus,
+
+} from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 const APP_BASE = "https://app.callacy.com";
@@ -75,19 +93,34 @@ type NavLink = {
 /* ================= COMPONENT ================= */
 
 const globalIndustries: NavItem[] = [
+  // Home Services
+  { name: "HVAC", href: "/au/industries/hvac", icon: Fan },
+  { name: "Plumbing", href: "/au/industries/plumbing", icon: Wrench },
+  { name: "Electricians", href: "/au/industries/electricians", icon: Zap },
+  { name: "Roofing", href: "/au/industries/roofing", icon: House },
+  { name: "Locksmith", href: "/au/industries/locksmith", icon: KeyRound },
+
+  // Healthcare
   { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
+  { name: "Dental", href: "/au/industries/dental", icon: SmilePlus },
+  { name: "Vet", href: "/au/industry/vet", icon: PawPrint },
+  { name: "Chiropractor", href: "/au/industry/chiropractor", icon: Bone },
+  { name: "Podiatrist", href: "/au/industry/podiatrist", icon: Footprints },
+  { name: "Physiotherapist", href: "/au/industry/physiotherapist", icon: Activity },
+
+  // Professional Services
+  { name: "Law Firm", href: "/au/industries/law-firm", icon: Scale },
   { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2 },
-  { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark },
-  { name: "Legal", href: "/au/industries/legal", icon: Scale },
-  { name: "Education", href: "/au/industry/education", icon: GraduationCap },
-  { name: "E-commerce & Retail", href: "/au/industries/e-commerce", icon: ShoppingCart },
-  { name: "Hospitality & Travel", href: "/au/industries/hospital-travel", icon: Plane },
-  { name: "Tradies", href: "/au/industries/tradies", icon: Wrench },
-  { name: "Automotive", href: "/au/industries/automotive", icon: Car },
-  { name: "Recruitment & HR", href: "/au/industries/recruitment-hr", icon: Users },
-  { name: "Government", href: "/au/industries/government", icon: Globe },
-  { name: "Security", href: "/au/industries/security", icon: Shield },
-   
+  { name: "Insurance", href: "/au/industries/insurance", icon: ShieldCheck },
+  { name: "Education", href: "/au/industries/education", icon: GraduationCap },
+
+  // Retail & Hospitality
+  { name: "Restaurants", href: "/au/industries/restaurants", icon: UtensilsCrossed },
+  { name: "Salons & Spa", href: "/au/industries/salons", icon: Sparkles },
+  { name: "Automotive Repair", href: "/au/industries/automotive-repair", icon: Car },
+  { name: "Tire Shop", href: "/au/industry/tire-shop", icon: CircleDot },
+  { name: "Battery Service", href: "/au/industry/battery-service", icon: BatteryCharging },
+  { name: "Mechanic shop", href: "/au/industry/mechanic-shop", icon: CarFront },
 ];
 
 const usIndustries: NavItem[] = [
@@ -381,48 +414,73 @@ const navLinks: NavLink[] = [
       </div>
     </div>
   ) : (
-    !isAU && link.name === "Industries" ? (
+     link.name === "Industries" ? (
   <div className="w-[450px] p-2">
     <div className="grid grid-cols-2 gap-1">
       {[
-        {
-          title: "Home Services",
-          icon: Wrench,
-          items: link.items?.filter((item) =>
-            ["HVAC", "Plumbing", "Electricians", "Roofing", "Locksmith"].includes(item.name)
-          ),
-        },
-        {
-          title: "Healthcare",
-          icon: Stethoscope,
-          items: link.items?.filter((item) =>
-            ["Healthcare", "Dental"].includes(item.name)
-          ),
-        },
-        {
-          title: "Professional Services",
-          icon: Briefcase,
-          items: link.items?.filter((item) =>
-            [
-              "Law Firm",
-              "Real Estate",
-              "Insurance",
-              "Education",
-            ].includes(item.name)
-          ),
-        },
-        {
-          title: "Retail & Hospitality",
-          icon: ShoppingCart,
-          items: link.items?.filter((item) =>
-            [
-              "Restaurants",
-              "Salons & Spa",
-              "Automotive Repair",
-            ].includes(item.name)
-          ),
-        },
-      ].map((group) => {
+  {
+    title: "Home Services",
+    icon: Wrench,
+    items: link.items?.filter((item) =>
+      [
+        "HVAC",
+        "Plumbing",
+        "Electricians",
+        "Roofing",
+        "Locksmith",
+        "Tradies",
+        "Security",
+      ].includes(item.name)
+    ),
+  },
+  {
+    title: "Healthcare",
+    icon: Stethoscope,
+    items: link.items?.filter((item) =>
+      [
+        
+        "Dental",
+        "Vet",
+        "Chiropractor",
+        "Podiatrist",
+        "Physiotherapist",
+      ].includes(item.name)
+    ),
+  },
+  {
+    title: "Professional Services",
+    icon: Briefcase,
+    items: link.items?.filter((item) =>
+      [
+        "Law Firm",
+        "Legal",
+        "Real Estate",
+        "Insurance",
+        "Financial Services",
+        "Education",
+        "Recruitment & HR",
+        "Government",
+      ].includes(item.name)
+    ),
+  },
+  {
+    title: "Retail & Hospitality",
+    icon: ShoppingCart,
+    items: link.items?.filter((item) =>
+      [
+        "Restaurants",
+        "Salons & Spa",
+        "Hospitality & Travel",
+        "E-commerce & Retail",
+        "Automotive",
+        "Automotive Repair",
+        "Tire Shop",
+        "Battery Service",
+        "Mechanic shop",
+      ].includes(item.name)
+    ),
+  },
+].map((group) => {
         const GroupIcon = group.icon;
 
         return (
@@ -434,13 +492,23 @@ const navLinks: NavLink[] = [
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
                 <GroupIcon className="h-5 w-5" />
               </div>
-
-              <div>
-                <h4 className="text-[15px] font-semibold text-foreground">
-                  {group.title}
-                </h4>
-                <div className="mt-2 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
-              </div>
+              {group.title === 'Healthcare' ? (
+                <Link href={isAU ? "/au/industries/healthcare" : "/industries/healthcare"}>
+                  <div className="cursor-pointer">
+                    <h4 className="text-[15px] font-semibold text-foreground">
+                      {group.title}
+                    </h4>
+                    <div className="mt-2 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
+                  </div>
+                </Link>
+              ) : (
+                <div>
+                  <h4 className="text-[15px] font-semibold text-foreground">
+                    {group.title}
+                  </h4>
+                  <div className="mt-2 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
+                </div>
+              )}
             </div>
 
             <div className="space-y-1">
@@ -466,7 +534,7 @@ const navLinks: NavLink[] = [
       })}
     </div>
 
-    <Link href="/industries">
+    <Link href={isAU ? "/au/industries" : "/industries"}>
       <span className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/10 cursor-pointer">
         <Globe className="w-4 h-4 shrink-0" />
         View All Industries →
@@ -474,29 +542,7 @@ const navLinks: NavLink[] = [
     </Link>
   </div>
 ) : (
-  <div className="py-2 w-[220px]">
-    <div className="grid grid-cols-1 gap-x-1 px-2">
-      {link.items?.map((item) => (
-        <Link key={item.name} href={item.href}>
-          <span className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-accent rounded-lg">
-            {item.icon && (
-              <item.icon className="w-4 h-4 shrink-0 text-primary" />
-            )}
-            <span className="text-md">{item.name}</span>
-          </span>
-        </Link>
-      ))}
-    </div>
-
-    {link.name === "Industries" && (
-      <Link href={isAU ? "/au/industries" : "/industries"}>
-        <span className="flex items-center gap-2 px-4 py-2.5 mx-2 text-sm text-primary font-medium hover:bg-primary/5 rounded-lg cursor-pointer border-t border-border mt-2">
-          <Globe className="w-4 h-4 shrink-0" />
-          View All Industries →
-        </span>
-      </Link>
-    )}
-  </div>
+  <div></div>
 )
   )}
 </div>

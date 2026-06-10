@@ -35,6 +35,7 @@ import {
   Scale,
   Smile,
   Lock,
+  ShoppingCart,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -321,7 +322,15 @@ const industryCards = [
     href: "/industries/education",
     gradient: "from-cyan-500 to-sky-600",
   },
- 
+
+];
+
+// Group the industry cards above into the four browse categories.
+const industryCategories = [
+  { title: "Home Services", icon: Wrench, names: ["HVAC", "Plumbing", "Electricians", "Roofing", "Locksmith"] },
+  { title: "Healthcare", icon: Stethoscope, names: ["Healthcare", "Dental"] },
+  { title: "Professional Services", icon: Briefcase, names: ["Law Firm", "Real Estate", "Insurance", "Education"] },
+  { title: "Retail & Hospitality", icon: ShoppingCart, names: ["Restaurants", "Salons & Spa", "Automotive"] },
 ];
 
   const features = [
@@ -505,20 +514,42 @@ const industryCards = [
              Callacy AI voice platform is built for industries, helping businesses automate conversations with context, speed, and consistency.
                 </p>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {industryCards.map((industry, idx) => (
-                  <Link href={industry.href}>
-                  <SolutionCard
-                    key={idx}
-                    title={industry.title}
-                    description={industry.description}
-                    icon={industry.icon}
-                    href={industry.href}
-                    index={idx}
-                    gradient={industry.gradient}
-                    />
-                    </Link>
-                ))}
+              <div className="space-y-16">
+                {industryCategories.map((category) => {
+                  const cards = industryCards.filter((c) => category.names.includes(c.title));
+                  if (cards.length === 0) return null;
+                  const CategoryIcon = category.icon;
+
+                  return (
+                    <div key={category.title}>
+                      {/* Category header */}
+                      <div className="mb-8 flex items-center gap-3">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-lg">
+                          <CategoryIcon size={22} />
+                        </div>
+                        <div>
+                          <h3 className="text-2xl font-bold text-foreground">{category.title}</h3>
+                          <div className="mt-2 h-px w-24 bg-gradient-to-r from-violet-500 to-transparent" />
+                        </div>
+                      </div>
+
+                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        {cards.map((industry, idx) => (
+                          <Link key={industry.title} href={industry.href}>
+                            <SolutionCard
+                              title={industry.title}
+                              description={industry.description}
+                              icon={industry.icon}
+                              href={industry.href}
+                              index={idx}
+                              gradient={industry.gradient}
+                            />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </section>

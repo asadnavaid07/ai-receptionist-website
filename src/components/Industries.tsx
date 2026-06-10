@@ -262,6 +262,14 @@ export default function IndustriesPage() {
   },
 ];
 
+// Group the industry cards above into the four browse categories.
+const industryCategories = [
+  { title: "Home Services", icon: Wrench, names: ["Tradies", "Security"] },
+  { title: "Healthcare", icon: Stethoscope, names: ["Healthcare"] },
+  { title: "Professional Services", icon: Briefcase, names: ["Real Estate", "Financial Services", "Legal", "Education", "Recruitment & HR", "Government"] },
+  { title: "Retail & Hospitality", icon: ShoppingCart, names: ["E-commerce & Retail", "Hospitality & Travel", "Automotive"] },
+];
+
   const features = [
     { title: "Human-Like Voice Conversations", description: "Natural, responsive AI voice interactions designed to feel smooth, conversational, and professional across inbound and outbound calls.", icon: Mic2, color: "text-rose-500", bg: "bg-rose-500/10" },
     { title: "Always Available", description: "Your business stays responsive day and night, including weekends, holidays, and peak inquiry periods.", icon: Clock, color: "text-violet-500", bg: "bg-violet-500/10" },
@@ -443,20 +451,42 @@ export default function IndustriesPage() {
              Callacy AI voice platform is built for industries, helping businesses automate conversations with context, speed, and consistency.
                 </p>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {industryCards.map((industry, idx) => (
-                  <Link href={industry.href}>
-                  <SolutionCard
-                    key={idx}
-                    title={industry.title}
-                    description={industry.description}
-                    icon={industry.icon}
-                    href={industry.href}
-                    index={idx}
-                    gradient={industry.gradient}
-                  />
-                    </Link>
-                ))}
+              <div className="space-y-16">
+                {industryCategories.map((category) => {
+                  const cards = industryCards.filter((c) => category.names.includes(c.title));
+                  if (cards.length === 0) return null;
+                  const CategoryIcon = category.icon;
+
+                  return (
+                    <div key={category.title}>
+                      {/* Category header */}
+                      <div className="mb-8 flex items-center gap-3">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-lg">
+                          <CategoryIcon size={22} />
+                        </div>
+                        <div>
+                          <h3 className="text-2xl font-bold text-foreground">{category.title}</h3>
+                          <div className="mt-2 h-px w-24 bg-gradient-to-r from-violet-500 to-transparent" />
+                        </div>
+                      </div>
+
+                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        {cards.map((industry, idx) => (
+                          <Link key={industry.title} href={industry.href}>
+                            <SolutionCard
+                              title={industry.title}
+                              description={industry.description}
+                              icon={industry.icon}
+                              href={industry.href}
+                              index={idx}
+                              gradient={industry.gradient}
+                            />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </section>
