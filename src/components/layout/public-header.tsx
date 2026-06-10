@@ -94,11 +94,10 @@ type NavLink = {
 
 const globalIndustries: NavItem[] = [
   // Home Services
-  { name: "HVAC", href: "/au/industries/hvac", icon: Fan },
-  { name: "Plumbing", href: "/au/industries/plumbing", icon: Wrench },
-  { name: "Electricians", href: "/au/industries/electricians", icon: Zap },
-  { name: "Roofing", href: "/au/industries/roofing", icon: House },
-  { name: "Locksmith", href: "/au/industries/locksmith", icon: KeyRound },
+ 
+
+
+
 
   // Healthcare
   { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
@@ -107,20 +106,25 @@ const globalIndustries: NavItem[] = [
   { name: "Chiropractor", href: "/au/industry/chiropractor", icon: Bone },
   { name: "Podiatrist", href: "/au/industry/podiatrist", icon: Footprints },
   { name: "Physiotherapist", href: "/au/industry/physiotherapist", icon: Activity },
-
+  {name:"Tradies",href:"/au/industries/tradies",icon:Wrench},
   // Professional Services
-  { name: "Law Firm", href: "/au/industries/law-firm", icon: Scale },
+  { name: "Legal", href: "/au/industries/legal", icon: Scale },
   { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2 },
-  { name: "Insurance", href: "/au/industries/insurance", icon: ShieldCheck },
-  { name: "Education", href: "/au/industries/education", icon: GraduationCap },
-
+  { name: "Education", href: "/au/industry/education", icon: GraduationCap },
+     { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark }, 
   // Retail & Hospitality
-  { name: "Restaurants", href: "/au/industries/restaurants", icon: UtensilsCrossed },
-  { name: "Salons & Spa", href: "/au/industries/salons", icon: Sparkles },
-  { name: "Automotive Repair", href: "/au/industries/automotive-repair", icon: Car },
+   { name: "Medical Clinic", href: "/au/industry/medical-clinic", icon: Globe },
+ 
+{ name: "E-commerce & Retail", href: "/au/industries/e-commerce", icon: ShoppingCart },
+{ name: "Hospitality & Travel", href: "/au/industries/hospital-travel", icon: Plane },
+   { name: "Automotive", href: "/au/industries/automotive", icon: Car },
+  { name: "Recruitment & HR", href: "/au/industries/recruitment-hr", icon: Users },
+   { name: "Government", href: "/au/industries/government", icon: Globe },
+  { name: "Security", href: "/au/industries/security", icon: Shield },
   { name: "Tire Shop", href: "/au/industry/tire-shop", icon: CircleDot },
-  { name: "Battery Service", href: "/au/industry/battery-service", icon: BatteryCharging },
-  { name: "Mechanic shop", href: "/au/industry/mechanic-shop", icon: CarFront },
+  { name: "Car Wash", href: "/au/industry/car-wash", icon: Droplets },
+  { name: "Mechanic shop", href: "/au/industry/mechanic-shop", icon: Wrench },
+   { name: "Car Dealership", href: "/au/industry/car-dealership", icon: CarFront },
 ];
 
 const usIndustries: NavItem[] = [
@@ -140,6 +144,7 @@ const usIndustries: NavItem[] = [
   { name: "Restaurants", href: "/industries/resturant", icon: UtensilsCrossed },
 ];
 const solutions: NavItem[] = [
+    { name: "AI Receptionist", href: "/au/solutions/ai-receptionist", icon: Workflow },
   { name: "AI Phone Answering", href: "/au/solutions/ai-phone-answering", icon: Phone },
   { name: "AI Outbound Calling", href: "/au/solutions/ai-outbound-calling", icon: PhoneCall },
   { name: "AI Appointment Booking", href: "/au/solutions/ai-appointment-booking", icon: Calendar },
@@ -438,7 +443,7 @@ const navLinks: NavLink[] = [
     icon: Stethoscope,
     items: link.items?.filter((item) =>
       [
-        
+        "Medical Clinic",
         "Dental",
         "Vet",
         "Chiropractor",
@@ -477,6 +482,8 @@ const navLinks: NavLink[] = [
         "Tire Shop",
         "Battery Service",
         "Mechanic shop",
+        "Car Wash",
+        "Car Dealership"
       ].includes(item.name)
     ),
   },

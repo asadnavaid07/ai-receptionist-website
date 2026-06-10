@@ -567,9 +567,9 @@ const handleMicClick = useCallback(async () => {
         </h1>
         ) : (
           <>
-            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black dark:text-white leading-[40px] lg:text-[66px] xl:text-[66px] 2xl:text-[4.7rem] md:font-bold md:leading-[49px] tracking-tight">
+            <h1 className="text-[2.2rem] font-[900] sm:text-[60px] text-black dark:text-white leading-[40px] lg:text-[74px] xl:text-[66px] 2xl:text-[4.7rem] md:font-bold md:leading-[49px] tracking-tight">
               Your AI Front Desk{" "}
-             <span className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[61px] xl:text-[64px] 2xl:text-[4.5rem] xl:text-6xl md:font-bold md:leading-[49px]  tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] ">
+             <span className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[61px] mt-2 xl:text-[64px] 2xl:text-[4.5rem] xl:text-6xl md:font-bold md:leading-[49px]  tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] ">
               for Aussie Businesses
             </span>
             </h1>
