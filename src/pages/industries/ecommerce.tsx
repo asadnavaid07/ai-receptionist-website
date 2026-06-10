@@ -35,8 +35,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for Ecommerce & Retail | Callacy AI",
-    description: "AI receptionist for ecommerce and retail that answers every inbound call 24/7, qualifies leads, handles order enquiries, and routes urgent callers to the right team member.",
+    title: "AI Customer Support for Retail & E-commerce in Australia | Callacy",
+    description: "Order inquiries, returns and customer questions handled automatically. Built for Australian retail and e-commerce businesses that need fast support 24/7.",
     canonical: "https://callacy.com/au/industries/e-commerce",
   });
  const formattedSlug = slug

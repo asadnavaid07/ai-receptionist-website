@@ -37,8 +37,8 @@ export default function LawFirm() {
   const { slug } = useParams();
 
   useSEO({
-    title: "AI Phone Agents for Law Firms | Callacy AI",
-    description: "Never miss a client call or consultation booking again. Callacy AI receptionist answers every call 24/7, qualifies leads, books consultations, and keeps your firm running without adding to your payroll.",
+    title: "Virtual Receptionist for Law Firms in Australia | Callacy",
+    description: "Every client call answered professionally and every inquiry logged automatically. Built for Australian law firms that cannot afford to miss a potential client.",
     canonical: "https://callacy.com/au/industries/law-firm",
   });
 

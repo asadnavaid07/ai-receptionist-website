@@ -35,8 +35,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for Financial Services | Callacy AI",
-    description: "AI receptionist for the financial industry that answers every inbound call 24/7, qualifies leads, books consultations, and routes urgent callers to the right advisor.",
+    title: "Virtual Receptionist for Financial Services in Australia | Callacy",
+    description: "Client calls answered and appointments booked automatically, 24/7. A professional virtual receptionist built for Australian financial advisors and firms.",
     canonical: "https://callacy.com/au/industries/financial-services",
   });
  const formattedSlug = slug

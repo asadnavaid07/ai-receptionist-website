@@ -34,8 +34,8 @@ export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for Real State | Callacy AI",
-    description: "Every missed call is a missed listing, property viewing, or commission. Callacy AI receptionist handles buyer inquiries, rental questions, and seller calls 24/7, so your team can focus on closing deals instead of chasing phones. ",
+    title: "AI Front Desk for Real Estate Agencies in Australia | Callacy",
+    description: "Calls answered, leads qualified and inspections booked automatically. Built for Australian real estate agencies that need to respond to every inquiry fast.",
     canonical: "https://callacy.com/au/industries/realstate",
   });
  const formattedSlug = slug

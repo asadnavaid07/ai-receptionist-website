@@ -27,19 +27,78 @@ import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
+
+// Per-slug SEO for AU industries served by this single /au/industry/:slug
+// template. Slug keys match the nav hrefs in public-header.tsx.
+const INDUSTRY_META: Record<string, { title: string; description: string }> = {
+  "dental": {
+    title: "Virtual Receptionist for Dental Clinics in Australia | Callacy",
+    description: "Appointments booked, reminders sent and patient calls answered 24/7. Give your Australian dental clinic a virtual receptionist that never takes a day off.",
+  },
+  "vet": {
+    title: "Virtual Receptionist for Vet Clinics in Australia | Callacy",
+    description: "Every call answered, every appointment booked without interrupting care. Built for Australian vet clinics that are too busy to miss a single patient call.",
+  },
+  "chiropractor": {
+    title: "AI Receptionist for Chiropractors in Australia | Callacy",
+    description: "Fill your appointment book automatically. Handles calls, bookings and follow-ups for Australian chiropractic clinics around the clock.",
+  },
+  "podiatrist": {
+    title: "Virtual Receptionist for Podiatrists in Australia | Callacy",
+    description: "Patient calls answered and appointments booked automatically, 24/7. No extra staff needed. Built for Australian podiatry clinics.",
+  },
+  "physiotherapist": {
+    title: "AI Receptionist for Physio Clinics in Australia | Callacy",
+    description: "Keep your schedule full without interrupting sessions. Books appointments and answers patient calls for Australian physio clinics around the clock.",
+  },
+  "medical-clinic": {
+    title: "Virtual Receptionist for Medical Clinics in Australia | Callacy",
+    description: "Patient inquiries handled, appointments booked and follow-ups sent 24/7. Built for Australian medical clinics that need a dependable front desk.",
+  },
+  "education": {
+    title: "AI Phone Answering for Education Providers in Australia | Callacy",
+    description: "Student and parent inquiries handled automatically across phone, chat and SMS. Built for Australian schools and training providers running at full capacity.",
+  },
+  "tire-shop": {
+    title: "AI Booking & Answering for Tyre Shops in Australia | Callacy",
+    description: "Appointment bookings and customer calls are handled automatically. Built for Australian tyre shops that want a full calendar without the admin.",
+  },
+  "car-wash": {
+    title: "AI Phone Answering for Car Wash Businesses in Australia | Callacy",
+    description: "Bookings taken and customer calls answered automatically, 24/7. Built for Australian car wash businesses that want a full schedule without the effort.",
+  },
+  "mechanic-shop": {
+    title: "AI Receptionist for Mechanic Shops in Australia | Callacy",
+    description: "Job bookings, customer calls and follow-ups handled without lifting a finger. Built for Australian mechanic shops too busy under the hood to answer the phone.",
+  },
+  "car-dealership": {
+    title: "Virtual Receptionist for Car Dealerships in Australia | Callacy",
+    description: "Leads qualified, test drives booked and customer inquiries handled automatically. A virtual receptionist built for Australian car dealerships, running 24/7.",
+  },
+};
+
 export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
-  useSEO({
-    title: "AI Phone Agents for Healthcare | Callacy AI",
-    description: "Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care with HIPAA-compliant AI calling.",
-    canonical: `https://callacy.com/au/industry/${slug}`,
-  });
+  const [location] = useLocation();
+  const isAU = location.startsWith("/au");
+
  const formattedSlug = slug
   ?.split("-")
   .map(word => word.charAt(0).toUpperCase() + word.slice(1))
   .join(" ");
+
+  const meta = (isAU && slug && INDUSTRY_META[slug]) || {
+    title: `AI Receptionist for ${formattedSlug ?? "Your Industry"} | Callacy`,
+    description: `Callacy's AI receptionist answers every call, books appointments, and handles enquiries 24/7 for ${formattedSlug ?? "your business"}.`,
+  };
+
+  useSEO({
+    title: meta.title,
+    description: meta.description,
+    canonical: `https://callacy.com${isAU ? "/au" : ""}/industry/${slug}`,
+  });
  const bottleneckCards = [
   {
     icon: Clock,
@@ -188,9 +247,6 @@ const howItWorks = [
 
   return (
     <>
-      <title>AI Phone Agents for Healthcare | Callacy AI</title>
-      <meta name="description" content="Transform your healthcare practice with AI phone agents. Handle appointments, reduce wait times, and ensure 24/7 patient care." />
-      
       <PublicHeader />
         <div className="min-h-screen bg-white/80 dark:bg-black">
         

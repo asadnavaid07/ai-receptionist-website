@@ -35,8 +35,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Receptionist for Government | Callacy AI",
-    description: "AI receptionist for government offices that answers every community call 24/7, books appointments, handles routine enquiries, and escalates urgent matters to the right officer instantly.",
+    title: "AI Phone Answering for Government Services in Australia | Callacy",
+    description: "Public inquiries handled instantly across phone, chat and SMS. Built for Australian government agencies that need a reliable front office running 24/7.",
     canonical: "https://callacy.com/au/industries/government",
   });
  const formattedSlug = slug

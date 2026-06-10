@@ -34,8 +34,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Receptionist for Automotive | Callacy AI",
-    description: "AI receptionist for auto repair shops that handles every customer call 24/7, books service appointments, routes urgent breakdown calls, and keeps your front desk running even when your technicians are under the hood.",
+    title: "AI Front Desk for Automotive Businesses in Australia | Callacy",
+    description: "Service bookings, customer calls and follow-ups handled automatically. Built for Australian automotive businesses running around the clock.",
     canonical: "https://callacy.com/au/industries/automotive",
   });
  const formattedSlug = slug

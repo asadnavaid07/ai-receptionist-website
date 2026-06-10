@@ -34,8 +34,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for Hospital & Travel | Callacy AI",
-    description: "AI receptionist for hospital and travel businesses that answers every inbound call 24/7, books appointments, handles urgent escalations, and keeps your operations moving without adding headcount.",
+    title: "Virtual Receptionist for Hospitality & Travel in Australia | Callacy",
+    description: "Bookings made, guest inquiries answered and follow-ups sent automatically. A virtual receptionist built for Australian hotels and travel businesses, 24/7.",
     canonical: "https://callacy.com/au/industries/hospital-travel",
   });
  const formattedSlug = slug

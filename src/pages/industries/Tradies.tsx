@@ -34,8 +34,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for Tradies | Callacy AI",
-    description: "AI receptionist for trades businesses that answers every call 24/7, books jobs, handles routine questions, and escalates urgent requests instantly so you can stay on the tools.",
+    title: "AI Phone Answering for Tradies in Australia | Callacy",
+    description: "Never miss a job call again. Answers, books and follows up for tradies across Australia. Keep your calendar full without stopping work to pick up the phone.",
     canonical: "https://callacy.com/au/industries/tradies",
   });
  const formattedSlug = slug

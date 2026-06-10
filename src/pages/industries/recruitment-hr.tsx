@@ -35,8 +35,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Receptionist for HR Recruitment Agencies | Callacy AI",
-    description: "AI receptionist for HR recruitment agencies that handles every candidate and client call 24/7, captures screening details, books interviews, and routes urgent briefs to the right consultant instantly.",
+    title: "AI Front Desk for Recruitment Agencies in Australia | Callacy",
+    description: "Candidate inquiries handled, interviews scheduled and follow-ups sent automatically. Built for Australian recruitment and HR firms that move fast.",
     canonical: "https://callacy.com/au/industries/hr-recruitment",
   });
  const formattedSlug = slug

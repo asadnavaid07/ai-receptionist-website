@@ -35,8 +35,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Receptionist for Security Companies | Callacy AI",
-    description: "A dedicated phone answering service for security businesses that handles every call around the clock. From site queries to dispatch coordination, Callacy keeps your operations running after hours, on weekends, and during peak demand.",
+    title: "AI Front Desk for Security Businesses in Australia | Callacy",
+    description: "Calls answered, inquiries handled and bookings made automatically. Built for Australian security businesses that need a reliable front office running 24/7.",
     canonical: "https://callacy.com/au/industries/security",
   });
  const formattedSlug = slug
