@@ -5,11 +5,16 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone,
+  Car,
+  Scissors,
+  UtensilsCrossed,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
@@ -122,28 +127,31 @@ export default function AIAppointmentBookingPage() {
   ];
 
   const useCases = [
-    {
-      title: "Automotive Repair",
-      description: "Callers get instant answers on service availability, estimated timelines, and pricing. They can book a drop-off slot without waiting on hold while your service advisors stay focused on the floor.",
-      gradient: "from-rose-500 to-pink-600",
-      icon: "🚗",
-      slug: "/industries/automotive",
-    },
-    {
-      title: "Salons and Spas",
-      description: "Appointment requests, stylist availability questions, and rebooking calls are handled automatically. Clients get confirmed slots in seconds while your team stays fully focused on in-person service.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "💇",
-      slug: "/industries/salon-and-spa",
-    },
-    {
-      title: "Restaurants",
-      description: "Reservation requests, operating hours, and menu inquiries are answered around the clock. No more missed bookings during peak hours or unanswered calls after closing time.",
-      gradient: "from-emerald-500 to-teal-600",
-      icon: "🍽️",
-      slug: "/industries/resturant",
-    },
-  ];
+  {
+    title: "Automotive Repair",
+    description:
+      "Callers get instant answers on service availability, estimated timelines, and pricing. They can book a drop-off slot without waiting on hold while your service advisors stay focused on the floor.",
+    gradient: "from-rose-500 to-pink-600",
+    icon: Car,
+    slug: "/industries/automotive",
+  },
+  {
+    title: "Salons and Spas",
+    description:
+      "Appointment requests, stylist availability questions, and rebooking calls are handled automatically. Clients get confirmed slots in seconds while your team stays fully focused on in-person service.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: Scissors,
+    slug: "/industries/salon-and-spa",
+  },
+  {
+    title: "Restaurants",
+    description:
+      "Reservation requests, operating hours, and menu inquiries are answered around the clock. No more missed bookings during peak hours or unanswered calls after closing time.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: UtensilsCrossed,
+    slug: "/industries/resturant",
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "Instant (1st Ring)", human: "20 to 45 seconds average" },
@@ -297,29 +305,11 @@ export default function AIAppointmentBookingPage() {
                 </h2>
                 <p className="text-muted-foreground">AI appointment scheduling software that fits the specific needs of your business and the expectations of your customers.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i} className="no-underline">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all h-full"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+             <IndustryCards
+  items={useCases}
+  fadeInUp={fadeInUp}
+  staggerContainer={staggerContainer}
+/>
             </div>
           </section>
 

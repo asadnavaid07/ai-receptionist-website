@@ -36,8 +36,8 @@ export default function AutomotiveIndustry() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Receptionist for Auto Repair Shops | Callacy",
-    description: "Your technicians are on the floor. Your service advisor is managing the shop. Callacy's AI receptionist answers every call, books every appointment, and handles your front desk 24/7 so no job ever gets missed.",
+    title: "AI Phone Answering Service for Auto Repair Shops | Callacy",
+    description: "Service calls answered, vehicle drop-offs booked, and appointment reminders sent via SMS. More bookings, less time on the phone.",
     canonical: "https://callacy.com/industries/automotive",
   });
 

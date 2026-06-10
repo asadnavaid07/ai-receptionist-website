@@ -33,8 +33,8 @@ export default function ElectricianIndustry() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Receptionist for Electricians | Callacy",
-    description: "If you are an electrician or electrical contractor who stays busy on job sites and keeps missing incoming calls, you are losing high-paying customers every single day. Callacy's AI receptionist answers every call, books every job, and handles your front desk 24/7.",
+    title: "AI Phone Agent for Electricians | Callacy",
+    description: "Incoming calls handled, job requests qualified, and appointments scheduled for electrical businesses automatically. Focus on the work, not the phone.",
     canonical: "https://callacy.com/industries/electrician",
   });
 

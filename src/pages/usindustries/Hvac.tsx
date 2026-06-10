@@ -33,8 +33,8 @@ export default function Hvac() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Receptionist for HVAC Companies | Callacy AI",
-    description: "Your customers call when their heat fails, their AC stops, and their patience runs out. Our AI answering service for HVAC companies answers every call 24/7 so you never lose a lead to voicemail again.",
+    title: "AI Phone Answering Service for HVAC Companies | Callacy",
+    description: "Answer every HVAC service call 24/7, book jobs, and text customers updates automatically. Stop missing calls and start winning more work.",
     canonical: "https://callacy.com/industries/hvac",
   });
 

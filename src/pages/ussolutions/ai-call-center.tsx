@@ -5,11 +5,16 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, BarChart2, Database,
+  KeyRound,
+  Sparkles,
+  Building2,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
@@ -124,28 +129,31 @@ export default function AICallCenterPage() {
   ];
 
   const useCases = [
-    {
-      title: "Locksmith Services",
-      description: "Handle emergency lockout calls and dispatch requests around the clock. The AI qualifies the job type, captures location details, and routes to the nearest available technician without missing a single call.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "🔑",
-      slug: "/industries/locksmith",
-    },
-    {
-      title: "Salons and Spas",
-      description: "Automate appointment booking, service inquiries, and stylist availability checks. Free up your front-desk staff to focus on in-person clients while the AI manages your phone queue 24 hours a day.",
-      gradient: "from-orange-500 to-amber-600",
-      icon: "💆",
-      slug: "/industries/salons",
-    },
-    {
-      title: "Real Estate",
-      description: "Respond instantly to property inquiries, qualify buyer and seller leads, and schedule viewings without delay. Never lose a motivated prospect to a competitor because no one picked up the phone.",
-      gradient: "from-emerald-500 to-teal-600",
-      icon: "🏡",
-      slug: "/industries/real-estate",
-    },
-  ];
+  {
+    title: "Locksmith Services",
+    description:
+      "Handle emergency lockout calls and dispatch requests around the clock. The AI qualifies the job type, captures location details, and routes to the nearest available technician without missing a single call.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: KeyRound,
+    slug: "/industries/locksmith",
+  },
+  {
+    title: "Salons and Spas",
+    description:
+      "Automate appointment booking, service inquiries, and stylist availability checks. Free up your front-desk staff to focus on in-person clients while the AI manages your phone queue 24 hours a day.",
+    gradient: "from-orange-500 to-amber-600",
+    icon: Sparkles,
+    slug: "/industries/salons",
+  },
+  {
+    title: "Real Estate",
+    description:
+      "Respond instantly to property inquiries, qualify buyer and seller leads, and schedule viewings without delay. Never lose a motivated prospect to a competitor because no one picked up the phone.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: Building2,
+    slug: "/industries/real-estate",
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "Instant (1st ring)", human: "20 to 45 seconds avg" },
@@ -287,29 +295,11 @@ export default function AICallCenterPage() {
                 </h2>
                 <p className="text-muted-foreground">Our AI call center software adapts to the specific workflows and compliance requirements of your business type.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i} className="no-underline">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+             <IndustryCards
+  items={useCases}
+  fadeInUp={fadeInUp}
+  staggerContainer={staggerContainer}
+/>
             </div>
           </section>
 

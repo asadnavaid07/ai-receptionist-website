@@ -54,11 +54,11 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
       period: "/month",
       overageRate: "$0.10/min",
     },
-    pageTitle: "Callacy | AI Receptionist for Every Business, 24/7",
+    pageTitle: "Callacy I Your Entire Front Office on Autopilot",
     metaDescription:
-      " Callacy is an affordable virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
+      "Callacy runs your entire front office 24/7 books jobs, sends quotes & invoices, follows up customers, transfers calls, and automates workflows automatically.",
     ogDescription:
-      "Callacy is an affordable virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.",
+      "Callacy runs your entire front office 24/7 books jobs, sends quotes & invoices, follows up customers, transfers calls, and automates workflows automatically.",
   },
   uk: {
     country: "uk",

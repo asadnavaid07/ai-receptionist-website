@@ -36,8 +36,8 @@ export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: "AI Phone Answering for Restaurants | Callacy",
-    description: "Running a busy restaurant means your staff cannot always pick up the phone. Callacy handles every call, taking orders, booking tables, and answering questions 24/7.",
+    title: "24/7 AI Answering Service for Restaurants | Callacy",
+    description: "Reservation calls handled, menu questions answered, and bookings confirmed via SMS automatically. Fill more tables without tying up your staff.",
     canonical: "https://callacy.com/industries/restaurants",
   });
   const formattedSlug = slug

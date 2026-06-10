@@ -36,8 +36,8 @@ export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: "24/7 AI Receptionist for Schools & Colleges | Callacy",
-    description: "Schools using Callacy cut costs by 60% while answering every student call 24/7. AI phone answering for schools handling admissions, scheduling, and routing.",
+    title: "AI Phone Agent for Schools and Tutoring Businesses | Callacy",
+    description: "Enrollment calls handled, consultations booked, and parent and student questions answered via phone, chat, and SMS automatically.",
     canonical: "https://callacy.com/industries/education",
   });
   const formattedSlug = slug

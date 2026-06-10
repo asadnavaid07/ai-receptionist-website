@@ -36,8 +36,8 @@ export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: "AI Receptionist for Locksmiths | Callacy",
-    description: "Locksmith customers call once and move on. Callacy answers every call on the first ring, dispatches jobs, and captures details 24/7 so you never lose a job again.",
+    title: "24/7 AI Phone Agent for Locksmith Businesses | Callacy",
+    description: "Every locksmith call answered day and night, job details collected, and SMS confirmations sent instantly. Never lose an urgent customer to a missed call.",
     canonical: "https://callacy.com/industries/locksmith",
   });
   const formattedSlug = slug

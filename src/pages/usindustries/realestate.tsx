@@ -33,9 +33,9 @@ export default function RealEstatePage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Receptionist for Real Estate | Callacy AI",
+    title: "AI Phone Answering Service for Real Estate Agents | Callacy",
     description:
-      "Callacy keeps your real estate business responsive around the clock, handling buyer inquiries, rental questions, and seller calls so your team stays focused on closing deals.",
+      "Buyer and seller leads qualified, property viewings booked, and follow-ups sent via call, chat, and SMS. Every lead captured, every opportunity answered.",
     canonical: "https://callacy.com/industries/real-estate",
   });
 

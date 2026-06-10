@@ -155,7 +155,10 @@ const AUCustom=lazy(()=>import("@/pages/solutions/ai-custom-agents"));
 const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platform"));
 const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"));
 const Callacyvsvozi=lazy(()=>import("@/pages/blog/callacy-vs-vozi"));
-const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"))
+const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
+const USroofing=lazy(()=>import("@/pages/usindustries/roofing"));
+const USinsurance=lazy(()=>import("@/pages/usindustries/Insurance"));
+const USDental=lazy(()=>import("@/pages/usindustries/dental"));
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -427,8 +430,11 @@ export default function App() {
           <Route path="/industries/salon-and-spa">{() => <UsSpa />}</Route>
           <Route path="/industries/electrician">{() => <UsElectrician />}</Route>
           <Route path="/industries/locksmith">{() => <Locksmith />}</Route>
+          <Route path="/industries/dental">{() => <USDental />}</Route>
+          <Route path="/industries/roofing">{() => <USroofing />}</Route>
+          <Route path="/industries/insurance">{() => <USinsurance />}</Route>
           <Route path="/au/industry/:slug">{() => <ServicesType />}</Route>
-          <Route path="/industry/:slug">{() => <ServicesType />}</Route>
+          {/* <Route path="/industry/:slug">{() => <ServicesType />}</Route> */}
           <Route path="/au/industries/real-estate">{() => <RealEsate />}</Route>
           <Route path="/au/industries/automotive">{() => <Automotive />}</Route>
            <Route path="/au/industries/security">{() => <Ausecurity />}</Route>

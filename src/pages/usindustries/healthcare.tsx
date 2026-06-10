@@ -31,9 +31,9 @@ export default function HealthcarePage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Receptionist for Healthcare | Callacy AI",
+    title: "AI Phone Answering Service for Healthcare Practices | Callacy",
     description:
-      "Callacy AI is built specifically for healthcare practices — handles calls, books appointments, and keeps your front desk focused on what matters most. HIPAA compliant.",
+      "Patient calls handled, appointments booked, and web chat inquiries answered automatically. Free your staff to focus on patient care.",
     canonical: "https://callacy.com/industries/healthcare",
   });
 

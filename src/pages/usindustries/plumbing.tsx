@@ -33,9 +33,9 @@ export default function PlumbingPage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Receptionist for Plumbing | Callacy AI",
+    title: "24/7 AI Phone Answering Service for Plumbers | Callacy",
     description:
-      "While you're under a sink or up on a roof, your AI voice receptionist for plumbers picks up every call, books jobs, and handles the routine stuff all on its own.",
+      "Every plumbing call answered 24/7, job details captured, and booking confirmations sent via SMS instantly. No missed calls, no lost customers.",
     canonical: "https://callacy.com/industries/plumbing",
   });
 

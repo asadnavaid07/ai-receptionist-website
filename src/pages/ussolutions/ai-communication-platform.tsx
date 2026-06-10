@@ -5,11 +5,16 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, BarChart2, Database,
+  ShieldCheck,
+  Snowflake,
+  Scale,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
@@ -121,29 +126,33 @@ export default function AICustomerSupportPage() {
     { title: "Live Call Transfer", description: "When a call needs a human touch, Callacy transfers it to the right team member without the caller losing context or having to repeat themselves.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
   ];
 
-  const useCases = [
-    {
-      title: "Insurance Agencies",
-      description: "Policyholders call at all hours with coverage questions, claim updates, and renewal inquiries. Callacy handles routine inbound calls, captures lead details, and routes urgent cases to the right agent so no opportunity slips through the cracks.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "🛡️",
-      slug: "/industries/insurance",
-    },
-    {
-      title: "HVAC Companies",
-      description: "When a furnace breaks down at midnight or an AC unit fails on a summer afternoon, customers need an immediate response. Callacy answers every emergency call, collects the job details, and dispatches your technician without delay.",
-      gradient: "from-orange-500 to-amber-600",
-      icon: "❄️",
-      slug: "/industries/hvac",
-    },
-    {
-      title: "Law Firms",
-      description: "Potential clients do not always call during office hours. Callacy greets every caller, gathers intake information, and schedules consultations automatically so your attorneys start every call already briefed on the prospective client.",
-      gradient: "from-emerald-500 to-teal-600",
-      icon: "⚖️",
-      slug: "/industries/law-firms",
-    },
-  ];
+  
+const useCases = [
+  {
+    title: "Insurance Agencies",
+    description:
+      "Policyholders call at all hours with coverage questions, claim updates, and renewal inquiries. Callacy handles routine inbound calls, captures lead details, and routes urgent cases to the right agent so no opportunity slips through the cracks.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: ShieldCheck,
+    slug: "/industries/insurance",
+  },
+  {
+    title: "HVAC Companies",
+    description:
+      "When a furnace breaks down at midnight or an AC unit fails on a summer afternoon, customers need an immediate response. Callacy answers every emergency call, collects the job details, and dispatches your technician without delay.",
+    gradient: "from-orange-500 to-amber-600",
+    icon: Snowflake,
+    slug: "/industries/hvac",
+  },
+  {
+    title: "Law Firms",
+    description:
+      "Potential clients do not always call during office hours. Callacy greets every caller, gathers intake information, and schedules consultations automatically so your attorneys start every call already briefed on the prospective client.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: Scale,
+    slug: "/industries/law-firms",
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "Under 1 Second", human: "20 to 45 Seconds on Average" },
@@ -286,29 +295,11 @@ export default function AICustomerSupportPage() {
                 </h2>
                 <p className="text-muted-foreground">Businesses across sectors are replacing outdated phone workflows with a smarter AI communication platform. Here is how Callacy fits different operations.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i} className="no-underline">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+              <IndustryCards
+  items={useCases}
+  fadeInUp={fadeInUp}
+  staggerContainer={staggerContainer}
+/>
             </div>
           </section>
 

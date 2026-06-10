@@ -37,8 +37,8 @@ export default function RealEsate() {
   const { slug } = useParams();
 
   useSEO({
-    title: "AI Receptionist for Law Firms | Callacy AI",
-    description: "When a potential client calls your firm after hours and no one answers, they call the next firm on Google. Callacy picks up every call, handles intake, and books consultations so your firm captures every case, around the clock.",
+    title: "24/7 AI Answering Service for Law Firms | Callacy",
+    description: "New client intake handled, urgent matters routed to the right attorney, and web chat answered 24/7. Professional call handling around the clock.",
     canonical: "https://callacy.com/industries/law-firms",
   });
 
