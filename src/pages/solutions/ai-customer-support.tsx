@@ -87,8 +87,8 @@ export default function AICustomerSupportPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Customer Support — Never Miss an AI Customer Support Opportunity | Callacy AI`,
-    description: "Your business never sleeps when AI customer support is on the job. Instant answers, qualified leads, and booked appointments without adding a single staff member.",
+    title: `AI Customer Support for Australian Businesses | Callacy`,
+    description: "Resolve customer queries instantly across phone, chat and SMS. No wait times, no extra staff. Just fast, reliable support for your Australian customers.",
     canonical: `https://callacy.com/au/solutions/ai-customer-support`,
   });
 

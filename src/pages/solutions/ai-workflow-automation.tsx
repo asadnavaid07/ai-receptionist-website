@@ -87,8 +87,8 @@ export default function AIWorkflowAutomationPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Workflow Automation — Never Miss a Call | Callacy AI`,
-    description: "AI Workflow Automation answers every call instantly, talks to your customers, and books appointments for you. Trusted by businesses across Australia. No extra staff needed.",
+    title: `AI Workflow Automation for Australian Businesses | Callacy`,
+    description: "Front office tasks handled end to end. Follow-ups, reminders, handoffs and more. Your Australian business runs smoother with zero extra admin.",
     canonical: `https://callacy.com/au/solutions/ai-workflow-automation`,
   });
 

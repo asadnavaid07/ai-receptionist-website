@@ -87,8 +87,8 @@ export default function AICallCenterPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Call Center — Run Your Inbound Line Without the Headcount | Callacy AI`,
-    description: "Callacy gives you an AI call center that talks to callers like a real person, qualifies them on the spot, and books appointments straight into your calendar. Awake when you're not, and it never has a bad day.",
+    title: `AI Call Center for Australian Small Businesses | Callacy`,
+    description: "Manage high call volumes without the overhead of a full team. AI answers, routes and handles every call. Built for Australian businesses that are growing fast.",
     canonical: `https://callacy.com/au/solutions/ai-call-center`,
   });
 

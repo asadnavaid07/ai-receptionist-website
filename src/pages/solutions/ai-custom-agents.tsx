@@ -87,8 +87,8 @@ export default function AICustomAgentsPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Custom Agents — Deploy AI Agents That Actually Work Like Your Team | Callacy AI`,
-    description: "Off-the-shelf chatbots break the second your business gets specific. Callacy lets you build custom AI agents that learn your workflows, talk in your voice, and handle real work across calls, chats, and inboxes.",
+    title: `Custom AI Agents for Australian Businesses | Callacy`,
+    description: "An AI agent trained on your services, your pricing and your tone. Sounds like your team, works around the clock. Built for Australian businesses.",
     canonical: `https://callacy.com/au/solutions/ai-custom-agents`,
   });
 

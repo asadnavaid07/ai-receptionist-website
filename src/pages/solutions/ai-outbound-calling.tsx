@@ -86,8 +86,8 @@ export default function AIOutboundCallingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Outbound Calling — Never Miss OutBound Calling | Callacy AI`,
-    description: "Callacy deploys intelligent AI outbound calling agents that reach more leads, run consistent conversations, and book appointments around the clock without adding headcount.",
+    title: `AI Outbound Calling for Australian Business Growth | Callacy`,
+    description: "Automated outbound calls that follow up, re-engage and confirm without tying up your team. Built for Australian businesses ready to scale.",
     canonical: `https://callacy.com/au/solutions/ai-outbound-calling`,
   });
 

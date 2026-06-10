@@ -496,62 +496,138 @@ function Footer() {
 
 /* ──────────── PER-SLUG SEO ──────────── */
 // Meta title + description for each slug served by this single /solution/:slug
-// template. Add a new entry here to give another solution slug its own SEO.
-const SOLUTION_META: Record<string, { title: string; description: string }> = {
+// template, per country (US default vs AU). Slug keys MUST match the nav hrefs in
+// public-header.tsx (e.g. "invoicing" / "quoting", not "automated-invoicing").
+type Meta = { title: string; description: string };
+const SOLUTION_META: Record<string, { us: Meta; au: Meta }> = {
   "live-call-transfers": {
-    title: "Smart Live Call Transfers for Business | Callacy",
-    description: "Important calls routed to the right person instantly. Callacy transfers live calls based on caller intent so your team only handles what matters.",
+    us: {
+      title: "Smart Live Call Transfers for Business | Callacy",
+      description: "Important calls routed to the right person instantly. Callacy transfers live calls based on caller intent so your team only handles what matters.",
+    },
+    au: {
+      title: "Smart Live Call Transfers for Australian Businesses | Callacy",
+      description: "Calls routed to the right team member the moment it matters. AI handles the screening so your Australian team only picks up what needs a real person.",
+    },
   },
   "call-transcripts": {
-    title: "Automatic Call Transcripts for Every Business Call | Callacy",
-    description: "Every call recorded and transcribed automatically. Search, review, and act on any conversation without taking a single note.",
+    us: {
+      title: "Automatic Call Transcripts for Every Business Call | Callacy",
+      description: "Every call recorded and transcribed automatically. Search, review, and act on any conversation without taking a single note.",
+    },
+    au: {
+      title: "Automatic Call Transcripts for Australian Businesses | Callacy",
+      description: "Every call logged and transcribed in real time. Full conversation history at your fingertips. Built for busy Australian businesses.",
+    },
   },
   "automated-email": {
-    title: "Automated Email Follow-Ups for Business | Callacy",
-    description: "Follow-up emails sent automatically after every call, chat, or inquiry. Keep leads warm and customers informed without lifting a finger.",
+    us: {
+      title: "Automated Email Follow-Ups for Business | Callacy",
+      description: "Follow-up emails sent automatically after every call, chat, or inquiry. Keep leads warm and customers informed without lifting a finger.",
+    },
+    au: {
+      title: "Automated Email Follow-Ups for Australian Businesses | Callacy",
+      description: "Quotes, confirmations and follow-ups sent automatically after every interaction. Keep Australian customers informed without any manual effort.",
+    },
   },
   "smart-scheduling": {
-    title: "Smart AI Scheduling for Business Appointments | Callacy",
-    description: "Scheduling made effortless. Callacy finds the best available time, books it, and sends reminders to reduce no-shows automatically.",
+    us: {
+      title: "Smart AI Scheduling for Business Appointments | Callacy",
+      description: "Scheduling made effortless. Callacy finds the best available time, books it, and sends reminders to reduce no-shows automatically.",
+    },
+    au: {
+      title: "Smart AI Scheduling for Australian Businesses | Callacy",
+      description: "Jobs and appointments scheduled automatically, reminders sent, no-shows reduced. Keep your Australian business calendar running without the admin.",
+    },
   },
   "jobs-manager": {
-    title: "AI Jobs Manager for Service Businesses | Callacy",
-    description: "Track every job request from first call to completion. Callacy keeps your jobs organized, updated, and moving without manual work.",
+    us: {
+      title: "AI Jobs Manager for Service Businesses | Callacy",
+      description: "Track every job request from first call to completion. Callacy keeps your jobs organized, updated, and moving without manual work.",
+    },
+    au: {
+      title: "AI Jobs Manager for Australian Service Businesses | Callacy",
+      description: "Every job tracked from first inquiry to completion. Automated updates, zero manual follow-up. Built for Australian trade and service businesses.",
+    },
   },
-  "automated-invoicing": {
-    title: "Automated Invoicing for Service Businesses | Callacy",
-    description: "Invoices generated and sent automatically after every completed job. Get paid faster without chasing customers or creating invoices manually.",
+  "invoicing": {
+    us: {
+      title: "Automated Invoicing for Service Businesses | Callacy",
+      description: "Invoices generated and sent automatically after every completed job. Get paid faster without chasing customers or creating invoices manually.",
+    },
+    au: {
+      title: "Automated Invoicing for Australian Service Businesses | Callacy",
+      description: "Invoices out the door the moment a job wraps. Get paid faster and stop chasing payments. Built for Australian service businesses.",
+    },
   },
-  "automated-quoting": {
-    title: "Instant Automated Quotes for Service Businesses | Callacy",
-    description: "Quotes sent to customers automatically based on their job request. Speed up your sales process and win more jobs before competitors respond.",
+  "quoting": {
+    us: {
+      title: "Instant Automated Quotes for Service Businesses | Callacy",
+      description: "Quotes sent to customers automatically based on their job request. Speed up your sales process and win more jobs before competitors respond.",
+    },
+    au: {
+      title: "Instant Automated Quoting for Australian Businesses | Callacy",
+      description: "Quotes generated and sent before competitors even pick up the phone. Win more Australian jobs by responding faster, automatically.",
+    },
   },
   "multilingual-support": {
-    title: "Multilingual AI Phone Answering for Businesses | Callacy",
-    description: "Serve customers in their own language. Callacy's AI handles calls and chats in multiple languages so you never lose a customer due to a language barrier.",
+    us: {
+      title: "Multilingual AI Phone Answering for Businesses | Callacy",
+      description: "Serve customers in their own language. Callacy's AI handles calls and chats in multiple languages so you never lose a customer due to a language barrier.",
+    },
+    au: {
+      title: "Multilingual AI Support for Australian Businesses | Callacy",
+      description: "Serve every customer in their own language across phone, chat and SMS. Built for the diverse communities that Australian businesses serve every day.",
+    },
   },
   "train-your-agent": {
-    title: "Train Your AI Agent on Your Business | Callacy",
-    description: "Teach your AI agent your services, FAQs, pricing, and tone. A fully customized front desk that handles every conversation the way you would.",
+    us: {
+      title: "Train Your AI Agent on Your Business | Callacy",
+      description: "Teach your AI agent your services, FAQs, pricing, and tone. A fully customized front desk that handles every conversation the way you would.",
+    },
+    au: {
+      title: "Train Your AI Agent for Your Australian Business | Callacy",
+      description: "Set your FAQs, services and tone once and your AI handles the rest. A fully customised front desk built around how your Australian business operates.",
+    },
   },
   "analytics-dashboard": {
-    title: "AI Front Office Analytics Dashboard | Callacy",
-    description: "See every call, chat, booking, and lead in one dashboard. Track performance, spot trends, and make smarter business decisions with real data.",
+    us: {
+      title: "AI Front Office Analytics Dashboard | Callacy",
+      description: "See every call, chat, booking, and lead in one dashboard. Track performance, spot trends, and make smarter business decisions with real data.",
+    },
+    au: {
+      title: "AI Analytics Dashboard for Australian Businesses | Callacy",
+      description: "Every call, booking, lead and conversion tracked in one place. Make smarter decisions with real data built for your Australian business.",
+    },
   },
   "api-integrations": {
-    title: "API Integrations for the Callacy AI Platform | Callacy",
-    description: "Connect Callacy to the tools you already use. Seamless integrations with your CRM, calendar, and business apps via a simple API.",
+    us: {
+      title: "API Integrations for the Callacy AI Platform | Callacy",
+      description: "Connect Callacy to the tools you already use. Seamless integrations with your CRM, calendar, and business apps via a simple API.",
+    },
+    au: {
+      title: "API Integrations for Australian Businesses | Callacy",
+      description: "Plug Callacy into the tools your Australian business already runs on. CRM, calendar, booking apps and more connected via a simple API.",
+    },
   },
   "customer-crm": {
-    title: "Built-In CRM for Small and Medium Businesses | Callacy",
-    description: "Every lead and customer automatically saved and organized. Track conversations, follow-ups, and history across every channel without a separate CRM tool.",
+    us: {
+      title: "Built-In CRM for Small and Medium Businesses | Callacy",
+      description: "Every lead and customer automatically saved and organized. Track conversations, follow-ups, and history across every channel without a separate CRM tool.",
+    },
+    au: {
+      title: "AI-Powered CRM for Australian Small Businesses | Callacy",
+      description: "Every customer, call and follow-up stored and organised automatically. Full visibility across every channel. No separate CRM needed for your Australian business.",
+    },
   },
 };
 
 /* ──────────── PAGE ──────────── */
 export default function Template({countryconfig}: {countryconfig: any}) {
    const { slug } = useParams();
-   const meta = (slug && SOLUTION_META[slug]) || {
+   const country: "us" | "au" = countryconfig === "au" ? "au" : "us";
+   const entry = slug ? SOLUTION_META[slug] : undefined;
+   const meta = entry ? entry[country] : {
      title: `Solution, ${slug}`,
      description:
        "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.",

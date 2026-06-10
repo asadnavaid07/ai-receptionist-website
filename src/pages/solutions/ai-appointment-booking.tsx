@@ -87,8 +87,8 @@ export default function AIAppointmentBookingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Appointment Booking — Never Miss a AI Appointment Booking  | Callacy AI`,
-    description: "Callacy AI appointment booking system answers on the first ring, qualifies each caller, and schedules appointments around the clock without a receptionist on the payroll.",
+    title: `AI Appointment Booking for Australian Businesses | Callacy`,
+    description: "Your calendar filled automatically from every call, chat and SMS. No double bookings, no back and forth. Just booked jobs across Australia.",
     canonical: `https://callacy.com/au/solutions/ai-appointment-booking`,
   });
 

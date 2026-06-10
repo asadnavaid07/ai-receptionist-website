@@ -87,8 +87,8 @@ export default function AILeadQualificationPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Lead Qualification — Never Miss an AI Lead Qualification Opportunity | Callacy AI`,
-    description: "Most high-intent leads are lost not through bad marketing but through unanswered phone calls. Callacy qualifies every inbound caller against your criteria, captures the details that matter, and moves serious prospects forward before they dial someone else.",
+    title: `AI Lead Qualification for Australian Businesses | Callacy`,
+    description: "Leads filtered and scored automatically before they reach your team. Spend time only on buyers who are ready. Built for Australian businesses.",
     canonical: `https://callacy.com/au/solutions/ai-lead-qualification`,
   });
 

@@ -347,10 +347,10 @@ const DEMO_AGENTS = [
 // AU-version copy for the active-agent panel. Tiles render label/emoji/img only,
 // so we just override the business name + description shown in the panel below.
 const AU_AGENT_COPY: Record<string, { business: string; description: string }> = {
-  callacy:        { business: 'Callacy AI Platform',       description: 'Ask anything about the platform. Pricing, features, set-up, integrations, or how it would actually run inside your business.' },
-  plumbing:       { business: "Sully's Emergency Plumbing", description: 'Book a callout or report a burst pipe. Triages call 24/7 and dispatches the right tradie based on urgency.' },
-  dentist:        { business: 'Coastline Dental Co.',       description: 'Book check-ups, ask about treatments, or sort out billing. Calm, reassuring tone for the patients who get nervous on the phone.' },
-  car_dealership: { business: 'Hawthorn Auto Group',        description: 'Book test drives, check stock, handle trade-in enquiries, and answer finance questions. Knows the lot and prices on the spot.' },
+  callacy:        { business: 'callacy',       description: 'Ask anything about the platform. Pricing, features, set-up, integrations, or how it would actually run inside your business.' },
+  plumbing:       { business: "Mike's Plumbing", description: 'Book a callout or report a burst pipe. Triages call 24/7 and dispatches the right tradie based on urgency.' },
+  dentist:        { business: 'Bright Smile Dental',       description: 'Book check-ups, ask about treatments, or sort out billing. Calm, reassuring tone for the patients who get nervous on the phone.' },
+  car_dealership: { business: 'Apex Motors',        description: 'Book test drives, check stock, handle trade-in enquiries, and answer finance questions. Knows the lot and prices on the spot.' },
 };
 
 type DemoScenario = typeof DEMO_AGENTS[number]['id'];

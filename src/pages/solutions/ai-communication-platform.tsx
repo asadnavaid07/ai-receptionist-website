@@ -87,8 +87,8 @@ export default function AICommunicationPlatformPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `AI Communication Platform for Every Conversation Your Business Handles | Callacy`,
-    description: "Calls, chats, SMS, email, and follow-ups under one roof, powered by AI that understands your business and responds in real time. Native CRM integrations, no setup fee.",
+    title: `AI Communication Platform for Australian Businesses | Callacy`,
+    description: "Phone, SMS, email and chat handled from one intelligent platform. Every customer conversation managed and tracked. Built for Australian businesses.",
     canonical: `https://callacy.com/au/solutions/ai-communication-platform`,
   });
 
