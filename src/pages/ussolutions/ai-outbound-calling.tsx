@@ -5,11 +5,16 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone,
+  Snowflake,
+  Zap,
+  Wrench,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
@@ -124,24 +129,27 @@ export default function AIOutboundPage() {
  const useCases = [
   {
     title: "Plumbers",
-    description: "Every inquiry that comes in after hours deserves a fast response. The AI outbound calling system follows up with each contact, confirms the booking, and keeps the customer updated on arrival time without your plumber ever touching the phone.",
+    description:
+      "Every inquiry that comes in after hours deserves a fast response. The AI outbound calling system follows up with each contact, confirms the booking, and keeps the customer updated on arrival time without your plumber ever touching the phone.",
     gradient: "from-rose-500 to-pink-600",
-    icon: "🚰",
-    slug: "/industries/plumbing"
+    icon: Wrench,
+    slug: "/industries/plumbing",
   },
   {
     title: "Electricians",
-    description: "From new installation requests to urgent fault reports, the AI outbound calling agent reaches out to every lead in your queue, qualifies the job type, and schedules the visit directly into your calendar.",
+    description:
+      "From new installation requests to urgent fault reports, the AI outbound calling agent reaches out to every lead in your queue, qualifies the job type, and schedules the visit directly into your calendar.",
     gradient: "from-blue-500 to-indigo-600",
-    icon: "⚡",
-    slug: "/industries/electrician"
+    icon: Zap,
+    slug: "/industries/electrician",
   },
   {
     title: "HVAC Services",
-    description: "Seasonal demand spikes are hard to manage manually. Automated outbound calling handles follow-ups on service requests, maintenance reminders, and quote confirmations so no job slips through during your busiest weeks.",
+    description:
+      "Seasonal demand spikes are hard to manage manually. Automated outbound calling handles follow-ups on service requests, maintenance reminders, and quote confirmations so no job slips through during your busiest weeks.",
     gradient: "from-emerald-500 to-teal-600",
-    icon: "❄️",
-    slug: "/industries/hvac"
+    icon: Snowflake,
+    slug: "/industries/hvac",
   },
 ];
 
@@ -297,30 +305,11 @@ export default function AIOutboundPage() {
                 </h2>
                 <p className="text-muted-foreground">The same technology is shaped to fit the specific needs of your business.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i} className="no-underline">
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15 }}
-                    
-                    className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                  >
-                    <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                      {uc.icon}
-                    </div>
-                    <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                    <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                      <span>Learn more</span>
-                      <ArrowRight size={14} />
-                    </div>
-                  </motion.div></Link>
-                ))}
-              </div>
+                <IndustryCards
+  items={useCases}
+  fadeInUp={fadeInUp}
+  staggerContainer={staggerContainer}
+/>
             </div>
           </section>
 
