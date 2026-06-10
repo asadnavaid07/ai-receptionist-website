@@ -534,7 +534,7 @@ const handleMicClick = useCallback(async () => {
     <div className="flex flex-col justify-start items-start mt-8  md:mt-[2rem]">
 
       {/* Badge */}
-     <div className="border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] md:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] xl:mb-3 max-w-fit">
+     <div className="border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] mb-5 xl:mb-5 max-w-fit">
         <span className="spark">
           
             <img
@@ -567,18 +567,18 @@ const handleMicClick = useCallback(async () => {
         </h1>
         ) : (
           <>
-            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black dark:text-white leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl md:font-bold md:leading-[52px] tracking-tight">
+            <h1 className="text-[2.2rem] font-[900] sm:text-[50px] text-black dark:text-white leading-[40px] lg:text-[60px] xl:text-[66px] 2xl:text-[4.5rem] md:font-bold md:leading-[49px] tracking-tight">
               Your AI Front Desk{" "}
             
             </h1>
-            <h2 className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] md:text-[54px] xl:text-[54px] 2xl:text-6xl xl:text-6xl md:font-bold md:leading-[52px] tracking-tight ">
+            <h2 className="text-[2.2rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[55px] xl:text-[64px] 2xl:text-[4.5rem] xl:text-6xl md:font-bold md:leading-[49px] leading-0 tracking-tight ">
               for Aussie Businesses
             </h2>
           </>
         )}
 
         {/* Paragraph */}
-        <p className="xl:mt-3 text-[17px] sm:text-[15px] md:text-[18px] x 2xl:text-[20px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
+        <p className="xl:mt-3 text-[17px] sm:text-[15px] md:text-[16px] mt-2 2xl:text-[18px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
           {description ? description : (
             <>
              Callacy doesn't just answer the phone. It runs the front office. Bookings on the calendar. Quotes in the inbox. Invoices going out as soon as jobs wrap. Calls transferred to the right team member when something needs a real person. Customers followed up automatically. All under one platform,
