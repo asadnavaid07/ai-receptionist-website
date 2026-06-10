@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, type CSSProperties } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
+import { ErrorBoundary } from "@/components/error-boundary";
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 
 const PromoPopupController = lazy(() => import("@/components/promo-popup").then(m => ({ default: m.PromoPopupController })));
@@ -323,12 +324,16 @@ function LangManager() {
 }
 
 export default function App() {
+  const [location] = useLocation();
   return (
     <>
       <CanonicalManager />
       <ScrollToTop />
       <LangManager />
       <GeoRedirect />
+      {/* Keyed by location so a chunk-load failure on one route doesn't wedge
+          the boundary — navigating elsewhere remounts it and recovers. */}
+      <ErrorBoundary key={location}>
       <Suspense fallback={<PageLoader />}>
         <Switch>
           {/* Main Core Viewports */}
@@ -507,7 +512,8 @@ export default function App() {
           <Route>{() => <NotFound />}</Route>
         </Switch>
       </Suspense>
-      
+      </ErrorBoundary>
+
       <Suspense fallback={null}><PromoPopupController /></Suspense>
       <Suspense fallback={null}><CookieConsentBanner /></Suspense>
       <Toaster />
