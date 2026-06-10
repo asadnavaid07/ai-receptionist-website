@@ -114,11 +114,11 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
       period: "/month",
       overageRate: "A$0.14/min",
     },
-    pageTitle: "Callacy AI Receptionist Australia | 24/7 Call Answering",
+    pageTitle: "Australia's AI-Powered Front Desk for Businesses | Callacy",
     metaDescription:
-      "Callacy is the AI virtual receptionist Australian businesses trust to answer every call, book jobs, and chase leads even after hours. Set up in minutes.",
+      "Callacy runs your entire front desk, calls answered, bookings made, quotes sent and invoices out. Built for Australian businesses. Automated, 24/7.",
     ogDescription:
-      "Callacy is the AI virtual receptionist Australian businesses trust to answer every call, book jobs, and chase leads even after hours. Set up in minutes.",
+      "Callacy runs your entire front desk, calls answered, bookings made, quotes sent and invoices out. Built for Australian businesses. Automated, 24/7.",
   },
   nz: {
     country: "nz",

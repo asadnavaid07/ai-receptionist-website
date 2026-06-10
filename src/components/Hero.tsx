@@ -578,7 +578,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className="xl:mt-3 text-[17px] sm:text-[15px] md:text-[18px] mt-2 2xl:text-[20px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
+        <p className="xl:mt-3 text-[17px] sm:text-[15px] md:text-[18px] mt-2 2xl:text-[22px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
           {description ? description : (
             <>
 Callacy handles your bookings, quotes, invoices, and customer follow-ups all in one platform. Calls get routed to the right person automatically, so nothing slips through.
