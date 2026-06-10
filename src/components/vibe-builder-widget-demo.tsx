@@ -585,6 +585,11 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
   const vibeCapFiredRef = useRef(false);
   const preAcquiredStreamRef = useRef<MediaStream | null>(null);
   const preAcquiredMicErrorRef = useRef<string | null>(null);
+  // Holds the granted mic stream between acquisition and the "ready" handshake.
+  // Until "ready" commits it to streamRef, disconnect() can't see it — so we track
+  // it here and stop it on teardown, otherwise an early WS failure / rate-limit
+  // leaves the mic open (browser mic indicator stays on).
+  const pendingStreamRef = useRef<MediaStream | null>(null);
 
   const updateState = useCallback((s: SessionState) => {
     stateRef.current = s;
@@ -863,6 +868,9 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
     stopProcessingMusic();
     if (processorRef.current) { try { processorRef.current.disconnect(); } catch { } processorRef.current = null; }
     if (streamRef.current) { streamRef.current.getTracks().forEach(t => t.stop()); streamRef.current = null; }
+    // Stop a mic stream that was granted but not yet committed to streamRef
+    // (e.g. WS failed / rate-limited before the "ready" handshake).
+    if (pendingStreamRef.current) { pendingStreamRef.current.getTracks().forEach(t => t.stop()); pendingStreamRef.current = null; }
     if (inputCtxRef.current) { try { inputCtxRef.current.close(); } catch { } inputCtxRef.current = null; }
     clearAudioQueue();
     if (playbackCtxRef.current) { try { playbackCtxRef.current.close(); } catch { } playbackCtxRef.current = null; }
@@ -928,9 +936,14 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
       }
     }
 
+    // Track the granted stream so teardown can stop it even before "ready" commits
+    // it to streamRef (e.g. early WS failure / rate-limit).
+    pendingStreamRef.current = pendingStream;
+
     // Abort if user closed the modal while we were awaiting mic permission
     if (stateRef.current !== "connecting") {
       if (pendingStream) pendingStream.getTracks().forEach(t => t.stop());
+      pendingStreamRef.current = null;
       return;
     }
 
@@ -948,6 +961,7 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
     // Abort if user closed the modal while we were awaiting Turnstile (can take up to 12s)
     if (stateRef.current !== "connecting") {
       if (pendingStream) pendingStream.getTracks().forEach(t => t.stop());
+      pendingStreamRef.current = null;
       return;
     }
 
@@ -961,6 +975,8 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
     try { ws = new WebSocket(wsUrl); } catch {
       updateState("error");
       setErrorMsg("Could not connect. Please try again.");
+      if (pendingStream) pendingStream.getTracks().forEach(t => t.stop());
+      pendingStreamRef.current = null;
       return;
     }
     wsRef.current = ws;
@@ -976,6 +992,7 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
           updateState("ready");
           if (pendingStream) {
             streamRef.current = pendingStream;
+            pendingStreamRef.current = null; // now owned by streamRef
             const inCtx = new AudioContext();
             inputCtxRef.current = inCtx;
             const nativeRate = inCtx.sampleRate;
