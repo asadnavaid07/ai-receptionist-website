@@ -184,7 +184,15 @@ export default function PublicHeader({
   }, [isDark]);
 
   const toggleTheme = () => setIsDark((d) => !d);
- 
+
+  // Close any open menu when the route changes. Clicking a dropdown link
+  // navigates before onMouseLeave fires, so without this the panel stays open
+  // (expanding below the fold) until a manual refresh resets the state.
+  useEffect(() => {
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+  }, [location]);
+
   const isAU =
   location === "/au" ||
   location === "/AU" ||
