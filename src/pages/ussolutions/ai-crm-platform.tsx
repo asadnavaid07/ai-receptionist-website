@@ -5,11 +5,16 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, BarChart2, Database,
+  UtensilsCrossed,
+  SmilePlus,
+  Stethoscope,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
@@ -124,28 +129,31 @@ export default function AICustomerSupportPage() {
   ];
 
   const useCases = [
-    {
-      title: "Restaurants",
-      description: "Callacy handles reservation requests, menu inquiries, and waitlist calls around the clock so your staff can stay focused on the guests already in the room. Every confirmed booking syncs directly into your scheduling tool the moment the caller agrees to a time.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "🍽️",
-      slug: "/industries/restaurants",
-    },
-    {
-      title: "Dental Practices",
-      description: "From new patient consultations to recall appointments and billing inquiries, Callacy keeps your schedule full without overloading your front desk. After-hours calls are handled with the same professionalism as clinic-hour calls, and every outcome flows straight into your practice management software.",
-      gradient: "from-orange-500 to-amber-600",
-      icon: "🦷",
-      slug: "/industries/dental",
-    },
-    {
-      title: "Healthcare Providers",
-      description: "Callacy manages patient intake, appointment scheduling, and prescription refill routing with the accuracy and sensitivity your patients expect. Your clinical team starts each day with a clean, organized queue and zero manual follow-up required.",
-      gradient: "from-emerald-500 to-teal-600",
-      icon: "🩺",
-      slug: "/industries/healthcare",
-    },
-  ];
+  {
+    title: "Restaurants",
+    description:
+      "Callacy handles reservation requests, menu inquiries, and waitlist calls around the clock so your staff can stay focused on the guests already in the room. Every confirmed booking syncs directly into your scheduling tool the moment the caller agrees to a time.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: UtensilsCrossed,
+    slug: "/industries/restaurants",
+  },
+  {
+    title: "Dental Practices",
+    description:
+      "From new patient consultations to recall appointments and billing inquiries, Callacy keeps your schedule full without overloading your front desk. After-hours calls are handled with the same professionalism as clinic-hour calls, and every outcome flows straight into your practice management software.",
+    gradient: "from-orange-500 to-amber-600",
+    icon: SmilePlus,
+    slug: "/industries/dental",
+  },
+  {
+    title: "Healthcare Providers",
+    description:
+      "Callacy manages patient intake, appointment scheduling, and prescription refill routing with the accuracy and sensitivity your patients expect. Your clinical team starts each day with a clean, organized queue and zero manual follow-up required.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: Stethoscope,
+    slug: "/industries/healthcare",
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "Instant (1st Ring)", human: "Variable (20 to 45 sec avg)" },
@@ -287,29 +295,11 @@ export default function AICustomerSupportPage() {
                 </h2>
                 <p className="text-muted-foreground">The same AI-powered CRM platform adapts to the specific call flows, compliance requirements, and customer expectations of your industry. Three of the most common fits are below.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i} className="no-underline">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+                <IndustryCards
+  items={useCases}
+  fadeInUp={fadeInUp}
+  staggerContainer={staggerContainer}
+/>
             </div>
           </section>
 

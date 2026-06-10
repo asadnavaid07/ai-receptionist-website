@@ -140,7 +140,7 @@ const usSolutions: NavItem[] = [
   { name: "AI Lead Qualification", href: "/solutions/ai-lead-qualification", icon: UserCheck },
   { name: "AI Customer Support", href: "/solutions/ai-customer-support", icon: Headphones },
   { name: "AI Workflow Automation", href: "/solutions/ai-workflow-automation", icon: Workflow },
-  { name: "AI Crm Platform", href: "/solutions/ai-crm-platform", icon: Database },
+  { name: "AI CRM Platform", href: "/solutions/ai-crm-platform", icon: Database },
   { name: "AI Call Center", href: "/solutions/ai-call-center", icon: Building2 },
   { name: "AI Custom Agents", href: "/solutions/ai-custom-agents", icon: Bot },
   { name: "AI Communication Platform", href: "/solutions/ai-communication-platform", icon: MessageSquare },
@@ -300,6 +300,7 @@ const navLinks: NavLink[] = [
                 "AI Lead Qualification",
                 "AI Outbound Calling",
                 "Automated Email",
+                "AI CRM Platform"
               ].includes(item.name)
             ),
           },
