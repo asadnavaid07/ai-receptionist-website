@@ -29,6 +29,7 @@ import {
   Sparkles,
   UtensilsCrossed,
   Hospital,
+  Flame,
 } from "lucide-react";
 import {
   Phone,
@@ -126,6 +127,13 @@ const globalIndustries: NavItem[] = [
   { name: "Car Wash", href: "/au/industry/car-wash", icon: Droplets },
   { name: "Mechanic shop", href: "/au/industry/mechanic-shop", icon: Wrench },
    { name: "Car Dealership", href: "/au/industry/car-dealership", icon: CarFront },
+   { name: "Plumbing", href: "au/industry/plumbing", icon: Droplets },
+   { name: "HVAC", href: "au/industry/hvac", icon: Wind },
+{ name: "Electricians", href: "au/industry/electrician", icon: Zap },
+{ name: "Roofing", href: "au/industry/roofing", icon: Home },
+{ name: "Locksmith", href: "au/industry/locksmith", icon: Lock },
+{ name: "AC Technician", href: "au/industry/ac-technician", icon: Fan },
+{ name: "Gas Fliter", href: "/au/industry/gas-filter", icon:Flame },
 ];
 
 const usIndustries: NavItem[] = [
@@ -436,6 +444,8 @@ const navLinks: NavLink[] = [
         "Locksmith",
         "Tradies",
         "Security",
+        "AC Technician",
+        "Gas Fliter"
       ].includes(item.name)
     ),
   },
@@ -494,7 +504,7 @@ const navLinks: NavLink[] = [
         return (
           <div
             key={group.title}
-            className="rounded-2xl  p-1 transition-all duration-300"
+            className="rounded-2xl  p-0 transition-all duration-300"
           >
             <div className="mb-1 flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
@@ -525,7 +535,7 @@ const navLinks: NavLink[] = [
 
                 return (
                   <Link key={item.name} href={item.href}>
-                    <span className="group/item flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-sm leading-[17.7px] text-foreground/85 transition hover:bg-primary/10 hover:text-primary dark:hover:bg-white/5">
+                    <span className="group/item flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-[5px] text-sm leading-[17.7px] text-foreground/85 transition hover:bg-primary/10 hover:text-primary dark:hover:bg-white/5">
                       <span className="flex items-center gap-1">
                         {Icon && <Icon className="h-4 w-4 shrink-0 text-primary" />}
                         {item.name}

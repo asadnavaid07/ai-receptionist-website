@@ -381,7 +381,8 @@ export default function App() {
           <Route path="/white-label-ai-calling">{() => <USWhitelabel />}</Route>
 
           {/* Dynamic Marketing & Solution Directories */}
-          <Route path="/solutions">{() => <SolutionPage />}</Route>
+          <Route path="/au/solutions">{() => <SolutionPage />}</Route>
+          <Route path="/solutions">{() => <UsSolutions />}</Route>
           <Route path="/solutions/ai-phone-answering">{() => <UsaIPhoneAnsweringPage />}</Route>
           <Route path="/solutions/ai-outbound-calling">{() => <UsAIOutboundPage />}</Route>
           <Route path="/solutions/ai-appointment-booking">{() => <UsAIAppointmentBookingPage />}</Route>
@@ -406,7 +407,8 @@ export default function App() {
           <Route path="/au/solutions/ai-call-center">{() => <AIcallcenter />}</Route>
           <Route path="/au/solutions/ai-custom-agents">{() => <AUCustom />}</Route>
           <Route path="/au/solutions/ai-communication-platform">{() => <AUcommunication />}</Route>
-         <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
+         <Route path="/au/solutions/ai-phone-receptionist">{() => <AIPhoneAnsweringPage />}</Route>
+          <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
           <Route path="/industries">{() => <UsIndustries />}</Route>
