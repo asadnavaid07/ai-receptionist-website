@@ -8,6 +8,9 @@ import {
   Wrench,
   GraduationCap,
   Scale,
+  PhoneOutgoing,
+  UserCheck,
+  Headphones,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
@@ -419,23 +422,71 @@ export default function AICustomerSupportPage() {
           <section className="py-20 px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
               <h3 className="text-xl font-bold text-foreground mb-8 text-center">More AI Voice Solutions</h3>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {[
-                  { title: "AI Outbound Calling", href: "/solutions/ai-outbound-calling", color: "text-rose-600" },
-                  { title: "AI Lead Qualification", href: "/solutions/ai-lead-qualification", color: "text-blue-600" },
-                  { title: "AI Call Center", href: "/solutions/ai-call-center", color: "text-emerald-600" },
-                  { title: "AI Appointment Scheduling", href: "/solutions/ai-appointment-booking", color: "text-orange-600" },
-                ].map((link, i) => (
-                  <a
-                    key={i}
-                    href={link.href}
-                    className="p-6 rounded-2xl border border-border/60 bg-white dark:bg-black hover:shadow-md transition-all flex items-center justify-between group"
-                  >
-                    <span className={`font-bold text-sm ${link.color}`}>{link.title}</span>
-                    <ArrowRight className={`${link.color} group-hover:translate-x-1 transition-transform`} size={16} />
-                  </a>
-                ))}
-              </div>
+         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  {[
+    {
+      title: "AI Outbound Calling",
+      href: "/solutions/ai-outbound-calling",
+      color: "from-rose-500 to-pink-600",
+      icon: PhoneOutgoing,
+    },
+    {
+      title: "AI Lead Qualification",
+      href: "/solutions/ai-lead-qualification",
+      color: "from-blue-500 to-cyan-600",
+      icon: UserCheck,
+    },
+    {
+      title: "AI Call Center",
+      href: "/solutions/ai-call-center",
+      color: "from-emerald-500 to-teal-600",
+      icon: Headphones,
+    },
+    {
+      title: "AI Appointment Scheduling",
+      href: "/solutions/ai-appointment-booking",
+      color: "from-orange-500 to-amber-600",
+      icon: Calendar,
+    },
+  ].map((item, i) => {
+    const Icon = item.icon;
+
+    return (
+      <a
+        key={i}
+        href={item.href}
+        className="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-5 shadow-sm hover:shadow-md hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300"
+      >
+        <div
+          className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+        />
+
+        <div
+          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-5 transition-opacity`}
+        />
+
+        <div className="relative flex items-start gap-4">
+          <div
+            className={`flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg`}
+          >
+            <Icon className="w-5 h-5 text-white" />
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <p className="text-slate-900 dark:text-white font-medium mb-1">
+              {item.title}
+            </p>
+
+            <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+              <ArrowRight className="w-3 h-3 flex-shrink-0 text-primary" />
+              <span>Explore solution</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    );
+  })}
+</div>
             </div>
           </section>
 
