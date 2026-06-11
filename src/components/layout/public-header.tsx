@@ -128,12 +128,12 @@ const globalIndustries: NavItem[] = [
   { name: "Car Wash", href: "/au/industry/car-wash", icon: Droplets },
   { name: "Mechanic shop", href: "/au/industry/mechanic-shop", icon: Wrench },
    { name: "Car Dealership", href: "/au/industry/car-dealership", icon: CarFront },
-   { name: "Plumbing", href: "au/industry/plumbing", icon: Droplets },
-   { name: "HVAC", href: "au/industry/hvac", icon: Wind },
-{ name: "Electricians", href: "au/industry/electrician", icon: Zap },
-{ name: "Roofing", href: "au/industry/roofing", icon: Home },
-{ name: "Locksmith", href: "au/industry/locksmith", icon: Lock },
-{ name: "AC Technician", href: "au/industry/ac-technician", icon: Fan },
+   { name: "Plumbing", href: "/au/industry/plumbing", icon: Droplets },
+   { name: "HVAC", href: "/au/industry/hvac", icon: Wind },
+{ name: "Electricians", href: "/au/industry/electrician", icon: Zap },
+{ name: "Roofing", href: "/au/industry/roofing", icon: Home },
+{ name: "Locksmith", href: "/au/industry/locksmith", icon: Lock },
+{ name: "AC Technician", href: "/au/industry/ac-technician", icon: Fan },
 { name: "Gas Fliter", href: "/au/industry/gas-filter", icon:Flame },
 ];
 
