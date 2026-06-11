@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
@@ -240,7 +240,21 @@ export default function PublicHeader({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [regionOpen, setRegionOpen] = useState(false);
+  const regionRef = useRef<HTMLDivElement>(null);
   const [location, navigate] = useLocation();
+
+  // Close the region dropdown only on an outside click (not on mouse-leave),
+  // so it doesn't disappear the moment the cursor moves off it.
+  useEffect(() => {
+    if (!regionOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (regionRef.current && !regionRef.current.contains(e.target as Node)) {
+        setRegionOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [regionOpen]);
 
   // Active region from the URL prefix (defaults to US at the root).
   const currentRegion =
@@ -634,10 +648,7 @@ const navLinks: NavLink[] = [
           {/* ACTIONS */}
           <div className="hidden md:flex items-center gap-3">
             {/* Region selector */}
-            <div
-              className="relative"
-              onMouseLeave={() => setRegionOpen(false)}
-            >
+            <div className="relative" ref={regionRef}>
               <button
                 onClick={() => setRegionOpen((o) => !o)}
                 aria-label="Select region"
@@ -649,7 +660,7 @@ const navLinks: NavLink[] = [
               </button>
 
               <div
-                className={`absolute right-0 top-full z-50 mt-2  overflow-hidden rounded-2xl border border-white/10 bg-white/95 shadow-2xl backdrop-blur-xl dark:bg-black/95 transition-all duration-200 ${
+                className={`absolute right-0 top-full z-50 mt-0  overflow-hidden rounded-2xl border border-white/10 bg-white/95 shadow-2xl backdrop-blur-xl dark:bg-black/95 transition-all duration-200 ${
                   regionOpen ? "opacity-100 translate-y-0" : "pointer-events-none -translate-y-1 opacity-0"
                 }`}
               >
@@ -810,7 +821,7 @@ const navLinks: NavLink[] = [
             <span className="px-1 text-[10px] font-semibold uppercase tracking-[0.8px] text-muted-foreground">
               Region
             </span>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            <div className="mt-0 grid grid-cols-3 gap-2">
               {REGIONS.map((region) => {
                 const active = region.code === currentRegion.code;
                 return (
