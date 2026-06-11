@@ -534,7 +534,7 @@ const handleMicClick = useCallback(async () => {
     <div className="flex flex-col justify-start items-start mt-8  md:mt-[2rem]">
 
       {/* Badge */}
-     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-1 xl:mb-1 ":"mb-5 xl:mb-7 "} max-w-fit`}>
+     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-1 xl:mb-1 ":"mb-3 xl:mb-3 "} max-w-fit`}>
         <span className="spark">
           
             <img
@@ -579,7 +579,7 @@ const handleMicClick = useCallback(async () => {
           <>
           <h1
   className="
-    text-[clamp(2.8rem,6vw,4.7rem)]
+    text-[clamp(2.8rem,5.5vw,4.7rem)]
     font-black
     text-black
     dark:text-white
@@ -590,7 +590,7 @@ const handleMicClick = useCallback(async () => {
   Your AI Front Desk{" "}
   <span
     className="
-      text-[clamp(2.8rem,5.3vw,4.3rem)]
+      text-[clamp(2.8rem,5.2vw,4.3rem)]
       text-[#D21323]
       drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
     "
@@ -603,7 +603,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-2 2xl:text-[22px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
+        <p className={`xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:text-[22px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Callacy handles your bookings, quotes, invoices, and customer follow-ups all in one platform. Calls get routed to the right person automatically, so nothing slips through.
@@ -652,8 +652,8 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
       />
 
       <div className="
-        absolute -right-3 bottom-1
-        w-[32px] h-[32px]
+        absolute -right-3 bottom-2
+        w-[32px] h-[32px] 
         sm:w-[38px] sm:h-[38px]
         xl:w-[45px] xl:h-[45px]
         rounded-full bg-[#D21323]
@@ -841,7 +841,7 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-[95%]  lg:top-[73%] ${countryConfig?.country === "au" ? "xl:top-[77%]" : "xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-[95%]   ${countryConfig?.country === "au" ? "lg:top-[72%] xl:top-[72%]" : "lg:top-[73%] xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

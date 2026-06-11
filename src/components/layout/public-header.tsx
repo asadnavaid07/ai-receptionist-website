@@ -316,7 +316,7 @@ const navLinks: NavLink[] = [
 >
   {link.name === "Solutions" ? (
     <div className="w-[500px] p-4">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-1">
         {[
           {
             title: "Never Miss a Call",
@@ -379,7 +379,7 @@ const navLinks: NavLink[] = [
           return (
             <div
               key={group.title}
-              className="rounded-2xl   p-2 transition-all duration-300 hover:border-primary/30 hover:bg-primary/5  dark:"
+              className="rounded-2xl   p-1 transition-all duration-300 hover:border-primary/30 hover:bg-primary/5  dark:"
             >
               <div className="mb-1 flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20  text-primary">
@@ -390,17 +390,17 @@ const navLinks: NavLink[] = [
                   <h4 className="text-[15px] font-semibold text-foreground">
                     {group.title}
                   </h4>
-                  <div className="mt-2 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
+                  <div className="mt-1 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
                 </div>
               </div>
 
-              <div className="space-y-1">
+              <div className="space-y-0">
                 {group.items.map((item) => {
                   const Icon = item.icon;
 
                   return (
                     <Link key={item.name} href={item.href}>
-                      <span className="group/item flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-sm text-foreground/85 transition hover:bg-primary/8 hover:text-primary dark:hover:bg-white/5">
+                      <span className="group/item flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-1 text-sm text-foreground/85 transition hover:bg-primary/8 hover:text-primary dark:hover:bg-white/5">
                         <span className="flex items-center gap-3">
                           {Icon && (
                             <Icon className="h-4 w-4 shrink-0 text-primary" />
