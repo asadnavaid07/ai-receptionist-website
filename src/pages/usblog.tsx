@@ -29,6 +29,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/hvac-companies-ai-receptionist-never-miss-call",
+    title: "How HVAC Companies Use AI to Never Miss a Call or Job in 2026",
+    excerpt: "HVAC companies lose jobs every day to missed calls. Here's how AI receptionists are changing that by answering every call, automatically booking jobs, and handling emergencies 24/7.",
+    icon: Wrench,
+    color: "from-orange-500 to-amber-600",
+    category: "Guide",
+    readTime: "7 min",
+  },
+  {
     slug: "/blog/what-are-the-best-ai-voice-agents",
     title: "What Are the Best AI Voice Agents",
     excerpt: "Discover the best AI voice agents in 2026 for customer support, call automation, scheduling, and smarter business communication. Compare platforms, features, and US deployment guidance.",
