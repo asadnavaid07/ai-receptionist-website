@@ -30,6 +30,7 @@ import {
   UtensilsCrossed,
   Hospital,
   Flame,
+  Check,
 } from "lucide-react";
 import {
   Phone,
@@ -205,6 +206,32 @@ const usSolutions: NavItem[] = [
   { name: "Multilingual Support", href: "/solution/multilingual-support", icon: Languages },
   { name: "Call Transcripts", href: "/solution/call-transcripts", icon: ScrollText },
 ];
+
+type Region = { code: string; label: string; short: string; cc: string; base: string };
+const REGIONS: Region[] = [
+  { code: "us", label: "United States", short: "US", cc: "us", base: "/" },
+  { code: "au", label: "Australia", short: "AU", cc: "au", base: "/au" },
+  { code: "uk", label: "United Kingdom", short: "UK", cc: "gb", base: "/uk" },
+  { code: "nz", label: "New Zealand", short: "NZ", cc: "nz", base: "/nz" },
+  { code: "ca", label: "Canada", short: "CA", cc: "ca", base: "/ca" },
+];
+
+// Cross-platform flag (emoji flags don't render on Windows/Chrome).
+function Flag({ cc, className = "" }: { cc: string; className?: string }) {
+  return (
+    <img
+      src={`https://flagcdn.com/w40/${cc}.png`}
+      srcSet={`https://flagcdn.com/w80/${cc}.png 2x`}
+      width={20}
+      height={15}
+      loading="lazy"
+      alt=""
+      aria-hidden="true"
+      className={`h-[15px] w-5 shrink-0 rounded-[3px] object-cover ${className}`}
+    />
+  );
+}
+
 export default function PublicHeader({
   countryconfig,
 }: {
@@ -212,7 +239,19 @@ export default function PublicHeader({
 }){
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [location] = useLocation();
+  const [regionOpen, setRegionOpen] = useState(false);
+  const [location, navigate] = useLocation();
+
+  // Active region from the URL prefix (defaults to US at the root).
+  const currentRegion =
+    REGIONS.find((r) => r.code !== "us" && (location === r.base || location.startsWith(r.base + "/"))) ??
+    REGIONS[0];
+
+  const selectRegion = (region: Region) => {
+    setRegionOpen(false);
+    setMobileMenuOpen(false);
+    if (region.code !== currentRegion.code) navigate(region.base);
+  };
   const [isDark, setIsDark] = useState(() => {
     if (typeof window === "undefined") return false;
     const stored = localStorage.getItem("callacy-theme");
@@ -238,6 +277,7 @@ export default function PublicHeader({
   useEffect(() => {
     setOpenDropdown(null);
     setMobileMenuOpen(false);
+    setRegionOpen(false);
   }, [location]);
 
   const isAU =
@@ -593,6 +633,49 @@ const navLinks: NavLink[] = [
 
           {/* ACTIONS */}
           <div className="hidden md:flex items-center gap-3">
+            {/* Region selector */}
+            <div
+              className="relative"
+              onMouseLeave={() => setRegionOpen(false)}
+            >
+              <button
+                onClick={() => setRegionOpen((o) => !o)}
+                aria-label="Select region"
+                aria-expanded={regionOpen}
+                className="flex h-9 items-center gap-1.5 rounded-md border border-border/60 pl-1.5 pr-2 text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+              >
+                <Flag cc={currentRegion.cc} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${regionOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              <div
+                className={`absolute right-0 top-full z-50 mt-2  overflow-hidden rounded-2xl border border-white/10 bg-white/95 shadow-2xl backdrop-blur-xl dark:bg-black/95 transition-all duration-200 ${
+                  regionOpen ? "opacity-100 translate-y-0" : "pointer-events-none -translate-y-1 opacity-0"
+                }`}
+              >
+               
+                <div className="p-1.5">
+                  {REGIONS.map((region) => {
+                    const active = region.code === currentRegion.code;
+                    return (
+                      <button
+                        key={region.code}
+                        onClick={() => selectRegion(region)}
+                        className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm transition ${
+                          active
+                            ? "bg-red-600 text-white font-semibold"
+                            : "text-foreground/85 hover:bg-primary/5 hover:text-primary"
+                        }`}
+                      >
+                        <Flag cc={region.cc} />
+                        <span className="flex-1 text-left">{region.short}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
@@ -722,6 +805,32 @@ const navLinks: NavLink[] = [
 
         {/* Drawer footer actions */}
         <div className="px-4 py-5 border-t border-gray-100 dark:border-slate-700 flex flex-col gap-3">
+          {/* Region selector */}
+          <div>
+            <span className="px-1 text-[10px] font-semibold uppercase tracking-[0.8px] text-muted-foreground">
+              Region
+            </span>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {REGIONS.map((region) => {
+                const active = region.code === currentRegion.code;
+                return (
+                  <button
+                    key={region.code}
+                    onClick={() => selectRegion(region)}
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-sm transition ${
+                      active
+                        ? "border-primary/40 bg-primary/10 text-primary font-semibold"
+                        : "border-border/60 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <Flag cc={region.cc} />
+                    {region.short}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Theme toggle row */}
           <button
             onClick={toggleTheme}
