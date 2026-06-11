@@ -106,7 +106,7 @@ const globalIndustries: NavItem[] = [
   { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
   { name: "Medical Clinic", href: "/au/industry/medical-clinic", icon: Hospital },
   { name: "Dental", href: "/au/industry/dental", icon: SmilePlus },
-  { name: "Chiropractor", href: "/au/industry/chiropractor", icon: Bone },
+  { name: "Chiropractor", href: "/au/industries/chiropractor", icon: Bone },
   { name: "Podiatrist", href: "/au/industry/podiatrist", icon: Footprints },
   { name: "Physiotherapist", href: "/au/industry/physiotherapist", icon: Activity },
   { name: "Vet", href: "/au/industry/vet", icon: PawPrint },

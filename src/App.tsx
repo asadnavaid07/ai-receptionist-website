@@ -159,7 +159,8 @@ const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
 const USroofing=lazy(()=>import("@/pages/usindustries/roofing"));
 const USinsurance=lazy(()=>import("@/pages/usindustries/Insurance"));
 const USDental=lazy(()=>import("@/pages/usindustries/dental"));
-const UStext=lazy(()=>import("@/pages/ussolutions/ai-text-messaging"))
+const UStext=lazy(()=>import("@/pages/ussolutions/ai-text-messaging"));
+const AUChiropractor=lazy(()=>import("@/pages/industries/Chiropractor.tsx"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -417,6 +418,7 @@ export default function App() {
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
           <Route path="/industries">{() => <UsIndustries />}</Route>
           <Route path="/au/industries/healthcare">{() => <HealthcareIndustryPage />}</Route>
+          <Route path="/au/industries/chiropractor">{() => <AUChiropractor />}</Route>
           <Route path="/au/industries/financial-services">{() => <Financial />}</Route>
           <Route path="/au/industries/legal">{() => <Legal />}</Route>
           <Route path="/au/industries/e-commerce">{() => <Auecommerce />}</Route>
