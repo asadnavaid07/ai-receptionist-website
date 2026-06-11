@@ -357,6 +357,7 @@ export default function App() {
           <Route path="/about">{() => <UsAboutus />}</Route>
           <Route path="/contact-us">{() => <UsContactus />}</Route>
           <Route path="/careers">{() => <CareersPage />}</Route>
+          <Route path="/au/careers">{() => <CareersPage />}</Route>
           <Route path="/au/contact">{() => <ContactPage />}</Route>
           
           {/* Compliance & Legal Chunks */}

@@ -33,13 +33,15 @@ interface State {
   // True while an auto-reload is in flight — show a neutral loader, not the
   // error UI, so the normal stale-chunk recovery never flashes scary text.
   reloading: boolean;
+  message?: string;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { failed: false, reloading: false };
 
   static getDerivedStateFromError(error: unknown): State {
-    return { failed: true, reloading: isChunkLoadError(error) };
+    const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    return { failed: true, reloading: isChunkLoadError(error), message };
   }
 
   componentDidCatch(error: unknown) {
@@ -81,6 +83,21 @@ export class ErrorBoundary extends Component<Props, State> {
           <p style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>
             Something went wrong loading this page.
           </p>
+          {import.meta.env.DEV && this.state.message && (
+            <pre
+              style={{
+                maxWidth: 720,
+                whiteSpace: "pre-wrap",
+                wordBreak: "break-word",
+                color: "#fca5a5",
+                fontSize: 12,
+                margin: 0,
+                textAlign: "left",
+              }}
+            >
+              {this.state.message}
+            </pre>
+          )}
           <button
             onClick={() => {
               sessionStorage.removeItem(RELOAD_GUARD_KEY);

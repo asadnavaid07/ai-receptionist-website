@@ -77,7 +77,7 @@ export default function Careers() {
   const widgetIdRef = useRef<string>("");
 
   const initTurnstile = useCallback(() => {
-    if (!window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
+    if (!TURNSTILE_SITE_KEY || !window.turnstile || !turnstileRef.current || widgetIdRef.current) return;
     widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
       sitekey: TURNSTILE_SITE_KEY,
       theme: "light",
