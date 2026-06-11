@@ -534,7 +534,7 @@ const handleMicClick = useCallback(async () => {
     <div className="flex flex-col justify-start items-start mt-8  md:mt-[2rem]">
 
       {/* Badge */}
-     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-1s":"mb-5"} xl:mb-7 max-w-fit`}>
+     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-1 xl:mb-1 ":"mb-5 xl:mb-7 "} max-w-fit`}>
         <span className="spark">
           
             <img
