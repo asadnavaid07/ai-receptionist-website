@@ -5,7 +5,9 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, ShieldCheck, Zap,
-  BarChart3, Users, Headphones, Star,
+  BarChart3, Users, Headphones, Star, Scale,
+  Wrench,
+  HeartPulse,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -13,6 +15,8 @@ import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
   return (
@@ -114,10 +118,31 @@ export default function AIOutboundCallingPage() {
   ];
 
   const useCases = [
-    { title: "Legal", slug: '/au/industries/legal', description: "Follow up on consultation enquiries before they go to another firm, remind clients of upcoming appointments, and re-engage cold leads who filled out a contact form but never booked.", gradient: "from-rose-500 to-pink-600", icon: "⚖️" },
-    { title: "Tradies", slug: '/au/industries/tradies', description: "Confirm upcoming job bookings, follow up on quotes that have not been accepted, and reach out to past customers for repeat or seasonal work.", gradient: "from-blue-500 to-indigo-600", icon: "🔧" },
-    { title: "Healthcare", slug: '/au/industries/healthcare', description: "Reduce no-shows with automated appointment reminders, follow up on missed bookings, and reach out to patients due for a check-up or repeat consultation.", gradient: "from-emerald-500 to-teal-600", icon: "🏥" },
-  ];
+  {
+    title: "Legal",
+    slug: "/au/industries/legal",
+    description:
+      "Follow up on consultation enquiries before they go to another firm, remind clients of upcoming appointments, and re-engage cold leads who filled out a contact form but never booked.",
+    gradient: "from-rose-500 to-pink-600",
+    icon: Scale,
+  },
+  {
+    title: "Tradies",
+    slug: "/au/industries/tradies",
+    description:
+      "Confirm upcoming job bookings, follow up on quotes that have not been accepted, and reach out to past customers for repeat or seasonal work.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: Wrench,
+  },
+  {
+    title: "Healthcare",
+    slug: "/au/industries/healthcare",
+    description:
+      "Reduce no-shows with automated appointment reminders, follow up on missed bookings, and reach out to patients due for a check-up or repeat consultation.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: HeartPulse,
+  },
+];
 
   const comparisonRows = [
     { feature: "Calls per Hour", ai: "1,000+ Concurrent", human: "30 to 50 per rep" },
@@ -291,30 +316,11 @@ export default function AIOutboundCallingPage() {
                 </h2>
                 <p className="text-muted-foreground">AI outbound calling agents configured to match your industry workflow from day one.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i}>
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+              <IndustryCards
+                             items={useCases}
+                             fadeInUp={fadeInUp}
+                             staggerContainer={staggerContainer}
+                           />
             </div>
           </section>
 

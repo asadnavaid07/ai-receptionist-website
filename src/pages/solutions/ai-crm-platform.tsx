@@ -5,7 +5,9 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, ShieldCheck, Zap,
-  BarChart3, Users, Headphones, Star,
+  BarChart3, Users, Headphones, Star, 
+  ShoppingCart,
+  Hotel,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -13,7 +15,8 @@ import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
-
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
   return (
@@ -113,28 +116,31 @@ export default function AICRMPlatformPage() {
   ];
 
   const useCases = [
-    {
-      title: "Security",
-      slug: '/au/industries/security',
-      description: "Alarm responses, site access requests, urgent callbacks at 2 AM. Security teams can't afford to send any of these to voicemail. The AI screens incoming calls, separates genuine alerts from routine queries, and dispatches the right responder with the context they need to act fast.",
-      gradient: "from-rose-500 to-pink-600",
-      icon: "🛡️"
-    },
-    {
-      title: "E-commerce & Retail",
-      slug: '/au/industries/e-commerce',
-      description: "Where's my order? Can I exchange this? Do you have it in stock? These are the questions that flood support lines during sales weekends, product launches, and the holiday rush. The AI handles them at any volume, keeps customers informed, and routes anything complex to a human agent.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "🛒"
-    },
-    {
-      title: "Hospitality",
-      slug: '/au/industries/healthcare',
-      description: "Reservations, table changes, room enquiries, dietary requests, late arrivals. Front-of-house staff can only juggle so many calls at a time. The AI takes the booking pressure off, syncs every confirmed guest into your reservation system, and lets your floor team focus on the experience.",
-      gradient: "from-emerald-500 to-teal-600",
-      icon: "🏨"
-    },
-  ];
+  {
+    title: "Security",
+    slug: "/au/industries/security",
+    description:
+      "Alarm responses, site access requests, urgent callbacks at 2 AM. Security teams can't afford to send any of these to voicemail. The AI screens incoming calls, separates genuine alerts from routine queries, and dispatches the right responder with the context they need to act fast.",
+    gradient: "from-rose-500 to-pink-600",
+    icon: ShieldCheck,
+  },
+  {
+    title: "E-commerce & Retail",
+    slug: "/au/industries/e-commerce",
+    description:
+      "Where's my order? Can I exchange this? Do you have it in stock? These are the questions that flood support lines during sales weekends, product launches, and the holiday rush. The AI handles them at any volume, keeps customers informed, and routes anything complex to a human agent.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: ShoppingCart,
+  },
+  {
+    title: "Hospitality",
+    slug: "/au/industries/hospitality-travel",
+    description:
+      "Reservations, table changes, room enquiries, dietary requests, late arrivals. Front-of-house staff can only juggle so many calls at a time. The AI takes the booking pressure off, syncs every confirmed guest into your reservation system, and lets your floor team focus on the experience.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: Hotel,
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "Instant (1st Ring)", human: "20 to 45 seconds average" },
@@ -292,30 +298,11 @@ export default function AICRMPlatformPage() {
                 </h2>
                 <p className="text-muted-foreground">Tailored answering flows for the sectors where a single missed call can change the day's numbers.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i}>
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+              <IndustryCards
+                items={useCases}
+                fadeInUp={fadeInUp}
+                staggerContainer={staggerContainer}
+              />
             </div>
           </section>
 

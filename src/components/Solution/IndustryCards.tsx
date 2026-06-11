@@ -9,7 +9,7 @@ interface IndustryCard {
   icon: ElementType;
   title: string;
   description: string;
-  gradient: string;
+  gradient?: string;
   slug: string;
 }
 
@@ -34,6 +34,7 @@ export default function IndustryCards({
     >
       {items.map((item, index) => {
         const Icon = item.icon;
+        const gradient = item.gradient ?? "from-violet-500 to-purple-600";
 
         return (
           <m.div
@@ -45,18 +46,18 @@ export default function IndustryCards({
             <Link href={item.slug} className="block h-full">
               <div className="h-full relative group cursor-pointer">
                 <div
-                  className={`absolute -inset-2 bg-gradient-to-r ${item.gradient} rounded-[2rem] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`}
+                  className={`absolute -inset-2 bg-gradient-to-r ${gradient} rounded-[2rem] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`}
                 />
 
                 <div className="h-full relative rounded-3xl border border-slate-200 dark:border-white/10 overflow-hidden bg-white dark:bg-black shadow-sm hover:shadow-2xl transition-all duration-500">
                   <div
-                    className={`h-2 w-full bg-gradient-to-r ${item.gradient}`}
+                    className={`h-2 w-full bg-gradient-to-r ${gradient}`}
                   />
 
                   <div className="p-8">
                     <div className="flex items-center gap-4 mb-6">
                       <div
-                        className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${item.gradient} text-white`}
+                        className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${gradient} text-white`}
                       >
                         <Icon className="w-6 h-6" />
                       </div>

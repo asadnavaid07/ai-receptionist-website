@@ -5,7 +5,9 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, ShieldCheck, Zap,
-  BarChart3, Users, Headphones, Star,
+  BarChart3, Users, Headphones, Star,  GraduationCap,
+  Scale,
+  Landmark,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -13,7 +15,8 @@ import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
-
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
   return (
@@ -113,28 +116,31 @@ export default function AIWorkflowAutomationPage() {
   ];
 
   const useCases = [
-    {
-      title: "Education",
-      slug: '/au/industry/education',
-      description: "Parents and students call with enrolment questions, fee enquiries, and admission requests at all hours. The AI answers every call, collects the right details, and routes serious enquiries to the right staff member without delay.",
-      gradient: "from-rose-500 to-pink-600",
-      icon: "🎓"
-    },
-    {
-      title: "Legal",
-      slug: '/au/industries/legal',
-      description: "Every missed call from a potential client is a case lost. The AI answers instantly, captures key case details, and books consultation appointments, so your lawyers stay focused on billable work instead of the phone.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "⚖️"
-    },
-    {
-      title: "Government",
-      slug: '/au/industries/government',
-      description: "Citizens expect fast answers when they call a government office. The AI handles high call volumes, responds to common service questions, and directs callers to the right department without long wait times or dropped calls.",
-      gradient: "from-emerald-500 to-teal-600",
-      icon: "🏛️"
-    },
-  ];
+  {
+    title: "Education",
+    slug: "/au/industry/education",
+    description:
+      "Parents and students call with enrolment questions, fee enquiries, and admission requests at all hours. The AI answers every call, collects the right details, and routes serious enquiries to the right staff member without delay.",
+    gradient: "from-rose-500 to-pink-600",
+    icon: GraduationCap,
+  },
+  {
+    title: "Legal",
+    slug: "/au/industries/legal",
+    description:
+      "Every missed call from a potential client is a case lost. The AI answers instantly, captures key case details, and books consultation appointments, so your lawyers stay focused on billable work instead of the phone.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: Scale,
+  },
+  {
+    title: "Government",
+    slug: "/au/industries/government",
+    description:
+      "Citizens expect fast answers when they call a government office. The AI handles high call volumes, responds to common service questions, and directs callers to the right department without long wait times or dropped calls.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: Landmark,
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "First ring, every time", human: "20 to 45 seconds" },
@@ -292,30 +298,11 @@ export default function AIWorkflowAutomationPage() {
                 </h2>
                 <p className="text-muted-foreground">Our AI workflow automation services work best when missed calls directly translate into lost revenue.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i}>
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+              <IndustryCards
+                items={useCases}
+                fadeInUp={fadeInUp}
+                staggerContainer={staggerContainer}
+              />
             </div>
           </section>
 

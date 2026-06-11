@@ -5,7 +5,9 @@ import {
   Mic2, Calendar, Clock, PhoneForwarded,
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, ShieldCheck, Zap,
-  BarChart3, Users, Headphones, Star,
+  BarChart3, Users, Headphones, Star, Landmark,
+  
+  Wrench,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -13,7 +15,8 @@ import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
-
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
   return (
@@ -113,28 +116,31 @@ export default function AICommunicationPlatformPage() {
   ];
 
   const useCases = [
-    {
-      title: "Government",
-      slug: '/au/industries/government',
-      description: "Resident inquiries, service requests, permit questions, and after-hours reporting. The platform handles routine traffic at scale and escalates urgent matters to the right department without delay.",
-      gradient: "from-blue-500 to-indigo-600",
-      icon: "🏛️"
-    },
-    {
-      title: "Security",
-      slug: '/au/industries/security',
-      description: "Alarm responses, site access requests, urgent callbacks at any hour. The AI screens incoming traffic, prioritizes real alerts over routine queries, and gets the right responder moving fast.",
-      gradient: "from-slate-500 to-slate-700",
-      icon: "🛡️"
-    },
-    {
-      title: "Tradies",
-      slug: '/au/industries/tradies',
-      description: "Job requests, quote inquiries, callback bookings. The platform takes down the details while you are on site, so no work order slips past during a busy day.",
-      gradient: "from-orange-500 to-amber-600",
-      icon: "🔧"
-    },
-  ];
+  {
+    title: "Government",
+    slug: "/au/industries/government",
+    description:
+      "Resident inquiries, service requests, permit questions, and after-hours reporting. The platform handles routine traffic at scale and escalates urgent matters to the right department without delay.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: Landmark,
+  },
+  {
+    title: "Security",
+    slug: "/au/industries/security",
+    description:
+      "Alarm responses, site access requests, urgent callbacks at any hour. The AI screens incoming traffic, prioritizes real alerts over routine queries, and gets the right responder moving fast.",
+    gradient: "from-slate-500 to-slate-700",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Tradies",
+    slug: "/au/industries/tradies",
+    description:
+      "Job requests, quote inquiries, callback bookings. The platform takes down the details while you are on site, so no work order slips past during a busy day.",
+    gradient: "from-orange-500 to-amber-600",
+    icon: Wrench,
+  },
+];
 
   const comparisonRows = [
     { feature: "Channel Coverage", ai: "Phone, chat, SMS, email, social", human: "One channel per tool" },
@@ -292,30 +298,11 @@ export default function AICommunicationPlatformPage() {
                 </h2>
                 <p className="text-muted-foreground">The sectors where a slow reply costs real money and a clean follow-up wins the deal.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i}>
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15 }}
-                      className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                    >
-                      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                        {uc.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                        <span>Learn more</span>
-                        <ArrowRight size={14} />
-                      </div>
-                    </motion.div>
-                  </Link>
-                ))}
-              </div>
+               <IndustryCards
+                items={useCases}
+                fadeInUp={fadeInUp}
+                staggerContainer={staggerContainer}
+              />
             </div>
           </section>
 
