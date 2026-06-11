@@ -820,7 +820,7 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
 </div>       
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
-<picture className="hidden md:block">
+<picture className="hidden lg:block">
   <source
     media="(max-width: 767px)"
     srcSet="/new32-480.webp"
@@ -841,7 +841,7 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-[95%]   ${countryConfig?.country === "au" ? "lg:top-[72%] xl:top-[72%]" : "lg:top-[73%] xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-[95%]   ${countryConfig?.country === "au" ? "lg:top-[70%] xl:top-[72%]" : "lg:top-[73%] xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
