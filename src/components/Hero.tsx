@@ -577,14 +577,16 @@ const handleMicClick = useCallback(async () => {
 </h1>
         ) : (
           <>
-          <h1
+       <h1
   className="
-    text-[clamp(2.8rem,5.5vw,4.7rem)]
+    text-[clamp(3.2rem,5vw,3.7rem)]
+    
+    2xl:text-[5rem]
     font-black
-    text-black
-    dark:text-white
     leading-[0.95]
     tracking-tight
+    text-black
+    dark:text-white
   "
 >
   Your AI Front Desk{" "}
@@ -592,7 +594,7 @@ const handleMicClick = useCallback(async () => {
     className="
       text-[clamp(2.8rem,5.2vw,4.3rem)]
       text-[#D21323]
-      drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
+      drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] 2xl:text-[4.5rem]
     "
   >
     for Aussie Businesses
@@ -603,7 +605,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:text-[22px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
+        <p className={`xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:text-[24px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Callacy handles your bookings, quotes, invoices, and customer follow-ups all in one platform. Calls get routed to the right person automatically, so nothing slips through.
