@@ -550,7 +550,7 @@ const handleMicClick = useCallback(async () => {
           {eyebrow
             ? eyebrow.toUpperCase()
             : countryConfig
-              ? `Full Front Desk For Australian Tradies `
+              ? `Full Front Desk For Australian Businesses `
               : "REVOLUTIONARY AI BREAKTHROUGH"}
         </span>
       </div>

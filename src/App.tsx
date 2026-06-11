@@ -159,6 +159,7 @@ const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
 const USroofing=lazy(()=>import("@/pages/usindustries/roofing"));
 const USinsurance=lazy(()=>import("@/pages/usindustries/Insurance"));
 const USDental=lazy(()=>import("@/pages/usindustries/dental"));
+const UStext=lazy(()=>import("@/pages/ussolutions/ai-text-messaging"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -394,6 +395,7 @@ export default function App() {
           <Route path="/solutions/ai-communication-platform">{() => <AiCommunication />}</Route>
           <Route path="/solutions/ai-custom-agents">{() => <UsCallagent />}</Route>
           <Route path="/solutions/ai-receptionist">{() => <AIreceptionistUs />}</Route>
+          <Route path="/solutions/ai-text-messaging">{() => <UStext />}</Route>
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
           <Route path="/au/solution/:slug">{() => <NewSolution countryconfig='au' />}</Route>
@@ -409,6 +411,7 @@ export default function App() {
           <Route path="/au/solutions/ai-custom-agents">{() => <AUCustom />}</Route>
           <Route path="/au/solutions/ai-communication-platform">{() => <AUcommunication />}</Route>
          <Route path="/au/solutions/ai-phone-receptionist">{() => <AIPhoneAnsweringPage />}</Route>
+         
           <Route path="/au/solutions/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
