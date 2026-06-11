@@ -156,6 +156,7 @@ const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platfo
 const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"));
 const Callacyvsvozi=lazy(()=>import("@/pages/blog/callacy-vs-vozi"));
 const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
+const HVACCompaniesAIReceptionist = lazy(() => import("@/pages/blog/hvac-companies-ai-receptionist-never-miss-call"));
 const USroofing=lazy(()=>import("@/pages/usindustries/roofing"));
 const USinsurance=lazy(()=>import("@/pages/usindustries/Insurance"));
 const USDental=lazy(()=>import("@/pages/usindustries/dental"));
@@ -515,6 +516,7 @@ export default function App() {
           <Route path="/blog/ai-receptionist-plumbing-businesses-san-francisco">{() => <USAIReceptionistPlumbingBusinessesSanFrancisco />}</Route>
           <Route path="/blog/how-to-choose-best-ai-voice-agent-business">{() => <USHowToChooseBestAIVoiceAgentBusiness />}</Route>
           <Route path="/blog/phone-answering-mistakes-small-businesses">{() => <PhoneAnsweringMistakes />}</Route>
+          <Route path="/blog/hvac-companies-ai-receptionist-never-miss-call">{() => <HVACCompaniesAIReceptionist />}</Route>
             <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
             <Route path="/blog/callacy-vs-goodcall-ai-receptionist">{() => <CallacyVsGoodcall />}</Route>
