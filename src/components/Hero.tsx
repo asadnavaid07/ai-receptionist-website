@@ -559,12 +559,22 @@ const handleMicClick = useCallback(async () => {
       <div className="relative flex flex-col lg:gap-2 xl:gap-2 2xl:gap-4 z-10">
 
         {headline ? (
-          <h1 className="text-[2.6rem] font-[900] leading-[40px] md:text-[54px] xl:text-[54px] md:font-bold 2xl:text-[59px] text-black dark:text-white md:leading-[58px] tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]">
-          Forget Hiring a Receptionist.{" "}
-          <span className="text-red-600">
-            Get a Complete Front Desk!
-          </span>
-        </h1>
+          <h1
+  className="
+    text-[clamp(2.6rem,5vw,3.7rem)]
+    font-black
+    leading-[0.95]
+    tracking-tight
+    text-black
+    dark:text-white
+    drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
+  "
+>
+  Forget Hiring a Receptionist.{" "}
+  <span className="text-red-600">
+    Get a Complete Front Desk!
+  </span>
+</h1>
         ) : (
           <>
           <h1
