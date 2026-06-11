@@ -526,7 +526,7 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       <WorldMapBackground>
  <div
-  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 xl:px-2 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
+  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-4 xl:px-2 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
 >
         
         <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
@@ -534,7 +534,7 @@ const handleMicClick = useCallback(async () => {
     <div className="flex flex-col justify-start items-start mt-8  md:mt-[2rem]">
 
       {/* Badge */}
-     <div className="border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] mb-5 xl:mb-7 max-w-fit">
+     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-1s":"mb-5"} xl:mb-7 max-w-fit`}>
         <span className="spark">
           
             <img
@@ -567,18 +567,33 @@ const handleMicClick = useCallback(async () => {
         </h1>
         ) : (
           <>
-            <h1 className="text-[2.5rem] font-[900] sm:text-[60px] text-black dark:text-white leading-[40px] lg:text-[74px] xl:text-[66px] 2xl:text-[4.7rem] md:font-bold md:leading-[49px] tracking-tight">
-              Your AI Front Desk{" "}
-             <span className="text-[2.5rem] font-[900] sm:text-[50px] text-[#D21323] leading-[40px] lg:text-[61px] mt-2 xl:text-[64px] 2xl:text-[4.5rem] xl:text-6xl md:font-bold md:leading-[49px]  tracking-tight drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)] ">
-              for Aussie Businesses
-            </span>
-            </h1>
+          <h1
+  className="
+    text-[clamp(2.5rem,6vw,4.7rem)]
+    font-black
+    text-black
+    dark:text-white
+    leading-[0.95]
+    tracking-tight
+  "
+>
+  Your AI Front Desk{" "}
+  <span
+    className="
+      text-[clamp(2.2rem,5.3vw,4.3rem)]
+      text-[#D21323]
+      drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
+    "
+  >
+    for Aussie Businesses
+  </span>
+</h1>
            
           </>
         )}
 
         {/* Paragraph */}
-        <p className="xl:mt-3 text-[17px] sm:text-[15px] md:text-[18px] mt-2 2xl:text-[22px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8">
+        <p className={`xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-2 2xl:text-[22px] text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Callacy handles your bookings, quotes, invoices, and customer follow-ups all in one platform. Calls get routed to the right person automatically, so nothing slips through.
@@ -623,7 +638,7 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
         loading="lazy"
         width="156"
         height="60"
-        className="w-[90px] xl:w-[156px] h-auto object-contain"
+        className="w-[90px] md:w-[120px] xl:w-[156px] h-auto object-contain"
       />
 
       <div className="
