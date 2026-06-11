@@ -31,11 +31,21 @@ import {
   ShoppingCart,
   Scale,
   Landmark,
+  Hospital,
+  Smile,
+  Bone,
+  Footprints,
+  Activity,
+  PawPrint,
+  CircleDot,
+  Droplets,
+  CarFront,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "./layout/public-footer";
+import { fadeInUp, staggerContainer } from "./landing/animations";
 
 /* ─── Inline SolutionCard ─── */
 interface SolutionCardProps {
@@ -163,111 +173,238 @@ export default function IndustriesPage() {
     canonical: "https://callacy.com/au/industries",
   });
 
+  // Toggle that filters the industry grid. "View All" is the default.
+  const [activeCategory, setActiveCategory] = useState<string>("View All");
+
  const industryCards = [
   {
     title: "Healthcare",
+    subtitle: "Patient Experience",
     description:
       "Support patient communication with intelligent voice automation for appointment requests, inquiry handling, follow-ups, and routing urgent calls.",
     icon: Stethoscope,
     href: "/au/industries/healthcare",
     gradient: "from-rose-500 to-pink-600",
+    features: ["Appointment booking", "Intake triage", "After-hours", "Follow-ups"],
   },
   {
     title: "Real Estate",
+    subtitle: "Sales & Property Management",
     description:
       "Capture buyer and seller inquiries instantly, qualify leads, schedule property viewings, and follow up automatically so no opportunity slips through.",
     icon: Building2,
     href: "/au/industries/real-estate",
     gradient: "from-blue-500 to-indigo-600",
+    features: ["Lead qualification", "Inspections", "Maintenance routing", "Follow-ups"],
   },
   {
     title: "Financial Services",
+    subtitle: "Advisors & Firms",
     description:
       "Handle client inquiries, appointment scheduling, loan and mortgage queries, and provide professional support for banks, advisors, and financial institutions.",
     icon: Landmark,
     href: "/au/industries/financial-services",
     gradient: "from-emerald-500 to-teal-600",
+    features: ["Client onboarding", "Appointment booking", "Secure intake", "Compliance-aware"],
   },
   {
     title: "Legal",
+    subtitle: "Law Firms & Intake",
     description:
       "Handle client intake conversations professionally, collect initial case details, schedule consultations, and keep communication flowing.",
     icon: Scale,
     href: "/au/industries/legal",
     gradient: "from-violet-500 to-purple-600",
+    features: ["Client intake", "Consultation booking", "Conflict screening", "Call logging"],
   },
   {
     title: "Education",
+    subtitle: "Schools & Training",
     description:
       "Help manage student inquiries, admissions communication, program information requests, parent calls, and administrative follow-ups.",
     icon: GraduationCap,
     href: "/au/industry/education",
     gradient: "from-cyan-500 to-sky-600",
+    features: ["Enrolment queries", "Fee questions", "Parent comms", "Smart routing"],
   },
   {
     title: "E-commerce & Retail",
+    subtitle: "Online Stores",
     description:
       "Automate customer support, handle order inquiries, product information requests, delivery updates, and after-sales service for online stores.",
     icon: ShoppingCart,
     href: "/au/industries/e-commerce",
     gradient: "from-amber-500 to-orange-600",
+    features: ["Order inquiries", "Returns & refunds", "Stock questions", "After-hours"],
   },
   {
     title: "Hospitality & Travel",
+    subtitle: "Hotels & Travel",
     description:
       "Improve guest experience by automating reservations, booking inquiries, service requests, confirmations, and travel-related customer support.",
     icon: Plane,
     href: "/au/industries/hospital-travel",
     gradient: "from-fuchsia-500 to-pink-600",
+    features: ["Reservations", "Booking changes", "Group inquiries", "Itineraries"],
   },
   {
     title: "Tradies",
+    subtitle: "Trades & Services",
     description:
       "Manage service requests, quote inquiries, emergency callouts, appointment confirmations, and customer coordination for trades and home services.",
     icon: Wrench,
     href: "/au/industries/tradies",
     gradient: "from-emerald-500 to-teal-600",
+    features: ["Emergency callouts", "Job booking", "On-the-spot quotes", "Skill-based routing"],
   },
   {
     title: "Automotive",
+    subtitle: "Service & Sales",
     description:
       "Assist with service bookings, test drive requests, customer inquiries, trade-in interest, and parts-related calls.",
     icon: Car,
     href: "/au/industries/automotive",
     gradient: "from-orange-500 to-amber-600",
+    features: ["Service bookings", "Parts inquiries", "Rego inspections", "Quote requests"],
   },
   {
     title: "Recruitment & HR",
+    subtitle: "Hiring & HR",
     description:
       "Streamline hiring workflows with AI voice conversations that help screen applicants, answer candidate questions, and schedule interviews.",
     icon: Users,
     href: "/au/industries/recruitment-hr",
     gradient: "from-yellow-500 to-orange-600",
+    features: ["Candidate screening", "Interview scheduling", "Reference checks", "Follow-ups"],
   },
   {
     title: "Government",
+    subtitle: "Public Services",
     description:
       "Provide efficient public service communication, handle citizen inquiries, appointment scheduling, and information requests with professional tone.",
     icon: Globe,
     href: "/au/industries/government",
     gradient: "from-slate-600 to-blue-700",
+    features: ["Citizen queries", "Appointment booking", "Department routing", "Info requests"],
   },
   {
     title: "Security",
+    subtitle: "Monitoring & Patrol",
     description:
       "Manage alarm responses, service inquiries, quote requests, and customer support for security systems and protection services.",
     icon: Shield,
     href: "/au/industries/security",
     gradient: "from-zinc-700 to-slate-800",
+    features: ["Alarm callouts", "Monitoring queries", "Patrol requests", "Scheduling"],
+  },
+  {
+    title: "Medical Clinic",
+    subtitle: "Clinics & Practices",
+    description:
+      "Handle patient inquiries, appointment booking, and follow-ups around the clock so your front desk never misses a call, even at peak times.",
+    icon: Hospital,
+    href: "/au/industry/medical-clinic",
+    gradient: "from-sky-500 to-blue-600",
+    features: ["Patient inquiries", "Appointment booking", "Follow-ups", "After-hours"],
+  },
+  {
+    title: "Dental",
+    subtitle: "Dental Clinics",
+    description:
+      "Book check-ups, send reminders, and answer billing and treatment questions with a calm, reassuring voice for nervous patients.",
+    icon: Smile,
+    href: "/au/industry/dental",
+    gradient: "from-teal-500 to-cyan-600",
+    features: ["Appointment booking", "Reminders", "Billing queries", "Recalls"],
+  },
+  {
+    title: "Chiropractor",
+    subtitle: "Allied Health",
+    description:
+      "Keep your appointment book full with automated bookings, reminders, and new-patient handling for chiropractic clinics.",
+    icon: Bone,
+    href: "/au/industry/chiropractor",
+    gradient: "from-emerald-500 to-green-600",
+    features: ["Bookings", "Reminders", "New patients", "Follow-ups"],
+  },
+  {
+    title: "Podiatrist",
+    subtitle: "Allied Health",
+    description:
+      "Patient calls answered and appointments booked automatically, day or night, with no extra staff required for your podiatry clinic.",
+    icon: Footprints,
+    href: "/au/industry/podiatrist",
+    gradient: "from-indigo-500 to-violet-600",
+    features: ["Appointment booking", "Patient calls", "Reminders", "After-hours"],
+  },
+  {
+    title: "Physiotherapist",
+    subtitle: "Allied Health",
+    description:
+      "Book sessions and answer patient calls without interrupting treatment, keeping your physio schedule full around the clock.",
+    icon: Activity,
+    href: "/au/industry/physiotherapist",
+    gradient: "from-cyan-500 to-teal-600",
+    features: ["Session booking", "Reminders", "Patient calls", "Rebooking"],
+  },
+  {
+    title: "Vet",
+    subtitle: "Veterinary Clinics",
+    description:
+      "Every call answered and every appointment booked without interrupting care, built for busy veterinary clinics.",
+    icon: PawPrint,
+    href: "/au/industry/vet",
+    gradient: "from-amber-500 to-yellow-600",
+    features: ["Appointment booking", "Patient calls", "Reminders", "After-hours"],
+  },
+  {
+    title: "Tire Shop",
+    subtitle: "Automotive Services",
+    description:
+      "Appointment bookings and customer calls handled automatically, so your tyre shop keeps a full calendar without the admin.",
+    icon: CircleDot,
+    href: "/au/industry/tire-shop",
+    gradient: "from-zinc-600 to-slate-700",
+    features: ["Bookings", "Customer calls", "Quotes", "Reminders"],
+  },
+  {
+    title: "Car Wash",
+    subtitle: "Automotive Services",
+    description:
+      "Take bookings and answer customer calls automatically, 24/7, so your car wash stays busy without the extra effort.",
+    icon: Droplets,
+    href: "/au/industry/car-wash",
+    gradient: "from-blue-500 to-cyan-600",
+    features: ["Bookings", "Customer calls", "Memberships", "Reminders"],
+  },
+  {
+    title: "Mechanic Shop",
+    subtitle: "Automotive Services",
+    description:
+      "Job bookings, customer calls, and follow-ups handled without lifting a finger, built for mechanic shops too busy to answer the phone.",
+    icon: Wrench,
+    href: "/au/industry/mechanic-shop",
+    gradient: "from-orange-500 to-red-600",
+    features: ["Job bookings", "Customer calls", "Quotes", "Follow-ups"],
+  },
+  {
+    title: "Car Dealership",
+    subtitle: "Automotive Sales",
+    description:
+      "Qualify leads, book test drives, and handle trade-in and finance inquiries automatically, running for your dealership 24/7.",
+    icon: CarFront,
+    href: "/au/industry/car-dealership",
+    gradient: "from-rose-500 to-orange-600",
+    features: ["Lead qualification", "Test drives", "Trade-ins", "Finance queries"],
   },
 ];
 
 // Group the industry cards above into the four browse categories.
 const industryCategories = [
   { title: "Home Services", icon: Wrench, names: ["Tradies", "Security"] },
-  { title: "Healthcare", icon: Stethoscope, names: ["Healthcare"] },
+  { title: "Healthcare", icon: Stethoscope, names: ["Healthcare", "Medical Clinic", "Dental", "Chiropractor", "Podiatrist", "Physiotherapist", "Vet"] },
   { title: "Professional Services", icon: Briefcase, names: ["Real Estate", "Financial Services", "Legal", "Education", "Recruitment & HR", "Government"] },
-  { title: "Retail & Hospitality", icon: ShoppingCart, names: ["E-commerce & Retail", "Hospitality & Travel", "Automotive"] },
+  { title: "Retail & Hospitality", icon: ShoppingCart, names: ["E-commerce & Retail", "Hospitality & Travel", "Automotive", "Tire Shop", "Car Wash", "Mechanic Shop", "Car Dealership"] },
 ];
 
   const features = [
@@ -451,43 +588,95 @@ const industryCategories = [
              Callacy AI voice platform is built for industries, helping businesses automate conversations with context, speed, and consistency.
                 </p>
               </div>
-              <div className="space-y-16">
-                {industryCategories.map((category) => {
-                  const cards = industryCards.filter((c) => category.names.includes(c.title));
-                  if (cards.length === 0) return null;
-                  const CategoryIcon = category.icon;
-
+              {/* Category toggles — "View All" is the default */}
+              <div className="mb-12 flex flex-wrap justify-center gap-3">
+                {["View All", ...industryCategories.map((c) => c.title)].map((label) => {
+                  const active = activeCategory === label;
                   return (
-                    <div key={category.title}>
-                      {/* Category header */}
-                      <div className="mb-8 flex items-center gap-3">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-lg">
-                          <CategoryIcon size={22} />
-                        </div>
-                        <div>
-                          <h3 className="text-2xl font-bold text-foreground">{category.title}</h3>
-                          <div className="mt-2 h-px w-24 bg-gradient-to-r from-violet-500 to-transparent" />
-                        </div>
-                      </div>
-
-                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {cards.map((industry, idx) => (
-                          <Link key={industry.title} href={industry.href}>
-                            <SolutionCard
-                              title={industry.title}
-                              description={industry.description}
-                              icon={industry.icon}
-                              href={industry.href}
-                              index={idx}
-                              gradient={industry.gradient}
-                            />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
+                    <button
+                      key={label}
+                      onClick={() => setActiveCategory(label)}
+                      className={`px-5 py-2.5 rounded-full text-sm font-semibold border transition-all ${
+                        active
+                          ? "bg-red-600 text-white border-transparent shadow-lg shadow-violet-500/20"
+                          : "bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-violet-400"
+                      }`}
+                    >
+                      {label}
+                    </button>
                   );
                 })}
               </div>
+
+              <motion.div
+                key={activeCategory}
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true }}
+                variants={staggerContainer}
+                className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              >
+                {(activeCategory === "View All"
+                  ? industryCards
+                  : industryCards.filter((c) =>
+                      industryCategories
+                        .find((cat) => cat.title === activeCategory)
+                        ?.names.includes(c.title)
+                    )
+                ).map((industry) => (
+                  <motion.div
+                    key={industry.title}
+                    variants={fadeInUp}
+                    whileHover={{ y: -8 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  >
+                    <Link href={industry.href} className="block h-full">
+                      <div className="h-full relative group cursor-pointer">
+                        <div
+                          className={`absolute -inset-2 bg-gradient-to-r ${industry.gradient} rounded-[2rem] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`}
+                        />
+
+                        <div className="h-full relative rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+                          <div className={`h-2 w-full bg-gradient-to-r ${industry.gradient}`} />
+
+                          <div className="p-8">
+                            <div className="flex items-center gap-4 mb-6">
+                              <div
+                                className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${industry.gradient} text-white`}
+                              >
+                                <industry.icon className="w-6 h-6" />
+                              </div>
+                              <div>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight">
+                                  {industry.title}
+                                </h3>
+                                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                                  {industry.subtitle}
+                                </p>
+                              </div>
+                            </div>
+
+                            <p className="text-slate-600 dark:text-slate-400 text-sm mb-8 leading-relaxed">
+                              {industry.description}
+                            </p>
+
+                            <div className="flex flex-wrap gap-2">
+                              {industry.features.map((feature, fIndex) => (
+                                <span
+                                  key={fIndex}
+                                  className="px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/5"
+                                >
+                                  {feature}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
+                ))}
+              </motion.div>
             </div>
           </section>
 

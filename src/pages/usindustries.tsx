@@ -41,6 +41,7 @@ import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 
 /* ─── Inline SolutionCard ─── */
 interface SolutionCardProps {
@@ -209,118 +210,149 @@ export default function IndustriesPage() {
     canonical: "https://callacy.com/industries",
   });
 
+  // Toggle that filters the industry grid. "View All" is the default.
+  const [activeCategory, setActiveCategory] = useState<string>("View All");
+
 const industryCards = [
   {
     title: "Real Estate",
+    subtitle: "Sales & Property Management",
     description:
       "Capture buyer and seller inquiries instantly, qualify leads, schedule property viewings, and follow up automatically so no opportunity slips through.",
     icon: Building2,
     href: "/industries/real-estate",
     gradient: "from-blue-500 to-indigo-600",
+    features: ["Lead qualification", "Showings", "Maintenance routing", "Follow-ups"],
   },
   {
     title: "Healthcare",
+    subtitle: "Patient Experience",
     description:
       "Support patient communication with intelligent voice automation for appointment requests, inquiry handling, follow-ups, and routing urgent calls.",
     icon: Stethoscope,
     href: "/industries/healthcare",
     gradient: "from-rose-500 to-pink-600",
+    features: ["Appointment booking", "Intake triage", "After-hours", "Follow-ups"],
   },
   {
     title: "Dental",
+    subtitle: "Clinics & Practices",
     description:
       "Streamline patient scheduling, handle appointment confirmations, insurance queries, and follow-up care reminders with professional AI voice interactions.",
     icon: Smile,
     href: "/industry/dental",
     gradient: "from-teal-500 to-cyan-600",
+    features: ["New patient scheduling", "Reminders", "Insurance queries", "Recalls"],
   },
   {
     title: "Law Firm",
+    subtitle: "Legal & Intake",
     description:
       "Handle client intake, initial consultations, case inquiries, and document requests professionally while maintaining confidentiality and responsiveness.",
     icon: Scale,
     href: "/industries/law-firm",
     gradient: "from-violet-500 to-purple-600",
+    features: ["Client intake", "Consultation booking", "Case inquiries", "Call logging"],
   },
   {
     title: "HVAC",
+    subtitle: "Home Services",
     description:
       "Manage emergency repair calls, maintenance scheduling, quote requests, and customer service for heating, ventilation, and air conditioning services.",
     icon: Wind,
     href: "/industries/hvac",
     gradient: "from-amber-500 to-orange-600",
+    features: ["Emergency dispatch", "Maintenance scheduling", "Quote requests", "Tune-ups"],
   },
   {
     title: "Plumbing",
+    subtitle: "Home Services",
     description:
       "Respond quickly to emergency calls, schedule repairs, provide quotes, and handle routine maintenance requests for plumbing services.",
     icon: Droplets,
     href: "/industries/plumbing",
     gradient: "from-blue-500 to-cyan-600",
+    features: ["Emergency calls", "Job booking", "Technician dispatch", "Quotes"],
   },
   {
     title: "Electricians",
+    subtitle: "Home Services",
     description:
       "Handle service calls, emergency electrical issues, installation quotes, and maintenance scheduling with fast and reliable AI communication.",
     icon: Zap,
     href: "/industries/electrician",
     gradient: "from-yellow-500 to-amber-600",
+    features: ["Service requests", "Estimates", "Job scheduling", "After-hours"],
   },
   {
     title: "Roofing",
+    subtitle: "Home Services",
     description:
       "Capture roof repair and replacement inquiries, schedule inspections, provide quotes, and manage follow-ups for residential and commercial properties.",
     icon: Home,
     href: "/industry/roofing",
     gradient: "from-slate-500 to-stone-600",
+    features: ["Inspection requests", "Quote follow-ups", "Storm response", "Scheduling"],
   },
   {
     title: "Locksmith",
+    subtitle: "Home Services",
     description:
       "Respond to emergency lockout situations, handle key replacement requests, security system inquiries, and schedule lock installations efficiently.",
     icon: Lock,
     href: "/industries/locksmith",
     gradient: "from-zinc-600 to-slate-700",
+    features: ["Lockout response", "Key duplication", "Install scheduling", "24/7 coverage"],
   },
   {
     title: "Automotive",
+    subtitle: "Service & Sales",
     description:
       "Assist with service bookings, test drive requests, customer inquiries, trade-in interest, and parts-related calls while maintaining experience.",
     icon: Car,
     href: "/industries/automotive",
     gradient: "from-orange-500 to-amber-600",
+    features: ["Service booking", "Parts inquiries", "Trade-ins", "Reminders"],
   },
   {
     title: "Insurance",
+    subtitle: "Policies & Claims",
     description:
       "Handle policy inquiries, claims reporting, renewal reminders, and customer support with clear and professional AI voice conversations.",
     icon: Shield,
     href: "/industry/insurance",
     gradient: "from-emerald-500 to-teal-600",
+    features: ["Policy inquiries", "Claims routing", "Renewals", "Lead follow-ups"],
   },
   {
     title: "Salons & Spa",
+    subtitle: "Beauty & Wellness",
     description:
       "Manage appointment bookings, rescheduling, service inquiries, and customer reminders for salons, spas, and beauty services.",
     icon: Sparkles,
     href: "/industries/salon-and-spa",
     gradient: "from-pink-500 to-rose-600",
+    features: ["Appointment booking", "Availability", "Rebooking", "Reminders"],
   },
   {
     title: "Restaurants",
+    subtitle: "Food & Hospitality",
     description:
       "Take reservations, handle takeout and delivery orders, answer menu questions, and manage customer inquiries efficiently.",
     icon: UtensilsCrossed,
     href: "/industries/resturant",
     gradient: "from-red-500 to-orange-600",
+    features: ["Reservations", "Menu inquiries", "Waitlist", "Takeout orders"],
   },
   {
     title: "Education",
+    subtitle: "Schools & Training",
     description:
       "Help manage student inquiries, admissions communication, program information requests, parent calls, and administrative follow-ups.",
     icon: GraduationCap,
     href: "/industries/education",
     gradient: "from-cyan-500 to-sky-600",
+    features: ["Enrollment inquiries", "Class scheduling", "Parent comms", "Smart routing"],
   },
 
 ];
@@ -514,43 +546,95 @@ const industryCategories = [
              Callacy AI voice platform is built for industries, helping businesses automate conversations with context, speed, and consistency.
                 </p>
               </div>
-              <div className="space-y-16">
-                {industryCategories.map((category) => {
-                  const cards = industryCards.filter((c) => category.names.includes(c.title));
-                  if (cards.length === 0) return null;
-                  const CategoryIcon = category.icon;
-
+              {/* Category toggles — "View All" is the default */}
+              <div className="mb-12 flex flex-wrap justify-center gap-3">
+                {["View All", ...industryCategories.map((c) => c.title)].map((label) => {
+                  const active = activeCategory === label;
                   return (
-                    <div key={category.title}>
-                      {/* Category header */}
-                      <div className="mb-8 flex items-center gap-3">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-lg">
-                          <CategoryIcon size={22} />
-                        </div>
-                        <div>
-                          <h3 className="text-2xl font-bold text-foreground">{category.title}</h3>
-                          <div className="mt-2 h-px w-24 bg-gradient-to-r from-violet-500 to-transparent" />
-                        </div>
-                      </div>
-
-                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {cards.map((industry, idx) => (
-                          <Link key={industry.title} href={industry.href}>
-                            <SolutionCard
-                              title={industry.title}
-                              description={industry.description}
-                              icon={industry.icon}
-                              href={industry.href}
-                              index={idx}
-                              gradient={industry.gradient}
-                            />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
+                    <button
+                      key={label}
+                      onClick={() => setActiveCategory(label)}
+                      className={`px-5 py-2.5 rounded-full text-sm font-semibold border transition-all ${
+                        active
+                          ? "bg-red-600 text-white border-transparent shadow-lg shadow-violet-500/20"
+                          : "bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-violet-400"
+                      }`}
+                    >
+                      {label}
+                    </button>
                   );
                 })}
               </div>
+
+              <motion.div
+                key={activeCategory}
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true }}
+                variants={staggerContainer}
+                className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              >
+                {(activeCategory === "View All"
+                  ? industryCards
+                  : industryCards.filter((c) =>
+                      industryCategories
+                        .find((cat) => cat.title === activeCategory)
+                        ?.names.includes(c.title)
+                    )
+                ).map((industry) => (
+                  <motion.div
+                    key={industry.title}
+                    variants={fadeInUp}
+                    whileHover={{ y: -8 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  >
+                    <Link href={industry.href} className="block h-full">
+                      <div className="h-full relative group cursor-pointer">
+                        <div
+                          className={`absolute -inset-2 bg-gradient-to-r ${industry.gradient} rounded-[2rem] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`}
+                        />
+
+                        <div className="h-full relative rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-black overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+                          <div className={`h-2 w-full bg-gradient-to-r ${industry.gradient}`} />
+
+                          <div className="p-8">
+                            <div className="flex items-center gap-4 mb-6">
+                              <div
+                                className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${industry.gradient} text-white`}
+                              >
+                                <industry.icon className="w-6 h-6" />
+                              </div>
+                              <div>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight">
+                                  {industry.title}
+                                </h3>
+                                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                                  {industry.subtitle}
+                                </p>
+                              </div>
+                            </div>
+
+                            <p className="text-slate-600 dark:text-slate-400 text-sm mb-8 leading-relaxed">
+                              {industry.description}
+                            </p>
+
+                            <div className="flex flex-wrap gap-2">
+                              {industry.features.map((feature, fIndex) => (
+                                <span
+                                  key={fIndex}
+                                  className="px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/5"
+                                >
+                                  {feature}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
+                ))}
+              </motion.div>
             </div>
           </section>
 
