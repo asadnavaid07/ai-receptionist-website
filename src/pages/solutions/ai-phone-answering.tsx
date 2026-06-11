@@ -6,6 +6,9 @@ import {
   CheckCircle, ArrowRight, ChevronRight,
   ChevronDown, Phone, ShieldCheck, Zap,
   BarChart3, Users, Headphones, Star,
+  Wrench,
+  Building2,
+  Car,
 } from "lucide-react";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
@@ -13,6 +16,8 @@ import { useSEO } from "@/lib/seo";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 /* ─── Pain Point Card ─── */
 function PainCard({ title, description, color, delay }: { title: string; description: string; color: string; delay: number }) {
   return (
@@ -111,11 +116,33 @@ export default function AIPhoneAnsweringPage() {
     { title: "Live Call Handoff", description: "When a caller needs a human touch, the AI transfers seamlessly to the right team member without losing conversation context.", icon: PhoneForwarded, gradient: "from-emerald-500 to-teal-600" },
   ];
 
-  const useCases = [
-    { title: "Real Estate",slug:'/au/industries/real-estate', description: "Capture every property enquiry the moment it comes in. The AI qualifies buyers and renters, books inspection times, and routes hot leads to the right agent around the clock, with no opportunity slipping through after hours.", gradient: "from-rose-500 to-pink-600", icon: "🏠" },
-    { title: "Tradies",slug:'/au/industries/tradies', description: "Whether it is plumbing, electrical, or roofing, tradespeople cannot always pick up on site. An AI answering service handles inbound job requests, captures caller details, and schedules callbacks so no work order gets missed.", gradient: "from-blue-500 to-indigo-600", icon: "🔧" },
-    { title: "Automotive",slug:'/au/industries/automotive', description: "From dealerships to service workshops, the AI manages booking requests, service reminders, and parts enquiries around the clock, keeping your bays full and customers informed without tying up your service desk.", gradient: "from-emerald-500 to-teal-600", icon: "🚗" },
-  ];
+  
+const useCases = [
+  {
+    title: "Real Estate",
+    slug: "/au/industries/real-estate",
+    description:
+      "Capture every property enquiry the moment it comes in. The AI qualifies buyers and renters, books inspection times, and routes hot leads to the right agent around the clock, with no opportunity slipping through after hours.",
+    gradient: "from-rose-500 to-pink-600",
+    icon: Building2,
+  },
+  {
+    title: "Tradies",
+    slug: "/au/industries/tradies",
+    description:
+      "Whether it is plumbing, electrical, or roofing, tradespeople cannot always pick up on site. An AI answering service handles inbound job requests, captures caller details, and schedules callbacks so no work order gets missed.",
+    gradient: "from-blue-500 to-indigo-600",
+    icon: Wrench,
+  },
+  {
+    title: "Automotive",
+    slug: "/au/industries/automotive",
+    description:
+      "From dealerships to service workshops, the AI manages booking requests, service reminders, and parts enquiries around the clock, keeping your bays full and customers informed without tying up your service desk.",
+    gradient: "from-emerald-500 to-teal-600",
+    icon: Car,
+  },
+];
 
   const comparisonRows = [
     { feature: "Response Time", ai: "Instant (1st Ring)", human: "20–45 seconds average" },
@@ -274,29 +301,11 @@ export default function AIPhoneAnsweringPage() {
                 </h2>
                 <p className="text-muted-foreground">Custom-fit AI phone answering for the sectors where every call counts and missed enquiries cost real money.</p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i} >
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15 }}
-                    className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                  >
-                    <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg text-2xl group-hover:scale-110 transition-transform`}>
-                      {uc.icon}
-                    </div>
-                    <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm mb-6">{uc.description}</p>
-                    <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-                      <span>Learn more</span>
-                      <ArrowRight size={14} />
-                    </div>
-                  </motion.div></Link>
-                ))}
-              </div>
+             <IndustryCards
+               items={useCases}
+               fadeInUp={fadeInUp}
+               staggerContainer={staggerContainer}
+             /> 
             </div>
           </section>
 

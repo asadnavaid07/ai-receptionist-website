@@ -14,6 +14,8 @@ import { FaTooth } from "react-icons/fa";
 
 import { useSEO } from "@/lib/seo";
 import ProcessSteps from "@/components/Solution/ProcessSteps";
+import IndustryCards from "@/components/Solution/IndustryCards";
+import { fadeInUp, staggerContainer } from "@/components/landing/animations";
 function PainCard({ icon: Icon, stat, title, description, color }: { icon: any; stat: string; title: string; description: string; color: string }) {
   return (
     <motion.div
@@ -335,25 +337,11 @@ const useCases = [
                   Every business has different call handling needs. Callacy's AI answering service is configurable to your workflows, terminology, and customer expectations.
                 </p>
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((uc, i) => (
-                  <Link href={uc.slug} key={i} >
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15 }}
-                    className="group p-10 rounded-3xl border border-border/60 bg-white dark:bg-black shadow-sm hover:shadow-lg transition-all"
-                  >
-                    <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${uc.gradient} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <uc.icon size={26} className="text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-foreground mb-3">{uc.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm">{uc.description}</p>
-                  </motion.div></Link>
-                ))}
-              </div>
+              <IndustryCards
+                items={useCases}
+                fadeInUp={fadeInUp}
+                staggerContainer={staggerContainer}
+              />
             </div>
           </section>
 

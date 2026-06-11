@@ -2,10 +2,11 @@
 
 import { motion as m } from "framer-motion";
 import { Link } from "wouter";
-import { LucideIcon } from "lucide-react";
+import type { ElementType } from "react";
 
 interface IndustryCard {
-  icon: LucideIcon;
+  // Accepts both lucide-react icons and react-icons (e.g. FaTooth).
+  icon: ElementType;
   title: string;
   description: string;
   gradient: string;
