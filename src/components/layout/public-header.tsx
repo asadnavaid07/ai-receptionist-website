@@ -28,6 +28,7 @@ import {
   Droplets,
   Sparkles,
   UtensilsCrossed,
+  Hospital,
 } from "lucide-react";
 import {
   Phone,
@@ -101,11 +102,12 @@ const globalIndustries: NavItem[] = [
 
   // Healthcare
   { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
+  { name: "Medical Clinic", href: "/au/industry/medical-clinic", icon: Hospital },
   { name: "Dental", href: "/au/industry/dental", icon: SmilePlus },
-  { name: "Vet", href: "/au/industry/vet", icon: PawPrint },
   { name: "Chiropractor", href: "/au/industry/chiropractor", icon: Bone },
   { name: "Podiatrist", href: "/au/industry/podiatrist", icon: Footprints },
   { name: "Physiotherapist", href: "/au/industry/physiotherapist", icon: Activity },
+  { name: "Vet", href: "/au/industry/vet", icon: PawPrint },
   {name:"Tradies",href:"/au/industries/tradies",icon:Wrench},
   // Professional Services
   { name: "Legal", href: "/au/industries/legal", icon: Scale },
@@ -113,7 +115,6 @@ const globalIndustries: NavItem[] = [
   { name: "Education", href: "/au/industry/education", icon: GraduationCap },
      { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark }, 
   // Retail & Hospitality
-   { name: "Medical Clinic", href: "/au/industry/medical-clinic", icon: Globe },
  
 { name: "E-commerce & Retail", href: "/au/industries/e-commerce", icon: ShoppingCart },
 { name: "Hospitality & Travel", href: "/au/industries/hospital-travel", icon: Plane },
@@ -445,10 +446,10 @@ const navLinks: NavLink[] = [
       [
         "Medical Clinic",
         "Dental",
-        "Vet",
         "Chiropractor",
         "Podiatrist",
         "Physiotherapist",
+        "Vet",
       ].includes(item.name)
     ),
   },
@@ -493,9 +494,9 @@ const navLinks: NavLink[] = [
         return (
           <div
             key={group.title}
-            className="rounded-2xl  p-2 transition-all duration-300"
+            className="rounded-2xl  p-1 transition-all duration-300"
           >
-            <div className="mb-4 flex items-center gap-3">
+            <div className="mb-1 flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
                 <GroupIcon className="h-5 w-5" />
               </div>
@@ -513,19 +514,19 @@ const navLinks: NavLink[] = [
                   <h4 className="text-[15px] font-semibold text-foreground">
                     {group.title}
                   </h4>
-                  <div className="mt-2 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
+                  <div className="mt-1 h-px w-20 bg-gradient-to-r from-primary to-transparent" />
                 </div>
               )}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-0">
               {group.items?.map((item) => {
                 const Icon = item.icon;
 
                 return (
                   <Link key={item.name} href={item.href}>
-                    <span className="group/item flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-sm text-foreground/85 transition hover:bg-primary/10 hover:text-primary dark:hover:bg-white/5">
-                      <span className="flex items-center gap-3">
+                    <span className="group/item flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-sm leading-[17.7px] text-foreground/85 transition hover:bg-primary/10 hover:text-primary dark:hover:bg-white/5">
+                      <span className="flex items-center gap-1">
                         {Icon && <Icon className="h-4 w-4 shrink-0 text-primary" />}
                         {item.name}
                       </span>
@@ -542,7 +543,7 @@ const navLinks: NavLink[] = [
     </div>
 
     <Link href={isAU ? "/au/industries" : "/industries"}>
-      <span className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/10 cursor-pointer">
+      <span className=" flex items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/10 cursor-pointer">
         <Globe className="w-4 h-4 shrink-0" />
         View All Industries →
       </span>
