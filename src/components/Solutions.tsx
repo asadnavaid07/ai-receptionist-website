@@ -30,6 +30,7 @@ import {
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
+import SolutionsExplorer from "@/components/Solution/SolutionsExplorer";
 import PublicFooter from "./layout/public-footer";
 
 /* ─── Inline SolutionCard ─── */
@@ -201,19 +202,10 @@ const faqs = [
 /* ─── Main Industries Page ─── */
 export default function IndustriesPage() {
   useSEO({
-    title: "AI Voice Solutions for Every Industry | Callacy AI",
-    description: "Automate inbound calls, outbound outreach, lead qualification, and customer support with intelligent AI voice agents. Built for modern business communication.",
-    canonical: "https://callacy.com/au/industries",
+    title: "AI Voice Solutions for Australian Businesses | Callacy",
+    description: "Automate calls, bookings, lead qualification, and customer support with AI voice agents. A complete voice automation suite built for Australian businesses.",
+    canonical: "https://callacy.com/au/solutions",
   });
-
-  const solutions = [
-    { title: "AI Phone Answering", description: "Never miss another inbound business call. Our AI voice agents answer instantly, accurately capture caller intent, and deliver consistent 24/7 coverage without staffing limitations", icon: PhoneCall, href: "/solutions/ai-phone-answering", gradient: "from-rose-500 to-pink-600" },
-    { title: "AI Outbound Calling", description: "Run sales outreach, follow-up sequences, and full outbound campaigns through natural-sounding voice agents that move every prospect through your pipeline efficiently.", icon: Mic2, href: "/solutions/ai-outbound-calling", gradient: "from-violet-500 to-purple-600" },
-    { title: "AI Lead Qualification", description: "Automatically screen, score, and route incoming leads based on your specific business criteria, so your sales team only spends time on opportunities ready to convert.", icon: UserCheck, href: "/solutions/ai-lead-qualification", gradient: "from-blue-500 to-indigo-600" },
-    { title: "AI Call Center", description: "Scale customer conversations with enterprise-grade call centre automation that handles unlimited simultaneous calls, intelligent routing, and full quality oversight.", icon: Headphones, href: "/solutions/ai-call-center", gradient: "from-emerald-500 to-teal-600" },
-    { title: "AI Virtual Receptionist", description: "Deliver professional reception for modern businesses with AI agents that greet callers, manage appointments, and route enquiries with a consistent brand-aligned tone.", icon: Calendar, href: "/solutions/ai-virtual-receptionist", gradient: "from-orange-500 to-amber-600" },
-    { title: "AI Appointment Scheduling", description: "Automate complex booking and scheduling flows through fluid voice conversations that check availability, confirm slots, and sync directly with your calendar systems.", icon: Clock, href: "/solutions/ai-appointment-scheduling", gradient: "from-cyan-500 to-sky-600" },
-  ];
 
   const features = [
     { title: "Human-like Voice", description: "Low-latency, natural-sounding neural voices with emotional intelligence that callers genuinely engage with.", icon: Mic2, color: "text-rose-500", bg: "bg-rose-500/10" },
@@ -244,8 +236,8 @@ export default function IndustriesPage() {
 
   return (
     <>
-      <title>AI Voice Solutions for Every Industry | Callacy AI</title>
-      <meta name="description" content="Automate inbound calls, outbound outreach, lead qualification, and customer support with intelligent AI voice agents." />
+      <title>AI Voice Solutions for Australian Businesses | Callacy</title>
+      <meta name="description" content="Automate calls, bookings, lead qualification, and customer support with AI voice agents. A complete voice automation suite built for Australian businesses." />
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Background blobs */}
@@ -416,19 +408,7 @@ export default function IndustriesPage() {
                 <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                  A comprehensive voice automation suite designed to transform how your business communicates with leads, customers, and prospects across every channel and time zone.</p>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {solutions.map((solution, idx) => (
-                  <SolutionCard
-                    key={idx}
-                    title={solution.title}
-                    description={solution.description}
-                    icon={solution.icon}
-                    href={solution.href}
-                    index={idx}
-                    gradient={solution.gradient}
-                  />
-                ))}
-              </div>
+              <SolutionsExplorer prefix="/au" />
             </div>
           </section>
 
