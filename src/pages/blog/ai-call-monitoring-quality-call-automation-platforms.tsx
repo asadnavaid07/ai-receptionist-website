@@ -1,6 +1,7 @@
 import PublicFooter from '@/components/layout/public-footer';
 import TableOfContents from "@/components/blog/TableOfContents";
 import PublicHeader from '@/components/layout/public-header';
+import ExploreAISummary from "@/components/blog/ExploreAISummary";
 import { Link } from "wouter";
 import { useSEO } from "@/lib/seo";
 const BlogPost = () => {
@@ -12,8 +13,12 @@ const BlogPost = () => {
       <meta property="og:type" content="article" />
       
       <PublicHeader />
-      <article className="max-w-4xl mx-auto px-4 py-12 prose prose-lg prose-gray mt-10 dark:prose-invert">
+      <article className="max-w-5xl mx-auto px-1 ml-40 py-12 prose prose-lg prose-gray mt-10 dark:prose-invert">
         <h1>How AI Call Monitoring Ensures Quality in Call Automation Platforms</h1>
+        <ExploreAISummary
+          title="How AI Call Monitoring Ensures Quality in Call Automation Platforms"
+          url="https://callacy.com/au/blog/ai-call-monitoring-quality-call-automation-platforms"
+        />
            <img 
                   src="/BlogPictures/ai-call-monitoring-quality-call-automation-platforms.webp" 
                   alt="AI Call Monitoring Ensures Quality in Call Automation Platforms"
