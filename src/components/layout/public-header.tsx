@@ -154,7 +154,7 @@ const usIndustries: NavItem[] = [
   { name: "Restaurants", href: "/industries/resturant", icon: UtensilsCrossed },
 ];
 const solutions: NavItem[] = [
-    { name: "AI Receptionist", href: "/au/solutions/ai-receptionist", icon: Workflow },
+    { name: "AI Receptionist", href: "/au/solution/ai-receptionist", icon: Workflow },
   { name: "AI Phone Answering", href: "/au/solutions/ai-phone-answering", icon: Phone },
   { name: "AI Outbound Calling", href: "/au/solutions/ai-outbound-calling", icon: PhoneCall },
   { name: "AI Appointment Booking", href: "/au/solutions/ai-appointment-booking", icon: Calendar },
