@@ -360,6 +360,180 @@ const howItWorks = [
             </div>
           </div>
         </section>
+        <section className="bg-black dark:bg-transparent text-white py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="relative rounded-2xl overflow-hidden"
+              >
+                <img
+                  src="/USIndustriesFeatures/answer-calls-anytime.webp"
+                  alt="Answer every patient call at any time"
+                  className="w-full h-72 object-cover rounded-2xl opacity-70"
+                />
+                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>
+                      Patient
+                    </p>
+                    <p className="text-white text-sm font-medium">
+                      I need to book an appointment for my child — it's urgent.
+                    </p>
+                  </div>
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
+                      Callacy AI
+                    </p>
+                    <p className="text-gray-900 dark:text-white text-sm">
+                      Of course. I have slots available today at 2 PM and 4 PM. Which works better for you?
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+                  24/7 Answering Service for Healthcare
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  Answer Every Patient Call at Any Time of Day
+                </h2>
+                <p className="text-gray-400 text-lg leading-relaxed">
+                  Callacy works as a full-time answering service for your healthcare business,
+                  available around the clock, including nights, weekends, and public holidays. Unlike
+                  voicemail or a generic call center, it understands healthcare, knows how to greet
+                  patients, gathers the right information, and routes calls by urgency so your team
+                  stays in control without being tied to the phone.
+                </p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── SECTION 4: FEATURE — AUTOMATE ROUTINE CALLS ── */}
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+                  Automated Appointment Scheduling for Healthcare
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  Automate Routine Phone Calls and Capture Crucial Information
+                </h2>
+                <p className="text-gray-400 text-lg leading-relaxed">
+                  Booking an appointment should not require a 10-minute phone call. With Callacy's
+                  automated appointment scheduling for healthcare, patients can schedule, reschedule,
+                  or confirm appointments directly over the phone, and every detail, including patient
+                  information, reason for visit, and preferred time slots, is sent straight into your
+                  workflow without any manual effort.
+                </p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="relative rounded-2xl overflow-hidden"
+              >
+                <img
+                  src="/USIndustriesFeatures/automate-routine-calls.webp"
+                  alt="Automate routine phone calls"
+                  className="w-full h-72 object-cover rounded-2xl opacity-70"
+                />
+                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
+                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>
+                      Patient
+                    </p>
+                    <p className="text-white text-sm font-medium">
+                      Can I reschedule my Tuesday appointment to Thursday?
+                    </p>
+                  </div>
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
+                      Callacy AI
+                    </p>
+                    <p className="text-gray-900 dark:text-white text-sm">
+                      Done. I've moved your appointment to Thursday at 10 AM. You'll receive a confirmation shortly.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── SECTION 5: FEATURE — TRANSCRIPTION ACCURACY ── */}
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="relative rounded-2xl overflow-hidden"
+              >
+                <img
+                  src="/USIndustriesFeatures/transcription-accuracy.webp"
+                  alt="99.8% transcription accuracy"
+                  className="w-full h-72 object-cover rounded-2xl opacity-60"
+                />
+                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>
+                      Patient
+                    </p>
+                    <p className="text-white text-sm font-medium">
+                      This is Sarah Jones — I need a refill for my blood pressure medication.
+                    </p>
+                  </div>
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
+                      Callacy AI
+                    </p>
+                    <p className="text-gray-900 dark:text-white text-sm">
+                      Got it, Sarah. I've logged your request and sent it to your doctor. Expect a callback within 2 hours.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+                  Message Accuracy
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  Take Messages with 99.8% Transcription Accuracy
+                </h2>
+                <p className="text-gray-400 text-lg leading-relaxed">
+                  When a patient leaves a message, every word matters. Callacy captures call details
+                  with 99.8% transcription accuracy and delivers clean, complete records to your team
+                  after every call, including patient name, contact number, reason for calling, and
+                  any follow-up needed.
+                </p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
          <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
