@@ -1087,7 +1087,7 @@ const howItWorks = [
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-6">
 Stop Missing Valuable Calls    </h1>
               <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
                Every missed call is a missed patient and a missed opportunity. With Callacy's AI receptionist for healthcare, your practice stays accessible, professional, and responsive around the clock. Give your team the support they deserve and your patients the experience they expect.
@@ -1095,7 +1095,7 @@ Stop Missing Valuable Calls    </h1>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white px-8 py-4">
+                  <Button size="lg" variant="outline" className="border-black bg-red-600  hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>
