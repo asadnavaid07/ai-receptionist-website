@@ -43,6 +43,15 @@ const blogPosts = [
     readTime: "12 min",
   },
   {
+    slug: "/au/blog/ai-outbound-calling-home-service-businesses-australia",
+    title: "AI Outbound Calling for Home Service Businesses in Australia",
+    excerpt: "Australian home service businesses lose $8 billion a year to missed calls and unfollowed quotes. Here's how AI-driven outbound calling helps plumbers, electricians, and HVAC businesses automatically recover revenue.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "13 min",
+  },
+  {
     slug: "/au/blog/ai-receptionist-vs-virtual-assistant-australia",
     title: "AI Receptionist vs Virtual Assistant: 7 Key Differences",
     excerpt: "AI receptionist vs virtual assistant: two different tools for two different problems. See the 7 key differences in cost, availability, and function, and find out which one your Australian business actually needs.",
