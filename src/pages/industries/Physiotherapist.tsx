@@ -26,6 +26,7 @@ import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import { Link } from "wouter";
 
 export default function HealthcarePage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
@@ -356,8 +357,8 @@ const healthcareWorkflows = [
         <p className="text-gray-400 text-lg leading-relaxed">
           Callacy works as a full-time answering service for your physiotherapy
           practice, available around the clock, including nights, weekends, and
-          public holidays. Unlike voicemail or a generic call center, it
-          understands healthcare, knows how to greet patients, gathers the right
+          public holidays. Unlike voicemail or a generic <Link href='/au/solutions/ai-call-center' className='text-primary underline'>call center</Link>, it
+          understands <Link href='/au/industries/healthcare' className='text-primary underline'>healthcare</Link>, knows how to greet patients, gathers the right
           information, and routes calls by urgency so your team stays in control
           without being tied to the phone.
         </p>
@@ -505,7 +506,7 @@ const healthcareWorkflows = [
 
         <p className="text-gray-400 text-lg leading-relaxed mb-6">
           Booking a physiotherapy appointment should not require a 10-minute
-          phone call. With Callacy, patients can schedule, reschedule, or
+          phone call. With <Link href='/au' className='text-primary underline'>Callacy,</Link> patients can schedule, reschedule, or
           confirm appointments directly over the phone. Every detail, including
           patient information, reason for visit, and preferred time slots, flows
           straight into your practice management system without any manual
