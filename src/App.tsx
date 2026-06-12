@@ -188,7 +188,7 @@ function NotFound() {
         {/* Left: girl */}
         <div className="flex justify-center lg:justify-end">
           <img
-            src="/404.png"
+            src="/404.webp"
             alt="404 — page not found"
             className="w-full max-w-md lg:max-w-none lg:w-auto lg:h-[90vh] h-auto object-contain select-none drop-shadow-[0_8px_40px_rgba(229,9,20,0.35)]"
           />
