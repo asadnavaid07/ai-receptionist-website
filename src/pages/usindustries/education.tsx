@@ -79,25 +79,28 @@ export default function RealEsate() {
   ];
 
   const howItWorks = [
-    {
-      icon: <PhoneCall className="w-6 h-6" />,
-      id: 1,
-      title: "Answers Every Call",
-      description: "Callacy picks up every incoming call to your school or college instantly with no wait and no voicemail."
-    },
-    {
-      icon: <Brain className="w-6 h-6" />,
-      id: 2,
-      title: "Understands and Routes",
-      description: "The AI identifies call intent, whether admissions, scheduling, fee queries, or emergencies, and acts accordingly."
-    },
-    {
-      icon: <BookOpen className="w-6 h-6" />,
-      id: 3,
-      title: "Books or Notes",
-      description: "Schedules appointments, records messages, or notifies the right staff instantly for a real-time response."
-    }
-  ];
+  {
+    id: 1,
+    icon: <PhoneIncoming className="w-7 h-7" strokeWidth={1.8} />,
+    title: "AI answers every incoming call",
+    description:
+      "Zero hold time. Zero missed leads. Just a warm, professional greeting on the very first ring."
+  },
+  {
+    id: 2,
+    icon: <MessageSquare className="w-7 h-7" strokeWidth={1.8} />,
+    title: "Understands intent and speaks naturally",
+    description:
+      "Advanced conversational AI that feels human and confidently understands real estate terms like mortgage, listing, amenities, and closing."
+  },
+  {
+    id: 3,
+    icon: <CalendarCheck className="w-7 h-7" strokeWidth={1.8} />,
+    title: "Books, routes, or resolves instantly",
+    description:
+      "Direct integration with your calendar and CRM for seamless operations and faster deal progression."
+  }
+];
 
   const educationWorkflows = [
     "Admissions scheduling",
@@ -181,11 +184,19 @@ export default function RealEsate() {
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
-
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+  <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li><a href="/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li className="text-black dark:text-white">Education</li>
+          </ol>
+        </nav>
         {/* Top Hero Section */}
-        <section className="relative py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
-          <div className="pointer-events-none absolute inset-0" style={{background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,10,10,0.18) 0%, transparent 70%)'}} />
+        <section className="relative py-20 mt-16 ">
+          <div className="pointer-events-none absolute inset-0"  />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -193,15 +204,15 @@ export default function RealEsate() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent capitalize">AI Receptionist for Education</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for{" "}
+                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">  Education</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Callacy is a 24/7 AI receptionist built for schools, colleges, and educational institutions. It handles every admissions call, appointment request, and parent inquiry automatically so your staff can focus on what matters.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-8 py-4">
+                  <Button size="lg" className="bg-red hover:bg-gray-800 text-white px-8 py-4">
                     Start Free Trial
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
@@ -261,7 +272,7 @@ export default function RealEsate() {
               className="text-center mb-16"
             >
               <p className="text-red-500 text-sm font-medium mb-4">THE PROBLEM</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-8">
                 Education Calls Shouldn't Slow Down Your Staff
               </h1>
               <p>Phone lines are the lifeline of every school and college. They are also the biggest source of frustration for your front desk when students and parents cannot get through.</p>
@@ -269,21 +280,33 @@ export default function RealEsate() {
 
             {/* Problem Cards Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bottleneckCards.map((card, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-red-500 transition-colors"
-                >
-                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
-                    <card.icon className="w-6 h-6 text-red-500" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
-                </motion.div>
-              ))}
+             {bottleneckCards.map((card, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-orange-500 to-amber-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-red-500 to-rose-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                      <card.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -379,22 +402,33 @@ export default function RealEsate() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businessNeeds.map((need, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl"
-                >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
-                    <need.icon className="w-6 h-6 text-red-500" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
-                </motion.div>
-              ))}
+              {businessNeeds.map((feature, index) => {
+                const gradients = [
+                  "from-rose-500 to-pink-600",
+                  "from-violet-500 to-purple-600",
+                  "from-blue-500 to-indigo-600",
+                  "from-emerald-500 to-teal-600",
+                  "from-orange-500 to-amber-600",
+                  "from-cyan-500 to-blue-600",
+                ];
+                const grad = gradients[index % gradients.length];
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                      <feature.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
