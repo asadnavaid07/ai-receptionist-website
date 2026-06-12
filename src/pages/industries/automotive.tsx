@@ -450,154 +450,135 @@ const howItWorks = [
         </section>
 
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-[#050000]">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="grid lg:grid-cols-2 gap-4 items-stretch">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-3xl sm:text-5xl font-bold mb-4">
-          <span className="">
-            Your AI Receptionist for Auto Repair Handles Calls Like Your Best
-            Service Advisor
-          </span>
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Your AI Auto Repair Agent
+        </p>
+
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Your AI Receptionist for Auto Repair Handles Calls Like Your Best
+          Service Advisor
         </h2>
 
         <div className="space-y-8">
-  {/* Step 1 */}
-  <div className="flex items-start gap-4">
-    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-500/20 border border-blue-200 dark:border-blue-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-      <Check className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-    </div>
+          {[
+            {
+              title: "Natural Conversation Flow",
+              body: "Customers talk naturally without scripts or robotic menus. The AI understands automotive terms, service types, and the tone of someone who just had a fender bender.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Routing",
+              body: "Calls are automatically directed to the right department, technician, or manager based on what the caller actually needs.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Seamless Integration",
+              body: "Connects directly with your existing shop management software so nothing gets missed and no job falls through the cracks.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                  ${item.bg}
+                  ${item.border}
+                  dark:border
+                  ${item.glow}`}
+              >
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
 
-    <div>
-      <h3 className="text-lg font-semibold mb-2">
-        <span className="text-blue-600 dark:text-blue-400 font-medium">
-          Natural conversation flow
-        </span>
-      </h3>
-      <p className="text-gray-600 dark:text-gray-300">
-        Customers talk naturally without scripts or robotic menus. The
-                AI understands automotive terms, service types, and the tone of
-                someone who just had a fender bender.
-      </p>
-    </div>
-  </div>
-
-  {/* Step 2 */}
-  <div className="flex items-start gap-4">
-    <div className="w-10 h-10 bg-purple-100 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-      <Check className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-    </div>
-
-    <div>
-      <h3 className="text-lg font-semibold mb-2">
-        <span className="text-purple-600 dark:text-purple-400 font-medium">
-          Intelligent routing
-        </span>
-      </h3>
-      <p className="text-gray-600 dark:text-gray-300">
-        Calls are automatically directed to the right department,
-                technician, or manager based on what the caller actually needs.
-      </p>
-    </div>
-  </div>
-
-  {/* Step 3 */}
-  <div className="flex items-start gap-4">
-    <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/30 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-      <Check className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-    </div>
-
-    <div>
-      <h3 className="text-lg font-semibold mb-2">
-        <span className="text-emerald-600 dark:text-emerald-400 font-medium">
-          Seamless integration
-        </span>
-      </h3>
-      <p className="text-gray-600 dark:text-gray-300">
-        Connects directly with your existing shop management software so
-                nothing gets missed and no job falls through the cracks.
-      </p>
-    </div>
-  </div>
-</div>
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </motion.div>
 
       <motion.div
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
-        className="bg-gray-50 dark:bg-gray-900/40 rounded-2xl p-8 border border-gray-200 dark:border-gray-800 h-full flex flex-col justify-center backdrop-blur-sm"
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
       >
-        <h3 className="text-xl font-bold text-center mb-8">
-          <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
             Automated Call Flow
-          </span>
-        </h3>
+          </h3>
 
-        <div className="space-y-6">
-          {/* Incoming Call */}
-          <div className="text-center">
-            <div className="w-20 h-20 bg-blue-100 dark:bg-blue-500/20 border border-blue-200 dark:border-blue-500/30 rounded-full flex items-center justify-center mx-auto mb-4">
-              <PhoneIncoming className="w-10 h-10 text-blue-600 dark:text-blue-400" />
-            </div>
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "Customer dials your workshop number. Callacy picks up instantly and listens.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "The AI listens, understands the caller's intent, and decides the right action in real time.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "A service appointment is booked, a message is taken, or the call is routed to your team.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
 
-            <h4 className="font-semibold text-lg mb-2">
-              <span className="text-blue-600 dark:text-blue-400 font-medium">
-                Incoming Call
-              </span>
-            </h4>
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
 
-            <p className="text-gray-600 dark:text-gray-300 text-sm">
-              Customer dials your workshop number.
-            </p>
-          </div>
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
+                </div>
 
-          <div className="flex justify-center">
-            <ArrowDown className="w-6 h-6 text-gray-400 dark:text-gray-500" />
-          </div>
-
-          {/* AI Logic */}
-          <div className="text-center">
-            <div className="w-20 h-20 bg-purple-100 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/30 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Zap className="w-10 h-10 text-purple-600 dark:text-purple-400" />
-            </div>
-
-            <h4 className="font-semibold text-lg mb-2">
-              <span className="text-purple-600 dark:text-purple-400 font-medium">
-                AI Logic
-              </span>
-            </h4>
-
-            <p className="text-gray-600 dark:text-gray-300 text-sm">
-              The AI listens, understands the caller's intent, and decides the
-              right action.
-            </p>
-          </div>
-
-          <div className="flex justify-center">
-            <ArrowDown className="w-6 h-6 text-gray-400 dark:text-gray-500" />
-          </div>
-
-          {/* Outcome */}
-          <div className="text-center">
-            <div className="w-20 h-20 bg-green-100 dark:bg-green-500/20 border border-green-200 dark:border-green-500/30 rounded-full flex items-center justify-center mx-auto mb-4">
-              <CalendarCheck className="w-10 h-10 text-green-600 dark:text-green-400" />
-            </div>
-
-            <h4 className="font-semibold text-lg mb-2">
-              <span className="text-green-600 dark:text-green-400 font-medium">
-                Outcome
-              </span>
-            </h4>
-
-            <p className="text-gray-600 dark:text-gray-300 text-sm">
-              A service appointment is booked, a message is taken, or the call
-              is routed to your team.
-            </p>
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </motion.div>

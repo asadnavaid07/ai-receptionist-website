@@ -371,70 +371,140 @@ export default function LawFirm() {
         </section>
 
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-3xl sm:text-5xl font-bold mb-8">
-                  Your AI Receptionist Handles Every Call Professionally
-                </h2>
-                <div className="space-y-8">
-                  <div className="flex gap-4">
-                    <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold">Natural conversation flow</h4>
-                      <p className="text-gray-600 dark:text-gray-300">clients speak freely without rigid menus or robotic prompts. Callacy understands legal context and responds the way a professional at your firm would.</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4">
-                    <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold">Intelligent routing</h4>
-                      <p className="text-gray-600 dark:text-gray-300">Each Call is automatically routed to the right attorney or team member based on the caller's needs.</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4">
-                    <Check className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold">Seamless integration</h4>
-                      <p className="text-gray-600 dark:text-gray-300">Callacy connects with your existing practice management software, so every call outcome is captured instantly, no manual entry needed.</p>
-                    </div>
-                  </div>
-                </div>
+       <section className="py-20 bg-white dark:bg-[#050000]">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Your AI Legal Agent
+        </p>
+
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Your AI Receptionist Handles Every Call Professionally
+        </h2>
+
+        <div className="space-y-8">
+          {[
+            {
+              title: "Natural Conversation Flow",
+              body: "Clients speak freely without rigid menus or robotic prompts. Callacy understands legal context and responds the way a professional at your firm would.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Routing",
+              body: "Each call is automatically routed to the right attorney or team member based on the caller's needs.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Seamless Integration",
+              body: "Callacy connects with your existing practice management software, so every call outcome is captured instantly with no manual entry needed.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                  ${item.bg}
+                  ${item.border}
+                  dark:border
+                  ${item.glow}`}
+              >
+                <Check className={`w-4 h-4 ${item.icon}`} />
               </div>
 
-              {/* Automated Call Flow Visual */}
-              <div className="bg-gray-50 dark:bg-transparent rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
-                <h3 className="text-xl font-bold text-center mb-8 text-purple-600">Automated Call Flow</h3>
-                <div className="space-y-6 text-center">
-                  <div>
-                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full mx-auto mb-3 flex items-center justify-center">
-                      <PhoneIncoming className="w-10 h-10 text-white" />
-                    </div>
-                    <p className="font-medium">Incoming Call</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300"> A client calls your firm.</p>
-                  </div>
-                  <ArrowDown className="w-6 h-6 text-gray-400 mx-auto" />
-                  <div>
-                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full mx-auto mb-3 flex items-center justify-center">
-                      <Zap className="w-10 h-10 text-white" />
-                    </div>
-                    <p className="font-medium">AI Logic</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">Callacy listens, identifies the intent, and selects the right response path.</p>
-                  </div>
-                  <ArrowDown className="w-6 h-6 text-gray-400 mx-auto" />
-                  <div>
-                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full mx-auto mb-3 flex items-center justify-center">
-                      <CalendarCheck className="w-10 h-10 text-white" />
-                    </div>
-                    <p className="font-medium">Outcome</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">A consultation is booked, a message is logged, or the Call is transferred to the right person.</p>
-                  </div>
-                </div>
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
               </div>
             </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "A client calls your firm. Callacy picks up instantly and listens for intent.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "Callacy listens, identifies the intent, and selects the right response path in real time.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "A consultation is booked, a message is logged, or the call is transferred to the right person.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
+                </div>
+
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
         {/* How Callacy Works */}
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
