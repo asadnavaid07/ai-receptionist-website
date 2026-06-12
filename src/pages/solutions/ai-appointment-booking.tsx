@@ -190,13 +190,13 @@ const useCases = [
           {/* ─── HERO ─── */}
           <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center text-center">
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl w-full">
+              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-7xl w-full">
                 <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/20 bg-rose-500/5 px-3 py-1 text-xs font-semibold text-rose-600 mb-6 uppercase tracking-wider">
                   <Phone size={14} />
                   AI Voice Solution
                 </div>
-                <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
-               Never Miss an AI Appointment Booking Opportunity Again
+                <h1 className="text-4xl font-bold tracking-tight sm:text-7xl lg:leading-[1.1] mb-6 text-foreground">
+               Never Miss an <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">AI Appointment Booking Opportunity Again</span>
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
                   Callacy AI appointment booking system answers on the first ring, qualifies each caller, and schedules appointments around the clock without a receptionist on the payroll.

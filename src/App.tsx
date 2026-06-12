@@ -468,8 +468,8 @@ export default function App() {
           <Route path="/au/solutions/ai-custom-agents">{() => <AUCustom />}</Route>
           <Route path="/au/solutions/ai-communication-platform">{() => <AUcommunication />}</Route>
          <Route path="/au/solutions/ai-phone-receptionist">{() => <AIPhoneAnsweringPage />}</Route>
-         <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
-          <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
+         <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
+          <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
           <Route path="/industries">{() => <UsIndustries />}</Route>

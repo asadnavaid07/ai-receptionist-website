@@ -202,13 +202,14 @@ export default function AIAppointmentBookingPage() {
           {/* ─── HERO ─── */}
           <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center text-center">
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl w-full">
+              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-7xl w-full">
                 <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/20 bg-rose-500/5 px-3 py-1 text-xs font-semibold text-rose-600 mb-6 uppercase tracking-wider">
                   <Phone size={14} />
                   AI Voice Solution
                 </div>
-                <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:leading-[1.1] mb-6 text-foreground">
-                  AI Handle Your Appointment Booking While You Focus on Your Business
+                <h1 className="text-4xl font-bold tracking-tight sm:text-7xl lg:leading-[1.1] mb-6 text-foreground">
+                  AI Handle Your Appointment Booking    <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">While You Focus on Your Business</span>
+             
                 </h1>
                 <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
                   Our AI appointment booking assistant is available around the clock, answers every call instantly, and guides each caller to a confirmed appointment in seconds. Your team stays focused on the work that actually needs them while Callacy handles everything else.
@@ -219,7 +220,7 @@ export default function AIAppointmentBookingPage() {
                     <ArrowRight size={16} />
                   </a>
                 </div>
-                <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground font-medium justify-center">
+                <div className="flex flex-wrap gap-x-8 gap-y-3 text-lg text-muted-foreground font-medium justify-center">
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> 24/7 Availability</div>
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> CRM Integrations</div>
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> No Setup Fee</div>
