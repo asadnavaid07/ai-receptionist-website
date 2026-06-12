@@ -482,6 +482,13 @@ const navLinks: NavLink[] = [
           );
         })}
       </div>
+
+      <Link href={isAU ? "/au/solutions" : "/solutions"}>
+        <span className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/10 cursor-pointer">
+          <Globe className="w-4 h-4 shrink-0" />
+          View All Solutions →
+        </span>
+      </Link>
     </div>
   ) : (
      link.name === "Industries" ? (
