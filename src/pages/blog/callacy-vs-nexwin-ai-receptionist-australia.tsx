@@ -171,7 +171,7 @@ export default function CallacyVsNexwin() {
 
             {/* Why comparing */}
             <h2 id="why-comparing" className={h2}>Why Australian Businesses Are Comparing These Two</h2>
-            <p className={p}>Both <Link href="/" className="text-primary hover:underline">Callacy</Link> and Nexwin are built specifically for the Australian market. Neither is a US platform adapted for local use. Both use natural Australian voices, understand Australian English and local terminology, and are designed for the way Australian businesses actually operate.</p>
+            <p className={p}>Both <Link href="/au" className="text-primary hover:underline">Callacy</Link> and Nexwin are built specifically for the Australian market. Neither is a US platform adapted for local use. Both use natural Australian voices, understand Australian English and local terminology, and are designed for the way Australian businesses actually operate.</p>
             <p className={p}>That shared foundation makes this a genuinely useful comparison because the differences between them are real, and choosing the wrong one costs money.</p>
             <p className={p}>A tradie in Brisbane receiving 30 calls a month has different needs than a financial services firm in Sydney fielding 300 enquiries. A business with predictable call volume needs a different <Link href="/au/pricing" className="text-primary hover:underline">pricing</Link> model than one that experiences peak-season surges.</p>
             <p className={p}>This guide breaks down exactly where each platform performs, where each one falls short, and which type of Australian business is better served by each.</p>
