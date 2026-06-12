@@ -401,17 +401,13 @@ const howItWorks = [
                 viewport={{ once: true }}
               >
                 <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  24/7 Answering Service for Healthcare
+                  24/7 Answering Service for Podiarist
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
                   Answer Every Patient Call at Any Time of Day
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-                  Callacy works as a full-time answering service for your healthcare business,
-                  available around the clock, including nights, weekends, and public holidays. Unlike
-                  voicemail or a generic call center, it understands healthcare, knows how to greet
-                  patients, gathers the right information, and routes calls by urgency so your team
-                  stays in control without being tied to the phone.
+                  Foot pain, ingrown nails, and post-surgery concerns bring patients to the phone when something hurts, not when it suits your office hours. Our AI answers every call instantly, day or night, collects the right details, and routes urgent cases straight to your team without missing a beat.
                 </p>
               </motion.div>
             </div>
@@ -434,11 +430,7 @@ const howItWorks = [
                   Automate Routine Phone Calls and Capture Crucial Information
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-                  Booking an appointment should not require a 10-minute phone call. With Callacy's
-                  automated appointment scheduling for healthcare, patients can schedule, reschedule,
-                  or confirm appointments directly over the phone, and every detail, including patient
-                  information, reason for visit, and preferred time slots, is sent straight into your
-                  workflow without any manual effort.
+                 Orthotics reviews, nail procedures, and diabetic foot checks should not require a ten-minute phone call. <Link href='/au/solutions/ai-appointment-booking' className='text-primary underline'>Patients book</Link>, <Link href='/au/solution/smart-scheduling' className='text-primary underline'>reschedule</Link>, or confirm directly over the phone and every detail lands in your practice management system automatically. No manual entry, no missed information, no extra work for your team.
                 </p>
               </motion.div>
               <motion.div
