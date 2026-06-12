@@ -164,7 +164,9 @@ const USDental=lazy(()=>import("@/pages/usindustries/dental"));
 const UStext=lazy(()=>import("@/pages/ussolutions/ai-text-messaging"));
 const AUChiropractor=lazy(()=>import("@/pages/industries/Chiropractor.tsx"));
 const AUPodiatrist=lazy(()=>import("@/pages/industries/Podiatrist.tsx"))
-const AUPhysiotherapist=lazy(()=>import("@/pages/industries/Physiotherapist.tsx"))
+const AUPhysiotherapist=lazy(()=>import("@/pages/industries/Physiotherapist.tsx"));
+const AUgasfitters=lazy(()=>import("@/pages/industries/Gas-fitters"));
+const AUactechnician=lazy(()=>import("@/pages/industries/Ac-technician.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -473,6 +475,8 @@ export default function App() {
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
           <Route path="/industries">{() => <UsIndustries />}</Route>
+          <Route path="/au/industries/gas-fitter">{() => <AUgasfitters />}</Route>
+          <Route path="/au/industries/ac-technician">{() => <AUactechnician />}</Route>
           <Route path="/au/industries/healthcare">{() => <HealthcareIndustryPage />}</Route>
           <Route path="/au/industries/chiropractor">{() => <AUChiropractor />}</Route>
           <Route path="/au/industries/financial-services">{() => <Financial />}</Route>
