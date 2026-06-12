@@ -108,7 +108,7 @@ const globalIndustries: NavItem[] = [
   { name: "Dental", href: "/au/industry/dental", icon: SmilePlus },
   { name: "Chiropractor", href: "/au/industries/chiropractor", icon: Bone },
   { name: "Podiatrist", href: "/au/industry/podiatrist", icon: Footprints },
-  { name: "Physiotherapist", href: "/au/industry/physiotherapist", icon: Activity },
+  { name: "Physiotherapist", href: "/au/industries/physiotherapist", icon: Activity },
   { name: "Vet", href: "/au/industry/vet", icon: PawPrint },
   {name:"Tradies",href:"/au/industries/tradies",icon:Wrench},
   // Professional Services

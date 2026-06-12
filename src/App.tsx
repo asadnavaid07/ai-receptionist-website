@@ -162,7 +162,9 @@ const USroofing=lazy(()=>import("@/pages/usindustries/roofing"));
 const USinsurance=lazy(()=>import("@/pages/usindustries/Insurance"));
 const USDental=lazy(()=>import("@/pages/usindustries/dental"));
 const UStext=lazy(()=>import("@/pages/ussolutions/ai-text-messaging"));
-const AUChiropractor=lazy(()=>import("@/pages/industries/Chiropractor.tsx"))
+const AUChiropractor=lazy(()=>import("@/pages/industries/Chiropractor.tsx"));
+const AUPodiatrist=lazy(()=>import("@/pages/industries/Podiatrist.tsx"))
+const AUPhysiotherapist=lazy(()=>import("@/pages/industries/Physiotherapist.tsx"))
 function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
@@ -424,10 +426,12 @@ export default function App() {
           <Route path="/au/industries/financial-services">{() => <Financial />}</Route>
           <Route path="/au/industries/legal">{() => <Legal />}</Route>
           <Route path="/au/industries/e-commerce">{() => <Auecommerce />}</Route>
+          <Route path="/au/industries/podiatrist">{() => <AUPodiatrist />}</Route>
           <Route path="/au/industries/hospital-travel">{() => <Auhospital />}</Route>
           <Route path="/au/industries/tradies">{() => <Tradies />}</Route>
           <Route path="/au/industries/automative">{() => <AuAutomative/>}</Route>
           <Route path="/au/industries/government">{() => <AuGovernment/>}</Route>
+          <Route path="/au/industries/physiotherapist">{() => <AUPhysiotherapist/>}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/au/industries/recruitment-hr">{() => <Auhr />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
@@ -524,8 +528,8 @@ export default function App() {
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
  <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
  <Route path="/au/blog/callacy-vs-vozi">{() => <Callacyvsvozi  />}</Route>
-  
  <Route path="/au/blog/callacy-vs-nexwin-ai-receptionist-australia">{() => <CallacyVsNexwin />}</Route>
+
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>
         </Switch>

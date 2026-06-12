@@ -203,9 +203,9 @@ const howItWorks = [
                 {/* Breadcrumb */}
         <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><a href="/au" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li><Link href="/au" className="hover:text-red-600 transition-colors">Home</Link></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li><a href="/au/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li><Link href="/au/industries" className="hover:text-red-600 transition-colors">Industries</Link></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
             <li className="text-black dark:text-white">Podiatrist</li>
           </ol>
@@ -738,7 +738,7 @@ const howItWorks = [
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
+                  <Button size="lg" variant="outline" className="border-black bg-red-600 text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>
