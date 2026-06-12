@@ -32,9 +32,9 @@ export default function HealthcarePage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Receptionist for Physio Clinics in Australia | Callacy",
+    title: "AI Answering Service for Physios in Australia | Callacy",
     description:
-      "Keep your schedule full without interrupting sessions. Books appointments and answers patient calls for Australian physio clinics around the clock.",
+      "Never miss a patient call. Callacy's AI answering service books physiotherapy appointments 24/7 and routes urgent calls built for Australian clinics ",
     canonical: "https://callacy.com/au/industries/physiotherapist",
   });
 const healthcareWorkflows = [

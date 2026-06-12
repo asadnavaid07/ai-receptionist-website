@@ -124,7 +124,7 @@ const globalIndustries: NavItem[] = [
   { name: "Recruitment & HR", href: "/au/industries/recruitment-hr", icon: Users },
    { name: "Government", href: "/au/industries/government", icon: Globe },
   { name: "Security", href: "/au/industries/security", icon: Shield },
-  { name: "Tire Shop", href: "/au/industry/tire-shop", icon: CircleDot },
+  { name: "Tire Shop", href: "/au/industries/tire-shop-owner", icon: CircleDot },
   { name: "Car Wash", href: "/au/industry/car-wash", icon: Droplets },
   { name: "Mechanic shop", href: "/au/industry/mechanic-shop", icon: Wrench },
    { name: "Car Dealership", href: "/au/industry/car-dealership", icon: CarFront },

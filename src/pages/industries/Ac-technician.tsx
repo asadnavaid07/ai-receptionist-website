@@ -34,8 +34,8 @@ export default function NewLanding() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agents for AC Technicians | Callacy AI",
-    description: "Transform your AC business with AI phone agents. Handle job bookings, reduce missed calls, and ensure 24/7 customer service with Callacy AI calling.",
+    title: "AI Answering Service for AC Technicians Australia | Callacy",
+    description: " Never miss a customer call again. Callacy answers calls, books AC service jobs, takes messages, and escalates urgent breakdowns 24/7.",
     canonical: "https://callacy.com/au/industries/ac-technician",
   });
  const formattedSlug = slug
@@ -219,8 +219,8 @@ const howItWorks = [
                 <Phone className="w-3.5 h-3.5" />
                 AC Technicians
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                AI Receptionist for <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">AC Technicians Australia</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for{" "}
+                 <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">AC Technician Business Australia</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Your hands are on the tools, so let Callacy handle the phone. This 24/7 AI receptionist for AC technicians books jobs, answers customer questions, and flags urgent breakdowns as soon as they come in. Your business keeps moving while you stay on the job.
