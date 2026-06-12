@@ -1,4 +1,5 @@
 import { Link, useLocation } from "wouter";
+import ExploreAISummary from "@/components/blog/ExploreAISummary";
 
 const IconFacebook = () => <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>;
 const IconInstagram = () => <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path fillRule="evenodd" d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-2.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z" clipRule="evenodd"/></svg>;
@@ -15,7 +16,7 @@ export default function PublicFooter() {
 
     return (
      <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 bg-background border-t border-border/50">
-        <div className="max-w-7xl mx-auto  px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1350px] mx-auto  px-4 sm:px-6 lg:px-0">
           <div className="grid md:grid-cols-6 gap-8 mb-12">
             <div>
               <div className="flex items-center gap-2 mb-4">
@@ -27,6 +28,11 @@ export default function PublicFooter() {
               <p className="text-sm text-muted-foreground mb-4">
                 The AI receptionist that turns your phone line into a working part of your business — not a place where leads go to die.
               </p>
+              <ExploreAISummary
+                compact
+                url={`https://callacy.com${location}`}
+                title={typeof document !== "undefined" ? document.title : "Callacy AI"}
+              />
              <div className="flex gap-4">
   <a
     href="https://www.facebook.com/share/1ADVJcQ5Ts/?mibextid=wwXIfr"

@@ -179,53 +179,64 @@ function NotFound() {
   const contact = isAU ? "/au/contact" : "/contact-us";
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 text-center bg-white dark:bg-black text-black dark:text-white">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 py-12 bg-white dark:bg-black text-black dark:text-white">
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_0%,rgba(229,9,20,0.18),transparent_70%)]" />
       <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-red-600/20 blur-[120px]" />
 
-      <div className="relative z-10 flex flex-col items-center">
-        {/* Logo */}
-        <Link href={home} className="mb-10 inline-flex items-center gap-2.5">
-          <img src="/logo.webp" alt="Callacy AI" width={36} height={36} className="h-9 w-9" />
-          <span className="text-2xl font-semibold tracking-tight">Callacy AI</span>
-        </Link>
-
-        {/* 404 */}
-        <h1 className="select-none text-[110px] sm:text-[160px] font-black leading-none tracking-tighter bg-gradient-to-b from-red-500 via-red-600 to-rose-800 bg-clip-text text-transparent drop-shadow-[0_8px_40px_rgba(229,9,20,0.35)]">
-          404
-        </h1>
-
-        <h2 className="mt-2 text-2xl sm:text-3xl font-bold">This page took a wrong turn</h2>
-        <p className="mt-3 max-w-md text-base text-gray-500 dark:text-gray-400 leading-relaxed">
-          The page you're looking for doesn't exist or may have moved. Let's get you back to answering calls.
-        </p>
-
-        {/* CTAs */}
-        <div className="mt-9 flex flex-col sm:flex-row items-center gap-3">
-          <Link
-            href={home}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition-transform hover:scale-105 active:scale-95"
-          >
-            Back to Home →
-          </Link>
-          <Link
-            href={solutions}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 dark:border-white/15 px-8 py-3.5 text-sm font-semibold text-black dark:text-white transition-colors hover:bg-gray-50 dark:hover:bg-white/5"
-          >
-            Explore Solutions
-          </Link>
+      <div className="relative z-10 w-full max-w-6xl grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        {/* Left: girl */}
+        <div className="flex justify-center lg:justify-end">
+          <img
+            src="/404.png"
+            alt="404 — page not found"
+            className="w-full max-w-md lg:max-w-none lg:w-auto lg:h-[90vh] h-auto object-contain select-none drop-shadow-[0_8px_40px_rgba(229,9,20,0.35)]"
+          />
         </div>
 
-        {/* Quick links */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <Link href={industries} className="hover:text-red-600 transition-colors">Industries</Link>
-          <span className="text-gray-300 dark:text-gray-700">•</span>
-          <Link href={pricing} className="hover:text-red-600 transition-colors">Pricing</Link>
-          <span className="text-gray-300 dark:text-gray-700">•</span>
-          <Link href={blog} className="hover:text-red-600 transition-colors">Blog</Link>
-          <span className="text-gray-300 dark:text-gray-700">•</span>
-          <Link href={contact} className="hover:text-red-600 transition-colors">Contact</Link>
+        {/* Right: content */}
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          {/* Logo */}
+          <Link href={home} className="mb-8 inline-flex items-center gap-2.5">
+            <img src="/logo.webp" alt="Callacy AI" width={36} height={36} className="h-9 w-9" />
+            <span className="text-2xl font-semibold tracking-tight">Callacy AI</span>
+          </Link>
+
+          <h1 className="select-none text-[90px] sm:text-[130px] font-black leading-none tracking-tighter bg-gradient-to-b from-red-500 via-red-600 to-rose-800 bg-clip-text text-transparent drop-shadow-[0_8px_40px_rgba(229,9,20,0.35)]">
+            404
+          </h1>
+
+          <h2 className="mt-2 text-2xl sm:text-3xl font-bold">This page took a wrong turn</h2>
+          <p className="mt-3 max-w-md text-base text-gray-500 dark:text-gray-400 leading-relaxed">
+            The page you're looking for doesn't exist or may have moved. Let's get you back to answering calls.
+          </p>
+
+          {/* CTAs */}
+          <div className="mt-9 flex flex-col sm:flex-row items-center gap-3">
+            <Link
+              href={home}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition-transform hover:scale-105 active:scale-95"
+            >
+              Back to Home →
+            </Link>
+            <Link
+              href={solutions}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 dark:border-white/15 px-8 py-3.5 text-sm font-semibold text-black dark:text-white transition-colors hover:bg-gray-50 dark:hover:bg-white/5"
+            >
+              Explore Solutions
+            </Link>
+          </div>
+
+          {/* Quick links */}
+          <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
+            <Link href={industries} className="hover:text-red-600 transition-colors">Industries</Link>
+            <span className="text-gray-300 dark:text-gray-700">•</span>
+            <Link href={pricing} className="hover:text-red-600 transition-colors">Pricing</Link>
+            <span className="text-gray-300 dark:text-gray-700">•</span>
+            <Link href={blog} className="hover:text-red-600 transition-colors">Blog</Link>
+            <span className="text-gray-300 dark:text-gray-700">•</span>
+            <Link href={contact} className="hover:text-red-600 transition-colors">Contact</Link>
+          </div>
         </div>
       </div>
     </div>
