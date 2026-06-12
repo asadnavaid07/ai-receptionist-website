@@ -35,6 +35,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
   const isUS = countryConfig?.country === "us";
+  const isUS = countryConfig?.country !== "au";
 
   useEffect(() => {
     const isCountryPage = !!countryConfig;
