@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/au/blog/callacy-vs-nexwin-ai-receptionist-australia",
+    title: "Callacy vs Nexwin: Which AI Receptionist Is Best in Australia?",
+    excerpt: "Callacy starts at $89/month across 11 industries. Nexwin starts at $249/month with unlimited minutes and website chat. An honest comparison of pricing, features, and which Australian business each one suits best.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Comparison",
+    readTime: "11 min",
+  },
+  {
     slug: "/au/blog/callacy-vs-vozi",
     title: "Callacy vs Vozi: Which AI Receptionist Is Best in Australia?",
     excerpt: "Compare Callacy and Vozi AI receptionists. Explore pricing, features, voice quality, industry coverage, and which suits Australian businesses best.",
