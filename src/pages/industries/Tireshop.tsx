@@ -35,7 +35,7 @@ export default function HealthcarePage() {
     title: "AI Answering Service for Tire Shop Businesses Australia  | Callacy",
     description:
       "Built for the tire trade, Callacy gives every tire shop business an AI receptionist that quotes sizes, books fittings, and handles fleet calls while you stay on the tools.",
-    canonical: "https://callacy.com/industry/tire-shop-owner",
+    canonical: "https://callacy.com/au/industries/tire-shop-owner",
   });
 const healthcareWorkflows = [
   "New tire quotes by size, brand, and budget",
