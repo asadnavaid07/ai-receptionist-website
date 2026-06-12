@@ -399,7 +399,7 @@ const howItWorks = [
                   Automate Routine Phone Calls and Capture Crucial Information
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-               Booking an adjustment should not require a 10-minute phone call. With Callacy's automated scheduling, patients can book, reschedule, or confirm appointments directly over the phone. Every detail including patient information, reason for visit, and preferred time slot is sent straight into your workflow without any manual effort. Callacy works just as well for <Link href='/au/industries/physiotherapist' className='text-primary underline'>physiotherapy</Link> and <Link href='au/industry/medical-clinic' className='text-primary underline'>medical clinic bookings </Link>too.
+               Booking an adjustment should not require a 10-minute phone call. With Callacy's automated scheduling, patients can book, reschedule, or confirm appointments directly over the phone. Every detail including patient information, reason for visit, and preferred time slot is sent straight into your workflow without any manual effort. Callacy works just as well for <Link href='/au/industries/physiotherapist' className='text-primary underline'>physiotherapy</Link> and <Link href='/au/industry/medical-clinic' className='text-primary underline'>medical clinic bookings </Link>too.
                 </p>
               </motion.div>
               <motion.div
