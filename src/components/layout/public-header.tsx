@@ -207,6 +207,21 @@ const usSolutions: NavItem[] = [
   { name: "Call Transcripts", href: "/solution/call-transcripts", icon: ScrollText },
 ];
 
+// Category groupings used by the desktop mega-menu and the mobile drawer.
+const SOLUTION_GROUPS: { title: string; names: string[] }[] = [
+  { title: "Never Miss a Call", names: ["AI Receptionist", "AI Phone Answering", "AI Customer Support", "Live Call Transfers", "Call Transcripts"] },
+  { title: "Win More Customers", names: ["AI Lead Qualification", "AI Outbound Calling", "Automated Email", "AI CRM Platform", "AI Text Messaging"] },
+  { title: "Book More Jobs", names: ["AI Appointment Booking", "Smart Scheduling", "Jobs Manager", "Automated Quoting", "Automated Invoicing", "Multilingual Support", "AI Call Center"] },
+  { title: "Run Your Business", names: ["Customer CRM", "AI Workflow Automation", "Analytics Dashboard", "API Integrations", "Train Your Agent", "AI Custom Agents", "AI Communication Platform"] },
+];
+
+const INDUSTRY_GROUPS: { title: string; names: string[] }[] = [
+  { title: "Home Services", names: ["HVAC", "Plumbing", "Electricians", "Roofing", "Locksmith", "Tradies", "Security", "AC Technician", "Gas Fliter"] },
+  { title: "Healthcare", names: ["Healthcare", "Medical Clinic", "Dental", "Chiropractor", "Podiatrist", "Physiotherapist", "Vet"] },
+  { title: "Professional Services", names: ["Law Firm", "Legal", "Real Estate", "Insurance", "Financial Services", "Education", "Recruitment & HR", "Government"] },
+  { title: "Retail & Hospitality", names: ["Restaurants", "Salons & Spa", "Hospitality & Travel", "E-commerce & Retail", "Automotive", "Automotive Repair", "Tire Shop", "Battery Service", "Mechanic shop", "Car Wash", "Car Dealership"] },
+];
+
 type Region = { code: string; label: string; short: string; cc: string; base: string };
 const REGIONS: Region[] = [
   { code: "us", label: "United States", short: "US", cc: "us", base: "/" },
@@ -782,28 +797,37 @@ const navLinks: NavLink[] = [
 
                   {openDropdown === link.name && (
                     <div className="ml-3 mb-1 border-l border-gray-100 dark:border-gray-800 pl-3">
-                      {link.items?.map((item) => (
-                        <Link key={item.name} href={item.href}>
-                          <span
-                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm rounded-md cursor-pointer transition-colors hover:bg-accent"
-                            onClick={() => setMobileMenuOpen(false)}
-                          >
-                            {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
-                            {item.name}
-                          </span>
-                        </Link>
-                      ))}
-                      {link.name === "Industries" && (
-                        <Link href={isAU ? "/au/industries" : "/industries"}>
-                          <span
-                            className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-primary font-medium hover:bg-primary/5 rounded-md cursor-pointer transition-colors border-t border-gray-100 dark:border-gray-800 mt-1 pt-3"
-                            onClick={() => setMobileMenuOpen(false)}
-                          >
-                            <Globe className="w-4 h-4 shrink-0" />
-                            View All Industries →
-                          </span>
-                        </Link>
-                      )}
+                      {(link.name === "Solutions" ? SOLUTION_GROUPS : INDUSTRY_GROUPS).map((group) => {
+                        const items = link.items?.filter((it) => group.names.includes(it.name)) ?? [];
+                        if (items.length === 0) return null;
+                        return (
+                          <div key={group.title} className="mb-1.5">
+                            <div className="px-2 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                              {group.title}
+                            </div>
+                            {items.map((item) => (
+                              <Link key={item.name} href={item.href}>
+                                <span
+                                  className="flex items-center gap-2.5 px-2 py-2 text-sm rounded-md cursor-pointer transition-colors hover:bg-accent"
+                                  onClick={() => setMobileMenuOpen(false)}
+                                >
+                                  {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
+                                  {item.name}
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                        );
+                      })}
+                      <Link href={link.name === "Solutions" ? (isAU ? "/au/solutions" : "/solutions") : (isAU ? "/au/industries" : "/industries")}>
+                        <span
+                          className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-primary font-medium hover:bg-primary/5 rounded-md cursor-pointer transition-colors border-t border-gray-100 dark:border-gray-800 mt-1 pt-3"
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          <Globe className="w-4 h-4 shrink-0" />
+                          {link.name === "Solutions" ? "View All Solutions →" : "View All Industries →"}
+                        </span>
+                      </Link>
                     </div>
                   )}
                 </>

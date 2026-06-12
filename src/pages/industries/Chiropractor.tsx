@@ -324,6 +324,7 @@ const howItWorks = [
             </div>
           </div>
         </section>
+
               <section className="bg-black dark:bg-transparent text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -371,9 +372,9 @@ const howItWorks = [
                   Answer Every Patient Call at Any Time of Day
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-                  Callacy works as a full-time answering service for your healthcare business,
+                  Callacy works as a full-time <Link href='/au/solutions/ai-phone-answering' className='text-primary underline'>answering service</Link> for your healthcare business,
                   available around the clock, including nights, weekends, and public holidays. Unlike
-                  voicemail or a generic call center, it understands healthcare, knows how to greet
+                  voicemail or a <Link href='/au/solutions/ai-call-center' className='text-primary underline'>generic call center</Link>, it understands <Link href='/au/industries/healthcare' className='text-primary underline'>healthcare</Link>, knows how to greet
                   patients, gathers the right information, and routes calls by urgency so your team
                   stays in control without being tied to the phone.
                 </p>
@@ -392,17 +393,13 @@ const howItWorks = [
                 viewport={{ once: true }}
               >
                 <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Automated Appointment Scheduling for Healthcare
+                  Automated Appointment Scheduling for Chiropractor Clinics
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
                   Automate Routine Phone Calls and Capture Crucial Information
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-                  Booking an appointment should not require a 10-minute phone call. With Callacy's
-                  automated appointment scheduling for healthcare, patients can schedule, reschedule,
-                  or confirm appointments directly over the phone, and every detail, including patient
-                  information, reason for visit, and preferred time slots, is sent straight into your
-                  workflow without any manual effort.
+               Booking an adjustment should not require a 10-minute phone call. With Callacy's automated scheduling, patients can book, reschedule, or confirm appointments directly over the phone. Every detail including patient information, reason for visit, and preferred time slot is sent straight into your workflow without any manual effort. Callacy works just as well for <Link href='/au/industries/physiotherapist' className='text-primary underline'>physiotherapy</Link> and <Link href='au/industry/medical-clinic' className='text-primary underline'>medical clinic bookings </Link>too.
                 </p>
               </motion.div>
               <motion.div
@@ -463,7 +460,7 @@ const howItWorks = [
                       Patient
                     </p>
                     <p className="text-white text-sm font-medium">
-                      This is Sarah Jones — I need a refill for my blood pressure medication.
+                      This is James. I need a follow-up for my back adjustment.
                     </p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
@@ -472,7 +469,7 @@ const howItWorks = [
                       Callacy AI
                     </p>
                     <p className="text-gray-900 dark:text-white text-sm">
-                      Got it, Sarah. I've logged your request and sent it to your doctor. Expect a callback within 2 hours.
+                      Got it, James. I have logged your request and sent it to your chiropractor. Expect a callback within 2 hours.
                     </p>
                   </div>
                 </div>
@@ -489,10 +486,7 @@ const howItWorks = [
                   Take Messages with 99.8% Transcription Accuracy
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-                  When a patient leaves a message, every word matters. Callacy captures call details
-                  with 99.8% transcription accuracy and delivers clean, complete records to your team
-                  after every call, including patient name, contact number, reason for calling, and
-                  any follow-up needed.
+                When a patient leaves a message, every word matters. Callacy captures call details with 99.8% transcription accuracy and delivers clean, complete records to your team after every call, including patient name, contact number, reason for calling, and any follow-up needed. Whether it is a chiropractic follow-up, a <Link href='/au/industry/vet' className='text-primary underline'>vet callback</Link>, or a physio referral, nothing gets missed.
                 </p>
               </motion.div>
             </div>
