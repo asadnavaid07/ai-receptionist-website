@@ -190,11 +190,11 @@ const healthcareWorkflows = [
         {/* Breadcrumb */}
         <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li><a href="/au" className="hover:text-red-600 transition-colors">Home</a></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li><a href="/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li><a href="/au/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li className="text-black dark:text-white">Healthcare</li>
+            <li className="text-black dark:text-white">Physiotherapist</li>
           </ol>
         </nav>
 

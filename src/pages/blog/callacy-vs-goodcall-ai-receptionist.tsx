@@ -197,10 +197,10 @@ export default function CallacyVsGoodcall() {
           <div className="smb-container">
 
             <div className="smb-breadcrumb">
-              <a href="/">Home</a> &nbsp;›&nbsp; <a href="/blog">Blog</a> &nbsp;›&nbsp; Callacy vs Goodcall
+              <a href="/">Home</a> &nbsp;›&nbsp; <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"}>Blog</a> &nbsp;›&nbsp; Callacy vs Goodcall
             </div>
 
-            <a href="/blog" className="smb-back-link">
+            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="smb-back-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
               Back to Blog
             </a>

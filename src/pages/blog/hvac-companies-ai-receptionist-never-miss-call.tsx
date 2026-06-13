@@ -125,7 +125,7 @@ export default function HVACCompaniesAIReceptionist() {
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
             <li><Link href="/" className="hover:text-red-600 transition-colors">Home</Link></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li><Link href="/blog" className="hover:text-red-600 transition-colors">Blog</Link></li>
+            <li><Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="hover:text-red-600 transition-colors">Blog</Link></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
             <li className="text-black dark:text-white">HVAC AI Receptionist</li>
           </ol>

@@ -70,7 +70,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
               animate={{ opacity: 1, y: 0 }}
               className="mb-8"
             >
-              <Link href="/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6">
+              <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6">
                 <ArrowRight className="w-4 h-4 rotate-180" />
                 Back to Blog
               </Link>
