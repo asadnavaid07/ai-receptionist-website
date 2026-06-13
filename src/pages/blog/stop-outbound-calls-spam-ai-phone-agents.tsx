@@ -86,24 +86,24 @@ export default function StopOutboundCallsSpamBlog() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background ">
       <PublicHeader />
       
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="max-w-4xl mt-14 mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
           {/* Back to Blog */}
-          <Link href="/au/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors">
+          <Link href="/au/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to Blog
           </Link>
 
           {/* Article Header */}
           <motion.div variants={fadeInUp} className="mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-bold  mb-6 leading-tight">
               How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents
             </h1>
            
@@ -131,7 +131,7 @@ export default function StopOutboundCallsSpamBlog() {
           {/* Article Content */}
           <motion.div variants={staggerContainer} className="space-y-12">
             
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>Understanding the Search Intent Behind Spam-Labeled Outbound Calls</h2>
               <p>Before considering solutions, it's key to define what people seek when searching for this topic.</p>
               <p>The core search intent behind "How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents" is simple:</p>
@@ -148,7 +148,7 @@ export default function StopOutboundCallsSpamBlog() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className="bg-card border border-border rounded-2xl p-8 shadow-sm">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Why Outbound Calls Get Marked as Spam in the First Place</h2>
+              <h2 className="text-2xl font-bold mb-6 ">Why Outbound Calls Get Marked as Spam in the First Place</h2>
               <p>To fix the problem, you need to understand the system behind it.</p>
               <p>Mobile carriers like AT&T, Verizon, T-Mobile, and international telecom providers use spam detection algorithms that analyze:</p>
 
@@ -172,7 +172,7 @@ export default function StopOutboundCallsSpamBlog() {
               </div>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>How AI Phone Agents Help Prevent Spam Labeling</h2>
               <img 
                 src="/BlogPictures/stop-outbound-calls-spam-ai-phone-agents-2.webp" 
@@ -199,7 +199,7 @@ export default function StopOutboundCallsSpamBlog() {
               <p>AI rotates numbers, adjusts scripts, and reinforces successful strategies in real time. Pair this with <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline">AI call monitoring</Link> to track the performance of each campaign and catch quality drops early.</p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>Real-World Example: Before vs After AI Phone Agents</h2>
               {/* You can keep or simplify the before/after grid as needed */}
               <div className="grid md:grid-cols-2 gap-6 my-8">
@@ -215,7 +215,7 @@ export default function StopOutboundCallsSpamBlog() {
             </motion.div>
 
             {/* Industry Sections */}
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none space-y-8">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none space-y-8 dark:prose-invert">
               <h2>Industry-Specific Applications</h2>
               <h3>Healthcare: Appointment Reminders Without Spam Flags</h3>
               <p>Using <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">AI phone agents</Link> with intelligent spacing and HIPAA-compliant workflows.</p>
@@ -227,12 +227,12 @@ export default function StopOutboundCallsSpamBlog() {
               <p>Verified caller IDs and consent-based campaigns.</p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>White-Label AI Calling Platforms for Agencies</h2>
               <p>Many agencies now use white label AI calling platforms to offer services under their own brand. This makes it easy to <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">sell AI voice agents to local businesses</Link> as a recurring managed service.</p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>Common Mistakes That Cause Spam Labeling</h2>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Using the same number for massive call volumes</li>
@@ -243,12 +243,12 @@ export default function StopOutboundCallsSpamBlog() {
               </ul>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>How to Properly Structure AI-Powered Outbound Campaigns</h2>
               <p>A modern system should combine AI Phone Agent Layer, Voice Workflow Automation, CRM Integration, and Compliance & Identity Layer. Together, these form <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline">intelligent phone workflows</Link> that protect your caller reputation while scaling outreach efficiently.</p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>FAQ: How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents</h2>
               
               <h3>1. Why are my business calls showing as "Spam Likely"?</h3>
@@ -270,7 +270,7 @@ export default function StopOutboundCallsSpamBlog() {
               <p>Yes. Verified caller ID, CNAM registration and branded calling significantly improve trust and deliverability.</p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none">
+            <motion.div variants={fadeInUp} className="prose prose-lg max-w-none dark:prose-invert">
               <h2>Conclusion: How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents</h2>
               <p>Getting outbound calls flagged as spam is no longer just a telecom issue — it’s a direct business performance problem.</p>
               <p>The key takeaway is simple: modern spam filters look at behavior, trust, and engagement.</p>
@@ -310,8 +310,8 @@ export default function StopOutboundCallsSpamBlog() {
           </motion.div>
         </motion.div>
         <TableOfContents />
-        <PublicFooter/>
       </main>
+        <PublicFooter/>
     </div>
   );
 }

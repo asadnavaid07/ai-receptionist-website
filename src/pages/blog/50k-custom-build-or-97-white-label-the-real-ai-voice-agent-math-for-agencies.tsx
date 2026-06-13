@@ -29,7 +29,7 @@ export default function AIVoiceAgentMathBlog() {
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           
           {/* Article Header */}
-          <article className="prose prose-lg max-w-none">
+          <article className="prose prose-lg max-w-none dark:prose-invert">
             <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
             
             {/* Enhanced Title */}

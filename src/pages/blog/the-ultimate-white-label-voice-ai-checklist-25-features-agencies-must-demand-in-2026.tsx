@@ -40,7 +40,7 @@ export default function BlogPost() {
         </div>
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <article className="prose prose-lg max-w-none">
+          <article className="prose prose-lg max-w-none dark:prose-invert">
             <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight mb-6 bg-gradient-to-r from-green-600 via-emerald-600 to-blue-600 bg-clip-text text-transparent">
               The Ultimate White Label Voice AI Checklist: 25 Features Agencies Must Demand in 2026
