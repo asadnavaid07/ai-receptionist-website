@@ -104,7 +104,7 @@ const globalIndustries: NavItem[] = [
   { name: "Chiropractor", href: "/au/industries/chiropractor", icon: Bone },
   { name: "Podiatrist", href: "/au/industries/podiatrist", icon: Footprints },
   { name: "Physiotherapist", href: "/au/industries/physiotherapist", icon: Activity },
-  { name: "Vet", href: "/au/industry/vet", icon: PawPrint },
+  { name: "Vet", href: "/au/industries/vet", icon: PawPrint },
   {name:"Tradies",href:"/au/industries/tradies",icon:Wrench},
   // Professional Services
   { name: "Legal", href: "/au/industries/legal", icon: Scale },
@@ -124,7 +124,7 @@ const globalIndustries: NavItem[] = [
   { name: "Mechanic shop", href: "/au/industries/mechanic-shop", icon: Wrench },
    { name: "Car Dealership", href: "/au/industries/car-dealership", icon: CarFront },
    { name: "Plumbing", href: "/au/industries/plumbing", icon: Droplets },
-   { name: "HVAC", href: "/au/industry/hvac", icon: Wind },
+   { name: "HVAC", href: "/au/industries/hvac", icon: Wind },
 { name: "Electricians", href: "/au/industries/electrician", icon: Zap },
 { name: "Roofing", href: "/au/industries/roofing", icon: Home },
 { name: "Locksmith", href: "/au/industry/locksmith", icon: Lock },
