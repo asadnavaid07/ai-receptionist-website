@@ -204,7 +204,7 @@ export default function CallacyVsAvoca() {
 
             <h1>Callacy vs Avoca: Which AI Receptionist Is Right for Your Business in 2026</h1>
              <img
-              src="/BlogPictures/callacy-vs-avoca.png"
+              src="/BlogPictures/callacy-vs-avoca.webp"
               alt="callacy-vs-avoca"
               className="mb-[20px] w-[90%] rounded-lg"
             />
