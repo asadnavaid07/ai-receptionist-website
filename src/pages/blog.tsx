@@ -23,7 +23,15 @@ import {
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
-const blogPosts = [
+const blogPosts = [{
+    slug: "/au/blog/how-callacy-automates-front-desk-tradies-australia",
+    title: "How Callacy Automates the Entire Front Desk for Tradies in Australia",
+    excerpt: "Australian tradies miss 27–45% of inbound calls while on job sites. See how Callacy answers every call 24/7, books jobs in real time, sends SMS confirmations, and runs the entire front desk automatically.",
+    icon: Phone,
+    color: "from-amber-500 to-orange-600",
+    category: "Guide",
+    readTime: "14 min",
+  },
   {
     slug: "/au/blog/callacy-vs-nexwin-ai-receptionist-australia",
     title: "Callacy vs Nexwin: Which AI Receptionist Is Best in Australia?",

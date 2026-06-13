@@ -158,6 +158,7 @@ const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"));
 const Callacyvsvozi=lazy(()=>import("@/pages/blog/callacy-vs-vozi"));
 const CallacyVsNexwin=lazy(()=>import("@/pages/blog/callacy-vs-nexwin-ai-receptionist-australia"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
+const HowCallacyAutomatesFrontDeskTradiesAU=lazy(()=>import("@/pages/blog/how-callacy-automates-front-desk-tradies-australia"));
 const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
 const HVACCompaniesAIReceptionist = lazy(() => import("@/pages/blog/hvac-companies-ai-receptionist-never-miss-call"));
 const USroofing=lazy(()=>import("@/pages/usindustries/roofing"));
@@ -627,6 +628,7 @@ export default function App() {
  <Route path="/au/blog/callacy-vs-vozi">{() => <Callacyvsvozi  />}</Route>
  <Route path="/au/blog/callacy-vs-nexwin-ai-receptionist-australia">{() => <CallacyVsNexwin />}</Route>
  <Route path="/au/blog/ai-outbound-calling-home-service-businesses-australia">{() => <AIOutboundCallingHomeServiceAU />}</Route>
+ <Route path="/au/blog/how-callacy-automates-front-desk-tradies-australia">{() => <HowCallacyAutomatesFrontDeskTradiesAU />}</Route>
 
           {/* Fallback 404 handler */}
           <Route>{() => <NotFound />}</Route>
