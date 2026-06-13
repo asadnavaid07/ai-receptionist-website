@@ -109,7 +109,7 @@ const globalIndustries: NavItem[] = [
   // Professional Services
   { name: "Legal", href: "/au/industries/legal", icon: Scale },
   { name: "Real Estate", href: "/au/industries/real-estate", icon: Building2 },
-  { name: "Education", href: "/au/industry/education", icon: GraduationCap },
+  { name: "Education", href: "/au/industries/education", icon: GraduationCap },
      { name: "Financial Services", href: "/au/industries/financial-services", icon: Landmark }, 
   // Retail & Hospitality
  
