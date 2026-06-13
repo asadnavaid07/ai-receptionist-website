@@ -371,7 +371,7 @@ export default function IndustriesPage() {
               </motion.div>
             </div>
           </section>
-           <section className="w-full bg-white py-20 px-6">
+           <section className="w-full  py-20 px-6">
   <div className="max-w-5xl mx-auto text-center">
     
     <h2 className="text-4xl md:text-5xl font-extrabold leading-tight mb-8">
@@ -383,7 +383,7 @@ export default function IndustriesPage() {
       </span>
     </h2>
 
-    <p className="text-gray-600 text-lg md:text-xl leading-relaxed max-w-4xl mx-auto">
+    <p className=" text-lg md:text-xl leading-relaxed max-w-4xl mx-auto">
     Every modern business runs on conversations: leads to qualify, appointments to book, customers to support, and follow-ups to close. Yet most teams still rely on limited staff, fixed hours, and rigid scripts to manage them. Callacy changes the model entirely. Our AI voice solutions are purpose-built to handle real business calls with the speed, consistency, and accuracy your operations demand. Whether you need a single agent to answer after-hours calls or a fully automated call centre across multiple regions, the platform scales to fit. Explore each of our solutions below to see exactly how we help businesses replace bottlenecks with always-on automation.
     </p>
 
