@@ -134,6 +134,7 @@ export default function AIQuotesInvoicesAutomaticallySmallBusiness() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 py-10 flex gap-12 items-start">
           <article className="flex-1 min-w-0">
+            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
 
             <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
               <Phone className="w-3.5 h-3.5" />

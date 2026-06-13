@@ -25,6 +25,7 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
 
               {/* Article */}
               <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
+            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
 
                 {/* Header */}
                 <div className="not-prose mb-10">

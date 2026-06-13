@@ -69,6 +69,7 @@ export default function HowToLearnAIWorkflowAutomation() {
               transition={{ duration: 0.6 }}
              
             >
+              <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
               <span className="inline-flex gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 text-sm font-medium mb-6">
                 <GraduationCap className="w-4 h-4" />
                 Complete Beginner's Guide 2026

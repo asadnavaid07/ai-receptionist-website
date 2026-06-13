@@ -31,6 +31,7 @@ export default function VoiceAICallManagementBlog() {
           
           {/* Article Header */}
           <article className="prose prose-lg max-w-none">
+            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
             
             {/* Enhanced Title */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">

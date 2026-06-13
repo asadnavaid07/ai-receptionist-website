@@ -12,6 +12,7 @@ const BlogPost = () => {
       <meta property="og:type" content="article" />
      <PublicHeader/>
       <article className="max-w-4xl mt-[4rem] mx-auto px-4 py-12 prose prose-lg prose-gray dark:prose-invert">
+            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
         <h1>How <strong>Callacy-AI Call Systems</strong> Manage <strong>Intelligent Phone Workflows</strong></h1>
 <img 
                 src="/BlogPictures/callacy-ai-intelligent-phone-workflows.webp" 

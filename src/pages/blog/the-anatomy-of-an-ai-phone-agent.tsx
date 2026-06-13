@@ -21,6 +21,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
+              <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
               <h1 className="text-3xl sm:text-4xl lg:text-4xl font-bold mb-6">
                 The Anatomy of an AI Phone Agent: A Complete Overview
               </h1>

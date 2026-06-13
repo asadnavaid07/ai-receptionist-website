@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { 
-  Phone, 
-  ArrowRight, 
-  Check, 
+import {
+  Phone,
+  ArrowRight,
+  Check,
   Shield,
   Clock,
   Calendar,
@@ -28,7 +28,8 @@ import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
-export default function RealEsate() {
+import HowItWorksCards from "@/components/Industry/HowItWorksCards";
+export default function Roofing() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 const { slug } = useParams();
   useSEO({
@@ -43,73 +44,76 @@ const { slug } = useParams();
 const bottleneckCards = [
   {
     icon: Clock,
-    title: "Missed after-hours calls",
+    title: "After-hours calls go to voicemail",
     description:
-      "Property buyers don’t follow a 9-to-5 schedule. AI answers every call instantly, whether it’s a weekend showing request or a late-night inquiry."
+      "Roof damage does not keep office hours. AI picks up the weekend leak and the late-night emergency before the caller gives up and dials someone else."
   },
   {
     icon: Calendar,
-    title: "Manual viewing scheduling",
+    title: "Estimates buried in phone tag",
     description:
-      "Stop wasting agent time on phone tags. AI syncs directly with your CRM and calendar to automatically book property viewings."
+      "Stop trading missed calls back and forth for a week. AI books the inspection straight into your calendar while the homeowner is still on the line."
   },
   {
     icon: Phone,
-    title: "Long hold times",
+    title: "Callers give up on hold",
     description:
-      "Serious buyers don’t wait; they call the next agent on their list. AI delivers zero-wait-time service, keeping leads engaged."
+      "A homeowner left waiting just calls the next roofer on the list. AI answers instantly and keeps the lead warm."
   },
   {
     icon: FileText,
-    title: "Repetitive FAQ overload",
+    title: "The same five questions, all day",
     description:
-      "Automate answers about pricing, location, square footage, and amenities so your agents can focus on closing deals."
+      "Pricing, materials, warranties, timelines. AI handles the repeat questions so your team spends its time quoting and closing."
   },
   {
     icon: User,
-    title: "Lead overload during peak hours",
+    title: "Storm season buries the front desk",
     description:
-      "When a new listing or open house triggers a flood of calls, AI handles the volume without dropping a single lead."
+      "When hail triggers a hundred calls in one afternoon, AI handles the surge without dropping a single homeowner."
   },
   {
     icon: AlertTriangle,
-    title: "Hot leads missed",
+    title: "Emergencies slip through the cracks",
     description:
-      "AI are instantly identified as serious buyers and urgent inquiries, then routed to the right agent."
+      "Active leaks get flagged the second they come in and pushed to the right crew lead, instead of sitting unread in a full inbox."
   }
 ];
 const howItWorks = [
   {
     id: 1,
-    title: "AI answers every incoming call",
+    icon: <PhoneCall className="w-7 h-7" />,
+    title: "It answers every incoming call",
     description:
-      "Zero hold time. Zero missed leads. Just a warm, professional greeting on the very first ring."
+      "Zero hold time. Zero missed leads. Just a warm, professional greeting on the very first ring.",
   },
   {
     id: 2,
-    title: "Understands intent and speaks naturally",
+    icon: <MessageSquare className="w-7 h-7" />,
+    title: "It understands intent and speaks naturally",
     description:
-      "Advanced conversational AI that feels human and confidently understands real estate terms like mortgage, listing, amenities, and closing."
+      "Conversational AI that feels human and handles roofing talk like estimate, tear-off, flashing, and insurance claim without missing a beat.",
   },
   {
     id: 3,
-    title: "Books, routes, or resolves instantly",
+    icon: <CalendarCheck className="w-7 h-7" />,
+    title: "It books, routes, or resolves on the spot",
     description:
-      "Direct integration with your calendar and CRM for seamless operations and faster deal progression."
-  }
+      "Direct integration with your calendar and CRM for smooth scheduling and faster job turnaround.",
+  },
 ];
 
- const realEstateWorkflows = [
-  "Property viewing scheduling",
-  "New listing inquiries",
-  "Rental property questions",
-  "Buyer pre-qualification",
-  "Hot lead routing",
+ const roofingWorkflows = [
+  "Inspection and estimate scheduling",
+  "New roof and replacement inquiries",
+  "Repair and maintenance requests",
+  "Storm and hail damage calls",
+  "Emergency leak routing",
   "Follow-up reminders",
-  "Mortgage and financing FAQs",
-  "Commission and fee inquiries",
-  "Open house registrations",
-  "Tenant maintenance requests"
+  "Insurance claim questions",
+  "Warranty and material FAQs",
+  "Free quote requests",
+  "Commercial roofing inquiries"
 ];
 
   const integrations = [
@@ -117,74 +121,74 @@ const howItWorks = [
   { name: "Salesforce", logo: "☁️" },
   { name: "Google Calendar", logo: "📅" },
   { name: "Zapier", logo: "⚡" },
-  { name: "Cliniko", logo: "🏥" },
-  { name: "Zocdoc", logo: "📋" }
+  { name: "Jobber", logo: "🧰" },
+  { name: "ServiceTitan", logo: "🔧" }
 ];
 
 const faqs = [
   {
-    question: "Can Callacy book viewings directly into our CRM?",
+    question: "Can Callacy book inspections and estimates directly into our system?",
     answer:
-      "Yes. Callacy integrates with popular real estate CRMs and calendar tools to schedule property viewings, open house registrations, and consultations directly into your system."
+      "Yes. Callacy connects with popular roofing and field-service CRMs and calendar tools, scheduling inspections, estimate visits, and consultations straight into your system with no manual entry on your end."
   },
   {
-    question: "How are hot leads and urgent buyers handled?",
+    question: "How are urgent storm damage and active leak calls handled?",
     answer:
-      "The AI detects tone, budget mentions, and urgency signals to identify ready-to-close leads, then instantly routes them to your top agent."
+      "AI recognizes an active leak or emergency the moment the call comes in, flags it as high priority, and routes it to your on-call crew right away, so it never sits in voicemail while a roof keeps leaking."
   },
   {
-    question: "Is client information secure?",
+    question: "Does it actually understand roofing terms, or just read a script?",
     answer:
-      "Absolutely. Enterprise-grade encryption and secure data handling keep your clients' personal information and deal details fully protected."
+      "It understands the trade. Callacy follows real conversations about shingles, flashing, tear-offs, insurance claims, and warranties, and responds naturally instead of forcing callers through a rigid menu."
   },
   {
-    question: "How does it handle after-hours calls?",
+    question: "Can calls be routed to specific crews or team members?",
     answer:
-      "The AI is available 24/7. Whether it's an 11 PM property inquiry or a Sunday morning rental question, every call is professionally handled and logged for follow-up."
+      "Yes. Calls are sorted by type and urgency. New roof inquiries go to your sales rep, repairs to the service team, and emergencies straight to the on-call crew, all automatically."
   },
   {
-    question: "Can calls be routed to specific agents?",
+    question: "Is customer and property information kept secure?",
     answer:
-      "Yes. You can set rules based on location, property type, price range, or language preference so calls reach the right agent every time."
+      "Yes. Every call and record is protected with enterprise-grade security and encryption, keeping homeowner contact details and property information safe at all times."
   }
 ];
 
-const businessNeeds = [
+ const businessNeeds = [
   {
     icon: Clock,
     title: "24/7 Answering",
     description:
-      "Round-the-clock availability for buyers, sellers, and tenants, no matter when they call."
+      "Round-the-clock coverage so no homeowner call ever goes unheard."
   },
   {
     icon: CalendarCheck,
-    title: "Viewing Scheduling",
+    title: "Estimate Scheduling",
     description:
-      "Automated property viewing and open house booking directly into your CRM."
+      "Automated inspection and estimate booking synced straight to your calendar."
   },
   {
     icon: MessageSquare,
-    title: "Intelligent Lead Qualification",
+    title: "Intelligent Triage",
     description:
-      "AI captures buyer budget, timeline, and preferences to pre-qualify leads on the call."
+      "AI spots urgent storm and leak calls and flags them for the right crew."
   },
   {
     icon: Shield,
     title: "Secure Data Handling",
     description:
-      "Enterprise-grade security to protect client information and transaction details."
+      "Enterprise-grade security that protects customer and property information."
   },
   {
     icon: PhoneIncoming,
     title: "Zero Wait Times",
     description:
-      "No more serious buyers hanging up because they were left on hold."
+      "No more homeowners hanging up because they were stuck on hold."
   },
   {
     icon: AlertCircle,
-    title: "Hot Lead Detection",
+    title: "Emergency Detection",
     description:
-      "Instant recognition and escalation of cash buyers or ready-to-close clients."
+      "Active leaks and storm damage escalate the moment they're identified."
   }
 ];
 
@@ -192,11 +196,21 @@ const businessNeeds = [
     <>
 
       <PublicHeader />
-             <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+        <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
 
-        
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
+                {/* Breadcrumb */}
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li><a href="/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li className="text-black dark:text-white">Roofing</li>
+          </ol>
+        </nav>
+
+        <section className="py-16 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -204,20 +218,23 @@ const businessNeeds = [
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                <Phone className="w-3.5 h-3.5" />
+                Roofing
+              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">
-                <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI Receptionist for Roofing</span>
+                AI Receptionist for <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">Your Roofing Company</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-              Every missed call is a missed listing, property viewing, or commission. Callacy AI receptionist handles buyer inquiries, rental questions, and seller calls 24/7, so your team can focus on closing deals instead of chasing phones. 
+                A storm rolls through at midnight, a homeowner spots a fresh leak, and the calls start going out to roofers. Whoever answers first usually lands the job. Callacy picks up on the first ring, every hour of every day, so your roofing company is the one that gets booked while the rest go to voicemail.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-black hover:bg-gray-800 text-white px-8 py-4">
-                    Start Free Trial
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
+                  Start Free Trial
+                  <ArrowRight className="w-5 h-5" />
                 </a>
-              
+
               </div>
             </motion.div>
 
@@ -232,7 +249,7 @@ const businessNeeds = [
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">24/7 Availability</span>
               </div>
                 <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Never miss a property inquiry</span>
+                  <span className="text-green-600 font-medium">Roofing calls handled day or night</span>
                 </p>
               </motion.div>
               <motion.div
@@ -244,7 +261,7 @@ const businessNeeds = [
                 <span className="bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">0.2s Latency</span>
               </div>
                 <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-yellow-600 font-medium">  Instant response for serious buyers</span>
+                  <span className="text-yellow-600 font-medium">Replies faster than a live front desk</span>
                 </p>
               </motion.div>
               <motion.div
@@ -256,44 +273,15 @@ const businessNeeds = [
                 <span className="bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 bg-clip-text text-transparent">98% Accuracy</span>
               </div>
                 <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Reliable lead capture every time</span>
+                  <span className="text-green-600 font-medium">Dependable lead capture on every call</span>
                 </p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Trust Header */}
-        {/* <section className="py-6   border-b border-gray-200 dark:border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-6">
-              <p className="text-sm text-gray-600 dark:text-gray-300">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
-            </div>
-            <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-green-500" />
-                <span>HIPAA Compliant</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Flag className="w-4 h-4 text-blue-500" />
-                <span>Australian Owned</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-yellow-500" />
-                <span>Sub-1s Latency</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <PhoneCall className="w-4 h-4 text-purple-500" />
-                <span>10k+ Daily Calls</span>
-              </div>
-            </div>
-          </div>
-        </section> */}
-
-        {/* AI vs Traditional Comparison */}
-
         {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -301,41 +289,42 @@ const businessNeeds = [
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 mb-8">
-               Real Estate Calls Shouldn't Slow Down Your Deals
+              <p className=" text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-8">
+               Your Phone Is Costing You Roofs
               </h1>
-              {/* <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-               Phone lines are the lifeline of any clinic, but they are also the biggest source of stress for your front desk. Here is where most practices lose patients and time:
-              </p> */}
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+               The phone is where roofing jobs are won and lost. Here is where most companies quietly bleed leads:
+              </p>
             </motion.div>
 
             {/* Problem Cards Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bottleneckCards.map((card, index) => (
+              {bottleneckCards.map((card, index) => {
+                const gradients = ["from-rose-500 to-pink-600","from-violet-500 to-purple-600","from-orange-500 to-amber-600","from-blue-500 to-indigo-600","from-emerald-500 to-teal-600","from-red-500 to-rose-600"];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-red-500 transition-colors"
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-full border-2 border-red-500 flex items-center justify-center mb-4">
-                    <card.icon className="w-6 h-6 text-red-500" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <card.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* ── Feature Showcase 2 ── */}
-
-        {/* ── Feature Showcase 3 ── */}
-        
-          <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+          <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -343,30 +332,34 @@ const businessNeeds = [
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Real Estate Business Needs</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Roofing Company Needs</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businessNeeds.map((need, index) => (
+              {businessNeeds.map((need, index) => {
+                const gradients = ["from-rose-500 to-pink-600","from-violet-500 to-purple-600","from-orange-500 to-amber-600","from-blue-500 to-indigo-600","from-emerald-500 to-teal-600","from-red-500 to-rose-600"];
+                const grad = gradients[index % gradients.length];
+                return (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl"
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20/10 flex items-center justify-center mb-4">
-                    <need.icon className="w-6 h-6 text-red-500" />
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <need.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{need.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{need.description}</p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
-         <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -397,23 +390,23 @@ const businessNeeds = [
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">24/7 Unlimited Capacity</span>
+                    <span className="text-green-600 font-medium">Unlimited call capacity with no bottlenecks</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Instant Pickup (under 1 sec)</span>
+                    <span className="text-green-600 font-medium">Available 24/7 including nights, weekends, and holidays</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">100% scalable as you grow</span>
+                    <span className="text-green-600 font-medium">Scales instantly as your call volume grows</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">No sick days, no leave, no turnover</span>
+                    <span className="text-green-600 font-medium">No sick days, no turnover, no training costs</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Up to 90% cost reduction</span>
+                    <span className="text-green-600 font-medium">Up to 90% reduction in front desk costs</span>
                   </div>
                 </div>
               </motion.div>
@@ -435,23 +428,23 @@ const businessNeeds = [
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Limited to business hours</span>
+                    <span className="text-red-600 font-medium">Limited to working hours and shift schedules</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Hold times and busy tones</span>
+                    <span className="text-red-600 font-medium">High turnover means constant retraining</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Limited to Staff Count</span>
+                    <span className="text-red-600 font-medium">Capacity capped by how many people you've hired</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Staff Turnover and Leave</span>
+                    <span className="text-red-600 font-medium">Performance dips with fatigue and absences</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">High Monthly Salary</span>
+                    <span className="text-red-600 font-medium">High monthly salary and overhead</span>
                   </div>
                 </div>
               </motion.div>
@@ -459,119 +452,143 @@ const businessNeeds = [
           </div>
         </section>
         {/* Automated Call Flow */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-             
-            </motion.div>
+        <section className="py-20 bg-white dark:bg-[#050000]">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Your AI Roofing Agent
+        </p>
 
-            <div className="grid lg:grid-cols-2 gap-4 items-stretch">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              > <h2 className="text-3xl sm:text-5xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">Your AI Real Estate Receptionist Handles Calls Like Your Best Agent</span>
-              </h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-blue-600 font-medium">Natural conversation flow</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">Buyers speak naturally while AI understands context and real estate terminology, from square footage and freehold to escrow and closing costs.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-purple-600 font-medium">Intelligent routing</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300"> Buying inquiries go to your sales agent, rentals to the leasing team, and maintenance issues to the property manager, all routed automatically.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold mb-2">
-                        <span className="text-green-600 font-medium">Seamless integration</span>
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300">connects directly with your existing CRM, MLS, and scheduling tools.</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          It Handles Calls Like Your Sharpest Crew Lead
+        </h2>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-black rounded-2xl p-8 border border-gray-200 dark:border-white/10 h-full flex flex-col justify-center"
+        <div className="space-y-8 mt-3">
+          {[
+            {
+              title: "Natural conversation flow",
+              body: "Homeowners talk normally while AI follows the context and the trade, from shingles, flashing, and underlayment to insurance claims, tear-offs, and warranties.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent routing",
+              body: "New roof inquiries reach your sales rep, repairs go to the service team, and emergency leaks hit the on-call crew, all routed automatically.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Seamless integration",
+              body: "Plugs into the CRM, scheduling, and dispatch tools your roofing company already runs on.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                  ${item.bg}
+                  ${item.border}
+                  dark:border
+                  ${item.glow}`}
               >
-                <h3 className="text-xl font-bold text-center mb-8">
-                  <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Automated Call Flow</span>
-                </h3>
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <PhoneIncoming className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-blue-600 font-medium">Incoming Call</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">A buyer, seller, or tenant calls your agency.</p>
-                  </div>
-                  
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-                  
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Zap className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-purple-600 font-medium">AI Logic</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">AI processes intent and determines the right action, whether it's a viewing, listing inquiry, or routing request.</p>
-                  </div>
-                  
-                  <div className="flex justify-center">
-                    <ArrowDown className="w-6 h-6 text-gray-400" />
-                  </div>
-                  
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CalendarCheck className="w-10 h-10 text-white" />
-                    </div>
-                    <h4 className="font-semibold text-lg mb-2">
-                      <span className="text-green-600 font-medium">Outcome</span>
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">Viewing scheduled, lead captured, or call routed to the right agent.</p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
 
-        {/* ── Feature Showcase 1 ── */}
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "A homeowner calls about a repair, replacement, or storm damage.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "AI reads the intent and picks the right action: book an inspection, log a lead, or route the call.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "Inspection scheduled, lead captured, or call sent to the right crew member.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
+                </div>
+
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
         {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -582,29 +599,12 @@ const businessNeeds = [
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {howItWorks.map((step, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center"
-                >
-                  <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto">
-                    {step.id}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">{step.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{step.description}</p>
-                </motion.div>
-              ))}
-            </div>
+            <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 
-        {/* Built for Real Healthcare Workflows */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        {/* Built for Real Roofing Workflows */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -612,18 +612,18 @@ const businessNeeds = [
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Healthcare Workflows</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Roofing Workflows</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {realEstateWorkflows.map((workflow, index) => (
+              {roofingWorkflows.map((workflow, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors"
                 >
                   <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
                   <h3 className="font-medium">{workflow}</h3>
@@ -633,10 +633,8 @@ const businessNeeds = [
           </div>
         </section>
 
-        {/* Everything Your Business Needs */}
-
         {/* Integrations Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -648,7 +646,7 @@ const businessNeeds = [
                 Works With Your Existing Tools
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the software your healthcare clinic already uses.
+                Seamless integration with the software your roofing company already runs on.
               </p>
             </motion.div>
 
@@ -660,7 +658,7 @@ const businessNeeds = [
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                  className="p-6 border border-gray-200 dark:border-gray-700 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
                     {integration.logo}
@@ -673,7 +671,7 @@ const businessNeeds = [
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -694,11 +692,11 @@ const businessNeeds = [
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
+                  className="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-transparent transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -721,7 +719,7 @@ const businessNeeds = [
         </section>
 
         {/* Bottom Hero Section */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -731,38 +729,40 @@ const businessNeeds = [
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-Stop Missing Valuable Real Estate Leads  </h1>
+                Win the Roofs You're Currently Losing
+              </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-             Every missed call is a lost commission. Our AI receptionist ensures you never lose a serious buyer or seller to a competitor because of poor phone service. </p>
+                When a homeowner reaches for the phone, the first roofer to answer usually walks away with the job. Callacy keeps your company reachable, professional, and quick to respond around the clock, turning the leads that used to slip past you into booked inspections and signed contracts.
+              </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              
+
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>
               </div>
-              
-              <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
-                <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-green-500" />
-                  <span>GDPR Compliant</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-blue-500" />
-                  <span>HIPAA Ready</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
-                  <span>24/7 Support</span>
-                </div>
-              </div>
+
+             <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-300">
+                             <div className="flex items-center gap-2">
+                               <Shield className="w-4 h-4 text-green-500" />
+                               <span className="font-medium">GDPR Compliant</span>
+                             </div>
+                             <div className="flex items-center gap-2">
+                               <Shield className="w-4 h-4 text-blue-500" />
+                               <span className="font-medium">Secure &amp; Encrypted</span>
+                             </div>
+                             <div className="flex items-center gap-2">
+                               <HeadphonesIcon className="w-4 h-4 text-purple-500" />
+                               <span className="font-medium">24/7 Support</span>
+                             </div>
+                           </div>
             </motion.div>
           </div>
         </section>
           <PublicFooter/>
         {/* CTA Section */}
-       
+
       </div>
     </>
   );
