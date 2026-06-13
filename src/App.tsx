@@ -511,7 +511,7 @@ export default function App() {
           <Route path="/industries/real-estate">{() => <UsRealestate />}</Route>
           <Route path="/industries/hvac">{() => <UsHavc />}</Route>
           <Route path="/industries/law-firm">{() => <UsLaw />}</Route>
-          <Route path="/industries/resturant">{() => <Resturant />}</Route>
+          <Route path="/industries/restaurants">{() => <Resturant />}</Route>
           <Route path="/industries/automotive">{() => <UsAuto />}</Route>
           <Route path="/industries/salon-and-spa">{() => <UsSpa />}</Route>
           <Route path="/industries/electrician">{() => <UsElectrician />}</Route>
