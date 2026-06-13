@@ -409,9 +409,7 @@ const businessNeeds = [
                   information, type of coverage needed, and preferred time slots, is sent straight into your
                   workflow without any manual effort.
                 </p>
-                <p className="text-gray-400 text-lg leading-relaxed mt-6">
-                  <span className="text-white font-semibold">AI Text Messaging.</span> Beyond the call, Callacy keeps clients updated through AI text messaging, sending booking confirmations, renewal reminders, and quick follow-ups by SMS so nothing gets forgotten the moment a caller hangs up.
-                </p>
+             
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
