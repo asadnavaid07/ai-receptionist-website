@@ -126,7 +126,7 @@ const globalIndustries: NavItem[] = [
    { name: "Plumbing", href: "/au/industries/plumbing", icon: Droplets },
    { name: "HVAC", href: "/au/industry/hvac", icon: Wind },
 { name: "Electricians", href: "/au/industries/electrician", icon: Zap },
-{ name: "Roofing", href: "/au/industry/roofing", icon: Home },
+{ name: "Roofing", href: "/au/industries/roofing", icon: Home },
 { name: "Locksmith", href: "/au/industry/locksmith", icon: Lock },
 { name: "AC Technician", href: "/au/industries/ac-technician", icon: Fan },
 { name: "Gas Fliter", href: "/au/industries/gas-fitter", icon:Flame },
