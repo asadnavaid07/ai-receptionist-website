@@ -16,7 +16,7 @@ export default function PublicFooter() {
 
     return (
      <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 bg-background border-t border-border/50">
-        <div className="max-w-[1350px] mx-auto  px-4 sm:px-6 lg:px-0">
+        <div className="max-w-[1350px] mx-auto  px-4 sm:px-6 lg:px-6 2xl:px-0">
           <div className="grid md:grid-cols-6 gap-8 mb-12">
             <div>
               <div className="flex items-center gap-2 mb-4">

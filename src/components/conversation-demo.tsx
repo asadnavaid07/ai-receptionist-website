@@ -347,7 +347,7 @@ const DEMO_AGENTS = [
 // AU-version copy for the active-agent panel. Tiles render label/emoji/img only,
 // so we just override the business name + description shown in the panel below.
 const AU_AGENT_COPY: Record<string, { business: string; description: string }> = {
-  callacy:        { business: 'callacy',       description: 'Ask anything about the platform. Pricing, features, set-up, integrations, or how it would actually run inside your business.' },
+  callacy:        { business: 'Callacy',       description: 'Ask anything about the platform. Pricing, features, set-up, integrations, or how it would actually run inside your business.' },
   plumbing:       { business: "Mike's Plumbing", description: 'Book a callout or report a burst pipe. Triages call 24/7 and dispatches the right tradie based on urgency.' },
   dentist:        { business: 'Bright Smile Dental',       description: 'Book check-ups, ask about treatments, or sort out billing. Calm, reassuring tone for the patients who get nervous on the phone.' },
   car_dealership: { business: 'Apex Motors',        description: 'Book test drives, check stock, handle trade-in enquiries, and answer finance questions. Knows the lot and prices on the spot.' },
@@ -702,7 +702,7 @@ return (
                   ? <img src={activeAgent.activeimg} alt={activeAgent.label} className="w-12 h-12 rounded-md object-contain" />
                   : <span className="text-2xl leading-none">{activeAgent.emoji}</span>}
                     <div>
-                      <p className="text-white font-semibold text-sm">{activeCopy.business}</p>
+                      <p className="text-white font-semibold text-start text-sm">{activeCopy.business}</p>
                       <p className="text-slate-400 text-xs text-start">AI Receptionist</p>
                     </div>
                   </div>

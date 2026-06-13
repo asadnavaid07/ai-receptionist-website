@@ -24,7 +24,7 @@ export default function ExploreAISummary({ url, title, compact = false }: Explor
 
   return (
     <div
-      className={`not-prose rounded-2xl   dark:border-white/10  dark:bg-white/[0.03] ${
+      className={`not-prose rounded-2xl    dark:bg-black ${
         compact ? "my-4 " : "my-8 p-5 sm:p-6"
       }`}
     >
