@@ -97,11 +97,6 @@ type NavLink = {
 
 const globalIndustries: NavItem[] = [
   // Home Services
- 
-
-
-
-
   // Healthcare
   { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
   { name: "Medical Clinic", href: "/au/industry/medical-clinic", icon: Hospital },
@@ -152,7 +147,7 @@ const usIndustries: NavItem[] = [
   { name: "Podiatrist", href: "/industry/podiatrist", icon: Footprints },
   { name: "Physiotherapist", href: "/industry/physiotherapist", icon: Activity },
   { name: "Vet", href: "/industry/vet", icon: PawPrint },
-  {name:"Tradies",href:"/au/industries/tradies",icon:Wrench},
+  {name:"Tradies",href:"/industry/tradies",icon:Wrench},
   { name: "Locksmith", href: "/industries/locksmith", icon: Lock },
   { name: "Automotive Repair", href: "/industries/automotive", icon: Car },
   { name: "Insurance", href: "/industries/insurance", icon: Shield },
