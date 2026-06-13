@@ -64,7 +64,7 @@ const globalIndustries = [
   },
   {
     name: "Education",
-    href: "/au/industry/education",
+    href: "/au/industries/education",
     icon: GraduationCap,
     description:
       "Enrolment queries, term dates, fee questions, and parent communications. Calls are routed to the right department on the first ring instead of being passed around three times.",

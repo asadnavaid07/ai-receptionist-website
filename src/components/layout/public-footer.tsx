@@ -164,7 +164,7 @@ export default function PublicFooter() {
         </Link>
       </li>
       <li>
-        <Link href="/industry/dental" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/industries/dental" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
           Dental
         </Link>
       </li>

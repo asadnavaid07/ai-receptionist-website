@@ -393,7 +393,7 @@ const howItWorks = [
           Automate Routine Phone Calls and Capture Job Details
         </h2>
         <p className="text-gray-400 text-lg leading-relaxed">
-          Booking a service call shouldn't take a ten-minute conversation. Callacy's automated scheduling can book, reschedule, or confirm jobs directly over the phone. The customer's name, address, system type, fault description, and preferred time all flow straight into your calendar or job management software without any manual data entry. And it works across the trades too, so whether your team includes a <Link href="/au/industries/gas-fitter" className='text-primary underline'>gas fitter</Link> on call or you run a side <Link href='/au/industry/locksmith' className='text-primary underline'>locksmith service</Link>, the same receptionist covers every line.
+          Booking a service call shouldn't take a ten-minute conversation. Callacy's automated scheduling can book, reschedule, or confirm jobs directly over the phone. The customer's name, address, system type, fault description, and preferred time all flow straight into your calendar or job management software without any manual data entry. And it works across the trades too, so whether your team includes a <Link href="/au/industries/gas-fitter" className='text-primary underline'>gas fitter</Link> on call or you run a side <Link href='/au/industries/locksmith' className='text-primary underline'>locksmith service</Link>, the same receptionist covers every line.
         </p>
       </motion.div>
 

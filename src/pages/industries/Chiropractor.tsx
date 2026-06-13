@@ -399,7 +399,7 @@ const howItWorks = [
                   Automate Routine Phone Calls and Capture Crucial Information
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-               Booking an adjustment should not require a 10-minute phone call. With Callacy's automated scheduling, patients can book, reschedule, or confirm appointments directly over the phone. Every detail including patient information, reason for visit, and preferred time slot is sent straight into your workflow without any manual effort. Callacy works just as well for <Link href='/au/industries/physiotherapist' className='text-primary underline'>physiotherapy</Link> and <Link href='/au/industry/medical-clinic' className='text-primary underline'>medical clinic bookings </Link>too.
+               Booking an adjustment should not require a 10-minute phone call. With Callacy's automated scheduling, patients can book, reschedule, or confirm appointments directly over the phone. Every detail including patient information, reason for visit, and preferred time slot is sent straight into your workflow without any manual effort. Callacy works just as well for <Link href='/au/industries/physiotherapist' className='text-primary underline'>physiotherapy</Link> and <Link href='/au/industries/medical-clinic' className='text-primary underline'>medical clinic bookings </Link>too.
                 </p>
               </motion.div>
               <motion.div
@@ -486,7 +486,7 @@ const howItWorks = [
                   Take Messages with 99.8% Transcription Accuracy
                 </h2>
                 <p className="text-gray-400 text-lg leading-relaxed">
-                When a patient leaves a message, every word matters. Callacy captures call details with 99.8% transcription accuracy and delivers clean, complete records to your team after every call, including patient name, contact number, reason for calling, and any follow-up needed. Whether it is a chiropractic follow-up, a <Link href='/au/industry/vet' className='text-primary underline'>vet callback</Link>, or a physio referral, nothing gets missed.
+                When a patient leaves a message, every word matters. Callacy captures call details with 99.8% transcription accuracy and delivers clean, complete records to your team after every call, including patient name, contact number, reason for calling, and any follow-up needed. Whether it is a chiropractic follow-up, a <Link href='/au/industries/vet' className='text-primary underline'>vet callback</Link>, or a physio referral, nothing gets missed.
                 </p>
               </motion.div>
             </div>

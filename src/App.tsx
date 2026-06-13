@@ -180,7 +180,8 @@ const AUEducation=lazy(()=>import("@/pages/industries/Education"));
 const AUvet=lazy(()=>import("@/pages/industries/Vet"));
 const AUhvac=lazy(()=>import("@/pages/industries/Hvac"));
 const AUMedicalClinic=lazy(()=>import("@/pages/industries/MedicalClinic"));
-const AUdental=lazy(()=>import("@/pages/industries/Dental"))
+const AUdental=lazy(()=>import("@/pages/industries/Dental"));
+const AUlocksmith=lazy(()=>import("@/pages/industries/Locksmith"))
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -524,6 +525,10 @@ export default function App() {
          <Route path="/au/industries/hvac">{() => <AUhvac/>}</Route>
          <Route path="/au/industries/medical-clinic">{() => <AUMedicalClinic/>}</Route>
          <Route path="/au/industries/dental">{() => <AUdental />}</Route>
+          <Route path="/au/industries/real-estate">{() => <RealEsate />}</Route>
+          <Route path="/au/industries/automotive">{() => <Automotive />}</Route>
+           <Route path="/au/industries/security">{() => <Ausecurity />}</Route>
+          <Route path="/au/industries/locksmith">{() => <AUlocksmith />}</Route>
 
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/au/industries/recruitment-hr">{() => <Auhr />}</Route>
@@ -541,11 +546,8 @@ export default function App() {
           <Route path="/industries/dental">{() => <USDental />}</Route>
           <Route path="/industries/roofing">{() => <USroofing />}</Route>
           <Route path="/industries/insurance">{() => <USinsurance />}</Route>
-          <Route path="/au/industry/:slug">{() => <ServicesType />}</Route>
+          {/* <Route path="/au/industry/:slug">{() => <ServicesType />}</Route> */}
           <Route path="/industry/:slug">{() => <ServicesType />}</Route>
-          <Route path="/au/industries/real-estate">{() => <RealEsate />}</Route>
-          <Route path="/au/industries/automotive">{() => <Automotive />}</Route>
-           <Route path="/au/industries/security">{() => <Ausecurity />}</Route>
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/blog">{() => <UsBlog />}</Route>

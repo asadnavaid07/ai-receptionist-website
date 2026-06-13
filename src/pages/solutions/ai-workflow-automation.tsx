@@ -118,7 +118,7 @@ export default function AIWorkflowAutomationPage() {
   const useCases = [
   {
     title: "Education",
-    slug: "/au/industry/education",
+    slug: "/au/industries/education",
     description:
       "Parents and students call with enrolment questions, fee enquiries, and admission requests at all hours. The AI answers every call, collects the right details, and routes serious enquiries to the right staff member without delay.",
     gradient: "from-rose-500 to-pink-600",

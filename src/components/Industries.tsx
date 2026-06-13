@@ -223,7 +223,7 @@ export default function IndustriesPage() {
     description:
       "Help manage student inquiries, admissions communication, program information requests, parent calls, and administrative follow-ups.",
     icon: GraduationCap,
-    href: "/au/industry/education",
+    href: "/au/industries/education",
     gradient: "from-cyan-500 to-sky-600",
     features: ["Enrolment queries", "Fee questions", "Parent comms", "Smart routing"],
   },
@@ -303,7 +303,7 @@ export default function IndustriesPage() {
     description:
       "Handle patient inquiries, appointment booking, and follow-ups around the clock so your front desk never misses a call, even at peak times.",
     icon: Hospital,
-    href: "/au/industry/medical-clinic",
+    href: "/au/industries/medical-clinic",
     gradient: "from-sky-500 to-blue-600",
     features: ["Patient inquiries", "Appointment booking", "Follow-ups", "After-hours"],
   },
@@ -313,7 +313,7 @@ export default function IndustriesPage() {
     description:
       "Book check-ups, send reminders, and answer billing and treatment questions with a calm, reassuring voice for nervous patients.",
     icon: Smile,
-    href: "/au/industry/dental",
+    href: "/au/industries/dental",
     gradient: "from-teal-500 to-cyan-600",
     features: ["Appointment booking", "Reminders", "Billing queries", "Recalls"],
   },
@@ -323,7 +323,7 @@ export default function IndustriesPage() {
     description:
       "Keep your appointment book full with automated bookings, reminders, and new-patient handling for chiropractic clinics.",
     icon: Bone,
-    href: "/au/industry/chiropractor",
+    href: "/au/industries/chiropractor",
     gradient: "from-emerald-500 to-green-600",
     features: ["Bookings", "Reminders", "New patients", "Follow-ups"],
   },
@@ -333,7 +333,7 @@ export default function IndustriesPage() {
     description:
       "Patient calls answered and appointments booked automatically, day or night, with no extra staff required for your podiatry clinic.",
     icon: Footprints,
-    href: "/au/industry/podiatrist",
+    href: "/au/industries/podiatrist",
     gradient: "from-indigo-500 to-violet-600",
     features: ["Appointment booking", "Patient calls", "Reminders", "After-hours"],
   },
@@ -343,7 +343,7 @@ export default function IndustriesPage() {
     description:
       "Book sessions and answer patient calls without interrupting treatment, keeping your physio schedule full around the clock.",
     icon: Activity,
-    href: "/au/industry/physiotherapist",
+    href: "/au/industries/physiotherapist",
     gradient: "from-cyan-500 to-teal-600",
     features: ["Session booking", "Reminders", "Patient calls", "Rebooking"],
   },
@@ -353,7 +353,7 @@ export default function IndustriesPage() {
     description:
       "Every call answered and every appointment booked without interrupting care, built for busy veterinary clinics.",
     icon: PawPrint,
-    href: "/au/industry/vet",
+    href: "/au/industries/vet",
     gradient: "from-amber-500 to-yellow-600",
     features: ["Appointment booking", "Patient calls", "Reminders", "After-hours"],
   },
@@ -363,7 +363,7 @@ export default function IndustriesPage() {
     description:
       "Appointment bookings and customer calls handled automatically, so your tyre shop keeps a full calendar without the admin.",
     icon: CircleDot,
-    href: "/au/industry/tire-shop",
+    href: "/au/industries/tire-shop",
     gradient: "from-zinc-600 to-slate-700",
     features: ["Bookings", "Customer calls", "Quotes", "Reminders"],
   },
@@ -373,7 +373,7 @@ export default function IndustriesPage() {
     description:
       "Take bookings and answer customer calls automatically, 24/7, so your car wash stays busy without the extra effort.",
     icon: Droplets,
-    href: "/au/industry/car-wash",
+    href: "/au/industries/car-wash",
     gradient: "from-blue-500 to-cyan-600",
     features: ["Bookings", "Customer calls", "Memberships", "Reminders"],
   },
@@ -383,7 +383,7 @@ export default function IndustriesPage() {
     description:
       "Job bookings, customer calls, and follow-ups handled without lifting a finger, built for mechanic shops too busy to answer the phone.",
     icon: Wrench,
-    href: "/au/industry/mechanic-shop",
+    href: "/au/industries/mechanic-shop",
     gradient: "from-orange-500 to-red-600",
     features: ["Job bookings", "Customer calls", "Quotes", "Follow-ups"],
   },
@@ -393,7 +393,7 @@ export default function IndustriesPage() {
     description:
       "Qualify leads, book test drives, and handle trade-in and finance inquiries automatically, running for your dealership 24/7.",
     icon: CarFront,
-    href: "/au/industry/car-dealership",
+    href: "/au/industries/car-dealership",
     gradient: "from-rose-500 to-orange-600",
     features: ["Lead qualification", "Test drives", "Trade-ins", "Finance queries"],
   },

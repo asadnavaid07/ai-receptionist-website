@@ -143,7 +143,7 @@ const useCases = [
     description:
       "Policy questions, quote requests, and claim follow-ups pile up fast. Callacy handles the first conversation, qualifies the caller, and routes them to the right agent so your team spends time closing, not just picking up the phone.",
     gradient: "from-emerald-500 to-teal-600",
-    slug:"/industry/insurance"
+    slug:"/industries/insurance"
   },
 ];
 

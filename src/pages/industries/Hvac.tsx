@@ -169,7 +169,7 @@ export default function HVACPage() {
     {
       question: "Is our customer data safe?",
       answer:(<>
-        Completely. Much like a well-run <Link href='/au/industry/medical-clinic' className='text-primary underline'> medical clinic</Link>, Callacy adheres to strict Australian data security standards and ensures that call details only ever reach your authorized team.
+        Completely. Much like a well-run <Link href='/au/industries/medical-clinic' className='text-primary underline'> medical clinic</Link>, Callacy adheres to strict Australian data security standards and ensures that call details only ever reach your authorized team.
       </>)
     },
   ];

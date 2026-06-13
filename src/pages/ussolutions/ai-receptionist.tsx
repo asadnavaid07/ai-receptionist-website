@@ -141,7 +141,7 @@ const useCases = [
     description:
       "Patient scheduling, intake triage, prescription refill routing, after-hours coverage, and full HIPAA-compliant logging. Your front desk focuses on patients standing right in front of them while Callacy handles the rest.",
     gradient: "from-blue-500 to-indigo-600",
-    slug:"/industry/dental"
+    slug:"/industries/dental"
   },
   {
     icon: Scale  ,
@@ -149,7 +149,7 @@ const useCases = [
     description:
       "Captures every potential client call, runs structured intake, books consultations, runs conflict checks, and routes urgent matters to the right attorney with a complete record of every conversation.",
     gradient: "from-emerald-500 to-teal-600",
-    slug:"/industry/roofing"
+    slug:"/industries/roofing"
   },
 ];
 

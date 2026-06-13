@@ -86,7 +86,7 @@ const industries = [
   { icon: Wrench,      name: "HVAC",        slug: "/industries/hvac",        desc: "Service scheduling, emergency dispatch, seasonal tune-up campaigns, quote requests, after-hours coverage" },
   { icon: Home,        name: "Plumbing",    slug: "/industries/plumbing",    desc: "Emergency call handling, job booking, technician dispatch, quote follow-ups, weekend availability" },
   { icon: Zap,         name: "Electrical",  slug: "/industries/electrician", desc: "Service requests, emergency dispatch, project estimates, permit inquiries, job scheduling" },
-  { icon: Stethoscope, name: "Dental",      slug: "/industry/dental",        desc: "New patient scheduling, appointment reminders, cancellation handling, insurance questions, after-hours intake" },
+  { icon: Stethoscope, name: "Dental",      slug: "/industries/dental",        desc: "New patient scheduling, appointment reminders, cancellation handling, insurance questions, after-hours intake" },
   { icon: Building2,   name: "Real Estate", slug: "/industries/real-estate", desc: "Lead qualification, showing requests, property inquiries, buyer and seller follow-ups, open house scheduling" },
   { icon: Key,         name: "Locksmith",   slug: "/industries/locksmith",   desc: "Emergency lockout response, key duplication requests, commercial lock inquiries, service area coverage" },
 ];
