@@ -29,6 +29,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/ai-quotes-invoices-automatically-small-business",
+    title: "Can AI Send Quotes and Invoices Automatically for Small Businesses in 2026?",
+    excerpt: "Yes, AI can generate, send, and follow up on quotes and invoices automatically. Here's exactly how small businesses are using it to save hours and get paid faster in 2026.",
+    icon: DollarSign,
+    color: "from-emerald-500 to-teal-600",
+    category: "Guide",
+    readTime: "10 min",
+  },
+  {
     slug: "/blog/hvac-companies-ai-receptionist-never-miss-call",
     title: "How HVAC Companies Use AI to Never Miss a Call or Job in 2026",
     excerpt: "HVAC companies lose jobs every day to missed calls. Here's how AI receptionists are changing that by answering every call, automatically booking jobs, and handling emergencies 24/7.",
