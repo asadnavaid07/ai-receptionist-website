@@ -99,7 +99,7 @@ const globalIndustries: NavItem[] = [
   // Home Services
   // Healthcare
   { name: "Healthcare", href: "/au/industries/healthcare", icon: Stethoscope },
-  { name: "Medical Clinic", href: "/au/industry/medical-clinic", icon: Hospital },
+  { name: "Medical Clinic", href: "/au/industries/medical-clinic", icon: Hospital },
   { name: "Dental", href: "/au/industry/dental", icon: SmilePlus },
   { name: "Chiropractor", href: "/au/industries/chiropractor", icon: Bone },
   { name: "Podiatrist", href: "/au/industries/podiatrist", icon: Footprints },
