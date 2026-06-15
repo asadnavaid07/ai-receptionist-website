@@ -418,7 +418,7 @@ const industryCategories = [
           </nav>
 
           {/* Hero Section */}
-          <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
             <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
                 <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary mb-6 uppercase tracking-wider">

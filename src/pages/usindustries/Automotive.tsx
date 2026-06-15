@@ -212,7 +212,7 @@ export default function AutomotiveIndustry() {
         </nav>
 
         {/* Top Hero Section */}
-        <section className="relative py-20 mt-16 ">
+        <section className="relative py-5">
           <div className="pointer-events-none absolute inset-0"  />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div

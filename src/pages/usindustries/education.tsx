@@ -195,7 +195,7 @@ export default function RealEsate() {
           </ol>
         </nav>
         {/* Top Hero Section */}
-        <section className="relative py-20 mt-16 ">
+        <section className="relative py-16">
           <div className="pointer-events-none absolute inset-0"  />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -203,7 +203,10 @@ export default function RealEsate() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
-            >
+            > <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                <Phone className="w-3.5 h-3.5" />
+                Education
+              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for{" "}
                 <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">  Education</span>
               </h1>
@@ -212,7 +215,7 @@ export default function RealEsate() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-red hover:bg-gray-800 text-white px-8 py-4">
+                  <Button size="lg" className="bg-red-600 hover:bg-gray-800 text-white px-8 py-4">
                     Start Free Trial
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
@@ -221,44 +224,20 @@ export default function RealEsate() {
             </motion.div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">24/7</span>
+             <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-6 h-6 text-green-500" />
+                  <span className="font-medium">HIPAA Compliant</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Call Answering</span>
-                </p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">99.8%</span>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-6 h-6 text-blue-500" />
+                  <span className="font-medium">24/7 Available</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-yellow-600 font-medium">Transcription Accuracy</span>
-                </p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">60%</span>
+                <div className="flex items-center gap-2">
+                  <Zap className="w-6 h-6 text-yellow-500" />
+                  <span className="font-medium">Set Up in Minutes</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Cost Reduction</span>
-                </p>
-              </motion.div>
-            </div>
+              </div>
           </div>
         </section>
 

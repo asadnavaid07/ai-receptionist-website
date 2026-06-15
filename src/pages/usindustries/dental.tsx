@@ -221,7 +221,7 @@ export default function DentalPage() {
         </nav>
 
         {/* Top Hero Section */}
-        <section className="py-20 mt-8">
+        <section className="py-5 mt-8">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}

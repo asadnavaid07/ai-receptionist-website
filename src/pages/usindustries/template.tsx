@@ -196,7 +196,7 @@ const businessNeeds = [
 
         
         {/* Top Hero Section */}
-        <section className="py-20 mt-16 bg-white dark:bg-black text-black dark:text-white">
+        <section className="py-16 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
