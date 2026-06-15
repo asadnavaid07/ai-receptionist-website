@@ -526,7 +526,7 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       <WorldMapBackground>
  <div
-  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-4 xl:px-2 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
+  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
 >
         
         <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
