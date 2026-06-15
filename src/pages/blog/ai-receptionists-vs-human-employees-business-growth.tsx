@@ -62,7 +62,7 @@ export default function AIReceptionistsVsHumanEmployees() {
         <PublicHeader />
 
         <main className="relative pt-28 pb-20">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl mx-aut md:ml-40 px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
