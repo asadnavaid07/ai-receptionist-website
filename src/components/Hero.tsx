@@ -526,12 +526,12 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       <WorldMapBackground>
  <div
-  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-8 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
+  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-5 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
 >
         
         <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
           <div className="flex">
-    <div className="flex flex-col justify-start items-start mt-8  md:mt-[2rem]">
+    <div className={`flex flex-col justify-start items-start mt-8   ${!headline?"mt-[2rem]":"lg:mt-4 2xl:mt-[2rem]"}`}>
 
       {/* Badge */}
      <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-1 xl:mb-1 ":"mb-3 xl:mb-3 "} max-w-fit`}>
@@ -606,7 +606,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
+        <p className={`2xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Callacy handles your bookings, quotes, invoices, and customer follow-ups all in one platform. Calls get routed to the right person automatically, so nothing slips through.
@@ -737,7 +737,7 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
               
               <div
   className="
-    hero-glass  hidden md:inline-flex items-center gap-4 absolute top-[55%] z-20
+    hero-glass  hidden lg:inline-flex items-center gap-4 absolute top-[55%] z-20
     rounded-2xl
     border-white/20
     border-[1.25px]
@@ -844,7 +844,7 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-[95%]   ${countryConfig?.country === "au" ? "lg:top-[70%] xl:top-[72%]" : "lg:top-[73%] xl:top-[77%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-[95%]   ${countryConfig?.country === "au" ? "lg:top-[70%] xl:top-[72%]" : "lg:top-[73%] xl:top-[73%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
