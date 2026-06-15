@@ -1,0 +1,99 @@
+Region,Category,Nav Item,In Navbar,Nav Href,Page File,SEO Canonical,Canonical Matches Nav,Content Status,Notes
+US,Industry,Healthcare,Yes,/industries/healthcare,usindustries/healthcare.tsx,/industries/healthcare,Yes,Updated,Own-industry page
+US,Industry,Law Firm,Yes,/industries/law-firm,usindustries/LawFirms.tsx,/industries/law-firms,No,Updated,Canonical says law-firms (plural) but nav is law-firm
+US,Industry,Real Estate,Yes,/industries/real-estate,usindustries/realestate.tsx,/industries/real-estate,Yes,Updated,Source template (own industry)
+US,Industry,HVAC,Yes,/industries/hvac,usindustries/Hvac.tsx,/industries/hvac,Yes,Updated,
+US,Industry,Plumbing,Yes,/industries/plumbing,usindustries/plumbing.tsx,/industries/plumbing,Yes,Updated,
+US,Industry,Education,Yes,/industries/education,usindustries/education.tsx,/industries/education,Yes,Updated,
+US,Industry,Electricians,Yes,/industries/electrician,usindustries/electrician.tsx,/industries/electrician,Yes,Updated,
+US,Industry,Roofing,Yes,/industries/roofing,usindustries/roofing.tsx,/industries/roofing,Yes,Updated,Recently restyled to healthcare design
+US,Industry,Dental,Yes,/industries/dental,usindustries/dental.tsx,/industries/dental,Yes,Updated,
+US,Industry,Medical Clinic,Yes,/industry/medical-clinic,ServicesType (dynamic),n/a,n/a,Dynamic,Singular /industry/:slug shared template
+US,Industry,Chiropractor,Yes,/industry/chiropractor,ServicesType (dynamic),n/a,n/a,Dynamic,Singular /industry/:slug shared template
+US,Industry,Podiatrist,Yes,/industry/podiatrist,ServicesType (dynamic),n/a,n/a,Dynamic,Singular /industry/:slug shared template
+US,Industry,Physiotherapist,Yes,/industry/physiotherapist,ServicesType (dynamic),n/a,n/a,Dynamic,Singular /industry/:slug shared template
+US,Industry,Vet,Yes,/industry/vet,ServicesType (dynamic),n/a,n/a,Dynamic,Singular /industry/:slug shared template
+US,Industry,Tradies,Yes,/industry/tradies,ServicesType (dynamic),n/a,n/a,Dynamic,Singular /industry/:slug shared template
+US,Industry,Locksmith,Yes,/industries/locksmith,usindustries/Locksmith.tsx,/industries/locksmith,Yes,Updated,
+US,Industry,Automotive Repair,Yes,/industries/automotive,usindustries/Automotive.tsx,/industries/automotive,Yes,Updated,
+US,Industry,Insurance,Yes,/industries/insurance,usindustries/Insurance.tsx,/industries/insurance,Yes,LEFTOVER,Reverted to real-estate template; hero/CTA + 'Built for Real Healthcare Workflows' leftover
+US,Industry,Salons & Spa,Yes,/industries/salon-and-spa,usindustries/salon.tsx,/industries/salon-spa,No,LEFTOVER,Real-estate + Healthcare template sections not rewritten; canonical mismatch (salon-spa vs salon-and-spa)
+US,Industry,Restaurants,Yes,/industries/restaurants,usindustries/Restaurants.tsx,/industries/restaurants,Yes,Updated,
+US,Industry,(template),No,n/a,usindustries/template.tsx,/industries/realstate,n/a,Template stub,Raw real-estate template; not a published page
+AU,Industry,Healthcare,Yes,/au/industries/healthcare,industries/healthcare.tsx,/au/industries/healthcare,Yes,LEFTOVER,Call-flow heading still 'Your AI Real Estate Receptionist'; older title format
+AU,Industry,Medical Clinic,Yes,/au/industries/medical-clinic,industries/MedicalClinic.tsx,/au/industries/medical-clinic,Yes,Updated,
+AU,Industry,Dental,Yes,/au/industries/dental,industries/Dental.tsx,/au/industries/dental-clinic,No,Updated,Canonical says dental-clinic but nav is dental
+AU,Industry,Chiropractor,Yes,/au/industries/chiropractor,industries/Chiropractor.tsx,/au/industries/chiropractor,Yes,Updated,
+AU,Industry,Podiatrist,Yes,/au/industries/podiatrist,industries/Podiatrist.tsx,/au/industries/podiatrist,Yes,Updated,
+AU,Industry,Physiotherapist,Yes,/au/industries/physiotherapist,industries/Physiotherapist.tsx,/au/industries/physiotherapist,Yes,LEFTOVER,Bottleneck heading still 'Healthcare Calls Should Not Slow Down'
+AU,Industry,Vet,Yes,/au/industries/vet,industries/Vet.tsx,/au/industries/vet,Yes,Updated,
+AU,Industry,Tradies,Yes,/au/industries/tradies,industries/Tradies.tsx,/au/industries/tradies,Yes,Updated,
+AU,Industry,Legal,Yes,/au/industries/legal,industries/legal.tsx,/au/industries/law-firm,No,Updated,Canonical says law-firm but nav is legal
+AU,Industry,Real Estate,Yes,/au/industries/real-estate,industries/realstate.tsx,/au/industries/realstate,No,Updated,Own industry; canonical realstate vs nav real-estate
+AU,Industry,Education,Yes,/au/industries/education,industries/Education.tsx,/au/industries/education,Yes,Updated,
+AU,Industry,Financial Services,Yes,/au/industries/financial-services,industries/financial.tsx,/au/industries/financial-services,Yes,Updated,
+AU,Industry,E-commerce & Retail,Yes,/au/industries/e-commerce,industries/ecommerce.tsx,/au/industries/e-commerce,Yes,Updated,
+AU,Industry,Hospitality & Travel,Yes,/au/industries/hospital-travel,industries/hospital.tsx,/au/industries/hospital-travel,Yes,Updated,
+AU,Industry,Automotive,Yes,/au/industries/automotive,industries/automotive.tsx,/au/industries/automotive,Yes,Updated,
+AU,Industry,Recruitment & HR,Yes,/au/industries/recruitment-hr,industries/recruitment-hr.tsx,/au/industries/hr-recruitment,No,Updated,Canonical hr-recruitment vs nav recruitment-hr
+AU,Industry,Government,Yes,/au/industries/government,industries/Government.tsx,/au/industries/government,Yes,Updated,
+AU,Industry,Security,Yes,/au/industries/security,industries/security.tsx,/au/industries/security,Yes,Updated,
+AU,Industry,Tire Shop,Yes,/au/industries/tire-shop-owner,industries/Tireshop.tsx,/au/industries/tire-shop-owner,Yes,Updated,
+AU,Industry,Car Wash,Yes,/au/industries/car-wash,industries/CarWash.tsx,/au/industries/car-wash,Yes,Updated,
+AU,Industry,Mechanic shop,Yes,/au/industries/mechanic-shop,industries/MechanicShop.tsx,/au/industries/mechanic-shop,Yes,Updated,
+AU,Industry,Car Dealership,Yes,/au/industries/car-dealership,industries/CarDealer.tsx,/au/industries/car-dealership,Yes,LEFTOVER,Contains 'serious buyers' real-estate leftover
+AU,Industry,Plumbing,Yes,/au/industries/plumbing,industries/Plumbing.tsx,/au/industries/plumbing,Yes,Updated,
+AU,Industry,HVAC,Yes,/au/industries/hvac,industries/Hvac.tsx,/au/industries/hvac,Yes,Updated,
+AU,Industry,Electricians,Yes,/au/industries/electrician,industries/Electrician.tsx,/au/industries/electrician,Yes,Updated,
+AU,Industry,Roofing,Yes,/au/industries/roofing,industries/Roofing.tsx,/au/industries/roofing,Yes,Updated,
+AU,Industry,Locksmith,Yes,/au/industries/locksmith,industries/Locksmith.tsx,/au/industries/locksmith,Yes,Updated,
+AU,Industry,AC Technician,Yes,/au/industries/ac-technician,industries/Ac-technician.tsx,/au/industries/ac-technician,Yes,Updated,
+AU,Industry,Gas Fitter,Yes,/au/industries/gas-fitter,industries/Gas-fitters.tsx,/au/industries/gas-fitters,No,Updated,Canonical gas-fitters vs nav gas-fitter
+US,Solution,AI Receptionist,Yes,/solutions/ai-receptionist,ussolutions/ai-receptionist.tsx,n/a,n/a,Updated,
+US,Solution,AI Phone Answering,Yes,/solutions/ai-phone-answering,solutions/ai-phone-answering.tsx (shared :slug),n/a,n/a,Updated,Also serves /solution/:slug dynamic
+US,Solution,AI Outbound Calling,Yes,/solutions/ai-outbound-calling,ussolutions/ai-outbound-calling.tsx,n/a,n/a,Updated,
+US,Solution,AI Appointment Booking,Yes,/solutions/ai-appointment-booking,ussolutions/ai-appointment-booking.tsx,n/a,n/a,Updated,
+US,Solution,AI Lead Qualification,Yes,/solutions/ai-lead-qualification,ussolutions/ai-lead-qualification.tsx,n/a,n/a,Updated,
+US,Solution,AI Customer Support,Yes,/solutions/ai-customer-support,ussolutions/ai-customer-support.tsx,n/a,n/a,Updated,
+US,Solution,AI Workflow Automation,Yes,/solutions/ai-workflow-automation,ussolutions/ai-workflow-automation.tsx,n/a,n/a,Updated,
+US,Solution,AI CRM Platform,Yes,/solutions/ai-crm-platform,ussolutions/ai-crm-platform.tsx,n/a,n/a,Updated,
+US,Solution,AI Call Center,Yes,/solutions/ai-call-center,ussolutions/ai-call-center.tsx,n/a,n/a,Updated,
+US,Solution,AI Custom Agents,Yes,/solutions/ai-custom-agents,ussolutions/ai-custom-agents.tsx,n/a,n/a,Updated,
+US,Solution,AI Communication Platform,Yes,/solutions/ai-communication-platform,ussolutions/ai-communication-platform.tsx,n/a,n/a,Updated,
+US,Solution,AI Text Messaging,Yes,/solutions/ai-text-messaging,ussolutions/ai-text-messaging.tsx,n/a,n/a,Updated,
+US,Solution,Automated Email,Yes,/solution/automated-email,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO from SOLUTION_META; page body is shared template
+US,Solution,Smart Scheduling,Yes,/solution/smart-scheduling,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Customer CRM,Yes,/solution/customer-crm,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Train Your Agent,Yes,/solution/train-your-agent,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Live Call Transfers,Yes,/solution/live-call-transfers,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Jobs Manager,Yes,/solution/jobs-manager,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Automated Invoicing,Yes,/solution/invoicing,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Automated Quoting,Yes,/solution/quoting,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Analytics Dashboard,Yes,/solution/analytics-dashboard,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,API Integrations,Yes,/solution/api-integrations,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Multilingual Support,Yes,/solution/multilingual-support,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+US,Solution,Call Transcripts,Yes,/solution/call-transcripts,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,AI Receptionist,Yes,/au/solution/ai-receptionist,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,Singular /au/solution/:slug shared body
+AU,Solution,AI Phone Answering,Yes,/au/solutions/ai-phone-answering,solutions/ai-phone-answering.tsx,/au/solutions/ai-phone-answering,Yes,Updated,
+AU,Solution,AI Outbound Calling,Yes,/au/solutions/ai-outbound-calling,solutions/ai-outbound-calling.tsx,/au/solutions/ai-outbound-calling,Yes,Updated,
+AU,Solution,AI Appointment Booking,Yes,/au/solutions/ai-appointment-booking,solutions/ai-appointment-booking.tsx,/au/solutions/ai-appointment-booking,Yes,Updated,
+AU,Solution,AI Lead Qualification,Yes,/au/solutions/ai-lead-qualification,solutions/ai-lead-qualification.tsx,/au/solutions/ai-lead-qualification,Yes,Updated,
+AU,Solution,AI Customer Support,Yes,/au/solutions/ai-customer-support,solutions/ai-customer-support.tsx,/au/solutions/ai-customer-support,Yes,Updated,
+AU,Solution,AI Workflow Automation,Yes,/au/solutions/ai-workflow-automation,solutions/ai-workflow-automation.tsx,/au/solutions/ai-workflow-automation,Yes,Updated,
+AU,Solution,AI CRM Platform,Yes,/au/solutions/ai-crm-platform,solutions/ai-crm-platform.tsx,/au/solutions/ai-crm-platform,Yes,Updated,
+AU,Solution,AI Call Center,Yes,/au/solutions/ai-call-center,solutions/ai-call-center.tsx,/au/solutions/ai-call-center,Yes,Updated,
+AU,Solution,AI Custom Agents,Yes,/au/solutions/ai-custom-agents,solutions/ai-custom-agents.tsx,/au/solutions/ai-custom-agents,Yes,Updated,
+AU,Solution,AI Text Messaging,Yes,/au/solutions/ai-text-messaging,ussolutions/ai-text-messaging.tsx (shared),n/a,n/a,Verify,No AU solutions/ai-text-messaging file; confirm route target
+AU,Solution,AI Communication Platform,Yes,/au/solutions/ai-communication-platform,solutions/ai-communication-platform.tsx,/au/solutions/ai-communication-platform,Yes,Updated,
+AU,Solution,Automated Email,Yes,/au/solution/automated-email,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Smart Scheduling,Yes,/au/solution/smart-scheduling,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Customer CRM,Yes,/au/solution/customer-crm,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Train Your Agent,Yes,/au/solution/train-your-agent,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Live Call Transfers,Yes,/au/solution/live-call-transfers,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Jobs Manager,Yes,/au/solution/jobs-manager,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Automated Invoicing,Yes,/au/solution/invoicing,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Automated Quoting,Yes,/au/solution/quoting,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Analytics Dashboard,Yes,/au/solution/analytics-dashboard,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,API Integrations,Yes,/au/solution/api-integrations,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Multilingual Support,Yes,/au/solution/multilingual-support,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body
+AU,Solution,Call Transcripts,Yes,/au/solution/call-transcripts,ai-phone-answering (dynamic :slug),n/a,n/a,Dynamic,SEO meta only; shared body

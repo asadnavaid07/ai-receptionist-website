@@ -27,7 +27,7 @@ export default function TypesOfAIAgentsBlog() {
           <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-violet-500/5 rounded-full blur-3xl" />
         </div>
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="relative max-w-6xl md:ml-20 mx-auto px-4 sm:px-6 lg:px-8 py-20">
           
           {/* Article Header */}
           <article className="prose prose-lg max-w-none dark:prose-invert">
