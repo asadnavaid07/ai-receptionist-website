@@ -92,8 +92,8 @@ export default function AnalyticsDashboardPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: `Analytics Dashboard Australia | Real-Time Business Intelligence for Australian Teams`,
-    description: "Looking for a powerful analytics dashboard in Australia? Track every metric, make smarter decisions, and grow faster with real-time data insights built for Australian businesses. Start free today.",
+    title: `AI Analytics Dashboard for Australian Businesses | Callacy`,
+    description: "Every call, booking, lead and conversion tracked in one place. Make smarter decisions with real data built for your Australian business.",
     canonical: `https://callacy.com/au/solutions/analytics-dashboard`,
   });
 
