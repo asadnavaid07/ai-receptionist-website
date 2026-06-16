@@ -183,7 +183,8 @@ const AUvet=lazy(()=>import("@/pages/industries/Vet"));
 const AUhvac=lazy(()=>import("@/pages/industries/Hvac"));
 const AUMedicalClinic=lazy(()=>import("@/pages/industries/MedicalClinic"));
 const AUdental=lazy(()=>import("@/pages/industries/Dental"));
-const AUlocksmith=lazy(()=>import("@/pages/industries/Locksmith"))
+const AUlocksmith=lazy(()=>import("@/pages/industries/Locksmith"));
+const AUlive=lazy(()=>import("@/pages/solutions/live-call-transfer.tsx"))
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -498,6 +499,7 @@ export default function App() {
           <Route path="/au/solutions/ai-custom-agents">{() => <AUCustom />}</Route>
           <Route path="/au/solutions/ai-communication-platform">{() => <AUcommunication />}</Route>
          <Route path="/au/solutions/ai-phone-receptionist">{() => <AIPhoneAnsweringPage />}</Route>
+         <Route path="/au/solutions/live-call-transfer">{() => <AUlive />}</Route>
          <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}

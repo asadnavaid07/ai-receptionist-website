@@ -171,7 +171,7 @@ const solutions: NavItem[] = [
   { name: "Smart Scheduling", href: "/au/solution/smart-scheduling", icon: Clock },
   { name: "Customer CRM", href: "/au/solution/customer-crm", icon: Users },
   { name: "Train Your Agent", href: "/au/solution/train-your-agent", icon: GraduationCap },
-  { name: "Live Call Transfers", href: "/au/solution/live-call-transfers", icon: ArrowRightLeft },
+  { name: "Live Call Transfers", href: "/au/solutions/live-call-transfer", icon: ArrowRightLeft },
   { name: "Jobs Manager", href: "/au/solution/jobs-manager", icon: Briefcase },
   { name: "Automated Invoicing", href: "/au/solution/invoicing", icon: Receipt },
   { name: "Automated Quoting", href: "/au/solution/quoting", icon: FileText },
