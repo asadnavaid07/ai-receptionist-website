@@ -189,7 +189,8 @@ const AUCall=lazy(()=>import("@/pages/solutions/call-transcript.tsx"));
 const AUsmart=lazy(()=>import("@/pages/solutions/smart-sheduling.tsx"));
 const AUjob=lazy(()=>import("@/pages/solutions/job-manager.tsx"));
 const AUinvoice=lazy(()=>import("@/pages/solutions/invoicing.tsx"));
-const AUQuoting=lazy(()=>import("@/pages/solutions/Quoting.tsx"))
+const AUQuoting=lazy(()=>import("@/pages/solutions/Quoting.tsx"));
+const AUMultingual=lazy(()=>import("@/pages/solutions/Multilingual.tsx"))
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -510,6 +511,7 @@ export default function App() {
          <Route path="/au/solutions/jobs-manager">{() => <AUjob />}</Route>
          <Route path="/au/solutions/automated-invoicing">{() => <AUinvoice />}</Route>
          <Route path="/au/solutions/automated-quoting">{() => <AUQuoting />}</Route>
+         <Route path="/au/solutions/multilingual-support">{() => <AUMultingual />}</Route>
          <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}

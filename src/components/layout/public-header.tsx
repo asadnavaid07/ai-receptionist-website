@@ -177,7 +177,7 @@ const solutions: NavItem[] = [
   { name: "Automated Quoting", href: "/au/solutions/automated-quoting", icon: FileText },
   { name: "Analytics Dashboard", href: "/au/solution/analytics-dashboard", icon: BarChart3 },
   { name: "API Integrations", href: "/au/solution/api-integrations", icon: Plug },
-  { name: "Multilingual Support", href: "/au/solution/multilingual-support", icon: Languages },
+  { name: "Multilingual Support", href: "/au/solutions/multilingual-support", icon: Languages },
   { name: "Call Transcripts", href: "/au/solutions/call-transcript", icon: ScrollText },
   { name: "AI Communication Platform", href: "/au/solutions/ai-communication-platform", icon: MessageSquare },
 ];
