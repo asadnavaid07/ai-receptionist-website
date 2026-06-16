@@ -187,6 +187,7 @@ const AUlocksmith=lazy(()=>import("@/pages/industries/Locksmith"));
 const AUlive=lazy(()=>import("@/pages/solutions/live-call-transfer.tsx"));
 const AUCall=lazy(()=>import("@/pages/solutions/call-transcript.tsx"));
 const AUsmart=lazy(()=>import("@/pages/solutions/smart-sheduling.tsx"));
+const AUjob=lazy(()=>import("@/pages/solutions/job-manager.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -504,6 +505,7 @@ export default function App() {
          <Route path="/au/solutions/live-call-transfer">{() => <AUlive />}</Route>
          <Route path="/au/solutions/call-transcript">{() => <AUCall />}</Route>
          <Route path="/au/solutions/smart-scheduling">{() => <AUsmart />}</Route>
+         <Route path="/au/solutions/jobs-manager">{() => <AUjob />}</Route>
          <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
