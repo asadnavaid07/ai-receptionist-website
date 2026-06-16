@@ -29,6 +29,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/can-ai-send-quotes-invoices-automatically-small-business",
+    title: "Can AI Send Quotes and Invoices Automatically for Small Businesses in 2026?",
+    excerpt: "AI now handles the entire quote-to-payment cycle for small businesses. Here's exactly how it works, which tools do it best, and how to set it up without an IT team.",
+    icon: DollarSign,
+    color: "from-emerald-500 to-teal-600",
+    category: "Guide",
+    readTime: "13 min",
+  },
+  {
     slug: "/blog/callacy-vs-traditional-receptionist-front-office-comparison",
     title: "Callacy vs Traditional Receptionist: Full Front Office Comparison",
     excerpt: "A traditional receptionist costs $40,000+ a year and works one shift. Here's a full front office comparison of Callacy vs a human receptionist across cost, availability, and performance.",
