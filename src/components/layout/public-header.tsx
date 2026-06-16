@@ -175,7 +175,7 @@ const solutions: NavItem[] = [
   { name: "Jobs Manager", href: "/au/solutions/jobs-manager", icon: Briefcase },
   { name: "Automated Invoicing", href: "/au/solutions/automated-invoicing", icon: Receipt },
   { name: "Automated Quoting", href: "/au/solutions/automated-quoting", icon: FileText },
-  { name: "Analytics Dashboard", href: "/au/solution/analytics-dashboard", icon: BarChart3 },
+  { name: "Analytics Dashboard", href: "/au/solutions/analytics-dashboard", icon: BarChart3 },
   { name: "API Integrations", href: "/au/solutions/api-integrations", icon: Plug },
   { name: "Multilingual Support", href: "/au/solutions/multilingual-support", icon: Languages },
   { name: "Call Transcripts", href: "/au/solutions/call-transcript", icon: ScrollText },
