@@ -195,6 +195,8 @@ const AUIntegrations=lazy(()=>import("@/pages/solutions/Integrations.tsx"));
 const AUAnalytics=lazy(()=>import("@/pages/solutions/Analytics.tsx"));
 const AUTrainAgent=lazy(()=>import("@/pages/solutions/TrainAgent.tsx"));
 const AUCrm=lazy(()=>import("@/pages/solutions/CRM.tsx"));
+const AUAutoEmail=lazy(()=>import("@/pages/solutions/AutoEmail.tsx"));
+const AUreceptionist=lazy(()=>import("@/pages/solutions/receptionist.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -520,7 +522,9 @@ export default function App() {
          <Route path="/au/solutions/analytics-dashboard">{() => <AUAnalytics />}</Route>
          <Route path="/au/solutions/train-your-agent">{() => <AUTrainAgent />}</Route>
          <Route path="/au/solutions/customer-crm">{() => <AUCrm />}</Route>
-         <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
+         <Route path="/au/solutions/automated-email">{() => <AUAutoEmail />}</Route>
+         <Route path="/au/solutions/ai-receptionist">{() => <AUreceptionist />}</Route>
+         {/* <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route> */}
           <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
