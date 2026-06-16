@@ -204,9 +204,6 @@ export default function AICustomerSupportPage() {
                     Start Free Trial
                     <ArrowRight size={16} />
                   </a>
-                  <a href="#how-it-works" className="rounded-full border border-border px-8 py-4 text-sm font-bold text-foreground transition-all hover:bg-slate-50 dark:hover:bg-slate-800 text-center">
-                    See How It Works
-                  </a>
                 </div>
                 <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground font-medium justify-center">
                   <div className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> 24/7 Availability</div>

@@ -136,7 +136,7 @@ export default function AutomatedInvoicingPage() {
   const useCases = [
     {
       title: "Trades & Construction",
-      slug: "/au/industries/trades-construction",
+      slug: "/au/industries/tradies",
       description:
         "Progress claims, retention amounts, and variation invoices handled automatically across all your projects. Tradespeople and construction businesses deal with complex billing structures that change job to job. Callacy's automated invoicing adapts to every scenario, ensuring every dollar is captured and every invoice goes out on time without anyone on your team having to think about it.",
       gradient: "from-rose-500 to-pink-600",
@@ -157,14 +157,6 @@ export default function AutomatedInvoicingPage() {
         "Medicare-compliant invoices and private billing with automatic gap payment calculations. Healthcare providers and allied health practitioners face strict compliance requirements around billing. Callacy handles the complexity automatically, generating correct invoices for both Medicare and private patients, calculating gap amounts, and keeping records audit-ready at all times.",
       gradient: "from-emerald-500 to-teal-600",
       icon: Heart,
-    },
-    {
-      title: "Professional Services",
-      slug: "/au/industries/professional-services",
-      description:
-        "Hourly billing, fixed-fee projects, and retainer invoices all managed from a single dashboard. Consultants, accountants, lawyers and other professional services firms often juggle multiple billing models across multiple clients. Automated invoicing brings it all into one place, sends invoices the moment work is complete, and chases payment so your team never has to.",
-      gradient: "from-violet-500 to-purple-600",
-      icon: Briefcase,
     },
   ];
 
