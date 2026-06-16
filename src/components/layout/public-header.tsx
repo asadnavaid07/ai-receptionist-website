@@ -169,7 +169,7 @@ const solutions: NavItem[] = [
   
   { name: "Automated Email", href: "/au/solution/automated-email", icon: Mail },
   { name: "Smart Scheduling", href: "/au/solutions/smart-scheduling", icon: Clock },
-  { name: "Customer CRM", href: "/au/solution/customer-crm", icon: Users },
+  { name: "Customer CRM", href: "/au/solutions/customer-crm", icon: Users },
   { name: "Train Your Agent", href: "/au/solutions/train-your-agent", icon: GraduationCap },
   { name: "Live Call Transfers", href: "/au/solutions/live-call-transfer", icon: ArrowRightLeft },
   { name: "Jobs Manager", href: "/au/solutions/jobs-manager", icon: Briefcase },
