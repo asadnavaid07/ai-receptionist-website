@@ -173,7 +173,7 @@ const solutions: NavItem[] = [
   { name: "Train Your Agent", href: "/au/solution/train-your-agent", icon: GraduationCap },
   { name: "Live Call Transfers", href: "/au/solutions/live-call-transfer", icon: ArrowRightLeft },
   { name: "Jobs Manager", href: "/au/solutions/jobs-manager", icon: Briefcase },
-  { name: "Automated Invoicing", href: "/au/solution/invoicing", icon: Receipt },
+  { name: "Automated Invoicing", href: "/au/solutions/automated-invoicing", icon: Receipt },
   { name: "Automated Quoting", href: "/au/solution/quoting", icon: FileText },
   { name: "Analytics Dashboard", href: "/au/solution/analytics-dashboard", icon: BarChart3 },
   { name: "API Integrations", href: "/au/solution/api-integrations", icon: Plug },
