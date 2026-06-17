@@ -144,7 +144,7 @@ const usIndustries: NavItem[] = [
   { name: "Dental", href: "/industries/dental", icon: Smile },
   { name: "Medical Clinic", href: "/industries/medical-clinic", icon: Hospital },
   { name: "Chiropractor", href: "/industries/chiropractor", icon: Bone },
-  { name: "Podiatrist", href: "/industry/podiatrist", icon: Footprints },
+  { name: "Podiatrist", href: "/industries/podiatrist", icon: Footprints },
   { name: "Physiotherapist", href: "/industry/physiotherapist", icon: Activity },
   { name: "Vet", href: "/industry/vet", icon: PawPrint },
   {name:"Tradies",href:"/industries/tradies",icon:Wrench},
