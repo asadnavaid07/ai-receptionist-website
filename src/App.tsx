@@ -199,6 +199,7 @@ const AUTrainAgent=lazy(()=>import("@/pages/solutions/TrainAgent.tsx"));
 const AUCrm=lazy(()=>import("@/pages/solutions/CRM.tsx"));
 const AUAutoEmail=lazy(()=>import("@/pages/solutions/AutoEmail.tsx"));
 const AUreceptionist=lazy(()=>import("@/pages/solutions/receptionist.tsx"));
+const UStradies=lazy(()=>import("@/pages/usindustries/Tradies.tsx"))
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -561,6 +562,7 @@ export default function App() {
           <Route path="/au/industries/locksmith">{() => <AUlocksmith />}</Route>
 
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
+          <Route path="/industries/tradies">{() => <UStradies />}</Route>
           <Route path="/au/industries/recruitment-hr">{() => <Auhr />}</Route>
           <Route path="/au/industries/mechanic-shop">{() => <AUMechanic />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
