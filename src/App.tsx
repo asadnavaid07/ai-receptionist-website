@@ -204,6 +204,7 @@ const USmedical=lazy(()=>import("@/pages/usindustries/Medical.tsx"));
 const USChiropractor=lazy(()=>import("@/pages/usindustries/Chiropractor.tsx"));
 const USPodiatrist=lazy(()=>import("@/pages/usindustries/Podiatrist.tsx"));
 const USVet=lazy(()=>import("@/pages/usindustries/Vet.tsx"));
+const USphysiotherapist=lazy(()=>import("@/pages/usindustries/Physiotherapist.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -567,6 +568,7 @@ export default function App() {
           <Route path="/au/industries/locksmith">{() => <AUlocksmith />}</Route>
 
          <Route path="/industries/podiatrist">{() => <USPodiatrist />}</Route>
+         <Route path="/industries/physiotherapist">{() => <USphysiotherapist />}</Route>
          <Route path="/industries/vet">{() => <USVet/>}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/industries/tradies">{() => <UStradies />}</Route>
@@ -587,7 +589,7 @@ export default function App() {
           <Route path="/industries/insurance">{() => <USinsurance />}</Route>
           <Route path="/industries/chiropractor">{() => <USChiropractor />}</Route>
           {/* <Route path="/au/industry/:slug">{() => <ServicesType />}</Route> */}
-          <Route path="/industry/:slug">{() => <ServicesType />}</Route>
+          {/* <Route path="/industry/:slug">{() => <ServicesType />}</Route> */}
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/blog">{() => <UsBlog />}</Route>
