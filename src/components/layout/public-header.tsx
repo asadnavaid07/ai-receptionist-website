@@ -205,7 +205,7 @@ const usSolutions: NavItem[] = [
   { name: "Analytics Dashboard", href: "/solution/analytics-dashboard", icon: BarChart3 },
   { name: "API Integrations", href: "/solution/api-integrations", icon: Plug },
   { name: "Multilingual Support", href: "/solution/multilingual-support", icon: Languages },
-  { name: "Call Transcripts", href: "/solution/call-transcripts", icon: ScrollText },
+  { name: "Call Transcripts", href: "/solutions/call-transcripts", icon: ScrollText },
 ];
 
 // Category groupings used by the desktop mega-menu and the mobile drawer.

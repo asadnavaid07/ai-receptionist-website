@@ -206,6 +206,7 @@ const USPodiatrist=lazy(()=>import("@/pages/usindustries/Podiatrist.tsx"));
 const USVet=lazy(()=>import("@/pages/usindustries/Vet.tsx"));
 const USphysiotherapist=lazy(()=>import("@/pages/usindustries/Physiotherapist.tsx"));
 const USlivecall=lazy(()=>import("@/pages/ussolutions/live-transfer.tsx"));
+const UScallTranscript=lazy(()=>import("@/pages/ussolutions/call-transcript.tsx"));
 
 function NotFound() {
   const [location] = useLocation();
@@ -506,6 +507,7 @@ export default function App() {
           <Route path="/solutions/ai-custom-agents">{() => <UsCallagent />}</Route>
           <Route path="/solutions/ai-receptionist">{() => <AIreceptionistUs />}</Route>
           <Route path="/solutions/ai-text-messaging">{() => <UStext />}</Route>
+          <Route path="/solutions/call-transcripts">{() => <UScallTranscript />}</Route>
           <Route path="/solutions/live-call-transfers">{() => <USlivecall />}</Route>
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
