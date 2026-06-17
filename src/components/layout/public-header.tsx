@@ -155,7 +155,7 @@ const usIndustries: NavItem[] = [
   { name: "Restaurants", href: "/industries/restaurants", icon: UtensilsCrossed },
 ];
 const solutions: NavItem[] = [
-    { name: "AI Receptionist", href: "/au/solutions/ai-receptionist", icon: Workflow },
+  { name: "AI Receptionist", href: "/au/solutions/ai-receptionist", icon: Workflow },
   { name: "AI Phone Answering", href: "/au/solutions/ai-phone-answering", icon: Phone },
   { name: "AI Outbound Calling", href: "/au/solutions/ai-outbound-calling", icon: PhoneCall },
   { name: "AI Appointment Booking", href: "/au/solutions/ai-appointment-booking", icon: Calendar },
@@ -198,7 +198,7 @@ const usSolutions: NavItem[] = [
   { name: "Smart Scheduling", href: "/solution/smart-scheduling", icon: Clock },
   { name: "Customer CRM", href: "/solution/customer-crm", icon: Users },
   { name: "Train Your Agent", href: "/solution/train-your-agent", icon: GraduationCap },
-  { name: "Live Call Transfers", href: "/solution/live-call-transfers", icon: ArrowRightLeft },
+  { name: "Live Call Transfers", href: "/solutions/live-call-transfers", icon: ArrowRightLeft },
   { name: "Jobs Manager", href: "/solution/jobs-manager", icon: Briefcase },
   { name: "Automated Invoicing", href: "/solution/invoicing", icon: Receipt },
   { name: "Automated Quoting", href: "/solution/quoting", icon: FileText },
