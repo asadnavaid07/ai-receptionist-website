@@ -24,6 +24,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia",
+    title: "Best AI to Answer Calls and Book Jobs for Air Conditioning Companies in Australia",
+    excerpt: "Australian AC companies miss 27–74% of calls during summer peaks. See how Callacy answers every call 24/7, books jobs in real time, escalates emergencies, and handles heatwave surges without voicemail.",
+    icon: Phone,
+    color: "from-sky-500 to-blue-600",
+    category: "Guide",
+    readTime: "13 min",
+  },
+  {
     slug: "/au/blog/how-callacy-automates-front-desk-tradies-australia",
     title: "How Callacy Automates the Entire Front Desk for Tradies in Australia",
     excerpt: "Australian tradies miss 27–45% of inbound calls while on job sites. See how Callacy answers every call 24/7, books jobs in real time, sends SMS confirmations, and runs the entire front desk automatically.",
