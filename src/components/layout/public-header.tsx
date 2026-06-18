@@ -79,6 +79,84 @@ import { LucideIcon } from "lucide-react";
 
 const APP_BASE = "https://app.callacy.com";
 
+/* ================= ANTHEM ================= */
+
+type AnthemLine = { text: string; section?: boolean };
+
+const ANTHEM_LINES: AnthemLine[] = [
+  
+  { text: "Phone keeps ringing, I don't even worry,", section: true },
+  { text: "Business moving fast, never in a hurry," },
+  { text: "Every opportunity knocking at the door," },
+  { text: "Callacy got my back, now I'm asking for more." },
+  { text: "Midnight, sunrise, working overtime," },
+  { text: "Every single customer gets an instant reply," },
+  { text: "No stress, no pressure, no call left behind," },
+  { text: "Callacy AI got a future-state mind." },
+  { text: "Pre-Chorus", section: true },
+  { text: "Hands in the air," },
+  { text: "We're breaking through," },
+  { text: "Building tomorrow," },
+  { text: "Something brand new." },
+  { text: "Chorus", section: true },
+  { text: "Whoa-oh-oh-oh!" },
+  { text: "Answer the future," },
+  { text: "Answer the call," },
+  { text: "Callacy AI standing tall." },
+  { text: "Whoa-oh-oh-oh!" },
+  { text: "Never stop," },
+  { text: "Never fall," },
+  { text: "Callacy AI answers it all." },
+  { text: "Whoa-oh-oh-oh!" },
+  { text: "We're on fire tonight," },
+  { text: "Everything feels right," },
+  { text: "Callacy AI," },
+  { text: "Taking us higher tonight." },
+  { text: "Every dream started with a single ring," ,section: true},
+  { text: "Now we're turning conversations into everything," },
+  { text: "From local businesses to global names," },
+  { text: "Callacy AI changing the game." },
+  { text: "Fast like lightning, smooth like gold," },
+  { text: "Every customer story gets heard and told," },
+  { text: "No missed chances, no goodbye," },
+  { text: "That's the power of Callacy AI." },
+  { text: "Drop", section: true },
+  { text: "Hey! Hey! Hey!" },
+  { text: "Callacy!" },
+  { text: "Hey! Hey! Hey!" },
+  { text: "Callacy!" },
+  { text: "AI! AI! AI!" },
+  { text: "Callacy AI!" },
+  { text: "Bridge", section: true },
+  { text: "When the world keeps calling," },
+  { text: "We'll be there." },
+  { text: "When the pressure's rising," },
+  { text: "We don't care." },
+  { text: "Every voice." },
+  { text: "Every dream." },
+  { text: "Every moment in between." },
+  { text: "Final Chorus", section: true },
+  { text: "Whoa-oh-oh-oh!" },
+  { text: "Answer the future," },
+  { text: "Answer the call," },
+  { text: "Callacy AI answers it all." },
+  { text: "Whoa-oh-oh-oh!" },
+  { text: "Side by side," },
+  { text: "We'll never fall," },
+  { text: "Callacy AI answers it all." },
+  { text: "Callacy AI…" },
+  { text: "Callacy AI…" },
+  { text: "Callacy AI…" },
+];
+
+function EqualizerBars({ active = false, className = "" }: { active?: boolean; className?: string }) {
+  return (
+    <span className={`anthem-eq ${active ? "anthem-eq-on" : ""} ${className}`} aria-hidden="true">
+      <span /><span /><span /><span />
+    </span>
+  );
+}
+
 /* ================= TYPES ================= */
 
 type NavItem = {
@@ -260,20 +338,75 @@ export default function PublicHeader({
   const [regionOpen, setRegionOpen] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
   const anthemRef = useRef<HTMLAudioElement>(null);
+  const lyricScrollRef = useRef<HTMLDivElement>(null);
+  const lineRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [anthemPlaying, setAnthemPlaying] = useState(false);
+  const [anthemOpen, setAnthemOpen] = useState(false);
+  const [activeLine, setActiveLine] = useState(0);
   const [location, navigate] = useLocation();
 
-  const toggleAnthem = () => {
+  // Indices of the actual lyric lines (excludes section labels), used to sync
+  // playback progress to the highlighted line.
+  const lyricPositions = ANTHEM_LINES.reduce<number[]>((acc, l, i) => {
+    if (!l.section) acc.push(i);
+    return acc;
+  }, []);
+
+  const openAnthem = () => {
+    setAnthemOpen(true);
+    const audio = anthemRef.current;
+    if (audio) {
+      audio.play().then(() => setAnthemPlaying(true)).catch(() => {});
+    }
+  };
+
+  const closeAnthem = () => {
+    setAnthemOpen(false);
+    const audio = anthemRef.current;
+    if (audio) audio.pause();
+    setAnthemPlaying(false);
+  };
+
+  const toggleAnthemPanel = () => (anthemOpen ? closeAnthem() : openAnthem());
+
+  const toggleAnthemPlay = () => {
     const audio = anthemRef.current;
     if (!audio) return;
     if (audio.paused) {
-      audio.play();
-      setAnthemPlaying(true);
+      audio.play().then(() => setAnthemPlaying(true)).catch(() => {});
     } else {
       audio.pause();
       setAnthemPlaying(false);
     }
   };
+
+  const handleAnthemTime = () => {
+    const audio = anthemRef.current;
+    if (!audio || !audio.duration || isNaN(audio.duration)) return;
+    const order = Math.floor((audio.currentTime / audio.duration) * lyricPositions.length);
+    const idx = lyricPositions[Math.min(lyricPositions.length - 1, Math.max(0, order))];
+    setActiveLine(idx);
+  };
+
+  const seekToLine = (i: number) => {
+    const audio = anthemRef.current;
+    if (!audio) return;
+    const order = lyricPositions.indexOf(i);
+    if (order >= 0 && audio.duration && !isNaN(audio.duration)) {
+      audio.currentTime = (order / lyricPositions.length) * audio.duration;
+    }
+    audio.play().then(() => setAnthemPlaying(true)).catch(() => {});
+    setActiveLine(i);
+  };
+
+  // Keep the active lyric centered in the scroll panel.
+  useEffect(() => {
+    const c = lyricScrollRef.current;
+    const el = lineRefs.current[activeLine];
+    if (c && el) {
+      c.scrollTo({ top: el.offsetTop - c.clientHeight / 2 + el.clientHeight / 2, behavior: "smooth" });
+    }
+  }, [activeLine]);
 
   // Close the region dropdown only on an outside click (not on mouse-leave),
   // so it doesn't disappear the moment the cursor moves off it.
@@ -365,7 +498,77 @@ const navLinks: NavLink[] = [
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background  border-b border-border/50">
-      <audio ref={anthemRef} src="/anthem.mpeg" preload="none" onEnded={() => setAnthemPlaying(false)} />
+      <audio
+        ref={anthemRef}
+        src="/anthem.mpeg"
+        preload="none"
+        onTimeUpdate={handleAnthemTime}
+        onPlay={() => setAnthemPlaying(true)}
+        onPause={() => setAnthemPlaying(false)}
+        onEnded={() => setAnthemPlaying(false)}
+      />
+      <style>{`
+        .anthem-eq { display:inline-flex; align-items:flex-end; gap:2px; height:16px; color:currentColor; }
+        .anthem-eq > span { width:3px; height:5px; border-radius:2px; background:currentColor; opacity:.5; }
+        .anthem-eq-on > span { animation: anthemEq .9s ease-in-out infinite; }
+        .anthem-eq-on > span:nth-child(2){ animation-delay:.15s; }
+        .anthem-eq-on > span:nth-child(3){ animation-delay:.3s; }
+        .anthem-eq-on > span:nth-child(4){ animation-delay:.45s; }
+        @keyframes anthemEq { 0%,100%{ height:5px; opacity:.5 } 50%{ height:16px; opacity:1 } }
+      `}</style>
+
+      {/* ANTHEM now-playing panel (shared by desktop & mobile) */}
+      {anthemOpen && (
+        <div className="fixed inset-0 z-[60]" onClick={closeAnthem}>
+          <div
+            className="absolute right-4 md:right-[15rem] top-[80px] w-[360px] max-w-[calc(100vw-2rem)] rounded-3xl border border-black/10 dark:border-white/10 bg-white/95 dark:bg-black/95 shadow-2xl backdrop-blur-xl p-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header card */}
+            <div className="flex items-center gap-3 rounded-2xl border border-black/5 dark:border-white/10 bg-gradient-to-br from-primary/5 to-transparent px-3.5 py-3">
+              <button
+                onClick={toggleAnthemPlay}
+                aria-label={anthemPlaying ? "Pause" : "Play"}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition hover:bg-primary/20"
+              >
+                {anthemPlaying ? <Pause className="h-5 w-5" /> : <Music className="h-5 w-5" />}
+              </button>
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Phone Answering</div>
+                <div className="truncate text-sm font-medium text-foreground">Anthem Live</div>
+              </div>
+              <EqualizerBars active={anthemPlaying} className="text-primary" />
+            </div>
+
+            {/* Lyrics */}
+            <div ref={lyricScrollRef} className="anthem-scroll mt-2 max-h-72 overflow-y-auto px-1 py-1">
+              {ANTHEM_LINES.map((line, i) =>
+                line.section ? (
+                  <div
+                    key={i}
+                    className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/70"
+                  >
+                    {line.text}
+                  </div>
+                ) : (
+                  <button
+                    key={i}
+                    ref={(el) => (lineRefs.current[i] = el)}
+                    onClick={() => seekToLine(i)}
+                    className={`block w-full rounded-xl px-3 py-2 text-left text-[15px] leading-snug transition-colors ${
+                      activeLine === i
+                        ? "bg-primary/10 font-semibold text-foreground border-l-[3px] border-primary"
+                        : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                    }`}
+                  >
+                    {line.text}
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       <div className="max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-5 2xl:px-0">
         <div className="flex items-center justify-between h-20">
 
@@ -727,15 +930,18 @@ const navLinks: NavLink[] = [
               </div>
             </div>
 
-            {/* Play anthem */}
+            {/* Anthem trigger */}
             <button
-              onClick={toggleAnthem}
-              aria-label={anthemPlaying ? "Pause anthem" : "Play anthem"}
-              aria-pressed={anthemPlaying}
-              className="flex h-9 items-center gap-1.5 rounded-md border border-border/60 px-3 text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+              onClick={toggleAnthemPanel}
+              aria-label="Play anthem"
+              aria-expanded={anthemOpen}
+              className={`flex h-9 items-center gap-2 rounded-full border px-3 text-sm transition-colors ${
+                anthemOpen ? "border-primary/40 bg-primary/5" : "border-border/60 hover:bg-accent"
+              }`}
             >
-              {anthemPlaying ? <Pause className="w-4 h-4" /> : <Music className="w-4 h-4" />}
-              {anthemPlaying ? "Pause anthem" : "Play anthem"}
+              <EqualizerBars active={anthemPlaying} className="text-primary" />
+              <span className="font-semibold text-primary">Our</span>
+              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Anthem</span>
             </button>
 
             {/* Theme toggle */}
@@ -902,13 +1108,16 @@ const navLinks: NavLink[] = [
             </div>
           </div>
 
-          {/* Play anthem row */}
+          {/* Anthem row */}
           <button
-            onClick={toggleAnthem}
-            className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+            onClick={() => { setMobileMenuOpen(false); openAnthem(); }}
+            className="w-full flex items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-3 text-sm font-medium transition-colors hover:bg-primary/10"
           >
-            <span>{anthemPlaying ? "Pause anthem" : "Play anthem"}</span>
-            {anthemPlaying ? <Pause className="w-4 h-4" /> : <Music className="w-4 h-4" />}
+            <span className="flex items-center gap-2">
+              <EqualizerBars active={anthemPlaying} className="text-primary" />
+              <span className="font-semibold text-primary">Business Freedom</span>
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Anthem</span>
           </button>
 
           {/* Theme toggle row */}
