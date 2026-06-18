@@ -195,7 +195,7 @@ const usSolutions: NavItem[] = [
   { name: "AI Communication Platform", href: "/solutions/ai-communication-platform", icon: MessageSquare },
   { name: "AI Text Messaging", href: "/solutions/ai-text-messaging", icon: MessageSquare },
   { name: "Automated Email", href: "/solution/automated-email", icon: Mail },
-  { name: "Smart Scheduling", href: "/solution/smart-scheduling", icon: Clock },
+  { name: "Smart Scheduling", href: "/solutions/smart-scheduling", icon: Clock },
   { name: "Customer CRM", href: "/solution/customer-crm", icon: Users },
   { name: "Train Your Agent", href: "/solution/train-your-agent", icon: GraduationCap },
   { name: "Live Call Transfers", href: "/solutions/live-call-transfers", icon: ArrowRightLeft },
