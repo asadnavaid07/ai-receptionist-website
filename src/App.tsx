@@ -213,6 +213,7 @@ const USsmart=lazy(()=>import("@/pages/ussolutions/smart-sheduling.tsx"));
 const USjob=lazy(()=>import("@/pages/ussolutions/jobs-manager.tsx"));
 const USinvoice=lazy(()=>import("@/pages/ussolutions/invoicing.tsx"));
 const USquoting=lazy(()=>import("@/pages/ussolutions/quoting.tsx"));
+const USmultilngual=lazy(()=>import("@/pages/ussolutions/Multilingual.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -517,6 +518,7 @@ export default function App() {
           <Route path="/solutions/smart-scheduling">{() => <USsmart />}</Route>
            <Route path="/solutions/jobs-manager">{() => <USjob />}</Route>
            <Route path="/solutions/automated-quoting">{() => <USquoting />}</Route>
+           <Route path="/solutions/multilingual-support">{() => <USmultilngual />}</Route>
                     <Route path="/solutions/automated-invoicing">{() => <USinvoice />}</Route>
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>

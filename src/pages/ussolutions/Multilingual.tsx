@@ -96,8 +96,8 @@ export default function AIMultilingualSupportPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "Multilingual AI Customer Support | Callacy",
-    description: "Callacy's AI answers every call and message in the caller's own language, automatically. No menus, no transfers, no lost leads over a language barrier.",
+    title: "Multilingual AI Phone Answering for Businesses | Callacy",
+    description: "Serve customers in their own language. Callacy's AI handles calls and chats in multiple languages so you never lose a customer due to a language barrier.",
     canonical: "https://callacy.com/solutions/multilingual-ai-support",
   });
 

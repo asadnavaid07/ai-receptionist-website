@@ -274,7 +274,7 @@ const usSolutions: NavItem[] = [
   { name: "AI Custom Agents", href: "/solutions/ai-custom-agents", icon: Bot },
   { name: "AI Communication Platform", href: "/solutions/ai-communication-platform", icon: MessageSquare },
   { name: "AI Text Messaging", href: "/solutions/ai-text-messaging", icon: MessageSquare },
-  { name: "Automated Email", href: "/solution/automated-email", icon: Mail },
+  { name: "Automated Email", href: "/solutions/automated-email", icon: Mail },
   { name: "Smart Scheduling", href: "/solutions/smart-scheduling", icon: Clock },
   { name: "Customer CRM", href: "/solution/customer-crm", icon: Users },
   { name: "Train Your Agent", href: "/solution/train-your-agent", icon: GraduationCap },
@@ -284,7 +284,7 @@ const usSolutions: NavItem[] = [
   { name: "Automated Quoting", href: "/solutions/automated-quoting", icon: FileText },
   { name: "Analytics Dashboard", href: "/solution/analytics-dashboard", icon: BarChart3 },
   { name: "API Integrations", href: "/solution/api-integrations", icon: Plug },
-  { name: "Multilingual Support", href: "/solution/multilingual-support", icon: Languages },
+  { name: "Multilingual Support", href: "/solutions/multilingual-support", icon: Languages },
   { name: "Call Transcripts", href: "/solutions/call-transcripts", icon: ScrollText },
 ];
 
