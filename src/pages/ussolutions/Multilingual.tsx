@@ -136,10 +136,6 @@ export default function AIMultilingualSupportPage() {
     { title: "Natural Voices, Not Translated Scripts", description: "Each language is handled with its own natural phrasing and tone, not a stiff, literal translation that sounds like it came out of a dictionary.", icon: Mic, gradient: "from-violet-500 to-purple-600" },
     { title: "Mid-Conversation Language Switching", description: "If a caller starts in one language and slips into another, or a second person joins the call speaking a different language, Callacy follows along without losing the thread.", icon: Repeat, gradient: "from-blue-500 to-indigo-600" },
     { title: "One Dashboard, Every Language", description: "Call recordings, transcripts, and summaries are translated and organized in one place, so reviewing a conversation that happened in Mandarin takes the same five seconds as one in English.", icon: Database, gradient: "from-emerald-500 to-teal-600" },
-    { title: "Built to Communicate, Not Just Translate", description: "There's a real difference between an AI that translates word-for-word and one that actually understands what's being asked. Callacy is built for the second kind.", icon: MessageCircle, gradient: "from-amber-500 to-orange-600" },
-    { title: "Translated CRM Sync", description: "No matter what language the conversation happened in, a clear, accurate summary lands in your CRM in the language you work in.", icon: Database, gradient: "from-cyan-500 to-blue-600" },
-    { title: "Dozens of Languages Covered", description: "From Spanish and Mandarin to Arabic, Vietnamese, Tagalog, and Portuguese, with new languages added regularly as your customer base grows.", icon: CheckCircle, gradient: "from-fuchsia-500 to-pink-600" },
-    { title: "A Real Support Team", description: "When something needs a human touch, you're talking to a real person who actually knows your account.", icon: PhoneCall, gradient: "from-slate-500 to-slate-700" },
   ];
 
   const useCases = [
