@@ -573,14 +573,19 @@ const navLinks: NavLink[] = [
         <div className="flex items-center justify-between h-20">
 
           {/* LOGO */}
-          <Link href={!isAU ? "/" : "/au"}>
-            <div className="flex items-center gap-2 cursor-pointer">
-              <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
-              <span className="text-xl font-semibold">
-                Callacy AI
-              </span>
-            </div>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href={!isAU ? "/" : "/au"}>
+              <div className="flex items-center gap-2 cursor-pointer">
+                <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
+                <span className="text-xl font-semibold">
+                  Callacy AI
+                </span>
+              </div>
+            </Link>
+
+            {/* Anthem music icon */}
+          
+          </div>
 
           {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center gap-8">
@@ -968,13 +973,26 @@ const navLinks: NavLink[] = [
           </div>
 
           {/* MOBILE HAMBURGER */}
+          <div className="flex gap-2 justify-center items-center">
+            <button
+              onClick={toggleAnthemPanel}
+              aria-label={anthemOpen ? "Close anthem" : "Play anthem"}
+              aria-expanded={anthemOpen}
+              className={`flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+                anthemPlaying || anthemOpen
+                  ? "border-primary/40 bg-primary/10 text-primary"
+                  : "border-border/60 text-muted-foreground hover:text-primary hover:bg-accent"
+              }`}
+            >
+              {anthemPlaying ? <Pause className="h-4 w-4" /> : <Music className="h-4 w-4" />}
+            </button>
           <button
             className="md:hidden p-2 -mr-2 "
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open menu"
           >
             <Menu className="w-6 h-6 text-black dark:text-white" />
-          </button>
+          </button></div>
 
         </div>
       </div>
