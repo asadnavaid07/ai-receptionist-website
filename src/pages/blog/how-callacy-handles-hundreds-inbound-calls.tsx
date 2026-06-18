@@ -18,6 +18,25 @@ const TOC_ITEMS = [
   { id: "conclusion",      label: "The Bottom Line" },
 ];
 
+const FAQ_ITEMS = [
+  {
+    q: "How does Callacy handle multiple calls at the same time?",
+    a: "Callacy runs on cloud infrastructure that scales automatically with demand. When multiple calls arrive simultaneously, separate AI instances activate for each caller; every caller gets an immediate answer with no wait time, no queue, and no degradation in quality regardless of how many calls arrive at once.",
+  },
+  {
+    q: "Will callers know they are speaking to an AI?",
+    a: "With Callacy's voice quality, most callers cannot distinguish the AI from a human receptionist. The voice handles natural pauses, interruptions, and back-and-forth conversation in a way that feels conversational. Callacy is designed to meet that standard on every call, including during high-volume surges.",
+  },
+  {
+    q: "What happens when a call requires human involvement?",
+    a: "When a call exceeds Callacy's scope — an emergency, a complex situation, or a caller who requests a human — the system escalates immediately to the appropriate team member with full call context passed through. The human receives a warm handoff, not a blind transfer.",
+  },
+  {
+    q: "How long does it take to set up Callacy?",
+    a: "Setup takes a few hours — no IT team required. Connect your calendar and CRM, configure the greeting and intake questions, and Callacy starts handling calls the same day.",
+  },
+];
+
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
 
@@ -57,6 +76,7 @@ function StickyTOC() {
 }
 
 export default function HowCallacyHandlesHundredsInboundCalls() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   useSEO({
     title: "Callacy Handles Hundreds of Inbound Calls",
     description: "Most businesses miss 22–62% of inbound calls. Here's exactly how Callacy answers every call simultaneously, 24/7, and why no call ever hits voicemail again.",
@@ -149,6 +169,15 @@ export default function HowCallacyHandlesHundredsInboundCalls() {
         .smb-cta-features span { display: inline-flex; align-items: center; gap: 6px; }
         .smb-cta-btn { display: inline-block; background: var(--brand-primary); color: #fff; font-weight: 700; font-size: 15px; padding: 13px 28px; border-radius: 100px; text-decoration: none; transition: background 0.15s; }
         .smb-cta-btn:hover { background: var(--brand-dark); }
+        .smb-faq { border-top: 1px solid var(--border); margin: 16px 0 40px; }
+        .smb-faq-item { border-bottom: 1px solid var(--border); }
+        .smb-faq-q { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 20px 4px; font-family: inherit; font-size: 16.5px; font-weight: 600; color: var(--text); transition: color 0.15s; }
+        .smb-faq-q:hover { color: var(--brand-primary); }
+        .smb-faq-icon { flex-shrink: 0; width: 20px; height: 20px; color: var(--text-light); transition: transform 0.25s; }
+        .smb-faq-item.open .smb-faq-icon { transform: rotate(180deg); color: var(--brand-primary); }
+        .smb-faq-a { overflow: hidden; max-height: 0; transition: max-height 0.3s ease, padding 0.3s ease; }
+        .smb-faq-item.open .smb-faq-a { max-height: 320px; padding: 0 4px 20px; }
+        .smb-faq-a p { margin: 0; font-size: 15px; color: var(--text-muted); line-height: 1.7; }
         .smb-toc-sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; margin-top: 48px; }
         .smb-toc-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
         .smb-toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1px; }
@@ -340,17 +369,19 @@ export default function HowCallacyHandlesHundredsInboundCalls() {
 
             {/* Section 9 */}
             <h2 id="faqs">FAQs</h2>
-            <h3>How does Callacy handle multiple calls at the same time?</h3>
-            <p>Callacy runs on cloud infrastructure that scales automatically with demand. When multiple calls arrive simultaneously, separate AI instances activate for each caller; every caller gets an immediate answer with no wait time, no queue, and no degradation in quality regardless of how many calls arrive at once.</p>
-
-            <h3>Will callers know they are speaking to an AI?</h3>
-            <p>With Callacy's voice quality, most callers cannot distinguish the AI from a human receptionist. The voice handles natural pauses, interruptions, and back-and-forth conversation in a way that feels conversational. Callacy is designed to meet that standard on every call, including during high-volume surges.</p>
-
-            <h3>What happens when a call requires human involvement?</h3>
-            <p>When a call exceeds Callacy's scope — an emergency, a complex situation, or a caller who requests a human — the system escalates immediately to the appropriate team member with full call context passed through. The human receives a warm handoff, not a blind transfer.</p>
-
-            <h3>How long does it take to set up Callacy?</h3>
-            <p>Setup takes a few hours — no IT team required. Connect your calendar and CRM, configure the greeting and intake questions, and Callacy starts handling calls the same day.</p>
+            <div className="smb-faq">
+              {FAQ_ITEMS.map((item, i) => (
+                <div key={i} className={`smb-faq-item${openFaq === i ? " open" : ""}`}>
+                  <button className="smb-faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                    {item.q}
+                    <svg className="smb-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <div className="smb-faq-a">
+                    <p>{item.a}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
 
             <div className="smb-bottom-line" id="conclusion">
               <h2>The Bottom Line</h2>

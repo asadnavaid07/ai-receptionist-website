@@ -31,6 +31,8 @@ import {
   Hospital,
   Flame,
   Check,
+  Music,
+  Pause,
 } from "lucide-react";
 import {
   Phone,
@@ -257,7 +259,21 @@ export default function PublicHeader({
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [regionOpen, setRegionOpen] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
+  const anthemRef = useRef<HTMLAudioElement>(null);
+  const [anthemPlaying, setAnthemPlaying] = useState(false);
   const [location, navigate] = useLocation();
+
+  const toggleAnthem = () => {
+    const audio = anthemRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play();
+      setAnthemPlaying(true);
+    } else {
+      audio.pause();
+      setAnthemPlaying(false);
+    }
+  };
 
   // Close the region dropdown only on an outside click (not on mouse-leave),
   // so it doesn't disappear the moment the cursor moves off it.
@@ -349,6 +365,7 @@ const navLinks: NavLink[] = [
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background  border-b border-border/50">
+      <audio ref={anthemRef} src="/anthem.mpeg" preload="none" onEnded={() => setAnthemPlaying(false)} />
       <div className="max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-5 2xl:px-0">
         <div className="flex items-center justify-between h-20">
 
@@ -710,6 +727,17 @@ const navLinks: NavLink[] = [
               </div>
             </div>
 
+            {/* Play anthem */}
+            <button
+              onClick={toggleAnthem}
+              aria-label={anthemPlaying ? "Pause anthem" : "Play anthem"}
+              aria-pressed={anthemPlaying}
+              className="flex h-9 items-center gap-1.5 rounded-md border border-border/60 px-3 text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+            >
+              {anthemPlaying ? <Pause className="w-4 h-4" /> : <Music className="w-4 h-4" />}
+              {anthemPlaying ? "Pause anthem" : "Play anthem"}
+            </button>
+
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
@@ -873,6 +901,15 @@ const navLinks: NavLink[] = [
               })}
             </div>
           </div>
+
+          {/* Play anthem row */}
+          <button
+            onClick={toggleAnthem}
+            className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+          >
+            <span>{anthemPlaying ? "Pause anthem" : "Play anthem"}</span>
+            {anthemPlaying ? <Pause className="w-4 h-4" /> : <Music className="w-4 h-4" />}
+          </button>
 
           {/* Theme toggle row */}
           <button
