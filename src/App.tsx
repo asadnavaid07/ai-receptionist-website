@@ -159,6 +159,7 @@ const AUCustom=lazy(()=>import("@/pages/solutions/ai-custom-agents"));
 const AUcommunication=lazy(()=>import("@/pages/solutions/ai-communication-platform"));
 const NewSolution=lazy(()=>import("@/pages/NewSolutions/template"));
 const Callacyvsvozi=lazy(()=>import("@/pages/blog/callacy-vs-vozi"));
+const CostlyMistakesAICallHandlingAU=lazy(()=>import("@/pages/blog/costly-mistakes-ai-call-handling-small-business-australia"));
 const CallacyVsNexwin=lazy(()=>import("@/pages/blog/callacy-vs-nexwin-ai-receptionist-australia"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const HowCallacyAutomatesFrontDeskTradiesAU=lazy(()=>import("@/pages/blog/how-callacy-automates-front-desk-tradies-australia"));
@@ -211,6 +212,7 @@ const UScallTranscript=lazy(()=>import("@/pages/ussolutions/call-transcript.tsx"
 const USsmart=lazy(()=>import("@/pages/ussolutions/smart-sheduling.tsx"));
 const USjob=lazy(()=>import("@/pages/ussolutions/jobs-manager.tsx"));
 const USinvoice=lazy(()=>import("@/pages/ussolutions/invoicing.tsx"));
+const USquoting=lazy(()=>import("@/pages/ussolutions/quoting.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -514,6 +516,7 @@ export default function App() {
           <Route path="/solutions/live-call-transfers">{() => <USlivecall />}</Route>
           <Route path="/solutions/smart-scheduling">{() => <USsmart />}</Route>
            <Route path="/solutions/jobs-manager">{() => <USjob />}</Route>
+           <Route path="/solutions/automated-quoting">{() => <USquoting />}</Route>
                     <Route path="/solutions/automated-invoicing">{() => <USinvoice />}</Route>
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
@@ -681,6 +684,7 @@ export default function App() {
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
  <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
  <Route path="/au/blog/callacy-vs-vozi">{() => <Callacyvsvozi  />}</Route>
+ <Route path="/au/blog/costly-mistakes-ai-call-handling-small-business-australia">{() => <CostlyMistakesAICallHandlingAU />}</Route>
  <Route path="/au/blog/callacy-vs-nexwin-ai-receptionist-australia">{() => <CallacyVsNexwin />}</Route>
  <Route path="/au/blog/ai-outbound-calling-home-service-businesses-australia">{() => <AIOutboundCallingHomeServiceAU />}</Route>
  <Route path="/au/blog/how-callacy-automates-front-desk-tradies-australia">{() => <HowCallacyAutomatesFrontDeskTradiesAU />}</Route>

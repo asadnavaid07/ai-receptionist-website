@@ -201,7 +201,7 @@ const usSolutions: NavItem[] = [
   { name: "Live Call Transfers", href: "/solutions/live-call-transfers", icon: ArrowRightLeft },
   { name: "Jobs Manager", href: "/solutions/jobs-manager", icon: Briefcase },
   { name: "Automated Invoicing", href: "/solutions/automated-invoicing", icon: Receipt },
-  { name: "Automated Quoting", href: "/solution/quoting", icon: FileText },
+  { name: "Automated Quoting", href: "/solutions/automated-quoting", icon: FileText },
   { name: "Analytics Dashboard", href: "/solution/analytics-dashboard", icon: BarChart3 },
   { name: "API Integrations", href: "/solution/api-integrations", icon: Plug },
   { name: "Multilingual Support", href: "/solution/multilingual-support", icon: Languages },

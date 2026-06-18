@@ -24,6 +24,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/costly-mistakes-ai-call-handling-small-business-australia",
+    title: "10 Most Costly Mistakes Small Businesses Make When Setting Up AI Call Handling",
+    excerpt: "Most Australian small businesses set up AI call handling incorrectly and lose customers because of it. Here are the 10 most expensive mistakes and exactly how to fix each one before they cost you bookings.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "14 min",
+  },
+  {
     slug: "/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia",
     title: "Best AI to Answer Calls and Book Jobs for Air Conditioning Companies in Australia",
     excerpt: "Australian AC companies miss 27–74% of calls during summer peaks. See how Callacy answers every call 24/7, books jobs in real time, escalates emergencies, and handles heatwave surges without voicemail.",
