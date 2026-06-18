@@ -29,6 +29,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/how-callacy-handles-hundreds-inbound-calls",
+    title: "How Callacy Handles Hundreds of Inbound Calls Without Missing a Single One",
+    excerpt: "Most businesses miss 22–62% of inbound calls. Here's exactly how Callacy answers every call simultaneously, 24/7, and why no call ever hits voicemail again.",
+    icon: PhoneForwarded,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "12 min",
+  },
+  {
     slug: "/blog/can-ai-send-quotes-invoices-automatically-small-business",
     title: "Can AI Send Quotes and Invoices Automatically for Small Businesses in 2026?",
     excerpt: "AI now handles the entire quote-to-payment cycle for small businesses. Here's exactly how it works, which tools do it best, and how to set it up without an IT team.",

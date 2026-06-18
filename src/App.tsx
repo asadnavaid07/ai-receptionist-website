@@ -134,6 +134,7 @@ const PhoneAnsweringMistakes = lazy(() => import("@/pages/blog/phone-answering-m
 const HowToCustomizeAIReceptionist = lazy(() => import("@/pages/blog/how-to-customize-ai-receptionist-for-your-business"));
 const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
 const CallacyvsSmithai = lazy(() => import("@/pages/blog/callacy-vs-smith-ai"));
+const HowCallacyHandlesHundredsInboundCalls = lazy(() => import("@/pages/blog/how-callacy-handles-hundreds-inbound-calls"));
 const CallacyvsAvoca = lazy(() => import("@/pages/blog/callacy-vs-avoca"));
 const CallacyVsGoodcall = lazy(() => import("@/pages/blog/callacy-vs-goodcall-ai-receptionist"));
 const AIReceptionistMedicalClinicsAU = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"));
@@ -208,6 +209,7 @@ const USphysiotherapist=lazy(()=>import("@/pages/usindustries/Physiotherapist.ts
 const USlivecall=lazy(()=>import("@/pages/ussolutions/live-transfer.tsx"));
 const UScallTranscript=lazy(()=>import("@/pages/ussolutions/call-transcript.tsx"));
 const USsmart=lazy(()=>import("@/pages/ussolutions/smart-sheduling.tsx"));
+const USjob=lazy(()=>import("@/pages/ussolutions/jobs-manager.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -510,6 +512,7 @@ export default function App() {
           <Route path="/solutions/call-transcripts">{() => <UScallTranscript />}</Route>
           <Route path="/solutions/live-call-transfers">{() => <USlivecall />}</Route>
           <Route path="/solutions/smart-scheduling">{() => <USsmart />}</Route>
+           <Route path="/solutions/jobs-manager">{() => <USjob />}</Route>
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
           {/* <Route path="/au/solution/:slug">{() => <NewSolution countryconfig='au' />}</Route> */}
@@ -670,6 +673,7 @@ export default function App() {
           <Route path="/blog/phone-answering-mistakes-small-businesses">{() => <PhoneAnsweringMistakes />}</Route>
           <Route path="/blog/hvac-companies-ai-receptionist-never-miss-call">{() => <HVACCompaniesAIReceptionist />}</Route>
             <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
+            <Route path="/blog/how-callacy-handles-hundreds-inbound-calls">{() => <HowCallacyHandlesHundredsInboundCalls />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
             <Route path="/blog/callacy-vs-goodcall-ai-receptionist">{() => <CallacyVsGoodcall />}</Route>
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
