@@ -973,7 +973,7 @@ const navLinks: NavLink[] = [
           </div>
 
           {/* MOBILE HAMBURGER */}
-          <div className="flex gap-2 justify-center items-center">
+          <div className="flex gap-2 md:hidden  justify-center items-center">
             <button
               onClick={toggleAnthemPanel}
               aria-label={anthemOpen ? "Close anthem" : "Play anthem"}
