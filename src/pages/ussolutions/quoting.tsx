@@ -135,10 +135,6 @@ export default function AIAutomatedQuotingPage() {
     { title: "Proper Scoping Before Pricing", description: "The system gathers the details that directly affect cost before it quotes anything, so the number your customer sees is one your team can actually deliver.", icon: MessageSquare, gradient: "from-violet-500 to-purple-600" },
     { title: "Coverage That Never Clocks Off", description: "Quotes go out around the clock, weekends and public holidays included, with no overtime, no shift gaps, and no missed coverage during your busiest weeks.", icon: Clock, gradient: "from-blue-500 to-indigo-600" },
     { title: "A Clean Handoff to Your Team", description: "When a job needs a real person, it gets routed to the right team member with full context attached, so nothing has to be repeated or re-explained.", icon: RefreshCw, gradient: "from-emerald-500 to-teal-600" },
-    { title: "Instant Quote Delivery", description: "A clear, accurate quote reaches the customer within moments of the inquiry, built on your real pricing rather than a rough guess.", icon: Send, gradient: "from-amber-500 to-orange-600" },
-    { title: "CRM Sync, Automatically", description: "Customer details, job scope, and outcome populate your CRM the moment a quote goes out, so nothing needs entering twice.", icon: RefreshCw, gradient: "from-cyan-500 to-blue-600" },
-    { title: "Custom Pricing Rules", description: "Trained on your actual pricing, packages, and any rules around minimums, callout fees, or discounts, so every quote reflects how you really price work.", icon: CheckCircle, gradient: "from-fuchsia-500 to-pink-600" },
-    { title: "A Real Support Team", description: "When something needs a human touch, you're talking to a real person who actually knows your account.", icon: PhoneCall, gradient: "from-slate-500 to-slate-700" },
   ];
 
   const useCases = [
