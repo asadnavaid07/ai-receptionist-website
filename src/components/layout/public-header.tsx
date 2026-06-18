@@ -978,7 +978,7 @@ const navLinks: NavLink[] = [
               onClick={toggleAnthemPanel}
               aria-label={anthemOpen ? "Close anthem" : "Play anthem"}
               aria-expanded={anthemOpen}
-              className={`flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+              className={`flex h-8 w-8 md:hidden items-center justify-center rounded-full border transition-colors ${
                 anthemPlaying || anthemOpen
                   ? "border-primary/40 bg-primary/10 text-primary"
                   : "border-border/60 text-muted-foreground hover:text-primary hover:bg-accent"
