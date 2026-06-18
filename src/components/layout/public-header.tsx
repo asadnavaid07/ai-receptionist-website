@@ -277,7 +277,7 @@ const usSolutions: NavItem[] = [
   { name: "Automated Email", href: "/solutions/automated-email", icon: Mail },
   { name: "Smart Scheduling", href: "/solutions/smart-scheduling", icon: Clock },
   { name: "Customer CRM", href: "/solutions/customer-crm", icon: Users },
-  { name: "Train Your Agent", href: "/solution/train-your-agent", icon: GraduationCap },
+  { name: "Train Your Agent", href: "/solutions/train-your-agent", icon: GraduationCap },
   { name: "Live Call Transfers", href: "/solutions/live-call-transfers", icon: ArrowRightLeft },
   { name: "Jobs Manager", href: "/solutions/jobs-manager", icon: Briefcase },
   { name: "Automated Invoicing", href: "/solutions/automated-invoicing", icon: Receipt },

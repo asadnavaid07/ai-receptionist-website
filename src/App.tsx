@@ -216,6 +216,7 @@ const USquoting=lazy(()=>import("@/pages/ussolutions/quoting.tsx"));
 const USmultilngual=lazy(()=>import("@/pages/ussolutions/Multilingual.tsx"));
 const USemail=lazy(()=>import("@/pages/ussolutions/Email.tsx"));
 const UScrm=lazy(()=>import("@/pages/ussolutions/crm.tsx"));
+const UsTrainAgent=lazy(()=>import("@/pages/ussolutions/TrainAgent.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -523,6 +524,7 @@ export default function App() {
            <Route path="/solutions/multilingual-support">{() => <USmultilngual />}</Route>
                     <Route path="/solutions/automated-invoicing">{() => <USinvoice />}</Route>
                     <Route path="/solutions/automated-email">{() => <USemail />}</Route>
+          <Route path="/solutions/train-your-agent">{() => <UsTrainAgent />}</Route>          
           <Route path="/solutions/customer-crm">{() => <UScrm />}</Route>          
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
