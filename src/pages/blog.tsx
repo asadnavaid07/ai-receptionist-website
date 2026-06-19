@@ -18,12 +18,22 @@ import {
   DollarSign,
   Calendar,
   Sparkles,
-  TrendingUp
+  TrendingUp,
+  Wind
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/best-ai-virtual-receptionist-hvac-australia",
+    title: "7 Best AI Virtual Receptionists for HVAC Businesses in Australia",
+    excerpt: "Australia's HVAC industry is worth $13.1B with 7,383 businesses competing for the same calls. Here are the 7 best AI virtual receptionists for Australian HVAC businesses, ranked by emergency handling, pricing, and 24/7 lead capture.",
+    icon: Wind,
+    color: "from-sky-500 to-blue-600",
+    category: "Comparison",
+    readTime: "14 min",
+  },
+  {
     slug: "/au/blog/costly-mistakes-ai-call-handling-small-business-australia",
     title: "10 Most Costly Mistakes Small Businesses Make When Setting Up AI Call Handling",
     excerpt: "Most Australian small businesses set up AI call handling incorrectly and lose customers because of it. Here are the 10 most expensive mistakes and exactly how to fix each one before they cost you bookings.",
