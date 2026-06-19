@@ -563,7 +563,7 @@ export default function App() {
          <Route path="/au/solutions/automated-email">{() => <AUAutoEmail />}</Route>
          <Route path="/au/solutions/ai-receptionist">{() => <AUreceptionist />}</Route>
          {/* <Route path="/au/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route> */}
-          <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route>
+          {/* <Route path="/solution/:slug">{() => <AIPhoneAnsweringPage />}</Route> */}
           {/* Industry Vertical Routing */}
           <Route path="/au/industries">{() => <IndustriesPage />}</Route>
           <Route path="/industries">{() => <UsIndustries />}</Route>
