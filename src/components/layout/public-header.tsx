@@ -574,7 +574,7 @@ const navLinks: NavLink[] = [
 
           <div className="min-w-0 flex-1">
             <div className="text-[10px] font-black uppercase tracking-[0.28em] text-primary">
-              Phone Answering
+              Callacy AI
             </div>
             <div className="mt-0.5 truncate text-[15px] font-extrabold text-zinc-950 dark:text-white">
               Anthem Live
@@ -1006,7 +1006,7 @@ const navLinks: NavLink[] = [
             >
               {anthemOpen ?<EqualizerBars active={anthemPlaying} className="text-primary"/>:<Music className="h-4 w-4" />} 
               <span className="font-semibold text-primary">Our</span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Anthem</span>
+              <span className=" font-medium text-muted-foreground">Anthem</span>
             </button>
 
             {/* Theme toggle */}
