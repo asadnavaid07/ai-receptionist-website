@@ -29,6 +29,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/top-ai-powered-crm-small-businesses-2026",
+    title: "Top AI-Powered CRM for Small Businesses in 2026",
+    excerpt: "The best AI CRM for small businesses automates lead scoring, follow-ups, and pipeline management without a dedicated sales team. Here are the top picks for 2026.",
+    icon: DollarSign,
+    color: "from-blue-500 to-indigo-600",
+    category: "Comparison",
+    readTime: "16 min",
+  },
+  {
     slug: "/blog/how-callacy-handles-hundreds-inbound-calls",
     title: "How Callacy Handles Hundreds of Inbound Calls Without Missing a Single One",
     excerpt: "Most businesses miss 22–62% of inbound calls. Here's exactly how Callacy answers every call simultaneously, 24/7, and why no call ever hits voicemail again.",

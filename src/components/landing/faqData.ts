@@ -226,5 +226,69 @@ export const usFAQ_CATEGORIES = [
   },
 ];
 
+export const ukFAQ_CATEGORIES = [
+  {
+    label: "AI Calling",
+    icon: "📞",
+    items: [
+      {
+        question: "How does Callacy handle incoming calls?",
+        answer: "The moment your line rings, Callacy picks up. It greets the caller in a natural-sounding voice, listens properly, works out what they actually need, and takes the right action: booking, answering, routing, or escalating. No hold music, no \"press 1 for this,\" no maze to get through.",
+      },
+      {
+        question: "How natural does the voice actually sound?",
+        answer: "Most callers don't realise they're speaking with an AI agent unless you tell them. The voice has natural pacing, pauses, and tone, not the flat, robotic delivery people associate with older IVR systems.",
+      },
+      {
+        question: "What happens if the AI can't handle something?",
+        answer: "It hands the call over to a human on your team, with full context already passed across: what the caller said, what they need, and what's already been done. No making the customer repeat themselves.",
+      },
+      {
+        question: "Can a human jump into a live call?",
+        answer: "Yes. Anyone on your team can take over a call mid-conversation, at any point, without the customer noticing a hard handoff.",
+      },
+      {
+        question: "Can I keep my existing phone number?",
+        answer: "Yes. Callacy works with your existing UK landline or mobile number, or you can use one of the free numbers included in your plan.",
+      },
+      {
+        question: "Is this only for large businesses?",
+        answer: "No, the Pay As You Go and Starter plans are specifically built for sole traders and small teams. You only pay for what you actually use.",
+      },
+    ],
+  },
+  {
+    label: "Automation",
+    icon: "⚙️",
+    items: [
+      {
+        question: "Do I need any technical knowledge to build a workflow?",
+        answer: "None at all. You describe what you want in plain English, the same way you'd brief a new member of staff, and Callacy builds the automation behind the scenes.",
+      },
+    ],
+  },
+  {
+    label: "Business Features",
+    icon: "🏢",
+    items: [
+      {
+        question: "Is my customer data secure and UK GDPR compliant?",
+        answer: "Yes. Callacy is registered with the ICO and built to UK GDPR standards, with full audit logging on every call and workflow.",
+      },
+    ],
+  },
+  {
+    label: "Pricing & Setup",
+    icon: "💷",
+    items: [
+      {
+        question: "Is VAT included in the prices shown?",
+        answer: "No, prices are shown excluding VAT, in line with standard UK B2B pricing practice. VAT is added at checkout where applicable.",
+      },
+    ],
+  },
+];
+
 export const FAQ_ITEMS = FAQ_CATEGORIES.flatMap(cat => cat.items);
 export const USFAQ_ITEMS = usFAQ_CATEGORIES.flatMap(cat => cat.items);
+export const UKFAQ_ITEMS = ukFAQ_CATEGORIES.flatMap(cat => cat.items);

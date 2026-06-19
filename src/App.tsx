@@ -7,7 +7,7 @@ import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 const PromoPopupController = lazy(() => import("@/components/promo-popup").then(m => ({ default: m.PromoPopupController })));
 const CookieConsentBanner = lazy(() => import("@/components/cookie-consent").then(m => ({ default: m.CookieConsentBanner })));
 const Landing = lazy(() => import("@/pages/landing"));
-
+const UkLanding = lazy(() => import("@/pages/uklanding"));
 const PricingPage               = lazy(() => import("@/pages/pricing"));
 const AboutPage                 = lazy(() => import("@/pages/about"));
 const CareersPage               = lazy(() => import("@/pages/careers"));
@@ -135,6 +135,7 @@ const HowToCustomizeAIReceptionist = lazy(() => import("@/pages/blog/how-to-cust
 const AIReceptionistMedicalPracticeSydney = lazy(() => import("@/pages/blog/ai-receptionist-medical-practice-sydney"));
 const CallacyvsSmithai = lazy(() => import("@/pages/blog/callacy-vs-smith-ai"));
 const HowCallacyHandlesHundredsInboundCalls = lazy(() => import("@/pages/blog/how-callacy-handles-hundreds-inbound-calls"));
+const TopAIPoweredCRMSmallBusinesses2026 = lazy(() => import("@/pages/blog/top-ai-powered-crm-small-businesses-2026"));
 const CallacyvsAvoca = lazy(() => import("@/pages/blog/callacy-vs-avoca"));
 const CallacyVsGoodcall = lazy(() => import("@/pages/blog/callacy-vs-goodcall-ai-receptionist"));
 const AIReceptionistMedicalClinicsAU = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"));
@@ -469,7 +470,7 @@ export default function App() {
         <Switch>
           {/* Main Core Viewports */}
           <Route path="/">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route>
-          <Route path="/uk">{() => <Landing countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
+          <Route path="/uk">{() => <UkLanding countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/nz">{() => <Landing countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
           <Route path="/ca">{() => <Landing countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
@@ -700,6 +701,7 @@ export default function App() {
           <Route path="/blog/hvac-companies-ai-receptionist-never-miss-call">{() => <HVACCompaniesAIReceptionist />}</Route>
             <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
             <Route path="/blog/how-callacy-handles-hundreds-inbound-calls">{() => <HowCallacyHandlesHundredsInboundCalls />}</Route>
+            <Route path="/blog/top-ai-powered-crm-small-businesses-2026">{() => <TopAIPoweredCRMSmallBusinesses2026 />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
             <Route path="/blog/callacy-vs-goodcall-ai-receptionist">{() => <CallacyVsGoodcall />}</Route>
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>

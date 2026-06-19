@@ -84,11 +84,11 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
       period: "/month",
       overageRate: "£0.08/min",
     },
-    pageTitle: "AI Phone Agents for UK Businesses | Callacy AI",
+    pageTitle: "AI Receptionist for UK Businesses | 24/7 Call Answering | Callacy",
     metaDescription:
-      "Callacy AI brings intelligent AI phone agents to UK businesses. Handle inbound & outbound calls 24/7. Plans from £69/month excl. VAT. Start with 1st month free (capped at 90 min),",
+      "Callacy is the AI front desk for UK businesses. Answer every call 24/7, book jobs, qualify leads, and follow up automatically. ICO-registered, UK GDPR compliant. Plans from £69/month excl. VAT, with 1 month free (capped at 90 min).",
     ogDescription:
-      "AI phone agents for UK businesses. Plans from £69/month GBP excl. VAT.",
+      "The AI receptionist for UK businesses. Answer every call 24/7, book jobs, and follow up automatically. ICO-registered, UK GDPR compliant. Plans from £69/month excl. VAT.",
   },
   au: {
     country: "au",

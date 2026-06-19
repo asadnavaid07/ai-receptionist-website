@@ -6,11 +6,33 @@ import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 interface Props {
   isUS: boolean;
+  isUK?: boolean;
 }
 
-export default function TestimonialsSection({ isUS }: Props) {
+export default function TestimonialsSection({ isUS, isUK = false }: Props) {
   const shouldReduce = useShouldReduceAnimations();
-  const secondaryTestimonials = [
+  const secondaryTestimonials = isUK
+    ? [
+        {
+          quote: "Our lead response time used to be measured in hours. Now it's seconds. The system and our CRM work together automatically, and we've booked 40% more viewings since switching.",
+          name: "James Whitfield",
+          initials: "JW",
+          title: "Director",
+          company: "Whitfield & Co. Estate Agents",
+          metric: "40% more viewings booked",
+          color: "from-orange-500 to-amber-500",
+        },
+        {
+          quote: "Out-of-hours calls used to either go to voicemail or wake somebody up. Emergencies get routed straight through now, and the routine stuff gets handled without anyone losing sleep over it.",
+          name: "Aisha Bashir",
+          initials: "AB",
+          title: "Owner",
+          company: "Apex Plumbing & Heating",
+          metric: "24/7 coverage, zero missed emergencies",
+          color: "from-red-700 to-red-800",
+        },
+      ]
+    : [
     {
       quote: isUS
         ? "Our lead response time used to be measured in hours. Now it's measured in seconds. The CRM and dialer work together automatically, and we've booked 40% more showings since switching."
@@ -45,7 +67,7 @@ export default function TestimonialsSection({ isUS }: Props) {
         >
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-600 dark:text-yellow-400 text-sm font-medium mb-6">
             <Star className="w-4 h-4 fill-current" />
-            Trusted by 500+ Businesses
+            {isUK ? "Trusted by 500+ UK Businesses" : "Trusted by 500+ Businesses"}
           </span>
           <h3 className="text-3xl sm:text-4xl font-bold mb-4">
             Real Results from{" "}
@@ -54,7 +76,9 @@ export default function TestimonialsSection({ isUS }: Props) {
             </span>
           </h3>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {isUS
+            {isUK
+              ? "Hundreds of businesses across the UK have already made the switch. Here's what changed for them."
+              : isUS
               ? "Hundreds of businesses have already made the switch. Here is what changed."
               : "Join hundreds of businesses already transforming their customer communications."}
           </p>
@@ -80,23 +104,24 @@ export default function TestimonialsSection({ isUS }: Props) {
     <div className="flex flex-col md:flex-row items-center gap-8">
       {/* avatar */}
       <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center text-white text-3xl font-bold shadow-xl flex-shrink-0 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.5)]">
-      {isUS?"SC":"MS"}
+      {isUK ? "PS" : isUS ? "SC" : "MS"}
       </div>
 
       {/* content */}
       <div className="flex-1 text-center md:text-left">
         <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
-          {isUS
+          {isUK
+            ? "Callacy completely changed how we handle patient calls. We stopped losing appointment requests, our practice management system stays up to date on its own, and invoicing's sorted before I've even opened my laptop. It replaced four different tools we were paying for."
+            : isUS
             ? "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, the CRM stays updated on its own, and invoicing happens before I even open my laptop. It replaced four different tools we were paying for."
             : "We were missing roughly four jobs a week from after-hours callouts going to voicemail. That number is now zero. Callacy answers, takes the details, and dispatches the right tradie. The whole thing pays for itself by Wednesday."}
         </p>
 
         <div className="flex items-center justify-center md:justify-start gap-4">
           <div>
-            <div className="font-bold text-lg">{isUS?"Dr. Sarah Chen":"Mick Sullivan"}</div>
+            <div className="font-bold text-lg">{isUK ? "Dr. Priya Sharma" : isUS ? "Dr. Sarah Chen" : "Mick Sullivan"}</div>
             <div className="text-muted-foreground">
-              {isUS ?"Medical Director, Wellness Medical Group":"Owner, Sullivan & Sons Electrical"
-              }
+              {isUK ? "Practice Manager, Thameside Dental Practice" : isUS ? "Medical Director, Wellness Medical Group" : "Owner, Sullivan & Sons Electrical"}
             </div>
           </div>
 
@@ -114,7 +139,7 @@ export default function TestimonialsSection({ isUS }: Props) {
 
     {/* badge */}
     <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-green-500 text-white text-sm font-medium rounded-full shadow-lg transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(34,197,94,0.5)]">
-      {isUS ? "40% increase in bookings" : "Zero missed callouts"}
+      {isUK ? "40% increase in bookings" : isUS ? "40% increase in bookings" : "Zero missed callouts"}
     </div>
   </div>
 </m.div>

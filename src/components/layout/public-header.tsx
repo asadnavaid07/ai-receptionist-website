@@ -1143,9 +1143,9 @@ const navLinks: NavLink[] = [
                 anthemOpen ? "border-primary/40 bg-primary/5" : "border-border/60 hover:bg-accent"
               }`}
             >
-              {anthemOpen ?<EqualizerBars active={anthemPlaying} className="text-primary"/>:<Music className="h-4 w-4" />} 
+              {anthemOpen ?<EqualizerBars active={anthemPlaying} className="text-primary"/>:<Music className="h-4 w-4 text-primary" />} 
               <span className="font-semibold text-primary">Our</span>
-              <span className=" font-medium text-muted-foreground">Anthem</span>
+              <span className=" font-semibold text-primary">Anthem</span>
             </button>
 
             {/* Theme toggle */}
