@@ -28,7 +28,7 @@ export default function ProcessSteps({
           whileHover={{ y: -6 }}
           className={`
             group relative overflow-hidden rounded-2xl border
-            ${step.border}
+            ${step.border} ${step.bg}
             flex flex-col justify-center items-center
             p-6 transition-all duration-300
             hover:shadow-xl
@@ -36,7 +36,7 @@ export default function ProcessSteps({
         >
           {/* Background Number */}
           <span
-            className={`absolute -bottom-3 -right-2 text-8xl font-black opacity-[0.06] ${step.color}`}
+            className={`absolute ${step.bg} -bottom-3 -right-2 text-8xl font-black opacity-[0.06] ${step.color}`}
           >
             {step.num}
           </span>

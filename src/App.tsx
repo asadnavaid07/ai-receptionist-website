@@ -217,6 +217,12 @@ const USmultilngual=lazy(()=>import("@/pages/ussolutions/Multilingual.tsx"));
 const USemail=lazy(()=>import("@/pages/ussolutions/Email.tsx"));
 const UScrm=lazy(()=>import("@/pages/ussolutions/crm.tsx"));
 const UsTrainAgent=lazy(()=>import("@/pages/ussolutions/TrainAgent.tsx"));
+const UsAnalytics=lazy(()=>import("@/pages/ussolutions/Analytics.tsx"));
+const UsIntegrations=lazy(()=>import("@/pages/ussolutions/Integrations.tsx"));
+const USCar=lazy(()=>import("@/pages/usindustries/car-dealership.tsx"));
+const Ustireshop=lazy(()=>import("@/pages/usindustries/Tireshop.tsx"));
+const UsCarshop=lazy(()=>import("@/pages/usindustries/CarWash.tsx"));
+const UsMechanic=lazy(()=>import("@/pages/usindustries/MechanicShop.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -522,10 +528,12 @@ export default function App() {
            <Route path="/solutions/jobs-manager">{() => <USjob />}</Route>
            <Route path="/solutions/automated-quoting">{() => <USquoting />}</Route>
            <Route path="/solutions/multilingual-support">{() => <USmultilngual />}</Route>
-                    <Route path="/solutions/automated-invoicing">{() => <USinvoice />}</Route>
-                    <Route path="/solutions/automated-email">{() => <USemail />}</Route>
+          <Route path="/solutions/automated-invoicing">{() => <USinvoice />}</Route>
+          <Route path="/solutions/automated-email">{() => <USemail />}</Route>
           <Route path="/solutions/train-your-agent">{() => <UsTrainAgent />}</Route>          
-          <Route path="/solutions/customer-crm">{() => <UScrm />}</Route>          
+          <Route path="/solutions/customer-crm">{() => <UScrm />}</Route>     
+          <Route path="/solutions/analytics-dashboard">{() => <UsAnalytics />}</Route>  
+          <Route path="/solutions/api-integrations">{() => <UsIntegrations />}</Route>   
           {/* <Route path="/solutions/ai-text-messaging">{() => <AITextMessaging />}</Route> */}
           <Route path="/solutions/ai-crm-platform">{() => <UsCrm />}</Route>
           {/* <Route path="/au/solution/:slug">{() => <NewSolution countryconfig='au' />}</Route> */}
@@ -592,6 +600,8 @@ export default function App() {
          <Route path="/industries/podiatrist">{() => <USPodiatrist />}</Route>
          <Route path="/industries/physiotherapist">{() => <USphysiotherapist />}</Route>
          <Route path="/industries/vet">{() => <USVet/>}</Route>
+         <Route path="/industries/car-wash">{() => <UsCarshop/>}</Route>
+         <Route path="/industries/car-dealership">{() => <USCar />}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/industries/tradies">{() => <UStradies />}</Route>
           <Route path="/au/industries/recruitment-hr">{() => <Auhr />}</Route>
@@ -610,6 +620,8 @@ export default function App() {
           <Route path="/industries/roofing">{() => <USroofing />}</Route>
           <Route path="/industries/insurance">{() => <USinsurance />}</Route>
           <Route path="/industries/chiropractor">{() => <USChiropractor />}</Route>
+          <Route path="/industries/mechanic-shop">{() => <UsMechanic />}</Route>
+          <Route path="/industries/tire-shop-owner">{() => <Ustireshop/>}</Route>
           {/* <Route path="/au/industry/:slug">{() => <ServicesType />}</Route> */}
           {/* <Route path="/industry/:slug">{() => <ServicesType />}</Route> */}
           {/* Blogs Content Matrix Chunks */}

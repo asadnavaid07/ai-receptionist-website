@@ -24,20 +24,23 @@ export default function HowItWorksCards({
             shadow: "shadow-blue-500/30",
             glow: "group-hover:shadow-blue-500/20",
             tag: "text-blue-600 dark:text-blue-400",
+            bg: "bg-blue-50/70 dark:bg-blue-950/20",
           },
           {
             gradient: "from-violet-500 to-purple-600",
             shadow: "shadow-violet-500/30",
             glow: "group-hover:shadow-violet-500/20",
             tag: "text-violet-600 dark:text-violet-400",
+            bg: "bg-violet-50/70 dark:bg-violet-950/20",
           },
           {
             gradient: "from-emerald-500 to-teal-500",
             shadow: "shadow-emerald-500/30",
             glow: "group-hover:shadow-emerald-500/20",
             tag: "text-emerald-600 dark:text-emerald-400",
+            bg: "bg-emerald-50/70 dark:bg-emerald-950/20",
           },
-          
+
         ];
 
         const p = palette[index % palette.length];
@@ -52,7 +55,7 @@ export default function HowItWorksCards({
             whileHover={{ y: -6 }}
             className={`
               group relative flex h-full flex-col items-center overflow-hidden rounded-2xl
-              border border-border/60 bg-background
+              border border-border/60 ${p.bg}
               p-7 text-center
               shadow-md hover:shadow-xl ${p.glow}
               transition-all duration-300

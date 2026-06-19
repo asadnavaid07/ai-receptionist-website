@@ -233,6 +233,11 @@ const usIndustries: NavItem[] = [
   { name: "Insurance", href: "/industries/insurance", icon: Shield },
   { name: "Salons & Spa", href: "/industries/salon-and-spa", icon: Sparkles },
   { name: "Restaurants", href: "/industries/restaurants", icon: UtensilsCrossed },
+    { name: "Tire Shop", href: "/industries/tire-shop-owner", icon: CircleDot },
+  { name: "Car Wash", href: "/industries/car-wash", icon: Droplets },
+  { name: "Mechanic shop", href: "/industries/mechanic-shop", icon: Wrench },
+   { name: "Car Dealership", href: "/industries/car-dealership", icon: CarFront },
+   
 ];
 const solutions: NavItem[] = [
   { name: "AI Receptionist", href: "/au/solutions/ai-receptionist", icon: Workflow },
@@ -282,8 +287,8 @@ const usSolutions: NavItem[] = [
   { name: "Jobs Manager", href: "/solutions/jobs-manager", icon: Briefcase },
   { name: "Automated Invoicing", href: "/solutions/automated-invoicing", icon: Receipt },
   { name: "Automated Quoting", href: "/solutions/automated-quoting", icon: FileText },
-  { name: "Analytics Dashboard", href: "/solution/analytics-dashboard", icon: BarChart3 },
-  { name: "API Integrations", href: "/solution/api-integrations", icon: Plug },
+  { name: "Analytics Dashboard", href: "/solutions/analytics-dashboard", icon: BarChart3 },
+  { name: "API Integrations", href: "/solutions/api-integrations", icon: Plug },
   { name: "Multilingual Support", href: "/solutions/multilingual-support", icon: Languages },
   { name: "Call Transcripts", href: "/solutions/call-transcripts", icon: ScrollText },
 ];
@@ -518,57 +523,110 @@ const navLinks: NavLink[] = [
       `}</style>
 
       {/* ANTHEM now-playing panel (shared by desktop & mobile) */}
-      {anthemOpen && (
-        <div className="fixed inset-0 z-[60]" onClick={closeAnthem}>
-          <div
-            className="absolute right-4 md:right-[15rem] top-[80px] w-[360px] max-w-[calc(100vw-2rem)] rounded-3xl border border-black/10 dark:border-white/10 bg-white/95 dark:bg-black/95 shadow-2xl backdrop-blur-xl p-3"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header card */}
-            <div className="flex items-center gap-3 rounded-2xl border border-black/5 dark:border-white/10 bg-gradient-to-br from-primary/5 to-transparent px-3.5 py-3">
-              <button
-                onClick={toggleAnthemPlay}
-                aria-label={anthemPlaying ? "Pause" : "Play"}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition hover:bg-primary/20"
-              >
-                {anthemPlaying ? <Pause className="h-5 w-5" /> : <Music className="h-5 w-5" />}
-              </button>
-              <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Phone Answering</div>
-                <div className="truncate text-sm font-medium text-foreground">Anthem Live</div>
-              </div>
-              <EqualizerBars active={anthemPlaying} className="text-primary" />
-            </div>
+     {anthemOpen && (
+  <div
+    className="fixed inset-0 z-[60] "
+    onClick={closeAnthem}
+  >
+    <div
+      className="
+        absolute right-4 top-[80px] w-[380px] max-w-[calc(100vw-2rem)]
+        md:right-[15rem]
+        overflow-hidden rounded-[28px]
+        border border-white/60 dark:border-white/10
+        bg-white/85 dark:bg-zinc-950/85
+        shadow-[0_30px_100px_-35px_rgba(15,23,42,0.65)]
+        backdrop-blur-2xl
+      "
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* Glow */}
+      <div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-primary/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-20 h-48 w-48 rounded-full bg-blue-500/10 blur-3xl" />
 
-            {/* Lyrics */}
-            <div ref={lyricScrollRef} className="anthem-scroll mt-2 max-h-72 overflow-y-auto px-1 py-1">
-              {ANTHEM_LINES.map((line, i) =>
-                line.section ? (
-                  <div
-                    key={i}
-                    className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/70"
-                  >
-                    {line.text}
-                  </div>
-                ) : (
-                  <button
-                    key={i}
-                    ref={(el) => (lineRefs.current[i] = el)}
-                    onClick={() => seekToLine(i)}
-                    className={`block w-full rounded-xl px-3 py-2 text-left text-[15px] leading-snug transition-colors ${
-                      activeLine === i
-                        ? "bg-primary/10 font-semibold text-foreground border-l-[3px] border-primary"
-                        : "text-muted-foreground hover:bg-accent hover:text-foreground"
-                    }`}
-                  >
-                    {line.text}
-                  </button>
-                )
-              )}
+      <div className="relative p-3">
+        {/* Header */}
+        <div
+          className="
+            flex items-center gap-3 rounded-3xl
+            border border-black/5 dark:border-white/10
+            bg-white/75 dark:bg-white/[0.04]
+            px-4 py-3.5
+            shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]
+          "
+        >
+          <button
+            onClick={toggleAnthemPlay}
+            aria-label={anthemPlaying ? "Pause" : "Play"}
+            className="
+              flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl
+              bg-primary text-white
+              shadow-[0_14px_35px_-14px_rgba(79,125,224,0.9)]
+              transition hover:scale-105 active:scale-95
+            "
+          >
+            {anthemPlaying ? (
+              <Pause className="h-5 w-5" />
+            ) : (
+              <Music className="h-5 w-5" />
+            )}
+          </button>
+
+          <div className="min-w-0 flex-1">
+            <div className="text-[10px] font-black uppercase tracking-[0.28em] text-primary">
+              Phone Answering
+            </div>
+            <div className="mt-0.5 truncate text-[15px] font-extrabold text-zinc-950 dark:text-white">
+              Anthem Live
             </div>
           </div>
+
+          <div className="rounded-full bg-primary/10 px-2.5 py-1">
+            <EqualizerBars active={anthemPlaying} className="text-primary" />
+          </div>
         </div>
-      )}
+
+        {/* Lyrics */}
+        <div
+          ref={lyricScrollRef}
+          className="
+            anthem-scroll relative mt-3 max-h-[310px] overflow-y-auto
+            rounded-3xl border border-black/5 dark:border-white/10
+            bg-white/55 dark:bg-white/[0.03]
+            px-2 py-2
+          "
+        >
+          {ANTHEM_LINES.map((line, i) =>
+            line.section ? (
+              <div
+                key={i}
+                className="px-3 pt-4 pb-1 text-[10px] font-black uppercase tracking-[0.24em] text-zinc-400"
+              >
+                {line.text}
+              </div>
+            ) : (
+              <button
+                key={i}
+                ref={(el) => (lineRefs.current[i] = el)}
+                onClick={() => seekToLine(i)}
+                className={`group relative mb-1 block w-full rounded-2xl px-4 py-3 text-left text-[15px] leading-relaxed transition-all ${
+                  activeLine === i
+                    ? "bg-primary text-white shadow-[0_16px_35px_-20px_rgba(79,125,224,0.9)]"
+                    : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                }`}
+              >
+                {activeLine === i && (
+                  <span className="absolute left-2 top-1/2 h-7 w-1 -translate-y-1/2 rounded-full bg-white/90" />
+                )}
+                <span className="block pl-1">{line.text}</span>
+              </button>
+            )
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+)}
       <div className="max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-5 2xl:px-0">
         <div className="flex items-center justify-between h-20">
 
