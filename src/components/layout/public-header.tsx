@@ -1002,7 +1002,7 @@ const navLinks: NavLink[] = [
                 anthemOpen ? "border-primary/40 bg-primary/5" : "border-border/60 hover:bg-accent"
               }`}
             >
-              <EqualizerBars active={anthemPlaying} className="text-primary" />
+              {anthemOpen ?<EqualizerBars active={anthemPlaying} className="text-primary"/>:<Music className="h-4 w-4" />} 
               <span className="font-semibold text-primary">Our</span>
               <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Anthem</span>
             </button>

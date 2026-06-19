@@ -190,6 +190,7 @@ export default function AICallCenterPage() {
         <PublicHeader />
 
         <main className="relative pt-20">
+          <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed text-black dark:text-white">
           {/* Breadcrumb */}
           <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
             <ol className="flex items-center space-x-2 text-xs font-medium text-muted-foreground uppercase tracking-widest">
@@ -508,7 +509,7 @@ export default function AICallCenterPage() {
                 </div>
               </div>
             </div>
-          </section>
+          </section></div>
         </main>
 
         <PublicFooter />
