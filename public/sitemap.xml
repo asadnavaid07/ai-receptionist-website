@@ -147,74 +147,80 @@
 
   <!-- Solution Features -->
   <url>
-    <loc>https://callacy.com/solution/automated-email</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/automated-email</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/smart-scheduling</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/smart-scheduling</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/customer-crm</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/customer-crm</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/train-your-agent</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/train-your-agent</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/live-call-transfers</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/live-call-transfers</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/jobs-manager</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/jobs-manager</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/invoicing</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/automated-invoicing</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/quoting</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/automated-quoting</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/analytics-dashboard</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/analytics-dashboard</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/api-integrations</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/api-integrations</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/multilingual-support</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/multilingual-support</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com/solution/call-transcripts</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://callacy.com/solutions/call-transcripts</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://callacy.com/solutions/ai-text-messaging</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -307,6 +313,30 @@
   <url>
     <loc>https://callacy.com/industries/insurance</loc>
     <lastmod>2026-06-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://callacy.com/industries/car-dealership</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://callacy.com/industries/car-wash</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://callacy.com/industries/mechanic-shop</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://callacy.com/industries/tire-shop-owner</loc>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

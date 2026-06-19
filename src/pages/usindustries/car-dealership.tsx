@@ -37,113 +37,119 @@ export default function AutomotiveIndustry() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Phone Answering Service for Auto Repair Shops | Callacy",
-    description: "Service calls answered, vehicle drop-offs booked, and appointment reminders sent via SMS. More bookings, less time on the phone.",
-    canonical: "https://callacy.com/industries/automotive",
+    title: "AI Receptionist for Car Dealerships | 24/7 Call Answering & Test Drive Booking",
+    description: "Callacy is the AI receptionist made for car dealerships. It answers every buyer call, books test drives, and never lets a hot lead slip to voicemail.",
+    canonical: "https://callacy.com/industries/car-dealership",
   });
 
   const bottleneckCards = [
     {
       icon: Clock,
-      title: "Missed after-hours calls",
+      title: "Weekend floor traffic drowns the phones",
       description:
-        "A customer's check engine light came on late at night. They called your shop, hit voicemail, and booked with whoever picked up next. That was a real repair job and a returning customer your business will not see again."
+        "Saturdays bring in the buyers, and that's exactly when your sales floor gets too busy to answer properly. Callacy takes every call at once, even when five buyers ring in the same ten minutes."
     },
     {
       icon: Calendar,
-      title: "Manual appointment booking",
+      title: "Evening browsers hit voicemail",
       description:
-        "Your service advisor is balancing walk-ins, repair updates, and a ringing phone. One wrong note, one double-booked slot, and now a customer is standing at your counter with an appointment your system does not show."
+        "Most people scroll listings after dinner, then pick up the phone. A call that lands on voicemail at 8 PM is a buyer who's already dialing your competitor by 8:05."
     },
     {
       icon: Phone,
-      title: "Long hold times",
+      title: "Test drives get scribbled on sticky notes",
       description:
-        "Callers do not wait on hold to book routine services. When someone is kept waiting too long, they hang up, find another shop, and leave a review about their experience. Long hold times are a slow and steady revenue drain that most shops do not even track."
+        "A handwritten reminder on a salesperson's desk is one busy afternoon away from a missed appointment. Callacy puts the booking straight into your diary, complete with model, trim, and time."
     },
     {
       icon: FileText,
-      title: "Repetitive FAQ overload",
+      title: "The same questions eat up the day",
       description:
-        "Hours, pricing, services, and walk-in availability. Your staff recites the same answers dozens of times a day. Every minute spent on repetitive questions is a minute taken away from actual shop work that moves cars and generates revenue."
+        "\"Is it still in stock?\" \"What's the drive-away price?\" \"Will you take my trade-in?\" Your closers shouldn't be stuck fielding these instead of working ready buyers."
     },
     {
       icon: User,
-      title: "Reception overload",
+      title: "Sales and service calls pile into one queue",
       description:
-        "A single front desk person cannot greet a walk-in, answer a ringing phone, process a repair order, and respond to a text message at the same time without something falling through. Overloaded staff make errors, and errors in an auto shop have real costs."
+        "A buyer asking about a vehicle shouldn't wait behind someone booking an oil change. Callacy instantly tells the calls apart and routes each one to where it belongs."
     },
     {
       icon: AlertTriangle,
-      title: "Urgent calls missed",
+      title: "Promotions bring a flood your team can't handle",
       description:
-        "A fleet account manager needs three vehicles cleared before an end-of-week deadline. No one picks up. They contact another shop and build that relationship instead. Missing high-priority calls does not just cost a single job. It costs the account."
+        "The moment you run a sale or a new model lands, your phone lines take a hit. Callacy scales with volume rather than buckling under it."
     }
   ];
 
   const howItWorks = [
     {icon: <PhoneCallIcon className="w-6 h-6" />,
       id: 1,
-      title: "It answers every incoming call",
+      title: "Answers every call",
       description:
-        "The moment your shop phone rings, Callacy picks up in your shop's name, instantly and professionally. No hold, no voicemail, and no missed opportunity regardless of the time or how busy your floor is."
+        "The instant a buyer calls, Callacy picks up with a professional greeting tailored to your dealership. No hold music, no voicemail, no lead lost to the dealership down the road."
     },
     {icon: <Brain className="w-6 h-6" />,
       id: 2,
-      title: "Understands intent and speaks naturally",
+      title: "Understands and responds intelligently",
       description:
-        "Callacy identifies what the caller needs, whether that is booking an appointment, asking about services, getting a price estimate, or flagging an emergency, and responds with accurate, conversational answers that feel like speaking to a real person."
+        "Callacy listens for what the buyer actually needs, whether that's a price, a trade-in estimate, or stock availability, and either answers directly or gathers the right details for a follow-up."
     },
     {icon: <BookOpen className="w-6 h-6" />,
       id: 3,
-      title: "Books, routes, or resolves instantly",
+      title: "Books, routes, or resolves it on the spot",
       description:
-        "Appointments are confirmed in real time. Urgent calls are escalated to the right person. Messages are transcribed and delivered. Every call ends with a clear completed action, not a callback promise."
+        "Depending on the call, Callacy books the test drive, hands the lead to a salesperson, or wraps up the inquiry right then, all without pulling anyone off the floor."
     }
   ];
 
   const automotiveWorkflows = [
-    "Appointment booking",
-    "Service intake and vehicle capture",
-    "Fleet account management calls",
-    "After-hours emergency routing",
-    "Pricing and estimate FAQs",
-    "Walk-in availability inquiries",
-    "Repair status update calls",
-    "Missed cancellation flow",
-    "New customer intake",
-    "Multi-location call routing"
+    "Test drive booking and rescheduling",
+    "Trade-in valuations and finance inquiries",
+    "Stock availability and drive-away pricing checks",
+    "New buyer intake and qualification",
+    "Service and parts call routing",
+    "After-hours lead capture",
+    "CRM and diary integration",
+    "Weekend and end-of-month rush coverage"
   ];
 
   const integrations = [
-    { name: "HubSpot", logo: "📊" },
+    { name: "CRM Platforms", logo: "📊" },
+    { name: "Dealer Management Systems", logo: "🚗" },
     { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "ServiceTitan", logo: "🔧" },
-    { name: "Tekmetric", logo: "🚗" },
-    { name: "Mitchell 1", logo: "🛠️" }
+    { name: "Zapier", logo: "⚡" }
   ];
 
   const faqs = [
     {
-      question: "Can Callacy book appointments directly into our system?",
+      question: "Can Callacy book test drives straight into our system?",
       answer:
-        "Yes. Callacy connects to most major shop management platforms through Zapier or a direct API integration. For multi-location shops in markets like Houston, where scheduling volume is high, appointments sync in real time across all locations with no manual entry and no risk of double-booking."
+        "Yes. Callacy connects with most CRM and dealer management platforms through a native API or Zapier, so every test drive and service booking lands in your diary in real time without anyone touching a keyboard."
     },
     {
-      question: "How are urgent calls handled?",
+      question: "How does it handle a buyer who's ready to purchase?",
       answer:
-        "Callacy uses live contextual detection to identify urgency based on language and tone. If a caller in Los Angeles is reporting a vehicle that will not start, a safety concern, or a time-critical fleet situation, that call is escalated immediately to the appropriate team member rather than processed through the standard response flow."
+        "Callacy picks up on buying signals during the conversation, like questions about financing terms or drive-away pricing, and flags the lead as high priority right away, routing it straight to a salesperson instead of letting it sit in a general queue."
     },
     {
-      question: "Is customer information secure?",
+      question: "Does it work for dealerships of any size?",
       answer:
-        "Yes. All customer and vehicle data collected during calls is encrypted and managed under enterprise-grade security standards. Every interaction is private, protected, and handled in full compliance with applicable data regulations, regardless of shop size or call volume."
+        "Yes. Callacy is built to handle everything from a single-lot independent dealer to a multi-location group, scaling call volume up or down without adding staff."
     },
     {
-      question: "How does it handle after-hours calls?",
+      question: "Can it answer questions about specific vehicles?",
       answer:
-        "After-hours calls are handled with the same quality and consistency as calls during business hours. For shops in high-demand markets like Dallas, where customers expect an immediate response at any hour, Callacy ensures no caller reaches a voicemail box or a missed ring, even at midnight on a weekend."
+        "Yes. Once connected to your inventory feed, Callacy can confirm what's in stock, walk through trim levels and pricing, and answer common questions buyers have about a vehicle on your lot."
+    },
+    {
+      question: "What happens if a buyer wants to speak to a real salesperson?",
+      answer:
+        "Callacy transfers the call right away if the buyer asks for a specific person, or if the conversation requires a level of detail only your sales team can provide. It's there to support your staff, not replace the conversations that close deals."
+    },
+    {
+      question: "Do we need new hardware to get started?",
+      answer:
+        "No. Callacy works with your existing phone lines and number, so there's no equipment to install and no downtime during the switchover."
     }
   ];
 
@@ -152,37 +158,37 @@ export default function AutomotiveIndustry() {
       icon: Clock,
       title: "24/7 Answering",
       description:
-        "No caller reaches a dead end, whether they call at noon or midnight. Every ring gets a real, immediate, intelligent response with no hold time and no voicemail."
+        "Covers the late-night browsers and the weekend rush without missing a beat."
     },
     {
       icon: CalendarCheck,
-      title: "Appointment Scheduling",
+      title: "Test Drive Scheduling",
       description:
-        "Callacy books directly into your shop management system in real time. No double entries, no manual confirmation calls, no scheduling gaps left open at the end of the day."
+        "Bookings land straight in your diary, demo car included."
     },
     {
       icon: MessageSquare,
-      title: "Intelligent Triage",
+      title: "Finance & Trade-In Triage",
       description:
-        "Standard inquiries are handled automatically. Breakdowns, urgent fleet requests, and same-day emergencies are identified and escalated to the right staff member without delay."
+        "Separates serious buyers from casual browsers before they reach your desk."
     },
     {
       icon: Shield,
-      title: "HIPAA Compliant",
+      title: "Customer Data Handling",
       description:
-        "Every customer interaction is processed under enterprise-grade security standards. All data stays private, encrypted, and compliant with relevant regulations."
+        "Captures buyer details and contact records securely, every single time."
     },
     {
       icon: PhoneIncoming,
       title: "Zero Wait Times",
       description:
-        "No hold music. No automated phone trees. Every caller is connected to an intelligent, helpful response the instant the call connects."
+        "No buyer sits on hold while your team is busy on the floor."
     },
     {
       icon: AlertCircle,
-      title: "Emergency Detection",
+      title: "Stock Inquiry Handling",
       description:
-        "Callacy reads urgency in the caller's language in real time. When a situation needs immediate attention, it is escalated right away rather than queued like a routine inquiry."
+        "Confirms availability, pricing, and trim details on the spot."
     }
   ];
 
@@ -207,25 +213,28 @@ export default function AutomotiveIndustry() {
             <ChevronRight size={12} className="opacity-60" />
             <li><Link href="/industries" className="hover:text-black dark:hover:text-white transition-colors">Industries</Link></li>
             <ChevronRight size={12} className="opacity-60" />
-            <li className="text-black dark:text-white">Automotive</li>
+            <li className="text-black dark:text-white">Car Dealerships</li>
           </ol>
         </nav>
 
         {/* Top Hero Section */}
         <section className="relative py-5">
           <div className="pointer-events-none absolute inset-0"  />
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
-            >
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for
-                <span className="bg-gradient-to-r from-red-600 to-red-600 bg-clip-text text-transparent"> Auto Repair Shops</span>
+            >  <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                            <Phone className="w-3.5 h-3.5" />
+                            Car Dealership
+                          </div>
+              <h1 className="text-7xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for 
+                <span className="bg-gradient-to-r from-red-600 to-red-600 bg-clip-text text-transparent"> Car Dealerships That Never Miss a Sale</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Your technicians are focused on the vehicles. Your service advisor is managing the floor. And somewhere in the middle of all that, calls are going unanswered, appointments are getting missed, and customers are quietly moving on to a shop that picked up. Callacy's AI receptionist answers every call, books every appointment, and handles your front desk around the clock so your team never has to choose between a customer on the phone and a car on the lift.
+                A car dealership lives and dies by how fast it answers the phone. Callacy is the AI receptionist that picks up every call your showroom misses, qualifies the buyer, books the test drive, and handles the finance and trade-in questions your team doesn't have time for between walk-ins.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -238,44 +247,20 @@ export default function AutomotiveIndustry() {
             </motion.div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">24/7 Availability</span>
-                </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Never miss a repair booking</span>
-                </p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">Latency Under 1 sec</span>
-                </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-yellow-600 font-medium">Instant response on every call</span>
-                </p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
-                <div className="text-3xl font-bold text-black dark:text-white mb-2">
-                  <span className="text-white">HIPAA Compliant</span>
-                </div>
-                <p className="text-gray-600 dark:text-gray-300">
-                  <span className="text-green-600 font-medium">Enterprise-grade data security</span>
-                </p>
-              </motion.div>
-            </div>
+          <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
+                           <div className="flex items-center gap-2">
+                             <Shield className="w-6 h-6 text-green-500" />
+                             <span className="font-medium">HIPAA Compliant</span>
+                           </div>
+                           <div className="flex items-center gap-2">
+                             <Clock className="w-6 h-6 text-blue-500" />
+                             <span className="font-medium">24/7 Available</span>
+                           </div>
+                           <div className="flex items-center gap-2">
+                             <Zap className="w-6 h-6 text-yellow-500" />
+                             <span className="font-medium">Set Up in Minutes</span>
+                           </div>
+                         </div>
           </div>
         </section>
 
@@ -288,12 +273,12 @@ export default function AutomotiveIndustry() {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <p className="text-sm font-medium mb-4">THE PROBLEM</p>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-8">
-                Auto Repair Calls Shouldn't Slow Down Your Team
+                Every Unanswered Call Is a Sale Walking Out the Door
               </h2>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Phone lines are the lifeline of any shop, but they are also the biggest source of stress for your front desk when staff are stretched thin, and customers keep calling. Here is what shops deal with every single day.
+                Car buyers don't wait around. If your dealership doesn't pick up, the lot three exits down will. Here's where most dealerships lose buyers without even realizing it.
               </p>
             </motion.div>
 
@@ -334,21 +319,21 @@ export default function AutomotiveIndustry() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every buyer call, any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
-                    <p className="text-white text-sm font-medium">I need to get my car in first thing Monday morning, can I book tonight?</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Buyer</p>
+                    <p className="text-white text-sm font-medium">Is the 2023 Ranger Wildtrak still on the lot?</p>
                   </div>
                   <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Absolutely! I have 7:30 AM available Monday. What's the make, model, and what's bringing you in?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">It's still here, in Meteor Grey. Want me to book you a test drive? I've got Saturday at 11 AM or 2 PM open.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer Calls Any Time of Day</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Picture a caller reaching out late on a Sunday night, needing to get their car in first thing Monday morning. Your AI receptionist picks up on the first ring, asks the right questions, collects their vehicle details and preferred time, and confirms the appointment before they hang up. No voicemail box. No morning pile of callbacks. Just a clean, confirmed booking already in your system before your team arrives.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">An Answering Service That Actually Understands Car Sales</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Callacy works around the clock, covering evenings, weekends, public holidays, and the chaos of an end-of-month push. It isn't a call center reading off a generic script. It knows what a trim level is, why drive-away pricing matters, and how to tell a finance question from a service booking, then routes each call to the right place so your team stays focused on the floor.</p>
               </motion.div>
             </div>
           </div>
@@ -359,19 +344,19 @@ export default function AutomotiveIndustry() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate Routine Phone Calls,<br />Capture Critical Information</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Picking up the phone is only the beginning. Callacy listens to every caller, captures the details that matter, and structures that data before your service advisor starts their shift. Vehicle make, model, mileage, service needed, drop-off preference — all organized and ready without a single manual entry. No sticky notes. No gaps in the intake log. Every call becomes a clean record your team can act on immediately.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Turn Phone Calls Into<br />Booked Test Drives</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Whether it's a buyer waiting on a test drive, a driver after a <Link  className='text-primary underline'  href='/industries/tire-shop-owner'>tyre fitting</Link>, or someone booking a service, nobody should be left hanging on a callback that might never come. Callacy books, reschedules, and confirms appointments right there on the call, whether you run a car dealership, a tire shop, or a  <Link className='text-primary underline' href='/industries/mechanic-shop'>mechanic shop</Link>, capturing the exact vehicle, service, and time the customer wants, then dropping it straight into your diary. No sticky notes, no double-booked demo cars, and no overlapping bays.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Turn phone calls into booked test drives" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
-                    <p className="text-white text-sm font-medium">2019 Toyota Camry, about 74,000 miles, needs an oil change and brake check.</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Buyer</p>
+                    <p className="text-white text-sm font-medium">I'd like to enquire about a trade-in on my Hilux.</p>
                   </div>
                   <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Got it — 2019 Camry, 74k miles, oil change and brake check. I've logged that and booked you in for Tuesday at 9 AM.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Thanks, Amelia. I've logged your trade-in inquiry on the Hilux. Someone from our team will call you back within two hours.</p>
                   </div>
                 </div>
               </motion.div>
@@ -384,21 +369,21 @@ export default function AutomotiveIndustry() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Every message captured, down to the detail" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Can you let the service manager know I need a callback about my truck — it's urgent.</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Buyer</p>
+                    <p className="text-white text-sm font-medium">Can I move my service booking to Thursday?</p>
                   </div>
                   <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Noted. I've flagged this as urgent and sent your message directly to the service manager with your callback number.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Done. You're booked for Thursday at 10 AM, and a confirmation text is heading your way now.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take Messages with 99.8%<br />Transcription Accuracy</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">When a caller leaves a message, they are trusting your shop to actually receive it. Callacy transcribes every message with near-perfect accuracy, routes it to the right person on your team, and surfaces anything time-sensitive so it gets addressed before it becomes a missed opportunity. No more digging through a voicemail inbox. No more lost numbers. Every message lands exactly where it needs to go, every time.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Every Message Captured,<br />Down to the Detail</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">In car sales, a half-written message can cost you a deal. Callacy records every call with 99.8% transcription accuracy and hands your team a clean summary: the buyer's name, number, the exact vehicle they're after, trade-in details, and whether financing came up. Your salespeople call back already knowing the whole story.</p>
               </motion.div>
             </div>
           </div>
@@ -413,8 +398,8 @@ export default function AutomotiveIndustry() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">BUILT FOR SHOPS LIKE YOURS</p>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Shop Needs</h2>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">BUILT FOR DEALERSHIPS LIKE YOURS</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Dealership Needs</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -481,11 +466,11 @@ export default function AutomotiveIndustry() {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Unlimited, no cap on concurrent calls",
-                    "Under 1 second on every call",
-                    "24/7 with zero exceptions",
-                    "None — no sick days or staff turnover",
-                    "Up to 60% reduction in reception costs"
+                    "Handles ten weekend callers at once with zero queue",
+                    "Works nights, holidays, and end-of-month rushes without complaint",
+                    "Scales instantly the moment a new model launch spikes your calls",
+                    "No sick days, no staff turnover, no retraining costs",
+                    "Cuts front desk costs by up to 60%"
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-3">
                       <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
@@ -511,11 +496,11 @@ export default function AutomotiveIndustry() {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Limited to however many staff are on shift",
-                    "Hold times, busy signals, missed calls",
-                    "Restricted to business hours and staffing",
-                    "Impacted by absences and resignations",
-                    "Ongoing salary, benefits, and training"
+                    "One receptionist, one call, while everyone else hits voicemail",
+                    "Phones go quiet the second the showroom closes",
+                    "Gets overwhelmed whenever a promotion drives call volume up",
+                    "Performance slips through fatigue and a busy weekend",
+                    "Comes with a full salary and overhead every month"
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
@@ -542,14 +527,14 @@ export default function AutomotiveIndustry() {
         </p>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Your AI Receptionist Handles Calls Like Your Best Staff Member
+          Your AI Receptionist Handles Calls Like Your Best Salesperson
         </h2>
 
         <div className="space-y-8">
           {[
             {
-              title: "Missed Cancellation Flow",
-              body: "A customer calls to cancel their 10 AM appointment. Callacy takes the cancellation, updates the schedule instantly, and reopens that slot for the next caller looking to get in. Your team handles none of the admin work.",
+              title: "Conversations That Feel Real",
+              body: "Callacy doesn't read off a script. It talks naturally about models and pricing, picks up on buying signals, and keeps the conversation warm from the first hello.",
               color: "text-blue-600 dark:text-blue-300",
               bg: "bg-blue-600 dark:bg-blue-500/15",
               border: "dark:border-blue-500/30",
@@ -557,8 +542,8 @@ export default function AutomotiveIndustry() {
               glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
             },
             {
-              title: "Intelligent Routing",
-              body: "A caller needs multiple vehicles serviced under a tight timeline. Callacy identifies the scope, captures every relevant detail, and routes the inquiry directly to the correct contact at your shop.",
+              title: "Routing That Knows the Showroom",
+              body: "A test drive request, a service booking, and a parts question all belong in different places. Callacy sorts them out and sends each one to the right person or department.",
               color: "text-purple-600 dark:text-purple-300",
               bg: "bg-purple-600 dark:bg-purple-500/15",
               border: "dark:border-purple-500/30",
@@ -566,8 +551,8 @@ export default function AutomotiveIndustry() {
               glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
             },
             {
-              title: "Questions Integration",
-              body: "A new caller asks about pricing, turnaround time, and whether your shop handles a specific vehicle type. Callacy answers accurately and offers to book the appointment before ending the conversation.",
+              title: "Built Around Your Existing Tools",
+              body: "Callacy connects to your CRM and dealer management system, feeding buyer details, vehicle interest, and call records directly into the platform your team already uses.",
               color: "text-green-600 dark:text-green-300",
               bg: "bg-green-600 dark:bg-green-500/15",
               border: "dark:border-green-500/30",
@@ -610,7 +595,7 @@ export default function AutomotiveIndustry() {
 
         <div className="relative z-10">
           <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
-            Automated Call Flow
+            How a Call Flows
           </h3>
 
           <div className="space-y-6">
@@ -619,19 +604,19 @@ export default function AutomotiveIndustry() {
                 icon: PhoneIncoming,
                 iconBg: "bg-background text-blue-600",
                 label: "Incoming Call",
-                desc: "A customer, fleet manager, or new caller contacts your shop for service, repairs, or pricing information.",
+                desc: "A buyer dials in, and Callacy picks up on the first ring.",
               },
               {
                 icon: Zap,
                 iconBg: "bg-background text-purple-600",
                 label: "AI Logic",
-                desc: "AI processes intent: booking request, service inquiry, cancellation, fleet management request, or emergency escalation.",
+                desc: "It works out whether it's a sales lead, a service booking, or a quick stock check.",
               },
               {
                 icon: CalendarCheck,
                 iconBg: "bg-background text-green-600",
                 label: "Outcome",
-                desc: "Appointment confirmed, schedule updated, message logged, or inquiry routed to the correct team member automatically.",
+                desc: "A test drive gets booked, a finance inquiry gets logged, or the call lands with the right salesperson.",
               },
             ].map((step, i) => (
               <div key={i}>
@@ -674,7 +659,7 @@ export default function AutomotiveIndustry() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works for Your Car Dealership</h2>
             </motion.div>
 
             <HowItWorksCards items={howItWorks}/>
@@ -690,7 +675,7 @@ export default function AutomotiveIndustry() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Automotive Workflows</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Dealership Workflows</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -721,10 +706,10 @@ export default function AutomotiveIndustry() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools You Already Use
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the software your auto repair shop already uses.
+                Callacy integrates with the CRM, dealer management system, and calendar software your dealership already uses, so nothing changes except how quickly you answer the phone.
               </p>
             </motion.div>
 
@@ -806,12 +791,12 @@ export default function AutomotiveIndustry() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-4">STOP MISSING VALUABLE CALLS</p>
+              <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-4">STOP LETTING BUYERS DRIVE TO THE NEXT DEALERSHIP</p>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-                Stop Missing Valuable Calls
+                Stop Letting Buyers Drive to the Next Dealership
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Every missed call at your shop is a missed repair and a missed relationship. Callacy connects every caller with a professional, accurate, and immediate response around the clock. Give your team the support they deserve and your customers the experience that keeps them coming back. No extra headcount. No after-hours gaps. Just a front desk that works as hard as your best staff member, every single day.
+                Every unanswered call is a buyer booking a test drive somewhere else. With Callacy picking up around the clock, your dealership stays reachable, quick to respond, and ready to capture the lead the moment it calls, whether that's on a Tuesday morning or in the middle of a Saturday rush. Let your team focus on what they do best: selling cars.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -824,15 +809,15 @@ export default function AutomotiveIndustry() {
               <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-green-500" />
-                  <span>GDPR Ready</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-blue-500" />
-                  <span>HIPAA Ready</span>
+                  <span>Secure Data Handling</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <HeadphonesIcon className="w-4 h-4 text-purple-500" />
                   <span>24/7 Support</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-blue-500" />
+                  <span>No Setup Fees</span>
                 </div>
               </div>
             </motion.div>

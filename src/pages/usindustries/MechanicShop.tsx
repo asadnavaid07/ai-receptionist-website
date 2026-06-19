@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
+  Phone,
+  ArrowRight,
   Check,
   Shield,
   Clock,
@@ -11,427 +14,343 @@ import {
   AlertTriangle,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
+  PhoneCall,
+  Flag,
   Zap,
   CalendarCheck,
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  Lock,
-  Phone,
-  ArrowRight,
-  PhoneCall,
+  ArrowDown,
+  PhoneCallIcon,
   Brain,
-  Siren,
-  ClipboardCheck,
+  BookOpen
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-import { Link } from "wouter";
 import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
-// Custom Paw icon since lucide doesn't have one
-const PawPrint = (props: any) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <circle cx="11" cy="4" r="2" />
-    <circle cx="18" cy="8" r="2" />
-    <circle cx="4" cy="8" r="2" />
-    <circle cx="8.5" cy="15.5" r="2.5" />
-    <path d="M17 15.5c0-3-2-5.5-5-5.5s-5 2.5-5 5.5c0 1.5 1 3 2.5 3.5l2.5.5 2.5-.5c1.5-.5 2.5-2 2.5-3.5z" />
-  </svg>
-);
-
-export default function VeterinariansPage() {
+export default function AutomotiveIndustry() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "Virtual Receptionist for Vet Clinics in Australia | Callacy",
-    description:
-      "Every call answered, every appointment booked without interrupting care. Built for Australian vet clinics that are too busy to miss a single patient call.",
-    canonical: "https://callacy.com/industries/veterinarians",
+    title: "AI Receptionist for Mechanic Shops | 24/7 Call Answering & Booking",
+    description: "Callacy is the AI receptionist made for mechanic shops. It answers every call, books services and repairs, quotes jobs, and flags urgent ones, so the work in the bays never stops.",
+    canonical: "https://callacy.com/industries/mechanic-shop",
   });
 
-  const painPoints = [
+  const bottleneckCards = [
     {
       icon: Clock,
-      title: "Missed After-Hours Calls",
+      title: "The after-hours caller",
       description:
-        "Emergencies do not wait for business hours. A pet owner dealing with a sick animal at night needs to reach someone. Callacy answers every call around the clock so no client ever hits voicemail.",
+        "Most people only think about their car once they're home for the night. A call at 7 PM that goes to voicemail turns into a booking with whichever shop answers first thing tomorrow."
+    },
+    {
+      icon: Phone,
+      title: "The phone that pulls you off the job",
+      description:
+        "You're halfway through a brake job when the line rings. Stop, and you lose time on the car in front of you. Ignore it, and you lose the next one."
     },
     {
       icon: Calendar,
-      title: "Slow Appointment Booking",
+      title: "Hold music that loses customers",
       description:
-        "A worried pet owner does not want to be told someone will call them back. Callacy books the appointment on the spot during the very first call.",
-    },
-    {
-      icon: HeadphonesIcon,
-      title: "Long Hold Times",
-      description:
-        "Clients sitting on hold hang up and search for another clinic. Callacy picks up instantly every single time so no one has to wait.",
+        "Your one front-desk person is finishing an invoice while two lines ring at once. Callers give up within a minute, and a full-service quietly walks away."
     },
     {
       icon: FileText,
-      title: "Repetitive Questions Slowing Your Team Down",
+      title: "The same questions, all day long",
       description:
-        "Vaccination schedules, clinic hours, what to bring to a first visit, pricing for common procedures. Callacy handles all of it so your staff can focus on the animals in their care.",
-    },
-    {
-      icon: User,
-      title: "Front Desk Pressure During Peak Periods",
-      description:
-        "Monday mornings and post-weekend rushes flood your phones all at once. Callacy absorbs that volume before it overwhelms your reception team.",
+        "\"Do you do roadworthy inspections?\" \"How much for a service on a Hilux?\" \"Are you open Saturday?\" Your staff answers these on repeat instead of working on cars."
     },
     {
       icon: AlertTriangle,
-      title: "Urgent Calls Not Getting Through Fast Enough",
+      title: "Breakdowns that can't wait on hold",
       description:
-        "A pet owner describing a potential poisoning or a serious injury needs immediate action. Callacy identifies urgency the moment it hears it and routes the call to the right person right away.",
-    },
-  ];
-
-  const integrations = [
-    { name: "HubSpot", logo: "📊" },
-    { name: "Salesforce", logo: "☁️" },
-    { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "Cliniko", logo: "🏥" },
-    { name: "Zocdoc", logo: "🩺" },
-  ];
-
-  const features = [
-    {
-      icon: Clock,
-      title: "24/7 Answering",
-      description:
-        "No client ever reaches voicemail. Callacy is live around the clock, including weekends and holidays.",
-    },
-    {
-      icon: CalendarCheck,
-      title: "Appointment Scheduling",
-      description:
-        "Automated booking that syncs directly with your practice management software in real time.",
-    },
-    {
-      icon: MessageSquare,
-      title: "Intelligent Triage",
-      description:
-        "Callacy reads urgency in every call and gets it to the right person without delay.",
-    },
-    {
-      icon: Shield,
-      title: "HIPAA Compliant",
-      description:
-        "Enterprise-grade security built specifically for client data and practice records.",
-    },
-    {
-      icon: PhoneIncoming,
-      title: "Zero Wait Times",
-      description:
-        "Instant pickup on every single call, no exceptions.",
-    },
-    {
-      icon: Siren,
-      title: "Emergency Detection",
-      description:
-        "Critical situations are flagged and escalated the moment they come in.",
-    },
+        "A driver stuck on the side of the road needs a real answer right now, not a beep and a promise to call back. Miss that call, and you've missed the most urgent customer of the day."
+    }
   ];
 
   const howItWorks = [
-    {
+    {icon: <PhoneCallIcon className="w-6 h-6" />,
       id: 1,
-      icon: <PhoneCall className="w-7 h-7" />,
-      title: "Answers Every Incoming Call",
+      title: "It picks up every call",
       description:
-        "The moment a client calls, Callacy is there. No delays, no missed connections. Every caller gets a warm, professional greeting tailored to your veterinary practice.",
+        "Morning drop-off, lunch break, after close. Every caller hears a friendly greeting with your shop's name, not a hold tone or a voicemail beep."
     },
-    {
+    {icon: <Brain className="w-6 h-6" />,
       id: 2,
-      icon: <Brain className="w-7 h-7" />,
-      title: "Understands and Responds Intelligently",
+      title: "It works out what they need",
       description:
-        "Callacy listens to what the client needs and responds with accurate, helpful information. It can answer common questions, collect pet and owner details, confirm availability, and walk the caller through booking their visit.",
+        "A price for a service, a repair booking, a roadworthy question, directions, or a callback request. Callacy handles the conversation naturally and pulls out the right details without sounding like a phone menu."
     },
-    {
+    {icon: <BookOpen className="w-6 h-6" />,
       id: 3,
-      icon: <CalendarCheck className="w-7 h-7" />,
-      title: "Books, Routes, or Resolves Instantly",
+      title: "It gets it sorted",
       description:
-        "Based on the call, Callacy books the appointment, escalates an urgent situation, or resolves the query on the spot without any manual involvement from your team.",
-    },
+        "The booking goes into the diary, the quote request reaches your team with the car's details attached, or the breakdown gets sent to whoever you've designated. Nothing sits there waiting for someone to check the voicemail."
+    }
   ];
 
-  const vetWorkflows = [
-    "New client and pet registration",
-    "Routine vaccination and checkup bookings",
-    "Emergency and urgent call routing",
-    "Appointment rescheduling and confirmations",
-    "Medication and treatment inquiries",
-    "Post-procedure follow-up reminders",
-    "Pet insurance and billing questions",
-    "General FAQ handling",
+  const automotiveWorkflows = [
+    "Logbook and general service bookings",
+    "Repair and diagnostic appointments",
+    "Roadworthy and rego inspection inquiries",
+    "Brake, clutch, and suspension jobs",
+    "Quote and labor rate questions",
+    "Breakdown and urgent problem calls",
+    "Fleet and trade account handling",
+    "Hours, location, and availability questions"
+  ];
+
+  const integrations = [
+    { name: "Workshop Management Software", logo: "🔧" },
+    { name: "Google Calendar", logo: "📅" },
+    { name: "Zapier", logo: "⚡" },
+    { name: "Booking Tools", logo: "📊" }
   ];
 
   const faqs = [
     {
-      question: "Can Callacy handle emergency calls from pet owners?",
+      question: "Can Callacy quote service and repair prices over the phone?",
       answer:
-        "Yes. Callacy picks up on urgency from the way a client describes their pet's condition. Calls involving serious symptoms, potential poisoning, or sudden deterioration get flagged immediately and routed to the right staff member without any delay.",
+        "Yes. You load your prices by service type, such as logbook services, brake jobs, and labor rates, and Callacy quotes straight from that list. Anything outside it gets saved as a quote request for your team to price properly."
     },
     {
-      question: "How does Callacy manage appointment bookings for different types of pets?",
+      question: "How does it handle a breakdown or urgent call?",
       answer:
-        "Callacy collects all the relevant details during the call including the type of animal, the reason for the visit, and the preferred time slot. Everything goes straight into your scheduling system so your team knows exactly what to expect before the appointment.",
+        "Callacy recognizes the urgency in how a caller describes the problem, things like overheating, a dead battery on the roadside, or a car that won't start, and routes those calls straight to your team instead of slotting them into a standard booking."
     },
     {
-      question: "Can clients call to ask about vaccinations or medication refills?",
+      question: "Can it get the car details before the car even arrives?",
       answer:
-        "Yes. Callacy handles routine inquiries about vaccination schedules, medication, and treatment plans so your front desk team does not have to stop what they are doing to answer the same questions throughout the day.",
+        "Yes. Callacy collects the make, model, rego, and the reported problem during the call, so your team already has everything they need on file before the customer pulls into the bay."
     },
     {
-      question: "What happens when a client calls after the clinic has closed?",
+      question: "What if a caller doesn't know what's wrong with their car?",
       answer:
-        "Callacy operates around the clock so after-hours callers get a professional, caring response just like they would during opening hours. All client and pet details are captured and ready for your team first thing in the morning.",
+        "Callacy asks simple, natural follow-up questions, such as when the noise occurs or what the warning light looks like, to narrow things down without making the caller feel like they're being grilled."
     },
     {
-      question: "Does Callacy integrate with veterinary practice management software?",
+      question: "Can it handle a few calls at the same time?",
       answer:
-        "Yes. Callacy connects with most veterinary and practice management platforms through direct API integrations and Zapier so bookings, client notes, and call records flow into your system automatically with no manual entry needed.",
+        "Yes. Callacy can answer multiple calls simultaneously, so nobody hits a busy signal even when three people ring in during the same five minutes."
     },
+    {
+      question: "Will it work with my current booking calendar?",
+      answer:
+        "Most likely. Callacy connects to common workshop and calendar systems via native integrations or Zapier, so your existing booking setup keeps working as it always has."
+    }
+  ];
+
+  const businessNeeds = [
+    {
+      icon: Clock,
+      title: "24/7 Answering",
+      description:
+        "The after-hours call becomes tomorrow's first booking."
+    },
+    {
+      icon: CalendarCheck,
+      title: "Live Booking",
+      description:
+        "Services, repairs, roadworthy checks, and inspections go straight into your diary."
+    },
+    {
+      icon: MessageSquare,
+      title: "Smart Call Sorting",
+      description:
+        "A booking gets a slot, a price question gets a quote, a breakdown gets you."
+    },
+    {
+      icon: Shield,
+      title: "Secure Customer Data",
+      description:
+        "Regos, contact details, and job history kept safe with enterprise-grade protection."
+    },
+    {
+      icon: PhoneIncoming,
+      title: "Zero Hold Time",
+      description:
+        "Nobody waits behind the customer paying at the counter."
+    },
+    {
+      icon: AlertCircle,
+      title: "Emergency Routing",
+      description:
+        "Breakdowns and urgent issues are quickly spotted and routed to the right person."
+    }
   ];
 
   return (
     <>
+      
+
+      
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
+      <meta name="twitter:card" content="summary_large_image" />
+      
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
+
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+           <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
 
         {/* Breadcrumb */}
-        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
-            <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li><a href="/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
-            <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li className="text-black dark:text-white">Veterinarians</li>
+        <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-black/50 dark:text-white/50">
+            <li><Link href="/" className="hover:text-black dark:hover:text-white transition-colors">Home</Link></li>
+            <ChevronRight size={12} className="opacity-60" />
+            <li><Link href="/industries" className="hover:text-black dark:hover:text-white transition-colors">Industries</Link></li>
+            <ChevronRight size={12} className="opacity-60" />
+            <li className="text-black dark:text-white">Mechanic Shops</li>
           </ol>
         </nav>
 
-        {/* ── SECTION 1: HERO ── */}
-        <section className="py-16 bg-white dark:bg-transparent">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Top Hero Section */}
+        <section className="relative py-5">
+          <div className="pointer-events-none absolute inset-0"  />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-            >
-              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
-                <PawPrint className="w-3.5 h-3.5" />
-                Veterinarians
+              className="text-center mb-12"
+            >  <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
+                <Phone className="w-3.5 h-3.5" />
+                Mechanic Shop
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight">
-                AI Receptionist for Vets{" "}
-                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">That Never Misses a Call</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for
+                <span className="bg-gradient-to-r from-red-600 to-red-600 bg-clip-text text-transparent"> Mechanic Shops</span>
               </h1>
-              <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-                Pet owners do not panic on a schedule. When a dog swallows something it should not have
-                or a cat stops eating, the first thing that happens is a phone call to your clinic.
-                Callacy makes sure that call always gets answered, the appointment gets booked without
-                any friction, and the pet owner hangs up feeling like their animal is already in good
-                hands.
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                You can't have a spanner in one hand and a phone in the other. Callacy answers every call coming into your mechanic shop, books services and repairs straight into your diary, quotes the jobs you've priced ahead of time, and flags the urgent ones that need you right away, so the work in the bays never stops because the phone won't.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
-                  Start Free Trial
-                  <ArrowRight className="w-5 h-5" />
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="bg-red-600 hover:bg-gray-800 text-white px-8 py-4">
+                    Start Free Trial
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-6 h-6 text-blue-500" />
-                  <span className="font-medium">24/7 Availability</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="w-6 h-6 text-yellow-500" />
-                  <span className="font-medium">0.2s Response Time</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">98% Accuracy</span>
-                </div>
-              </div>
             </motion.div>
+
+            {/* Statistics */}
+          <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
+                           <div className="flex items-center gap-2">
+                             <Shield className="w-6 h-6 text-green-500" />
+                             <span className="font-medium">HIPAA Compliant</span>
+                           </div>
+                           <div className="flex items-center gap-2">
+                             <Clock className="w-6 h-6 text-blue-500" />
+                             <span className="font-medium">24/7 Available</span>
+                           </div>
+                           <div className="flex items-center gap-2">
+                             <Zap className="w-6 h-6 text-yellow-500" />
+                             <span className="font-medium">Set Up in Minutes</span>
+                           </div>
+                         </div>
           </div>
         </section>
 
-        {/* ── SECTION 2: PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+        {/* Problem Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                The Bottleneck
-              </p>
-              <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-6">
-                Veterinary Calls Shouldn't Cost You Clients
+              <p className="text-sm font-medium mb-4">THE PROBLEM</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-8">
+                Every Missed Call Is a Lost Job
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">
-                Your reception team is managing walk-ins, treatment updates, and a waiting room full
-                of anxious pet owners all at once. When the phones get busy on top of that, calls
-                start slipping through. Here is where most veterinary practices lose clients without
-                ever realizing it.
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                When a driver can't get through, they don't sit around waiting. They call the next workshop on the list, and you never even find out the job existed. Here's how that plays out in a normal week.
               </p>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {painPoints.map((card, index) => {
+              {bottleneckCards.map((card, index) => {
                 const gradients = [
-                  "from-rose-500 to-pink-600",
-                  "from-violet-500 to-purple-600",
-                  "from-orange-500 to-amber-600",
-                  "from-blue-500 to-indigo-600",
-                  "from-emerald-500 to-teal-600",
-                  "from-red-500 to-rose-600",
-                ];
-                const grad = gradients[index % gradients.length];
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <card.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
-                  </motion.div>
-                );
+                                 "from-rose-500 to-pink-600",
+                                 "from-violet-500 to-purple-600",
+                                 "from-orange-500 to-amber-600",
+                                 "from-blue-500 to-indigo-600",
+                                 "from-emerald-500 to-teal-600",
+                                 "from-red-500 to-rose-600",
+                               ];
+                               const grad = gradients[index % gradients.length];
+                               return (
+                                 <motion.div
+                                   key={index}
+                                   initial={{ opacity: 0, y: 20 }}
+                                   whileInView={{ opacity: 1, y: 0 }}
+                                   viewport={{ once: true }}
+                                   transition={{ delay: index * 0.1 }}
+                                   className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                                 >
+                                   <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                                     <card.icon className="w-6 h-6 text-white" />
+                                   </div>
+                                   <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                                   <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
+                                 </motion.div>
+                               );
               })}
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 3: FEATURE — ANSWER CALLS ANYTIME ── */}
-        <section className="bg-black dark:bg-transparent text-white py-20">
+        {/* Feature Showcase 1 */}
+        <section className="bg-black text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/answer-calls-anytime.webp"
-                  alt="Answer every client call at any time"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every customer call, any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Client
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      My dog has been vomiting all morning and I am really worried. Can I get him seen today?
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                    <p className="text-white text-sm font-medium">There's a grinding noise when I brake. Can you fit me in this week?</p>
                   </div>
-                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Of course. I have availability at 11 AM and 1 PM today. Which works better for you?
-                    </p>
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">That's worth a look soon. I've got a brake check free tomorrow at 9 or 1. Which works for you?</p>
                   </div>
                 </div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  24/7 Answering Service for Vets
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Answer Every Client Call at Any Time of Day
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Callacy works as a full-time answering service for your veterinary practice,
-                  available around the clock including nights, weekends, and public holidays. Unlike
-                  voicemail or a generic <Link href='/solutions/ai-call-center' className='underline text-primary'>call center</Link>, it knows how to handle pet owner calls with the
-                  right level of care, gathers the details that matter, and routes each call based on
-                  urgency so your team stays in control without being tied to the phone.
-                </p>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer Every Customer Call at Any Time of Day</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Callacy answers your line every hour of every day, including the Sunday afternoon someone decides the rattle in their car can't wait until Monday. It isn't a basic message-taking service. It knows your services, prices, open slots, and hours, so it can actually finish the conversation instead of promising a callback that might cost you the job.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 4: FEATURE — AUTOMATE ROUTINE CALLS ── */}
-        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+        {/* Feature Showcase 2 */}
+        <section className="bg-black text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Automated Appointment Scheduling for Vets
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Book More Appointments Without the Back and Forth
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Whether a client is bringing in a pet for routine vaccinations, a <Link href='/industries/dental' className='underline text-primary'>dental</Link> cleaning,
-                  or an urgent concern flagged by a <Link href='/industries/podiatrist' className='underline text-primary'>Podiatrist</Link> treating a patient with an assistance
-                  animal, Callacy books it on the spot. Client name, contact number, pet details,
-                  reason for visit, and preferred time all go directly into your system the moment the
-                  call ends with zero manual work on your end.
-                </p>
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate Routine Phone Bookings<br />and Capture the Details That Matter</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">When a driver wants a service, a repair, a roadworthy, or a quick check, Callacy checks your open slots, locks in the time, and <Link href='/solutions/jobs-manager' className='text-primary underline'>writes the job </Link>into your system with everything your team needs before the <Link className='text-primary underline' href='/industries/car-dealership'>car even arrives:</Link> make and model, rego, the problem or service required, and whether they're waiting or dropping off. No copying out notes, no <Link className='text-primary underline' href='/solutions/ai-appointment-booking'>double bookings</Link>, no surprises at the counter.</p>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/automate-routine-calls.webp"
-                  alt="Automate routine phone calls"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine phone bookings" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Client
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      Can I move my Thursday appointment to Friday afternoon?
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                    <p className="text-white text-sm font-medium">Something's come up, I need to move my Tuesday service.</p>
                   </div>
-                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Done. I have moved your appointment to Friday at 3 PM. You will receive a confirmation shortly.
-                    </p>
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">No problem. I've cancelled the Tuesday slot. I've got Thursday at 8 or Friday at 11 open, take your pick.</p>
                   </div>
                 </div>
               </motion.div>
@@ -439,66 +358,33 @@ export default function VeterinariansPage() {
           </div>
         </section>
 
-        {/* ── SECTION 5: FEATURE — TRANSCRIPTION ACCURACY ── */}
-        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+        {/* Feature Showcase 3 */}
+        <section className="bg-black text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/transcription-accuracy.webp"
-                  alt="99.8% transcription accuracy"
-                  className="w-full h-72 object-cover rounded-2xl opacity-60"
-                />
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Client
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      This is Tom Reeves. I need to know if my dog's medication needs to be adjusted after his last checkup.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                    <p className="text-white text-sm font-medium">It's Dave from the bakery. The work van's due for a service; it's the white Transit, rego CK29PT.</p>
                   </div>
-                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Got it, Tom. I have logged that and passed it to the team. Someone will call you back within 2 hours.
-                    </p>
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Got it, Dave. White Transit, rego CK29PT, due for a service. I've passed it to the team, and they'll call to confirm a time within the hour.</p>
                   </div>
                 </div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Message Accuracy
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Take Messages with 99.8% Transcription Accuracy
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  When a client calls to share details about their pet's condition or ask about ongoing
-                  treatment, every word matters. Callacy captures each call with 99.8% transcription
-                  accuracy and delivers a clean, complete record to your team right after, including
-                  client name, contact number, reason for calling, and any follow-up action required.
-                </p>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take Messages with 99.8%<br />Transcription Accuracy</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">One wrong digit on a rego or a phone number means a wasted callback and a customer who has to explain everything twice. Callacy records calls with 99.8% accuracy, so the rego, contact number, problem, and job notes that reach your team are exactly what the driver said. Every message comes through clean: who called, what they drive, what they need, and when.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 6: FEATURES GRID ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+        {/* Business Needs Grid */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -506,48 +392,44 @@ export default function VeterinariansPage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                Features
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                Everything Your Veterinary Practice Needs
-              </h2>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">BUILT FOR WORKSHOPS LIKE YOURS</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Workshop Needs</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature, index) => {
-                const gradients = [
-                  "from-rose-500 to-pink-600",
-                  "from-violet-500 to-purple-600",
-                  "from-blue-500 to-indigo-600",
-                  "from-emerald-500 to-teal-600",
-                  "from-orange-500 to-amber-600",
-                  "from-cyan-500 to-blue-600",
-                ];
-                const grad = gradients[index % gradients.length];
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <feature.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
-                  </motion.div>
-                );
-              })}
+              {businessNeeds.map((feature, index) => {
+                              const gradients = [
+                                "from-rose-500 to-pink-600",
+                                "from-violet-500 to-purple-600",
+                                "from-blue-500 to-indigo-600",
+                                "from-emerald-500 to-teal-600",
+                                "from-orange-500 to-amber-600",
+                                "from-cyan-500 to-blue-600",
+                              ];
+                              const grad = gradients[index % gradients.length];
+                              return (
+                                <motion.div
+                                  key={index}
+                                  initial={{ opacity: 0, y: 20 }}
+                                  whileInView={{ opacity: 1, y: 0 }}
+                                  viewport={{ once: true }}
+                                  transition={{ delay: index * 0.1 }}
+                                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                                >
+                                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                                    <feature.icon className="w-6 h-6 text-white" />
+                                  </div>
+                                  <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
+                                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
+                                </motion.div>
+                              );
+                            })}
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 7: COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+        {/* Comparison Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -555,8 +437,9 @@ export default function VeterinariansPage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                AI Receptionist vs Traditional Reception Team
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">SEE THE DIFFERENCE</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Mechanic Shop Receptionist vs Another Staff Member</span>
               </h2>
             </motion.div>
 
@@ -565,25 +448,27 @@ export default function VeterinariansPage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 dark:bg-emerald-950/20 border-2 border-green-500 dark:border-emerald-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-green-500 dark:hover:border-emerald-400/70"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30">
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-green-700 dark:text-emerald-400">Callacy AI</h3>
+                  <h3 className="text-2xl font-bold">
+                    <span className="text-white">Callacy AI</span>
+                  </h3>
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Handles unlimited calls simultaneously",
-                    "Available 24 hours a day, 7 days a week",
-                    "Scales instantly when call volume spikes",
-                    "No sick days, turnover, or retraining needed",
-                    "Up to 60 percent reduction in front desk costs",
+                    "Handles ten calls at once during the morning rush",
+                    "Works public holidays, weekends, and 2 AM call-outs",
+                    "Costs a fraction of a full-time wage",
+                    "Never calls in sick during your busiest week",
+                    "Quotes the same accurate price on call one and call one thousand"
                   ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
-                      <span className="text-green-800 dark:text-emerald-300 font-medium">{item}</span>
+                    <div key={i} className="flex items-center gap-3">
+                      <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                      <span className="text-green-600 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -593,25 +478,27 @@ export default function VeterinariansPage() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 dark:bg-red-950/20 border-2 border-red-300 dark:border-red-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-red-400 dark:hover:border-red-400/70"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
+                  <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Reception Team</h3>
+                  <h3 className="text-2xl font-bold">
+                    <span className="text-white">Another Staff Member</span>
+                  </h3>
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Limited to one call at a time per staff member",
-                    "Restricted to business hours and shift schedules",
-                    "Capacity is capped by available headcount",
-                    "High turnover means constant hiring and training costs",
-                    "High monthly salaries plus overhead expenses",
+                    "One call at a time; everyone else waits on hold",
+                    "Wages, super, leave, and overtime to budget for",
+                    "Weeks of training on services, pricing, and your systems",
+                    "Knowledge walks out the door the moment they quit",
+                    "Worn out by Friday, like everyone else"
                   ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-red-800 dark:text-red-300 font-medium">{item}</span>
+                    <div key={i} className="flex items-center gap-3">
+                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                      <span className="text-red-600 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -620,179 +507,173 @@ export default function VeterinariansPage() {
           </div>
         </section>
 
-        {/* ── SECTION 8: HOW IT HANDLES CALLS ── */}
+        {/* Use Cases + Flowchart */}
         <section className="py-20 bg-white dark:bg-[#050000]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          SEE IT IN ACTION
+        </p>
+
+        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+          Your AI Mechanic Shop Receptionist Sounds Like Someone Who Actually Works in the Workshop
+        </h2>
+
+        <div className="space-y-8">
+          {[
+            {
+              title: "Talks the Trade",
+              body: "Callers say \"it's making a weird noise\" or \"the engine light's on again,\" and Callacy works with it. It asks the same simple follow-up questions your best front-desk person would and gets to a real answer without making the driver feel silly for not knowing the technical term.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Knows Who Needs You Now",
+              body: "A driver checking prices for next month and a driver stuck with an overheating engine are not the same call. Callacy reads the situation and either books the job, takes down the quote, or sends the urgent one straight to your team.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Fits Your Setup",
+              body: "Whatever system you run the shop on, Callacy feeds bookings and call records straight into it. Your team sees the job details on the screen they already use, not on a torn-off notepad by the till.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                ${item.bg}
+                ${item.border}
+                dark:border
+                ${item.glow}`}
               >
-                <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Your AI Healthcare Agent
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
+
+              <div>
+                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                  {item.body}
                 </p>
-
-                <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-                  Your AI Receptionist Handles Client Calls Like Your Best Staff Member
-                </h2>
-
-                <div className="space-y-8">
-                  {[
-                    {
-                      title: "Natural Conversations",
-                      body: "Callacy does not sound scripted or robotic. It holds real conversations with pet owners, responds with genuine care, and keeps every caller comfortable whether they are booking a routine checkup or describing a worrying symptom.",
-                      color: "text-blue-600 dark:text-blue-300",
-                      bg: "bg-blue-600 dark:bg-blue-500/15",
-                      border: "dark:border-blue-500/30",
-                      icon: "text-white dark:text-blue-300",
-                      glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
-                    },
-                    {
-                      title: "Intelligent Routing",
-                      body: "A client asking about flea treatment pricing gets handled differently from someone calling about a pet that has stopped breathing. Callacy listens carefully and responds the right way every single time.",
-                      color: "text-purple-600 dark:text-purple-300",
-                      bg: "bg-purple-600 dark:bg-purple-500/15",
-                      border: "dark:border-purple-500/30",
-                      icon: "text-white dark:text-purple-300",
-                      glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
-                    },
-                    {
-                      title: "Seamless Integration",
-                      body: "Callacy connects with your existing practice management software so appointment data, client notes, and call records flow directly into the tools your team already uses every day.",
-                      color: "text-green-600 dark:text-green-300",
-                      bg: "bg-green-600 dark:bg-green-500/15",
-                      border: "dark:border-green-500/30",
-                      icon: "text-white dark:text-green-300",
-                      glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
-                    },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-4">
-                      <div
-                        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
-                          ${item.bg}
-                          ${item.border}
-                          dark:border
-                          ${item.glow}`}
-                      >
-                        <Check className={`w-4 h-4 ${item.icon}`} />
-                      </div>
-                      <div>
-                        <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
-                          {item.title}
-                        </h3>
-                        <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                          {item.body}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
-              >
-                <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
-
-                <div className="relative z-10">
-                  <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
-                    Automated Call Flow
-                  </h3>
-
-                  <div className="space-y-6">
-                    {[
-                      {
-                        icon: PhoneIncoming,
-                        iconBg: "bg-background text-blue-600",
-                        label: "Incoming Call",
-                        desc: "A client dials your clinic number. Callacy answers on the first ring.",
-                      },
-                      {
-                        icon: Zap,
-                        iconBg: "bg-background text-purple-600",
-                        label: "AI Logic",
-                        desc: "Callacy listens, understands what the client needs, and decides the right action in real time.",
-                      },
-                      {
-                        icon: CalendarCheck,
-                        iconBg: "bg-background text-green-600",
-                        label: "Outcome",
-                        desc: "An appointment gets booked, a message gets captured, or the call gets routed to your team.",
-                      },
-                    ].map((step, i) => (
-                      <div key={i}>
-                        <div className="text-center">
-                          <div
-                            className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
-                          >
-                            <step.icon className="w-7 h-7" strokeWidth={1.8} />
-                          </div>
-                          <h4 className="font-semibold text-black dark:text-white mb-1">
-                            {step.label}
-                          </h4>
-                          <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
-                            {step.desc}
-                          </p>
-                        </div>
-                        {i < 2 && (
-                          <div className="flex justify-center my-4">
-                            <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
+              </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </motion.div>
 
-        {/* ── SECTION 9: HOW CALLACY WORKS ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+      >
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+        <div className="relative z-10">
+          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
+            Automated Call Flow
+          </h3>
+
+          <div className="space-y-6">
+            {[
+              {
+                icon: PhoneIncoming,
+                iconBg: "bg-background text-blue-600",
+                label: "Incoming Call",
+                desc: "The phone rings once. Callacy has already answered.",
+              },
+              {
+                icon: Zap,
+                iconBg: "bg-background text-purple-600",
+                label: "AI Logic",
+                desc: "It works out whether this is a booking, a quote, a problem, or a breakdown.",
+              },
+              {
+                icon: CalendarCheck,
+                iconBg: "bg-background text-green-600",
+                label: "Outcome",
+                desc: "Slot booked, quote taken, call routed, or message passed on, all before you're back under the car.",
+              },
+            ].map((step, i) => (
+              <div key={i}>
+                <div className="text-center">
+                  <div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                  >
+                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h4 className="font-semibold text-black dark:text-white mb-1">
+                    {step.label}
+                  </h4>
+
+                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                    {step.desc}
+                  </p>
+                </div>
+
+                {i < 2 && (
+                  <div className="flex justify-center my-4">
+                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
+
+        {/* How Callacy Works */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                How Callacy Works
-              </h2>
-              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                From the first ring to the final outcome, Callacy handles every client call with
-                speed, accuracy, and care.
-              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works for Your Car Dealership</h2>
             </motion.div>
 
-           <HowItWorksCards items={howItWorks}/>
+            <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 
-        {/* ── SECTION 9.5: BUILT FOR REAL VET WORKFLOWS ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+        {/* Workflows Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-16"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                Coverage
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                Built for Real Veterinary Workflows
-              </h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Dealership Workflows</h2>
             </motion.div>
 
-            <div className="grid md:grid-cols-4 gap-4 mx-auto">
-              {vetWorkflows.map((workflow, index) => (
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {automotiveWorkflows.map((workflow, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
@@ -809,7 +690,7 @@ export default function VeterinariansPage() {
           </div>
         </section>
 
-        {/* ── SECTION 10: TRUST STRIP / INTEGRATIONS ── */}
+        {/* Integrations Section */}
         <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -819,10 +700,10 @@ export default function VeterinariansPage() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools You Already Use
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the software your veterinary practice already uses.
+                Callacy integrates with the CRM, dealer management system, and calendar software your dealership already uses, so nothing changes except how quickly you answer the phone.
               </p>
             </motion.div>
 
@@ -846,8 +727,8 @@ export default function VeterinariansPage() {
           </div>
         </section>
 
-        {/* ── SECTION 11: FAQ ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+        {/* FAQ Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -855,7 +736,7 @@ export default function VeterinariansPage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Frequently Asked Questions
               </h2>
             </motion.div>
@@ -867,25 +748,25 @@ export default function VeterinariansPage() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
+                  transition={{ delay: index * 0.1 }}
                   className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-transparent transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
                   >
-                    <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
+                    <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                        <ChevronUp className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                        <ChevronDown className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -894,46 +775,43 @@ export default function VeterinariansPage() {
           </div>
         </section>
 
-        {/* ── SECTION 12: FINAL CTA ── */}
-        <section className="py-24 bg-red-600 text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Final CTA Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center"
             >
-              <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-                Stop Losing Clients to an Unanswered Phone
+              <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-4">STOP LETTING BUYERS DRIVE TO THE NEXT DEALERSHIP</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
+                Stop Letting Buyers Drive to the Next Dealership
               </h2>
-              <p className="text-xl text-red-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Every missed call is a pet owner who found another clinic. With Callacy's AI
-                Receptionist, your veterinary practice stays reachable, responsive, and professional
-                at every hour of the day. Give your team the support they need and give every pet
-                owner the confidence that their animal is in the right hands from the very first call.
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                Every unanswered call is a buyer booking a test drive somewhere else. With Callacy picking up around the clock, your dealership stays reachable, quick to respond, and ready to capture the lead the moment it calls, whether that's on a Tuesday morning or in the middle of a Saturday rush. Let your team focus on what they do best: selling cars.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    className="bg-white text-red-600 hover:bg-gray-100 px-10 py-4 text-lg font-bold"
-                  >
+                  <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-red-100">
+
+              <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4" />
-                  <span>GDPR Compliant</span>
+                  <Shield className="w-4 h-4 text-green-500" />
+                  <span>Secure Data Handling</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Lock className="w-4 h-4" />
-                  <span>HIPAA Ready</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <HeadphonesIcon className="w-4 h-4" />
+                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
                   <span>24/7 Support</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-blue-500" />
+                  <span>No Setup Fees</span>
                 </div>
               </div>
             </motion.div>
