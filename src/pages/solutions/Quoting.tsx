@@ -458,7 +458,7 @@ export default function AutomatedQuotingPage() {
 
           {/* ─── FINAL CTA ─── */}
           <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-[40px] bg-gradient-to-br from-rose-600 via-primary to-orange-500 px-6 py-24 text-center sm:px-12 sm:py-32">
+            <div className="relative overflow-hidden rounded-[40px] bg-gradient-to-br from-zinc-950 via-black to-zinc-800 px-6 py-24 text-center sm:px-12 sm:py-32">
               <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "40px 40px" }} />
               <div className="relative z-10 mx-auto max-w-3xl">
                 <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl mb-6">

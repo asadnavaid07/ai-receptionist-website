@@ -590,7 +590,9 @@ const navLinks: NavLink[] = [
         <div
           ref={lyricScrollRef}
           className="
-            anthem-scroll relative mt-3 max-h-[310px] overflow-y-auto
+            anthem-scroll [scrollbar-width:none]
+    [-ms-overflow-style:none]
+    [&::-webkit-scrollbar]:hidden overflow-y-auto scrollbar-none relative mt-3 max-h-[310px] 
             rounded-3xl border border-black/5 dark:border-white/10
             bg-white/55 dark:bg-white/[0.03]
             px-2 py-2
@@ -1032,11 +1034,18 @@ const navLinks: NavLink[] = [
 
           {/* MOBILE HAMBURGER */}
           <div className="flex gap-2 md:hidden  justify-center items-center">
+             <button
+            onClick={toggleTheme}
+            className="w-8 h-8 flex items-center justify-center  text-sm border-primary/40 border font-medium text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+          >
+        
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
             <button
               onClick={toggleAnthemPanel}
               aria-label={anthemOpen ? "Close anthem" : "Play anthem"}
               aria-expanded={anthemOpen}
-              className={`flex h-8 w-8 md:hidden items-center justify-center rounded-full border transition-colors ${
+              className={`flex w-8 h-8 md:hidden items-center border-primary/40 justify-center rounded-full border transition-colors ${
                 anthemPlaying || anthemOpen
                   ? "border-primary/40 bg-primary/10 text-primary"
                   : "border-border/60 text-muted-foreground hover:text-primary hover:bg-accent"
@@ -1184,26 +1193,10 @@ const navLinks: NavLink[] = [
             </div>
           </div>
 
-          {/* Anthem row */}
-          <button
-            onClick={() => { setMobileMenuOpen(false); openAnthem(); }}
-            className="w-full flex items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-3 text-sm font-medium transition-colors hover:bg-primary/10"
-          >
-            <span className="flex items-center gap-2">
-              <EqualizerBars active={anthemPlaying} className="text-primary" />
-              <span className="font-semibold text-primary">Business Freedom</span>
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Anthem</span>
-          </button>
+          
 
           {/* Theme toggle row */}
-          <button
-            onClick={toggleTheme}
-            className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
-          >
-            <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
+         
           <a href={`${APP_BASE}/login`} className="w-full">
             <Button variant="outline" className="w-full">Sign In</Button>
           </a>
