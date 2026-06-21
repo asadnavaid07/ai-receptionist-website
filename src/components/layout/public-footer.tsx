@@ -11,8 +11,12 @@ const IconGithub = () => <svg viewBox="0 0 24 24" fill="currentColor" className=
 
 export default function PublicFooter() {
   const [location] = useLocation();
-  const isUS = location === "/au" || location.startsWith("/au");
-  const p = (path: string) => isUS ? `/au${path}` : path;
+  const isAU = location === "/au" || location.startsWith("/au/");
+  const isUK = location === "/uk" || location.startsWith("/uk/");
+  // Region-aware path prefix: "" for US (root), "/au" or "/uk" otherwise.
+  const regionPrefix = isUK ? "/uk" : isAU ? "/au" : "";
+  const p = (path: string) => `${regionPrefix}${path}`;
+  const contactHref = isAU ? "/au/contact" : isUK ? "/uk/contact" : "/contact-us";
 
     return (
      <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 bg-background border-t border-border/50">
@@ -107,7 +111,7 @@ export default function PublicFooter() {
               <ul className="space-y-2" role="list">
                 <li><Link href={p("/about")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-about">About</Link></li>
                 <li><Link href={p("/blog")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-blog">Blog</Link></li>
-                <li><Link href={!isUS ? "/contact-us" : "/au/contact"} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
+                <li><Link href={contactHref} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
                 <li><Link href={p("/careers")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-careers">Careers</Link></li>
                  <li><Link href={p("/testimonials")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-testimonials">Testimonials</Link></li>
               </ul>
@@ -122,7 +126,7 @@ export default function PublicFooter() {
                 <li><Link href={p("/gdpr")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">GDPR</Link></li>
               </ul>
             </nav>
-            {isUS && (
+            {isAU && (
 
               <nav aria-label="Industries">
               <h4 className="font-semibold mb-4">Industries</h4>
@@ -138,7 +142,7 @@ export default function PublicFooter() {
               </nav>
     )
             }
-            {isUS && (
+            {isAU && (
 
               <nav aria-label="Industries">
               <h4 className="font-semibold mb-4"> Solutions</h4>
@@ -154,7 +158,83 @@ export default function PublicFooter() {
               </nav>
     )
             }
-            {!isUS && (
+            {isUK && (
+  <nav aria-label="Industries">
+    <h4 className="font-semibold mb-4">Industries</h4>
+    <ul className="space-y-2" role="list">
+      <li>
+        <Link href="/uk/industries/healthcare" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Healthcare
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/industries/dental" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Dental
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/industries/legal" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Legal
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/industries/real-estate" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Real Estate
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/industries/hvac" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          HVAC
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/industries/plumbing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          Plumbing
+        </Link>
+      </li>
+    </ul>
+  </nav>
+)}
+
+{isUK && (
+  <nav aria-label="Solutions">
+    <h4 className="font-semibold mb-4">Solutions</h4>
+    <ul className="space-y-2" role="list">
+      <li>
+        <Link href="/uk/solutions/ai-phone-answering" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Phone Answering
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/solutions/ai-appointment-booking" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Appointment Booking
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/solutions/ai-lead-qualification" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Lead Qualification
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/solutions/ai-outbound-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Outbound Calling
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/solutions/ai-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Workflow Automation
+        </Link>
+      </li>
+      <li>
+        <Link href="/uk/solutions/ai-call-center" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          AI Call Center
+        </Link>
+      </li>
+    </ul>
+  </nav>
+)}
+
+{!isAU && !isUK && (
   <nav aria-label="Industries">
     <h4 className="font-semibold mb-4">Industries</h4>
     <ul className="space-y-2" role="list">
@@ -192,7 +272,7 @@ export default function PublicFooter() {
   </nav>
 )}
 
-{!isUS && (
+{!isAU && !isUK && (
   <nav aria-label="Solutions">
     <h4 className="font-semibold mb-4">Solutions</h4>
     <ul className="space-y-2" role="list">

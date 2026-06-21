@@ -368,7 +368,67 @@ const usSolutions: NavItem[] = [
   { name: "Multilingual Support", href: "/solutions/multilingual-support", icon: Languages },
   { name: "Call Transcripts", href: "/solutions/call-transcripts", icon: ScrollText },
 ];
-
+const ukIndustries: NavItem[] = [
+  // Healthcare
+  { name: "Healthcare", href: "/uk/industries/healthcare", icon: Stethoscope },
+  { name: "Medical Clinic", href: "/uk/industries/medical-clinic", icon: Hospital },
+  { name: "Dental", href: "/uk/industries/dental", icon: SmilePlus },
+  { name: "Chiropractor", href: "/uk/industries/chiropractor", icon: Bone },
+  { name: "Podiatrist", href: "/uk/industries/podiatrist", icon: Footprints },
+  { name: "Physiotherapist", href: "/uk/industries/physiotherapist", icon: Activity },
+  { name: "Vet", href: "/uk/industries/vet", icon: PawPrint },
+  { name: "Tradies", href: "/uk/industries/tradies", icon: Wrench },
+  // Professional Services
+  { name: "Legal", href: "/uk/industries/legal", icon: Scale },
+  { name: "Real Estate", href: "/uk/industries/real-estate", icon: Building2 },
+  { name: "Education", href: "/uk/industries/education", icon: GraduationCap },
+  { name: "Financial Services", href: "/uk/industries/financial-services", icon: Landmark },
+  // Retail & Hospitality
+  { name: "E-commerce & Retail", href: "/uk/industries/e-commerce", icon: ShoppingCart },
+  { name: "Hospitality & Travel", href: "/uk/industries/hospital-travel", icon: Plane },
+  { name: "Automotive", href: "/uk/industries/automotive", icon: Car },
+  { name: "Recruitment & HR", href: "/uk/industries/recruitment-hr", icon: Users },
+  { name: "Government", href: "/uk/industries/government", icon: Globe },
+  { name: "Security", href: "/uk/industries/security", icon: Shield },
+  { name: "Tire Shop", href: "/uk/industries/tire-shop-owner", icon: CircleDot },
+  { name: "Car Wash", href: "/uk/industries/car-wash", icon: Droplets },
+  { name: "Mechanic shop", href: "/uk/industries/mechanic-shop", icon: Wrench },
+  { name: "Car Dealership", href: "/uk/industries/car-dealership", icon: CarFront },
+  // Home Services
+  { name: "Plumbing", href: "/uk/industries/plumbing", icon: Droplets },
+  { name: "HVAC", href: "/uk/industries/hvac", icon: Wind },
+  { name: "Electricians", href: "/uk/industries/electrician", icon: Zap },
+  { name: "Roofing", href: "/uk/industries/roofing", icon: Home },
+  { name: "Locksmith", href: "/uk/industries/locksmith", icon: Lock },
+  { name: "AC Technician", href: "/uk/industries/ac-technician", icon: Fan },
+  { name: "Gas Fliter", href: "/uk/industries/gas-fitter", icon: Flame },
+];
+const ukSolutions: NavItem[] = [
+  { name: "AI Receptionist", href: "/uk/solutions/ai-receptionist", icon: Workflow },
+  { name: "AI Phone Answering", href: "/uk/solutions/ai-phone-answering", icon: Phone },
+  { name: "AI Outbound Calling", href: "/uk/solutions/ai-outbound-calling", icon: PhoneCall },
+  { name: "AI Appointment Booking", href: "/uk/solutions/ai-appointment-booking", icon: Calendar },
+  { name: "AI Lead Qualification", href: "/uk/solutions/ai-lead-qualification", icon: UserCheck },
+  { name: "AI Customer Support", href: "/uk/solutions/ai-customer-support", icon: Headphones },
+  { name: "AI Workflow Automation", href: "/uk/solutions/ai-workflow-automation", icon: Workflow },
+  { name: "AI CRM Platform", href: "/uk/solutions/ai-crm-platform", icon: Database },
+  { name: "AI Call Center", href: "/uk/solutions/ai-call-center", icon: Building2 },
+  { name: "AI Custom Agents", href: "/uk/solutions/ai-custom-agents", icon: Bot },
+  { name: "AI Communication Platform", href: "/uk/solutions/ai-communication-platform", icon: MessageSquare },
+  { name: "AI Text Messaging", href: "/uk/solutions/ai-text-messaging", icon: MessageSquare },
+  { name: "Automated Email", href: "/uk/solutions/automated-email", icon: Mail },
+  { name: "Smart Scheduling", href: "/uk/solutions/smart-scheduling", icon: Clock },
+  { name: "Customer CRM", href: "/uk/solutions/customer-crm", icon: Users },
+  { name: "Train Your Agent", href: "/uk/solutions/train-your-agent", icon: GraduationCap },
+  { name: "Live Call Transfers", href: "/uk/solutions/live-call-transfers", icon: ArrowRightLeft },
+  { name: "Jobs Manager", href: "/uk/solutions/jobs-manager", icon: Briefcase },
+  { name: "Automated Invoicing", href: "/uk/solutions/automated-invoicing", icon: Receipt },
+  { name: "Automated Quoting", href: "/uk/solutions/automated-quoting", icon: FileText },
+  { name: "Analytics Dashboard", href: "/uk/solutions/analytics-dashboard", icon: BarChart3 },
+  { name: "API Integrations", href: "/uk/solutions/api-integrations", icon: Plug },
+  { name: "Multilingual Support", href: "/uk/solutions/multilingual-support", icon: Languages },
+  { name: "Call Transcripts", href: "/uk/solutions/call-transcripts", icon: ScrollText },
+];
 // Category groupings used by the desktop mega-menu and the mobile drawer.
 const SOLUTION_GROUPS: { title: string; names: string[] }[] = [
   { title: "Never Miss a Call", names: ["AI Receptionist", "AI Phone Answering", "AI Customer Support", "Live Call Transfers", "Call Transcripts"] },
@@ -566,8 +626,17 @@ export default function PublicHeader({
   location.startsWith("/au/") ||
   location.startsWith("/AU/");
 
-const industries = isAU ? globalIndustries : usIndustries;
-const solutionsList = isAU ? solutions : usSolutions;
+const isUK =
+  location === "/uk" ||
+  location === "/UK" ||
+  location.startsWith("/uk/") ||
+  location.startsWith("/UK/");
+
+// Region-aware path prefix: "" for US (root), "/au" or "/uk" otherwise.
+const regionPrefix = isUK ? "/uk" : isAU ? "/au" : "";
+
+const industries = isUK ? ukIndustries : isAU ? globalIndustries : usIndustries;
+const solutionsList = isUK ? ukSolutions : isAU ? solutions : usSolutions;
 
 const navLinks: NavLink[] = [
   {
@@ -580,11 +649,11 @@ const navLinks: NavLink[] = [
     isDropdown: true,
     items: industries,
   },
-  { name: "About Us", href: isAU ? "/au/about" : "/about" },
-  { name: "Pricing", href: isAU ? "/au/pricing" : "/pricing" },
-  { name: "Docs", href: isAU ? "/au/docs" : "/docs" },
-  { name: "Blog", href: isAU ? "/au/blog" : "/blog" },
- 
+  { name: "About Us", href: `${regionPrefix}/about` },
+  { name: "Pricing", href: `${regionPrefix}/pricing` },
+  { name: "Docs", href: `${regionPrefix}/docs` },
+  { name: "Blog", href: `${regionPrefix}/blog` },
+
 ];
   const handleAnchorClick = (href: string) => {
     if (!href) return;
@@ -773,7 +842,7 @@ const navLinks: NavLink[] = [
 
           {/* LOGO */}
           <div className="flex items-center gap-2">
-            <Link href={!isAU ? "/" : "/au"}>
+            <Link href={regionPrefix || "/"}>
               <div className="flex items-center gap-2 cursor-pointer">
                 <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
                 <span className="text-xl font-semibold">
@@ -923,7 +992,7 @@ const navLinks: NavLink[] = [
         })}
       </div>
 
-      <Link href={isAU ? "/au/solutions" : "/solutions"}>
+      <Link href={`${regionPrefix}/solutions`}>
         <span className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/10 cursor-pointer">
           <Globe className="w-4 h-4 shrink-0" />
           View All Solutions →
@@ -1014,7 +1083,7 @@ const navLinks: NavLink[] = [
                 <GroupIcon className="h-5 w-5" />
               </div>
               {group.title === 'Healthcare' ? (
-                <Link href={isAU ? "/au/industries/healthcare" : "/industries/healthcare"}>
+                <Link href={`${regionPrefix}/industries/healthcare`}>
                   <div className="cursor-pointer">
                     <h4 className="text-[15px] font-semibold text-foreground">
                       {group.title}
@@ -1055,7 +1124,7 @@ const navLinks: NavLink[] = [
       })}
     </div>
 
-    <Link href={isAU ? "/au/industries" : "/industries"}>
+    <Link href={`${regionPrefix}/industries`}>
       <span className=" flex items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/10 cursor-pointer">
         <Globe className="w-4 h-4 shrink-0" />
         View All Industries →
@@ -1219,7 +1288,7 @@ const navLinks: NavLink[] = [
       >
         {/* Drawer header */}
         <div className="flex items-center justify-between px-5 py-5 border-b border-gray-100">
-          <Link href={!isAU ? "/" : "/au"} onClick={() => setMobileMenuOpen(false)}>
+          <Link href={regionPrefix || "/"} onClick={() => setMobileMenuOpen(false)}>
             <div className="flex items-center gap-2">
               <img src="/logo.webp" className="w-7 h-7" width="28" height="28" />
               <span className="text-lg font-semibold">Callacy AI</span>
@@ -1278,7 +1347,7 @@ const navLinks: NavLink[] = [
                           </div>
                         );
                       })}
-                      <Link href={link.name === "Solutions" ? (isAU ? "/au/solutions" : "/solutions") : (isAU ? "/au/industries" : "/industries")}>
+                      <Link href={link.name === "Solutions" ? `${regionPrefix}/solutions` : `${regionPrefix}/industries`}>
                         <span
                           className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-primary font-medium hover:bg-primary/5 rounded-md cursor-pointer transition-colors border-t border-gray-100 dark:border-gray-800 mt-1 pt-3"
                           onClick={() => setMobileMenuOpen(false)}

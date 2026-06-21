@@ -296,7 +296,172 @@ const howItWorks = [
             </div>
           </div>
         </section>
-              
+              <section className="bg-black dark:bg-transparent text-white py-20">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-2xl overflow-hidden"
+      >
+        <img
+          src="/USIndustriesFeatures/answer-calls-anytime.webp"
+          alt="Answer every customer call at any time"
+          className="w-full h-72 object-cover rounded-2xl opacity-70"
+        />
+        <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+          <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
+              Customer
+            </p>
+            <p className="text-white text-sm font-medium">
+              There's water pouring from under my kitchen sink right now. Can someone come out today?
+            </p>
+          </div>
+          <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
+              Callacy AI
+            </p>
+            <p className="text-gray-900 dark:text-white text-sm">
+              Sorry to hear that. Let's get it sorted. I've got a slot available at 2 PM or 4:30 PM today. Which works better for you?
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          24/7 Answering Service for Tradies
+        </p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+          Answer Every Customer Call at Any Time of Day
+        </h2>
+        <p className="text-gray-400 text-lg leading-relaxed">
+          Callacy works as a full-time answering service for your trade business, around the clock, including nights, weekends, and public holidays. Unlike voicemail or a generic call center, it understands the trade. It greets customers properly, asks the right questions about the job and the issue, and routes calls by urgency so you can stay focused on the tools instead of the phone.
+        </p>
+      </motion.div>
+    </div>
+  </div>
+</section>
+
+{/* ── SECTION 4: FEATURE — AUTOMATED JOB BOOKING ── */}
+<section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Automated Job Booking for Trade Businesses
+        </p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+          Automate Routine Phone Calls and Capture Job Details
+        </h2>
+        <p className="text-gray-400 text-lg leading-relaxed">
+          Booking a job shouldn't take a ten-minute conversation. Callacy's automated scheduling can book, reschedule, or confirm jobs directly over the phone. The customer's name, address, job type, issue description, and preferred time all flow straight into your calendar or job management software without any manual data entry. And it works across every trade, so whether your team includes a <Link href="/au/industries/gas-fitter" className='text-primary underline'>gas fitter</Link> on call or you run a side <Link href='/au/industries/locksmith' className='text-primary underline'>locksmith service</Link>, the same receptionist covers every line.
+        </p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-2xl overflow-hidden"
+      >
+        <img
+          src="/USIndustriesFeatures/automate-routine-calls.webp"
+          alt="Automate routine phone calls"
+          className="w-full h-72 object-cover rounded-2xl opacity-70"
+        />
+        <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
+          <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
+              Customer
+            </p>
+            <p className="text-white text-sm font-medium">
+              Can I move my Tuesday job to Thursday instead?
+            </p>
+          </div>
+          <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
+              Callacy AI
+            </p>
+            <p className="text-gray-900 dark:text-white text-sm">
+              Done. I've moved your appointment to Thursday at 10 AM. You'll get a confirmation text shortly.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
+
+{/* ── SECTION 5: FEATURE — MESSAGE ACCURACY ── */}
+<section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="relative rounded-2xl overflow-hidden"
+      >
+        <img
+          src="/USIndustriesFeatures/transcription-accuracy.webp"
+          alt="99.8% transcription accuracy"
+          className="w-full h-72 object-cover rounded-2xl opacity-60"
+        />
+        <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+          <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
+              Customer
+            </p>
+            <p className="text-white text-sm font-medium">
+              This is Mark Davies. The hot water system at our Brunswick office is playing up again. Need someone this week.
+            </p>
+          </div>
+          <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+            <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
+              Callacy AI
+            </p>
+            <p className="text-gray-900 dark:text-white text-sm">
+              Got it, Mark. I've logged your request and flagged it as a repeat issue. A tradie will give you a call back within 2 hours.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+      >
+        <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+          Message Accuracy
+        </p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+          Take Messages with 99.8% Transcription Accuracy
+        </h2>
+        <p className="text-gray-400 text-lg leading-relaxed">
+          When a customer leaves a message, every detail matters: the address, the job details, the issue, the phone number. Callacy captures call details with 99.8% transcription accuracy and delivers clean, complete records to your team after every call, so nothing gets lost between the job site and the office.
+        </p>
+      </motion.div>
+    </div>
+  </div>
+</section>
         {/* Why Tradies Choose Callacy */}
 
           <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">

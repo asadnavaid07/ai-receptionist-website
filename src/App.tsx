@@ -87,7 +87,9 @@ const UsBlog = lazy(() => import("@/pages/usblog"));
 const Resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
 const Locksmith = lazy(() => import("@/pages/usindustries/Locksmith"));
 const UsContactus = lazy(() => import("@/pages/uscontact"));
+const UkContactus = lazy(() => import("@/pages/ukcontact"));
 const UsAboutus = lazy(() => import("@/pages/usabout"));
+const UkAboutus = lazy(() => import("@/pages/ukabout"));
 const UsGdpr = lazy(() => import("@/pages/usgdpr"));
 const UsSecurity = lazy(() => import("@/pages/ussecurity"));
 const UsCookies = lazy(() => import("@/pages/uscookies"));
@@ -164,6 +166,7 @@ const CostlyMistakesAICallHandlingAU=lazy(()=>import("@/pages/blog/costly-mistak
 const BestAIVirtualReceptionistHvacAU=lazy(()=>import("@/pages/blog/best-ai-virtual-receptionist-hvac-australia"));
 const CallacyVsNexwin=lazy(()=>import("@/pages/blog/callacy-vs-nexwin-ai-receptionist-australia"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
+const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const HowCallacyAutomatesFrontDeskTradiesAU=lazy(()=>import("@/pages/blog/how-callacy-automates-front-desk-tradies-australia"));
 const BestAIAirConditioningAU=lazy(()=>import("@/pages/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia"));
 const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
@@ -225,6 +228,58 @@ const USCar=lazy(()=>import("@/pages/usindustries/car-dealership.tsx"));
 const Ustireshop=lazy(()=>import("@/pages/usindustries/Tireshop.tsx"));
 const UsCarshop=lazy(()=>import("@/pages/usindustries/CarWash.tsx"));
 const UsMechanic=lazy(()=>import("@/pages/usindustries/MechanicShop.tsx"));
+
+const UkHvac=lazy(()=>import("@/pages/ukindustries/Hvac.tsx"));
+const UkPlumbing=lazy(()=>import("@/pages/ukindustries/plumbing.tsx"));
+const UkElectrician=lazy(()=>import("@/pages/ukindustries/electrician.tsx"));
+const Ukroofing=lazy(()=>import("@/pages/ukindustries/roofing.tsx"));
+const Uktyre =lazy(()=>import("@/pages/ukindustries/Tireshop.tsx"));
+const Ukdental =lazy(()=>import("@/pages/ukindustries/dental.tsx"));
+const Ukcarwash=lazy(()=>import("@/pages/ukindustries/CarWash.tsx"));
+const UkPodiatrist=lazy(()=>import("@/pages/ukindustries/Podiatrist.tsx"));
+const Ukchiropactor=lazy(()=>import("@/pages/ukindustries/Chiropractor.tsx"));
+const UkPhysiotherapist=lazy(()=>import("@/pages/ukindustries/Physiotherapist.tsx"));
+const UkVet=lazy(()=>import("@/pages/ukindustries/Vet.tsx"));
+const UkMedical=lazy(()=>import("@/pages/ukindustries/Medical.tsx"));
+// unchanged
+const UkHealthcare=lazy(()=>import("@/pages/ukindustries/healthcare.tsx"));
+const UkLaw=lazy(()=>import("@/pages/ukindustries/LawFirms.tsx"));
+const UkRealEstate=lazy(()=>import("@/pages/ukindustries/realestate.tsx"));
+const UkEducation=lazy(()=>import("@/pages/ukindustries/education.tsx"));
+const UkAutomotive=lazy(()=>import("@/pages/ukindustries/Automotive.tsx"));
+const UkTradies=lazy(()=>import("@/pages/ukindustries/Tradies.tsx"));
+const UkMechanic=lazy(()=>import("@/pages/ukindustries/MechanicShop.tsx"));
+const UkCarDealership=lazy(()=>import("@/pages/ukindustries/car-dealership.tsx"));
+const UkLocksmith=lazy(()=>import("@/pages/ukindustries/Locksmith.tsx"));
+const UkInsurance=lazy(()=>import("@/pages/ukindustries/Insurance.tsx"));
+const UkRestaurants=lazy(()=>import("@/pages/ukindustries/Restaurants.tsx"));
+const UkSalon=lazy(()=>import("@/pages/ukindustries/salon.tsx"));
+// UK Solutions
+const UkSolReceptionist=lazy(()=>import("@/pages/uksolutions/ai-receptionist.tsx"));
+const UkSolPhoneAnswering=lazy(()=>import("@/pages/uksolutions/ai-phone-answering.tsx"));
+const UkSolOutbound=lazy(()=>import("@/pages/uksolutions/ai-outbound-calling.tsx"));
+const UkSolAppointment=lazy(()=>import("@/pages/uksolutions/ai-appointment-booking.tsx"));
+const UkSolLead=lazy(()=>import("@/pages/uksolutions/ai-lead-qualification.tsx"));
+const UkSolCustomerSupport=lazy(()=>import("@/pages/uksolutions/ai-customer-support.tsx"));
+const UkSolWorkflow=lazy(()=>import("@/pages/uksolutions/ai-workflow-automation.tsx"));
+const UkSolCrmPlatform=lazy(()=>import("@/pages/uksolutions/ai-crm-platform.tsx"));
+const UkSolCallCenter=lazy(()=>import("@/pages/uksolutions/ai-call-center.tsx"));
+const UkSolCustomAgents=lazy(()=>import("@/pages/uksolutions/ai-custom-agents.tsx"));
+const UkSolCommunication=lazy(()=>import("@/pages/uksolutions/ai-communication-platform.tsx"));
+const UkSolTextMessaging=lazy(()=>import("@/pages/uksolutions/ai-text-messaging.tsx"));
+const UkSolEmail=lazy(()=>import("@/pages/uksolutions/Email.tsx"));
+const UkSolSmartScheduling=lazy(()=>import("@/pages/uksolutions/smart-sheduling.tsx"));
+const UkSolCustomerCrm=lazy(()=>import("@/pages/uksolutions/crm.tsx"));
+const UkSolTrainAgent=lazy(()=>import("@/pages/uksolutions/TrainAgent.tsx"));
+const UkSolLiveTransfer=lazy(()=>import("@/pages/uksolutions/live-transfer.tsx"));
+const UkSolJobsManager=lazy(()=>import("@/pages/uksolutions/jobs-manager.tsx"));
+const UkSolInvoicing=lazy(()=>import("@/pages/uksolutions/invoicing.tsx"));
+const UkSolQuoting=lazy(()=>import("@/pages/uksolutions/quoting.tsx"));
+const UkSolAnalytics=lazy(()=>import("@/pages/uksolutions/Analytics.tsx"));
+const UkSolIntegrations=lazy(()=>import("@/pages/uksolutions/Integrations.tsx"));
+const UkSolMultilingual=lazy(()=>import("@/pages/uksolutions/Multilingual.tsx"));
+const UkSolCallTranscript=lazy(()=>import("@/pages/uksolutions/call-transcript.tsx"));
+
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -484,6 +539,8 @@ export default function App() {
           {/* Core Static Sub-Pages */}
           <Route path="/au/about">{() => <AboutPage />}</Route>
           <Route path="/about">{() => <UsAboutus />}</Route>
+          <Route path="/uk/about">{() => <UkAboutus />}</Route>
+          <Route path="/uk/contact">{() => <UkContactus />}</Route>
           <Route path="/contact-us">{() => <UsContactus />}</Route>
           <Route path="/careers">{() => <CareersPage />}</Route>
           <Route path="/au/careers">{() => <CareersPage />}</Route>
@@ -504,7 +561,7 @@ export default function App() {
           {/* Docs Viewports */}
           <Route path="/docs">{() => <USDocsPage     />}</Route>
           <Route path="/au/docs">{() => <DocsPage />}</Route>
-
+          <Route path="/uk/docs">{() => <DocsPage />}</Route>
 {/*  */}
           <Route path="/missed-call-automation">{() => <USmissedCall />}</Route>
           <Route path="/voice-workflow-automation">{() => <USworkflow />}</Route>
@@ -598,8 +655,59 @@ export default function App() {
           <Route path="/au/industries/automotive">{() => <Automotive />}</Route>
            <Route path="/au/industries/security">{() => <Ausecurity />}</Route>
           <Route path="/au/industries/locksmith">{() => <AUlocksmith />}</Route>
+{/* uk  industries */}
+      <Route path="/uk/industries/hvac">{() => <UkHvac/>}</Route>
+      <Route path="/uk/industries/plumbing">{() => <UkPlumbing/>}</Route>
+      <Route path="/uk/industries/electrician">{() => <UkElectrician/>}</Route>
+     <Route path="/uk/industries/roofing">{() => <Ukroofing />}</Route>
+     <Route path="/uk/industries/tire-shop-owner">{() => <Uktyre />}</Route>
+     <Route path="/uk/industries/car-wash">{() => <Ukcarwash/>}</Route>
+     <Route path="/uk/industries/dental">{() => <Ukdental />}</Route>
+    <Route path="/uk/industries/podiatrist">{() => <UkPodiatrist />}</Route>
+       <Route path="/uk/industries/chiropractor">{() => <Ukchiropactor />}</Route>
+         <Route path="/uk/industries/physiotherapist">{() => <UkPhysiotherapist/>}</Route>
+<Route path="/uk/industries/vet">{() => <UkVet/>}</Route>
+      <Route path="/uk/industries/medical-clinic">{() => <UkMedical/>}</Route>
+      <Route path="/uk/industries/healthcare">{() => <UkHealthcare/>}</Route>
+      <Route path="/uk/industries/legal">{() => <UkLaw/>}</Route>
+      <Route path="/uk/industries/real-estate">{() => <UkRealEstate/>}</Route>
+      <Route path="/uk/industries/education">{() => <UkEducation/>}</Route>
+      <Route path="/uk/industries/automotive">{() => <UkAutomotive/>}</Route>
+      <Route path="/uk/industries/tradies">{() => <UkTradies/>}</Route>
+      <Route path="/uk/industries/mechanic-shop">{() => <UkMechanic/>}</Route>
+      <Route path="/uk/industries/car-dealership">{() => <UkCarDealership/>}</Route>
+      <Route path="/uk/industries/locksmith">{() => <UkLocksmith/>}</Route>
+      <Route path="/uk/industries/insurance">{() => <UkInsurance/>}</Route>
+      <Route path="/uk/industries/restaurants">{() => <UkRestaurants/>}</Route>
+      <Route path="/uk/industries/salon-and-spa">{() => <UkSalon/>}</Route>
+      {/* UK Solutions */}
+      <Route path="/uk/solutions">{() => <SolutionPage />}</Route>
+      <Route path="/uk/solutions/ai-receptionist">{() => <UkSolReceptionist/>}</Route>
+      <Route path="/uk/solutions/ai-phone-answering">{() => <UkSolPhoneAnswering/>}</Route>
+      <Route path="/uk/solutions/ai-outbound-calling">{() => <UkSolOutbound/>}</Route>
+      <Route path="/uk/solutions/ai-appointment-booking">{() => <UkSolAppointment/>}</Route>
+      <Route path="/uk/solutions/ai-lead-qualification">{() => <UkSolLead/>}</Route>
+      <Route path="/uk/solutions/ai-customer-support">{() => <UkSolCustomerSupport/>}</Route>
+      <Route path="/uk/solutions/ai-workflow-automation">{() => <UkSolWorkflow/>}</Route>
+      <Route path="/uk/solutions/ai-crm-platform">{() => <UkSolCrmPlatform/>}</Route>
+      <Route path="/uk/solutions/ai-call-center">{() => <UkSolCallCenter/>}</Route>
+      <Route path="/uk/solutions/ai-custom-agents">{() => <UkSolCustomAgents/>}</Route>
+      <Route path="/uk/solutions/ai-communication-platform">{() => <UkSolCommunication/>}</Route>
+      <Route path="/uk/solutions/ai-text-messaging">{() => <UkSolTextMessaging/>}</Route>
+      <Route path="/uk/solutions/automated-email">{() => <UkSolEmail/>}</Route>
+      <Route path="/uk/solutions/smart-scheduling">{() => <UkSolSmartScheduling/>}</Route>
+      <Route path="/uk/solutions/customer-crm">{() => <UkSolCustomerCrm/>}</Route>
+      <Route path="/uk/solutions/train-your-agent">{() => <UkSolTrainAgent/>}</Route>
+      <Route path="/uk/solutions/live-call-transfers">{() => <UkSolLiveTransfer/>}</Route>
+      <Route path="/uk/solutions/jobs-manager">{() => <UkSolJobsManager/>}</Route>
+      <Route path="/uk/solutions/automated-invoicing">{() => <UkSolInvoicing/>}</Route>
+      <Route path="/uk/solutions/automated-quoting">{() => <UkSolQuoting/>}</Route>
+      <Route path="/uk/solutions/analytics-dashboard">{() => <UkSolAnalytics/>}</Route>
+      <Route path="/uk/solutions/api-integrations">{() => <UkSolIntegrations/>}</Route>
+      <Route path="/uk/solutions/multilingual-support">{() => <UkSolMultilingual/>}</Route>
+      <Route path="/uk/solutions/call-transcripts">{() => <UkSolCallTranscript/>}</Route>
 
-         <Route path="/industries/podiatrist">{() => <USPodiatrist />}</Route>
+
          <Route path="/industries/physiotherapist">{() => <USphysiotherapist />}</Route>
          <Route path="/industries/vet">{() => <USVet/>}</Route>
          <Route path="/industries/car-wash">{() => <UsCarshop/>}</Route>
@@ -711,6 +819,7 @@ export default function App() {
  <Route path="/au/blog/best-ai-virtual-receptionist-hvac-australia">{() => <BestAIVirtualReceptionistHvacAU />}</Route>
  <Route path="/au/blog/callacy-vs-nexwin-ai-receptionist-australia">{() => <CallacyVsNexwin />}</Route>
  <Route path="/au/blog/ai-outbound-calling-home-service-businesses-australia">{() => <AIOutboundCallingHomeServiceAU />}</Route>
+ <Route path="/au/blog/ai-voice-agents-small-business-never-miss-call-examples">{() => <AIVoiceAgentsSmallBusinessExamplesAU />}</Route>
  <Route path="/au/blog/how-callacy-automates-front-desk-tradies-australia">{() => <HowCallacyAutomatesFrontDeskTradiesAU />}</Route>
  <Route path="/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia">{() => <BestAIAirConditioningAU />}</Route>
 

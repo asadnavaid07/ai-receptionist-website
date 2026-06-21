@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/ai-voice-agents-small-business-never-miss-call-examples",
+    title: "10 Real Examples of How AI Voice Agents Help Small Businesses Never Miss a Call",
+    excerpt: "62% of Australian small business calls go unanswered. See 10 real examples of AI voice agents recovering lost revenue 24/7 across trades, dental, legal, real estate, hospitality, and more.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "14 min",
+  },
+  {
     slug: "/au/blog/best-ai-virtual-receptionist-hvac-australia",
     title: "7 Best AI Virtual Receptionists for HVAC Businesses in Australia",
     excerpt: "Australia's HVAC industry is worth $13.1B with 7,383 businesses competing for the same calls. Here are the 7 best AI virtual receptionists for Australian HVAC businesses, ranked by emergency handling, pricing, and 24/7 lead capture.",
