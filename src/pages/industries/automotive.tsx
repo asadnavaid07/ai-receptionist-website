@@ -286,6 +286,84 @@ const howItWorks = [
           </div>
         </section>
 
+        {/* Feature 1 — Answer Calls Anytime */}
+        <section className="bg-black dark:bg-transparent text-white py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer auto repair calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                    <p className="text-white text-sm font-medium">My car's broken down on the side of the road and it's nearly 9 PM. Can anyone help?</p>
+                  </div>
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Absolutely. Let me get your location and number, flag this for the on-call team, and book you the first available slot tomorrow.</p>
+                  </div>
+                </div>
+              </motion.div>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ALWAYS ON</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer every call, day or night</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Breakdowns and warning lights don't wait for opening hours. Drivers call when something has just gone wrong, often in the evening or on a weekend. Callacy is there every single time: calm, professional, and ready to book the job or escalate a roadside emergency. Your shop never loses the service work that walks in the next morning.</p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Feature 2 — Smart Intake */}
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">SMART INTAKE</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop taking notes.<br />Start booking jobs.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Callacy doesn't just answer, it works. It asks the right questions for the job at hand, the make and model, the symptoms, the rego, and books it straight into your diary before your service advisor ever picks up. Whether it's a logbook service, a brake issue, or a pre-purchase inspection, the AI knows what to ask and how to capture it cleanly.</p>
+              </motion.div>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine auto repair calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
+                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                    <p className="text-white text-sm font-medium">There's a grinding noise when I brake and it's due for a service anyway.</p>
+                  </div>
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Got it, a brake check plus a logbook service. I've booked you in for Thursday at 9 AM and noted the grinding for the technician.</p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Feature 3 — Transcription Accuracy */}
+        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Accurate auto repair call records" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                  <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                    <p className="text-white text-sm font-medium">My brakes are making a horrible noise and I've got to drive the kids to school in the morning.</p>
+                  </div>
+                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Understood. I'm flagging this as urgent right now and notifying a technician so we can squeeze you in first thing.</p>
+                  </div>
+                </div>
+              </motion.div>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ZERO GUESSWORK</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Every detail, captured exactly as it was said</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">No more decoding rushed voicemails or chasing half-written job cards. Every call Callacy handles comes with a clean, accurate record: customer name, contact number, vehicle, the fault described, and urgency, delivered straight to your team. You walk into every job already knowing the full picture.</p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
         {/* Why Auto Repair Shops Choose Callacy */}
 
         {/* Features Grid */}

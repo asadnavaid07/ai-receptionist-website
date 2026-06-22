@@ -297,6 +297,84 @@ const businessNeeds = [
           </div>
         </section>
           
+          {/* Feature 1 — Answer Calls Anytime */}
+          <section className="bg-black dark:bg-transparent text-white py-20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer property calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                      <p className="text-white text-sm font-medium">I saw the listing on Maple Street and wanted to ask a few things before the open home.</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">Of course. I can answer what I have on the listing and book you a callback with the agent. What's the best number to reach you?</p>
+                    </div>
+                  </div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ALWAYS ON</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer every buyer, day or night</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">Buyers call on Sunday afternoons, after open homes, and the evening a new listing drops, usually when every agent is mid-inspection. Callacy answers every one: captures the enquiry, the property, the timeline, and the finance position, and books a callback for the right agent. You walk into Monday with a qualified lead queue instead of missed-call notifications.</p>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Feature 2 — Smart Intake */}
+          <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">SMART INTAKE</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop taking notes.<br />Start qualifying leads.</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">Callacy doesn't just answer, it qualifies. It asks the right questions for every enquiry, which property, buying or renting, the timeline, and finance readiness, and logs it cleanly before your agents ever pick up. Whether it's a sales enquiry, a rental application, or a maintenance request, the AI knows what to ask and where to route it.</p>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine property enquiries" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                      <p className="text-white text-sm font-medium">We're pre-approved and hoping to buy in the next couple of months.</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">That's great, pre-approved and looking within two months. I've booked you a callback with the listing agent and passed those details across.</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Feature 3 — Transcription Accuracy */}
+          <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Accurate property call records" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                      <p className="text-white text-sm font-medium">There's water coming through the ceiling of my rental and it's getting worse.</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">Understood, that's an urgent maintenance issue. I'm flagging it now and notifying the property manager so they can arrange a tradesperson straight away.</p>
+                    </div>
+                  </div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ZERO GUESSWORK</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Every detail, captured exactly as it was said</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">No more decoding rushed voicemails or piecing together half-written enquiry slips. Every call Callacy handles comes with a clean, accurate record: caller name, contact number, the property, what they need, and urgency, delivered straight to your team. Agents and property managers pick up every follow-up already knowing the full picture.</p>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
           <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div

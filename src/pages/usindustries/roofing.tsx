@@ -324,6 +324,84 @@ const faqs = [
           </div>
         </section>
 
+          {/* Feature 1 — Answer Calls Anytime */}
+          <section className="bg-black dark:bg-transparent text-white py-20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer roofing calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                      <p className="text-white text-sm font-medium">A storm just tore shingles off my roof and it's starting to leak. Can someone come out?</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">Absolutely. Let me get your address and number, flag this as an emergency, and schedule an inspection at the first available slot.</p>
+                    </div>
+                  </div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ALWAYS ON</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer every call, day or night</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">Roofing calls spike right after a storm, in the evening, and on weekends, exactly when your crews are on a roof and nobody's at the desk. Callacy answers every call: booking inspections, capturing storm-damage leads, and escalating emergencies to your team. The homeowner who calls in a panic books with you instead of the next company on the list.</p>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Feature 2 — Smart Intake */}
+          <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">SMART INTAKE</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop taking notes.<br />Start booking inspections.</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">Callacy doesn't just answer, it works. It asks the right questions for the job, the type of roof, the problem, whether it's insurance-related, and books the inspection straight into your calendar before your team ever picks up. Repairs, replacements, storm claims, the AI knows what to ask and captures it cleanly.</p>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine roofing calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                      <p className="text-white text-sm font-medium">I think I need a full replacement and I'm filing an insurance claim.</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">Got it, a full replacement with an insurance claim. I've booked your inspection for Thursday morning and noted the claim for the estimator.</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Feature 3 — Transcription Accuracy */}
+          <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Accurate roofing call records" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                      <p className="text-white text-sm font-medium">Water's pouring into my living room and it's getting worse by the minute.</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">Understood. I'm flagging this as urgent right now and notifying the crew so we can get someone out to tarp it today.</p>
+                    </div>
+                  </div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ZERO GUESSWORK</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Every detail, captured exactly as it was said</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">No more decoding rushed voicemails or chasing down incomplete lead forms. Every call Callacy handles comes with a clean, accurate transcript: caller name, address, contact number, the nature of the problem, and urgency, delivered directly to your team. You walk into every estimate already knowing the full picture.</p>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
           <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div

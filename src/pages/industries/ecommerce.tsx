@@ -300,6 +300,84 @@ const howItWorks = [
           </div>
         </section>
               
+          {/* Feature 1 — Answer Calls Anytime */}
+          <section className="bg-black dark:bg-transparent text-white py-20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer customer calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                      <p className="text-white text-sm font-medium">My order hasn't arrived and the tracking hasn't updated in three days.</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">Let me check that for you. Can I grab your order number so I can look into the delay and sort out a resolution?</p>
+                    </div>
+                  </div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ALWAYS ON</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer every customer, day or night</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">Shoppers don't browse on a schedule, and they don't wait for business hours to ask where their parcel is. Callacy answers every call and message the moment it lands: tracking an order, handling a return, or talking a hesitant buyer through checkout. Your store stays responsive around the clock, even during a sale rush or the holiday peak.</p>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Feature 2 — Hands-Free Support */}
+          <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">HANDS-FREE SUPPORT</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop repeating yourself.<br />Start converting.</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">Callacy doesn't just answer, it works. It handles the questions that flood every store, order status, returns, exchanges, sizing, and stock, and resolves them on the spot or starts the process before your team ever steps in. Routine support runs itself, so your people spend their time on the orders and customers that need a human.</p>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine store enquiries" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                      <p className="text-white text-sm font-medium">Do you do exchanges if the size is wrong?</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">We do. I've started a size exchange and emailed your return label, your new size ships as soon as the original is on its way back.</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Feature 3 — Transcription Accuracy */}
+          <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                  <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Accurate store call records" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                  <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
+                    <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                      <p className="text-white text-sm font-medium">I was charged twice for the same order and need it fixed before my statement closes.</p>
+                    </div>
+                    <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                      <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                      <p className="text-gray-900 dark:text-white text-sm">Understood. I'm flagging this as urgent for our billing team and logging your order details so the duplicate charge can be reversed right away.</p>
+                    </div>
+                  </div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                  <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ZERO GUESSWORK</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Every detail, captured exactly as it was said</h2>
+                  <p className="text-gray-400 text-lg leading-relaxed">No more piecing together what a customer wanted from a half-finished note. Every call Callacy handles comes with a clean, accurate record: customer name, contact details, order number, the issue, and urgency, delivered straight to your team. You pick up every follow-up already knowing the full picture.</p>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
           <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
