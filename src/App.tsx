@@ -667,6 +667,11 @@ export default function App() {
        <Route path="/uk/industries/chiropractor">{() => <Ukchiropactor />}</Route>
          <Route path="/uk/industries/physiotherapist">{() => <UkPhysiotherapist/>}</Route>
 <Route path="/uk/industries/vet">{() => <UkVet/>}</Route>
+
+      <Route path="/uk/industries/financial-services">{() => <UkSalon/>}</Route>
+      <Route path="/uk/industries/hospital-travel">{() => <UkSalon/>}</Route>
+      <Route path="/uk/industries/recruitment-hr">{() => <UkSalon/>}</Route>
+      <Route path="/uk/industries/government">{() => <UkSalon/>}</Route>
       <Route path="/uk/industries/medical-clinic">{() => <UkMedical/>}</Route>
       <Route path="/uk/industries/healthcare">{() => <UkHealthcare/>}</Route>
       <Route path="/uk/industries/legal">{() => <UkLaw/>}</Route>
@@ -680,6 +685,7 @@ export default function App() {
       <Route path="/uk/industries/insurance">{() => <UkInsurance/>}</Route>
       <Route path="/uk/industries/restaurants">{() => <UkRestaurants/>}</Route>
       <Route path="/uk/industries/salon-and-spa">{() => <UkSalon/>}</Route>
+
       {/* UK Solutions */}
       <Route path="/uk/solutions">{() => <SolutionPage />}</Route>
       <Route path="/uk/solutions/ai-receptionist">{() => <UkSolReceptionist/>}</Route>

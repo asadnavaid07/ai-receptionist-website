@@ -38,46 +38,46 @@ export default function RealEsate() {
 
   useSEO({
     title: "24/7 AI Answering Service for Law Firms | Callacy",
-    description: "New client intake handled, urgent matters routed to the right attorney, and web chat answered 24/7. Professional call handling around the clock.",
+    description: "New client intake handled, urgent matters routed to the right solicitor, and web chat answered 24/7. Professional call handling around the clock.",
     canonical: "https://callacy.com/uk/industries/law-firms",
   });
 
   const bottleneckCards = [
     {
       icon: Clock,
-      title: "Missed after-hours calls",
+      title: "Out-of-hours calls go nowhere",
       description:
-        "Most people research lawyers in the evening. When they finally work up the nerve to call and no one answers, that moment is gone. They move on before morning."
+        "A client whose offer has just been accepted does not wait until Monday to speak to their conveyancer. Someone facing an employment dispute calls when the anxiety hits, not when your receptionist is at her desk. Callacy is there when your office is not."
     },
     {
       icon: Calendar,
-      title: "Manual intake scheduling",
+      title: "Front desk capacity gets stretched",
       description:
-        "Your paralegal shouldn't be spending half the day playing calendar tag with potential clients. That time has a real dollar value, and it belongs in actual legal work."
+        "One receptionist covering calls, walk-ins, post, and internal requests cannot give every caller the attention they deserve. When the phones are busy, something gets missed. Callacy removes that pressure entirely."
     },
     {
       icon: Phone,
-      title: "Long hold times",
+      title: "New instructions slip through at the wrong moment",
       description:
-        "A client calling in the middle of a crisis doesn't want hold music. They want a human voice, or something close to it. Long waits signal that their case isn't a priority."
+        "A prospective client calling about a will, a lease, or a personal injury claim does not know your team is in a full morning of client meetings. They just know nobody picked up. Callacy picks up every time."
     },
     {
       icon: FileText,
-      title: "Repetitive FAQ overload",
+      title: "Fee earners field calls that should never reach them",
       description:
-        "\"What are your fees?\" \"Do you handle DUIs?\" \"Where are you located?\" Your front desk answers these same questions forty times a week. That's not reception. That's a waste of trained staff."
+        "General enquiries, fee questions, and availability checks should not land on a solicitor's direct line. Callacy intercepts and handles all of it, so your legal team only receives calls that genuinely require their expertise."
     },
     {
       icon: User,
-      title: "Reception overload",
+      title: "Call volume spikes without warning",
       description:
-        "When one person is managing walk-ins, a ringing phone, and an intake form simultaneously, something gets dropped. Usually, it's the caller."
+        "A change in legislation, a high-profile legal ruling, or a local news story can drive a sudden surge in enquiries. Callacy handles any volume of simultaneous calls without a single one being dropped or missed."
     },
     {
       icon: AlertTriangle,
-      title: "Urgent calls slipping through",
+      title: "Time-critical calls are not being treated that way",
       description:
-        "A client calling about a court date moved to tomorrow, or a witness who needs to reach their attorney. Those calls can't go to voicemail. When they do, the consequences go beyond a bad review."
+        "Completion day queries, bail conditions, injunction timelines. Some calls need an immediate response. Callacy reads the urgency in every conversation and routes those calls before the window closes."
     }
   ];
 
@@ -85,112 +85,114 @@ export default function RealEsate() {
     {
       icon: <PhoneCall className="w-6 h-6" />,
       id: 1,
-      title: "Your phone rings. Callacy answers.",
+      title: "It answers every incoming call",
       description:
-        "Every incoming call is picked up within one ring, day or night. Your callers never reach voicemail, and your staff never has to interrupt what they're doing to answer the phone."
+        "Picked up on the first ring with a calm, professional greeting. No hold time, no voicemail, no caller left with doubts about whether your firm is on top of things."
     },
     {
       icon: <Brain className="w-6 h-6" />,
       id: 2,
-      title: "It listens, qualifies, and responds.",
+      title: "It understands and responds intelligently",
       description:
-        "Callacy understands why the person is calling, asks the right questions for your practice area, and responds in a natural, professional tone, exactly as a trained receptionist would."
+        "Callacy reads the nature of every call, whether it is a new matter enquiry, an existing client chasing an update, or a time-sensitive situation, and responds in measured, professional English."
     },
     {
       icon: <BookOpen className="w-6 h-6" />,
       id: 3,
-      title: "Books, routes, or escalates instantly.",
+      title: "It books, routes, or resolves instantly",
       description:
-        "Based on what the caller needs, Callacy either schedules a consultation, connects them to the right person, or flags the call as urgent. Your team gets a full summary with everything they need to follow up."
+        "Consultation added to the right solicitor's diary. Matter details captured and passed to your team. Or call put straight through to the right person. All of it handled before the caller hangs up."
     }
   ];
 
   const legalWorkflows = [
-    "Consultation scheduling",
-    "New case intake",
-    "Existing client follow-up",
-    "Emergency matter escalation",
-    "Practice area routing",
-    "Fee and billing FAQs",
-    "Court date reminders",
-    "Document request handling",
-    "After-hours coverage",
-    "Referral capture"
+    "New client and matter enquiries",
+    "Conveyancing and property transaction calls",
+    "Family law, divorce, and child arrangement queries",
+    "Employment law and tribunal support calls",
+    "Wills, probate, and estate administration enquiries",
+    "Commercial contract and dispute queries",
+    "Personal injury and clinical negligence calls",
+    "Existing client case update requests",
+    "Time-critical matter escalation",
+    "Initial consultation and callback booking",
+    "Third-party and referral partner calls",
+    "Out-of-hours legal support calls"
   ];
 
   const integrations = [
-    { name: "HubSpot", logo: "📊" },
+    { name: "Clio", logo: "⚖️" },
+    { name: "Osprey", logo: "🦅" },
+    { name: "LEAP", logo: "📋" },
     { name: "Salesforce", logo: "☁️" },
     { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "Clio", logo: "⚖️" },
-    { name: "MyCase", logo: "📋" }
+    { name: "Zapier", logo: "⚡" }
   ];
 
   const faqs = [
     {
-      question: "Can Callacy book consultations directly into our system?",
+      question: "Can Callacy book consultations into our practice management system?",
       answer:
-        "Yes. Callacy integrates with most legal practice management and calendar tools and handles the full booking process, including scheduling, confirming, and rescheduling, without any staff involvement."
+        "Yes. Callacy integrates with leading legal practice management platforms to schedule initial consultations, follow-up calls, and callback appointments directly into your existing diary. No manual input is needed from your reception team or fee earners."
     },
     {
-      question: "How are urgent matters handled?",
+      question: "How does Callacy handle calls involving sensitive or distressing situations?",
       answer:
-        "Callacy detects urgency in real time. When a caller signals an emergency, whether an active legal situation, a court deadline, or something time-sensitive, the call is immediately escalated to the appropriate contact at your firm."
+        "Callacy is configured to respond with care and professionalism in sensitive situations, including family law matters, bereavement calls, and urgent legal crises. When a call requires immediate attention, it is escalated to the right fee earner without delay."
     },
     {
-      question: "Is client information kept confidential?",
+      question: "Is client data stored in line with UK GDPR and SRA expectations?",
       answer:
-        "Absolutely. All call data, transcripts, and client details are encrypted and stored in accordance with the security standards law firms are required to meet. Your clients' information is protected at every step."
+        "Yes. All call recordings, client details, and matter summaries are stored and processed in full compliance with UK data protection legislation. Callacy is designed to meet the professional standards expected of firms regulated under UK law."
     },
     {
-      question: "What happens when someone calls after hours?",
+      question: "How are calls managed outside of working hours?",
       answer:
-        "The same thing that happens during business hours. Callacy answers, assists the caller, and delivers a complete summary to your team. After-hours callers get a professional experience, not a voicemail box."
+        "Callacy has no closing time. Every out-of-hours call is answered with the same level of professionalism as a call received during the working day. All details are captured, summarised, and ready for your team when the office opens."
     },
     {
-      question: "Can calls be routed to specific attorneys or departments?",
+      question: "Can calls be routed to specific solicitors or practice area teams?",
       answer:
-        "Yes, fully customizable. Routing is set up based on your firm's structure, including practice area, caller type, case urgency, or any other criteria that fit how your team operates."
+        "Yes. Callacy follows the routing rules your firm sets, by practice area, team, seniority level, or named fee earner. If your structure changes, routing is updated without any disruption to your callers."
     }
   ];
 
   const businessNeeds = [
     {
       icon: Clock,
-      title: "24/7 Answering",
+      title: "Round-the-Clock Call Answering",
       description:
-        "Every call answered, every time. No voicemail, no missed intake, no client left wondering if anyone is there."
+        "Every client and prospective instruction reaches a professional, composed response at any hour. No voicemail, no missed matter."
     },
     {
       icon: CalendarCheck,
-      title: "Consultation Scheduling",
+      title: "Consultation and Callback Scheduling",
       description:
-        "Callacy books directly into your calendar. Confirmations, reminders, and reschedules are handled automatically without your staff in the loop."
+        "Callacy books initial consultations and callback appointments directly into your fee earners' diaries. No manual coordination and no double bookings."
     },
     {
       icon: MessageSquare,
-      title: "Intelligent Triage",
+      title: "New Enquiry Qualification",
       description:
-        "Not every call is equal. Callacy identifies which callers need immediate attention and gets them to the right person fast."
+        "Captures the nature of the legal matter, the client's situation, and their urgency level before your team gets involved."
     },
     {
       icon: Shield,
-      title: "HIPAA Compliant",
+      title: "GDPR-Compliant Data Handling",
       description:
-        "Every call, every transcript, every piece of client data is handled to the security standard your clients expect from their legal counsel."
+        "All client information and call records are stored and processed in full accordance with UK data protection legislation."
     },
     {
       icon: PhoneIncoming,
-      title: "Zero Wait Times",
+      title: "No Hold Times",
       description:
-        "Callers are greeted in under a second. No hold music, no \"please continue to hold,\" no reason to hang up and try someone else."
+        "Every call is answered the moment it comes in. Clients never sit on hold or ring off out of frustration."
     },
     {
       icon: AlertCircle,
-      title: "Emergency Detection",
+      title: "Urgent Matter Routing",
       description:
-        "When a caller signals an urgent matter, such as a court date, an arrest, or an active legal emergency, Callacy flags it and escalates it immediately."
+        "Time-sensitive calls are identified and put through to the right fee earner immediately. Nothing urgent waits in a queue."
     }
   ];
 
@@ -229,7 +231,7 @@ export default function RealEsate() {
               AI Receptionist for  <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent"> Law Firms</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                When a potential client calls your firm after hours, and no one answers, they don't leave a voicemail. They call the next firm on Google. Callacy picks up every call, handles intake, and books consultations so your firm captures every case, around the clock.
+                When a client rings your firm, they are rarely calling about something minor. Callacy makes sure every one of those calls is picked up, handled with care, and dealt with properly, so your solicitors can give their full attention to the legal work in front of them.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
@@ -244,7 +246,7 @@ export default function RealEsate() {
             <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
                   <Shield className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">HIPAA Compliant</span>
+                  <span className="font-medium">GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-6 h-6 text-blue-500" />
@@ -267,12 +269,12 @@ export default function RealEsate() {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 dark:text-white text-sm font-medium mb-4">THE REAL PROBLEM</p>
+              <p className="text-red-500 dark:text-white text-sm font-medium mb-4">THE PROBLEM</p>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white mb-8">
-                Client Calls Shouldn't Cost You Cases
+                Your Phone Lines Are Losing You Instructions Every Single Week
               </h2>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Your phones are one of the most important things your firm manages, and one of the most overlooked. Every unanswered ring, every caller put on hold, every voicemail that never gets returned is a client your firm lost before the conversation even started.
+                Legal clients expect professionalism at every touchpoint. When a call goes unanswered or lands in voicemail, the impression it leaves is hard to recover from. Here is where firms quietly lose business:
               </p>
             </motion.div>
 
@@ -317,18 +319,18 @@ export default function RealEsate() {
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Hi, you've reached [Firm Name]. Are you an existing client, or are you looking to speak with someone about a new matter?</p>
+                    <p className="text-white text-sm font-medium">I need to speak to someone about a problem with my landlord today.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">I can set up a callback with our intake team. What's the best number and time to reach you?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Noted. Can I take your name? I will have our property team call you back this afternoon.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                 <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ALWAYS ON</p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer every call, day or night</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Most people looking for a lawyer don't call at 10 AM on a Tuesday. They call after dinner, on weekends, sometimes in the middle of the night when a situation has just gone sideways. Callacy is there every single time: professional, calm, and ready to help. Your firm never misses the call that turns into your next major case.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Always Available. Always Professional.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Legal clients are often calling during one of the more stressful periods of their lives. The last thing they need is to reach a voicemail box and wonder whether anyone actually cares. Callacy gives every caller a composed, professional response that reflects the standard of your firm, whether your team is in a partners meeting, conducting a tribunal, or closed for the bank holiday. This is not a generic answering service. It is a call handling solution built around the tone, the terminology, and the expectations of a UK legal practice.</p>
               </motion.div>
             </div>
           </div>
@@ -340,19 +342,19 @@ export default function RealEsate() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                 <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">SMART INTAKE</p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop taking notes.<br />Start getting cases.</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Callacy doesn't just answer. It works. It walks each caller through your intake process, asks the right qualifying questions for your practice areas, and logs every detail cleanly before your team ever picks up the phone. Whether you handle personal injury, criminal defense, family law, or estate matters, Callacy knows what to ask and how to ask it.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop Your Legal Team Fielding Calls That Are Not Their Job</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Solicitors and paralegals are at their most valuable when they are working on client matters, not answering the same general enquiries that come through every day. Callacy owns the front line of your inbound calls so your fee earners never have to. Configure it once with your practice areas, your team structure, and how you want enquiries handled. It takes care of everything from that point on.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
                 <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Can I ask what kind of legal matter you're reaching out about today?</p>
+                    <p className="text-white text-sm font-medium">I need help with a disputed will.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Got it. We can have someone from our team call you back within the hour. Does that work?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Our probate team handles exactly this. When would suit you for a call with one of our solicitors?</p>
                   </div>
                 </div>
               </motion.div>
@@ -365,22 +367,22 @@ export default function RealEsate() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Call summaries that actually make sense" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">I need to speak to someone today. My court date was just moved to tomorrow.</p>
+                    <p className="text-white text-sm font-medium">We are meant to exchange today and cannot reach anyone.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Understood. I'm flagging this as urgent right now and will have your attorney notified immediately.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I am flagging this as urgent right now. Your conveyancing team will call you within minutes.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                 <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">ZERO GUESSWORK</p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Every detail, captured exactly as it was said</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">No more decoding rushed voicemails or chasing down incomplete intake forms. Every call Callacy handles comes with a clean, accurate transcript: caller name, contact number, nature of the matter, urgency level, delivered directly to your team. You walk into every follow-up already knowing the full picture.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Call Summaries That Actually Make Sense</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Legal teams do not have time to decode vague voicemails at the end of a long working day. Callacy records every relevant detail from each call — the caller's name, the nature of their matter, the practice area involved, and how soon they need a response — and delivers it as a concise written summary with the full call recording attached. Your fee earners know exactly what they are walking into before they return a single call.</p>
               </motion.div>
             </div>
           </div>
@@ -396,7 +398,7 @@ export default function RealEsate() {
               className="text-center mb-16"
             >
               <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">FEATURES</p>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Practice Needs</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Law Firm Needs to Handle Every Call Properly</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -460,11 +462,11 @@ export default function RealEsate() {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Unlimited — handles every call simultaneously",
-                    "24/7, including weekends and holidays",
-                    "Answers in under 1 second",
-                    "Same professional experience, every single call",
-                    "Up to 60% less than a full-time receptionist",
+                    "Around the clock including evenings, weekends, and bank holidays",
+                    "Picks up within a fraction of a second, no waiting",
+                    "Unlimited simultaneous calls handled without dropping one",
+                    "No absence, no gaps in cover, consistent every time",
+                    "Considerably lower than employing a full-time legal receptionist",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -488,11 +490,11 @@ export default function RealEsate() {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "One call at a time, limited by headcount",
-                    "Business hours only",
-                    "Hold times, transfers, missed calls",
-                    "Varies by mood, workload, and staffing gaps",
-                    "Salary, benefits, training, turnover costs",
+                    "Contracted office hours only, voicemail after close",
+                    "Callers hold or hang up when lines are busy",
+                    "Restricted by the number of reception staff on shift",
+                    "Staff illness and turnover creates inconsistent service",
+                    "Salary, employment costs, training, and ongoing overhead",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
@@ -519,14 +521,14 @@ export default function RealEsate() {
         </p>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Your AI Law Firm Receptionist Handles Every Call Like Your Sharpest Team Member
+          Your AI Law Firm Receptionist Handles Every Call Like Your Most Trusted Legal PA
         </h2>
 
         <div className="space-y-8">
           {[
             {
-              title: "Smooth Intake Flow",
-              body: "From the first hello to a confirmed consultation, Callacy moves callers through your intake process without friction. No transfers, no hold music, no dropped details. The same professional experience on every single call, whether it's 2 PM or 2 AM.",
+              title: "Natural Conversation Flow",
+              body: "Clients speak naturally about their situations, and Callacy responds with the same care and clarity you would expect from a trained legal PA. It understands UK legal terminology across practice areas, from conveyancing and employment to family law, probate, and commercial disputes.",
               color: "text-blue-600 dark:text-blue-300",
               bg: "bg-blue-600 dark:bg-blue-500/15",
               border: "dark:border-blue-500/30",
@@ -534,8 +536,8 @@ export default function RealEsate() {
               glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
             },
             {
-              title: "Intelligent Routing",
-              body: "Billing question? Goes to the right person. Emergency matter? Escalated immediately. New case inquiry for family law? Routed to your intake team. Callacy knows your firm's structure and routes every call accordingly.",
+              title: "Intelligent Call Routing",
+              body: "Conveyancing enquiries go to the conveyancing team. Employment matters reach the employment team. Commercial calls land with the right partner. Every call is directed accurately without a single manual transfer.",
               color: "text-purple-600 dark:text-purple-300",
               bg: "bg-purple-600 dark:bg-purple-500/15",
               border: "dark:border-purple-500/30",
@@ -543,8 +545,8 @@ export default function RealEsate() {
               glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
             },
             {
-              title: "System Integration",
-              body: "Your CRM, case management platform, and intake forms are automatically updated. Client answers from every call are logged cleanly. No manual entry, no duplicate records, no one asking a client the same questions twice.",
+              title: "Integrates With Your Existing Systems",
+              body: "Callacy connects with the case management and scheduling platforms your firm already relies on. No migration, no retraining, and no disruption to how your team currently works.",
               color: "text-green-600 dark:text-green-300",
               bg: "bg-green-600 dark:bg-green-500/15",
               border: "dark:border-green-500/30",
@@ -595,19 +597,19 @@ export default function RealEsate() {
                 icon: PhoneIncoming,
                 iconBg: "bg-background text-blue-600",
                 label: "Incoming Call",
-                desc: "A potential or existing client calls your firm. Callacy answers instantly with a professional intake experience.",
+                desc: "A client, new enquiry, or professional contact rings your firm. Callacy answers instantly with a professional, composed greeting.",
               },
               {
                 icon: Zap,
                 iconBg: "bg-background text-purple-600",
                 label: "AI Logic",
-                desc: "AI processes intent and determines the right action — intake, routing, consultation booking, or emergency escalation.",
+                desc: "Callacy identifies the nature of the call and selects the right action — intake, routing, consultation booking, or urgent escalation.",
               },
               {
                 icon: CalendarCheck,
                 iconBg: "bg-background text-green-600",
                 label: "Outcome",
-                desc: "Consultation booked, matter logged, message captured, or call escalated to the right attorney or staff member.",
+                desc: "Consultation booked, matter summarised, or call routed to the right fee earner. All resolved before the caller hangs up.",
               },
             ].map((step, i) => (
               <div key={i}>
@@ -667,7 +669,7 @@ export default function RealEsate() {
               className="text-center mb-16"
             >
               <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-3">PURPOSE-BUILT</p>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Law Firm Workflows</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call a Law Firm Handles</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -698,10 +700,10 @@ export default function RealEsate() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools Your Firm Already Uses
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the software your law firm already uses.
+                Callacy connects directly with your practice management software, client diary, and communication tools. No new platforms to implement and no changes to how your team works day to day.
               </p>
             </motion.div>
 
@@ -785,10 +787,10 @@ export default function RealEsate() {
             >
               <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-4">STOP MISSING VALUABLE CALLS</p>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-                Stop Missing Valuable Calls
+                Every Call Your Firm Misses Is a Matter Someone Else Just Took On
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Every unanswered call at your law firm is a real person who needed legal help and chose someone else because you weren't there. Callacy makes sure that never happens again. Professional, reliable, and built specifically for law firms, your phones are covered every hour of every day.
+                Your clients deserve to reach a firm that is ready for them. Give your practice a front desk that never closes, never misses a call, and always represents your firm the way you would want it to be represented.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -806,7 +808,7 @@ export default function RealEsate() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-blue-500" />
-                  <span>HIPAA Ready</span>
+                  <span>SRA Aware</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <HeadphonesIcon className="w-4 h-4 text-purple-500" />
