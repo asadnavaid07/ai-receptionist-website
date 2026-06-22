@@ -36,8 +36,8 @@ export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
   const { slug } = useParams();
   useSEO({
-    title: "AI Phone Agent for Schools and Tutoring Businesses | Callacy",
-    description: "Enrollment calls handled, consultations booked, and parent and student questions answered via phone, chat, and SMS automatically.",
+    title: "AI Receptionist for Education | Callacy",
+    description: "Admissions queries, absence reports, course information, and open day bookings handled via phone automatically, 24/7.",
     canonical: "https://callacy.com/uk/industries/education",
   });
   const formattedSlug = slug
@@ -48,33 +48,33 @@ export default function RealEsate() {
   const bottleneckCards = [
     {
       icon: Clock,
-      title: "Missed After-Hours Calls",
-      description: "Admissions inquiries and urgent calls arrive outside office hours with no one to answer. Every missed call is a missed enrollment opportunity."
+      title: "Morning call surges overwhelm reception",
+      description: "The first hour of the school day is the busiest. Absence calls, late arrivals, and parent queries all land at once. When lines are busy, calls go unanswered and parents are left without confirmation that their message got through."
     },
     {
       icon: Calendar,
-      title: "Manual Appointment Booking",
-      description: "Staff spend hours scheduling campus visits, counselor meetings, and parent-teacher conferences by hand, slowing down the entire institution."
+      title: "Admissions enquiries arrive outside office hours",
+      description: "Prospective students and parents research courses, open days, and entry requirements in the evenings and at weekends. When they call and reach voicemail, they move on to the next institution on their list."
     },
     {
       icon: Phone,
-      title: "Long Hold Times",
-      description: "Students and parents wait on hold for simple answers about department hours, admission deadlines, and fee structure that an AI can resolve instantly."
+      title: "Admin staff get pulled into repetitive calls",
+      description: "Term dates, uniform policies, canteen menus, exam timetables. These questions come through constantly. Callacy handles all of them so your admin team can focus on work that actually needs their attention."
     },
     {
       icon: FileText,
-      title: "Repetitive FAQ Overload",
-      description: "Front desk staff answer the same enrollment and admissions questions dozens of times daily, leaving no bandwidth for complex student needs."
+      title: "Open day and event registrations pile up",
+      description: "When an open evening is announced, the phones light up. Callacy manages registration calls at any volume without a single prospective student being turned away."
     },
     {
       icon: User,
-      title: "Reception Overload",
-      description: "A single receptionist cannot handle simultaneous calls from parents, students, and vendors, leading to dropped calls and poor first impressions."
+      title: "Urgent welfare calls are not getting through fast enough",
+      description: "A parent reporting a safeguarding concern or a student in distress needs to reach someone immediately. Callacy identifies the urgency and routes those calls to the right person without delay."
     },
     {
       icon: AlertTriangle,
-      title: "Urgent Calls Missed",
-      description: "Critical calls from parents about student safety or medical situations get lost in the queue without a smart triage system in place."
+      title: "International and distance enquiries come in at all hours",
+      description: "For universities in particular, applicants from different time zones call outside of UK office hours. Callacy keeps your education provider reachable around the clock, regardless of where the caller is."
     }
   ];
 
@@ -82,101 +82,103 @@ export default function RealEsate() {
   {
     id: 1,
     icon: <PhoneIncoming className="w-7 h-7" strokeWidth={1.8} />,
-    title: "AI answers every incoming call",
+    title: "It Answers Every Incoming Call",
     description:
-      "Zero hold time. Zero missed leads. Just a warm, professional greeting on the very first ring."
+      "Picked up on the first ring with a calm, friendly greeting. No hold time, no voicemail, no parent left wondering if their message got through."
   },
   {
     id: 2,
     icon: <MessageSquare className="w-7 h-7" strokeWidth={1.8} />,
-    title: "Understands intent and speaks naturally",
+    title: "It Understands and Responds Intelligently",
     description:
-      "Advanced conversational AI that feels human and confidently understands real estate terms like mortgage, listing, amenities, and closing."
+      "Callacy works out what the caller needs, whether that is an absence report, a course enquiry, or an urgent welfare matter, and responds in clear, natural English."
   },
   {
     id: 3,
     icon: <CalendarCheck className="w-7 h-7" strokeWidth={1.8} />,
-    title: "Books, routes, or resolves instantly",
+    title: "It Logs, Routes, or Books Instantly",
     description:
-      "Direct integration with your calendar and CRM for seamless operations and faster deal progression."
+      "Absence recorded. Open day slot confirmed. Or call escalated to the right staff member. Everything is handled before the caller hangs up."
   }
 ];
 
   const educationWorkflows = [
-    "Admissions scheduling",
-    "New student intake",
-    "Existing student follow-up",
-    "Emergency call escalation",
-    "Department routing",
-    "Fee and billing FAQs",
-    "Enrollment reminders",
-    "Document request handling",
-    "After-hours coverage",
-    "Referral and visitor capture"
+    "Absence and late arrival reporting",
+    "Admissions and enrolment enquiries",
+    "Open day and campus tour bookings",
+    "Course content and entry requirement queries",
+    "Exam timetable and results day calls",
+    "Uniform, equipment, and policy questions",
+    "Parental concern and complaint calls",
+    "Safeguarding and welfare escalation",
+    "Staff and supply cover coordination",
+    "Fee, bursary, and funding enquiries",
+    "International student support calls",
+    "Out-of-hours and holiday period cover"
   ];
 
   const integrations = [
-    { name: "HubSpot", logo: "📊" },
-    { name: "Salesforce", logo: "☁️" },
+    { name: "SIMS", logo: "📊" },
+    { name: "Arbor", logo: "☁️" },
+    { name: "Salesforce", logo: "💼" },
     { name: "Google Calendar", logo: "📅" },
     { name: "Zapier", logo: "⚡" },
-    { name: "PowerSchool", logo: "🎓" },
-    { name: "Blackboard", logo: "📋" }
+    { name: "Microsoft Teams", logo: "💬" }
   ];
 
   const faqs = [
     {
-      question: "Can Callacy book appointments directly into our school system?",
-      answer: "Yes. Callacy integrates with school management and scheduling platforms through Zapier and native integrations. Student appointments, campus visits, and counselor bookings flow directly into your existing calendar system without any manual entry from your staff."
+      question: "Can Callacy handle absence calls and pass them to the right staff?",
+      answer: "Yes. Callacy captures the student's name, year group, and reason for absence and passes a clear summary to your attendance team. Parents receive a prompt, professional response and your office gets the information without having to pick up the phone."
     },
     {
-      question: "How are urgent calls from parents handled?",
-      answer: "Callacy's AI detects urgency signals in real time. Mentions of student safety, medical issues, or behavioral incidents are immediately escalated to the designated staff member, bypassing standard routing so critical situations always reach the right person fast."
+      question: "How does Callacy handle safeguarding or welfare calls?",
+      answer: "When a caller flags a safeguarding concern or a situation involving a student's welfare, Callacy treats it as a priority and routes it to your designated safeguarding lead or the appropriate member of staff immediately. No sensitive call sits in a queue."
     },
     {
-      question: "Is student information kept secure and private?",
-      answer: "Absolutely. All call data, transcripts, and student information are handled in compliance with FERPA privacy standards for educational institutions. Your data is encrypted and never shared or sold to any third party."
+      question: "Is caller data handled in line with UK GDPR and education sector requirements?",
+      answer: "Yes. All call records, summaries, and recordings involving pupils, students, and families are stored and processed in full compliance with UK data protection legislation, including the additional obligations that apply to educational settings."
     },
     {
-      question: "Does it handle after-hours calls for schools?",
-      answer: "Yes, that is one of the biggest advantages. Callacy operates around the clock, answering admissions inquiries, recording absence notifications, and scheduling callbacks even when your office is closed. No call is ever missed regardless of the time."
+      question: "What happens to calls during school holidays or out of hours?",
+      answer: "Callacy has no term dates. It answers calls with the same professionalism during the summer holidays as it does on the first day of term. All out-of-hours and holiday enquiries are logged and ready for your team when the office reopens."
     },
     {
-      question: "Can calls be routed to specific departments or staff?",
-      answer: "Yes. You configure routing rules based on call type. Admissions calls go to the admissions office, fee inquiries go to accounts, and counseling requests go to the guidance team. Callacy follows your institution's structure precisely."
+      question: "Can calls be directed to specific departments or staff members?",
+      answer: "Yes. Callacy routes calls according to the rules your institution sets, by department, year group, team, or named individual. Admissions, attendance, pastoral, and finance each receive the calls relevant to them automatically."
     }
   ];
 
   const businessNeeds = [
     {
       icon: Clock,
-      title: "24/7 AI Answering",
-      description: "No call goes unanswered on nights, weekends, or holidays. Never lose a prospective student again."
+      title: "24/7 Call Answering",
+      description: "Parents, students, applicants, and staff always reach a helpful response, no matter the time of day or the time of year."
     },
     {
       icon: CalendarCheck,
-      title: "Appointment Scheduling",
-      description: "Campus tours, counselor sessions, and parent meetings are booked automatically with zero manual effort from your staff."
+      title: "Open Day and Event Registration",
+      description: "Callacy books open evening slots, campus tour appointments, and information sessions directly into your diary with no manual processing required."
     },
     {
       icon: MessageSquare,
-      title: "Intelligent Triage",
-      description: "Routes admissions calls, fee inquiries, and urgent parent calls to the right staff member right away."
+      title: "Admissions Enquiry Handling",
+      description: "Captures course interest, entry requirements questions, and application status queries before passing them to the right admissions contact."
     },
     {
       icon: Shield,
-      title: "HIPAA Compliant ",
-      description: "Student data is handled with the highest privacy standards required for educational institutions."
+      title: "Urgent Call Escalation",
+      description: "Safeguarding concerns, welfare issues, and time-critical matters are identified and routed to the right member of staff immediately."
     },
     {
       icon: PhoneIncoming,
-      title: "Zero Wait Times",
-      description: "Every caller, whether a student, parent, or staff member, gets an instant response with no hold time."
+      title: "Zero Hold Times",
+      description: "Every caller gets through straight away. No engaged tone, no queue, no reason to call a competing institution instead."
     },
     {
       icon: AlertCircle,
-      title: "Emergency Detection",
-      description: "Automatically escalates urgent calls about student safety, medical issues, or campus emergencies to the right person."
+      title: "GDPR-Compliant Data Handling",
+      description: "All caller information and call records involving pupils, students, and families are stored and processed in full compliance with UK data protection law."
     }
   ];
 
@@ -211,7 +213,7 @@ export default function RealEsate() {
                 <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">  Education</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Callacy is a 24/7 AI receptionist built for schools, colleges, and educational institutions. It handles every admissions call, appointment request, and parent inquiry automatically so your staff can focus on what matters.
+                Parents, students, and staff call your institution for all kinds of reasons. Admissions queries, absence reports, course information, open day bookings. Callacy makes sure every one of those calls is answered properly so your admin teams can focus on the people already in the building.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -227,7 +229,7 @@ export default function RealEsate() {
              <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
                   <Shield className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">HIPAA Compliant</span>
+                  <span className="font-medium">GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-6 h-6 text-blue-500" />
@@ -246,15 +248,16 @@ export default function RealEsate() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 text-sm font-medium mb-4">THE PROBLEM</p>
+              <p className="text-red-500 text-sm font-medium mb-4">THE BOTTLENECK</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold  mb-8">
-                Education Calls Shouldn't Slow Down Your Staff
+                Unanswered Calls Are Letting Down the People Your Institution Serves
               </h1>
-              <p>Phone lines are the lifeline of every school and college. They are also the biggest source of frustration for your front desk when students and parents cannot get through.</p>
+              <p>School offices, college reception desks, and university switchboards handle enormous call volumes every day. When capacity runs out, here is what happens:</p>
             </motion.div>
 
             {/* Problem Cards Grid */}
@@ -295,22 +298,22 @@ export default function RealEsate() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every admissions and student call day or night" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every education call day or night" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Hi, I would like to know about admission for next year.</p>
+                    <p className="text-white text-sm font-medium">I need to report my daughter absent today.</p>
                   </div>
                   <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Applications open January 15. Would you like to schedule a campus visit?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Of course. Can I take her name and year group? I will pass this to the attendance team right away.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <p className="text-gray-400 text-sm font-medium uppercase tracking-widest mb-2">24/7 School Answering Service</p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer Every Admissions and Student Call, Day or Night</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Callacy's AI receptionist for schools answers every incoming call instantly. Whether it is an admissions inquiry at 11 PM or a parent calling during peak hours, your school stays responsive. No voicemail, no hold music, and no missed opportunities for enrollment.</p>
+                <p className="text-gray-400 text-sm font-medium uppercase tracking-widest mb-2">Always available for education calls</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Always Available. Always Professional.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">A parent who cannot get through to report an absence, a prospective student who cannot get answers about a course, or an applicant who cannot book an open day slot will all draw the same conclusion: the institution is too busy to help them. Callacy makes sure that conclusion is never reached. Every call is answered with clarity and care, whether your office is at full capacity or your phones are ringing off the hook on results day. As a call handling solution built for UK education, Callacy gives every caller the response they need without adding pressure to your existing team.</p>
               </motion.div>
             </div>
           </div>
@@ -321,20 +324,20 @@ export default function RealEsate() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <p className="text-gray-400 text-sm font-medium uppercase tracking-widest mb-2">AI Phone Answering for Schools</p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate Routine Calls and Capture Student Information</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">From answering FAQs about course offerings to collecting prospective student details, Callacy handles routine school calls automatically. Your administrative staff can focus on complex tasks while the AI receptionist manages the high-volume inquiries that flood education offices every day.</p>
+                <p className="text-gray-400 text-sm font-medium uppercase tracking-widest mb-2">Stop losing time on routine calls</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop Your Admin Team Spending Half Their Day on Routine Calls</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Your office staff are most valuable when they are supporting teachers, managing records, and helping the students and parents in front of them. Callacy takes on the steady flow of routine inbound calls so your team never has to choose between the person on the phone and the person standing at the desk. Set it up once with your institution's details, FAQs, and call handling preferences. It runs from there without needing anything from your team.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine school phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine education phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Hi, I'm Sofia. I want to apply for BS Computer Science. What is the process?</p>
+                    <p className="text-white text-sm font-medium">When does the sixth form open day take place?</p>
                   </div>
                   <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Hi Sofia! Applications are open until March 31. Would you like me to schedule a counselor meeting this week?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">The next sixth form open evening is on the 14th of November. Shall I book a place for you?</p>
                   </div>
                 </div>
               </motion.div>
@@ -347,22 +350,22 @@ export default function RealEsate() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Call summaries that actually make sense" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Parent — 8:47 PM</p>
-                    <p className="text-white text-sm font-medium">My son Emmett has a fever and won't be in school tomorrow. Mark him absent and inform his teacher. Roll number 47, Section B, Grade 9.</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
+                    <p className="text-white text-sm font-medium">My son has an appointment and will be late in. Can someone let his form tutor know?</p>
                   </div>
                   <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Noted. Emmett marked absent for tomorrow. Class teacher notified and transcript sent to admin.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Noted. I will pass this to the office and make sure his form tutor is informed before registration.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <p className="text-gray-400 text-sm font-medium uppercase tracking-widest mb-2">Education Call Answering Service</p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take Messages with 99.8% Transcription Accuracy</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Every student inquiry and parent message is transcribed with near-perfect accuracy and routed to the right department instantly. No more lost sticky notes or misheard messages. Your counselors, registrar, and admissions team receive clean, complete transcripts directly in their workflow.</p>
+                <p className="text-gray-400 text-sm font-medium uppercase tracking-widest mb-2">Message summaries that actually make sense</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Call Summaries That Actually Make Sense</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Your admin team should not have to work through a backlog of unclear voicemails to find out who called, why they called, and what needs to happen next. Callacy logs the key details from every call, the caller's name, their relation to the student or institution, the nature of their enquiry, and whether it needs urgent attention. A clean written summary lands with your team alongside the full call recording, so nothing is missed and nothing is misunderstood.</p>
               </motion.div>
             </div>
           </div>
@@ -377,7 +380,7 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your School or College Needs</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Education Setting Needs to Handle Every Call Well</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -422,9 +425,9 @@ export default function RealEsate() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Callacy AI vs Traditional Reception</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">See why schools and colleges are switching to Callacy's virtual receptionist for education instead of relying on traditional front desk teams.</p>
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">See why schools, colleges, and universities are switching to Callacy's AI receptionist for education instead of relying on traditional front desk teams.</p>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -445,27 +448,27 @@ export default function RealEsate() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Unlimited call capacity</span>
+                    <span className="text-green-600 font-medium">24/7 including evenings, weekends, and school holidays</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Instant pickup, always</span>
+                    <span className="text-green-600 font-medium">Answers within a fraction of a second, no hold time</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Available 24/7 including holidays</span>
+                    <span className="text-green-600 font-medium">Handles unlimited simultaneous calls at any volume</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">No sick days or staff turnover</span>
+                    <span className="text-green-600 font-medium">No absence, no gaps in cover, consistent every time</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Up to 60% cost reduction</span>
+                    <span className="text-green-600 font-medium">Considerably lower than an additional full-time receptionist</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-green-600 font-medium">Scales during enrollment season</span>
+                    <span className="text-green-600 font-medium">Scales effortlessly during enrolment and results season</span>
                   </div>
                 </div>
               </motion.div>
@@ -487,27 +490,27 @@ export default function RealEsate() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Limited to staff count</span>
+                    <span className="text-red-600 font-medium">Term-time office hours only, voicemail otherwise</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Hold times and queues</span>
+                    <span className="text-red-600 font-medium">Callers wait or hang up during busy periods</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Office hours only</span>
+                    <span className="text-red-600 font-medium">Limited by the number of admin staff available</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Absence disrupts service</span>
+                    <span className="text-red-600 font-medium">Staff illness and holidays create unpredictable gaps</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">High recurring salary costs</span>
+                    <span className="text-red-600 font-medium">Salary, employment costs, training, and overhead</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span className="text-red-600 font-medium">Requires extra hiring</span>
+                    <span className="text-red-600 font-medium">Requires extra hiring during peak periods</span>
                   </div>
                 </div>
               </motion.div>
@@ -529,14 +532,14 @@ export default function RealEsate() {
         </p>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Your AI School Receptionist Handles Every Call Professionally
+          Your AI Receptionist Handles Education Calls Like Your Most Experienced Admin Staff Member
         </h2>
 
         <div className="space-y-8">
           {[
             {
-              title: "Smooth Intake Flow",
-              body: "Admissions officers and counselors receive full call summaries with student details, not just voicemails or missed calls.",
+              title: "Natural Conversation Flow",
+              body: "Callacy understands how parents, students, and applicants speak and responds accordingly. It is comfortable handling absence reports, course queries, and admissions questions across school, college, and university settings without ever sounding robotic or scripted.",
               color: "text-blue-600 dark:text-blue-300",
               bg: "bg-blue-600 dark:bg-blue-500/15",
               border: "dark:border-blue-500/30",
@@ -544,8 +547,8 @@ export default function RealEsate() {
               glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
             },
             {
-              title: "Intelligent Routing",
-              body: "Calls about admissions go to the admissions office, fee inquiries to accounts, and emergencies get immediate escalation to the right staff member.",
+              title: "Intelligent Call Routing",
+              body: "Absence calls go to attendance. Admissions queries go to the enrolment team. Safeguarding concerns go straight to the designated lead. Every call reaches the right person without a single manual transfer.",
               color: "text-purple-600 dark:text-purple-300",
               bg: "bg-purple-600 dark:bg-purple-500/15",
               border: "dark:border-purple-500/30",
@@ -553,8 +556,8 @@ export default function RealEsate() {
               glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
             },
             {
-              title: "System Integration",
-              body: "Connects directly with your school management system, scheduling tools, and CRM so every booking and note flows into your existing workflow.",
+              title: "Works With Your Existing Systems",
+              body: "Callacy connects with the management information systems, diary tools, and communication platforms your institution already uses. No disruption to existing workflows and nothing new for your staff to learn.",
               color: "text-green-600 dark:text-green-300",
               bg: "bg-green-600 dark:bg-green-500/15",
               border: "dark:border-green-500/30",
@@ -606,19 +609,19 @@ export default function RealEsate() {
                 icon: PhoneIncoming,
                 iconBg: "bg-background text-blue-600",
                 label: "Incoming Call",
-                desc: "A student, parent, or vendor calls your school or college. Callacy answers instantly.",
+                desc: "A parent, student, applicant, or staff member rings your institution.",
               },
               {
                 icon: Zap,
                 iconBg: "bg-background text-purple-600",
                 label: "AI Logic",
-                desc: "AI processes intent: admissions inquiry, scheduling request, fee question, or emergency escalation.",
+                desc: "Callacy identifies the nature of the call and the right course of action.",
               },
               {
                 icon: CalendarCheck,
                 iconBg: "bg-background text-green-600",
                 label: "Outcome",
-                desc: "Appointment booked, message logged, or call routed. Full transcript delivered. Zero missed calls.",
+                desc: "Message logged, appointment booked, or call routed to the right staff member.",
               },
             ].map((step, i) => (
               <div key={i}>
@@ -661,8 +664,7 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works for Schools</h2>
-              <p className="text-gray-600 dark:text-gray-300">Getting your school's AI phone answering service live takes minutes, not weeks.</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
             </motion.div>
 
             <HowItWorksCards items={howItWorks} />
@@ -678,7 +680,7 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Education Workflows</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call an Education Provider Receives</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -709,10 +711,10 @@ export default function RealEsate() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools Your Institution Already Uses
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the software your school or college already uses.
+                Callacy connects with your existing MIS, diary, and communication tools. No new platforms to implement and no disruption to how your staff currently work.
               </p>
             </motion.div>
 
@@ -748,7 +750,7 @@ export default function RealEsate() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Frequently Asked Questions
               </h2>
-              <p className="text-gray-600 dark:text-gray-300">Common questions from schools and colleges exploring our AI receptionist service.</p>
+              <p className="text-gray-600 dark:text-gray-300">Common questions from schools, colleges, and universities exploring our AI receptionist service.</p>
             </motion.div>
 
             <div className="space-y-4">
@@ -796,10 +798,10 @@ export default function RealEsate() {
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-                Stop Missing Valuable Admissions Calls
+                Stop Letting Unanswered Calls Undermine the Service Your Institution Provides
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Every missed call is a missed student. Give your school the 24/7 answering support it deserves, intelligent, professional, and always on.
+                Parents expect to get through. Students expect to be helped. Applicants expect a response. Give your education provider a front desk that is always ready, always professional, and never sends anyone away without an answer.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -816,7 +818,7 @@ export default function RealEsate() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-blue-500" />
-                  <span>FERPA Ready</span>
+                  <span>Safeguarding Aware</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <HeadphonesIcon className="w-4 h-4 text-purple-500" />

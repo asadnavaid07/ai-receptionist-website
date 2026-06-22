@@ -279,7 +279,8 @@ const UkSolAnalytics=lazy(()=>import("@/pages/uksolutions/Analytics.tsx"));
 const UkSolIntegrations=lazy(()=>import("@/pages/uksolutions/Integrations.tsx"));
 const UkSolMultilingual=lazy(()=>import("@/pages/uksolutions/Multilingual.tsx"));
 const UkSolCallTranscript=lazy(()=>import("@/pages/uksolutions/call-transcript.tsx"));
-
+const UkFinancial=lazy(()=>import("@/pages/ukindustries/financial.tsx"));
+const UkHr=lazy(()=>import("@/pages/ukindustries/Hr.tsx"));
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -668,9 +669,9 @@ export default function App() {
          <Route path="/uk/industries/physiotherapist">{() => <UkPhysiotherapist/>}</Route>
 <Route path="/uk/industries/vet">{() => <UkVet/>}</Route>
 
-      <Route path="/uk/industries/financial-services">{() => <UkSalon/>}</Route>
+      <Route path="/uk/industries/financial-services">{() => <UkFinancial/>}</Route>
       <Route path="/uk/industries/hospital-travel">{() => <UkSalon/>}</Route>
-      <Route path="/uk/industries/recruitment-hr">{() => <UkSalon/>}</Route>
+      <Route path="/uk/industries/recruitment-hr">{() => <UkHr/>}</Route>
       <Route path="/uk/industries/government">{() => <UkSalon/>}</Route>
       <Route path="/uk/industries/medical-clinic">{() => <UkMedical/>}</Route>
       <Route path="/uk/industries/healthcare">{() => <UkHealthcare/>}</Route>
