@@ -122,6 +122,7 @@ const BestAIReceptionistInAustralia = lazy(() => import("@/pages/blog/best-ai-re
 const BestAIAnsweringServiceLawFirmsAustralia = lazy(() => import("@/pages/blog/best-ai-answering-service-law-firms-australia"))
 const BestVirtualAnsweringServicesSmallBusinesses = lazy(() => import("@/pages/blog/best-virtual-answering-services-small-businesses"));
 const TwoAMMissedCallsNoAnswer = lazy(() => import("@/pages/blog/2am-missed-calls-no-answer"));
+const HowMuchOutsourceCustomerService = lazy(() => import("@/pages/blog/how-much-does-it-cost-to-outsource-customer-service"));
 const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/blog/ai-quotes-invoices-automatically-small-business"));
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
 const CanAISendQuotesInvoicesAutomatically = lazy(() => import("@/pages/blog/can-ai-send-quotes-invoices-automatically-small-business"));
@@ -668,16 +669,16 @@ export default function App() {
        <Route path="/uk/industries/chiropractor">{() => <Ukchiropactor />}</Route>
          <Route path="/uk/industries/physiotherapist">{() => <UkPhysiotherapist/>}</Route>
 <Route path="/uk/industries/vet">{() => <UkVet/>}</Route>
-
       <Route path="/uk/industries/financial-services">{() => <UkFinancial/>}</Route>
-      <Route path="/uk/industries/hospital-travel">{() => <UkSalon/>}</Route>
       <Route path="/uk/industries/recruitment-hr">{() => <UkHr/>}</Route>
-      <Route path="/uk/industries/government">{() => <UkSalon/>}</Route>
       <Route path="/uk/industries/medical-clinic">{() => <UkMedical/>}</Route>
-      <Route path="/uk/industries/healthcare">{() => <UkHealthcare/>}</Route>
-      <Route path="/uk/industries/legal">{() => <UkLaw/>}</Route>
-      <Route path="/uk/industries/real-estate">{() => <UkRealEstate/>}</Route>
       <Route path="/uk/industries/education">{() => <UkEducation/>}</Route>
+      <Route path="/uk/industries/real-estate">{() => <UkRealEstate/>}</Route>
+      <Route path="/uk/industries/legal">{() => <UkLaw/>}</Route>
+
+      <Route path="/uk/industries/hospital-travel">{() => <UkSalon/>}</Route>
+      <Route path="/uk/industries/government">{() => <UkSalon/>}</Route>
+      <Route path="/uk/industries/healthcare">{() => <UkHealthcare/>}</Route>
       <Route path="/uk/industries/automotive">{() => <UkAutomotive/>}</Route>
       <Route path="/uk/industries/tradies">{() => <UkTradies/>}</Route>
       <Route path="/uk/industries/mechanic-shop">{() => <UkMechanic/>}</Route>
@@ -802,6 +803,7 @@ export default function App() {
           <Route path="/au/blog/best-ai-answering-service-law-firms-australia">{() => <BestAIAnsweringServiceLawFirmsAustralia />}</Route>
           <Route path="/au/blog/best-virtual-answering-services-small-businesses">{() => <BestVirtualAnsweringServicesSmallBusinesses />}</Route>
           <Route path="/blog/2am-missed-calls-no-answer">{() => <TwoAMMissedCallsNoAnswer />}</Route>
+          <Route path="/blog/how-much-does-it-cost-to-outsource-customer-service">{() => <HowMuchOutsourceCustomerService />}</Route>
           <Route path="/blog/callacy-vs-traditional-receptionist-front-office-comparison">{() => <CallacyVsTraditionalReceptionist />}</Route>
           <Route path="/blog/can-ai-send-quotes-invoices-automatically-small-business">{() => <CanAISendQuotesInvoicesAutomatically />}</Route>
           {/* <Route path="/blog/ai-quotes-invoices-automatically-small-business">{() => <AIQuotesInvoicesAutomaticallySmallBusiness />}</Route> */}

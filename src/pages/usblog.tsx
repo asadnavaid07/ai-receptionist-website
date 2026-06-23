@@ -29,6 +29,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/how-much-does-it-cost-to-outsource-customer-service",
+    title: "How Much Does It Cost to Outsource Customer Service in 2026?",
+    excerpt: "Real 2026 pricing for outsourced customer service models, hidden costs, and how to calculate your actual budget before signing anything.",
+    icon: DollarSign,
+    color: "from-emerald-500 to-teal-600",
+    category: "Pricing",
+    readTime: "15 min",
+  },
+  {
     slug: "/blog/top-ai-powered-crm-small-businesses-2026",
     title: "Top AI-Powered CRM for Small Businesses in 2026",
     excerpt: "The best AI CRM for small businesses automates lead scoring, follow-ups, and pipeline management without a dedicated sales team. Here are the top picks for 2026.",
