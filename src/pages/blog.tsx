@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/best-ai-receptionists-australia",
+    title: "The Best AI Receptionist Platforms in Australia Compared for 2026",
+    excerpt: "Compare the best AI receptionist platforms in Australia for 2026. See pricing in AUD, features, integrations, pros, cons, and which platform fits your business.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Comparison",
+    readTime: "16 min",
+  },
+  {
     slug: "/au/blog/ai-voice-agents-small-business-never-miss-call-examples",
     title: "10 Real Examples of How AI Voice Agents Help Small Businesses Never Miss a Call",
     excerpt: "62% of Australian small business calls go unanswered. See 10 real examples of AI voice agents recovering lost revenue 24/7 across trades, dental, legal, real estate, hospitality, and more.",

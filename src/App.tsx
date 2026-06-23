@@ -168,6 +168,7 @@ const BestAIVirtualReceptionistHvacAU=lazy(()=>import("@/pages/blog/best-ai-virt
 const CallacyVsNexwin=lazy(()=>import("@/pages/blog/callacy-vs-nexwin-ai-receptionist-australia"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
+const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
 const HowCallacyAutomatesFrontDeskTradiesAU=lazy(()=>import("@/pages/blog/how-callacy-automates-front-desk-tradies-australia"));
 const BestAIAirConditioningAU=lazy(()=>import("@/pages/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia"));
 const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
@@ -829,6 +830,7 @@ export default function App() {
  <Route path="/au/blog/callacy-vs-nexwin-ai-receptionist-australia">{() => <CallacyVsNexwin />}</Route>
  <Route path="/au/blog/ai-outbound-calling-home-service-businesses-australia">{() => <AIOutboundCallingHomeServiceAU />}</Route>
  <Route path="/au/blog/ai-voice-agents-small-business-never-miss-call-examples">{() => <AIVoiceAgentsSmallBusinessExamplesAU />}</Route>
+ <Route path="/au/blog/best-ai-receptionists-australia">{() => <BestAIReceptionistsAustralia />}</Route>
  <Route path="/au/blog/how-callacy-automates-front-desk-tradies-australia">{() => <HowCallacyAutomatesFrontDeskTradiesAU />}</Route>
  <Route path="/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia">{() => <BestAIAirConditioningAU />}</Route>
 
