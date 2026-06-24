@@ -123,6 +123,7 @@ const BestAIAnsweringServiceLawFirmsAustralia = lazy(() => import("@/pages/blog/
 const BestVirtualAnsweringServicesSmallBusinesses = lazy(() => import("@/pages/blog/best-virtual-answering-services-small-businesses"));
 const TwoAMMissedCallsNoAnswer = lazy(() => import("@/pages/blog/2am-missed-calls-no-answer"));
 const HowMuchOutsourceCustomerService = lazy(() => import("@/pages/blog/how-much-does-it-cost-to-outsource-customer-service"));
+const WhatToAvoidCustomerServiceOutsourcing = lazy(() => import("@/pages/blog/what-to-avoid-customer-service-outsourcing-company"));
 const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/blog/ai-quotes-invoices-automatically-small-business"));
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
 const CanAISendQuotesInvoicesAutomatically = lazy(() => import("@/pages/blog/can-ai-send-quotes-invoices-automatically-small-business"));
@@ -808,6 +809,7 @@ export default function App() {
           <Route path="/au/blog/best-virtual-answering-services-small-businesses">{() => <BestVirtualAnsweringServicesSmallBusinesses />}</Route>
           <Route path="/blog/2am-missed-calls-no-answer">{() => <TwoAMMissedCallsNoAnswer />}</Route>
           <Route path="/blog/how-much-does-it-cost-to-outsource-customer-service">{() => <HowMuchOutsourceCustomerService />}</Route>
+          <Route path="/blog/what-to-avoid-customer-service-outsourcing-company">{() => <WhatToAvoidCustomerServiceOutsourcing />}</Route>
           <Route path="/blog/callacy-vs-traditional-receptionist-front-office-comparison">{() => <CallacyVsTraditionalReceptionist />}</Route>
           <Route path="/blog/can-ai-send-quotes-invoices-automatically-small-business">{() => <CanAISendQuotesInvoicesAutomatically />}</Route>
           {/* <Route path="/blog/ai-quotes-invoices-automatically-small-business">{() => <AIQuotesInvoicesAutomaticallySmallBusiness />}</Route> */}

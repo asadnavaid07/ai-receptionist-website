@@ -22,12 +22,22 @@ import {
   Route,
   Calendar,
   Sparkles,
-  TrendingUp
+  TrendingUp,
+  AlertTriangle
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
+  {
+    slug: "/blog/what-to-avoid-customer-service-outsourcing-company",
+    title: "What to Avoid in a Customer Service Outsourcing Company (2026 Guide)",
+    excerpt: "Picking the wrong outsourcing partner costs more than hiring in-house. Here are the 10 red flags to avoid — from hidden attrition costs to SLAs that mean nothing.",
+    icon: AlertTriangle,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "14 min",
+  },
   {
     slug: "/blog/how-much-does-it-cost-to-outsource-customer-service",
     title: "How Much Does It Cost to Outsource Customer Service in 2026?",
