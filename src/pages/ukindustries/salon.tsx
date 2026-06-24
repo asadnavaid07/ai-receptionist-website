@@ -45,149 +45,151 @@ const { slug } = useParams();
   .join(" ");
 const bottleneckCards = [
   {
-    icon: Clock,
-    title: "Missed after-hours calls",
+    icon: Phone,
+    title: "Clients call when you are with someone",
     description:
-      "A client tries to book a blowout at 9 PM and gets voicemail. By morning, they've already scheduled with a competitor. After-hours availability is no longer optional. It's expected."
+      "Your team is mid-treatment, at the basin, or with a client at the desk. The phone rings and nobody can get to it. That caller was ready to book and they will not ring again."
+  },
+  {
+    icon: Clock,
+    title: "Evening and weekend calls reach voicemail",
+    description:
+      "Clients browse and book on their own schedule. Sunday afternoons and weekday evenings are peak booking times for most salons. When those calls hit voicemail, the booking goes elsewhere."
   },
   {
     icon: Calendar,
-    title: "Manual viewing scheduling",
+    title: "Saturdays are chaos for the phone",
     description:
-      "Receptionists juggling walk-ins, the phone, and check-outs can't give every caller the attention they deserve. Double bookings and missed slots cost your business more than you realize.."
-  },
-  {
-    icon: Phone,
-    title: "Long hold times",
-    description:
-      "Nobody calls a spa to sit on hold. When wait times stretch beyond a few rings, clients hang up and often don't call back. Every dropped call is a dropped appointment."
-  },
-  {
-    icon: FileText,
-    title: "Repetitive FAQ overload",
-    description:
-      "How long does a facial take? Do you offer gel nails? What's your cancellation policy? Your team answers the same questions dozens of times a day. That's time better spent on clients already in the chair."
-  },
-  {
-    icon: User,
-    title: "Lead overload during peak hours",
-    description:
-      "Peak hours hit hard. One receptionist handling five things at once leads to mistakes, stressed staff, and a client experience that doesn't match the quality of your services."
+      "Your busiest day is the hardest day to answer calls. Callacy handles every Saturday call simultaneously so your team can stay focused on the clients who are already in the chair."
   },
   {
     icon: AlertTriangle,
-    title: "Hot leads missed",
+    title: "Cancellations leave gaps that nobody fills in time",
     description:
-      " A client has an allergy concern, a same-day reschedule, or an urgent question. When no one picks up, trust erodes, and five-star reviews become three-star reviews."
+      "A last-minute cancellation needs a quick replacement. Without someone free to work the waitlist and make calls, that slot stays empty. Callacy manages the rebooking process immediately so nothing goes to waste."
+  },
+  {
+    icon: User,
+    title: "New callers do not get a second chance",
+    description:
+      "A potential new client who cannot get through will not try again. They will find a salon that picked up. That is not just one lost appointment. It is a client relationship that never started."
+  },
+  {
+    icon: FileText,
+    title: "Routine questions eat into treatment time",
+    description:
+      "Do you do lash lifts? How long does a full head of foils take? What is the price for a sports massage? These questions come in constantly. Callacy answers all of them so your team can stay where they are needed."
   }
 ];
 const howItWorks = [
   {icon: <PhoneCall className="w-6 h-6" />,
     id: 1,
-    title: "AI answers every incoming call",
+    title: "It Answers Every Incoming Call",
     description:
-      "It answers every incoming call. No rings go unanswered. Callacy picks up immediately and greets each client personally if they're a returning contact."
+      "Every call is picked up on the first ring with a warm, friendly greeting. No hold time, no voicemail, no client wondering whether you are even taking bookings."
   },
   {icon: <Brain className="w-6 h-6" />,
     id: 2,
-    title: "Understands intent and speaks naturally",
+    title: "It Understands and Responds Intelligently",
     description:
-      "Understands intent and speaks naturally. Callacy listens, identifies what the caller needs, and responds clearly, just like a trained member of your front desk team."
+      "Callacy identifies what the caller needs, whether that is a new booking, a treatment question, a cancellation, or a pricing query, and responds in a natural, welcoming tone that matches the feel of your salon."
   },
   {icon: <BookOpen className="w-6 h-6" />,
     id: 3,
-    title: "Books, routes, or resolves instantly",
+    title: "It Books, Resolves, or Passes On Instantly",
     description:
-      "Books, routes, or resolves instantly. Appointments get scheduled, messages get logged, and urgent calls get escalated, all in real time without delays."
+      "Appointment confirmed in your live diary. Question answered accurately. Or call passed to the right member of your team with full context. All done before the caller hangs up."
   }
 ];
 
  const realEstateWorkflows = [
-  "Property viewing scheduling",
-  "New listing inquiries",
-  "Rental property questions",
-  "Buyer pre-qualification",
-  "Hot lead routing",
-  "Follow-up reminders",
-  "Mortgage and financing FAQs",
-  "Commission and fee inquiries",
-  "Open house registrations",
-  "Tenant maintenance requests"
+  "New treatment and appointment bookings",
+  "Cancellation handling and rebooking",
+  "Bridal and group spa day enquiries",
+  "Pricing and package queries",
+  "Patch test and consultation bookings",
+  "Waitlist and last-minute slot management",
+  "Gift voucher and loyalty scheme queries",
+  "Student and promotional discount enquiries",
+  "Complaint and aftercare follow-up calls",
+  "Product and retail recommendation queries",
+  "Opening hours and parking questions",
+  "Out-of-hours and late evening booking calls"
 ];
 
   const integrations = [
-  { name: "HubSpot", logo: "📊" },
-  { name: "Salesforce", logo: "☁️" },
+  { name: "Treatwell", logo: "💆" },
+  { name: "Fresha", logo: "💅" },
+  { name: "Phorest", logo: "✂️" },
+  { name: "Vagaro", logo: "🧖" },
   { name: "Google Calendar", logo: "📅" },
-  { name: "Zapier", logo: "⚡" },
-  { name: "Cliniko", logo: "🏥" },
-  { name: "Zocdoc", logo: "📋" }
+  { name: "Zapier", logo: "⚡" }
 ];
 
 const faqs = [
   {
-    question: " Can Callacy book appointments directly into our system?",
+    question: "Can Callacy book appointments into our existing salon software in real time?",
     answer:
-      "Yes. Callacy connects with most major salon and spa booking platforms through its integration layer. It reads your availability in real time and schedules clients without any manual steps required from your team."
+      "Yes. Callacy connects with Treatwell, Fresha, Phorest, Vagaro, and other platforms to book appointments, handle cancellations, and update your diary as calls come in. No manual input needed and no risk of double bookings."
   },
   {
-    question: "How are urgent client calls handled? ",
+    question: "How does Callacy manage last-minute cancellations and empty slots?",
     answer:
-      "Callacy uses intelligent call detection to identify situations that require immediate human attention. Those calls are escalated to the appropriate staff member right away, so nothing urgent ever falls through the cracks."
+      "When a client cancels, Callacy handles the conversation, releases the slot, and immediately offers available times from your waitlist or to the caller directly. Your diary fills back up without your team having to stop what they are doing."
   },
   {
-    question: "Is client information secure?",
+    question: "Can Callacy handle bridal party and group spa bookings?",
     answer:
-      "Absolutely. Enterprise-grade encryption and secure data handling keep your clients' personal information and deal details fully protected."
+      "Yes. Callacy is set up with your group packages, pricing, and availability. It handles the initial enquiry, captures all the relevant details, and passes everything to your senior team to finalise. No enquiry gets lost and no group booking falls through the cracks."
   },
   {
-    question: " How does it handle after-hours calls?",
+    question: "What happens when a client calls outside opening hours?",
     answer:
-      "Your call answering service for the salon runs 24/7. After-hours callers are greeted professionally, their requests are captured accurately, and your team receives a complete summary first thing the next morning."
+      "Callacy does not have opening hours. A client calling at 9pm to book for next weekend gets the same warm, professional response as one calling on a Tuesday morning. Every booking is confirmed or logged and ready for your team the next day."
   },
   {
-    question: "Can calls be routed to specific staff?",
+    question: "How is client information kept secure?",
     answer:
-      "Yes. You can configure routing preferences so that calls for specific services, locations, or team members go exactly where they need to."
+      "All client details, booking records, and call data are stored with full GDPR compliance and handled with the same level of care and discretion your clients would expect from your salon. Their personal information is never shared or used outside of the service."
   }
 ];
 
 const businessNeeds = [
   {
     icon: Clock,
-    title: "24/7 Answering",
+    title: "24/7 Call Answering",
     description:
-      "Your spa virtual receptionist never clocks out. Every call gets answered, day or night, weekends included."
+      "Every client gets through at any hour. No voicemail, no missed appointment, no booking that should have been yours going somewhere else."
   },
   {
     icon: CalendarCheck,
-    title: "Appointment Scheduling",
+    title: "Real-Time Appointment Booking",
     description:
-      " Callacy syncs with your booking system and fills your calendar without back-and-forth."
+      "Callacy books treatments and consultations directly into your live diary with no double bookings and no calls back needed to confirm."
+  },
+  {
+    icon: User,
+    title: "New Client Handling",
+    description:
+      "Captures the treatment, preferred timing, and any relevant client notes before confirming the booking so your team knows exactly who is coming in and why."
   },
   {
     icon: MessageSquare,
-    title: " Intelligent Triage",
+    title: "Cancellation and Waitlist Management",
     description:
-      "Urgent calls get escalated. Routine inquiries get resolved. Your team only gets pulled in when it matters"
-  },
-  {
-    icon: Shield,
-    title: "HIPAA Complian",
-    description:
-      "Client information is handled with full confidentiality and compliance at every step."
+      "Cancellations are handled on the spot and available replacement slots offered immediately. Your diary fills back up without anyone on your team having to manage it manually."
   },
   {
     icon: PhoneIncoming,
-    title: "Zero Wait Times",
+    title: "No Hold Times",
     description:
-      "Every caller is greeted immediately. No hold music. No voicemail. No frustration."
+      "Every call is answered the moment it comes in. No client sits on hold and no booking gets lost because the line was engaged."
   },
   {
-    icon: AlertCircle,
-    title: "Emergency Detection",
+    icon: Shield,
+    title: "GDPR-Compliant Client Data Handling",
     description:
-      "Callacy recognizes when a client needs immediate attention and routes the call accordingly."
+      "All client records, booking details, and call data are stored and handled in full compliance with UK data protection law."
   }
 ];
 
@@ -204,7 +206,7 @@ const businessNeeds = [
             <li className="text-gray-400 dark:text-gray-600">›</li>
             <li><a href="/uk/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li className="text-black dark:text-white">Salons & Spa</li>
+            <li className="text-black dark:text-white">Salon and Spa</li>
           </ol>
         </nav>
 
@@ -226,7 +228,7 @@ const businessNeeds = [
                 <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">Salons and Spas</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-     Most salons and spas lose 30% of their bookings to missed calls. Not bad service, not bad pricing, just an unanswered phone. Callacy fixes that. Your salon gets a 24/7 AI receptionist that picks up every call, books every appointment, and keeps your schedule full without adding a single task to your team.
+     Your clients come to you to feel their best. That feeling should start the moment they pick up the phone. Callacy answers every call, fills every booking slot, and keeps your diary moving so your team can deliver the experience your clients came for without ever being pulled to the front desk.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
@@ -242,7 +244,7 @@ const businessNeeds = [
            <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
                   <Shield className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">HIPAA Compliant</span>
+                  <span className="font-medium">GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-6 h-6 text-blue-500" />
@@ -294,12 +296,12 @@ const businessNeeds = [
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 dark:text-white  text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <p className="text-red-500 dark:text-white  text-sm font-medium mb-4">THE PROBLEM</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white  mb-8">
-              Phone Calls Shouldn't Slow Down Your Business
+              Your Diary Has Gaps That Should Not Be There
               </h1>
               {/* <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-               Phone lines are the lifeline of any clinic, but they are also the biggest source of stress for your front desk. Here is where most practices lose patients and time:
+               Every missed call is a booking that did not happen. In a salon or spa, those add up faster than most owners realise. Here is exactly where the appointments are slipping away:
               </p> */}
             </motion.div>
 
@@ -338,21 +340,21 @@ const businessNeeds = [
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer calls any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Always available for salon and spa calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Hi, I'd like to book a deep tissue massage for this Saturday.</p>
+                    <p className="text-white text-sm font-medium">I am looking to book a deep tissue massage for two people on a Saturday.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Absolutely! I have 11 AM and 3 PM available. Which works better for you?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I have a couples slot available this Saturday at 11am. Shall I book that in for you?</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer calls any time of day</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Whether it's 7 AM before your stylists arrive or late at night after your last client has left, your salon's virtual receptionist is always on. Callacy picks up every call, captures the right information, and keeps your schedule filled without putting anyone on hold.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Always Available. Always Professional.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">The experience your clients have at your salon starts long before they arrive. It starts with the call. A warm, confident response when they ring tells them they made the right choice before they have even sat in the chair. A voicemail tells them something very different. Callacy makes sure every caller gets that first impression right, whatever time they call and however busy your team is at that moment. Education providers and legal practices have come to rely on Callacy for exactly this reason: because the quality of the first contact shapes everything that follows, and that standard cannot afford to slip.</p>
               </motion.div>
             </div>
           </div>
@@ -363,19 +365,19 @@ const businessNeeds = [
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate Routine Phone Calls, Capture Client Information.</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Your front desk handles a high volume of predictable calls every single day. Callacy takes over those repetitive tasks, answering service inquiries, collecting client details, and confirming appointments, so your team can focus on delivering exceptional experiences inside the salon.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop Interrupting Treatments to Answer the Phone</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">A stylist who has to stop mid-blow-dry to answer a booking enquiry is not delivering the experience your clients pay for. A <Link href='/uk/industries/physiotherapist' className='text-primary '>therapist</Link> who breaks a massage to check availability is not doing their best work. Callacy removes that conflict entirely. Every inbound call is handled without your team needing to move. Set it up once with your services, your prices, and your diary. It takes bookings, answers questions, and manages cancellations from that point on so your team can stay exactly where they should be.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Stop losing time on routine calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">I need to check a product option before my keratin treatment.</p>
+                    <p className="text-white text-sm font-medium">Do you offer a student discount on cuts and blow-dries?</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">No problem! I've flagged that for your stylist and added it to your appointment notes.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Yes, we offer 20 percent off for students with a valid ID. Would you like to book an appointment?</p>
                   </div>
                 </div>
               </motion.div>
@@ -388,21 +390,21 @@ const businessNeeds = [
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Message summaries that actually make sense" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">We need to move in by the first of next month, is that possible?</p>
+                    <p className="text-white text-sm font-medium">I want to complain about my colour from last week. It has already started fading.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Absolutely. I'll flag this as urgent and have an agent call you back within the hour to confirm availability.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I am sorry to hear that. I will make sure the salon manager gets back to you today to arrange a review appointment.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take Messages with 99.8% Transcription Accuracy</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Never lose a client detail again. Callacy transcribes every call with near-perfect accuracy, routes the right messages to the right team member, and keeps a clear record of every interaction. Your staff walks in each morning with a full picture. No sticky notes, no guesswork.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Call Summaries That Actually Make Sense</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">After a full day of treatments, your team should not have to sift through voicemails to figure out who called, what they wanted, and whether it is urgent. Callacy logs every call with the detail that actually matters, the client's name, the reason they rang, whether it was a booking, a cancellation, a complaint, or a general query, and flags anything that needs immediate attention. A clean summary is ready for your team at the end of every session so the diary is accurate, no message is missed, and no client feels forgotten.</p>
               </motion.div>
             </div>
           </div>
@@ -415,7 +417,7 @@ const businessNeeds = [
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Spa Needs</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Salon or Spa Needs to Keep Every Call and Every Booking Under Control</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -477,11 +479,11 @@ const businessNeeds = [
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Unlimited call capacity",
-                    "Instant Pickup (under 1 sec)",
-                    "24/7 available, any given day",
-                    "No sick days, no breaks, no turnover",
-                    "Up to 40% cost reduction",
+                    "24/7 including evenings, weekends, and bank holidays",
+                    "Picks up within a fraction of a second, no hold",
+                    "Manages unlimited simultaneous calls at any volume",
+                    "No absence, no gaps, consistent every time",
+                    "Considerably lower than a dedicated salon receptionist",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -505,11 +507,11 @@ const businessNeeds = [
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Limited to business hours",
-                    "Hold times and busy tones",
-                    "Capped by staff numbers",
-                    "Affected by absences and resignations",
-                    "High recurring salary costs",
+                    "Reception hours only, voicemail outside those times",
+                    "Callers wait or hang up when the desk is occupied",
+                    "One call at a time, others go to hold or voicemail",
+                    "Staff illness and holidays leave the phones uncovered",
+                    "Salary, employment costs, training, and ongoing overhead",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
@@ -531,18 +533,18 @@ const businessNeeds = [
         viewport={{ once: true }}
       >
         <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-          YOUR AI REAL ESTATE RECEPTIONIST
+          YOUR AI SALON AND SPA RECEPTIONIST
         </p>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Your AI Real Estate Receptionist Handles Calls Like Your Best Agent
+          Your AI Receptionist Handles Salon and Spa Calls Like Your Most Welcoming Front Desk Team Member
         </h2>
 
         <div className="space-y-8">
           {[
             {
               title: "Natural Conversation Flow",
-              body: "Callacy doesn't sound like a bot. It engages buyers, sellers, landlords, and tenants naturally, follows the conversation, and adapts based on what each caller actually needs.",
+              body: "Callacy speaks the language of beauty and wellness. Balayage, Dermaplaning, hot stone therapy, lash extensions, gel overlays. It handles every treatment enquiry with confidence so clients feel they are speaking to someone who knows your salon inside out.",
               color: "text-blue-600 dark:text-blue-300",
               bg: "bg-blue-600 dark:bg-blue-500/15",
               border: "dark:border-blue-500/30",
@@ -550,8 +552,8 @@ const businessNeeds = [
               glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
             },
             {
-              title: "Intelligent Routing",
-              body: "Not every call needs to reach your team. Callacy identifies the purpose of each call and routes it directly to the right agent, property manager, or process, reducing interruptions and missed opportunities.",
+              title: "Intelligent Call Routing",
+              body: "Standard bookings go straight into the diary. Treatment consultations are flagged for the right therapist or stylist. Complaints and complex requests are passed to your senior team. Every call lands where it needs to without anyone on your staff having to intervene.",
               color: "text-purple-600 dark:text-purple-300",
               bg: "bg-purple-600 dark:bg-purple-500/15",
               border: "dark:border-purple-500/30",
@@ -559,8 +561,8 @@ const businessNeeds = [
               glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
             },
             {
-              title: "Seamless Integration",
-              body: "Callacy connects with your scheduling, CRM, and property management platforms, capturing information directly where your team already works. No manual entry and no information gaps.",
+              title: "Works With Your Existing Booking Platform",
+              body: "Callacy integrates with Treatwell, Fresha, Phorest, Vagaro, and other salon management tools so your diary stays accurate and up to date in real time. No new software and no changes to how your team already works.",
               color: "text-green-600 dark:text-green-300",
               bg: "bg-green-600 dark:bg-green-500/15",
               border: "dark:border-green-500/30",
@@ -612,19 +614,19 @@ const businessNeeds = [
                 icon: PhoneIncoming,
                 iconBg: "bg-background text-blue-600",
                 label: "Incoming Call",
-                desc: "A buyer, seller, landlord, tenant, or investor calls your agency seeking assistance.",
+                desc: "A client or new enquiry rings your salon or spa.",
               },
               {
                 icon: Zap,
                 iconBg: "bg-background text-purple-600",
-                label: "Callacy AI Answers",
-                desc: "AI identifies intent and determines the right action, whether it's a viewing request, listing inquiry, rental question, maintenance issue, or routing request.",
+                label: "AI Logic",
+                desc: "Callacy identifies the purpose of the call and takes the right action.",
               },
               {
                 icon: CalendarCheck,
                 iconBg: "bg-background text-green-600",
-                label: "Routes to Right Action",
-                desc: "Viewing scheduled, lead captured, maintenance request logged, or call routed instantly to the correct agent or property manager.",
+                label: "Outcome",
+                desc: "Booking confirmed, query resolved, or call passed to the right team member.",
               },
             ].map((step, i) => (
               <div key={i}>
@@ -676,7 +678,7 @@ const businessNeeds = [
           </div>
         </section>
 
-        {/* Built for Real Healthcare Workflows */}
+        {/* Built for Every Call a Salon or Spa Receives */}
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -685,7 +687,7 @@ const businessNeeds = [
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Healthcare Workflows</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call a Salon or Spa Receives</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -718,10 +720,10 @@ const businessNeeds = [
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools Your Salon Already Uses
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the software your healthcare clinic already uses.
+                Callacy connects with your existing booking platform and client management tools. No disruption to your current setup and nothing new for your team to get to grips with.
               </p>
             </motion.div>
 
@@ -804,10 +806,10 @@ const businessNeeds = [
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-Stop Missing Valuable Clients
+A Full Diary Starts With Answering Every Call
 </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-          Every missed call is a missed client and a lost appointment. With Callacy's dedicated answering service for salons and spas, your phones are answered professionally and responsively around the clock. Give your team the support they deserve and your clients the experience they expect.</p>
+          Every missed call is an appointment that went to the salon next door. Give your business a front desk that is always on, always welcoming, and always ready to keep your bookings coming in.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -824,7 +826,7 @@ Stop Missing Valuable Clients
                 </div>
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-blue-500" />
-                  <span>HIPAA Ready</span>
+                  <span>Booking Platform Ready</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <HeadphonesIcon className="w-4 h-4 text-purple-500" />

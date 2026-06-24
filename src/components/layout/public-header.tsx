@@ -394,6 +394,7 @@ const ukIndustries: NavItem[] = [
   { name: "Car Wash", href: "/uk/industries/car-wash", icon: Droplets },
   { name: "Mechanic shop", href: "/uk/industries/mechanic-shop", icon: Wrench },
   { name: "Car Dealership", href: "/uk/industries/car-dealership", icon: CarFront },
+   { name: "Salons & Spa", href: "/uk/industries/salon-and-spa", icon: Sparkles },
   // Home Services
   { name: "Plumbing", href: "/uk/industries/plumbing", icon: Droplets },
   { name: "HVAC", href: "/uk/industries/hvac", icon: Wind },
