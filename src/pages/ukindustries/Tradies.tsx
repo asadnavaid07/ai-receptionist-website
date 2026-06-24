@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
+  Phone,
+  ArrowRight,
   Check,
   Shield,
   Clock,
@@ -16,189 +18,179 @@ import {
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  Lock,
-  Phone,
-  ArrowRight,
-  PhoneCall,
+  ArrowDown,
   Brain,
-  Wrench,
-  Repeat,
-  PhoneMissed,
-  Receipt,
-  BarChart3,
-  Languages,
-  Plug,
-  ClipboardCheck,
+  PhoneCall,
+  BookOpen
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-import { Link } from "wouter";
 import HowItWorksCards from "@/components/Industry/HowItWorksCards";
+import { Link } from "wouter";
 
-export default function TradiesPage() {
+export default function Tradies() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "AI Phone Answering Service for Tradies | Callacy",
-    description:
-      "Every call answered, jobs booked, and leads followed up automatically. Callacy keeps your trade business moving while you focus on the work.",
+    title: "AI Receptionist for Tradies in the UK | Callacy",
+    description: "Callacy picks up every call, books every job, and handles every enquiry so no job goes unanswered just because your hands were full.",
     canonical: "https://callacy.com/uk/industries/tradies",
   });
-  const integrations = [
-    { name: "HubSpot", logo: "📊" },
-    { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "ServiceTitan", logo: "🔧" },
-    { name: "Tekmetric", logo: "🚗" },
-    { name: "Mitchell 1", logo: "🛠️" }
-  ];
 
-  const painPoints = [
+  const bottleneckCards = [
     {
       icon: Clock,
-      title: "Missed Calls After Hours",
+      title: "Calls Come In When You Are Mid-Job",
       description:
-        "Customers do not schedule emergencies. Callacy answers every call at any hour so no job inquiry ever goes cold.",
+        "You are fitting a bathroom, laying flooring, or rewiring a consumer unit. The phone rings and you cannot get to it. That caller needed someone this week and they found one. Callacy answers every call even when your hands are not free."
     },
     {
       icon: Calendar,
-      title: "Manual Job Booking",
+      title: "Morning and Evening Calls Fall Outside Your Working Hours",
       description:
-        "Taking a booking should not take three back-and-forth calls. Callacy books it on the spot and puts it straight into your calendar.",
+        "Customers call before work and after they get home. Both windows fall outside the time you are available to answer. Callacy covers those calls so no job enquiry slips away at the start or end of the day."
     },
-    {
-      icon: PhoneMissed,
-      title: "Leads That Never Get Followed Up",
-      description:
-        "Most tradies lose leads not because they are bad at the job but because nobody called back in time. Callacy handles outbound follow-up automatically.",
-    },
-    {
-      icon: HeadphonesIcon,
-      title: "Customers Left Waiting on Hold",
-      description:
-        "The moment someone hears music, they start Googling someone else. Callacy picks up instantly every single time.",
-    },
-    {
-      icon: Receipt,
-      title: "Quotes and Invoices Piling Up",
-      description:
-        "Admin work at the end of a long day kills productivity. Callacy automates quoting and invoicing so nothing gets delayed.",
-    },
-    {
-      icon: BarChart3,
-      title: "No Visibility Into the Business",
-      description:
-        "Without data, you are guessing. Callacy gives you a real-time analytics dashboard so you always know where your business stands.",
-    },
-  ];
-
-  const features = [
     {
       icon: Phone,
-      title: "AI Receptionist",
+      title: "Quote Calls Pull You Off the Job",
       description:
-        "Answer every call professionally, any time of day or night.",
+        "How much to fit a new boiler? Do you do loft conversions? What is the day rate for a plasterer? These questions come in constantly. Callacy handles all of them so you stay focused on the work in front of you."
     },
     {
-      icon: CalendarCheck,
-      title: "AI Appointment Booking",
+      icon: FileText,
+      title: "Emergency Calls Need an Immediate Response",
       description:
-        "Real-time scheduling that goes straight into your calendar without manual entry.",
+        "A burst pipe, a power cut, or a roof leak after a storm needs someone now. Callacy identifies the urgency in every call and routes emergency situations to the right person without delay."
     },
     {
-      icon: MessageSquare,
-      title: "Smart Call Routing",
+      icon: User,
+      title: "Busy Periods Create Call Surges You Cannot Absorb",
       description:
-        "Urgent calls reach the right person immediately, every time.",
+        "After a spell of bad weather, before a bank holiday, or during the summer renovation season, your phone does not stop. Callacy handles every call simultaneously so no job goes to a competitor just because lines were busy."
     },
     {
-      icon: PhoneCall,
-      title: "AI Outbound Calling",
+      icon: AlertTriangle,
+      title: "New Customers Call Once and Never Again",
       description:
-        "Follow up with leads automatically before they go cold.",
-    },
-    {
-      icon: Receipt,
-      title: "Automated Quoting and Invoicing",
-      description:
-        "Send quotes and invoices without the end-of-day admin pile-up.",
-    },
-    {
-      icon: BarChart3,
-      title: "Analytics Dashboard",
-      description:
-        "See exactly how your calls, leads, and bookings are performing in real time.",
-    },
+        "A homeowner who cannot get through will try the next tradie on their search results. That is not just a lost job. It is a lost customer who might have used you for years. Callacy makes sure every first call is always answered."
+    }
   ];
 
   const howItWorks = [
     {
+      icon: <PhoneCall className="w-6 h-6" />,
       id: 1,
-      icon: <PhoneCall className="w-7 h-7" />,
-      title: "Answers Every Incoming Call Instantly",
+      title: "It Answers Every Incoming Call",
       description:
-        "The moment a customer calls, Callacy is there. No hold music, no voicemail, no missed opportunities. Every caller gets a professional response tailored to your business from the very first ring.",
+        "Every call is picked up on the first ring with a professional, confident greeting. No hold time, no voicemail, no customer wondering if you are even available for new work."
     },
     {
+      icon: <Brain className="w-6 h-6" />,
       id: 2,
-      icon: <Brain className="w-7 h-7" />,
-      title: "Understands What the Customer Needs",
+      title: "It Understands and Responds Intelligently",
       description:
-        "Callacy listens and responds with the right information every time. It handles new bookings, rescheduling, lead qualification, and general customer questions without any input from your team.",
+        "Callacy identifies what the caller needs, whether that is a quote visit, an emergency call-out, a follow-up on an existing job, or a general trade enquiry, and responds in clear, straightforward English suited to your trade."
     },
     {
+      icon: <BookOpen className="w-6 h-6" />,
       id: 3,
-      icon: <CalendarCheck className="w-7 h-7" />,
-      title: "Books, Follows Up, or Escalates on the Spot",
+      title: "It Books, Logs, or Escalates Instantly",
       description:
-        "Depending on what the customer needs, Callacy books the job, sends an automated follow-up, routes an urgent call, or closes the interaction cleanly. Your team only gets involved when it genuinely matters.",
-    },
+        "Job confirmed and added to your diary. Site visit scheduled with full address and job details captured. Or emergency call escalated immediately. Everything handled before the customer hangs up."
+    }
   ];
 
-  const operatesOn = [
-    "Inbound call answering and job booking",
-    "Outbound lead follow-up and qualification",
-    "After-hours message capture and delivery",
-    "Automated quoting and invoicing",
-    "Smart scheduling and calendar management",
-    "Customer communication tracking across every channel",
-    "Multilingual customer support",
-    "Real-time analytics and performance reporting",
+  const hvacWorkflows = [
+    "New job and quote enquiries",
+    "Emergency call-out requests",
+    "Site visit and survey bookings",
+    "Repeat customer booking calls",
+    "Landlord and letting agent enquiries",
+    "Insurance and damage repair calls",
+    "Materials and availability questions",
+    "Day rate and pricing enquiries",
+    "Planning and permitted development queries",
+    "Snagging and remedial work calls",
+    "Subcontractor and trade enquiries",
+    "Out-of-hours and weekend emergency cover"
+  ];
+
+  const integrations = [
+    { name: "Jobber", logo: "🛠️" },
+    { name: "Checkatrade", logo: "✅" },
+    { name: "Salesforce", logo: "☁️" },
+    { name: "Google Calendar", logo: "📅" },
+    { name: "Zapier", logo: "⚡" },
+    { name: "WhatsApp Business", logo: "💬" }
   ];
 
   const faqs = [
     {
-      question: "Does Callacy only handle phone calls?",
+      question: "Can Callacy book site visits and quote appointments into my diary?",
       answer:
-        "No. Callacy manages phone calls, live website chat, SMS text messages, outbound calling, and automated email all from one platform.",
+        "Yes. Callacy integrates with Jobber and other job management platforms to book site visits, quote appointments, and job start dates directly into your existing schedule. No manual input needed and no risk of double bookings."
     },
     {
-      question: "Can Callacy follow up with leads automatically?",
+      question: "How does Callacy handle emergency call-outs?",
       answer:
-        "Yes. Callacy uses AI outbound calling and automated text and email follow-ups to reach leads before they go cold without any manual effort from your team.",
+        "When a caller reports an emergency such as a burst pipe, an electrical fault, or structural damage after a storm, Callacy identifies the urgency immediately and routes the call to the right person without delay. No emergency job sits in a voicemail queue."
     },
     {
-      question: "Can I customize how Callacy sounds for my business?",
+      question: "Can Callacy capture the job details I need before arriving on site?",
       answer:
-        "Yes. You can train your agent to speak in your brand voice, collect the specific information you need, and represent your business exactly the way you want.",
+        "Yes. Callacy takes the customer's name, full address, the type of work needed, and any relevant details about the situation before confirming the job. You arrive at every site already knowing what you are walking into."
     },
     {
-      question: "What happens when an urgent call comes in?",
+      question: "What happens to calls received outside of my working hours?",
       answer:
-        "Callacy identifies urgency from the customer's tone and language and routes the call to the right team member immediately so nothing critical gets missed.",
+        "Callacy covers every hour. A customer calling on a Sunday evening about a leak or first thing Monday morning about a kitchen refit gets the same professional response as one calling during the working week. All jobs are confirmed or logged and ready for you."
     },
     {
-      question: "Does Callacy work with the software I already use?",
+      question: "Can calls be routed to different tradespeople depending on the job type or location?",
       answer:
-        "Yes. Callacy connects with most job management, CRM, and scheduling platforms through direct API connections and Zapier.",
+        "Yes. Callacy routes calls according to the coverage areas, trade specialisms, and availability you set. Emergency call-outs, quote requests, and follow-up visits each reach the right person automatically with no manual coordination needed from you."
+    }
+  ];
+
+  const businessNeeds = [
+    {
+      icon: Clock,
+      title: "24/7 Call Answering",
+      description:
+        "Customers can call to book, enquire, or report an emergency at any hour. Every call gets a professional response with no answerphone and no missed job."
     },
     {
-      question: "Is my customer data secure?",
-      answer:
-        "Every call, transcript, and customer record is protected with business-grade encryption and strict data handling practices.",
+      icon: CalendarCheck,
+      title: "Job Booking and Scheduling",
+      description:
+        "Callacy books site visits, quote appointments, and job start dates directly into your diary with no double bookings and no manual input required."
     },
+    {
+      icon: MessageSquare,
+      title: "Customer and Job Detail Capture",
+      description:
+        "Captures the caller's name, address, the type of work needed, and the urgency level before confirming the job so you arrive at every site already knowing what to expect."
+    },
+    {
+      icon: Shield,
+      title: "Emergency Call Escalation",
+      description:
+        "Burst pipes, electrical faults, structural damage, and other urgent situations are identified immediately and routed to the right person. No emergency job sits unattended."
+    },
+    {
+      icon: PhoneIncoming,
+      title: "Zero Hold Times",
+      description:
+        "Every call is answered the moment it comes in. No customer sits on hold and no job goes to another tradie because the phone rang out."
+    },
+    {
+      icon: AlertCircle,
+      title: "GDPR-Compliant Customer Data Handling",
+      description:
+        "All customer details, job records, and call data are stored and processed in full compliance with UK data protection law."
+    }
   ];
 
   return (
@@ -218,26 +210,25 @@ export default function TradiesPage() {
           </ol>
         </nav>
 
-        {/* ── SECTION 1: HERO ── */}
-        <section className="py-16 bg-white dark:bg-transparent">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Hero Section */}
+        <section className="relative py-16 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0" />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
+              className="text-center mb-12"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
-                <Wrench className="w-3.5 h-3.5" />
+                <Phone className="w-3.5 h-3.5" />
                 Tradies
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight">
-                AI Receptionist for Tradies{" "}
-                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">That Never Misses a Call</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for
+                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent"> Tradies</span>
               </h1>
-              <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-                Trade businesses run on calls, and calls run on speed. Callacy answers every one, books
-                the job, follows up with the lead, and keeps your back office moving so you never have
-                to choose between the work and the phone.
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                You are on the tools, on the roof, or under the floorboards. The phone rings and you cannot answer. Callacy picks up every call, books every job, and handles every enquiry so no job goes unanswered just because your hands were full.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
@@ -246,49 +237,43 @@ export default function TradiesPage() {
                   <ArrowRight className="w-5 h-5" />
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
+            </motion.div>
+
+            {/* Statistics */}
+           <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-6 h-6 text-green-500" />
+                  <span className="font-medium">GDPR Compliant</span>
+                </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-6 h-6 text-blue-500" />
-                  <span className="font-medium">24/7 Availability</span>
+                  <span className="font-medium">24/7 Available</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Zap className="w-6 h-6 text-yellow-500" />
-                  <span className="font-medium">0.2s Response Time</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">98% Accuracy</span>
+                  <span className="font-medium">98% Caller Satisfaction</span>
                 </div>
               </div>
-            </motion.div>
           </div>
         </section>
 
-        {/* ── SECTION 2: PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+        {/* Bottleneck Section */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                The Bottleneck
-              </p>
-              <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-6">
-                Your Trade Business Is Losing Jobs It Does Not Even Know About
+              <p className="text-red-500 dark:text-white text-sm font-medium mb-4">THE BOTTLENECK</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white mb-8">
+                Every Call You Miss Is a Job Someone Else Just Picked Up
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">
-                While you are on a roof, fixing a burst pipe, or wiring a new panel, customers are
-                calling, texting, and clicking away to your competitors. The problem is not the work.
-                The problem is everything happening around it that nobody is managing. Here is where
-                most trade businesses lose the most.
-              </p>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {painPoints.map((card, index) => {
+              {bottleneckCards.map((card, index) => {
                 const gradients = [
                   "from-rose-500 to-pink-600",
                   "from-violet-500 to-purple-600",
@@ -299,137 +284,68 @@ export default function TradiesPage() {
                 ];
                 const grad = gradients[index % gradients.length];
                 return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <card.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
-                  </motion.div>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <card.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
+                </motion.div>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 3: FEATURE — ANSWER CALLS ANYTIME ── */}
+        {/* Feature 1 — Answer Calls Any Time */}
         <section className="bg-black dark:bg-transparent text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/answer-calls-anytime.webp"
-                  alt="Answer every customer call at any time"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every tradie call day night or holiday" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Customer
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      I need someone out today, it is pretty urgent.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                    <p className="text-white text-sm font-medium">I need a carpenter to fit some built-in wardrobes. Are you taking on new work at the moment?</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Understood. I have availability at 1 PM and 3 PM today. Which works better for you?
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Yes, we are. Can I take your name and a rough idea of the job? I will get someone to call you back today to discuss and arrange a quote.</p>
                   </div>
                 </div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  24/7 Answering Service for Tradies
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Answer Every Customer Call at Any Time of Day
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Callacy works as a full-time answering service for your trade business, available
-                  around the clock including nights, weekends, and public holidays. Unlike voicemail or
-                  a generic <Link href='/solutions/ai-call-center' className='underline text-primary'>call center</Link>, it knows how to handle trade calls, greets every customer
-                  professionally, collects the right job details, and routes each call based on how
-                  urgent it is so your team stays in control without being stuck by the phone.
-                </p>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Always Available. Always Professional.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Customers calling a tradie have usually already decided they want the work done. What they have not decided is who is going to do it. The tradie who answers first with a confident, helpful response wins the job more often than not. <Link href='/uk/industries/electrician' className='text-primary'>Electricians</Link> understand this as well as anyone because a homeowner with a fuse board problem or a failed socket is not going to wait around. <Link href='/uk/industries/plumbing' className='text-primary'>Plumbing businesses </Link>face exactly the same pressure every day, especially when a leak or a boiler breakdown turns an ordinary Monday into an emergency. Across the trades, speed of response and quality of that first call are what separate the businesses that stay fully booked from the ones that are always chasing work, and Callacy makes sure yours is always the one that picks up.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 4: FEATURE — AUTOMATE ROUTINE CALLS ── */}
+        {/* Feature 2 — Automate Routine Calls */}
         <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Automated Job Booking for Tradies
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Book Jobs Faster and Capture Every Detail Automatically
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Whether a <Link href='/industries/plumbing'  className='text-primary underline'>plumber</Link> is wrapping up a repair, an <Link href='/industries/electrician' className='text-primary underline'>electrician</Link> is mid-job, or an <Link href='/industries/hvac' className='text-primary underline'>HVAC technician</Link> is out on a call, Callacy keeps the bookings coming in. Customers can
-                  schedule, reschedule, or confirm jobs directly over the phone and every detail
-                  including customer name, job type, property address, and preferred time slot goes
-                  straight into your system the moment the call ends without any manual effort from
-                  your team.
-                </p>
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop Stepping Off the Job Every Time the Phone Rings</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Every call you take mid-job is a distraction that slows you down and costs you money. Every missed call is a job that went somewhere else. Callacy handles every inbound call so you only need to know about a job when it is confirmed and ready for you. Set it up once with your trade, your service area, and your availability. It handles enquiries, books jobs, and captures all the details you need before you arrive without you ever having to put your tools down.</p>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/automate-routine-calls.webp"
-                  alt="Automate routine phone calls"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine tradie phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Customer
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      Can I move my Wednesday booking to sometime Friday?
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                    <p className="text-white text-sm font-medium">How much would you charge to retile a bathroom floor? It is about eight square metres.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Done. I have moved your booking to Friday at 11 AM. You will receive a confirmation shortly.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">For eight square metres, tiling typically starts from around £350 for labour. Would you like to book a visit for a proper quote?</p>
                   </div>
                 </div>
               </motion.div>
@@ -437,66 +353,33 @@ export default function TradiesPage() {
           </div>
         </section>
 
-        {/* ── SECTION 5: FEATURE — TRANSCRIPTION ACCURACY ── */}
+        {/* Feature 3 — Transcription Accuracy */}
         <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/transcription-accuracy.webp"
-                  alt="99.8% transcription accuracy"
-                  className="w-full h-72 object-cover rounded-2xl opacity-60"
-                />
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Accurate notes for every tradie call" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>
-                      Customer
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      This is Dan Harper. I need someone to come check the damage on my back fence.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Caller</p>
+                    <p className="text-white text-sm font-medium">Our kitchen ceiling has started leaking after the rain last night. We are worried it is the roof.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Got it, Dan. I have logged your request and flagged it for the team. Expect a callback within 2 hours.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">That needs looking at quickly. I am flagging this as urgent and getting someone to call you back within the hour to assess the situation.</p>
                   </div>
                 </div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Message Accuracy
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Take Messages with 99.8% Transcription Accuracy
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  When a customer leaves details, every word counts. Callacy captures each call with
-                  99.8% transcription accuracy and delivers a clean, complete record to your team after
-                  every call including customer name, contact number, reason for calling, and any
-                  follow-up action required.
-                </p>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Call Summaries That<br />Actually Make Sense</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">At the end of a full day on the tools, the last thing you need is to work through a list of unclear messages trying to figure out which calls were genuine job enquiries and which were just pricing questions. Callacy logs every call clearly, the customer's name, their address, the nature of the job, and how urgently they need someone. A clean written summary is ready at the end of every working day so you know exactly what is booked, what needs a callback, and what cannot wait until tomorrow.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 6: FEATURES GRID ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+        {/* Everything Your Trade Business Needs */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -504,16 +387,11 @@ export default function TradiesPage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                Features
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                Everything Your Trade Business Needs in One Place
-              </h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Trade Business Needs to Handle Every Call and Win Every Job</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature, index) => {
+              {businessNeeds.map((need, index) => {
                 const gradients = [
                   "from-rose-500 to-pink-600",
                   "from-violet-500 to-purple-600",
@@ -524,50 +402,28 @@ export default function TradiesPage() {
                 ];
                 const grad = gradients[index % gradients.length];
                 return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <feature.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
-                  </motion.div>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <need.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
+                </motion.div>
                 );
               })}
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="grid md:grid-cols-2 gap-6 mt-6"
-            >
-              <div className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-pink-600 flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform">
-                  <Languages className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">Multilingual Support</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">Serve every customer regardless of the language they speak.</p>
-              </div>
-              <div className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-500 to-gray-700 flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform">
-                  <Plug className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">API Integrations</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">Connect Callacy with the tools your business already runs on.</p>
-              </div>
-            </motion.div>
           </div>
         </section>
 
-        {/* ── SECTION 7: COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+        {/* Comparison Section */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -575,8 +431,8 @@ export default function TradiesPage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                Callacy vs Hiring a Traditional Receptionist
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Answering Service</span>
               </h2>
             </motion.div>
 
@@ -591,15 +447,15 @@ export default function TradiesPage() {
                   <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30">
                     <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-green-700 dark:text-emerald-400">Callacy</h3>
+                  <h3 className="text-2xl font-bold text-green-700 dark:text-emerald-400">Callacy AI</h3>
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Handles calls, chat, SMS, and email simultaneously",
-                    "Available 24 hours a day, 7 days a week",
-                    "Books jobs, sends quotes, follows up with leads",
-                    "No sick days, turnover, or retraining required",
-                    "Up to 60 percent reduction in front desk costs",
+                    "24/7 including evenings, weekends, and bank holidays",
+                    "Answers within a fraction of a second, no hold time",
+                    "Handles unlimited simultaneous calls at any volume",
+                    "Name, address, job type, and urgency on every call",
+                    "Considerably lower than a traditional answering service",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -619,15 +475,15 @@ export default function TradiesPage() {
                   <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Receptionist</h3>
+                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Answering Service</h3>
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Limited to one call at a time",
-                    "Restricted to business hours and shift schedules",
-                    "Handles basic call answering only",
-                    "High turnover means constant hiring and training",
-                    "High monthly salaries plus overhead",
+                    "Limited hours, often unavailable when emergencies happen",
+                    "Callers wait or ring off during busy periods",
+                    "Limited by the number of operators available",
+                    "Basic message taking with minimal context",
+                    "Monthly fees plus per-call charges that add up quickly",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
@@ -640,8 +496,8 @@ export default function TradiesPage() {
           </div>
         </section>
 
-        {/* ── SECTION 8: HOW IT HANDLES CALLS ── */}
-      <section className="py-20 bg-white dark:bg-[#050000]">
+        {/* Your AI Healthcare Agent */}
+        <section className="py-20 bg-white dark:bg-[#050000]">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid lg:grid-cols-2 gap-12 items-start">
       <motion.div
@@ -650,58 +506,59 @@ export default function TradiesPage() {
         viewport={{ once: true }}
       >
         <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-          Your AI Trade Business Agent
+          Your AI Receptionist Agent
         </p>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Your AI Receptionist Handles Trade Calls Like Your Best Staff Member
+          Your AI Receptionist Handles Tradie Calls Like Your Most Reliable Office Manager
         </h2>
 
         <div className="space-y-8">
           {[
-  {
-    title: "Natural Conversation Flow",
-    body: "Callacy does not sound like a robot. It holds real, natural conversations with customers, understands context, responds with empathy, and keeps callers comfortable throughout the interaction.",
-    color: "text-blue-600 dark:text-blue-300",
-    bg: "bg-blue-600 dark:bg-blue-500/15",
-    border: "dark:border-blue-500/30",
-    icon: "text-white dark:text-blue-300",
-    glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
-  },
-  {
-    title: "Intelligent Routing",
-    body: "Not every call needs the same response. Callacy listens carefully and routes each call to the appropriate destination, whether a booking queue, an urgent job line, or a specific team member.",
-    color: "text-purple-600 dark:text-purple-300",
-    bg: "bg-purple-600 dark:bg-purple-500/15",
-    border: "dark:border-purple-500/30",
-    icon: "text-white dark:text-purple-300",
-    glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
-  },
-  {
-    title: "Seamless Integration",
-    body: "Callacy connects with the tools your trade business already runs on, including HubSpot, Salesforce, Google Calendar, Zapier, Cliniko, and Zocdoc, so job data, quotes, and call records flow directly into your existing workflow.",
-    color: "text-green-600 dark:text-green-300",
-    bg: "bg-green-600 dark:bg-green-500/15",
-    border: "dark:border-green-500/30",
-    icon: "text-white dark:text-green-300",
-    glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
-  },
-].map((item, i) => (
+            {
+              title: "Natural Conversation Flow",
+              body: "Callacy understands how homeowners and property managers describe jobs. Whether a caller is asking about a damp patch, a blocked drain, a new consumer unit, or a full kitchen refit, it responds with the kind of knowledgeable, reassuring tone that tells a customer their job is in capable hands.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Call Routing",
+              body: "Emergency calls are routed to the right person immediately. Quote requests are logged and scheduled for a site visit. Repeat customers are handled with the familiarity they expect. Every call lands exactly where it needs to without you having to intervene.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Works With Your Existing Tools",
+              body: "Callacy connects with the scheduling, job management, and invoicing tools your trade business already uses. No new software to learn and no disruption to how you currently manage your workload.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
             <div key={i} className="flex items-start gap-4">
-          <div
-  className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
-    ${item.bg}
-    ${item.border}
-    dark:border
-    ${item.glow}`}
->
-  <Check className={`w-4 h-4 ${item.icon}`} />
-</div>
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                ${item.bg}
+                ${item.border}
+                dark:border
+                ${item.glow}`}
+              >
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
 
               <div>
                 <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
                   {item.title}
                 </h3>
+
                 <p className="text-gray-600 dark:text-white/70 leading-relaxed">
                   {item.body}
                 </p>
@@ -728,24 +585,21 @@ export default function TradiesPage() {
             {[
               {
                 icon: PhoneIncoming,
-                iconBg:
-                  "bg-background text-blue-600 ",
+                iconBg: "bg-background text-blue-600",
                 label: "Incoming Call",
-                desc: "Customer dials your business number. Callacy answers instantly on the first ring.",
+                desc: "A homeowner, landlord, or property manager rings your trade business.",
               },
               {
                 icon: Zap,
-                iconBg:
-                  "bg-background text-purple-600",
+                iconBg: "bg-background text-purple-600",
                 label: "AI Logic",
-                desc: "Callacy listens, understands intent, and decides the right action in real time.",
+                desc: "Callacy identifies the nature of the call and selects the right action.",
               },
               {
                 icon: CalendarCheck,
-                iconBg:
-                  "bg-background text-green-600 ",
+                iconBg: "bg-background text-green-600",
                 label: "Outcome",
-                desc: "A job is booked, a quote is sent, or the call is routed to your team.",
+                desc: "Job booked, emergency routed, or enquiry logged for follow-up.",
               },
             ].map((step, i) => (
               <div key={i}>
@@ -779,30 +633,54 @@ export default function TradiesPage() {
   </div>
 </section>
 
-        {/* ── SECTION 9: HOW CALLACY WORKS ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+        {/* How Callacy Works */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    className="text-center mb-12"
-  >
-    <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-      How Callacy Works for Your Trade Business
-    </h2>
-    <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-      From the first ring to the final outcome, Callacy handles every customer
-      call with speed, accuracy, and care.
-    </p>
-  </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
+            </motion.div>
 
-<HowItWorksCards items={howItWorks}/>
-</div>
+            <HowItWorksCards items={howItWorks} />
+          </div>
         </section>
 
-        {/* ── SECTION 9.5: BUILT FOR HOW TRADE BUSINESSES OPERATE ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+        {/* Built for Real Tradie Workflows */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call a Trade Business Receives</h2>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {hvacWorkflows.map((workflow, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors"
+                >
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
+                  <h3 className="font-medium">{workflow}</h3>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Integrations Section */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -810,71 +688,36 @@ export default function TradiesPage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                Coverage
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                Built for How Trade Businesses Actually Operate
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Works With the Tools Your Business Already Uses
               </h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Callacy connects with your existing job management, scheduling, and invoicing tools. No new platforms to set up and no disruption to how you currently run your work.
+              </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-              {operatesOn.map((workflow, index) => (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {integrations.map((integration, index) => (
                 <motion.div
-                                 key={index}
-                                 initial={{ opacity: 0, y: 20 }}
-                                 whileInView={{ opacity: 1, y: 0 }}
-                                 viewport={{ once: true }}
-                                 transition={{ delay: index * 0.1 }}
-                                 className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors"
-                               >
-                                 <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
-                                 <h3 className="font-medium">{workflow}</h3>
-                               </motion.div>
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                >
+                  <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
+                    {integration.logo}
+                  </div>
+                  <span className="font-medium">{integration.name}</span>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 10: TRUST STRIP / INTEGRATIONS ── */}
-        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
-                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                   <motion.div
-                     initial={{ opacity: 0, y: 20 }}
-                     whileInView={{ opacity: 1, y: 0 }}
-                     viewport={{ once: true }}
-                     className="text-center mb-12"
-                   >
-                     <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                       Works With Your Existing Tools
-                     </h2>
-                     <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                       Seamless integration with the software your auto repair shop already uses.
-                     </p>
-                   </motion.div>
-       
-                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                     {integrations.map((integration, index) => (
-                       <motion.div
-                         key={index}
-                         initial={{ opacity: 0, y: 20 }}
-                         whileInView={{ opacity: 1, y: 0 }}
-                         viewport={{ once: true }}
-                         transition={{ delay: index * 0.1 }}
-                         className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
-                       >
-                         <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
-                           {integration.logo}
-                         </div>
-                         <span className="font-medium">{integration.name}</span>
-                       </motion.div>
-                     ))}
-                   </div>
-                 </div>
-               </section>
-
-        {/* ── SECTION 11: FAQ ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+        {/* FAQ Section */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -882,7 +725,7 @@ export default function TradiesPage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Frequently Asked Questions
               </h2>
             </motion.div>
@@ -894,25 +737,25 @@ export default function TradiesPage() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
+                  transition={{ delay: index * 0.1 }}
                   className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
                     className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-transparent transition-colors"
                   >
-                    <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
+                    <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                        <ChevronUp className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                        <ChevronDown className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -921,46 +764,42 @@ export default function TradiesPage() {
           </div>
         </section>
 
-        {/* ── SECTION 12: FINAL CTA ── */}
-        <section className="py-24 bg-red-600 text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Final CTA */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center"
             >
-              <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-                One Platform to Answer, Book, Follow Up, and Grow
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
+                Every Missed Call Is a Job Your Competitor Just Took
               </h2>
-              <p className="text-xl text-red-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Every missed call, unfollowed lead, and delayed invoice is money your trade business is
-                leaving on the table. With Callacy's AI Receptionist and full business platform, your
-                phones stay covered, your calendar stays full, and your customers get taken care of
-                around the clock. Stop running your business reactively and start running it the smart
-                way.
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                Every unanswered call is a job that went to the tradie who picked up. Give your trade business a front desk that is always on, always picks up, and always keeps your diary full.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    className="bg-white text-red-600 hover:bg-gray-100 px-10 py-4 text-lg font-bold"
-                  >
+                  <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
+                    <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </a>
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-red-100">
+
+              <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4" />
+                  <Shield className="w-4 h-4 text-green-500" />
                   <span>GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Lock className="w-4 h-4" />
-                  <span>Secure Data</span>
+                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
+                  <span>Checkatrade Ready</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <HeadphonesIcon className="w-4 h-4" />
+                  <Zap className="w-4 h-4 text-yellow-500" />
                   <span>24/7 Support</span>
                 </div>
               </div>

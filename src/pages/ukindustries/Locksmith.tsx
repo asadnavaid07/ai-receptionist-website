@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   PhoneCall,
   Flag,
   Zap,
@@ -22,6 +23,7 @@ import {
   AlertCircle,
   PhoneIncoming,
   ArrowDown,
+  PhoneCallIcon,
   Brain,
   BookOpen
 } from "lucide-react";
@@ -29,171 +31,198 @@ import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-import { useParams } from "wouter";
 import HowItWorksCards from "@/components/Industry/HowItWorksCards";
 
-export default function RealEsate() {
+export default function AutomotiveIndustry() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-  const { slug } = useParams();
+
   useSEO({
-    title: "24/7 AI Phone Agent for Locksmith Businesses | Callacy",
-    description: "Every locksmith call answered day and night, job details collected, and SMS confirmations sent instantly. Never lose an urgent customer to a missed call.",
-    canonical: "https://callacy.com/industries/locksmith",
+    title: "AI Receptionist for Locksmiths | 24/7 Call Answering & Booking",
+    description: "Callacy is the AI receptionist made for locksmiths. It answers every call, handles emergency lockouts, captures job details, and dispatches work so you never miss a job again.",
+    canonical: "https://callacy.com/uk/industries/locksmith",
   });
-  const formattedSlug = slug
-    ?.split("-")
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
 
   const bottleneckCards = [
     {
       icon: Clock,
-      title: "Missed After-Hours Calls",
-      description: "Lockouts and break-ins do not follow business hours. A customer stranded at 11 PM will not leave a voicemail and wait until morning. They will find someone who picks up right now, and that someone should be you."
-    },
-    {
-      icon: Calendar,
-      title: "Manual Job Booking",
-      description: "Writing down addresses and lock details by hand while you are already on a job leads to mistakes. A wrong street number or a missed callback costs you the work and leaves a bad impression that is hard to recover from."
+      title: "You are mid-job when the next call comes in",
+      description:
+        "You are fitting a lock and your phone rings. You cannot answer. That caller needed someone within the hour and they found one. Callacy answers every call even when your hands are not free."
     },
     {
       icon: Phone,
-      title: "Long Hold Times",
-      description: "Keeping a stressed customer on hold for even 90 seconds is too long. Most people hang up before the two-minute mark and try a different number. Every second on hold is a second they are reconsidering their choice."
+      title: "Night-time and weekend calls reach nobody",
+      description:
+        "Most lockout emergencies happen outside of nine to five. When a customer calls at midnight and reaches voicemail, they are on the phone to your competitor before you have even seen the missed call notification."
     },
     {
-      icon: FileText,
-      title: "Repetitive FAQ Overload",
-      description: "Your team answers the same questions every single day. Prices, coverage areas, wait times. These calls pile up fast and pull your staff away from the jobs that actually generate revenue."
-    },
-    {
-      icon: User,
-      title: "Reception Overload",
-      description: "One person at the front desk cannot handle incoming calls, dispatch updates, and supplier queries simultaneously. When everything lands at the same time, something always slips at the worst possible moment."
+      icon: Calendar,
+      title: "Quote calls interrupt your workflow",
+      description:
+        "Do you cover my postcode? How much for a new cylinder? How long will it take? These questions come in constantly throughout the day. Callacy handles every one so you can stay focused on the job."
     },
     {
       icon: AlertTriangle,
-      title: "High-Value Jobs Missed",
-      description: "A commercial lockout or a post-break-in emergency can be worth several hundred dollars. Missing that call because the phone rang out is the kind of loss that is hard to shake off, especially when it could have been avoided."
+      title: "Burglary repair calls need immediate triage",
+      description:
+        "A customer calling after a break-in is distressed and needs reassurance fast. Callacy identifies the urgency, captures the address, and gets the right locksmith moving without the customer having to explain themselves twice."
+    },
+    {
+      icon: FileText,
+      title: "Commercial and landlord calls need a different approach",
+      description:
+        "A letting agent managing twelve properties needs a different conversation to a homeowner who has lost their keys. Callacy reads the situation and routes each call appropriately from the start."
+    },
+    {
+      icon: User,
+      title: "Reputation is built on response time",
+      description:
+        "In a trade where reviews are driven by how quickly you showed up, every missed call is a missed five-star review. Callacy makes sure you are always the locksmith who answered."
     }
   ];
 
   const howItWorks = [
     {
-      icon: <PhoneCall className="w-6 h-6" />,
+      icon: <PhoneCallIcon className="w-6 h-6" />,
       id: 1,
-      title: "Forward Your Number",
-      description: "Point your existing business number to Callacy. Your number stays exactly the same, your customers notice nothing different, and it works with any phone provider you currently use."
+      title: "It Answers Every Incoming Call",
+      description:
+        "Every call is picked up on the first ring with a calm, professional response. No hold time, no voicemail, no customer left standing outside wondering if anyone is coming."
     },
-    {icon:<Brain className="w-6 h-6" />,
+    {
+      icon: <Brain className="w-6 h-6" />,
       id: 2,
-      title: "Configure Your Preferences",
-      description: "Enter your service area, call-out rates, team availability, and routing rules. The whole setup takes about five minutes, and everything is adjustable from the dashboard whenever you need it."
+      title: "It Understands and Responds Intelligently",
+      description:
+        "Callacy identifies what the caller needs, whether that is an emergency lockout, a burglary repair, a lock upgrade, or a pricing enquiry, and responds in clear, confident English suited to the situation."
     },
-    {icon: <BookOpen className="w-6 h-6" />,
+    {
+      icon: <BookOpen className="w-6 h-6" />,
       id: 3,
-      title: "Answer, Book, and Grow",
-      description: "Every call handled, every job logged, every customer looked after. You focus on the work in front of you while Callacy keeps the phone covered around the clock without missing a beat."
+      title: "It Dispatches, Books, or Logs Instantly",
+      description:
+        "Emergency job confirmed and locksmith en route. Non-urgent booking added to your schedule. Or enquiry logged with full details for a same-day callback. All handled before the customer hangs up."
     }
   ];
 
-  const locksmithWorkflows = [
-    "Residential lockouts",
-    "Car lockouts",
-    "Commercial security calls",
-    "Lock upgrades and rekeying",
-    "After-hours emergencies",
-    "Pricing and coverage FAQs",
-    "Post break-in emergency",
-    "Key extraction jobs",
-    "Access control setup",
-    "Master key requests"
+  const automotiveWorkflows = [
+    "Emergency lockout responses",
+    "Snapped and broken key extraction",
+    "Lock replacement and cylinder upgrade calls",
+    "Burglary damage and break-in repair bookings",
+    "uPVC and composite door mechanism enquiries",
+    "Mortice and deadlock fitting queries",
+    "Master key system enquiries",
+    "Letting agent and landlord portfolio calls",
+    "Commercial access and security survey bookings",
+    "Safe opening and installation enquiries",
+    "Garage door and shed lock calls",
+    "Overnight and weekend emergency cover"
   ];
 
   const integrations = [
-    { name: "HubSpot", logo: "📊" },
-    { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "ServiceTitan", logo: "🔧" },
+    { name: "ServiceM8", logo: "🔧" },
     { name: "Jobber", logo: "📋" },
-    { name: "Tradify", logo: "🛠️" }
+    { name: "Google Calendar", logo: "📅" },
+    { name: "Salesforce", logo: "☁️" },
+    { name: "Zapier", logo: "⚡" },
+    { name: "WhatsApp Business", logo: "💬" }
   ];
 
   const faqs = [
     {
-      question: "Can Callacy book jobs directly into my scheduling system?",
-      answer: "Yes. Callacy connects with the most widely used locksmith job management tools. Every booking is automatically added to your schedule, and both you and the customer receive a confirmation straight away. If you use a custom system, the API connection is straightforward and needs no coding on your end."
+      question: "Can Callacy handle lockout emergencies at any time of night?",
+      answer:
+        "Yes. Callacy operates around the clock and treats every lockout with the urgency it requires. The caller's address, lock type, and situation are captured immediately and the nearest available locksmith is notified straight away. No emergency call ever goes to voicemail."
     },
     {
-      question: "How are urgent emergency locksmith calls handled?",
-      answer: "Callacy is trained to pick up on urgency in natural conversation, recognising language linked to lockouts, break-ins, and security failures. When it spots a high-priority situation, it flags the call immediately and sends your on-call technician a text alert with the caller's details, address, and job type so nothing is delayed."
+      question: "What happens when I am already on a job and a new call comes in?",
+      answer:
+        "Callacy answers every call regardless of what you are doing. Whether you are mid-job, travelling between sites, or unavailable for the evening, every incoming call is handled professionally and either booked into your schedule or escalated to the next available locksmith in your team."
     },
     {
-      question: "Is customer information kept secure?",
-      answer: "All customer data, including names, addresses, and call recordings, is encrypted and stored in full compliance with data protection regulations. We never share your information with any third party, and you retain complete ownership of every record the platform generates on your behalf."
+      question: "Does Callacy capture the job details I need before attending?",
+      answer:
+        "Yes. Callacy takes the full address, door and lock type, and a description of the situation before confirming the job. You arrive at every call already knowing what you are walking into rather than finding out on the doorstep."
     },
     {
-      question: "How does it handle after-hours calls?",
-      answer: "After-hours calls are handled exactly the same way as daytime calls. Callacy answers, collects the job details, and either books the work into the next available slot or escalates it as urgent to your on-call technician, depending on the routing rules you have set. You configure it once, and the system handles everything from there."
+      question: "How does Callacy handle calls from vulnerable or distressed callers?",
+      answer:
+        "When a caller is clearly distressed, such as a break-in victim, an elderly person locked inside, or someone in an unsafe situation, Callacy identifies the vulnerability immediately and treats the call as a priority. The right locksmith is dispatched without delay and the caller is kept calm throughout."
     },
     {
-      question: "Can calls be routed to specific staff members?",
-      answer: "Yes. You can configure routing rules based on job type, the caller's location, time of day, or which technician is available at that moment. Commercial jobs go to your senior tech, residential lockouts go to whoever is closest, and overnight calls go to your designated on-call person. All rules are easy to update from the dashboard whenever your team changes."
+      question: "Can calls be routed to different locksmiths based on area or job type?",
+      answer:
+        "Yes. Callacy routes calls according to the coverage areas, specialisms, and availability rules you set. Emergency lockouts, commercial jobs, and non-urgent bookings each reach the right person automatically with no manual coordination required from you."
     }
   ];
 
   const businessNeeds = [
     {
       icon: Clock,
-      title: "24/7 Answering Service",
-      description: "Every call gets a proper answer, day or night, on weekends, and on public holidays. Your customers always reach someone who can actually move things forward for them."
+      title: "24/7 Emergency Call Cover",
+      description:
+        "Every customer gets through at any hour. No voicemail, no missed emergency, no job going to a competitor because the call was not answered."
     },
     {
       icon: CalendarCheck,
-      title: "Appointment Scheduling",
-      description: "Standard bookings are added to your schedule with zero effort from your team. The customer gets a confirmation text, and you get a clean job entry ready to dispatch."
+      title: "Job Booking and Diary Management",
+      description:
+        "Callacy books lockouts, lock replacements, security surveys, and commercial jobs directly into your schedule with no manual input and no clashes."
     },
     {
       icon: MessageSquare,
-      title: "Intelligent Triage",
-      description: "The system reads the urgency of each call in real time. Genuine emergencies are escalated to your on-call technician with a full brief before the caller even hangs up."
+      title: "Address and Job Detail Capture",
+      description:
+        "Takes the full address, door and lock type, and situation details before confirming the job so you arrive prepared and briefed rather than finding out on the doorstep."
     },
     {
       icon: Shield,
-      title: "GDPR Compliant",
-      description: "All caller data is encrypted and handled in line with data protection regulations. Nothing is shared with outside parties, and you retain full control of your customer records at all times."
+      title: "GDPR-Compliant Data Handling",
+      description:
+        "All customer records, job details, and call data are stored and processed in full compliance with UK data protection law."
     },
     {
       icon: PhoneIncoming,
-      title: "Zero Wait Times",
-      description: "No hold music, no busy signals, no frustrated customers hanging up mid-call. Every caller connects instantly, no matter how many jobs your team is already running across the city."
+      title: "No Hold Times",
+      description:
+        "Every call is answered the moment it comes in. No customer is left outside waiting for a callback that may never come."
     },
     {
       icon: AlertCircle,
-      title: "Emergency Detection",
-      description: "Picks up on urgency cues in natural conversation and flags high-priority calls immediately so your team can respond within seconds rather than finding out about it minutes too late."
+      title: "Emergency and Break-In Escalation",
+      description:
+        "Burglary repairs, vulnerable caller situations, and urgent lockouts are identified immediately and dispatched to the nearest available locksmith without delay."
     }
   ];
 
   return (
     <>
+      
+
+      
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content="https://callacy.com/logo.webp" />
+      <meta name="twitter:card" content="summary_large_image" />
+      
+      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+           <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
 
         {/* Breadcrumb */}
-        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><a href="/uk" className="hover:text-red-600 transition-colors">Home</a></li>
-            <li className="text-gray-400 dark:text-gray-600">›</li>
-            <li><a href="/uk/industries" className="hover:text-red-600 transition-colors">Industries</a></li>
-            <li className="text-gray-400 dark:text-gray-600">›</li>
+        <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-black/50 dark:text-white/50">
+            <li><Link href="/uk" className="hover:text-black dark:hover:text-white transition-colors">Home</Link></li>
+            <ChevronRight size={12} className="opacity-60" />
+            <li><Link href="/uk/industries" className="hover:text-black dark:hover:text-white transition-colors">Industries</Link></li>
+            <ChevronRight size={12} className="opacity-60" />
             <li className="text-black dark:text-white">Locksmith</li>
           </ol>
         </nav>
 
         {/* Top Hero Section */}
-        <section className="relative py-16 bg-white dark:bg-transparent text-black dark:text-white">
+        <section className="relative py-5">
           <div className="pointer-events-none absolute inset-0"  />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -207,40 +236,41 @@ export default function RealEsate() {
                 Locksmith
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for
-                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent"> Locksmith</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-600 bg-clip-text text-transparent"> Locksmiths</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Locksmith customers do not shop around. They call the first number they find, and if no one answers, they move on to the next. The locksmith AI receptionist makes sure the number is always yours, answers on the first ring, and has a technician on the way before the customer even checks their watch.
+                Locksmith customers do not browse and compare. They call the first number that answers and go with whoever picks up. Callacy makes sure that it is always you, around the clock, so every emergency call, every booking, and every quote inquiry turns into work in your diary.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
-                  Start Free Trial
-                  <ArrowRight className="w-5 h-5" />
+                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="bg-red-600 hover:bg-gray-800 text-white px-8 py-4">
+                    Start Free Trial
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
                 </a>
               </div>
             </motion.div>
 
-            {/* Statistics */}
+            {/* Trust Badges */}
             <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
-                <div className="flex items-center gap-2">
-                  <Shield className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">HIPAA Compliant</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="w-6 h-6 text-blue-500" />
-                  <span className="font-medium">24/7 Available</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="w-6 h-6 text-yellow-500" />
-                  <span className="font-medium">Set Up in Minutes</span>
-                </div>
+              <div className="flex items-center gap-2">
+                <Shield className="w-6 h-6 text-green-500" />
+                <span className="font-medium">GDPR Compliant</span>
               </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-6 h-6 text-blue-500" />
+                <span className="font-medium">24/7 Available</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className="w-6 h-6 text-yellow-500" />
+                <span className="font-medium">Set Up in Minutes</span>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Hero Section with Bottleneck */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        {/* Problem Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -248,13 +278,15 @@ export default function RealEsate() {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-500 dark:text-white text-sm font-medium mb-4">THE REAL PROBLEM</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white  mb-8">
-                Unanswered Calls Are Costing You Jobs
-              </h1>
+              <p className="text-sm font-medium mb-4">THE PROBLEM</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-8">
+                Every Call You Miss Is a Job Someone Else Just Took
+              </h2>
+              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                In locksmith work, speed wins. A customer locked out of their home at 10pm is not going to leave a voicemail and wait. Here is exactly where the work is walking away.
+              </p>
             </motion.div>
 
-            {/* Problem Cards Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {bottleneckCards.map((card, index) => {
                 const gradients = [
@@ -267,19 +299,20 @@ export default function RealEsate() {
                 ];
                 const grad = gradients[index % gradients.length];
                 return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                >
-                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                    <card.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
-                </motion.div>
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                      <card.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
+                  </motion.div>
                 );
               })}
             </div>
@@ -287,48 +320,48 @@ export default function RealEsate() {
         </section>
 
         {/* Feature Showcase 1 */}
-        <section className="bg-black dark:bg-transparent text-white py-20">
+        <section className="bg-black text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every locksmith call any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Always available for locksmith calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller — 2:43 AM</p>
-                    <p className="text-white text-sm font-medium">Hi, I have locked my keys in my car outside the shopping centre on Miller Road. I really need someone out here as soon as possible.</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                    <p className="text-white text-sm font-medium">I have locked myself out and my landlord is not answering. I need someone tonight.</p>
                   </div>
-                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">We can absolutely help right now. What is the make and model of your car, and can you give me the closest entrance so I can get the nearest technician heading your way?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Not a problem. Can I take your address? I will get a locksmith to you and confirm an ETA within the next few minutes.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Your Phone Gets Answered Every Single Time</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">It does not matter if it is 4 AM on a bank holiday or the busiest Saturday of the year. Your virtual receptionist picks up on the first ring, speaks naturally with the caller, gathers everything your technician needs, and gets the job moving straight away. No voicemail. No missed calls. No lost revenue.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Always Available. Always Professional.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">When someone calls a locksmith, they are rarely in a calm situation. They are outside in the cold, they have just discovered a break-in, or they are trying to get back into their home after a long day. The response they get in that first moment shapes everything. A calm, competent voice that tells them help is coming changes the entire experience. <Link href='/uk/industries/hvac' className='text-primary'>HVAC engineers</Link> and <Link href='/uk/industries/electrician' className='text-primary'>electricians face</Link> exactly the same pressure. When a boiler goes out in January or the power fails, the first trade to answer gets the job, and every second of delay loses it. Locksmiths operate in the same high-urgency environment, and Callacy makes sure your phone is always the one that gets answered.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
         {/* Feature Showcase 2 */}
-        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+        <section className="bg-black text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Routine Calls Handled.<br />Urgent Ones Escalated.</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Not every incoming call is an emergency, but each one represents a potential customer. Your AI phone agent handles pricing questions, coverage checks, and appointment bookings on its own. When a genuine emergency comes through, it flags it immediately and gets the right person notified without delay. Your team only needs to step in when a real human touch is needed.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop Answering the Phone When You Should Be on the Job</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Every call you take while you are mid-job is a distraction that slows you down and costs you money. Callacy handles every inbound call so you only find out about a job when it is confirmed and ready for you to attend. Set it up once with your service area, your rates, and your availability. From that point on it manages enquiries, books jobs, and captures all the details you need before you arrive without you having to stop what you are doing.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine locksmith phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Stop losing time on routine calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Do you cover the Northgate area? My tenant just moved out, and I want the locks rekeyed before the new one moves in. No rush at all.</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                    <p className="text-white text-sm font-medium">I need to change all the locks after splitting up with my partner. How much would that cost?</p>
                   </div>
-                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Yes, Northgate is within our coverage area. Would a morning or afternoon slot work better for you later this week?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">That depends on the lock types. Can I take your address and the number of doors? I will get a locksmith to call you back with a fixed quote today.</p>
                   </div>
                 </div>
               </motion.div>
@@ -337,32 +370,32 @@ export default function RealEsate() {
         </section>
 
         {/* Feature Showcase 3 */}
-        <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
+        <section className="bg-black text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Call summaries that actually make sense" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">I have been locked out of my house since this morning. My children are inside with a neighbour, and I need to get back in as soon as possible.</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">C</span>Customer</p>
+                    <p className="text-white text-sm font-medium">My elderly mother is locked inside and cannot reach the handle. She has mobility issues and I am worried.</p>
                   </div>
-                  <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
+                  <div className="bg-white dark:bg-black rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">That is our top priority right now. I am marking this as urgent. What is your full address? Your technician will arrive in about 20 minutes and you will get a text update shortly.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I understand. I am treating this as urgent and dispatching a locksmith to her address now. Can I take the full address?</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take Messages with 99.8%<br />Transcription Accuracy</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Every call is written up word-for-word and saved the moment it ends. Your technician gets the customer's name, full address, lock type, urgency level, and any additional notes, so they arrive prepared and the job runs smoothly from the start. Pull up any transcript later for billing queries, quality checks, or onboarding new staff.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Call Summaries That Actually Make Sense</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">After a full day of lockouts, lock changes, and security jobs, you should not have to go through a list of messages trying to work out which ones were genuine emergencies and which were quote requests you have not followed up yet. Callacy logs every call with the information that matters: the caller's name, their address, the type of job, and how urgent it is. A clear written summary is ready at the end of every working day so you know exactly what is booked, what needs a callback, and what is already on the way.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Business Needs */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        {/* Business Needs Grid */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -370,11 +403,12 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Locksmith Business Needs</h2>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">BUILT FOR LOCKSMITHS</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Locksmith Business Needs to Answer Every Call and Win Every Job</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businessNeeds.map((need, index) => {
+              {businessNeeds.map((feature, index) => {
                 const gradients = [
                   "from-rose-500 to-pink-600",
                   "from-violet-500 to-purple-600",
@@ -385,28 +419,28 @@ export default function RealEsate() {
                 ];
                 const grad = gradients[index % gradients.length];
                 return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                >
-                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                    <need.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
-                </motion.div>
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                      <feature.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
+                  </motion.div>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* Comparison */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        {/* Comparison Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -414,10 +448,10 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-widest">SEE THE DIFFERENCE</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Answering Service</span>
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">A clear look at what changes when you replace a human receptionist with a system purpose-built to handle locksmith calls around the clock.</p>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -425,26 +459,27 @@ export default function RealEsate() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-green-50 dark:bg-emerald-950/20 border-2 border-green-500 dark:border-emerald-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-green-500 dark:hover:border-emerald-400/70"
+                className="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30">
-                    <Check className="w-6 h-6 text-white" />
+                  <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center">
+                    <Check className="w-6 h-6 " />
                   </div>
-                  <h3 className="text-2xl font-bold text-green-700 dark:text-emerald-400">Callacy AI</h3>
+                  <h3 className="text-2xl font-bold">
+                    <span className="">Callacy AI</span>
+                  </h3>
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Unlimited call capacity",
-                    "Answers on the first ring every time",
-                    "No sick days or unexpected absences",
-                    "Scales as your business grows",
-                    "No disruption from staff turnover",
-                    "From $49/mo flat rate",
+                    "Around the clock including overnight, weekends, and bank holidays",
+                    "Connects within a fraction of a second, no hold",
+                    "Manages unlimited simultaneous calls without dropping one",
+                    "Full address, lock type, and urgency captured on every call",
+                    "Considerably lower than a traditional answering service"
                   ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
-                      <span className="text-green-800 dark:text-emerald-300 font-medium">{item}</span>
+                    <div key={i} className="flex items-center gap-3">
+                      <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                      <span className="text-green-600 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -454,26 +489,27 @@ export default function RealEsate() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-red-50 dark:bg-red-950/20 border-2 border-red-300 dark:border-red-500/40 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-red-400 dark:hover:border-red-400/70"
+                className="bg-red-50 dark:bg-red-900/20 border-2 border-red-300 rounded-2xl p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
+                  <div className="w-12 h-12 bg-red-400 rounded-full flex items-center justify-center">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Team</h3>
+                  <h3 className="text-2xl font-bold">
+                    <span className="">Traditional Answering Service</span>
+                  </h3>
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Limited by staff count",
-                    "Hold times and missed calls",
-                    "Staff absences disrupt service",
-                    "Must hire more staff to scale",
-                    "High recurring risk from turnover",
-                    "$1,800 or more per month",
+                    "Limited hours, often unavailable at peak emergency times",
+                    "Callers wait or ring off during busy periods",
+                    "Restricted by the number of operators on shift",
+                    "Basic message taking with minimal job context",
+                    "Monthly fees plus per-call charges that accumulate quickly"
                   ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-red-800 dark:text-red-300 font-medium">{item}</span>
+                    <div key={i} className="flex items-center gap-3">
+                      <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                      <span className="text-red-600 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -482,162 +518,145 @@ export default function RealEsate() {
           </div>
         </section>
 
-        {/* Check Blocks + Flowchart */}
+        {/* Use Cases + Flowchart */}
         <section className="py-20 bg-white dark:bg-[#050000]">
-  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="grid lg:grid-cols-2 gap-12 items-start">
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-      >
-        <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-          YOUR AI LOCKSMITH RECEPTIONIST
-        </p>
-
-        <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Handles Every Type of Locksmith Call Like Your Best Staff Member
-        </h2>
-
-        <div className="space-y-8">
-          {[
-            {
-              title: "Natural Conversation Flow",
-              body: "Callacy understands locksmith terminology and urgency naturally. Customers speak normally and the AI collects every detail needed without sounding like a form being filled out.",
-              color: "text-blue-600 dark:text-blue-300",
-              bg: "bg-blue-600 dark:bg-blue-500/15",
-              border: "dark:border-blue-500/30",
-              icon: "text-white dark:text-blue-300",
-              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
-            },
-            {
-              title: "Intelligent Routing",
-              body: "Residential jobs, commercial security calls, and emergencies are each handled differently. The right technician or team member gets notified with a full job brief the moment a call wraps up.",
-              color: "text-purple-600 dark:text-purple-300",
-              bg: "bg-purple-600 dark:bg-purple-500/15",
-              border: "dark:border-purple-500/30",
-              icon: "text-white dark:text-purple-300",
-              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
-            },
-            {
-              title: "System Integration",
-              body: "Connects directly with your job management platform, calendar, and dispatch system so every booking flows in automatically without any manual data entry from your team.",
-              color: "text-green-600 dark:text-green-300",
-              bg: "bg-green-600 dark:bg-green-500/15",
-              border: "dark:border-green-500/30",
-              icon: "text-white dark:text-green-300",
-              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
-            },
-          ].map((item, i) => (
-            <div key={i} className="flex items-start gap-4">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
-                ${item.bg}
-                ${item.border}
-                dark:border
-                ${item.glow}`}
-              >
-                <Check className={`w-4 h-4 ${item.icon}`} />
-              </div>
-
-              <div>
-                <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
-                  {item.title}
-                </h3>
-
-                <p className="text-gray-600 dark:text-white/70 leading-relaxed">
-                  {item.body}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
-      >
-        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
-
-        <div className="relative z-10">
-          <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
-            Automated Call Flow
-          </h3>
-
-          <div className="space-y-6">
-            {[
-              {
-                icon: PhoneIncoming,
-                iconBg: "bg-background text-blue-600",
-                label: "Incoming Call",
-                desc: "A customer calls with a lockout, break-in, lost key, or commercial security inquiry.",
-              },
-              {
-                icon: Zap,
-                iconBg: "bg-background text-purple-600",
-                label: "AI Logic",
-                desc: "AI triages urgency, collects job details, confirms location, and routes to emergency dispatch, booking, or FAQ resolution.",
-              },
-              {
-                icon: CalendarCheck,
-                iconBg: "bg-background text-green-600",
-                label: "Outcome",
-                desc: "Technician dispatched, job logged, appointment booked, or full transcript saved instantly for your team.",
-              },
-            ].map((step, i) => (
-              <div key={i}>
-                <div className="text-center">
-                  <div
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
-                  >
-                    <step.icon className="w-7 h-7" strokeWidth={1.8} />
-                  </div>
-
-                  <h4 className="font-semibold text-black dark:text-white mb-1">
-                    {step.label}
-                  </h4>
-
-                  <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
-                    {step.desc}
-                  </p>
-                </div>
-
-                {i < 2 && (
-                  <div className="flex justify-center my-4">
-                    <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  </div>
-</section>
-
-        {/* How Callacy Works */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
-              <p className="text-gray-600 dark:text-gray-300">No new hardware, no technical headaches. You can be live and answering calls in under ten minutes from the moment you sign up.</p>
-            </motion.div>
+            <div className="grid lg:grid-cols-2 gap-12 items-start">
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
+                  SEE IT IN ACTION
+                </p>
 
-           <HowItWorksCards items={howItWorks}/>
+                <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
+                  Your AI Receptionist Handles Locksmith Calls Like Your Most Dependable Business Partner
+                </h2>
+
+                <div className="space-y-8">
+                  {[
+                    {
+                      title: "Natural Conversation Flow",
+                      body: "Customers call locksmiths in all kinds of states, panicked, frustrated, distressed, or just in a hurry. Callacy responds with the calm confidence that settles a caller down and gets the job moving. From snapped keys and seized cylinders to multipoint locking mechanisms and commercial access systems, every conversation flows naturally.",
+                      color: "text-blue-600 dark:text-blue-300",
+                      bg: "bg-blue-600 dark:bg-blue-500/15",
+                      border: "dark:border-blue-500/30",
+                      icon: "text-white dark:text-blue-300",
+                      glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+                    },
+                    {
+                      title: "Intelligent Call Routing",
+                      body: "Emergency lockouts are routed to the nearest available locksmith immediately. Non-urgent bookings go into the diary. Commercial and landlord enquiries are flagged for a more detailed callback. Every call is handled correctly from the first ring.",
+                      color: "text-purple-600 dark:text-purple-300",
+                      bg: "bg-purple-600 dark:bg-purple-500/15",
+                      border: "dark:border-purple-500/30",
+                      icon: "text-white dark:text-purple-300",
+                      glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+                    },
+                    {
+                      title: "Works With Your Existing Tools",
+                      body: "Callacy connects with Jobber, ServiceM8, and other job management platforms your business already uses. No new systems to get to grips with and no disruption to how you currently manage your workload.",
+                      color: "text-green-600 dark:text-green-300",
+                      bg: "bg-green-600 dark:bg-green-500/15",
+                      border: "dark:border-green-500/30",
+                      icon: "text-white dark:text-green-300",
+                      glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+                    },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-4">
+                      <div
+                        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                        ${item.bg}
+                        ${item.border}
+                        dark:border
+                        ${item.glow}`}
+                      >
+                        <Check className={`w-4 h-4 ${item.icon}`} />
+                      </div>
+
+                      <div>
+                        <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
+                          {item.title}
+                        </h3>
+
+                        <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+                          {item.body}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="relative rounded-3xl p-8 border border-gray-200 bg-gray-50 dark:border-red-500/15 dark:bg-black dark:shadow-[0_0_50px_rgba(220,38,38,0.08)] overflow-hidden"
+              >
+                <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(circle_at_top,rgba(239,68,68,0.14),transparent_45%)]" />
+
+                <div className="relative z-10">
+                  <h3 className="text-xl font-bold text-center text-black dark:text-white mb-10">
+                    Automated Call Flow
+                  </h3>
+
+                  <div className="space-y-6">
+                    {[
+                      {
+                        icon: PhoneIncoming,
+                        iconBg: "bg-background text-blue-600",
+                        label: "Incoming Call",
+                        desc: "A customer or new enquiry contacts your locksmith business.",
+                      },
+                      {
+                        icon: Zap,
+                        iconBg: "bg-background text-purple-600",
+                        label: "AI Logic",
+                        desc: "Callacy identifies the urgency and nature of the call and acts accordingly.",
+                      },
+                      {
+                        icon: CalendarCheck,
+                        iconBg: "bg-background text-green-600",
+                        label: "Outcome",
+                        desc: "Job dispatched, booking confirmed, or enquiry captured for follow-up.",
+                      },
+                    ].map((step, i) => (
+                      <div key={i}>
+                        <div className="text-center">
+                          <div
+                            className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border shadow-sm dark:shadow-[0_0_28px_rgba(239,68,68,0.15)] ${step.iconBg}`}
+                          >
+                            <step.icon className="w-7 h-7" strokeWidth={1.8} />
+                          </div>
+
+                          <h4 className="font-semibold text-black dark:text-white mb-1">
+                            {step.label}
+                          </h4>
+
+                          <p className="text-gray-600 dark:text-white/65 text-sm max-w-sm mx-auto">
+                            {step.desc}
+                          </p>
+                        </div>
+
+                        {i < 2 && (
+                          <div className="flex justify-center my-4">
+                            <div className="w-px h-8 bg-gray-300 dark:bg-gradient-to-b dark:from-red-500/40 dark:to-transparent" />
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* Locksmith Workflows */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        {/* How Callacy Works */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -645,11 +664,27 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Call Types Covered</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works for Your Locksmith Business</h2>
+            </motion.div>
+
+            <HowItWorksCards items={howItWorks}/>
+          </div>
+        </section>
+
+        {/* Workflows Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call a Locksmith Business Handles</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {locksmithWorkflows.map((workflow, index) => (
+              {automotiveWorkflows.map((workflow, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
@@ -667,7 +702,7 @@ export default function RealEsate() {
         </section>
 
         {/* Integrations Section */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -676,10 +711,10 @@ export default function RealEsate() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools Your Business Already Uses
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the platforms your locksmith business already uses.
+                Callacy connects with your existing job management software, diary, and communication tools. No new platforms to set up and no changes to how you currently run your work.
               </p>
             </motion.div>
 
@@ -704,7 +739,7 @@ export default function RealEsate() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -715,7 +750,6 @@ export default function RealEsate() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Frequently Asked Questions
               </h2>
-              <p className="text-gray-600 dark:text-gray-300">A few things locksmith business owners usually ask before getting started with Callacy.</p>
             </motion.div>
 
             <div className="space-y-4">
@@ -730,7 +764,7 @@ export default function RealEsate() {
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-transparent transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-100 dark:bg-black transition-colors"
                   >
                     <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
@@ -752,8 +786,8 @@ export default function RealEsate() {
           </div>
         </section>
 
-        {/* Bottom CTA Section */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+        {/* Final CTA Section */}
+        <section className="py-20 bg-white dark:bg-black text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -762,11 +796,12 @@ export default function RealEsate() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-                Stop Missing Valuable Locksmith Calls
-              </h1>
+              <p className="text-red-500 text-sm font-semibold uppercase tracking-widest mb-4">THE LOCKSMITH WHO ANSWERS FIRST GETS THE JOB</p>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
+                The Locksmith Who Answers First Gets the Job. Make Sure That Is Always You.
+              </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Most locksmith businesses lose jobs not because of bad work but because of missed calls. Fix that one thing and watch your bookings grow. Callacy is free to try, takes minutes to set up, and starts paying for itself the moment it answers your first call.
+                Every missed call is a job, a review, and a repeat customer that went somewhere else. Give your business a front desk that never misses a call, never loses a job, and always makes sure your customers get the help they need the moment they ring.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
@@ -782,12 +817,12 @@ export default function RealEsate() {
                   <span>GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue-500" />
-                  <span>No Lock-In Contracts</span>
+                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
+                  <span>24/7 Support</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
-                  <span>Cancel Anytime</span>
+                  <Shield className="w-4 h-4 text-blue-500" />
+                  <span>Which? Trusted Trader Ready</span>
                 </div>
               </div>
             </motion.div>

@@ -1,7 +1,10 @@
 ﻿import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import {
-  Check,
+import { 
+  Phone, 
+  ArrowRight, 
+  Check, 
   Shield,
   Clock,
   Calendar,
@@ -11,168 +14,190 @@ import {
   AlertTriangle,
   ChevronDown,
   ChevronUp,
+  PhoneCall,
+  Flag,
   Zap,
   CalendarCheck,
   MessageSquare,
   AlertCircle,
   PhoneIncoming,
-  Lock,
-  Phone,
-  ArrowRight,
-  PhoneCall,
+  ArrowDown,
   Brain,
+  BookOpen
 } from "lucide-react";
 import { useState } from "react";
 import { useSEO } from "@/lib/seo";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
+import { useParams } from "wouter";
 import HowItWorksCards from "@/components/Industry/HowItWorksCards";
-
-export default function HealthcarePage() {
+export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-
+const { slug } = useParams();
   useSEO({
-    title: "AI Phone Answering Service for Healthcare Practices | Callacy",
-    description:
-      "Patient calls handled, appointments booked, and web chat inquiries answered automatically. Free your staff to focus on patient care.",
+    title: "AI Phone Agent for Healthcare | Callacy",
+    description: "Appointments booked, prescription queries handled, and urgent calls escalated via phone, chat, and SMS. Let your clinical team focus entirely on patient care.",
     canonical: "https://callacy.com/uk/industries/healthcare",
   });
+ const formattedSlug = slug
+  ?.split("-")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
+const bottleneckCards = [
+  {
+    icon: Clock,
+    title: "The 8am rush leaves patients unable to get through",
+    description:
+      "The moment your lines open, they are flooded. Same-day appointment requests, prescription queries, and urgent calls all arrive at once. Patients who cannot get through in that window give up, call back later, or go elsewhere for help they need now."
+  },
+  {
+    icon: Phone,
+    title: "Out-of-hours calls reach nobody",
+    description:
+      "A patient whose condition worsens in the evening or who needs guidance on a weekend does not always know where to turn. When they call your practice and reach voicemail, they either go without support or arrive at A&E with something that could have been managed differently."
+  },
+  {
+    icon: User,
+    title: "Admin staff cannot be in two places at once",
+    description:
+      "A receptionist checking in a patient, fielding a call, and managing a referral simultaneously cannot do any of those things well. Callacy removes the call pressure entirely so your team can give full attention to whoever is in front of them."
+  },
+  {
+    icon: FileText,
+    title: "Repeat prescription calls clog up the system",
+    description:
+      "Medication requests come in every day, often from patients who are elderly, anxious, or unfamiliar with online systems. Callacy handles every one of these calls professionally and passes the details directly to your prescriptions team."
+  },
+  {
+    icon: AlertCircle,
+    title: "Urgent calls are not always identified quickly enough",
+    description:
+      "A patient describing symptoms that need same-day attention, or a carer flagging a deterioration in a vulnerable adult, needs to reach the right person immediately. Callacy reads the urgency in every conversation and acts on it without delay."
+  },
+  {
+    icon: Calendar,
+    title: "DNA rates waste clinical time that cannot be recovered",
+    description:
+      "Did not attend appointments leave gaps in a clinical diary that are impossible to fill at short notice. Callacy manages appointment reminders and cancellation calls so your diary stays as productive as possible throughout the day."
+  }
+];
+const howItWorks = [
+  {icon: <PhoneCall className="w-6 h-6" />,
+    id: 1,
+    title: "It Answers Every Incoming Call",
+    description:
+      "Every call is picked up on the first ring with a warm, composed greeting. No hold time, no voicemail, no patient left without a response when they need one."
+  },
+  {icon: <Brain className="w-6 h-6" />,
+    id: 2,
+    title: "It Understands and Responds Intelligently",
+    description:
+      "Callacy works out what the caller needs, whether that is an appointment, a prescription query, an urgent clinical concern, or signposting to the right service, and responds in clear, reassuring English suited to a healthcare context."
+  },
+  {icon: <BookOpen className="w-6 h-6" />,
+    id: 3,
+    title: "It Books, Logs, or Escalates Instantly",
+    description:
+      "Appointment confirmed in your clinical system. Query passed to the right team with full context. Or urgent call connected to the appropriate clinician immediately. All handled before the patient hangs up."
+  }
+];
 
-  const painPoints = [
-    {
-      icon: Clock,
-      title: "Missed After-Hours Calls",
-      description:
-        "When your office closes, patient calls do not stop. Every unanswered after-hours call is a patient who may never call back.",
-    },
-    {
-      icon: Calendar,
-      title: "Manual Appointment Booking",
-      description:
-        "Your staff spends hours booking and confirming appointments by phone. That time belongs to the patients already in your clinic.",
-    },
-    {
-      icon: HeadphonesIcon,
-      title: "Long Hold Times",
-      description:
-        "Patients on hold do not stay patient for long. Long wait times push callers toward practices that pick up faster.",
-    },
-    {
-      icon: FileText,
-      title: "Repetitive FAQ Overload",
-      description:
-        "Your team answers the same questions about hours, directions, and insurance dozens of times a day. That kind of repetition slows everything down.",
-    },
-    {
-      icon: User,
-      title: "Reception Overload",
-      description:
-        "One receptionist cannot check in a patient, answer the phone, and assist a walk-in patient at the same time. When staff are stretched thin, things get missed.",
-    },
-    {
-      icon: AlertTriangle,
-      title: "Urgent Calls Missed",
-      description:
-        "When the line is busy, urgent calls get buried. Missing a time-sensitive patient call can have real consequences for your practice.",
-    },
-  ];
+ const realEstateWorkflows = [
+  "GP and nurse appointment bookings",
+  "Same-day and urgent appointment requests",
+  "Repeat prescription and medication queries",
+  "Test result and referral status chasing",
+  "Mental health and crisis support signposting",
+  "Home visit and district nursing requests",
+  "Maternity and antenatal appointment calls",
+  "Vaccination and immunisation bookings",
+  "Safeguarding and welfare escalation",
+  "Patient registration and records queries",
+  "Physiotherapy and specialist referral calls",
+  "Out-of-hours and overnight call handling"
+];
 
-  const features = [
-    {
-      icon: Clock,
-      title: "24/7 Answering",
-      description:
-        "Round-the-clock call coverage so no patient call goes unanswered, day or night.",
-    },
-    {
-      icon: CalendarCheck,
-      title: "Appointment Scheduling",
-      description:
-        "Automated booking, rescheduling, and confirmations are handled directly on the call.",
-    },
-    {
-      icon: MessageSquare,
-      title: "Intelligent Triage",
-      description:
-        "Callacy identifies urgent calls and routes them to the right person without delay.",
-    },
-    {
-      icon: Shield,
-      title: "HIPAA Compliant",
-      description:
-        "Built to meet healthcare data privacy standards so your practice stays protected.",
-    },
-    {
-      icon: PhoneIncoming,
-      title: "Zero Wait Times",
-      description:
-        "Every caller is answered instantly. No hold music. No busy signals. No lost patients.",
-    },
-    {
-      icon: AlertCircle,
-      title: "Urgency Detection",
-      description:
-        "The system recognizes when a call needs immediate attention and escalates it right away.",
-    },
-  ];
+  const integrations = [
+  { name: "EMIS", logo: "🩺" },
+  { name: "SystmOne", logo: "🏥" },
+  { name: "Vision", logo: "📋" },
+  { name: "Salesforce", logo: "☁️" },
+  { name: "Google Calendar", logo: "📅" },
+  { name: "Zapier", logo: "⚡" }
+];
 
-  const howItWorks = [
-    {
-      id: 1,
-      icon: <PhoneCall className="w-7 h-7" />,
-      title: "It Answers Every Incoming Call",
-      description:
-        "The moment a patient calls, Callacy picks up. No delays, no queues, no missed connections. Every call is answered with a consistent, professional greeting tailored to your practice.",
-    },
-    {
-      id: 2,
-      icon: <Brain className="w-7 h-7" />,
-      title: "Understands and Responds Intelligently",
-      description:
-        "Callacy listens to what the patient needs and responds with accurate, relevant information. It can answer common questions, collect details, or guide the caller through scheduling.",
-    },
-    {
-      id: 3,
-      icon: <CalendarCheck className="w-7 h-7" />,
-      title: "Books, Routes, or Resolves Instantly",
-      description:
-        "Based on the call, Callacy either books the appointment, escalates to a staff member, or resolves the query on the spot without any manual involvement from your team.",
-    },
-  ];
+const faqs = [
+  {
+    question: "Can Callacy integrate with our existing clinical booking system?",
+    answer:
+      "Yes. Callacy integrates with EMIS, SystmOne, Vision, and other practice management platforms to book appointments, handle cancellations, and update your clinical diary as calls come in. No manual input needed from your reception team and no risk of double bookings."
+  },
+  {
+    question: "How does Callacy respond when a patient sounds unwell or distressed?",
+    answer:
+      "Callacy recognises urgency and distress throughout every conversation. A patient describing worrying symptoms, a carer reporting a deterioration, or a caller in a mental health crisis is identified straight away and connected to the duty clinician or appropriate team member without any delay."
+  },
+  {
+    question: "Is patient data handled in line with UK GDPR and NHS data governance standards?",
+    answer:
+      "Yes. All patient information, call recordings, and clinical queries are stored and processed in full compliance with UK data protection legislation and the additional obligations that apply to healthcare settings handling sensitive patient data."
+  },
+  {
+    question: "What happens to calls outside of surgery hours?",
+    answer:
+      "Callacy operates around the clock. A patient calling on a Sunday evening or early on a bank holiday morning receives the same professional response as a call taken during morning surgery. Patients are signposted appropriately, urgent matters escalated, and all details captured for your team."
+  },
+  {
+    question: "Can calls be directed to specific clinicians, teams, or departments?",
+    answer:
+      "Yes. Callacy follows the routing structure your practice defines. GP appointments, nurse queries, prescriptions, referrals, and safeguarding concerns each reach the right person automatically with no manual transfers and no patients navigating the system on their own."
+  }
+];
 
-  const faqs = [
-    {
-      question: "Can Callacy book appointments directly into our system?",
-      answer:
-        "Yes. Callacy integrates with leading practice management platforms so appointments are scheduled in real time without manual entry.",
-    },
-    {
-      question: "How are urgent medical calls handled?",
-      answer:
-        "Callacy is trained to detect urgency in patient calls. When an urgent situation is identified, the call is immediately escalated to the appropriate team member.",
-    },
-    {
-      question: "Is patient information secure?",
-      answer:
-        "Absolutely. Callacy is fully HIPAA compliant. All patient data is encrypted and handled in accordance with healthcare privacy regulations.",
-    },
-    {
-      question: "How does it handle after-hours calls?",
-      answer:
-        "Callacy operates 24 hours a day, 7 days a week. After-hours calls are handled the same way as daytime calls, with full functionality, no voicemail, and no service interruptions.",
-    },
-    {
-      question: "Can calls be routed to specific staff?",
-      answer:
-        "Yes. You can set custom routing rules so calls are directed to the right team member, department, or on-call contact based on the nature of the call.",
-    },
-  ];
+const businessNeeds = [
+  {
+    icon: Clock,
+    title: "24/7 Call Answering",
+    description:
+      "Every patient, carer, and external caller reaches a professional response at any hour. No answerphone, no missed appointment, no patient left without support."
+  },
+  {
+    icon: CalendarCheck,
+    title: "Appointment Booking and Diary Management",
+    description:
+      "Callacy books GP appointments, nurse consultations, and telephone reviews directly into your clinical diary with no manual input and no double bookings."
+  },
+  {
+    icon: FileText,
+    title: "Prescription and Referral Query Handling",
+    description:
+      "Repeat prescription requests and referral status queries are captured and passed directly to the right clinical or admin team member with no delay."
+  },
+  {
+    icon: AlertCircle,
+    title: "Urgent Patient Escalation",
+    description:
+      "Callers with urgent symptoms, mental health concerns, or safeguarding disclosures are identified immediately and connected to the duty clinician or on-call team without any unnecessary steps."
+  },
+  {
+    icon: PhoneIncoming,
+    title: "No Hold Times",
+    description:
+      "Every call is answered the moment it comes in. No patient waits on hold during morning surgery and no urgent call rings out because the lines are busy."
+  },
+  {
+    icon: Shield,
+    title: "GDPR-Compliant Patient Data Handling",
+    description:
+      "All patient information, call recordings, and clinical queries are handled in full compliance with UK data protection law and NHS data governance standards."
+  }
+];
 
   return (
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+        <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
 
         {/* Breadcrumb */}
         <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
@@ -185,38 +210,41 @@ export default function HealthcarePage() {
           </ol>
         </nav>
 
-        {/* ── SECTION 1: HERO ── */}
-        <section className="py-16 bg-white dark:bg-transparent">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Top Hero Section */}
+        <section className="relative py-16 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="pointer-events-none absolute inset-0"  />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
+              className="text-center mb-12"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
                 <Phone className="w-3.5 h-3.5" />
                 Healthcare
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight">
-                AI Receptionist for Healthcare{" "}
-                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">That Never Misses a Call</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for 
+                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">Healthcare</span>
               </h1>
-              <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-                Your patients deserve fast, helpful answers whenever they call. Callacy AI is built
-                specifically for healthcare practices that handles calls, books appointments, and
-                keeps your front desk focused on what matters most.
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+     Your patients call when something is wrong, when they are worried, or when they need help finding the right support. The last thing they should encounter is a busy tone or a voicemail box. Callacy answers every call, routes every enquiry correctly, and keeps your clinical team free to focus entirely on patient care.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-rose-500/30 transition-all hover:scale-105 active:scale-95">
-                  Start Free Trail
+                  Start Free Trial
                   <ArrowRight className="w-5 h-5" />
                 </a>
+
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
+            </motion.div>
+
+            {/* Statistics */}
+           <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
                   <Shield className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">HIPAA Compliant</span>
+                  <span className="font-medium">GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-6 h-6 text-blue-500" />
@@ -227,34 +255,59 @@ export default function HealthcarePage() {
                   <span className="font-medium">Set Up in Minutes</span>
                 </div>
               </div>
-            </motion.div>
           </div>
         </section>
 
-        {/* ── SECTION 2: PROBLEM STATEMENT ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+        {/* Trust Header */}
+        {/* <section className="py-6   border-b border-gray-200 dark:border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-6">
+              <p className="text-sm text-gray-600 dark:text-gray-300">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
+            </div>
+            <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-green-500" />
+                <span>HIPAA Compliant</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Flag className="w-4 h-4 text-blue-500" />
+                <span>Australian Owned</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-yellow-500" />
+                <span>Sub-1s Latency</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <PhoneCall className="w-4 h-4 text-purple-500" />
+                <span>10k+ Daily Calls</span>
+              </div>
+            </div>
+          </div>
+        </section> */}
+
+        {/* AI vs Traditional Comparison */}
+
+        {/* Hero Section with Bottleneck */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                The Problem
-              </p>
-              <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-6">
-                Healthcare Calls Shouldn't Slow Down Your Team
-              </h2>
-              <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">
-                Phone lines are the lifeline of any clinic, but they are also the biggest source of
-                stress for your front desk. Here is what happens when patient calls go unanswered or
-                mishandled.
-              </p>
+              <p className="text-red-500 dark:text-white  text-sm font-medium mb-4">THE PROBLEM</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white  mb-8">
+              Your Phones Cannot Keep Up and Your Patients Are Feeling It
+              </h1>
+              {/* <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+               Healthcare reception teams work under enormous pressure. When call handling breaks down, it is patients who bear the consequences. Here is where it goes wrong most often:
+              </p> */}
             </motion.div>
 
+            {/* Problem Cards Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {painPoints.map((card, index) => {
+              {bottleneckCards.map((card, index) => {
                 const gradients = [
                   "from-rose-500 to-pink-600",
                   "from-violet-500 to-purple-600",
@@ -265,137 +318,66 @@ export default function HealthcarePage() {
                 ];
                 const grad = gradients[index % gradients.length];
                 return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <card.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{card.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{card.description}</p>
-                  </motion.div>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <card.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{card.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300">{card.description}</p>
+                </motion.div>
                 );
               })}
             </div>
           </div>
         </section>
-
-        {/* ── SECTION 3: FEATURE — ANSWER CALLS ANYTIME ── */}
-        <section className="bg-black dark:bg-transparent text-white py-20">
+              <section className="bg-black dark:bg-transparent text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/answer-calls-anytime.webp"
-                  alt="Answer every patient call at any time"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Always available for healthcare calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>
-                      Patient
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      I need to book an appointment for my child — it's urgent.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
+                    <p className="text-white text-sm font-medium">I need to speak to someone about my elderly mother. She has fallen and I am not sure what to do.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Of course. I have slots available today at 2 PM and 4 PM. Which works better for you?
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">I understand. Can I take your mother's name and date of birth? I will get the duty nurse to call you back straight away.</p>
                   </div>
                 </div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  24/7 Answering Service for Healthcare
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Answer Every Patient Call at Any Time of Day
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Callacy works as a full-time answering service for your healthcare business,
-                  available around the clock, including nights, weekends, and public holidays. Unlike
-                  voicemail or a generic call center, it understands healthcare, knows how to greet
-                  patients, gathers the right information, and routes calls by urgency so your team
-                  stays in control without being tied to the phone.
-                </p>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Always Available. Always Professional.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">When a patient calls a healthcare setting and cannot get through, the consequences can be far more serious than a missed appointment. They may delay seeking help, make the wrong decision about their care, or lose confidence in the practice entirely. Callacy makes sure that never happens. Every call is answered with the level of calm and professionalism that a patient in that moment needs to hear. In financial services and real estate, a missed call often means a lost client. In healthcare, it can mean something far more significant. Callacy keeps every line open so no patient ever has to wonder whether their practice is there for them.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── SECTION 4: FEATURE — AUTOMATE ROUTINE CALLS ── */}
+        {/* ── Feature Showcase 2 ── */}
         <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Automated Appointment Scheduling for Healthcare
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Automate Routine Phone Calls and Capture Crucial Information
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  Booking an appointment should not require a 10-minute phone call. With Callacy's
-                  automated appointment scheduling for healthcare, patients can schedule, reschedule,
-                  or confirm appointments directly over the phone, and every detail, including patient
-                  information, reason for visit, and preferred time slots, is sent straight into your
-                  workflow without any manual effort.
-                </p>
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop Your Reception Team Drowning in Calls While Patients Wait at the Desk</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Your receptionists are the first point of contact for every patient who walks through the door and every patient who calls. When the phone never stops, the people in the waiting room pay the price. Callacy takes the inbound call load off your front desk completely so your team can give proper attention to the patients who are physically there. Set it up once with your appointment types, services, and call handling preferences. It manages the phones from that point on without your staff having to stop what they are doing.</p>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/automate-routine-calls.webp"
-                  alt="Automate routine phone calls"
-                  className="w-full h-72 object-cover rounded-2xl opacity-70"
-                />
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Stop losing time on routine calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>
-                      Patient
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      Can I reschedule my Tuesday appointment to Thursday?
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
+                    <p className="text-white text-sm font-medium">I need to book a smear test. How long does it take to get an appointment?</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Done. I've moved your appointment to Thursday at 10 AM. You'll receive a confirmation shortly.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">We usually have availability within two weeks. Can I take your name and date of birth to get that booked for you?</p>
                   </div>
                 </div>
               </motion.div>
@@ -403,66 +385,31 @@ export default function HealthcarePage() {
           </div>
         </section>
 
-        {/* ── SECTION 5: FEATURE — TRANSCRIPTION ACCURACY ── */}
+        {/* ── Feature Showcase 3 ── */}
         <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-2xl overflow-hidden"
-              >
-                <img
-                  src="/USIndustriesFeatures/transcription-accuracy.webp"
-                  alt="99.8% transcription accuracy"
-                  className="w-full h-72 object-cover rounded-2xl opacity-60"
-                />
+              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Message summaries that actually make sense" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>
-                      Patient
-                    </p>
-                    <p className="text-white text-sm font-medium">
-                      This is Sarah Jones — I need a refill for my blood pressure medication.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
+                    <p className="text-white text-sm font-medium">I have been having chest pains since yesterday and I am not sure if I should come in.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>
-                      Callacy AI
-                    </p>
-                    <p className="text-gray-900 dark:text-white text-sm">
-                      Got it, Sarah. I've logged your request and sent it to your doctor. Expect a callback within 2 hours.
-                    </p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Please do not ignore that. I am flagging this as urgent and getting a clinician to call you back within the next few minutes.</p>
                   </div>
                 </div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-                  Message Accuracy
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Take Messages with 99.8% Transcription Accuracy
-                </h2>
-                <p className="text-gray-400 text-lg leading-relaxed">
-                  When a patient leaves a message, every word matters. Callacy captures call details
-                  with 99.8% transcription accuracy and delivers clean, complete records to your team
-                  after every call, including patient name, contact number, reason for calling, and
-                  any follow-up needed.
-                </p>
+              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Call Summaries That Actually Make Sense</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">A busy clinical day leaves no time for piecing together incomplete voicemail messages. Your team needs to know immediately who called, what they need, and how urgently they need it. Callacy captures every relevant detail from each call, the patient's name, their query or concern, any urgency indicators, and what action needs to follow. A clear written summary arrives with your team alongside the full recording so every patient is followed up with the right information already to hand and no one falls through the gaps during a busy clinic session.</p>
               </motion.div>
             </div>
           </div>
         </section>
-
-        {/* ── SECTION 6: FEATURES GRID ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+          <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -470,16 +417,11 @@ export default function HealthcarePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">
-                Features
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                Everything Your Practice Needs
-              </h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Healthcare Setting Needs to Handle Every Patient Call With the Right Level of Care</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feature, index) => {
+              {businessNeeds.map((need, index) => {
                 const gradients = [
                   "from-rose-500 to-pink-600",
                   "from-violet-500 to-purple-600",
@@ -490,28 +432,26 @@ export default function HealthcarePage() {
                 ];
                 const grad = gradients[index % gradients.length];
                 return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <feature.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2 text-black dark:text-white">{feature.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{feature.description}</p>
-                  </motion.div>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group bg-white dark:bg-white/[0.03] p-7 border border-gray-200 dark:border-white/10 rounded-3xl hover:border-red-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <need.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{need.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">{need.description}</p>
+                </motion.div>
                 );
               })}
             </div>
           </div>
         </section>
-
-        {/* ── SECTION 7: COMPARISON TABLE ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -519,8 +459,8 @@ export default function HealthcarePage() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-                AI Receptionist vs Traditional Receptionist Team
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Reception Team</span>
               </h2>
             </motion.div>
 
@@ -539,11 +479,11 @@ export default function HealthcarePage() {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Unlimited call capacity with no bottlenecks",
-                    "Available 24/7, including after hours and holidays",
-                    "Scales instantly as your call volume grows",
-                    "No sick days, no turnover, no training costs",
-                    "Up to 60% reduction in front desk costs",
+                    "24/7 including evenings, weekends, and bank holidays",
+                    "Picks up within a fraction of a second, no hold",
+                    "Handles unlimited simultaneous calls at any volume",
+                    "No absence, no gaps, consistent every session",
+                    "Considerably lower than additional full-time reception headcount",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -567,11 +507,11 @@ export default function HealthcarePage() {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Limited by working hours and shift schedules",
-                    "High staff turnover means constant retraining",
-                    "Call volume is capped by the number of available staff",
-                    "Performance affected by fatigue and absences",
-                    "High monthly salary and overhead costs",
+                    "Surgery hours only, no cover outside those times",
+                    "Callers wait or give up during peak periods",
+                    "Capped by the number of reception staff on duty",
+                    "Staff illness and leave creates unpredictable cover gaps",
+                    "Salary, on-costs, training, and management time",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
@@ -583,9 +523,8 @@ export default function HealthcarePage() {
             </div>
           </div>
         </section>
-
-        {/* ── SECTION 8: HOW IT HANDLES CALLS ── */}
-      <section className="py-20 bg-white dark:bg-[#050000]">
+        {/* Automated Call Flow */}
+        <section className="py-20 bg-white dark:bg-[#050000]">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid lg:grid-cols-2 gap-12 items-start">
       <motion.div
@@ -594,58 +533,59 @@ export default function HealthcarePage() {
         viewport={{ once: true }}
       >
         <p className="text-red-600 dark:text-red-400 text-sm font-semibold uppercase tracking-widest mb-3">
-          Your AI Healthcare Agent
+          YOUR AI HEALTHCARE RECEPTIONIST
         </p>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Your AI Receptionist Handles Healthcare Calls Like Your Best Staff Member
+          Your AI Receptionist Handles Healthcare Calls Like Your Most Caring and Capable Receptionist
         </h2>
 
         <div className="space-y-8">
           {[
-  {
-    title: "Natural Conversation Flow",
-    body: "Callacy does not sound like a robot. It holds real, natural conversations with patients, understands context, responds with empathy, and keeps callers comfortable throughout the interaction.",
-    color: "text-blue-600 dark:text-blue-300",
-    bg: "bg-blue-600 dark:bg-blue-500/15",
-    border: "dark:border-blue-500/30",
-    icon: "text-white dark:text-blue-300",
-    glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
-  },
-  {
-    title: "Intelligent Routing",
-    body: "Not every call needs the same response. Callacy listens carefully and routes each call to the appropriate destination, whether a booking queue, an urgent care line, or a specific staff member.",
-    color: "text-purple-600 dark:text-purple-300",
-    bg: "bg-purple-600 dark:bg-purple-500/15",
-    border: "dark:border-purple-500/30",
-    icon: "text-white dark:text-purple-300",
-    glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
-  },
-  {
-    title: "Seamless Integration",
-    body: "Callacy connects with your existing practice management software so appointment data, patient notes, and call records flow directly into the tools your team already uses every day.",
-    color: "text-green-600 dark:text-green-300",
-    bg: "bg-green-600 dark:bg-green-500/15",
-    border: "dark:border-green-500/30",
-    icon: "text-white dark:text-green-300",
-    glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
-  },
-].map((item, i) => (
+            {
+              title: "Natural Conversation Flow",
+              body: "Patients call healthcare settings in all kinds of states, worried, in pain, confused, or distressed. Callacy responds with patience and clarity across every type of call, from straightforward appointment requests to sensitive mental health enquiries, so every patient feels properly heard.",
+              color: "text-blue-600 dark:text-blue-300",
+              bg: "bg-blue-600 dark:bg-blue-500/15",
+              border: "dark:border-blue-500/30",
+              icon: "text-white dark:text-blue-300",
+              glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
+            },
+            {
+              title: "Intelligent Call Routing",
+              body: "Appointment requests go to the booking team. Prescription queries go to the prescriptions desk. Urgent clinical concerns reach the duty clinician directly. Every call lands where it needs to without a patient being passed from department to department.",
+              color: "text-purple-600 dark:text-purple-300",
+              bg: "bg-purple-600 dark:bg-purple-500/15",
+              border: "dark:border-purple-500/30",
+              icon: "text-white dark:text-purple-300",
+              glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+            },
+            {
+              title: "Works With Your Existing Clinical Systems",
+              body: "Callacy integrates with EMIS, SystmOne, Vision, and other practice management platforms your team already relies on. No new systems to implement and no disruption to your existing clinical workflows.",
+              color: "text-green-600 dark:text-green-300",
+              bg: "bg-green-600 dark:bg-green-500/15",
+              border: "dark:border-green-500/30",
+              icon: "text-white dark:text-green-300",
+              glow: "dark:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+            },
+          ].map((item, i) => (
             <div key={i} className="flex items-start gap-4">
-          <div
-  className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
-    ${item.bg}
-    ${item.border}
-    dark:border
-    ${item.glow}`}
->
-  <Check className={`w-4 h-4 ${item.icon}`} />
-</div>
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1
+                ${item.bg}
+                ${item.border}
+                dark:border
+                ${item.glow}`}
+              >
+                <Check className={`w-4 h-4 ${item.icon}`} />
+              </div>
 
               <div>
                 <h3 className={`text-lg font-semibold mb-2 ${item.color}`}>
                   {item.title}
                 </h3>
+
                 <p className="text-gray-600 dark:text-white/70 leading-relaxed">
                   {item.body}
                 </p>
@@ -672,24 +612,21 @@ export default function HealthcarePage() {
             {[
               {
                 icon: PhoneIncoming,
-                iconBg:
-                  "bg-background text-blue-600 ",
+                iconBg: "bg-background text-blue-600",
                 label: "Incoming Call",
-                desc: "Patient dials your clinic number. Callacy answers instantly on the first ring.",
+                desc: "A patient, carer, or external contact rings your healthcare setting.",
               },
               {
                 icon: Zap,
-                iconBg:
-                  "bg-background text-purple-600",
+                iconBg: "bg-background text-purple-600",
                 label: "AI Logic",
-                desc: "Callacy listens, understands intent, and decides the right action in real time.",
+                desc: "Callacy identifies the nature of the call and determines the right course of action.",
               },
               {
                 icon: CalendarCheck,
-                iconBg:
-                  "bg-background text-green-600 ",
+                iconBg: "bg-background text-green-600",
                 label: "Outcome",
-                desc: "An appointment is booked, a message is taken, or the call is routed to staff.",
+                desc: "Appointment confirmed, query logged, or call escalated to the right clinician.",
               },
             ].map((step, i) => (
               <div key={i}>
@@ -723,50 +660,95 @@ export default function HealthcarePage() {
   </div>
 </section>
 
-        {/* ── SECTION 9: HOW CALLACY WORKS ── */}
-        <section className="py-20 bg-gray-50 dark:bg-transparent">
+        {/* ── Feature Showcase 1 ── */}
+
+        {/* How Callacy Works */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    className="text-center mb-12"
-  >
-    <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
-      How Callacy Works
-    </h2>
-    <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-      From the first ring to the final outcome, Callacy handles every patient
-      call with speed, accuracy, and care.
-    </p>
-  </motion.div>
-
- <HowItWorksCards items={howItWorks}/>
-</div>
-        </section>
-
-        {/* ── SECTION 10: TRUST STRIP ── */}
-        <section className="py-16 bg-black dark:bg-transparent text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
+              className="text-center mb-16"
             >
-              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-                Built for Real Healthcare Workflows
-              </h2>
-              <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
-                Callacy is not a general-purpose AI tool repurposed for healthcare. It was built from
-                the ground up for clinics, hospitals, and healthcare businesses that need reliable,
-                compliant, and accurate call handling every single day.
-              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
             </motion.div>
+
+           <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 
-        {/* ── SECTION 11: FAQ ── */}
-        <section className="py-20 bg-white dark:bg-transparent">
+        {/* Built for Every Call a Healthcare Setting Receives */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call a Healthcare Setting Receives</h2>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {realEstateWorkflows.map((workflow, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors"
+                >
+                  <div className="w-2 h-2 bg-red-50 dark:bg-red-900/20 rounded-full mb-4"></div>
+                  <h3 className="font-medium">{workflow}</h3>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Everything Your Business Needs */}
+
+        {/* Integrations Section */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Works With the Tools Your Practice Already Uses
+              </h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Callacy connects with your existing clinical system, appointment diary, and communication tools. No new platforms to set up and no disruption to how your team currently works.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {integrations.map((integration, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 border border-gray-200 dark:border-white/10 rounded-2xl hover:border-gray-600 transition-colors flex items-center gap-4"
+                >
+                  <div className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-2xl">
+                    {integration.logo}
+                  </div>
+                  <span className="font-medium">{integration.name}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -774,7 +756,7 @@ export default function HealthcarePage() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Frequently Asked Questions
               </h2>
             </motion.div>
@@ -786,25 +768,25 @@ export default function HealthcarePage() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
+                  transition={{ delay: index * 0.1 }}
                   className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
                     className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 dark:bg-transparent transition-colors"
                   >
-                    <h3 className="text-lg font-medium pr-4 text-black dark:text-white">{faq.question}</h3>
+                    <h3 className="text-lg font-medium pr-4">{faq.question}</h3>
                     <div className="flex-shrink-0">
                       {expandedFaq === index ? (
-                        <ChevronUp className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                        <ChevronUp className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                        <ChevronDown className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                       )}
                     </div>
                   </button>
                   {expandedFaq === index && (
                     <div className="px-6 pb-6">
-                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
                     </div>
                   )}
                 </motion.div>
@@ -813,52 +795,50 @@ export default function HealthcarePage() {
           </div>
         </section>
 
-        {/* ── SECTION 12: FINAL CTA ── */}
-        <section className="py-24 bg-red-600 text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Bottom Hero Section */}
+        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center"
             >
-              <h2 className="text-4xl sm:text-5xl font-bold mb-6">Stop Missing Valuable Calls</h2>
-              <p className="text-xl text-red-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Every missed call is a missed opportunity to build a patient relationship. Callacy is
-                always on, always ready, and always representing your practice the way you want it to
-                be represented. Give your team the support they deserve and your patients the
-                experience they expect.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
+Your Patients Call Because They Need Help. Make Sure Someone Is Always There.
+</h1>
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+          Healthcare is one of the few services people rely on when they are at their most vulnerable. Give your practice or clinic a front desk that never closes, never misses a call, and always treats every patient with the care they deserve.</p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+              
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    className="bg-white text-red-600 hover:bg-gray-100 px-10 py-4 text-lg font-bold"
-                  >
+                  <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>
-                
               </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-red-100">
+              
+              <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4" />
-                  <span>HIPAA Compliant</span>
+                  <Shield className="w-4 h-4 text-green-500" />
+                  <span>GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Lock className="w-4 h-4" />
-                  <span>256-bit Encrypted</span>
+                  <Shield className="w-4 h-4 text-blue-500" />
+                  <span>NHS Ready</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <HeadphonesIcon className="w-4 h-4" />
+                  <HeadphonesIcon className="w-4 h-4 text-purple-500" />
                   <span>24/7 Support</span>
                 </div>
               </div>
             </motion.div>
           </div>
         </section>
-
-        <PublicFooter />
+          <PublicFooter/>
+        {/* CTA Section */}
+       
       </div>
     </>
   );

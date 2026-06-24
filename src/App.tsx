@@ -283,6 +283,9 @@ const UkSolMultilingual=lazy(()=>import("@/pages/uksolutions/Multilingual.tsx"))
 const UkSolCallTranscript=lazy(()=>import("@/pages/uksolutions/call-transcript.tsx"));
 const UkFinancial=lazy(()=>import("@/pages/ukindustries/financial.tsx"));
 const UkHr=lazy(()=>import("@/pages/ukindustries/Hr.tsx"));
+const UKGovernment=lazy(()=>import("@/pages/ukindustries/Government.tsx"));
+const UKtravel=lazy(()=>import("@/pages/ukindustries/travel.tsx"));
+
 function NotFound() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
@@ -678,16 +681,16 @@ export default function App() {
       <Route path="/uk/industries/legal">{() => <UkLaw/>}</Route>
       <Route path="/uk/industries/restaurants">{() => <UkRestaurants/>}</Route>
       <Route path="/uk/industries/salon-and-spa">{() => <UkSalon/>}</Route>
-
-      <Route path="/uk/industries/hospital-travel">{() => <UkSalon/>}</Route>
-      <Route path="/uk/industries/government">{() => <UkSalon/>}</Route>
-      <Route path="/uk/industries/healthcare">{() => <UkHealthcare/>}</Route>
-      <Route path="/uk/industries/automotive">{() => <UkAutomotive/>}</Route>
-      <Route path="/uk/industries/tradies">{() => <UkTradies/>}</Route>
       <Route path="/uk/industries/mechanic-shop">{() => <UkMechanic/>}</Route>
-      <Route path="/uk/industries/car-dealership">{() => <UkCarDealership/>}</Route>
+      <Route path="/uk/industries/healthcare">{() => <UkHealthcare/>}</Route>
       <Route path="/uk/industries/locksmith">{() => <UkLocksmith/>}</Route>
       <Route path="/uk/industries/insurance">{() => <UkInsurance/>}</Route>
+      <Route path="/uk/industries/government">{() => <UKGovernment/>}</Route>
+
+      <Route path="/uk/industries/hospital-travel">{() => <UKtravel/>}</Route>
+      <Route path="/uk/industries/automotive">{() => <UkAutomotive/>}</Route>
+      <Route path="/uk/industries/tradies">{() => <UkTradies/>}</Route>
+      <Route path="/uk/industries/car-dealership">{() => <UkCarDealership/>}</Route>
 
       {/* UK Solutions */}
       <Route path="/uk/solutions">{() => <SolutionPage />}</Route>
