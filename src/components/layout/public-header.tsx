@@ -383,6 +383,7 @@ const ukIndustries: NavItem[] = [
   { name: "Real Estate", href: "/uk/industries/real-estate", icon: Building2 },
   { name: "Education", href: "/uk/industries/education", icon: GraduationCap },
   { name: "Financial Services", href: "/uk/industries/financial-services", icon: Landmark },
+  { name: "Insurance", href: "/uk/industries/insurance", icon: ShieldCheck },
   // Retail & Hospitality
   { name: "E-commerce & Retail", href: "/uk/industries/e-commerce", icon: ShoppingCart },
   { name: "Hospitality & Travel", href: "/uk/industries/hospital-travel", icon: Plane },
@@ -395,6 +396,7 @@ const ukIndustries: NavItem[] = [
   { name: "Mechanic shop", href: "/uk/industries/mechanic-shop", icon: Wrench },
   { name: "Car Dealership", href: "/uk/industries/car-dealership", icon: CarFront },
    { name: "Salons & Spa", href: "/uk/industries/salon-and-spa", icon: Sparkles },
+    { name: "Restaurants", href: "/uk/industries/restaurants", icon: UtensilsCrossed },
   // Home Services
   { name: "Plumbing", href: "/uk/industries/plumbing", icon: Droplets },
   { name: "HVAC", href: "/uk/industries/hvac", icon: Wind },

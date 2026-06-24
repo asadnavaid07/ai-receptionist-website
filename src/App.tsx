@@ -676,6 +676,8 @@ export default function App() {
       <Route path="/uk/industries/education">{() => <UkEducation/>}</Route>
       <Route path="/uk/industries/real-estate">{() => <UkRealEstate/>}</Route>
       <Route path="/uk/industries/legal">{() => <UkLaw/>}</Route>
+      <Route path="/uk/industries/restaurants">{() => <UkRestaurants/>}</Route>
+      <Route path="/uk/industries/salon-and-spa">{() => <UkSalon/>}</Route>
 
       <Route path="/uk/industries/hospital-travel">{() => <UkSalon/>}</Route>
       <Route path="/uk/industries/government">{() => <UkSalon/>}</Route>
@@ -686,8 +688,6 @@ export default function App() {
       <Route path="/uk/industries/car-dealership">{() => <UkCarDealership/>}</Route>
       <Route path="/uk/industries/locksmith">{() => <UkLocksmith/>}</Route>
       <Route path="/uk/industries/insurance">{() => <UkInsurance/>}</Route>
-      <Route path="/uk/industries/restaurants">{() => <UkRestaurants/>}</Route>
-      <Route path="/uk/industries/salon-and-spa">{() => <UkSalon/>}</Route>
 
       {/* UK Solutions */}
       <Route path="/uk/solutions">{() => <SolutionPage />}</Route>

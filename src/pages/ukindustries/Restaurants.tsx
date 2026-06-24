@@ -1,10 +1,10 @@
 ﻿import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import {
-  Phone,
-  ArrowRight,
-  Check,
+import { 
+  Phone, 
+  ArrowRight, 
+  Check, 
   Shield,
   Clock,
   Calendar,
@@ -31,154 +31,173 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useParams } from "wouter";
 import HowItWorksCards from "@/components/Industry/HowItWorksCards";
-
 export default function RealEsate() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
-  const { slug } = useParams();
+const { slug } = useParams();
   useSEO({
-    title: "24/7 AI Answering Service for Restaurants | Callacy",
-    description: "Reservation calls handled, menu questions answered, and bookings confirmed via SMS automatically. Fill more tables without tying up your staff.",
+    title: "AI Phone Agent for Restaurants | Callacy",
+    description: "Reservations booked, dietary questions answered, and private dining enquiries handled via phone, chat, and SMS. Let your front of house team focus on the guests in the room.",
     canonical: "https://callacy.com/uk/industries/restaurants",
   });
-  const formattedSlug = slug
-    ?.split("-")
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+ const formattedSlug = slug
+  ?.split("-")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
+const bottleneckCards = [
+  {
+    icon: Clock,
+    title: "Service hours are the busiest time for incoming calls",
+    description:
+      "The moment your restaurant is at its most hectic is also when most people call to book. Your team is stretched and the phone rings out. That caller books a table somewhere else before your service even ends."
+  },
+  {
+    icon: Phone,
+    title: "Evening and weekend enquiries land in voicemail",
+    description:
+      "Diners plan ahead in the evenings. A couple deciding on Friday night plans at 9pm on a Wednesday is not going to leave a message. They will book online or call the next place on their list."
+  },
+  {
+    icon: Calendar,
+    title: "Special occasion bookings need a personal touch",
+    description:
+      "Birthdays, anniversaries, proposals. These callers want to speak to someone who can accommodate their request properly. Callacy handles the initial enquiry with care and passes the details to your team for follow-up."
+  },
+  {
+    icon: FileText,
+    title: "Allergy and dietary calls take time your team does not have",
+    description:
+      "Is the menu suitable for a nut allergy? Do you have a vegan tasting menu? These questions are important but they pull your team away from the floor during service. Callacy handles them accurately so your staff can stay with their guests."
+  },
+  {
+    icon: AlertTriangle,
+    title: "No-shows and last-minute cancellations leave tables empty",
+    description:
+      "When a party cancels at short notice, that table needs to be filled quickly. Callacy manages the cancellation call professionally and offers the slot to the next available enquiry."
+  },
+  {
+    icon: User,
+    title: "Large group and private dining enquiries get missed",
+    description:
+      "A call about a corporate dinner for twenty or a private dining room hire is one of your highest-value bookings. Missing that call is not just a lost reservation. It is potentially thousands of pounds of revenue that went to a competitor."
+  }
+];
+const howItWorks = [
+  {icon: <PhoneCall className="w-6 h-6" />,
+    id: 1,
+    title: "It Answers Every Incoming Call",
+    description:
+      "Every call is picked up on the first ring with a warm, welcoming greeting. No hold time, no voicemail, no guest left wondering whether your restaurant is even taking bookings."
+  },
+  {icon: <Brain className="w-6 h-6" />,
+    id: 2,
+    title: "It Understands and Responds Intelligently",
+    description:
+      "Callacy works out what the caller needs, whether that is a table reservation, a dietary question, a cancellation, or a private dining enquiry, and responds in a natural, hospitable tone that fits your restaurant."
+  },
+  {icon: <BookOpen className="w-6 h-6" />,
+    id: 3,
+    title: "It Books, Answers, or Passes On Instantly",
+    description:
+      "Reservation confirmed in your system. Dietary details noted and passed to the kitchen. Or call flagged and passed to your management team. Everything handled before the guest hangs up."
+  }
+];
 
-  const bottleneckCards = [
-    {
-      icon: Clock,
-      title: "Missed reservation calls",
-      description: "A ringing phone during a Friday dinner rush often goes unanswered. Those guests don't call back. They just book somewhere else."
-    },
-    {
-      icon: Calendar,
-      title: "Manual order taking",
-      description: "Writing down phone orders mid-service creates mistakes. Wrong items, wrong addresses, wrong experiences for your customers."
-    },
-    {
-      icon: Phone,
-      title: "Long hold times",
-      description: "Customers waiting on hold to place an order will hang up. A seamless AI phone-ordering system for restaurants means no one has to wait."
-    },
-    {
-      icon: FileText,
-      title: "Repetitive FAQ overload",
-      description: "What are your hours? Do you do gluten-free? Your staff answers the same questions dozens of times a day, every day."
-    },
-    {
-      icon: User,
-      title: "Reception overload",
-      description: "One host cannot seat guests and handle three simultaneous calls. Something always falls through the cracks during a busy shift."
-    },
-    {
-      icon: AlertTriangle,
-      title: "Urgent calls missed",
-      description: "Catering inquiries, large group bookings, and special event requests. High-value calls get dropped when your lines are full."
-    }
-  ];
-
-  const howItWorks = [
-    {icon: <PhoneCall className="w-6 h-6" />,
-      id: 1,
-      title: "It answers every incoming call instantly",
-      description: "Professional, friendly, and always on. Every call is picked up within one ring, 24 hours a day, 7 days a week."
-    },
-    {icon: <Brain className="w-6 h-6" />,
-      id: 2,
-      title: "Understands intent and speaks naturally",
-      description: "The AI identifies what the caller needs, whether it's a reservation, an order, a menu question, or an event inquiry, and responds accordingly."
-    },
-    {icon: <BookOpen className="w-6 h-6" />,
-      id: 3,
-      title: "Books, routes, or resolves instantly",
-      description: "Tables are booked, orders are captured, and requests are escalated. Every detail is logged directly to your dashboard."
-    }
-  ];
-
-  const restaurantWorkflows = [
-    "Reservation booking",
-    "Phone order taking",
-    "Catering inquiries",
-    "Large group booking",
-    "Menu FAQ handling",
-    "After-hours coverage",
-    "Special event requests",
-    "Complaint escalation",
-    "Delivery order routing",
-    "Opening hours inquiries"
-  ];
+ const realEstateWorkflows = [
+  "Table reservation bookings",
+  "Same-day and walk-in availability enquiries",
+  "Cancellation and amendment handling",
+  "Private dining and event enquiries",
+  "Large group and corporate booking calls",
+  "Dietary requirement and allergy queries",
+  "Special occasion and set menu questions",
+  "Opening hours and location enquiries",
+  "Gift voucher and experience queries",
+  "No-show follow-up and waitlist management",
+  "Chef's table and tasting menu bookings",
+  "Out-of-hours and late evening reservation calls"
+];
 
   const integrations = [
-    { name: "HubSpot", logo: "📊" },
-    { name: "Salesforce", logo: "☁️" },
-    { name: "Google Calendar", logo: "📅" },
-    { name: "Zapier", logo: "⚡" },
-    { name: "OpenTable", logo: "🍽️" },
-    { name: "Toast POS", logo: "🧾" }
-  ];
+  { name: "OpenTable", logo: "🍽️" },
+  { name: "ResDiary", logo: "📖" },
+  { name: "SevenRooms", logo: "🍷" },
+  { name: "Resy", logo: "🪑" },
+  { name: "Google Calendar", logo: "📅" },
+  { name: "Zapier", logo: "⚡" }
+];
 
-  const faqs = [
-    {
-      question: "Can Callacy take phone orders directly into our POS system?",
-      answer: "Yes. Callacy integrates with leading restaurant POS platforms through our Quick Integrations suite, meaning orders captured over the phone flow directly into your system without manual re-entry."
-    },
-    {
-      question: "How are urgent calls, such as large group bookings, handled?",
-      answer: "Callacy detects high-priority call types and escalates them immediately to the right person on your team via notification, so nothing important gets missed."
-    },
-    {
-      question: "Is customer data secure?",
-      answer: "Absolutely. All data handled through Callacy is encrypted and stored in compliance with relevant data protection standards including PCI compliance for payment-related information."
-    },
-    {
-      question: "How does it handle after-hours calls?",
-      answer: "Callacy operates 24/7 with no drop in quality. After-hours callers can book reservations, leave messages, or get answers to common questions, all without a single staff member present."
-    },
-    {
-      question: "Can calls be routed to specific staff members?",
-      answer: "Yes. You configure routing rules during setup, by call type, time of day, or department, so the right person always gets the right call."
-    }
-  ];
+const faqs = [
+  {
+    question: "Can Callacy take reservations directly into our booking system?",
+    answer:
+      "Yes. Callacy integrates with OpenTable, ResDiary, SevenRooms, and other leading reservation platforms to book, amend, and cancel reservations in real time. No manual input needed from your team and no risk of double bookings."
+  },
+  {
+    question: "How does Callacy handle large group and private dining enquiries?",
+    answer:
+      "When a caller enquires about a party of ten or more, a private dining room, or a corporate event, Callacy captures all the relevant details and passes them immediately to your events or management team. High-value enquiries are never left unanswered or lost in a voicemail."
+  },
+  {
+    question: "Can Callacy handle dietary and allergy queries accurately?",
+    answer:
+      "Yes. Callacy is configured with your menu information and dietary options so it can respond accurately to common allergy and dietary questions. Any complex or specific requests are flagged and passed to your kitchen team for confirmation before the booking is finalised."
+  },
+  {
+    question: "What happens to calls during a busy service?",
+    answer:
+      "Callacy handles every call regardless of what is happening on the floor. During a fully booked Saturday dinner service, every incoming call is answered instantly and every reservation is taken without your front of house team needing to step away from their guests."
+  },
+  {
+    question: "Is guest data handled in line with UK GDPR?",
+    answer:
+      "Yes. All guest details, dietary records, and booking information are stored and processed in full compliance with UK data protection legislation. Your guests' personal information is handled with the discretion they would expect from a professional hospitality venue."
+  }
+];
 
-  const businessNeeds = [
-    {
-      icon: Clock,
-      title: "24/7 Answering",
-      description: "Every call answered day or night, even during your busiest service hours."
-    },
-    {
-      icon: CalendarCheck,
-      title: "Reservation Scheduling",
-      description: "Guests book tables directly over the phone without involving your front-of-house team."
-    },
-    {
-      icon: MessageSquare,
-      title: "Intelligent Triage",
-      description: "Urgent requests, like a large booking or a complaint, are flagged and escalated immediately."
-    },
-    {
-      icon: Shield,
-      title: "PCI Compliant",
-      description: "Payment and customer data are handled securely every time."
-    },
-    {
-      icon: PhoneIncoming,
-      title: "Zero Hold Times",
-      description: "Callers are never put on hold. Every restaurant call gets answered instantly."
-    },
-    {
-      icon: AlertCircle,
-      title: "Order Capture",
-      description: "Complete phone orders are recorded accurately and sent directly to your POS or team."
-    }
-  ];
+const businessNeeds = [
+  {
+    icon: Clock,
+    title: "24/7 Reservation Handling",
+    description:
+      "Guests can book, amend, or cancel at any hour. Every call gets a professional response with no answerphone and no missed cover."
+  },
+  {
+    icon: CalendarCheck,
+    title: "Table and Event Booking Management",
+    description:
+      "Callacy books reservations, private dining enquiries, and event bookings directly into your reservation system with no manual input required from your team."
+  },
+  {
+    icon: FileText,
+    title: "Dietary and Allergy Enquiry Handling",
+    description:
+      "Captures dietary requirements, allergy queries, and special requests accurately before confirming a booking or passing the details to your kitchen team."
+  },
+  {
+    icon: AlertCircle,
+    title: "Large Group and Private Dining Escalation",
+    description:
+      "High-value group bookings and private dining enquiries are flagged and passed to your events or management team immediately so no significant revenue opportunity goes unattended."
+  },
+  {
+    icon: PhoneIncoming,
+    title: "Zero Hold Times",
+    description:
+      "Every call is answered the moment it comes in. No guest sits on hold and no reservation is lost because the line was busy during service."
+  },
+  {
+    icon: Shield,
+    title: "GDPR-Compliant Guest Data Handling",
+    description:
+      "All guest details, booking records, and dietary information are stored and processed in full compliance with UK data protection law."
+  }
+];
 
   return (
     <>
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+        <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.3),transparent_65%)] dark:bg-fixed text-black dark:text-white">
 
         {/* Breadcrumb */}
         <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
@@ -205,11 +224,11 @@ export default function RealEsate() {
                 <Phone className="w-3.5 h-3.5" />
                 Restaurants
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for
-                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent"> Restaurants</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-black dark:text-white mb-6">AI Receptionist for 
+                <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">Restaurants</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Running a busy restaurant means your staff cannot always pick up the phone. Callacy handles every incoming call, taking orders, booking tables, and answering questions, so your team can focus on what they do best: serving great food.
+     Every call to your restaurant is a potential cover, a private dining booking, or a returning guest. When that call goes unanswered during a busy service, the table goes to the restaurant they ring next. Callacy answers every call, takes every reservation, and handles every inquiry so your front of house team can focus on the guests already in the room.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer"
@@ -217,6 +236,7 @@ export default function RealEsate() {
                   Start Free Trial
                   <ArrowRight className="w-5 h-5" />
                 </a>
+
               </div>
             </motion.div>
 
@@ -224,7 +244,7 @@ export default function RealEsate() {
            <div className="flex flex-wrap justify-center gap-6 text-2xl text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-2">
                   <Shield className="w-6 h-6 text-green-500" />
-                  <span className="font-medium">HIPAA Compliant</span>
+                  <span className="font-medium">GDPR Compliant</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-6 h-6 text-blue-500" />
@@ -238,6 +258,35 @@ export default function RealEsate() {
           </div>
         </section>
 
+        {/* Trust Header */}
+        {/* <section className="py-6   border-b border-gray-200 dark:border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-6">
+              <p className="text-sm text-gray-600 dark:text-gray-300">TRUSTED BY PREMIUM HEALTHCARE NETWORKS</p>
+            </div>
+            <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-green-500" />
+                <span>HIPAA Compliant</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Flag className="w-4 h-4 text-blue-500" />
+                <span>Australian Owned</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-yellow-500" />
+                <span>Sub-1s Latency</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <PhoneCall className="w-4 h-4 text-purple-500" />
+                <span>10k+ Daily Calls</span>
+              </div>
+            </div>
+          </div>
+        </section> */}
+
+        {/* AI vs Traditional Comparison */}
+
         {/* Hero Section with Bottleneck */}
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -249,8 +298,11 @@ export default function RealEsate() {
             >
               <p className="text-red-500 dark:text-white  text-sm font-medium mb-4">THE BOTTLENECK</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-red-500 dark:text-white  mb-8">
-                Restaurant Phone Calls Shouldn't Slow Down Your Team
+              Missed Calls During Service Are Costing You Covers You Should Already Have
               </h1>
+              {/* <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+               During a busy lunch or dinner service, the phone is the last thing anyone can get to. Between managing tables, coordinating the kitchen, and looking after guests, calls go unanswered and reservations go elsewhere. Here is exactly where it happens:
+              </p> */}
             </motion.div>
 
             {/* Problem Cards Grid */}
@@ -284,50 +336,48 @@ export default function RealEsate() {
             </div>
           </div>
         </section>
-
-        {/* Feature Showcase 1 */}
-        <section className="bg-black dark:bg-transparent text-white py-20">
+              <section className="bg-black dark:bg-transparent text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Answer every restaurant call any time of day" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/answer-calls-anytime.webp" alt="Always available for restaurant calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">Hi, do you have a table for 4 available this Saturday at 7 PM?</p>
+                    <p className="text-white text-sm font-medium">I would like to book a table for four this Friday evening.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Yes we do! Let me book that for you. Can I get your name and a contact number?</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Of course. I have availability at 7pm or 8:30pm on Friday. Which works better for your group?</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Answer Calls Any Time of Day</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Whether it's 2 PM on a Tuesday or midnight after closing, Callacy's restaurant AI answering service handles every call with accuracy and warmth. Customers get instant answers. No voicemail, no frustration, no lost business.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Always Available. Always Professional.</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">A restaurant guest decides how they feel about a venue before they arrive. A call answered warmly and efficiently builds anticipation. A voicemail does the opposite. Callacy makes sure every caller gets the kind of response that sets the right tone for their visit, whether your team is in the middle of a full Saturday service, prepping for an evening rush, or closed between sittings. <Link href='/uk/industries/e-commerce' className='text-primary'>E-commerce and retail businesses</Link> have long understood that the first point of contact defines the customer relationship. Restaurants are no different. Every reservation is taken, every question is answered, and every guest feels like their booking matters.</p>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Feature Showcase 2 */}
+        {/* ── Feature Showcase 2 ── */}
         <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Automate Routine Restaurant Calls, Capture Every Detail</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">From confirming reservations to routing special requests, Callacy's restaurant phone answering service handles the full call flow automatically. Your staff never has to stop what they're doing to pick up the phone. Every conversation is logged and every detail captured.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Stop Pulling Your Front of House Team Off the Floor to Answer the Phone</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">Your floor staff are at their best when they are with your guests, not standing at the host desk fielding phone enquiries mid-service. Every call that pulls someone away from a table affects the experience of the guests already in your restaurant. Callacy handles the phones entirely so your team stays on the floor where they belong. Set it up once with your menus, availability, private dining options, and any dietary information your guests regularly ask about. It takes care of every call from that point on.</p>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Automate routine restaurant phone calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
+                <img src="/USIndustriesFeatures/automate-routine-calls.webp" alt="Stop losing time on routine calls" className="w-full h-72 object-cover rounded-2xl opacity-70" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6 pt-10">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">I'd like to place a delivery order. A large margherita pizza and two cokes.</p>
+                    <p className="text-white text-sm font-medium">Do you have any tables available for Sunday lunch this week?</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Got it! One large margherita and two cokes. Your total is $28. Estimated delivery is 35 minutes.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Yes, I have availability at 12:30pm and 2pm this Sunday. How many people will be dining?</p>
                   </div>
                 </div>
               </motion.div>
@@ -335,33 +385,31 @@ export default function RealEsate() {
           </div>
         </section>
 
-        {/* Feature Showcase 3 */}
+        {/* ── Feature Showcase 3 ── */}
         <section className="bg-black dark:bg-transparent text-white py-20 border-t border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative rounded-2xl overflow-hidden">
-                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Take messages with 99.8% transcription accuracy" className="w-full h-72 object-cover rounded-2xl opacity-60" />
+                <img src="/USIndustriesFeatures/transcription-accuracy.webp" alt="Message summaries that actually make sense" className="w-full h-72 object-cover rounded-2xl opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-center gap-4 p-6">
                   <div className="bg-gray-900/90 rounded-xl p-4 max-w-xs">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gray-700 flex items-center justify-center text-gray-300 text-xs">P</span>Caller</p>
-                    <p className="text-white text-sm font-medium">I have a birthday party of 20 next Friday evening. Do you do private dining?</p>
+                    <p className="text-white text-sm font-medium">I need to cancel our booking for tonight. There are eight of us so I wanted to give you as much notice as possible.</p>
                   </div>
                   <div className="bg-white dark:bg-white/[0.06] rounded-xl p-4 max-w-xs self-end shadow-xl border-b-4 border-red-500">
                     <p className="text-xs text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-white text-xs">C</span>Callacy AI</p>
-                    <p className="text-gray-900 dark:text-white text-sm">Absolutely! I'll flag this for our events team. They'll call you back within the hour to arrange everything.</p>
+                    <p className="text-gray-900 dark:text-white text-sm">Thank you for letting us know. I have cancelled your reservation and released the table. We hope to see you again soon.</p>
                   </div>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Take Messages with 99.8%<br />Transcription Accuracy</h2>
-                <p className="text-gray-400 text-lg leading-relaxed">Every call is transcribed with near-perfect accuracy, so nothing slips through. Your team gets clear, readable summaries of every conversation, from catering inquiries to dietary requests, delivered straight to your dashboard.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Call Summaries That Actually Make Sense</h2>
+                <p className="text-gray-400 text-lg leading-relaxed">After a full dinner service, nobody on your team wants to work through a list of voicemails to piece together which calls need following up and which are just missed bookings. Callacy logs every call clearly, the caller's name, the nature of their enquiry, whether it was a reservation, a cancellation, a dietary request, or a private dining enquiry, and flags anything that needs a response from your team. A clean summary is waiting for your manager at the end of every service so nothing slips through and no guest feels ignored.</p>
               </motion.div>
             </div>
           </div>
         </section>
-
-        {/* Business Needs */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+          <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -369,7 +417,7 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Restaurant Needs</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything Your Restaurant Needs to Stay on Top of Every Call</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -403,9 +451,7 @@ export default function RealEsate() {
             </div>
           </div>
         </section>
-
-        {/* Comparison */}
-        <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
+         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -414,7 +460,7 @@ export default function RealEsate() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">Callacy AI vs Your Current Phone Setup</span>
+                <span className="bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">AI Receptionist vs Traditional Front of House Team</span>
               </h2>
             </motion.div>
 
@@ -433,12 +479,11 @@ export default function RealEsate() {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Unlimited call capacity",
-                    "Instant pickup, always",
-                    "Available 24/7",
-                    "No sick days or turnover",
-                    "Handles rush-hour call volume",
-                    "Up to 60% cost reduction",
+                    "24/7 including during service, evenings, and bank holidays",
+                    "Answers within a fraction of a second, no hold time",
+                    "Handles unlimited simultaneous calls at any volume",
+                    "No absence, no gaps, consistent every service",
+                    "Considerably lower than a dedicated reservations team",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-green-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -458,16 +503,15 @@ export default function RealEsate() {
                   <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
                     <AlertTriangle className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Setup</h3>
+                  <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Traditional Team</h3>
                 </div>
                 <div className="space-y-4">
                   {[
-                    "Limited by staff count",
-                    "Hold times vary",
-                    "Shift-dependent",
-                    "Staff absences happen",
-                    "Frequently drops calls during rush",
-                    "High ongoing labor costs",
+                    "Available between sittings only, phones go unanswered during service",
+                    "Callers wait or give up when the team is occupied with guests",
+                    "One call at a time, others go to voicemail",
+                    "Staff absence leaves the phones unattended",
+                    "Salary, employment costs, training, and ongoing overhead",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
@@ -479,8 +523,7 @@ export default function RealEsate() {
             </div>
           </div>
         </section>
-
-        {/* Check Blocks + Flowchart */}
+        {/* Automated Call Flow */}
         <section className="py-20 bg-white dark:bg-[#050000]">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid lg:grid-cols-2 gap-12 items-start">
@@ -494,14 +537,14 @@ export default function RealEsate() {
         </p>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-8">
-          Your AI Receptionist for Restaurants Handles Calls Like Your Best Staff Member
+          Your AI Receptionist Handles Restaurant Calls Like Your Most Experienced Front of House Manager
         </h2>
 
         <div className="space-y-8">
           {[
             {
               title: "Natural Conversation Flow",
-              body: "Callacy doesn't sound robotic. It holds genuine, context-aware conversations, confirms bookings, answers menu questions, and takes phone orders in a natural, friendly tone your guests will appreciate.",
+              body: "Callacy understands how diners speak and what they need to hear. It handles reservation requests, special occasion enquiries, dietary questions, and cancellations in a tone that feels warm and attentive rather than automated or scripted.",
               color: "text-blue-600 dark:text-blue-300",
               bg: "bg-blue-600 dark:bg-blue-500/15",
               border: "dark:border-blue-500/30",
@@ -509,8 +552,8 @@ export default function RealEsate() {
               glow: "dark:shadow-[0_0_20px_rgba(59,130,246,0.25)]",
             },
             {
-              title: "Intelligent Routing",
-              body: "Specific requests get handled by the right person every time. A private dining inquiry goes to your events team. A complaint goes straight to the manager. Nothing falls through the cracks.",
+              title: "Intelligent Call Routing",
+              body: "Standard reservations go straight into the booking system. Special occasion and large group enquiries are passed to your events team. Complaints and complex requests reach your duty manager. Every call is handled appropriately without your staff needing to step in.",
               color: "text-purple-600 dark:text-purple-300",
               bg: "bg-purple-600 dark:bg-purple-500/15",
               border: "dark:border-purple-500/30",
@@ -518,8 +561,8 @@ export default function RealEsate() {
               glow: "dark:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
             },
             {
-              title: "System Integration",
-              body: "Callacy connects directly with your reservation platform, POS, or ordering system, so call data flows automatically into the tools your team already uses.",
+              title: "Works With Your Existing Reservation System",
+              body: "Callacy connects with the booking platforms your restaurant already uses, whether that is OpenTable, ResDiary, SevenRooms, or another system. No disruption to your current setup and no new tools for your team to manage.",
               color: "text-green-600 dark:text-green-300",
               bg: "bg-green-600 dark:bg-green-500/15",
               border: "dark:border-green-500/30",
@@ -571,19 +614,19 @@ export default function RealEsate() {
                 icon: PhoneIncoming,
                 iconBg: "bg-background text-blue-600",
                 label: "Incoming Call",
-                desc: "A guest calls to reserve a table, place an order, ask about the menu, or inquire about an event.",
+                desc: "A guest or new enquiry rings your restaurant.",
               },
               {
                 icon: Zap,
                 iconBg: "bg-background text-purple-600",
                 label: "AI Logic",
-                desc: "AI processes intent: reservation request, takeaway order, menu question, private event inquiry, or escalation.",
+                desc: "Callacy identifies the purpose of the call and selects the right action.",
               },
               {
                 icon: CalendarCheck,
                 iconBg: "bg-background text-green-600",
                 label: "Outcome",
-                desc: "Table booked, order captured, inquiry resolved, or call routed. Every interaction is logged instantly.",
+                desc: "Reservation confirmed, enquiry logged, or call passed to the right team member.",
               },
             ].map((step, i) => (
               <div key={i}>
@@ -617,6 +660,8 @@ export default function RealEsate() {
   </div>
 </section>
 
+        {/* ── Feature Showcase 1 ── */}
+
         {/* How Callacy Works */}
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -629,11 +674,11 @@ export default function RealEsate() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">How Callacy Works</h2>
             </motion.div>
 
-            <HowItWorksCards items={howItWorks}/>
+           <HowItWorksCards items={howItWorks}/>
           </div>
         </section>
 
-        {/* Restaurant Workflows */}
+        {/* Built for Every Call a Restaurant Receives */}
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -642,11 +687,11 @@ export default function RealEsate() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Real Restaurant Workflows</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Built for Every Call a Restaurant Receives</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {restaurantWorkflows.map((workflow, index) => (
+              {realEstateWorkflows.map((workflow, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
@@ -663,6 +708,8 @@ export default function RealEsate() {
           </div>
         </section>
 
+        {/* Everything Your Business Needs */}
+
         {/* Integrations Section */}
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -673,10 +720,10 @@ export default function RealEsate() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Works With Your Existing Tools
+                Works With the Tools Your Restaurant Already Uses
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Seamless integration with the platforms your restaurant already uses.
+                Callacy connects with your existing reservation platform and front of house management tools. No new systems to set up and no changes to how your team currently works.
               </p>
             </motion.div>
 
@@ -748,7 +795,7 @@ export default function RealEsate() {
           </div>
         </section>
 
-        {/* Bottom CTA Section */}
+        {/* Bottom Hero Section */}
         <section className="py-20 bg-white dark:bg-transparent text-black dark:text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -759,38 +806,39 @@ export default function RealEsate() {
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-                Stop Missing Valuable Restaurant Calls
-              </h1>
+Stop Letting Missed Calls Send Guests to the Restaurant Next Door
+</h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-                Every missed call is a missed reservation, a missed order, a missed opportunity to build a loyal customer. Callacy's AI phone answering for restaurants is always on, answering professionally, capturing every detail, and keeping your tables full.
-              </p>
+          Every unanswered call during service is a cover that went elsewhere. Give your restaurant a front desk that never misses a booking, never loses a reservation, and always makes guests feel welcome before they arrive.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+              
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline" className="border-black text-black dark:text-white hover:bg-black hover:text-white px-8 py-4">
                     Start Free Trial
                   </Button>
                 </a>
               </div>
-
+              
               <div className="flex flex-wrap justify-center items-center gap-8 text-sm">
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-green-500" />
-                  <span>GDPR Ready</span>
+                  <span>GDPR Compliant</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-blue-500" />
+                  <span>Reservation Platform Ready</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <HeadphonesIcon className="w-4 h-4 text-purple-500" />
                   <span>24/7 Support</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-blue-500" />
-                  <span>PCI Compliant</span>
-                </div>
               </div>
             </motion.div>
           </div>
         </section>
-
-        <PublicFooter />
+          <PublicFooter/>
+        {/* CTA Section */}
+       
       </div>
     </>
   );
