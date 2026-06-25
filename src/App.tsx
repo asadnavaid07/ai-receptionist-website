@@ -124,6 +124,7 @@ const BestVirtualAnsweringServicesSmallBusinesses = lazy(() => import("@/pages/b
 const TwoAMMissedCallsNoAnswer = lazy(() => import("@/pages/blog/2am-missed-calls-no-answer"));
 const HowMuchOutsourceCustomerService = lazy(() => import("@/pages/blog/how-much-does-it-cost-to-outsource-customer-service"));
 const WhatToAvoidCustomerServiceOutsourcing = lazy(() => import("@/pages/blog/what-to-avoid-customer-service-outsourcing-company"));
+const HowToChooseBestAIReceptionistForHR = lazy(() => import("@/pages/blog/how-to-choose-best-ai-receptionist-for-hr"));
 const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/blog/ai-quotes-invoices-automatically-small-business"));
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
 const CanAISendQuotesInvoicesAutomatically = lazy(() => import("@/pages/blog/can-ai-send-quotes-invoices-automatically-small-business"));
@@ -798,6 +799,7 @@ export default function App() {
           <Route path="/blog/best-ai-receptionist-for-law-firms">{() => <BestAIReceptionistForLawFirms />}</Route>
           <Route path="/blog/how-to-choose-the-best-ai-receptionist-for-home-services">{() => <HowToChooseBestAIReceptionistForHomeServices />}</Route>
           <Route path="/au/blog/top-ai-receptionist-software-for-hr-departments">{() => <TopAIReceptionistSoftwareForHRDepartments />}</Route>
+          <Route path="/au/blog/how-to-choose-best-ai-receptionist-for-hr">{() => <HowToChooseBestAIReceptionistForHR />}</Route>
           <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia">{() => <TopAIVoiceSolutionsAustralia />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>

@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/how-to-choose-best-ai-receptionist-for-hr",
+    title: "How To Choose The Best AI Receptionist for HR",
+    excerpt: "Compare the best AI receptionists for HR departments — candidate screening, interview scheduling, ATS integration, pricing, and how to pick the right platform for your team size.",
+    icon: Users,
+    color: "from-indigo-500 to-blue-500",
+    category: "Guide",
+    readTime: "16 min",
+  },
+  {
     slug: "/au/blog/best-ai-receptionists-australia",
     title: "The Best AI Receptionist Platforms in Australia Compared for 2026",
     excerpt: "Compare the best AI receptionist platforms in Australia for 2026. See pricing in AUD, features, integrations, pros, cons, and which platform fits your business.",
