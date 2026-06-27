@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/best-ai-practice-management-setup-solo-law-firm",
+    title: "Best AI-Powered Practice Management Setup for a Solo Law Firm in 2026",
+    excerpt: "Clio plus Xero with AI on top beats a custom build for a solo law firm. Trust accounting, automatic time capture, the client portal, and the build-your-own trap — covered in full.",
+    icon: Scale,
+    color: "from-rose-500 to-red-600",
+    category: "Legal",
+    readTime: "15 min",
+  },
+  {
     slug: "/au/blog/how-to-choose-best-ai-receptionist-for-hr",
     title: "How To Choose The Best AI Receptionist for HR",
     excerpt: "Compare the best AI receptionists for HR departments — candidate screening, interview scheduling, ATS integration, pricing, and how to pick the right platform for your team size.",

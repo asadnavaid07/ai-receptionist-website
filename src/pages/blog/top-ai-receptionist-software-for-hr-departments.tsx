@@ -36,7 +36,7 @@ export default function TopAIReceptionistSoftwareForHRDepartments() {
     <>
       <PublicHeader />
       <div className="min-h-screen bg-white text-black">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-6xl mx-auto mt-20 px-4 sm:px-6 lg:px-8 py-8">
           <Link href="/au/blog">
             <a className="text-red-600 hover:text-red-700 font-medium mb-8 inline-flex items-center">
               ← Back to Blog
