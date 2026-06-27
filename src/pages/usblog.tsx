@@ -30,6 +30,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/best-ai-chatbot-shopify-customer-support",
+    title: "5 Best AI Chatbot for Shopify Customer Support in 2026 (Tested & Ranked)",
+    excerpt: "Write vs read actions, the Gorgias double-billing trap, Black Friday pricing, and hallucination risk — the real guide to Shopify AI chatbots in 2026 that other comparison lists skip.",
+    icon: ShoppingCart,
+    color: "from-rose-500 to-red-600",
+    category: "Comparison",
+    readTime: "16 min",
+  },
+  {
     slug: "/blog/what-to-avoid-customer-service-outsourcing-company",
     title: "What to Avoid in a Customer Service Outsourcing Company (2026 Guide)",
     excerpt: "Picking the wrong outsourcing partner costs more than hiring in-house. Here are the 10 red flags to avoid — from hidden attrition costs to SLAs that mean nothing.",
