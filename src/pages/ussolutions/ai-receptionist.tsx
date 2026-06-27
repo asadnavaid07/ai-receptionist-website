@@ -479,25 +479,22 @@ const useCases = [
           </section>
 
           {/* Footer CTA */}
-          <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-[40px] bg-gradient-to-br from-rose-600 via-red-700 to-orange-500 px-6 py-24 text-center sm:px-12 sm:py-32">
+        <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+            <div className="relative overflow-hidden rounded-[40px] bg-gradient-to-br from-zinc-950 via-black to-zinc-800 px-6 py-24 text-center sm:px-12 sm:py-32">
               <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "40px 40px" }} />
               <div className="relative z-10 mx-auto max-w-3xl">
                 <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl mb-6">
-                Ready to Stop Missing Calls?
+                  Start Automating Your Inbound Calls Today
                 </h2>
                 <p className="mb-10 text-lg text-white/80 leading-relaxed">
-                Every call your business misses today is a customer who made a quiet decision to try someone else. Callacy makes sure that does not happen tomorrow or any day after that. Set up your AI receptionist in the time it takes to make a coffee, hear the voice before you commit to anything, and go live the same day.
+                  Join over 1,500 businesses using Callacy to answer every call, capture every lead, and book more appointments on autopilot.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <a href="https://app.callacy.com/signup" className="rounded-full bg-white px-10 py-5 text-sm font-bold text-red-700 shadow-2xl transition-all hover:scale-105 active:scale-95">
+                  <a href="https://app.callacy.com/signup" className="rounded-full bg-white px-10 py-5 text-sm font-bold text-primary shadow-2xl transition-all hover:scale-105 active:scale-95">
                     Start Free Trial
                   </a>
-                 
                 </div>
               </div>
-              <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-              <div className="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
             </div>
           </section>
       </div>  </main>
