@@ -23,7 +23,10 @@ import {
   Calendar,
   Sparkles,
   TrendingUp,
-  AlertTriangle
+  AlertTriangle,
+  Hash,
+  ArrowUpRight,
+  MapPin
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
@@ -350,6 +353,45 @@ const blogPosts = [
  
 ];
 
+const areaCodes = [
+  { code: "617", city: "Boston, MA", available: "1,200 numbers available" },
+  { code: "857", city: "Boston, MA", available: "1,500 numbers available" },
+  { code: "212", city: "New York, NY", available: "Fewer than 500 numbers available" },
+  { code: "312", city: "Chicago, IL", available: "900 numbers available" },
+  { code: "415", city: "San Francisco, CA", available: "1,100 numbers available" },
+  { code: "213", city: "Los Angeles, CA", available: "700 numbers available" },
+  { code: "305", city: "Miami, FL", available: "900 numbers available" },
+  { code: "404", city: "Atlanta, GA", available: "600 numbers available" },
+  { code: "202", city: "Washington, DC", available: "500 numbers available" },
+  { code: "214", city: "Dallas, TX", available: "800 numbers available" },
+  { code: "713", city: "Houston, TX", available: "700 numbers available" },
+  { code: "215", city: "Philadelphia, PA", available: "700 numbers available" },
+  { code: "206", city: "Seattle, WA", available: "1,000 numbers available" },
+  { code: "702", city: "Las Vegas, NV", available: "800 numbers available" },
+  { code: "310", city: "Los Angeles (Westside), CA", available: "600 numbers available" },
+  { code: "718", city: "New York (Outer Boroughs), NY", available: "1,300 numbers available" },
+  { code: "408", city: "San Jose, CA", available: "700 numbers available" },
+  { code: "615", city: "Nashville, TN", available: "900 numbers available" },
+  { code: "504", city: "New Orleans, LA", available: "500 numbers available" },
+  { code: "303", city: "Denver, CO", available: "900 numbers available" },
+  { code: "602", city: "Phoenix, AZ", available: "1,000 numbers available" },
+  { code: "503", city: "Portland, OR", available: "700 numbers available" },
+  { code: "313", city: "Detroit, MI", available: "600 numbers available" },
+  { code: "808", city: "Hawaii", available: "Fewer than 500 numbers available" },
+  { code: "619", city: "San Diego, CA", available: "800 numbers available" },
+  { code: "612", city: "Minneapolis, MN", available: "700 numbers available" },
+  { code: "919", city: "Raleigh-Durham, NC", available: "600 numbers available" },
+  { code: "410", city: "Baltimore, MD", available: "700 numbers available" },
+  { code: "314", city: "St. Louis, MO", available: "600 numbers available" },
+  { code: "412", city: "Pittsburgh, PA", available: "700 numbers available" },
+  { code: "901", city: "Memphis, TN", available: "500 numbers available" },
+  { code: "813", city: "Tampa, FL", available: "800 numbers available" },
+  { code: "502", city: "Louisville, KY", available: "600 numbers available" },
+  { code: "216", city: "Cleveland, OH", available: "500 numbers available" },
+  { code: "414", city: "Milwaukee, WI", available: "600 numbers available" },
+  { code: "816", city: "Kansas City, MO", available: "700 numbers available" },
+];
+
 const categories = [
   { name: "All", icon: Sparkles },
   { name: "Product", icon: GitBranch },
@@ -359,7 +401,8 @@ const categories = [
   { name: "Industry", icon: Building2 },
   { name: "Features", icon: Mic },
   { name: "Technology", icon: Headphones },
-  { name: "Guide", icon: ArrowRight }
+  { name: "Guide", icon: ArrowRight },
+  { name: "Area Codes", icon: Hash }
 ];
 
 const categoryColors: Record<string, string> = {
@@ -492,6 +535,67 @@ export default function Blog() {
           )}
 
           <AnimatePresence mode="wait">
+            {activeCategory === "Area Codes" ? (
+              <motion.div
+                key="area-codes"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start"
+              >
+                {areaCodes.map((area, i) => {
+                  const count = parseInt(area.available.replace(/[^0-9]/g, ""), 10);
+                  const isLow = /fewer/i.test(area.available) || count <= 500;
+                  const isMedium = !isLow && count < 1000;
+                  const badgeClass = isLow
+                    ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20"
+                    : isMedium
+                    ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
+                    : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20";
+                  const dotClass = isLow ? "bg-rose-500" : isMedium ? "bg-amber-500" : "bg-emerald-500";
+                  return (
+                  <motion.div
+                    key={area.code}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.04 }}
+                  >
+                    <article className="group relative overflow-hidden rounded-2xl bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-700/50 hover:border-primary/40 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 p-6">
+                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-rose-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="absolute -top-12 -right-12 w-32 h-32 bg-primary/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                      <div className="relative flex items-start justify-between">
+                        <div>
+                          <span className="text-xs font-semibold text-muted-foreground tracking-wider">+1</span>
+                          <div className="text-5xl font-bold tracking-tight leading-none ">
+                            {area.code}
+                          </div>
+                        </div>
+                        <div className="flex-shrink-0 w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center text-muted-foreground group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-rose-500 group-hover:text-white group-hover:border-transparent transition-all duration-300">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </div>
+                      </div>
+
+                      <div className="relative mt-5 flex items-center gap-1.5">
+                        <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
+                        <h3 className="text-base font-semibold text-foreground">
+                          {area.city}
+                        </h3>
+                      </div>
+
+                      <div className="relative mt-3">
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${badgeClass}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
+                          {area.available}
+                        </span>
+                      </div>
+                    </article>
+                  </motion.div>
+                  );
+                })}
+              </motion.div>
+            ) : (
             <motion.div
               key={activeCategory}
               initial={{ opacity: 0, y: 20 }}
@@ -541,6 +645,7 @@ export default function Blog() {
                 </motion.div>
               ))}
             </motion.div>
+            )}
           </AnimatePresence>
 
           <motion.div
