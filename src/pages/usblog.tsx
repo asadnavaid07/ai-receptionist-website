@@ -147,8 +147,8 @@ const blogPosts = [
     readTime: "28 min",
   },
   {
-    slug: "/blog/what-are-the-best-ai-voice-agents",
-    title: "What Are the Best AI Voice Agents",
+    slug: "/blog/best-ai-voice-agents-small-business",
+    title: "Best AI Voice Agents for Small Businesses ",
     excerpt: "Discover the best AI voice agents in 2026 for customer support, call automation, scheduling, and smarter business communication. Compare platforms, features, and US deployment guidance.",
     icon: Mic,
     color: "from-violet-500 to-purple-500",

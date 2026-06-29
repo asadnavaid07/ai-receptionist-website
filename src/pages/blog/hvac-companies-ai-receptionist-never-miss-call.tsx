@@ -105,8 +105,8 @@ export default function HVACCompaniesAIReceptionist() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
-    title: "How HVAC Companies Use AI to Never Miss a Call or Job in 2026",
-    description: "HVAC companies lose jobs every day to missed calls. Here's how AI receptionists are changing that by answering every call, automatically booking jobs, and handling emergencies 24/7.",
+    title: "AI Receptionist for HVAC Companies: Never Miss a Call",
+    description: "MD: An AI receptionist for HVAC companies answers every call 24/7, books jobs, and captures leads you used to lose to voicemail. See how it works in 2026.",
     canonical: "https://callacy.com/blog/hvac-companies-ai-receptionist-never-miss-call",
   });
 

@@ -797,7 +797,7 @@ export default function App() {
           <Route path="/blog/best-ai-phone-answering-service">{() => <USBestAIPhoneAnsweringService />}</Route>
           <Route path="/blog/best-ai-receptionist-small-business-in-2026">{() => <USBestAIReceptionistSmallBusiness />}</Route>
           <Route path="/blog/how-to-build-ai-voice-agent">{() => <USHowToBuildAIVoiceAgent />}</Route>
-          <Route path="/blog/what-are-the-best-ai-voice-agents">{() => <USWhatAreTheBestAIVoiceAgents />}</Route>
+          <Route path="/blog/best-ai-voice-agents-small-business">{() => <USWhatAreTheBestAIVoiceAgents />}</Route>
           <Route path="/blog/best-ai-appointment-booking-healthcare">{() => <Aubloghowaireceptionistsworkaustralia />}</Route>
           <Route path="/blog/best-ai-scheduling-assistants">{() => <BestAISchedulingAssistants />}</Route>
           <Route path="/blog/best-ai-agent-for-customer-service">{() => <BestAIAgentForCustomerService />}</Route>

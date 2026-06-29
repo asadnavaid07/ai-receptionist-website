@@ -22,7 +22,7 @@ const headings = [
 ];
 
 export default function BestAIAppointmentBookingHealthcare() {
-  useSEO({ title: "Best AI Appointment Booking for Healthcare", description: "Discover the best AI appointment booking for healthcare in 2026. Compare HIPAA-compliant platforms, EHR integrations, no-show reduction, and ROI for US medical practices.", canonical: "https://callacy.com/blog/best-ai-appointment-booking-healthcare" });
+  useSEO({ title: "Best AI Appointment Booking for Healthcare in 2026 (Ranked)", description: "Compare the best AI appointment booking for healthcare in 2026. Top HIPAA-compliant platforms, EHR integrations, real pricing, and the no-show ROI math.", canonical: "https://callacy.com/blog/best-ai-appointment-booking-healthcare" });
 
   return (
     <>
