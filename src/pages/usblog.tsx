@@ -238,8 +238,8 @@ const blogPosts = [
     readTime: "20 min",
   },
   {
-    slug: "/blog/5-disadvantages-of-ai",
-    title: "What Are the 5 Disadvantages of AI?",
+    slug: "/blog/disadvantages-of-ai",
+    title: "What Are the Disadvantages of AI?",
     excerpt: "Discover the 5 biggest disadvantages of AI, from job loss and privacy risks to bias and high costs. Learn how to use AI responsibly in 2026.",
     icon: Shield,
     color: "from-orange-500 to-red-500",
