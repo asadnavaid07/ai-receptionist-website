@@ -84,6 +84,7 @@ const UsLaw = lazy(() => import("@/pages/usindustries/LawFirms"));
 const UsHavc = lazy(() => import("@/pages/usindustries/Hvac"));
 const UsEducation = lazy(() => import("@/pages/usindustries/education"));
 const UsBlog = lazy(() => import("@/pages/usblog"));
+const AreaCodePage = lazy(() => import("@/pages/area-code"));
 const Resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
 const Locksmith = lazy(() => import("@/pages/usindustries/Locksmith"));
 const UsContactus = lazy(() => import("@/pages/uscontact"));
@@ -753,6 +754,7 @@ export default function App() {
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/blog">{() => <UsBlog />}</Route>
+          <Route path="/area-code">{() => <AreaCodePage />}</Route>
           <Route path="/au/blog/ai-receptionist-medical-practice-sydney">{() => <AIReceptionistMedicalPracticeSydney />}</Route>
           <Route path="/au/blog/the-anatomy-of-an-ai-phone-agent">{() => <TheAnatomyOfAIPhoneAgent />}</Route>
           <Route path="/au/blog/how-ai-phone-agents-handle-multiple-calls">{() => <HowAIPhoneAgentsHandleMultipleCalls />}</Route>
