@@ -1,432 +1,353 @@
-import PublicFooter from '@/components/layout/public-footer';
-import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
-import { Link } from 'wouter';
-
+import { useState, useEffect } from "react";
+import { ChevronDown, Mic } from "lucide-react";
+import PublicFooter from "@/components/layout/public-footer";
+import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
-const headings = [
-  { id: "what-it-does", title: "Understanding What an AI Voice Agent Actually Does" },
-  { id: "core-technologies", title: "The Core Technologies Behind AI Voice Agents" },
-  { id: "planning", title: "Planning Your AI Voice Agent Before Development" },
-  { id: "tech-stack", title: "Choosing the Best Tech Stack for Voice AI Development" },
-  { id: "speech-recognition", title: "Building the Speech Recognition Layer" },
-  { id: "intent", title: "Training the AI to Understand Human Intent" },
-  { id: "voice-responses", title: "Creating Human-Like AI Voice Responses" },
-  { id: "phone-systems", title: "Connecting Your AI Voice Agent to Phone Systems" },
-  { id: "natural-conversations", title: "Making Conversations Sound More Natural" },
-  { id: "security", title: "Security, Privacy, and Compliance Considerations" },
-  { id: "testing", title: "Testing Your AI Voice Agent Before Launch" },
-  { id: "challenges", title: "Common Challenges in AI Voice Agent Development" },
-  { id: "industries", title: "Industries Rapidly Adopting AI Voice Agents in the US" },
-  { id: "future-trends", title: "Future Trends in AI Voice Technology" },
-  { id: "mistakes", title: "Mistakes Beginners Often Make When Building Voice AI" },
-  { id: "final-thoughts", title: "Final Thoughts" },
+import { Link } from "wouter";
+
+const TOC_ITEMS = [
+  { id: "why-hard", label: "Why It Feels Harder Than It Should" },
+  { id: "what-it-is", label: "What It Actually Is" },
+  { id: "four-layers", label: "The Four Layers" },
+  { id: "latency", label: "The Latency Budget" },
+  { id: "three-ways", label: "Three Ways to Build It" },
+  { id: "real-problems", label: "5 Problems After Launch" },
+  { id: "step-by-step", label: "Build It, Step by Step" },
+  { id: "mistakes", label: "Common Mistakes" },
+  { id: "choose-path", label: "How to Choose Your Path" },
+  { id: "faq", label: "FAQs" },
+  { id: "bottom-line", label: "The Bottom Line" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+
+  useEffect(() => {
+    const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Contents
+      </div>
+      <ol className="flex flex-col gap-0.5">
+        {TOC_ITEMS.map(({ id, label }, i) => (
+          <li key={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {label}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+const FAQ_ITEMS = [
+  {
+    q: "How long does it take to build an AI voice agent?",
+    a: "A working demo takes an afternoon on a no-code platform. A production-ready agent that handles real callers well usually takes a few weeks of testing, tuning, and noise testing.",
+  },
+  {
+    q: "How much does it cost to run a voice agent?",
+    a: "Plan for roughly $0.11–$0.31 per minute, all-in. The platform fee is only one part of the model; the voice layer and telephony are all stacked on top.",
+  },
+  {
+    q: "Do I need to know how to code?",
+    a: "No. No-code builders cover simple agents well. You only need code when you outgrow the dashboard and need custom logic, memory, or scale.",
+  },
+  {
+    q: "What is the most important thing to get right?",
+    a: "Latency. Keep total response time under 800 milliseconds. Everything else feels broken once the agent lags — callers repeat themselves, conversations derail, and trust disappears.",
+  },
+  {
+    q: "Should I build it or just buy one?",
+    a: "Build if you need a custom workflow and have engineering time. Buy if you run a small business and just need calls answered reliably.",
+  },
+  {
+    q: "Which industries get the most value from this?",
+    a: "Home services, healthcare, and other businesses that are losing revenue due to missed calls. The signs your business needs one are usually obvious once you look at your missed-call log.",
+  },
+];
+
+const h2 = "text-2xl sm:text-3xl font-bold tracking-tight mt-12 mb-4 text-black dark:text-white";
+const h3 = "text-xl font-semibold mt-8 mb-3 text-black dark:text-white";
+const p = "mb-4 text-[18px] leading-relaxed text-gray-700 dark:text-gray-300";
+const ul = "mb-6 space-y-2";
+const li = "flex gap-3 text-[16.5px] leading-relaxed text-gray-700 dark:text-gray-300";
+const bullet = <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-600 flex-shrink-0" />;
+const th = "text-left p-4 text-[14px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-white/10";
+const td = "p-4 align-top text-[14.5px] text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-white/5";
+const tdFirst = "p-4 align-top text-[14.5px] font-semibold text-black dark:text-white border-b border-gray-100 dark:border-white/5";
+const link = "text-red-600 dark:text-red-400 underline underline-offset-2 hover:text-red-700 dark:hover:text-red-300";
+const goodBox = "rounded-lg border-l-4 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20 px-5 py-3 mb-6 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-200";
+
 export default function USHowToBuildAIVoiceAgent() {
-  useSEO({ title: "How to Build an AI Voice Agent | Callacy", description: "Build AI voice agents in 2026 using STT, TTS, LLMs, telephony, low-latency architecture, and scalable deployment for real-time business conversations.", canonical: "https://callacy.com/blog/how-to-build-ai-voice-agent" });
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useSEO({
+    title: "How to Build an AI Voice Agent in 40 Minutes",
+    description:
+      "Learn how to build an AI voice agent in 40 minutes. Step-by-step setup with the right no-code stack, real costs, and the latency settings that make it work.",
+    canonical: "https://callacy.com/blog/how-to-build-ai-voice-agent",
+  });
 
   return (
     <>
-
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-        <PublicHeader />
+      <PublicHeader />
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        {/* Breadcrumb */}
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li><a href="/blog" className="hover:text-red-600 transition-colors">Blog</a></li>
+            <li className="text-gray-400 dark:text-gray-600">›</li>
+            <li className="text-black dark:text-white">How to Build an AI Voice Agent</li>
+          </ol>
+        </nav>
 
-              {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
+          <article className="flex-1 min-w-0">
+            <a href="/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
 
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-medium">
-                      Technology
-                    </span>
-                    <span className="text-sm text-muted-foreground">28 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    How to Build an AI Voice Agent
-                  </h1>
-                </div>
-
-                <img
-                  src="/BlogPictures/how-to-build-ai-voice-agent.webp"
-                  alt="How to Build an AI Voice Agent"
-                  title="How to Build an AI Voice Agent"
-                  className="w-full rounded-2xl shadow-xl"
-                />
-
-                {/* Introduction */}
-                <p>
-                  A working AI voice agent demo can now be built in roughly an afternoon. A production-grade one that actually holds up under real call volume, real accents, and real background noise is a different animal entirely. The gap between those two things is where most US dev teams quietly burn six figures before figuring out what they should have done in week one. That gap is also the reason this guide exists.
-                </p>
-                <p>
-                  Voice AI has moved from curiosity to a core competency in about 18 months. Sub-second latency is now the table-stakes expectation. The orchestration frameworks that didn't exist in 2023 are running millions of production calls daily by mid-2026. The buyer market has answered the "should we use this?" question; engineers everywhere are now staring at the much harder "how do we actually build it?" question.
-                </p>
-                <p>
-                  This is a working developer's guide to how to build an AI voice agent in 2026, written for engineers, technical founders, and product teams in the United States. It covers what's actually happening under the hood, the real tech stack choices and their trade-offs, the latency budget that separates good from unusable, the integration paths into US telephony and CRM systems, and the small list of mistakes that quietly kill most first builds. No vague pep talks, no vendor cheerleading, just the working playbook for shipping something real.
-                </p>
-                <p>
-                  If you're approaching this from the business side rather than the engineering side and want to understand what these systems deliver in production, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service for US businesses</Link> for a buyer's-eye view of the market.
-                </p>
-
-                {/* Section 1 */}
-                <h2 id="what-it-does">Understanding What an AI Voice Agent Actually Does</h2>
-                <p>
-                  Before any code gets written, it's worth pinning down what category we're building in, because the terminology has gotten genuinely sloppy.
-                </p>
-                <p>
-                  A voice assistant like Alexa or Siri is a generalist consumer product. A chatbot handles asynchronous text. An AI voice agent is a real-time, conversational, voice-first system designed for a specific business workflow: answering inbound calls, qualifying leads, booking appointments, handling support tickets, or running outbound campaigns.
-                </p>
-                <p>
-                  The mechanical difference matters. A chatbot can take a second or two to respond, and nobody minds, because humans expect a delay when typing. A voice agent has roughly 300 to 500 milliseconds before silence becomes awkward, and beyond 800 milliseconds, the conversation feels broken. That single constraint shapes almost every architectural decision downstream.
-                </p>
-                <p>
-                  Real-world examples in 2026 production: a Chicago dental practice using a voice agent to handle patient appointment booking after hours, a Dallas HVAC company routing emergency calls based on caller intent, a New York fintech using outbound voice agents for KYC verification calls, and a Phoenix solar installer qualifying inbound leads from paid traffic. Each of these is a focused, single-purpose system, not a general assistant. That focus is what makes them deployable.
-                </p>
-                <p>
-                  Why are US businesses investing so heavily? The economics. The Bureau of Labor Statistics reports median pay for customer service representatives at $19.08 per hour. An avoidable 10 seconds of handle time across 10 million calls a year equals roughly $530,000 in wages alone, before benefits, occupancy, or vendor costs. When a well-built voice agent shaves real seconds off real conversations at scale, the ROI math is brutal in the best way.
-                </p>
-                <p>
-                  For a clear-eyed look at what this means for a small business deploying these systems without an in-house engineering team, see our breakdown of the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link>.
-                </p>
-
-                {/* Section 2 */}
-                <h2 id="core-technologies">The Core Technologies Behind AI Voice Agents</h2>
-                <p>
-                  Four technology layers stack to enable voice agents. Each one has its own latency budget, accuracy ceiling, and vendor landscape.
-                </p>
-
-                <h3>Speech Recognition Systems (STT)</h3>
-                <p>
-                  Speech-to-text turns spoken audio into text that the LLM can process. The bar in 2026 is roughly 7% word error rate (WER) on clean speech with sub-150ms streaming latency. Deepgram Nova-3 leads production deployments with 6.84% WER and under 300ms latency across 36 languages, demonstrating strong noise robustness. AssemblyAI Universal-1 sits at 6.6% WER with stable streaming and immutable transcripts across 17 languages. OpenAI Whisper Large-v3 covers 99+ languages at roughly 8% WER, making it useful for maximum language coverage. Google Speech-to-Text covers 125-plus languages and remains a sensible enterprise default.
-                </p>
-
-                <h3>Natural Language Processing (LLM)</h3>
-                <p>
-                  The language model interprets intent, holds conversation context, and decides what to say next. Production voice agents in 2026 typically use GPT-4o or GPT-4o mini, Claude 3.5 Sonnet, or open-weight models like Llama 3.3 70B for cost-sensitive deployments. The choice involves real trade-offs: GPT-4o offers the best general reasoning, Claude often performs better on long-context conversation, and Llama gives you cost control with self-hosting.
-                </p>
-
-                <h3>Text-to-Speech Engines (TTS)</h3>
-                <p>
-                  This is where voice quality lives or dies. ElevenLabs Flash v2.5 leads the industry with 75ms time-to-first-audio and naturalness at roughly $0.050 per 1,000 characters. Cartesia Sonic offers 40–95ms latency at a competitive $0.038 per 1,000 characters, purpose-built for real-time conversation. Deepgram Aura-2 delivers sub-150ms latency at $0.030 per 1,000 characters, making it the cost-effective enterprise choice. PlayHT offers roughly 300ms of latency, an extensive voice library, and lower pricing.
-                </p>
-                <p>
-                  TTS quality directly determines whether callers stick with the conversation or hang up. For a real-world comparison of how voice quality holds up in noisy calling environments, see our breakdown of the <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone call agent with background noise handling</Link>.
-                </p>
-
-                <h3>Machine Learning and Continuous Improvement</h3>
-                <p>
-                  The fourth layer is the feedback loop. Production voice agents get better over time by analyzing call transcripts, identifying intent recognition failures, and retraining or refining prompts. Hamming AI's analysis of 4 million production voice-agent calls across 10,000+ agents in 2025–2026 underscores a simple point: teams that systematically review failed conversations improve the fastest. The ones that don't stagnate.
-                </p>
-
-                {/* Section 3 */}
-                <h2 id="planning">Planning Your AI Voice Agent Before Development</h2>
-                <p>
-                  This is the step almost every team skips, and almost every team regrets skipping.
-                </p>
-
-                <h3>Defining the Purpose Tightly</h3>
-                <p>
-                  A voice agent designed to do everything will do nothing well. Pick one of: customer support, appointment booking, lead qualification, virtual receptionist, or outbound sales follow-up. Pick one. Build the second use case as a separate agent later if needed. The teams that ship use cases one at a time consistently outperform the ones trying to launch a Swiss Army knife.
-                </p>
-
-                <h3>Choosing the Communication Style</h3>
-                <p>
-                  A voice agent for a Beverly Hills aesthetics clinic should not sound like one for a Houston plumbing company. The tone, pacing, vocabulary, and willingness to use casual language all matter. Decide explicitly: friendly and warm, professional and concise, conversational and casual, or industry-specific (medical, legal, financial). Write this into the system prompt and test it with stakeholders before any code goes live.
-                </p>
-
-                <h3>Mapping User Conversations</h3>
-                <p>
-                  Map the real conversation flows before writing prompts. A typical structure: greeting, open-ended intent capture, branching logic based on intent, structured data collection (name, phone, reason, urgency), confirmation, transfer, or close. Use Voiceflow Canvas, a whiteboard, or even a Google Doc, but get the flow on paper. Then design recovery paths: what happens when the caller says something off-script, the LLM misunderstands, the line goes silent, or the caller interrupts mid-sentence.
-                </p>
-
-                {/* Section 4 */}
-                <h2 id="tech-stack">Choosing the Best Tech Stack for Voice AI Development</h2>
-                <p>
-                  The honest truth in 2026: there is no single best stack. There's the stack that fits what you're actually building.
-                </p>
-
-                <h3>AI Models and APIs to Compare</h3>
-                <p>
-                  For STT: Deepgram for production-grade latency; AssemblyAI for stable streaming with confidence scores; Whisper for maximum language coverage; and Azure AI Voice or Google Speech-to-Text for enterprise compliance defaults. For LLM: OpenAI GPT-4o or GPT-4o mini, Anthropic Claude, or self-hosted Llama 3.3, depending on cost and customization needs. For TTS: ElevenLabs for premium voice quality; Cartesia for the best latency-to-price ratio; Deepgram Aura-2 for high-volume enterprise; and PlayHT for voice variety.
-                </p>
-
-                <h3>Orchestration Frameworks</h3>
-                <p>
-                  This is where things actually come together. LiveKit Agents handles real-time audio transport over WebRTC and has become the de facto standard for production builds. Pipecat is the Python-first streaming pipeline framework, strong for teams that want full control. Vapi offers a managed orchestration layer with built-in telephony. Voiceflow leans toward designer-friendly visual building. Vocode focuses on telephony-first deployments.
-                </p>
-                <p>
-                  Together AI launched a unified voice agent platform in March 2026, integrating Deepgram and Cartesia and targeting enterprise deployments with end-to-end latency under 700ms. The market is consolidating fast.
-                </p>
-
-                <h3>Programming Languages</h3>
-                <p>
-                  Python dominates the orchestration layer (Pipecat, LiveKit Python SDK, most ML tooling). Node.js and JavaScript handle the web and telephony integration layers cleanly. Go shows up in latency-critical infrastructure. For most US teams in 2026, Python plus Node.js is the practical default.
-                </p>
-
-                <h3>Cloud Infrastructure and Hosting</h3>
-                <p>
-                  Voice agents are real-time systems, which means cloud architecture choices matter more than they do for typical web apps. AWS, GCP, and Azure all offer regional deployment to minimize network latency to US callers. Edge deployment via Cloudflare Workers or Fly.io further reduces transport latency. WebRTC handles the audio pipe; LiveKit's hosted infrastructure is what most teams use to avoid building this from scratch.
-                </p>
-
-                {/* Section 5 */}
-                <h2 id="speech-recognition">Building the Speech Recognition Layer</h2>
-                <p>
-                  The STT layer is where the agent first meets reality. Get this right, and the rest gets easier.
-                </p>
-                <p>
-                  Capture live voice input via WebRTC, delivering sub-100ms global audio transport. Stream the audio to your STT provider rather than batching, because every 100ms of STT latency compounds across every conversational turn.
-                </p>
-                <p>
-                  Handle accents intentionally. The General American voice that vendors demo with is not what your actual callers will sound like. Test with real recordings: a deep Southern accent, Caribbean English from Miami, Latin American English from Texas, a thick Boston or Brooklyn accent. If the STT can't handle these, your conversation will derail before the LLM even gets a chance.
-                </p>
-                <p>
-                  Background noise is the silent killer. Customers call from cars, construction sites, restaurants, and noisy offices. Deepgram Nova-3's noise robustness is what makes it dominate production voice agents. Test with realistic ambient noise, not the silence of a recording studio.
-                </p>
-                <p>
-                  Interruption handling — what the field calls "barge-in" detection — is non-negotiable. When the caller starts speaking, the agent must stop talking immediately and switch to listening. Silero VAD (voice activity detection) is the standard open-source choice; most managed platforms include it natively.
-                </p>
-
-                {/* Section 6 */}
-                <h2 id="intent">Training the AI to Understand Human Intent</h2>
-                <p>
-                  Speech becoming text is only half the battle. Understanding what the caller actually means is where most voice agents fail.
-                </p>
-
-                <h3>Intent Recognition</h3>
-                <p>
-                  The LLM needs to map the caller's words to a defined set of intents your system can act on: booking, rescheduling, canceling, asking a question, requesting a transfer, and leaving a message. Give the LLM clear intent definitions in the system prompt, with examples of phrasings that map to each one. Test with the messiest real call recordings you have, not vendor demo scripts.
-                </p>
-
-                <h3>Entity Detection</h3>
-                <p>
-                  Names, dates, locations, phone numbers, addresses, and request details all need to be extracted reliably. LLMs can do this in-line, but structured tool calling is usually more reliable. Define schemas for the entities you need, and use function calling to force structured output.
-                </p>
-
-                <h3>Context Awareness</h3>
-                <p>
-                  The agent needs to remember what was said earlier in the call. "Yes, that time works" only makes sense if the agent remembers that it just proposed a time. Hold the full conversation transcript in the LLM context window, which all modern models support with no friction. For long calls, summarize older turns to keep the context lean and the LLM fast.
-                </p>
-                <p>
-                  Some teams add Retrieval-Augmented Generation (RAG) to inject business-specific knowledge (FAQs, pricing, hours, services) into responses without bloating the system prompt. For most US small business deployments, this is overkill; for enterprise builds with deep knowledge bases, it's essential.
-                </p>
-
-                {/* Section 7 */}
-                <h2 id="voice-responses">Creating Human-Like AI Voice Responses</h2>
-                <p>
-                  This is where the conversation either feels real or doesn't.
-                </p>
-                <p>
-                  The psychology of natural conversation lives in micro-details. Pauses where humans would pause. Acknowledgment tokens ("mm-hmm", "got it", "let me check"). Brief responses where humans would be brief, longer explanations where humans would explain. Most robotic-sounding agents fail because they over-explain every turn.
-                </p>
-                <p>
-                  Reducing robotic delivery starts with prompt engineering. Tell the LLM explicitly to keep responses short, conversational, and to use contractions. Forbid it from saying "I am" instead of "I'm" or from listing options in numbered form when humans wouldn't.
-                </p>
-                <p>
-                  Adding emotion and conversational flow is where premium TTS earns its premium. ElevenLabs and Cartesia both handle prosody well enough to suggest mild emotion. Use that capability sparingly; over-emotional AI sounds creepy fast.
-                </p>
-                <p>
-                  Voice quality impacts user trust in ways that most engineers underestimate. A 90-second test conversation with a stakeholder will tell you more about voice quality than any vendor demo or benchmark.
-                </p>
-
-                {/* Section 8 */}
-                <h2 id="phone-systems">Connecting Your AI Voice Agent to Phone Systems</h2>
-                 <img
-                  src="/BlogPictures/how-to-build-ai-voice-agent-2.webp"
-                  alt="How to Build an AI Voice Agent"
-                  title="How to Build an AI Voice Agent"
-                  className="w-full rounded-2xl shadow-xl"
-                />
-
-                <p>
-                  This is the integration layer that turns a clever demo into a real US business product.
-                </p>
-
-                <h3>SIP and VoIP Integration</h3>
-                <p>
-                  To answer real phone numbers, the agent needs to connect to the public phone network. Twilio dominates US telephony for voice agents, with Telnyx, Plivo, and Vonage as serious alternatives. The integration handles SIP trunking, number provisioning, and the bridge between WebRTC (where the AI lives) and traditional telephony (where the callers are).
-                </p>
-                <p>
-                  LiveKit's telephony integration with Twilio is the most common 2026 production pattern: the caller dials a Twilio number, Twilio SIP-trunks the audio to LiveKit, LiveKit streams the audio to your STT-LLM-TTS pipeline, and the response audio streams back the same path. End-to-end latency under 700ms is achievable with this stack when properly tuned.
-                </p>
-
-                <h3>CRM and Business Tool Integration</h3>
-                <p>
-                  Real value comes from writing outcomes back into business systems. Use webhooks or direct API calls to update Salesforce, HubSpot, Pipedrive, Zoho, Microsoft Dynamics, or industry-specific tools (Cliniko, Dentrix, Housecall Pro, JobNimbus, ServiceTitan). The cleaner the integration, the more valuable the agent becomes.
-                </p>
-
-                <h3>Automation Workflows</h3>
-                <p>
-                  After the call, the agent should trigger downstream automation: SMS confirmation to the caller, calendar event creation, CRM record update, ticket creation, and an escalation alert to a human team member when the conversation reaches a complexity threshold. Zapier, Make, and n8n cover most US small business use cases. For enterprise deployments, direct API integration is cleaner.
-                </p>
-                <p>
-                  For a clear picture of what this end-to-end workflow looks like in production for a US-facing product, see our overview of the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI answering service architectures</Link> and what buyers should expect from the integration layer.
-                </p>
-
-                {/* Section 9 */}
-                <h2 id="natural-conversations">Making Conversations Sound More Natural</h2>
-                <p>
-                  Beyond voice quality, conversational naturalness comes from how the agent handles the messy parts of the conversation.
-                </p>
-                <p>
-                  <strong>Handling interruptions cleanly:</strong> barge-in detection should be on by default. When the caller speaks, the agent stops talking within 100ms.
-                </p>
-                <p>
-                  <strong>Managing multiple conversation paths:</strong> the LLM should be able to navigate a caller who jumps between topics ("actually, before we book that, what does it cost?") without losing track.
-                </p>
-                <p>
-                  <strong>Avoiding repetitive responses:</strong> cache and detect when the agent is about to repeat itself, and force variation. Nothing tags an interaction as artificial faster than identical phrasing twice in one call.
-                </p>
-                <p>
-                  <strong>Recovering from misunderstandings:</strong> when the agent doesn't understand, the recovery should be specific ("I didn't catch that part about the time you need, could you repeat?") rather than generic ("I'm sorry, I didn't understand"). Specific recovery feels human; generic recovery feels broken.
-                </p>
-
-                {/* Section 10 */}
-                <h2 id="security">Security, Privacy, and Compliance Considerations</h2>
-                <p>
-                  This is where most US production deployments slow down, and rightly so.
-                </p>
-                <p>
-                  Protecting customer voice data starts with deciding what you actually store. Many production deployments record nothing by default and store only structured transcripts with PII redaction. Voice biometric data is regulated more strictly than text in several US states.
-                </p>
-                <p>
-                  Call recording regulations vary by state. Eleven states — California, Connecticut, Florida, Illinois, Maryland, Massachusetts, Montana, Nevada, New Hampshire, Pennsylvania, and Washington — require two-party consent for recording. The agent should disclose that the call may be recorded at the start of the call, where required: "This call may be recorded for quality and training purposes."
-                </p>
-                <p>
-                  Authentication and verification matter for healthcare, financial, and legal use cases. Knowledge-based authentication (name, date of birth, last four digits) works for low-stakes verification. For higher stakes, voice biometric verification or out-of-band confirmation via SMS is the standard.
-                </p>
-                <p>
-                  Secure deployment fundamentals: TLS encryption for all transport, encrypted-at-rest storage for any retained data, role-based access control on dashboards and transcripts, HIPAA-compliant infrastructure with signed BAAs for healthcare, SOC 2 Type II for enterprise customers, and PCI DSS for any payment handling.
-                </p>
-                <p>
-                  For a balanced view of the compliance and risk dimensions, including where AI voice agents genuinely fall short, see our breakdown of the <Link href="/blog/5-disadvantages-of-ai" className="text-blue-600 dark:text-blue-400 hover:underline">5 disadvantages of AI</Link> that teams should plan around before shipping to production.
-                </p>
-
-                {/* Section 11 */}
-                <h2 id="testing">Testing Your AI Voice Agent Before Launch</h2>
-                <p>
-                  The teams that ship reliable voice agents do not skip testing. The ones that ship broken ones do.
-                </p>
-
-                <h3>Internal Testing</h3>
-                <p>
-                  Simulate 50 real customer conversations with team members before any external traffic. Cover the common paths, the edge cases, the messy interruptions, the off-script questions. Listen to every recording. Adjust the prompts and conversation flow based on what you hear.
-                </p>
-
-                <h3>Real-World Scenario Testing</h3>
-                <p>
-                  Stress test under a realistic concurrent call load. A voice agent that handles five concurrent calls perfectly might fall over at fifty. Use Hamming AI, Coval, or build your own LLM-as-judge evaluation harness to score response accuracy at scale.
-                </p>
-
-                <h3>Performance Optimization</h3>
-                <p>
-                  Target end-to-end latency under 700ms, ideally under 500ms. Profile the pipeline: how long does STT take, how long does the LLM take, how long does TTS take, how much network round-trip is in there? Compounding latency is the killer. Streaming everything — STT streaming, LLM streaming, TTS streaming with chunked synthesis — is the standard 2026 pattern.
-                </p>
-
-                {/* Section 12 */}
-                <h2 id="challenges">Common Challenges in AI Voice Agent Development</h2>
-                <p>
-                  Five issues consistently trip up first-time builds.
-                </p>
-                <ul>
-                  <li><strong>Misunderstood accents and slang.</strong> Test with real US accent diversity before launching. A demo that works for your team will fail for callers with strong regional accents if you didn't test for them.</li>
-                  <li><strong>Latency that creeps above 800ms</strong> breaks the conversational feel. Profile aggressively from week one, not after launch.</li>
-                  <li><strong>Handling emotionally frustrated callers</strong> is where most agents fail. Build clean escalation paths to a human and use them generously in the first 60 days.</li>
-                  <li><strong>Balancing automation with human support.</strong> Trying to automate every call type guarantees a rough rollout. Start narrow and expand.</li>
-                  <li><strong>Underestimating the prompt engineering effort.</strong> The model is rarely the bottleneck; the prompt usually is. Budget significant engineering time here.</li>
-                </ul>
-
-                {/* Section 13 */}
-                <h2 id="industries">Industries Rapidly Adopting AI Voice Agents in the US</h2>
-                <p>
-                  Healthcare, particularly dental and small group medical practices, for patient appointment management and HIPAA-compliant intake. Real estate brokerages for buyer qualification and after-hours listing inquiries. E-commerce brands for order, return, and shipping support. Financial services for KYC verification, account inquiries, and outbound collections. Logistics and delivery companies for dispatch updates and exception handling. Home services (HVAC, plumbing, electrical, roofing) for emergency dispatch and missed-call recovery, which is where the highest ROI in the US small business segment consistently shows up.
-                </p>
-                <p>
-                  For how these same use cases look from the product deployment side rather than the engineering side, see our guide to the <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-blue-600 dark:text-blue-400 hover:underline">top-rated AI outbound calling software for business</Link> — covering the platforms that productize these technical stacks for specific industry workflows.
-                </p>
-
-                {/* Section 14 */}
-                <h2 id="future-trends">Future Trends in AI Voice Technology</h2>
-                <p>
-                  The trajectory is now visible. Emotion-aware AI conversations that adjust tone based on the caller's mood will become standard in late 2026 and 2027. Real-time multilingual support handling code-switching mid-conversation is already shipping in enterprise builds. Hyper-personalized customer interactions powered by RAG over CRM history will move from a premium feature to a baseline. Fully autonomous AI call-handling systems that complete entire workflows without human escalation will dominate the small-business segment by 2027.
-                </p>
-                <p>
-                  Speech-to-speech models like OpenAI's Realtime API hint at a future where the STT-LLM-TTS pipeline collapses into a single model, dramatically reducing latency. Cost will be the gating factor for the next 12–18 months; cascaded pipelines remain 3–5x cheaper per minute as of mid-2026.
-                </p>
-
-                {/* Section 15 */}
-                <h2 id="mistakes">Mistakes Beginners Often Make When Building Voice AI</h2>
-                <p>
-                  Five recurring mistakes that quietly destroy first builds.
-                </p>
-                <ul>
-                  <li><strong>Overcomplicating the first version.</strong> Ship a single use case end-to-end before adding a second one. Multi-use-case builds that aren't live yet are a liability, not an asset.</li>
-                  <li><strong>Ignoring user experience design.</strong> The conversation flow matters more than the model choice. Map it on paper first.</li>
-                  <li><strong>Using low-quality voice models.</strong> Cheap TTS sounds cheap, and US callers notice within five seconds. ElevenLabs or Cartesia is worth the premium for production.</li>
-                  <li><strong>Failing to train the AI on realistic conversations.</strong> Generic prompts produce generic agents. Real call recordings are the only training data that matters.</li>
-                  <li><strong>Skipping latency profiling.</strong> A pipeline that feels fast in development but takes 1.2 seconds in production will fail every user test. Measure end-to-end latency from day one.</li>
-                </ul>
-
-                {/* Section 16 */}
-                <h2 id="final-thoughts">Final Thoughts</h2>
-                <p>
-                  The honest read on how to build an AI voice agent in 2026 is that the technology has matured faster than most teams' ability to use it well. The components — Deepgram, ElevenLabs, GPT-4o, Claude, LiveKit, Pipecat — are individually excellent. The orchestration layer is mature. The telephony integration is solved. What's left is engineering discipline: tight scoping, real conversation design, ruthless latency profiling, and systematic evaluation.
-                </p>
-                <p>
-                  For US developers and technical founders, this is the moment. The market is large, the tooling is solid, and the gap between a working demo and a production system is shrinking with every quarterly release. The teams shipping focused, well-tuned voice agents into specific US business niches right now are quietly building durable revenue. The ones still debating which framework to use in six months will find the obvious niches already taken.
-                </p>
-                <p>
-                  Start narrow. Pick one use case. Pick one industry. Pick one US region if it helps. Build something boring that works end-to-end before you build something impressive that doesn't. The boring, working version is what compounds into a real product. The impressive, broken one is what consumes runway.
-                </p>
-                <p>
-                  Voice AI is no longer a frontier technology in 2026. It's becoming infrastructure, just as payment processing or analytics did a decade ago. The engineers and product teams treating it that way — as core plumbing rather than a novelty — are the ones who'll quietly own the next chapter of US business communication.
-                </p>
-                <p>
-                  If you're evaluating the finished product side of this market — what small US businesses should deploy rather than build — see our companion guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link> or our broader guide to <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">what are the best AI voice agents</Link> currently available.
-                </p>
-
-                {/* CTA */}
-                <div className="not-prose mt-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 p-8 text-white text-center">
-                  <h3 className="text-2xl font-bold mb-3">Want a Voice Agent That's Already Built?</h3>
-                  <p className="text-blue-100 mb-6 max-w-xl mx-auto">
-                    Callacy's AI phone agents are production-ready for US businesses — low latency, CRM-integrated, HIPAA-aware, and live in under 30 minutes. No dev team required.
-                  </p>
-                  <a
-                    href="https://app.callacy.com/signup"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 transition-colors"
-                  >
-                    Start Free Trial →
-                  </a>
-                </div>
-
-              </article>
-
-              {/* Table of Contents */}
-              <aside className="hidden xl:block w-72 flex-shrink-0 sticky top-28 self-start">
-                <TableOfContents  />
-              </aside>
-
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
+              <Mic className="w-3.5 h-3.5" />
+              Build Guide · Voice AI
             </div>
-          </div>
-        </main>
 
-        <PublicFooter />
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">
+              How to Build an AI Voice Agent in 2026
+            </h1>
+
+            <img
+              src="/BlogPictures/how-to-build-ai-voice-agent.webp"
+              alt="How to build an AI voice agent"
+              className="rounded-md w-full my-4"
+            />
+
+            <div className="flex flex-wrap items-center gap-3 text-[13px] text-gray-500 dark:text-gray-400 mb-8 pb-6 border-b border-gray-200 dark:border-white/10">
+              <span className="flex items-center gap-2">
+                <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
+                By Callacy Team
+              </span>
+              <span>•</span>
+              <span>Updated 2026</span>
+              <span>•</span>
+              <span>12 min read</span>
+            </div>
+
+            <div className="rounded-xl border-l-4 border-red-500 bg-red-50 dark:bg-red-950/20 px-6 py-5 mb-8 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-200">
+              To build an AI voice agent in 2026, you have three honest paths: a no-code builder like Vapi or GoHighLevel to go live the same day, a <Link href="/solutions/api-integrations" className={link}>managed API</Link> like Retell or ElevenLabs for speed with real control, or a full-code stack on LiveKit and Pipecat when you need total flexibility. Budget roughly $0.11 to $0.31 per minute all-in, once you account for speech, the language model, and telephony on top of the platform fee. The demo is easy. The real work is making your agent survive accents, <Link href='/blog/best-ai-phone-call-agent-with-background-noise' className='text-primary underline'>background noise</Link>, and live call volume — and that is exactly what this guide covers.
+            </div>
+
+            {/* Key Takeaways */}
+            <h2 className={h2}>Key Takeaways</h2>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span>Three build paths exist: no-code, managed API, and full-code. Each trades speed for control differently.</span></li>
+              <li className={li}>{bullet}<span>The bottleneck is rarely the model. It is latency, memory, and messy real-world audio.</span></li>
+              <li className={li}>{bullet}<span>Keep total response time under 800 milliseconds. Past that, callers feel the lag and start talking over the agent.</span></li>
+              <li className={li}>{bullet}<span>No-code platforms get you live fast, but hit a ceiling the moment you need custom logic or external data.</span></li>
+              <li className={li}>{bullet}<span>Real all-in cost runs $0.11 to $0.31 per minute. The advertised platform fee is only one line item.</span></li>
+              <li className={li}>{bullet}<span>Build one use case end-to-end before adding a second. Narrow and finished beats broad and broken.</span></li>
+            </ul>
+
+            {/* Why hard */}
+            <h2 id="why-hard" className={h2}>Why Building a Voice Agent Feels Harder Than It Should</h2>
+            <p className={p}>Ask around in any builder community, and the same frustration comes up. People expect to wire up a model and be done, then run into the parts nobody warned them about: giving the agent memory, storing data, making it reachable from a real phone number, and keeping it accurate as the business changes. It is a lot of moving pieces, which is exactly why so many teams settle for a basic <Link href="/blog/best-ai-chatbot-shopify-customer-support" className={link}>chatbot</Link> instead.</p>
+            <p className={p}>Here is the reframe that helps. A voice agent is not one product. It is four systems that have to hand off to each other in under a second, every single turn. Once you see it that way, the build stops feeling mysterious and starts feeling like an engineering problem with known answers.</p>
+
+            {/* What it is */}
+            <h2 id="what-it-is" className={h2}>What an AI Voice Agent Actually Is</h2>
+            <p className={p}>A voice agent is a real-time, voice-first system built for one job: answering calls, booking appointments, qualifying leads, or running outbound campaigns. It is not a general assistant like Siri, nor a text chatbot.</p>
+            <p className={p}>The difference that drives every design decision is timing. A chatbot can pause for a second or two, and nobody minds. A voice agent has about 300 to 500 milliseconds before silence feels awkward, which is why latency dominates everything else in this guide.</p>
+
+            {/* Four layers */}
+            <h2 id="four-layers" className={h2}>The Four Layers Under Every Voice Agent</h2>
+            <p className={p}>Every agent, no matter how you build it, runs the same loop:</p>
+
+            <h3 className={h3}>1. Speech to Text (STT)</h3>
+            <p className={p}>Turns the caller's audio into text. Deepgram Nova-3 leads production work for its low latency and noise handling. AssemblyAI and Whisper are strong alternatives.</p>
+
+            <h3 className={h3}>2. The Language Model (LLM)</h3>
+            <p className={p}>Decides what to say next. <a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer" className={link}>GPT-4o</a>, <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" className={link}>Claude</a>, and self-hosted Llama are the common picks, trading reasoning quality against cost and control.</p>
+
+            <h3 className={h3}>3. Text to Speech (TTS)</h3>
+            <p className={p}>Turns the reply back into audio. This is where the agent sounds human or robotic. ElevenLabs Flash sits near 75ms, Cartesia Sonic near 90ms, and Deepgram Aura-2 is the cheaper high-volume option.</p>
+
+            <h3 className={h3}>4. Turn-Taking and Transport</h3>
+            <p className={p}>Decides when the agent speaks, when it stops to listen, and how the audio reaches the phone. This is the part beginners forget, and it is often where calls feel broken.</p>
+
+            {/* Latency */}
+            <h2 id="latency" className={h2}>The Latency Budget That Decides Everything</h2>
+            <p className={p}>Add up the layers to get your total response time. Aim for under 800 milliseconds end-to-end. STT takes roughly 100 to 300ms, the LLM another 300 to 500ms, and TTS its first audio in 75 to 150ms, with network round-trips on top.</p>
+            <p className={p}>The trick is to stream every stage instead of waiting for each to finish. If your demo feels snappy but production runs at 1.2 seconds, the agent will fail every real-user test. Profile this from day one, not after launch.</p>
+
+            {/* Three ways */}
+            <h2 id="three-ways" className={h2}>The Three Ways to Actually Build It</h2>
+            <p className={p}>This is the choice that shapes the whole project. There is no single best path, only the one that fits what you are building.</p>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 mb-6">
+              <table className="w-full border-collapse">
+                <thead className="bg-gray-50 dark:bg-white/5">
+                  <tr>
+                    <th className={th}>Path</th>
+                    <th className={th}>Best For</th>
+                    <th className={th}>Time to Live</th>
+                    <th className={th}>All-In Cost</th>
+                    <th className={th}>Where It Breaks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td className={tdFirst}>No-code (Vapi, GoHighLevel, Synthflow)</td><td className={td}>Fast launches, simple flows, agencies</td><td className={td}>Hours in a day</td><td className={td}>~$0.13–$0.31/min</td><td className={td}>Custom logic, deep integrations</td></tr>
+                  <tr><td className={tdFirst}>Managed API (Retell, ElevenLabs, Bland)</td><td className={td}>Production teams wanting control without infra</td><td className={td}>Days</td><td className={td}>~$0.07–$0.15/min</td><td className={td}>Full pipeline customization</td></tr>
+                  <tr><td className={tdFirst}>Full-code (LiveKit + Pipecat)</td><td className={td}>Total flexibility, unusual workflows, scale</td><td className={td}>Weeks</td><td className={td}>~$0.01/min + provider costs</td><td className={td}>Only your engineering time</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className={h3}>No-Code Builders</h3>
+            <p className={p}>Tools like Vapi and GoHighLevel let you assemble an agent from a dashboard. You pick the models, write a prompt, connect a number, and take calls the same day. Vapi's orchestration fee starts at around $0.05 per minute, with the actual all-in cost ranging from $0.13 to $0.31 once you add the model, voice, and telephony.</p>
+            <p className={p}>The catch is the ceiling. The moment you need branching logic that depends on a live API call, memory that persists across calls, or anything off the happy path, no-code starts fighting you. GoHighLevel users hit this fast: the built-in voice agent handles booking and basic Q&A well, but custom data and complex routing push you toward an API or full-code build. No-code is the right place to start and the wrong place to get stuck.</p>
+
+            <h3 className={h3}>Managed Voice APIs</h3>
+            <p className={p}>Retell and similar platforms sit in the sweet spot for most teams. You bring your own model keys, they handle the real-time orchestration, and you get far more control than a dashboard without standing up infrastructure yourself. Retell's voice engine starts near $0.07 per minute, with a typical deployment using GPT-4o, Deepgram, and ElevenLabs landing around $0.11 to $0.15. Watch the default turn-taking settings; they vary widely across platforms and can quietly add latency.</p>
+
+            <h3 className={h3}>Full-Code Stack</h3>
+            <p className={p}>When you need total control, LiveKit handles the real-time audio over WebRTC, and Pipecat runs the Python streaming pipeline. Orchestration drops to roughly $0.01 per minute, and you pay providers directly at cost, making this the cheapest path at scale. The price is engineering time. You own the pipeline, the latency tuning, and every edge case. For teams with the resources, this is where the best agents get built.</p>
+
+            {/* Real problems */}
+            <h2 id="real-problems" className={h2}>5 Real Problems You Hit After Launch</h2>
+            <p className={p}>Most build guides stop at the happy path. These five problems only show up after you ship, and they are what separate a clean demo from a working product.</p>
+
+            <h3 className={h3}>1. The Demo-to-Production Cliff</h3>
+            <p className={p}>Your agent works perfectly for your team in a quiet room. Real callers have accents, talk over the agent, and call from a moving car. None of that shows up in a demo, and all of it shows up in week one of real traffic.</p>
+            <p className={p}>The reason is simple: you built and tested the agent in controlled conditions. Real callers are a field technician calling from a noisy job site, a parent with kids in the background, or a driver on the highway. If you have not intentionally tested under those conditions, you do not know if your agent actually works.</p>
+            <div className={goodBox}><span className="font-semibold text-emerald-700 dark:text-emerald-300">Practical fix:</span> Before launch, test with real recordings that match your actual caller base — their accents, their background noise, and their speaking style.</div>
+
+            <h3 className={h3}>2. Latency Silently Compounds</h3>
+            <p className={p}>A 200ms delay in STT. 400ms in the LLM. 100ms in TTS. Add network round-trips. You are already past 800ms. In a lab, this feels acceptable. In production, when servers are busier under real load, that same pipeline can creep to 1.2 seconds.</p>
+            <p className={p}>1.2 seconds sounds small. For a caller, it is long enough to start repeating themselves. The agent gets confused by the overlap, the conversation derails, and the caller loses trust fast.</p>
+            <div className={goodBox}><span className="font-semibold text-emerald-700 dark:text-emerald-300">Practical fix:</span> Profile each layer separately — STT, LLM, TTS, network — and track aggregate latency against real production traffic, not just your test environment.</div>
+
+            <h3 className={h3}>3. Memory Is Its Own Engineering Project</h3>
+            <p className={p}>"Cancel my booking from yesterday" only makes sense if the agent knows what was booked yesterday. Holding context within a single call is relatively simple. Remembering a caller across calls and updating what the agent knows when your business changes prices, hours, or staff is where things actually fall apart.</p>
+            <p className={p}>Most teams discover this after launch, not before. It requires a proper retrieval system, not just a longer context window.</p>
+            <div className={goodBox}><span className="font-semibold text-emerald-700 dark:text-emerald-300">Practical fix:</span> Design your memory architecture before you build the agent, not after. Decide upfront whether you need in-call context only, or full cross-call memory backed by structured data.</div>
+
+            <h3 className={h3}>4. Background Noise Quietly Kills Accuracy</h3>
+            <p className={p}>STT models perform well on clean audio. Most were trained on clean audio. Real callers are not in studios. A customer calling from a highway, a kitchen, or a job site introduces noise the model was never prepared for, and an incorrect transcript means the model receives bad input before it has any chance to respond correctly.</p>
+            <div className={goodBox}><span className="font-semibold text-emerald-700 dark:text-emerald-300">Practical fix:</span> Add noisy, real-world recordings to your testing workflow before launch. Deepgram Nova-3 is specifically optimised for handling <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className={link}>background noise</Link> and is worth the cost for any agent that will take calls in real environments.</div>
+
+            <h3 className={h3}>5. Confident Wrong Answers Damage Trust Fast</h3>
+            <p className={p}>LLMs guess when they do not know, and they guess confidently. Your agent might confirm a policy that does not exist, quote a price that has changed, or book a slot that is already taken. In a chatbot, this is embarrassing. In a voice agent, it is an operational failure.</p>
+            <div className={goodBox}><span className="font-semibold text-emerald-700 dark:text-emerald-300">Practical fix:</span> Explicitly instruct the agent to escalate when uncertain rather than guess. Build fallback paths for edge cases before launch, not after your first bad review.</div>
+
+            {/* Step by step */}
+            <h2 id="step-by-step" className={h2}>How to Build One, Step by Step</h2>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Pick one job.</strong> <Link href="/solutions/ai-customer-support" className={link}>Customer support</Link>, <Link href="/solutions/ai-appointment-booking" className={link}>appointment booking</Link>, or <Link href="/solutions/ai-lead-qualification" className={link}>lead qualification</Link>. A second use case becomes a second agent later, not a feature you bolt on now.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Write the conversation on paper first.</strong> Greeting, intent capture, branching, data collection, confirmation, and handoff. Then map the recovery paths: what happens when the caller goes off-script, interrupts, or the line goes quiet.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Wire up the four layers.</strong> Start with a managed platform unless you already know you need full control. Stream every stage.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Connect a real phone number.</strong> Twilio dominates US telephony for this, with Telnyx and Plivo as alternatives. The platform usually bridges the call into your pipeline for you.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Write outcomes back to your tools.</strong> A booking that does not land in your calendar or CRM is half a product. Push results to your booking system and trigger an SMS confirmation.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Disclose recording where required.</strong> Eleven US states require two-party consent. A simple line at the start of the call covers it where needed.</span></li>
+            </ul>
+
+            {/* Mistakes */}
+            <h2 id="mistakes" className={h2}>Common Mistakes on a First Build</h2>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Trying to do everything at once.</strong> A narrow agent that finishes one job beats a broad one that fumbles five.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Cheaping out on the voice.</strong> Low-quality TTS sounds robotic within five seconds, and callers notice. Premium voice earns its cost in production.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Skipping latency profiling.</strong> Measure end-to-end from day one. A 1.2-second pipeline fails every real test, no matter how smart the model is.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Testing only on clean audio.</strong> Use real recordings with accents and noise before launch.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Underestimating the prompt.</strong> The model is rarely the bottleneck. The prompt is usually what needs the work.</span></li>
+            </ul>
+
+            {/* Choose path */}
+            <h2 id="choose-path" className={h2}>How to Choose Your Path</h2>
+            <p className={p}>Three questions settle it for most teams:</p>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span>Do you need the agent live this week with simple flows? Start <strong className="text-black dark:text-white">no-code</strong>.</span></li>
+              <li className={li}>{bullet}<span>Do you have engineering help and need real control without managing infrastructure? Go <strong className="text-black dark:text-white">managed API</strong>.</span></li>
+              <li className={li}>{bullet}<span>Do you have unusual workflows or operate at scale, with the team to support them? Build the <strong className="text-black dark:text-white">full-code</strong> stack.</span></li>
+            </ul>
+            <p className={p}>If, after all this, you decide to buy rather than build, that is often the right call for a small business without an in-house team. A ready-made <Link href="/blog/what-are-the-best-ai-voice-agents" className={link}>voice agent</Link> or <Link href="/solutions/ai-receptionist" className={link}>AI receptionist</Link> handles the basics well, and for specific industries such as <Link href="/industries/hvac" className={link}>HVAC</Link>, <Link href="/industries/dental" className={link}>dental clinics</Link>, <Link href="/industries/plumbing" className={link}>plumbing</Link>, and <Link href="/industries/law-firm" className={link}>law firms</Link>, purpose-built options exist that require no setup.</p>
+
+            {/* FAQ */}
+            <h2 id="faq" className={h2}>Frequently Asked Questions</h2>
+            <div className="border-t border-gray-200 dark:border-white/10">
+              {FAQ_ITEMS.map((item, i) => (
+                <div key={i} className="border-b border-gray-200 dark:border-white/10">
+                  <button
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    className="w-full flex items-center justify-between gap-4 py-5 text-left text-[16.5px] font-semibold text-black dark:text-white hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                  >
+                    {item.q}
+                    <ChevronDown className={`w-5 h-5 flex-shrink-0 text-gray-400 transition-transform ${openFaq === i ? "rotate-180" : ""}`} />
+                  </button>
+                  {openFaq === i && (
+                    <p className="pb-5 text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">{item.a}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom line */}
+            <h2 id="bottom-line" className={h2}>The Bottom Line</h2>
+            <p className={p}>Building an AI voice agent in 2026 is no longer a frontier problem. The components are excellent, the platforms are mature, and the telephony is solved. What is left is discipline: pick one job, design the conversation, profile the latency, and test on messy real audio before you trust it with customers.</p>
+            <p className={p}>Start narrow. Build the boring version that works end-to-end before the impressive one that does not. The boring, working agent is what turns into a real product. The impressive, broken one is what burns your runway.</p>
+
+            {/* CTA */}
+            <div className="mt-10 rounded-2xl bg-gradient-to-br from-rose-600 to-red-800 px-8 py-10 text-center text-white shadow-xl shadow-rose-500/20">
+              <h3 className="text-2xl font-bold mb-3">Don't want to spend a single week on this?</h3>
+              <p className="text-white/90 mb-6 text-[15.5px]">Skip the build and try Callacy free. Your calls get answered today — no code required.</p>
+              <a
+                href="https://app.callacy.com/signup"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-red-600 transition-transform hover:scale-105"
+              >
+                Try Callacy free →
+              </a>
+            </div>
+
+          </article>
+
+          <StickyTOC />
+        </div>
       </div>
+      <PublicFooter />
     </>
   );
 }
