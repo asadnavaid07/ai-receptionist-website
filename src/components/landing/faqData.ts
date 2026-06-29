@@ -289,6 +289,56 @@ export const ukFAQ_CATEGORIES = [
   },
 ];
 
+export const caFAQ_CATEGORIES = [
+  {
+    label: "AI Front Desk",
+    icon: "📞",
+    items: [
+      {
+        question: "Is this just a phone answering service?",
+        answer: "No. Callacy is a complete front desk operation. It answers calls, books appointments, captures leads, handles common questions, runs outbound follow-ups, and transfers calls to your team with full context. It covers everything a dedicated front desk team would manage.",
+      },
+      {
+        question: "What happens when a caller needs a real person on the line?",
+        answer: "Callacy recognises when a human needs to step in, prepares a brief context summary, and transfers the call to the right person on your team. Every handover is warm, informed, and seamless for the caller.",
+      },
+      {
+        question: "Does it handle French language calls?",
+        answer: "Yes. Your front desk can be configured for English, French, or both, which is particularly valuable for businesses serving customers across Quebec, New Brunswick, and bilingual communities right across the country.",
+      },
+    ],
+  },
+  {
+    label: "Setup & Number",
+    icon: "🚀",
+    items: [
+      {
+        question: "How quickly can we get started?",
+        answer: "Most Canadian businesses have their full front desk live within the same day. There is no technical setup on your end. A single onboarding session is all it takes to go from signup to handling calls.",
+      },
+      {
+        question: "Can I use my existing business phone number?",
+        answer: "Yes. Forward your current Canadian number to Callacy and your customers keep dialling the number they already know. Nothing about their experience changes at all.",
+      },
+    ],
+  },
+  {
+    label: "Privacy & Plans",
+    icon: "🔒",
+    items: [
+      {
+        question: "What about Canadian privacy laws and PIPEDA?",
+        answer: "We understand that Canadian businesses have real obligations around how customer data is handled. Get in touch with our team for a complete breakdown of how call data is stored, processed, and protected under Canadian privacy requirements.",
+      },
+      {
+        question: "Are we locked into a contract?",
+        answer: "No. Every plan runs month to month. Cancel whenever you want with no penalties and no difficult conversations.",
+      },
+    ],
+  },
+];
+
 export const FAQ_ITEMS = FAQ_CATEGORIES.flatMap(cat => cat.items);
 export const USFAQ_ITEMS = usFAQ_CATEGORIES.flatMap(cat => cat.items);
 export const UKFAQ_ITEMS = ukFAQ_CATEGORIES.flatMap(cat => cat.items);
+export const CAFAQ_ITEMS = caFAQ_CATEGORIES.flatMap(cat => cat.items);

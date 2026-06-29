@@ -369,6 +369,7 @@ interface ConversationDemoProps {
 }
 
 export const ConversationDemo = forwardRef<ConversationDemoHandle, ConversationDemoProps>(function ConversationDemoInner({ onBuildWebsite, customAgentId, customDemoToken, countryConfig,isUS, isUK = false }, ref) {
+  const isCA = countryConfig?.country === "ca";
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
   const [isCustomMode, setIsCustomMode] = useState(false);
   const [customUrl, setCustomUrl] = useState('');
@@ -608,19 +609,21 @@ return (
             animate={{ scale: [1, 1.16, 1], opacity: [1, 0.78, 1] }}
             transition={{ duration: 1.8, repeat: Infinity }}
           />
-          {isUK ? "Don't Just Take Our Word for It. Ring It." : "Don't Take Our Word For It. Talk to It."}
+          {isCA ? "Hear It Handle a Real Call" : isUK ? "Don't Just Take Our Word for It. Ring It." : "Don't Take Our Word For It. Talk to It."}
 
         </div>
 
         <h3 className="text-3xl md:text-4xl font-bold text-white   leading-tight">
-          {isUK ? "Try Callacy." : isUS ? "Try Callacy" : "Try It "}{" "}
+          {isUK ? "Try Callacy." : isUS && !isCA ? "Try Callacy" : "Try It "}{" "}
 
            <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-red-400 bg-clip-text text-transparent">{
-           isUK ? "Right Now." : "Right Now"}</span>
+           isUK || isCA ? "Right Now." : "Right Now"}</span>
         </h3>
 
         <p className=" text-slate-400 text-sm mb-2 ">
-          {isUK ? (
+          {isCA ? (
+            "Select a scenario your business gets every week. A new patient booking, a quote request, a billing question. Hit play and hear exactly how your Canadian customers will be greeted from the very first call."
+          ) : isUK ? (
             "Reading about an AI receptionist and actually talking to one are two different things. Pick an industry below — plumber, dentist, garage, whatever's closest to your business — and have a real, live conversation with the agent. No form to fill in, no card details, no queue."
           ) : isUS ? (
             "People want a real voice on the other end. So do their customers. Pick a scenario below, and Callacy will run a real call with you, start to finish. No sign-up, no card, no waiting room."

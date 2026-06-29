@@ -5,20 +5,21 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FAQ_CATEGORIES, usFAQ_CATEGORIES, ukFAQ_CATEGORIES } from "./faqData";
+import { FAQ_CATEGORIES, usFAQ_CATEGORIES, ukFAQ_CATEGORIES, caFAQ_CATEGORIES } from "./faqData";
 import { fadeInUp, staggerContainer, getAnimation, getStaggerAnimation } from "./animations";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 interface Props {
   isUS: boolean;
   isUK?: boolean;
+  isCA?: boolean;
   activeFaqCategory: number;
   setActiveFaqCategory: (idx: number) => void;
 }
 
-export default function FAQSection({ isUS, isUK = false, activeFaqCategory, setActiveFaqCategory }: Props) {
+export default function FAQSection({ isUS, isUK = false, isCA = false, activeFaqCategory, setActiveFaqCategory }: Props) {
   const shouldReduce = useShouldReduceAnimations();
-  const categories = isUK ? ukFAQ_CATEGORIES : isUS ? usFAQ_CATEGORIES : FAQ_CATEGORIES;
+  const categories = isCA ? caFAQ_CATEGORIES : isUK ? ukFAQ_CATEGORIES : isUS ? usFAQ_CATEGORIES : FAQ_CATEGORIES;
 
   return (
     <section
@@ -35,16 +36,18 @@ export default function FAQSection({ isUS, isUK = false, activeFaqCategory, setA
           className="text-center mb-14"
         >
           <m.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-700/10 border border-red-700/20 text-red-700 dark:text-red-400 text-sm font-medium mb-5">
-            <span>Got Questions?</span>
+            <span>{isCA ? "Questions From Canadian Business Owners" : "Got Questions?"}</span>
           </m.div>
           <m.h3 variants={fadeInUp} className="text-3xl sm:text-4xl font-bold mb-4">
-            {isUK ? "Frequently Asked" : isUS ? "Frequently Asked Questions" : "What Operators Always"}{" "}
+            {isCA ? "Frequently Asked" : isUK ? "Frequently Asked" : isUS ? "Frequently Asked Questions" : "What Operators Always"}{" "}
             <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-              {isUK ? "Questions" : isUS ? "Frequently Asked Questions" : "Want to Know First"}
+              {isCA ? "Questions" : isUK ? "Questions" : isUS ? "Frequently Asked Questions" : "Want to Know First"}
             </span>
           </m.h3>
           <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {isUK
+            {isCA
+              ? "Quick, honest answers on calls, languages, privacy, and getting your Canadian front desk live."
+              : isUK
               ? "Quick, honest answers on calling, automation, features, and getting set up."
               : isUS
               ? "Quick answers on calling, automation, business features, and getting started."

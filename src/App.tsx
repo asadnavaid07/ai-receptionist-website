@@ -7,6 +7,7 @@ import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 const PromoPopupController = lazy(() => import("@/components/promo-popup").then(m => ({ default: m.PromoPopupController })));
 const CookieConsentBanner = lazy(() => import("@/components/cookie-consent").then(m => ({ default: m.CookieConsentBanner })));
 const Landing = lazy(() => import("@/pages/landing"));
+const CaLanding = lazy(() => import("@/pages/calanding"));
 const UkLanding = lazy(() => import("@/pages/uklanding"));
 const PricingPage               = lazy(() => import("@/pages/pricing"));
 const AboutPage                 = lazy(() => import("@/pages/about"));
@@ -539,7 +540,7 @@ export default function App() {
           <Route path="/uk">{() => <UkLanding countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/nz">{() => <Landing countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
-          <Route path="/ca">{() => <Landing countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
+          <Route path="/ca">{() => <CaLanding countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
           
           <Route path="/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/au/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
