@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
@@ -435,6 +436,7 @@ export default function AreaCodePage() {
                   viewport={{ once: true }}
                   transition={{ delay: (i % 4) * 0.05 }}
                 >
+                  <Link href={`/area-code/${area.code}`} className="block">
                   <article className="group relative cursor-pointer rounded-[1.4rem] p-[1.5px] bg-gradient-to-br from-gray-200/80 to-gray-100/40 dark:from-white/10 dark:to-white/[0.02] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-red-500/10 hover:from-red-500/60 hover:to-rose-500/20">
                     <div className="relative h-full overflow-hidden rounded-[1.3rem] bg-white dark:bg-[#0b0b11] p-6">
                       {/* ambient glow + grid */}
@@ -493,6 +495,7 @@ export default function AreaCodePage() {
                       </div>
                     </div>
                   </article>
+                  </Link>
                 </motion.div>
               );
             })}

@@ -86,6 +86,7 @@ const UsHavc = lazy(() => import("@/pages/usindustries/Hvac"));
 const UsEducation = lazy(() => import("@/pages/usindustries/education"));
 const UsBlog = lazy(() => import("@/pages/usblog"));
 const AreaCodePage = lazy(() => import("@/pages/area-code"));
+const AreaCodeDetail = lazy(() => import("@/pages/area-code-detail"));
 const Resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
 const Locksmith = lazy(() => import("@/pages/usindustries/Locksmith"));
 const UsContactus = lazy(() => import("@/pages/uscontact"));
@@ -756,6 +757,7 @@ export default function App() {
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/blog">{() => <UsBlog />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
+          <Route path="/area-code/:code">{(params) => <AreaCodeDetail code={params.code} />}</Route>
           <Route path="/au/blog/ai-receptionist-medical-practice-sydney">{() => <AIReceptionistMedicalPracticeSydney />}</Route>
           <Route path="/au/blog/the-anatomy-of-an-ai-phone-agent">{() => <TheAnatomyOfAIPhoneAgent />}</Route>
           <Route path="/au/blog/how-ai-phone-agents-handle-multiple-calls">{() => <HowAIPhoneAgentsHandleMultipleCalls />}</Route>
@@ -784,7 +786,8 @@ export default function App() {
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>
-          <Route path="/au/blog/what-is-ai-powered-scheduling-software">{() => <WhatIsAIPoweredSchedulingSoftware />}</Route>
+          <Route path="/au/blog/ai-powered-scheduling-software">{() => <WhatIsAIPoweredSchedulingSoftware />}</Route>
+          {/* <Route path="/au/blog/what-is-ai-powered-scheduling-software">{() => <WhatIsAIPoweredSchedulingSoftware />}</Route> */}
           <Route path="/blog/disadvantages-of-ai">{() => <FiveDisadvantagesOfAI />}</Route>
           {/* <Route path="/blog/top-rated-ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route> */}
           <Route path="/blog/ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route>
@@ -794,7 +797,7 @@ export default function App() {
           <Route path="/au/blog/top-ai-receptionist-sydney">{() => <TopAIReceptionistSydney />}</Route>
           <Route path="/au/blog/how-ai-receptionists-work-australia">{() => <HowAIReceptionistsWorkAustralia />}</Route>
           <Route path="/au/blog/best-ai-for-business-integration-australia">{() => <Aublogbestaiforbusinessintegrationaustralia />}</Route>
-          <Route path="/blog/what-is-the-best-ai-answering-service">{() => <WhatIsTheBestAIAnsweringService />}</Route>
+          <Route path="/blog/best-ai-answering-service">{() => <WhatIsTheBestAIAnsweringService />}</Route>
           <Route path="/blog/best-ai-phone-answering-service">{() => <USBestAIPhoneAnsweringService />}</Route>
           <Route path="/blog/best-ai-receptionist-small-business-in-2026">{() => <USBestAIReceptionistSmallBusiness />}</Route>
           <Route path="/blog/how-to-build-ai-voice-agent">{() => <USHowToBuildAIVoiceAgent />}</Route>

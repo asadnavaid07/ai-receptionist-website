@@ -166,7 +166,7 @@ export default function TopAIReceptionistSoftwareForHRDepartments() {
 
                 <h3 className="text-2xl font-semibold mt-6 mb-3">AI-Powered Appointment Scheduling</h3>
                 <p>
-                  Interview coordination can become extremely time-consuming when recruiters manage calendars manually. AI scheduling features allow candidates to book interviews automatically based on recruiter availability. Advanced systems can send reminders, adjust time zones, reschedule appointments, and synchronise with workplace calendars. See our guide on <Link href="/au/blog/what-is-ai-powered-scheduling-software"><a className="text-red-600 hover:text-red-700">AI-powered scheduling software</a></Link> for a deeper breakdown of how this works in practice.
+                  Interview coordination can become extremely time-consuming when recruiters manage calendars manually. AI scheduling features allow candidates to book interviews automatically based on recruiter availability. Advanced systems can send reminders, adjust time zones, reschedule appointments, and synchronise with workplace calendars. See our guide on <Link href="/au/blog/ai-powered-scheduling-software"><a className="text-red-600 hover:text-red-700">AI-powered scheduling software</a></Link> for a deeper breakdown of how this works in practice.
                 </p>
 
                 <h3 className="text-2xl font-semibold mt-6 mb-3">Multilingual Communication Support</h3>

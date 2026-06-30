@@ -383,7 +383,7 @@ export default function HowToChooseBestAIReceptionistForHR() {
             <p className={p}>If your HR calls regularly involve sensitive topics, human fallback (Smith.ai) is safer than pure AI. <Link href="/au/blog/how-does-an-ai-receptionist-work" className={link}>Understand how AI receptionists work</Link> before deploying them on your most sensitive call types.</p>
 
             <h3 className={h3}>Integration Requirements</h3>
-            <p className={p}>Map your current HR stack before making a choice. If you're on Workday or SAP SuccessFactors, check whether the platform integrates natively or only via Zapier. Native integrations are faster, more reliable, and require less ongoing maintenance. <Link href="/au/blog/what-is-ai-powered-scheduling-software" className={link}>AI-powered scheduling software</Link> integrations are particularly important for interview coordination.</p>
+            <p className={p}>Map your current HR stack before making a choice. If you're on Workday or SAP SuccessFactors, check whether the platform integrates natively or only via Zapier. Native integrations are faster, more reliable, and require less ongoing maintenance. <Link href="/au/blog/ai-powered-scheduling-software" className={link}>AI-powered scheduling software</Link> integrations are particularly important for interview coordination.</p>
 
             <h3 className={h3}>Technical Capacity</h3>
             <p className={p}>No IT team and need it live this week → Nextiva. Have a developer and need something custom → Retell AI. Need white-label for multiple clients → Synthflow.</p>
