@@ -786,7 +786,7 @@ export default function App() {
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>
           <Route path="/au/blog/what-is-ai-powered-scheduling-software">{() => <WhatIsAIPoweredSchedulingSoftware />}</Route>
           <Route path="/blog/disadvantages-of-ai">{() => <FiveDisadvantagesOfAI />}</Route>
-          <Route path="/blog/top-rated-ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route>
+          {/* <Route path="/blog/top-rated-ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route> */}
           <Route path="/blog/ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route>
           <Route path="/au/blog/ai-call-automation-in-australia">{() => <AICallAutomationInAustralia />}</Route>
           <Route path="/au/blog/best-ai-phone-agent-services-for-small-businesses">{() => <BestAIPhoneAgentServicesForSmallBusinesses />}</Route>
