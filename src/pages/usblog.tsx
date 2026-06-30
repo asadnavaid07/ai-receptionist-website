@@ -229,7 +229,7 @@ const blogPosts = [
     
   },
   {
-    slug: "/blog/top-rated-ai-outbound-calling-software-for-business",
+    slug: "/blog/ai-outbound-calling-software-for-business",
     title: "Top-Rated AI Outbound Calling Software for Business (2026 Guide)",
     excerpt: "Find the best AI outbound calling tools for automating sales conversations and boosting productivity. Compare Retell AI, Bland AI, Synthflow, and more.",
     icon: Phone,
