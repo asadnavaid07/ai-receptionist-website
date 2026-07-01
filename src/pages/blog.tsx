@@ -25,6 +25,15 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/ai-receptionist-australia-answers-every-call",
+    title: "AI Receptionist in Australia: Answers Every Call, Around the Clock",
+    excerpt: "See how an AI receptionist works, what it costs versus a human hire, and why Australian businesses are using it to stop losing calls and jobs after hours.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "12 min",
+  },
+  {
     slug: "/au/blog/best-ai-practice-management-setup-solo-law-firm",
     title: "Best AI-Powered Practice Management Setup for a Solo Law Firm in 2026",
     excerpt: "Clio plus Xero with AI on top beats a custom build for a solo law firm. Trust accounting, automatic time capture, the client portal, and the build-your-own trap — covered in full.",

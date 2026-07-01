@@ -151,6 +151,7 @@ const CallacyvsAvoca = lazy(() => import("@/pages/blog/callacy-vs-avoca"));
 const CallacyVsGoodcall = lazy(() => import("@/pages/blog/callacy-vs-goodcall-ai-receptionist"));
 const AIReceptionistMedicalClinicsAU = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"));
 const AIReceptionistVsVirtualAssistantAU = lazy(() => import("@/pages/blog/ai-receptionist-vs-virtual-assistant-australia"));
+const AIReceptionistAustraliaAnswersEveryCall = lazy(() => import("@/pages/blog/ai-receptionist-australia-answers-every-call"));
 const AIVoiceAgentVsIVR = lazy(() => import("@/pages/blog/ai-voice-agent-vs-traditional-ivr-small-business"));
 const Auecommerce= lazy(() => import("@/pages/industries/ecommerce"));
 const Auhospital= lazy(() => import("@/pages/industries/hospital"));
@@ -784,6 +785,7 @@ export default function App() {
           <Route path="/au/blog/how-to-customize-ai-receptionist-for-your-business">{() => <HowToCustomizeAIReceptionist />}</Route>
           <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AIReceptionistMedicalClinicsAU />}</Route>
           <Route path="/au/blog/ai-receptionist-vs-virtual-assistant-australia">{() => <AIReceptionistVsVirtualAssistantAU />}</Route>
+          <Route path="/au/blog/ai-receptionist-australia-answers-every-call">{() => <AIReceptionistAustraliaAnswersEveryCall />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-small-business">{() => <BestAIReceptionistForSmallBusiness />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
