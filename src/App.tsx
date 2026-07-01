@@ -74,6 +74,7 @@ const HowAIReceptionistsWorkAustralia = lazy(() => import("@/pages/blog/how-ai-r
 const WhatIsTheBestAIAnsweringService = lazy(() => import("@/pages/blog/what-is-the-best-ai-answering-service"))
 const USBestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/us-best-ai-phone-answering-service"))
 const USBestAIReceptionistSmallBusiness = lazy(() => import("@/pages/blog/us-best-ai-receptionist-small-business"))
+const ConversionRateOptimization = lazy(() => import("@/pages/blog/conversion-rate-optimization"))
 const USHowToBuildAIVoiceAgent = lazy(() => import("@/pages/blog/us-how-to-build-ai-voice-agent"))
 const USWhatAreTheBestAIVoiceAgents = lazy(() => import("@/pages/blog/us-what-are-the-best-ai-voice-agents"))
 const AUaireceptionistmedicalclinicsaustralia = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"))
@@ -757,6 +758,7 @@ export default function App() {
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/blog">{() => <UsBlog />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
+          <Route path="/area-code-315-syracuse-ny">{() => <AreaCodeDetail code="315" />}</Route>
           <Route path="/area-code/:code">{(params) => <AreaCodeDetail code={params.code} />}</Route>
           <Route path="/au/blog/ai-receptionist-medical-practice-sydney">{() => <AIReceptionistMedicalPracticeSydney />}</Route>
           <Route path="/au/blog/the-anatomy-of-an-ai-phone-agent">{() => <TheAnatomyOfAIPhoneAgent />}</Route>
@@ -795,11 +797,12 @@ export default function App() {
           <Route path="/au/blog/best-ai-phone-agent-services-for-small-businesses">{() => <BestAIPhoneAgentServicesForSmallBusinesses />}</Route>
           <Route path="/au/blog/best-ai-receptionist-services-in-melbourne">{() => <BestAIReceptionistServicesInMelbourne />}</Route>
           <Route path="/au/blog/top-ai-receptionist-sydney">{() => <TopAIReceptionistSydney />}</Route>
-          <Route path="/au/blog/how-ai-receptionists-work-australia">{() => <HowAIReceptionistsWorkAustralia />}</Route>
+          <Route path="/au/blog/ai-receptionists-work-in-australia">{() => <HowAIReceptionistsWorkAustralia />}</Route>
           <Route path="/au/blog/best-ai-for-business-integration-australia">{() => <Aublogbestaiforbusinessintegrationaustralia />}</Route>
           <Route path="/blog/best-ai-answering-service">{() => <WhatIsTheBestAIAnsweringService />}</Route>
           <Route path="/blog/best-ai-phone-answering-service">{() => <USBestAIPhoneAnsweringService />}</Route>
           <Route path="/blog/best-ai-receptionist-small-business-in-2026">{() => <USBestAIReceptionistSmallBusiness />}</Route>
+          <Route path="/blog/conversion-rate-optimization">{() => <ConversionRateOptimization />}</Route>
           <Route path="/blog/how-to-build-ai-voice-agent">{() => <USHowToBuildAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-voice-agents-small-business">{() => <USWhatAreTheBestAIVoiceAgents />}</Route>
           <Route path="/blog/best-ai-appointment-booking-healthcare">{() => <Aubloghowaireceptionistsworkaustralia />}</Route>
