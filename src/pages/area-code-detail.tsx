@@ -410,30 +410,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
         </section>
 
         {/* ===================== SURROUNDING ===================== */}
-        {data.surrounding.length > 0 && (
-          <section className="relative overflow-hidden bg-[#0b0b12] text-white py-20">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(229,9,20,0.12),transparent_70%)]" />
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-2xl mx-auto mb-10">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-red-400">Regional Telecom Directory</span>
-                <h2 className="text-3xl font-bold tracking-tight mt-2">Explore Surrounding {data.stateName} Area Codes</h2>
-                <p className="mt-3 text-gray-400">Callacy provides seamless phone numbers and AI receptionists across all adjacent telephone trunk networks in {data.stateName}.</p>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                {data.surrounding.map((s) => (
-                  <Link key={s.code} href={`/area-code/${s.code}`} className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:border-red-500/40 hover:bg-white/[0.07] transition-all">
-                    <div className="flex items-center justify-between">
-                      <span className="text-2xl font-extrabold">{s.code}</span>
-                      <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-red-400 transition-colors" />
-                    </div>
-                    <div className="mt-2 text-xs text-gray-400">{s.region}</div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
+       
         {/* ===================== WHY CHOOSE ===================== */}
         <section className="relative overflow-hidden bg-[#0b0b12] text-white pb-20 border-t border-white/5">
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
