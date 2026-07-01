@@ -775,6 +775,7 @@ export default function App() {
           <Route path="/au/blog/types-of-ai-agents-and-how-to-choose">{() => <TypesOfAIAgentsAndHowToChoose />}</Route>
           <Route path="/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists">{() => <HowVoiceAIPowersSmarterCallManagementForReceptionists />}</Route>
           <Route path="/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies">{() => <FiftyKCustomBuildOr97WhiteLabel />}</Route>
+          <Route path="/au/blog/ai-agents-customer-service">{() => <AIAgentsInModernCustomerSupport />}</Route>
           <Route path="/au/blog/ai-agents-in-modern-customer-support">{() => <AIAgentsInModernCustomerSupport />}</Route>
           <Route path="/au/blog/ai-call-monitoring-quality-call-automation-platforms">{() => <AICallMonitoringQualityCallAutomationPlatforms />}</Route>
           <Route path="/au/blog/callacy-ai-intelligent-phone-workflows">{() => <CallacyAIIntelligentPhoneWorkflows />}</Route>
