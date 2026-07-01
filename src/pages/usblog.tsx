@@ -31,6 +31,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/conversion-rate-optimization",
+    title: "Conversion Rate Optimization: Strategy, Costs & CRO Tips 2026",
+    excerpt: "Everything you need to know about conversion rate optimization in 2026, from the real math behind it to what CRO actually costs, plus the conversion channel most businesses forget to track.",
+    icon: TrendingUp,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "14 min",
+  },
+  {
     slug: "/blog/best-ai-chatbot-shopify-customer-support",
     title: "5 Best AI Chatbot for Shopify Customer Support in 2026 (Tested & Ranked)",
     excerpt: "Write vs read actions, the Gorgias double-billing trap, Black Friday pricing, and hallucination risk — the real guide to Shopify AI chatbots in 2026 that other comparison lists skip.",

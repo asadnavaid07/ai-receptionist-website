@@ -45,6 +45,14 @@ const STEPS = [
   },
 ];
 
+// Bar colors applied by row index when answer-rate data is supplied per code.
+const SPAM_RATE_COLORS = [
+  "from-emerald-500 to-teal-400",
+  "from-amber-500 to-amber-400",
+  "from-rose-500 to-rose-400",
+  "from-rose-600 to-rose-500",
+];
+
 const WHY_FEATURES = [
   { icon: MapPin, title: "Local Trust Signal", desc: "A local number is answered far more often than an out-of-state one — a steady lift from a recognizable code." },
   { icon: PhoneCall, title: "AI-Powered Calls", desc: "AI answers around the clock, qualifies, books, and follows up, so no lead ever sits on hold." },
@@ -58,12 +66,14 @@ export default function AreaCodeDetail({ code }: { code: string }) {
 
   useSEO({
     title: data
-      ? `${data.code} Area Code — Local ${data.city} Business Number | Callacy`
+      ? data.seoTitle ?? `${data.code} Area Code — Local ${data.city} Business Number | Callacy`
       : "Area Code Directory | Callacy",
     description: data
-      ? `Get a local ${data.code} (${data.city}, ${data.stateAbbr}) business number answered 24/7 by AI. Coverage, time zone, overlay codes, and instant setup.`
+      ? data.seoDescription ?? `Get a local ${data.code} (${data.city}, ${data.stateAbbr}) business number answered 24/7 by AI. Coverage, time zone, overlay codes, and instant setup.`
       : "Browse local AI-answered business numbers by area code with Callacy.",
-    canonical: `https://callacy.com/area-code/${code}`,
+    canonical: data?.canonicalSlug
+      ? `https://callacy.com/${data.canonicalSlug}`
+      : `https://callacy.com/area-code/${code}`,
   });
 
   if (!data) {
@@ -119,18 +129,25 @@ export default function AreaCodeDetail({ code }: { code: string }) {
                   Active {data.city} {data.code} Numbers Ready
                 </Link>
                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">
-                  Get a Local{" "}
-                  <span className="bg-gradient-to-r from-red-500 via-rose-500 to-red-600 bg-clip-text text-transparent">
-                    {data.code} Business Number
-                  </span>{" "}
-                  Answered by AI 24/7
+                  {data.heroTitle ? (
+                    data.heroTitle
+                  ) : (
+                    <>
+                      Get a Local{" "}
+                      <span className="bg-gradient-to-r from-red-500 via-rose-500 to-red-600 bg-clip-text text-transparent">
+                        {data.code} Business Number
+                      </span>{" "}
+                      Answered by AI 24/7
+                    </>
+                  )}
                 </h1>
                 <p className="mt-6 text-lg text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
-                  Establish a trusted {data.city} presence while Callacy answers every call, captures leads, books appointments, and routes customers automatically. Never miss another local opportunity.
+                  {data.heroSubtitle ??
+                    `Establish a trusted ${data.city} presence while Callacy answers every call, captures leads, books appointments, and routes customers automatically. Never miss another local opportunity.`}
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row gap-3">
                   <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition-transform hover:scale-105">
-                    Start 14-Day Free Trial →
+                    {data.trialCtaLabel ?? "Start 14-Day Free Trial →"}
                   </a>
                   <a href="/area-code" className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 dark:border-white/15 bg-white dark:bg-white/5 px-7 py-3 text-sm font-bold text-black dark:text-white hover:bg-gray-50 dark:hover:bg-white/10 transition-colors">
                     Try AI Demo
@@ -279,9 +296,9 @@ export default function AreaCodeDetail({ code }: { code: string }) {
                 <p className="text-xs text-gray-500 mb-5">Spam Risk Index — verified local {data.code} business lines register a far lower threat score than VoIP.</p>
                 <div className="space-y-3">
                   {[
-                    { label: "Spam Reports This Month", value: "1,420 total" },
-                    { label: "Flagged Prefix Segments", value: `${data.code}-201, ${data.code}-555` },
-                    { label: "Trend vs Previous Month", value: "Top 20% of safe codes" },
+                    { label: "Spam Reports This Month", value: data.spamStats?.reports ?? "1,420 total" },
+                    { label: "Flagged Prefix Segments", value: data.spamStats?.flaggedPrefixes ?? `${data.code}-201, ${data.code}-555` },
+                    { label: "Trend vs Previous Month", value: data.spamStats?.trend ?? "Top 20% of safe codes" },
                     { label: "Carrier Trust Registry", value: "Verified" },
                   ].map((r) => (
                     <div key={r.label} className="flex items-center justify-between text-sm border-b border-white/5 pb-2">
@@ -298,12 +315,15 @@ export default function AreaCodeDetail({ code }: { code: string }) {
                 <h3 className="text-2xl font-bold mt-2 mb-3">Why Legitimate Businesses Still Get Screened — and How to Fix It</h3>
                 <p className="text-gray-400 text-[15px] mb-6">Even though the {data.code} area code is extremely safe, major carriers flag unverified out-of-state or VoIP trunks as "Spam Likely." Pairing a verified local {data.code} line with Callacy's compliant calling registry drives instant answers.</p>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-4">
-                  {[
-                    { label: `Verified Local ${data.code} Business Line`, pct: 84, color: "from-emerald-500 to-teal-400" },
-                    { label: "Toll-Free 1-800 / 888 Trunk", pct: 53, color: "from-amber-500 to-amber-400" },
-                    { label: "Out-of-State / Unverified Number", pct: 19, color: "from-rose-500 to-rose-400" },
-                    { label: "Unknown Caller ID / Shared VoIP", pct: 5, color: "from-rose-600 to-rose-500" },
-                  ].map((r) => (
+                  {(data.answerRates
+                    ? data.answerRates.map((r, i) => ({ ...r, color: SPAM_RATE_COLORS[i] ?? SPAM_RATE_COLORS[SPAM_RATE_COLORS.length - 1] }))
+                    : [
+                        { label: `Verified Local ${data.code} Business Line`, pct: 84, color: "from-emerald-500 to-teal-400" },
+                        { label: "Toll-Free 1-800 / 888 Trunk", pct: 53, color: "from-amber-500 to-amber-400" },
+                        { label: "Out-of-State / Unverified Number", pct: 19, color: "from-rose-500 to-rose-400" },
+                        { label: "Unknown Caller ID / Shared VoIP", pct: 5, color: "from-rose-600 to-rose-500" },
+                      ]
+                  ).map((r) => (
                     <div key={r.label}>
                       <div className="flex items-center justify-between text-[13px] mb-1.5">
                         <span className="text-gray-300">{r.label}</span>
@@ -348,7 +368,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               </button>
             ))}
           </div>
-
+ 
           {/* Step panel */}
           <motion.div
             key={activeStep}
@@ -410,7 +430,29 @@ export default function AreaCodeDetail({ code }: { code: string }) {
         </section>
 
         {/* ===================== SURROUNDING ===================== */}
-       
+        {data.surrounding.length > 0 && (
+          <section className="relative overflow-hidden my-10 bg-[#0b0b12] text-white py-20">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(229,9,20,0.12),transparent_70%)]" />
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-2xl mx-auto mb-10">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-red-400">Regional Telecom Directory</span>
+                <h2 className="text-3xl font-bold tracking-tight mt-2">Explore Surrounding {data.stateName} Area Codes</h2>
+                <p className="mt-3 text-gray-400">Callacy provides seamless phone numbers and AI receptionists across all adjacent telephone trunk networks in {data.stateName}.</p>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                {data.surrounding.map((s) => (
+                  <Link key={s.code} href={`/area-code/${s.code}`} className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:border-red-500/40 hover:bg-white/[0.07] transition-all">
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl font-extrabold">{s.code}</span>
+                      <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-red-400 transition-colors" />
+                    </div>
+                    <div className="mt-2 text-xs text-gray-400">{s.region}</div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
         {/* ===================== WHY CHOOSE ===================== */}
         <section className="relative overflow-hidden bg-[#0b0b12] text-white pb-20 border-t border-white/5">
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
@@ -418,18 +460,21 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-gray-300 mb-4">Area Code · Why Go Local</span>
                 <h2 className="text-3xl font-bold tracking-tight">Why {data.city} Businesses Choose a {data.code} Number</h2>
-                <p className="mt-4 text-gray-400 text-[15px]">{data.numberPool.replace(" ready", "")} of {data.city} companies already use Callacy to handle their calls with a local {data.code} number — the same trust as a legacy line, with more available inventory for new lines.</p>
+                <p className="mt-4 text-gray-400 text-[15px]">{data.whyIntro ?? `${data.numberPool.replace(" ready", "")} of ${data.city} companies already use Callacy to handle their calls with a local ${data.code} number — the same trust as a legacy line, with more available inventory for new lines.`}</p>
                 <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-6 py-3 text-sm font-bold text-white hover:scale-105 transition-transform">
                   Set Up AI Calling for {data.code} → 2 Min
                 </a>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-3">
-                {[
-                  { label: "Local Number", pct: 87, color: "from-emerald-500 to-teal-400" },
-                  { label: `Toll-Free ${data.code} Number`, pct: 23, color: "from-amber-500 to-amber-400" },
-                  { label: "Out-of-State Number", pct: 14, color: "from-rose-500 to-rose-400" },
-                  { label: "Unknown / VoIP", pct: 5, color: "from-rose-600 to-rose-500" },
-                ].map((r) => (
+                {(data.whyAnswerRates
+                  ? data.whyAnswerRates.map((r, i) => ({ ...r, color: SPAM_RATE_COLORS[i] ?? SPAM_RATE_COLORS[SPAM_RATE_COLORS.length - 1] }))
+                  : [
+                      { label: "Local Number", pct: 87, color: "from-emerald-500 to-teal-400" },
+                      { label: `Toll-Free ${data.code} Number`, pct: 23, color: "from-amber-500 to-amber-400" },
+                      { label: "Out-of-State Number", pct: 14, color: "from-rose-500 to-rose-400" },
+                      { label: "Unknown / VoIP", pct: 5, color: "from-rose-600 to-rose-500" },
+                    ]
+                ).map((r) => (
                   <div key={r.label}>
                     <div className="flex items-center justify-between text-[13px] mb-1.5">
                       <span className="text-gray-300">{r.label}</span>
@@ -491,7 +536,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               Join 1,000+ businesses using Callacy to answer, qualify, and convert calls with AI — instantly.
             </p>
             <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-red-600 hover:scale-105 transition-transform">
-              <ShieldCheck className="w-4 h-4" /> Book a 15-min call →
+              <ShieldCheck className="w-4 h-4" /> {data.finalCtaLabel ?? "Book a 15-min call →"}
             </a>
           </div>
         </section>

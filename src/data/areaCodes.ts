@@ -26,6 +26,18 @@ export interface AreaCodeData {
   coverage: CoverageRow[];
   surrounding: { code: string; region: string }[];
   faqs: { q: string; a: string }[];
+  // Optional per-code overrides for custom landing copy.
+  seoTitle?: string;
+  seoDescription?: string;
+  canonicalSlug?: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+  trialCtaLabel?: string;
+  finalCtaLabel?: string;
+  spamStats?: { reports: string; flaggedPrefixes: string; trend: string };
+  answerRates?: { label: string; pct: number }[];
+  whyIntro?: string;
+  whyAnswerRates?: { label: string; pct: number }[];
 }
 
 // state abbr -> timezone label
@@ -41,6 +53,8 @@ const TZ: Record<string, string> = {
   CA: "Pacific Standard Time (PT)", WA: "Pacific Standard Time (PT)", OR: "Pacific Standard Time (PT)",
   NV: "Pacific Standard Time (PT)",
   HI: "Hawaii Standard Time (HT)",
+  CT: "Eastern Standard Time (ET)", KS: "Central Standard Time (CT)",
+  PR: "Atlantic Standard Time (AST)",
 };
 
 const STATE_NAMES: Record<string, string> = {
@@ -49,6 +63,7 @@ const STATE_NAMES: Record<string, string> = {
   TN: "Tennessee", LA: "Louisiana", CO: "Colorado", AZ: "Arizona", OR: "Oregon",
   MI: "Michigan", HI: "Hawaii", MN: "Minnesota", NC: "North Carolina", MD: "Maryland",
   MO: "Missouri", KY: "Kentucky", OH: "Ohio", WI: "Wisconsin", DC: "Washington, DC",
+  CT: "Connecticut", PR: "Puerto Rico", KS: "Kansas",
 };
 
 // code -> [primary city, state abbr, available label]
@@ -94,10 +109,78 @@ const BASE: Record<string, [string, string, string]> = {
   "952": ["Bloomington", "MN", "800 numbers available"],
   "320": ["St. Cloud", "MN", "500 numbers available"],
   "507": ["Rochester", "MN", "600 numbers available"],
+  "315": ["Syracuse", "NY", "1,300+ numbers available"],
+  "203": ["New Haven", "CT", "700 numbers available"],
+  "939": ["San Juan", "PR", "500 numbers available"],
+  "785": ["Topeka", "KS", "600 numbers available"],
+  "218": ["Duluth", "MN", "500 numbers available"],
 };
 
 // Rich overrides for flagship codes.
 const DETAILS: Record<string, Partial<AreaCodeData>> = {
+  "315": {
+    region: "Syracuse & Central New York",
+    majorCities: "Syracuse, Utica, Rome",
+    overlayCode: "Area Code 680",
+    numberPool: "1,300+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 315 Business Number | AI Answering for Syracuse, NY",
+    seoDescription:
+      "Get a local 315 Syracuse business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across Central New York. Start free.",
+    canonicalSlug: "area-code-315-syracuse-ny",
+    heroTitle: "Get a Syracuse, NY 315 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Claim a Syracuse-area 315 number in minutes, plug in an AI receptionist, and stop losing customers to voicemail. It answers every call, books appointments, qualifies leads, and routes the important ones straight to you, day or night.",
+    trialCtaLabel: "Start 30-Day Free Trial →",
+    finalCtaLabel: "Book a 30-min call →",
+    about: [
+      "315 is the area code covering Syracuse and the Central New York region, issued in 1947 as one of the original 86 area codes in the entire country. That makes it older than most people realize, and it's still the number most locals expect to see when a Syracuse business calls.",
+      "For decades, 315 covered a huge chunk of upstate New York on its own, before later splits handed off pieces of the territory to neighboring codes. What's left today is still Central New York's identity: Syracuse's universities and hospitals, Utica and Rome's manufacturing base, and the farm towns in between. When a number carries the 680 overlay instead of 315, locals can usually tell the difference, even if they can't say exactly why.",
+    ],
+    coverage: [
+      { city: "Syracuse", county: "Onondaga", zips: "13201 – 13290", businesses: "~28,000" },
+      { city: "Utica", county: "Oneida", zips: "13501 – 13502", businesses: "~9,200" },
+      { city: "Rome", county: "Oneida", zips: "13440", businesses: "~3,600" },
+      { city: "Watertown", county: "Jefferson", zips: "13601", businesses: "~4,100" },
+      { city: "Oswego", county: "Oswego", zips: "13126", businesses: "~2,300" },
+      { city: "Auburn", county: "Cayuga", zips: "13021", businesses: "~2,900" },
+    ],
+    spamStats: {
+      reports: "940 total",
+      flaggedPrefixes: "315-214, 315-479",
+      trend: "Top 25% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 315 Business Line", pct: 84 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 51 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    whyIntro:
+      "Over 1,200 Central New York businesses already run their calls through a local 315 number, with the same built-in trust as a number that's been around for years, but with a lot more inventory left to claim.",
+    whyAnswerRates: [
+      { label: "Local 315 Number", pct: 86 },
+      { label: "Toll-Free 315-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 6 },
+    ],
+    surrounding: [
+      { code: "203", region: "New Haven, CT" },
+      { code: "939", region: "San Juan, PR" },
+      { code: "785", region: "Topeka, KS" },
+      { code: "218", region: "Duluth, MN" },
+    ],
+    faqs: [
+      { q: "Who uses area code 315?", a: "Businesses and residents across Syracuse and Central New York, including Utica, Rome, Watertown, Oswego, and Auburn. It's the number locals expect from a company that's actually based in the region." },
+      { q: "Is a 315 number associated with spam?", a: "No. 315 itself carries a low spam risk. Most flagged calls come from unverified VoIP or out-of-state trunks spoofing a local caller ID, not from genuine 315 business lines." },
+      { q: "Is 315 a toll-free number?", a: "No, 315 is a standard local area code for Central New York, not a toll-free prefix like 800 or 888. Calls to a 315 number are billed like any regular local or long-distance call." },
+      { q: "How do I set up a 315 number with AI calling?", a: "Pick an available 315 number, connect it to your AI receptionist, and train it on your business details, hours, and services. It's live and answering calls within minutes, no hardware required." },
+      { q: "Can I get a 315 number if my business isn't in Syracuse?", a: "Yes. A virtual 315 number lets any business operate anywhere while still showing a local Syracuse presence to callers, no office or local address needed." },
+      { q: "What is the difference between 315 and 680?", a: "315 is the original code, issued in 1947. 680 is a newer overlay added in 2017 that covers the exact same territory. Both work identically, but 315 carries more local history." },
+      { q: "What area code is 315 from?", a: "315 is from Syracuse and Central New York, one of the original area codes issued in 1947, alongside a handful of other founding U.S. codes." },
+      { q: "Do I need to dial the area code for local calls within 315?", a: "Yes. Because 315 shares its territory with the 680 overlay, all calls require 10-digit dialing, including calls between two local 315 numbers." },
+    ],
+  },
   "612": {
     region: "Minneapolis, MN & Inner Metro",
     majorCities: "Minneapolis, Edina, Richfield",
@@ -163,10 +246,12 @@ export function getAreaCode(code: string): AreaCodeData | null {
   const tz = TZ[stateAbbr] ?? "Eastern Standard Time (ET)";
   const detail = DETAILS[code] ?? {};
 
-  const surrounding = Object.entries(BASE)
-    .filter(([c, [, st]]) => c !== code && st === stateAbbr)
-    .slice(0, 5)
-    .map(([c, [cy]]) => ({ code: c, region: `${cy}, ${stateAbbr}` }));
+  const surrounding =
+    detail.surrounding ??
+    Object.entries(BASE)
+      .filter(([c, [, st]]) => c !== code && st === stateAbbr)
+      .slice(0, 5)
+      .map(([c, [cy]]) => ({ code: c, region: `${cy}, ${stateAbbr}` }));
 
   return {
     code,
@@ -187,6 +272,17 @@ export function getAreaCode(code: string): AreaCodeData | null {
       ],
     surrounding,
     faqs: detail.faqs ?? genericFaqs({ city, stateName, code, tz }),
+    seoTitle: detail.seoTitle,
+    seoDescription: detail.seoDescription,
+    canonicalSlug: detail.canonicalSlug,
+    heroTitle: detail.heroTitle,
+    heroSubtitle: detail.heroSubtitle,
+    trialCtaLabel: detail.trialCtaLabel,
+    finalCtaLabel: detail.finalCtaLabel,
+    spamStats: detail.spamStats,
+    answerRates: detail.answerRates,
+    whyIntro: detail.whyIntro,
+    whyAnswerRates: detail.whyAnswerRates,
   };
 }
 
