@@ -270,6 +270,11 @@ export default function AreaCodeDetail({ code }: { code: string }) {
                 </tbody>
               </table>
             </div>
+            {data.coverageNote && (
+              <p className="mt-5 text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">
+                {data.coverageNote}
+              </p>
+            )}
           </div>
         </section>
 
@@ -385,7 +390,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
             <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/40 p-6">
               {activeStep === 0 && (
                 <div className="grid grid-cols-2 gap-2">
-                  {[`(${data.code}) 584-1829`, `(${data.code}) 367-9041`, `(${data.code}) 429-7766`, `(${data.code}) 805-5912`].map((n, i) => (
+                  {(data.sampleNumbers ?? [`(${data.code}) 584-1829`, `(${data.code}) 367-9041`, `(${data.code}) 429-7766`, `(${data.code}) 805-5912`]).map((n, i) => (
                     <div key={n} className={`rounded-lg border px-3 py-3 text-sm font-semibold text-center ${i === 1 ? "border-red-500/50 bg-red-500/5 text-red-600 dark:text-red-400" : "border-gray-200 dark:border-white/10"}`}>{n}</div>
                   ))}
                   <div className="col-span-2 mt-1 flex items-center gap-2 rounded-lg border border-gray-200 dark:border-white/10 px-3 py-2.5">
@@ -530,10 +535,10 @@ export default function AreaCodeDetail({ code }: { code: string }) {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_0%,rgba(229,9,20,0.25),transparent_70%)]" />
           <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              Never Miss a Customer Call Again. Let AI Close the Loop — 24/7.
+              {data.finalCtaTitle ?? "Never Miss a Customer Call Again. Let AI Close the Loop — 24/7."}
             </h2>
             <p className="mt-5 text-white/70 text-lg max-w-xl mx-auto">
-              Join 1,000+ businesses using Callacy to answer, qualify, and convert calls with AI — instantly.
+              {data.finalCtaDescription ?? "Join 1,000+ businesses using Callacy to answer, qualify, and convert calls with AI — instantly."}
             </p>
             <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-red-600 hover:scale-105 transition-transform">
               <ShieldCheck className="w-4 h-4" /> {data.finalCtaLabel ?? "Book a 15-min call →"}

@@ -24,6 +24,7 @@ export interface AreaCodeData {
   established: string;
   about: string[];
   coverage: CoverageRow[];
+  coverageNote?: string;
   surrounding: { code: string; region: string }[];
   faqs: { q: string; a: string }[];
   // Optional per-code overrides for custom landing copy.
@@ -38,6 +39,9 @@ export interface AreaCodeData {
   answerRates?: { label: string; pct: number }[];
   whyIntro?: string;
   whyAnswerRates?: { label: string; pct: number }[];
+  sampleNumbers?: string[];
+  finalCtaTitle?: string;
+  finalCtaDescription?: string;
 }
 
 // state abbr -> timezone label
@@ -110,14 +114,140 @@ const BASE: Record<string, [string, string, string]> = {
   "320": ["St. Cloud", "MN", "500 numbers available"],
   "507": ["Rochester", "MN", "600 numbers available"],
   "315": ["Syracuse", "NY", "1,300+ numbers available"],
-  "203": ["New Haven", "CT", "700 numbers available"],
-  "939": ["San Juan", "PR", "500 numbers available"],
+  "203": ["Bridgeport", "CT", "1,100+ numbers available"],
+  "939": ["San Juan", "PR", "1,000+ numbers available"],
   "785": ["Topeka", "KS", "600 numbers available"],
-  "218": ["Duluth", "MN", "500 numbers available"],
+  "218": ["Duluth", "MN", "1,300+ numbers available"],
 };
 
 // Rich overrides for flagship codes.
 const DETAILS: Record<string, Partial<AreaCodeData>> = {
+  "203": {
+    region: "Southwestern Connecticut",
+    majorCities: "Bridgeport, New Haven, Stamford",
+    overlayCode: "Area Code 475",
+    numberPool: "1,100+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 203 Business Number | AI Answering for Bridgeport, CT",
+    seoDescription:
+      "Get a local 203 Bridgeport or New Haven business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across southwestern Connecticut. Start free.",
+    canonicalSlug: "area-code-203-bridgeport-ct",
+    heroTitle: "Get a Bridgeport, CT 203 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Reserve a 203 number covering Bridgeport, New Haven, and Stamford, connect it to an AI receptionist, and stop handing calls off to voicemail. It picks up around the clock, books appointments, screens leads, and forwards the ones that matter to you directly.",
+    trialCtaLabel: "Start 30-Day Free Trial →",
+    finalCtaLabel: "Book a 30-min call →",
+    about: [
+      "203 is Connecticut's founding area code, dating back to 1947, and for decades it was the only one the state ever needed, covering everything from the New York border to the Massachusetts line. Today it's narrowed down to the southwestern corner: Bridgeport, New Haven, Stamford, Norwalk, and Waterbury.",
+      "That narrowing happened in two stages. A 1995 split carved off the eastern and central portions of the state into a separate code, and by 2009, growing demand for numbers in Fairfield and New Haven counties led to a second code, 475, layered directly on top of 203's remaining territory. So a 203 number now signals something specific: a business rooted in Connecticut's most densely populated, economically active stretch, close to Manhattan but distinctly its own market.",
+    ],
+    coverage: [
+      { city: "Bridgeport", county: "Fairfield", zips: "06601 – 06610", businesses: "~11,400" },
+      { city: "New Haven", county: "New Haven", zips: "06501 – 06525", businesses: "~15,200" },
+      { city: "Stamford", county: "Fairfield", zips: "06901 – 06907", businesses: "~13,800" },
+      { city: "Norwalk", county: "Fairfield", zips: "06850 – 06856", businesses: "~8,900" },
+      { city: "Waterbury", county: "New Haven", zips: "06701 – 06725", businesses: "~7,600" },
+      { city: "Danbury", county: "Fairfield", zips: "06810 – 06813", businesses: "~6,300" },
+    ],
+    spamStats: {
+      reports: "1,150 total",
+      flaggedPrefixes: "203-217, 203-488",
+      trend: "Top 20% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 203 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    whyIntro:
+      "More than 1,100 businesses across Fairfield and New Haven counties already route their calls through a local 203 number, drawing on decades of regional recognition that a newer overlay code simply hasn't yet built up.",
+    whyAnswerRates: [
+      { label: "Local 203 Number", pct: 87 },
+      { label: "Toll-Free 203-Area Number", pct: 25 },
+      { label: "Out-of-State Number", pct: 16 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "212", region: "New York, NY" },
+      { code: "718", region: "New York Outer Boroughs, NY" },
+      { code: "617", region: "Boston, MA" },
+      { code: "857", region: "Boston, MA" },
+      { code: "315", region: "Syracuse, NY" },
+    ],
+    faqs: [
+      { q: "Where is the 203 area code located geographically?", a: "Southwestern Connecticut, covering Bridgeport, New Haven, Stamford, Norwalk, Waterbury, and Danbury across Fairfield and New Haven counties." },
+      { q: "What time zone is the 203 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 203 vanity number?", a: "Yes, you can browse live inventory and reserve an available vanity or sequential number as part of setup." },
+      { q: "Do I need a physical office in Bridgeport or New Haven to use a 203 number?", a: "No. Your 203 number runs entirely through cloud-based AI calling, so you can operate from anywhere while still presenting a local Connecticut presence to callers." },
+      { q: "Can I have multiple 203 numbers for different marketing campaigns?", a: "Yes, you can provision as many as you need and track each one separately to see exactly which campaign is generating calls." },
+      { q: "How does the AI receptionist sound to callers?", a: "Conversational, closer to a well-trained front-desk hire than an automated menu system." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it connects directly to your calendar and books, reschedules, or confirms appointments while the call is still happening." },
+    ],
+  },
+  "939": {
+    region: "San Juan & All of Puerto Rico",
+    majorCities: "San Juan, Bayamón, Ponce",
+    overlayCode: "Area Code 787",
+    numberPool: "1,000+ numbers ready",
+    established: "2001",
+    seoTitle: "Area Code 939 Business Number | AI Answering for San Juan, PR",
+    seoDescription:
+      "Get a local 939 Puerto Rico business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across San Juan and the island. Start free.",
+    canonicalSlug: "area-code-939-san-juan-pr",
+    heroTitle: "Get a San Juan, PR 939 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Claim a Puerto Rico-area 939 number in minutes, plug in an AI receptionist, and stop losing customers to voicemail. It answers every call, books appointments, qualifies leads, and routes the important ones straight to you, day or night.",
+    trialCtaLabel: "Start 30-Day Free Trial →",
+    finalCtaLabel: "Book a 30-min call →",
+    about: [
+      "939 is one of two area codes serving Puerto Rico, put into service in 2001 as an overlay to 787, the island's original code since 1996. It doesn't cover a single city or region the way most U.S. area codes do; it shares the entire island with 787, from San Juan down to Ponce and everywhere in between.",
+      "787 was running out of numbers fast, thanks to the explosion of cell phones and dial-up internet lines in the late 1990s, so regulators added 939 directly on top rather than splitting the island into separate zones. That's why a 939 number and a 787 number can belong to neighbors on the same street: they're two codes covering identical ground, which is also why every call here, even a local one, needs the full area code dialed.",
+    ],
+    coverage: [
+      { city: "San Juan", county: "San Juan", zips: "00901 – 00936", businesses: "~31,000" },
+      { city: "Bayamón", county: "Bayamón", zips: "00956 – 00961", businesses: "~9,800" },
+      { city: "Ponce", county: "Ponce", zips: "00716 – 00733", businesses: "~7,400" },
+      { city: "Caguas", county: "Caguas", zips: "00725 – 00727", businesses: "~5,100" },
+      { city: "Carolina", county: "Carolina", zips: "00979 – 00987", businesses: "~6,600" },
+      { city: "Guaynabo", county: "Guaynabo", zips: "00965 – 00971", businesses: "~4,900" },
+    ],
+    spamStats: {
+      reports: "860 total",
+      flaggedPrefixes: "939-208, 939-402",
+      trend: "Top 25% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 939 Business Line", pct: 83 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 50 },
+      { label: "Out-of-Territory / Unverified Number", pct: 16 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    whyIntro:
+      "Over 1,000 Puerto Rico businesses already run their calls through a local 939 number, with the same built-in trust as an established island number, but with a lot more inventory left to claim than the older 787 code.",
+    whyAnswerRates: [
+      { label: "Local 939 Number", pct: 85 },
+      { label: "Toll-Free 939-Area Number", pct: 23 },
+      { label: "Out-of-Territory Number", pct: 14 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "305", region: "Miami, FL" },
+      { code: "404", region: "Atlanta, GA" },
+      { code: "212", region: "New York, NY" },
+      { code: "718", region: "New York Outer Boroughs, NY" },
+      { code: "203", region: "Bridgeport, CT" },
+    ],
+    faqs: [
+      { q: "Where is the 939 area code located geographically?", a: "It covers all of Puerto Rico, sharing the same territory as 787, with the largest population centers in San Juan, Bayamón, and Ponce." },
+      { q: "What time zone is the 939 area code in?", a: "Atlantic Standard Time (AST). Puerto Rico does not observe Daylight Saving Time, so the offset from the U.S. mainland shifts depending on the season." },
+      { q: "Can I get a specific, memorable 939 vanity number?", a: "Yes, you can search live inventory and reserve an available vanity or sequential number during setup." },
+      { q: "Do I need a physical office in San Juan to use a 939 number?", a: "No. Your 939 number runs entirely through cloud-based AI calling, so you can operate it from anywhere while still showing up local to Puerto Rico callers." },
+      { q: "Can I have multiple 939 numbers for different marketing campaigns?", a: "Yes, set up as many as you need, each tracked separately, so you know exactly which campaign is driving which calls." },
+      { q: "How does the AI receptionist sound to callers?", a: "Natural, like a trained human receptionist on a normal call, not a robotic phone tree reading a script." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it syncs directly with your calendar to book, reschedule, and confirm appointments as calls come in, in real time." },
+    ],
+  },
   "315": {
     region: "Syracuse & Central New York",
     majorCities: "Syracuse, Utica, Rome",
@@ -165,11 +295,11 @@ const DETAILS: Record<string, Partial<AreaCodeData>> = {
       { label: "Unknown / VoIP", pct: 6 },
     ],
     surrounding: [
-      { code: "203", region: "New Haven, CT" },
-      { code: "939", region: "San Juan, PR" },
-      { code: "785", region: "Topeka, KS" },
-      { code: "218", region: "Duluth, MN" },
-      { code: "315", region: "Syracuse, NY" },
+      { code: "212", region: "New York, NY" },
+      { code: "718", region: "New York Outer Boroughs, NY" },
+      { code: "617", region: "Boston, MA" },
+      { code: "857", region: "Boston, MA" },
+      { code: "203", region: "Bridgeport, CT" },
     ],
     faqs: [
       { q: "Who uses area code 315?", a: "Businesses and residents across Syracuse and Central New York, including Utica, Rome, Watertown, Oswego, and Auburn. It's the number locals expect from a company that's actually based in the region." },
@@ -180,6 +310,95 @@ const DETAILS: Record<string, Partial<AreaCodeData>> = {
       { q: "What is the difference between 315 and 680?", a: "315 is the original code, issued in 1947. 680 is a newer overlay added in 2017 that covers the exact same territory. Both work identically, but 315 carries more local history." },
       { q: "What area code is 315 from?", a: "315 is from Syracuse and Central New York, one of the original area codes issued in 1947, alongside a handful of other founding U.S. codes." },
       { q: "Do I need to dial the area code for local calls within 315?", a: "Yes. Because 315 shares its territory with the 680 overlay, all calls require 10-digit dialing, including calls between two local 315 numbers." },
+    ],
+  },
+  "785": {
+    surrounding: [
+      { code: "816", region: "Kansas City, MO" },
+      { code: "314", region: "St. Louis, MO" },
+      { code: "303", region: "Denver, CO" },
+      { code: "214", region: "Dallas, TX" },
+      { code: "713", region: "Houston, TX" },
+    ],
+  },
+  "218": {
+    region: "Northern Minnesota",
+    timeZone: "Central Standard Time (CT)",
+    majorCities: "Duluth, Bemidji, Brainerd",
+    overlayCode: "None (standalone code)",
+    numberPool: "1,300+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 218 Business Number | AI Answering for Duluth, MN",
+    seoDescription:
+      "Get a local 218 Duluth business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across northern Minnesota. Start free.",
+    canonicalSlug: "area-code-218-duluth-mn",
+    heroTitle: "Get a Duluth, MN 218 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 218 serves businesses across northern Minnesota, including Duluth, Brainerd, Bemidji, Grand Rapids, and International Falls. Get a local 218 number, connect it to an AI receptionist, and let it answer calls, book appointments, and qualify leads around the clock, so nothing gets missed while you're busy running the business.",
+    trialCtaLabel: "Start 30-Day Free Trial ->",
+    finalCtaLabel: "Book a 30-min call ->",
+    finalCtaTitle: "A Missed Call in Duluth Is a Customer Calling Someone Else Next.",
+    finalCtaDescription:
+      "Businesses across northern Minnesota are already letting AI cover the phones, so no call goes unanswered while you're busy running the business.",
+    about: [
+      "Area code 218 serves northern Minnesota. It was handed to this stretch of the state back in 1947, right when the original numbering plan was being drawn up, and it's held that ground ever since. Geographically, it's one of the biggest area codes in the entire country, stretching from the North Dakota border in the west to the shores of Lake Superior in the east, and up to the Canadian line in the north.",
+      "Where the Twin Cities metro eventually needed several codes to keep up with its population, northern Minnesota never did. There's no overlay here, no second code sharing the same streets, just one territory that's remained largely untouched since it was first drawn. That stability is part of why a 218 number still reads as unmistakably northern Minnesota, tied to Duluth's port, the Iron Range towns like Hibbing, Virginia, and Eveleth, the lakes region around Bemidji and Park Rapids, and the small cities scattered from Fergus Falls to International Falls.",
+    ],
+    coverage: [
+      { city: "Duluth", county: "St. Louis", zips: "55801 - 55816", businesses: "~9,700" },
+      { city: "Moorhead", county: "Clay", zips: "56560 - 56563", businesses: "~3,900" },
+      { city: "Bemidji", county: "Beltrami", zips: "56601", businesses: "~2,800" },
+      { city: "Brainerd", county: "Crow Wing", zips: "56401", businesses: "~2,600" },
+      { city: "Hibbing", county: "St. Louis", zips: "55746", businesses: "~1,900" },
+      { city: "Grand Rapids", county: "Itasca", zips: "55744", businesses: "~1,700" },
+      { city: "International Falls", county: "Koochiching", zips: "56649", businesses: "~900" },
+      { city: "Fergus Falls", county: "Otter Tail", zips: "56537", businesses: "~1,400" },
+      { city: "Detroit Lakes", county: "Becker", zips: "56501", businesses: "~1,300" },
+      { city: "Virginia", county: "St. Louis", zips: "55792", businesses: "~1,100" },
+      { city: "Cloquet", county: "Carlton", zips: "55720", businesses: "~1,200" },
+      { city: "Two Harbors", county: "Lake", zips: "55616", businesses: "~700" },
+      { city: "Hermantown", county: "St. Louis", zips: "55811", businesses: "~1,000" },
+      { city: "Eveleth", county: "St. Louis", zips: "55734", businesses: "~600" },
+      { city: "Ely", county: "St. Louis", zips: "55731", businesses: "~500" },
+      { city: "Park Rapids", county: "Hubbard", zips: "56470", businesses: "~800" },
+    ],
+    coverageNote:
+      "This covers the largest population centers in the 218 region. The full 218 footprint stretches across 32 counties and includes 200+ additional smaller cities and townships throughout northern Minnesota, from the North Dakota border to the shores of Lake Superior.",
+    spamStats: {
+      reports: "640 total",
+      flaggedPrefixes: "218-209, 218-390",
+      trend: "Top 20% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 218 Business Line", pct: 84 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 51 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    sampleNumbers: ["(218) 209-6714", "(218) 390-8523", "(218) 461-2937", "(218) 758-4416"],
+    whyIntro:
+      "More than 1,200 businesses across northern Minnesota already run their calls through a local 218 number, drawing on a code that's covered this exact ground, unchanged, since 1947.",
+    whyAnswerRates: [
+      { label: "Local 218 Number", pct: 86 },
+      { label: "Toll-Free 218-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 6 },
+    ],
+    surrounding: [
+      { code: "612", region: "Minneapolis, MN" },
+      { code: "651", region: "St. Paul, MN" },
+      { code: "763", region: "Brooklyn Park, MN" },
+      { code: "952", region: "Bloomington, MN" },
+      { code: "320", region: "St. Cloud, MN" },
+    ],
+    faqs: [
+      { q: "Where is the 218 area code located geographically?", a: "Northern Minnesota, covering Duluth, Moorhead, Bemidji, Brainerd, Hibbing, Grand Rapids, International Falls, Fergus Falls, Detroit Lakes, Virginia, Cloquet, Two Harbors, Hermantown, Eveleth, Ely, and Park Rapids, stretching from the North Dakota border to Lake Superior." },
+      { q: "What time zone is the 218 area code in?", a: "Central Time (CT), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 218 vanity number?", a: "Yes, you can browse live inventory and reserve an available vanity or sequential number as part of setup." },
+      { q: "Do I need a physical office in Duluth to use a 218 number?", a: "No. Your 218 number runs entirely through cloud-based AI calling, so you can operate from anywhere while still showing up local to northern Minnesota callers." },
+      { q: "Can I have multiple 218 numbers for different marketing campaigns?", a: "Yes, provision as many as you need and track each one separately to see exactly which campaign is generating calls." },
+      { q: "How does the AI receptionist sound to callers?", a: "Natural and conversational, closer to a trained front-desk hire than an automated phone tree." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it connects directly to your calendar and books, reschedules, or confirms appointments while the caller is still on the line." },
     ],
   },
   "612": {
@@ -271,6 +490,7 @@ export function getAreaCode(code: string): AreaCodeData | null {
       detail.coverage ?? [
         { city, county: "—", zips: "—", businesses: "—" },
       ],
+    coverageNote: detail.coverageNote,
     surrounding,
     faqs: detail.faqs ?? genericFaqs({ city, stateName, code, tz }),
     seoTitle: detail.seoTitle,
@@ -284,6 +504,9 @@ export function getAreaCode(code: string): AreaCodeData | null {
     answerRates: detail.answerRates,
     whyIntro: detail.whyIntro,
     whyAnswerRates: detail.whyAnswerRates,
+    sampleNumbers: detail.sampleNumbers,
+    finalCtaTitle: detail.finalCtaTitle,
+    finalCtaDescription: detail.finalCtaDescription,
   };
 }
 

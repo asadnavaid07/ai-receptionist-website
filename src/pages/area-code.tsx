@@ -54,6 +54,7 @@ const areaCodes = [
   { code: "615", city: "Nashville, TN", available: "900 numbers available" },
   { code: "504", city: "New Orleans, LA", available: "500 numbers available" },
   { code: "303", city: "Denver, CO", available: "900 numbers available" },
+  { code: "218", city: "Duluth, MN", available: "1,300+ numbers available" },
 ];
 
 const states = [
