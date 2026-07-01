@@ -169,6 +169,7 @@ const DETAILS: Record<string, Partial<AreaCodeData>> = {
       { code: "939", region: "San Juan, PR" },
       { code: "785", region: "Topeka, KS" },
       { code: "218", region: "Duluth, MN" },
+      { code: "315", region: "Syracuse, NY" },
     ],
     faqs: [
       { q: "Who uses area code 315?", a: "Businesses and residents across Syracuse and Central New York, including Utica, Rome, Watertown, Oswego, and Auburn. It's the number locals expect from a company that's actually based in the region." },
