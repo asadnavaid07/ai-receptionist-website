@@ -183,6 +183,8 @@ const HowCallacyAutomatesFrontDeskTradiesAU=lazy(()=>import("@/pages/blog/how-ca
 const BestAIAirConditioningAU=lazy(()=>import("@/pages/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia"));
 const AIreceptionistUs=lazy(()=>import("@/pages/ussolutions/ai-receptionist"));
 const HVACCompaniesAIReceptionist = lazy(() => import("@/pages/blog/hvac-companies-ai-receptionist-never-miss-call"));
+const AIVoiceReceptionistForHvacIn2026 = lazy(() => import("@/pages/blog/ai-voice-receptionist-for-hvac-in-2026"));
+const AIVoiceReceptionistHvacShops = lazy(() => import("@/pages/blog/ai-voice-receptionist-hvac-shops"));
 const USroofing=lazy(()=>import("@/pages/usindustries/roofing"));
 const USinsurance=lazy(()=>import("@/pages/usindustries/Insurance"));
 const USDental=lazy(()=>import("@/pages/usindustries/dental"));
@@ -798,6 +800,7 @@ export default function App() {
           <Route path="/au/blog/ai-powered-scheduling-software">{() => <WhatIsAIPoweredSchedulingSoftware />}</Route>
           {/* <Route path="/au/blog/what-is-ai-powered-scheduling-software">{() => <WhatIsAIPoweredSchedulingSoftware />}</Route> */}
           <Route path="/blog/disadvantages-of-ai">{() => <FiveDisadvantagesOfAI />}</Route>
+          <Route path="/blog/5-disadvantages-of-ai">{() => <FiveDisadvantagesOfAI />}</Route>
           {/* <Route path="/blog/top-rated-ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route> */}
           <Route path="/blog/ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route>
           <Route path="/au/blog/ai-call-automation-in-australia">{() => <AICallAutomationInAustralia />}</Route>
@@ -845,6 +848,8 @@ export default function App() {
           <Route path="/blog/how-to-choose-best-ai-voice-agent-business">{() => <USHowToChooseBestAIVoiceAgentBusiness />}</Route>
           <Route path="/blog/phone-answering-mistakes-small-businesses">{() => <PhoneAnsweringMistakes />}</Route>
           <Route path="/blog/hvac-companies-ai-receptionist-never-miss-call">{() => <HVACCompaniesAIReceptionist />}</Route>
+          <Route path="/blog/ai-voice-receptionist-for-hvac-in-2026">{() => <AIVoiceReceptionistForHvacIn2026 />}</Route>
+          <Route path="/blog/ai-voice-receptionist-hvac-shops">{() => <AIVoiceReceptionistHvacShops />}</Route>
             <Route path="/blog/callacy-vs-smith-ai">{() => <CallacyvsSmithai />}</Route>
             <Route path="/blog/how-callacy-handles-hundreds-inbound-calls">{() => <HowCallacyHandlesHundredsInboundCalls />}</Route>
             <Route path="/blog/top-ai-powered-crm-small-businesses-2026">{() => <TopAIPoweredCRMSmallBusinesses2026 />}</Route>
