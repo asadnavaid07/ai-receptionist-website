@@ -103,6 +103,8 @@ export default function PublicFooter() {
               <ul className="space-y-2" role="list">
                 <li><Link href={p("/pricing")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-pricing">Pricing</Link></li>
                 <li><Link href={p("/docs")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-api">API Docs</Link></li>
+                <li><Link href="/blog/callacy-vs-goodcall" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-goodcall">Callacy vs GoodCall</Link></li>
+                {/* <li><Link href="/blog/callacy-vs-smith-ai" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-smith-ai">Callacy vs Smith.ai</Link></li> */}
               </ul>
             </nav>
 
