@@ -119,6 +119,7 @@ export default function AIVoiceAgentsSmallBusinessNeverMissCallExamples() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/ai-voice-agents-small-business-never-miss-call-examples"},"headline":"Real Examples of How AI Voice Agents Help Small Businesses","description":"62% of Australian small business calls go unanswered. See 10 real examples of AI voice agents recovering lost revenue 24/7.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

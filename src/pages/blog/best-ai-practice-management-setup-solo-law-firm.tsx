@@ -114,6 +114,7 @@ export default function BestAIPracticeManagementSoloLawFirm() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/best-ai-practice-management-setup-solo-law-firm"},"headline":"Best AI-Powered Practice Management Setup for a Solo Law Firm in 2026","description":"Clio plus Xero, with AI layered on top, is the most reliable setup for a solo law firm in 2026. Trust accounting, automatic time capture, client portal, and the custom-build trap — explained.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

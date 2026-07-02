@@ -111,6 +111,7 @@ export default function CanAISendQuotesInvoicesAutomaticallySmallBusiness() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/can-ai-send-quotes-invoices-automatically-small-business"},"headline":"Can AI Send Quotes and Invoices Automatically for Small Businesses","description":"AI now handles the entire quote-to-payment cycle for small businesses. Here's exactly how it works, which tools do it best, and how to set it up without an IT team.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

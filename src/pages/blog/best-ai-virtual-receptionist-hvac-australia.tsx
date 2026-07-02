@@ -113,6 +113,7 @@ export default function BestAIVirtualReceptionistHvacAustralia() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/best-ai-virtual-receptionist-hvac-australia"},"headline":"7 Best AI Virtual Receptionists for HVAC Businesses in Australia","description":"Australia's HVAC industry is worth $13.1B, and 7,383 businesses are competing for the same calls. Here are the 7 best AI virtual receptionists for Australian HVAC businesses, ranked by emergency handling, pricing, and 24/7 lead capture capability.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

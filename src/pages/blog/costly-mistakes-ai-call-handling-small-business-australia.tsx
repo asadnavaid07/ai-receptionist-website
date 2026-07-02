@@ -117,6 +117,7 @@ export default function CostlyMistakesAICallHandlingAU() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/costly-mistakes-ai-call-handling-small-business-australia"},"headline":"10 Costly Mistakes Small Businesses Make With AI Call Handling","description":"Most Australian small businesses set up AI call handling incorrectly and lose customers because of it. Here are the 10 most expensive mistakes and exactly how to fix each one before they cost you bookings.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

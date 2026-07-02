@@ -22,6 +22,7 @@ export default function BestAIAgentForCustomerService() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/best-ai-agent-for-customer-service"},"headline":"Best AI Agent for Customer Service: 2026 Guide for U.S.","description":"The best AI agent for customer service depends on your stack & volume. Compare Agentforce, Fin, Sierra & Decagon by resolution rate, pricing & fit for 2026.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />

@@ -291,6 +291,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/best-ai-receptionist-small-business-in-2026"},"headline":"8 Best AI Receptionist for Small Business in 2026","description":"Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

@@ -26,6 +26,7 @@ export default function AIReceptionistMedicalPracticeSydney() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/ai-receptionist-medical-practice-sydney"},"headline":"AI Receptionist for Medical Practice in Sydney","description":"Sydney clinics are rebuilding the front desk with AI-powered reception. See how it handles calls, bookings & after-hours patient access without missing care.","image":"https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />

@@ -65,6 +65,7 @@ export default function CallacyVsSmithAi() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/callacy-vs-smith-ai"},"headline":"Callacy vs Smith.ai: Compare Features, Pricing & ROI","description":"Comparing Callacy vs Smith.ai for your business? Read this unbiased breakdown of features, pricing, lead capture, and ROI before you decide. Written for USA businesses in 2026.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

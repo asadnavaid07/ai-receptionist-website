@@ -9,7 +9,8 @@ import TableOfContents from "@/components/blog/TableOfContents";
 export default function TheAnatomyOfAIPhoneAgent() {
   return (
     <>
-      
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/the-anatomy-of-an-ai-phone-agent"},"headline":"The Anatomy of an AI Phone Agent: A Complete Overview","description":"A complete breakdown of how an AI phone agent works — the perception, understanding, decision-making, memory, and action components that let it handle real calls.","image":"https://callacy.com/ai-agent-anatomy-diagram.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
+
       <div className="min-h-screen bg-background text-foreground">
         <PublicHeader />
 

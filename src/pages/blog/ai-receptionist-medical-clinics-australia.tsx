@@ -86,6 +86,7 @@ export default function AIReceptionistMedicalClinicsAustralia() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/ai-receptionist-medical-clinics-australia"},"headline":"AI Receptionist for Medical Clinics Australia","description":"Australian medical clinics miss 23% of calls during business hours and far more after 6 PM. See how AI receptionists handle appointment booking 24/7, what it costs vs a human receptionist, and what the Privacy Act requires before you deploy one.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

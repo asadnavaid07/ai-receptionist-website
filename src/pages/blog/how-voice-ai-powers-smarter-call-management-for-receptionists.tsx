@@ -10,6 +10,7 @@ export default function VoiceAICallManagementBlog() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists"},"headline":"How Voice AI Improves Call Management for Receptionists Now","description":"Discover how Voice AI improves call management for receptionists using AI Receptionists, voice automation, and AI phone agents to handle calls efficiently AI","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />

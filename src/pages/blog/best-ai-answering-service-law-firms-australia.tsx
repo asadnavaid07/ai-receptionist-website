@@ -23,6 +23,7 @@ export default function BestAIAnsweringServiceLawFirmsAustralia() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/best-ai-answering-service-law-firms-australia"},"headline":"Best AI Answering Service for Law Firms in Australia","description":"Find the best AI answering service for law firms in Australia. See key features, costs, compliance and how AI handles legal intake, and client calls 24/7.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />

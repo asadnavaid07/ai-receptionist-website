@@ -115,6 +115,7 @@ export default function AIReceptionistVsVirtualAssistantAustralia() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/ai-receptionist-vs-virtual-assistant-australia"},"headline":"AI Receptionist vs Virtual Assistant: 7 Key Differences","description":"AI receptionist vs virtual assistant: two different tools for two different problems. See the 7 key differences in cost, availability, and function, and find out which one your Australian business actually needs.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

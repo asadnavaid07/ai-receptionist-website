@@ -34,6 +34,7 @@ export default function TopAIReceptionistSoftwareForHRDepartments() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/top-ai-receptionist-software-for-hr-departments"},"headline":"Top AI Receptionist Software for HR Departments","description":"Discover the top AI receptionist software for HR departments and learn how AI is improving recruitment, employee communication, and HR efficiency.","image":"https://callacy.com/logo.png","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <PublicHeader />
       <div className="min-h-screen bg-white text-black">
         <div className="max-w-6xl mx-auto mt-20 px-4 sm:px-6 lg:px-8 py-8">

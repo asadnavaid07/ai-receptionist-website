@@ -10,6 +10,7 @@ export default function TypesOfAIAgentsBlog() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/types-of-ai-agents-and-how-to-choose"},"headline":"What Types of AI Agents Exist and How to Select the Right One for Your Business","description":"Learn what types of AI agents exist including AI phone agents, AI voice agents, AI receptionist software, and AI call automation platforms. Discover how to choose the right AI system for inbound and outbound business communication.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />

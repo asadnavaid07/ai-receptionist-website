@@ -122,6 +122,7 @@ export default function BestAIAnswerCallsBookJobsAirConditioningAustralia() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia"},"headline":"Best HVAC AI answering & booking software in Australia","description":"Australian AC companies miss 27–74% of calls during summer peaks. Callacy answers every call 24/7, books jobs in real time, handles emergency escalations, and never lets a heatwave surge go to voicemail. Starts at $89/month.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

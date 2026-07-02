@@ -115,6 +115,7 @@ export default function CallacyVsNexwin() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/callacy-vs-nexwin-ai-receptionist-australia"},"headline":"Callacy vs Nexwin","description":"Callacy starts at $89/month across 11 industries. Nexwin starts at $249/month with unlimited minutes and website chat. Honest comparison of pricing, features, and which Australian business each one suits best.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />

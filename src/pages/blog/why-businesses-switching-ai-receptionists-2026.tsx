@@ -26,6 +26,7 @@ export default function WhyBusinessesSwitchingAIReceptionists2026() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/why-businesses-switching-ai-receptionists-2026"},"headline":"Why Businesses Are Switching to AI Receptionists 2026","description":"Never miss a call again. Why Australian businesses are switching to AI receptionists in 2026 — industries leading the shift, costs & signs you","image":"https://callacy.com/BlogPictures/AI-Receptionists-vs-Human-Employees.png","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       
 
       

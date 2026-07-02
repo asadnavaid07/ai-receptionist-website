@@ -25,6 +25,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/signs-your-business-needs-ai-receptionist"},"headline":"Top 7 Signs Your Business Needs an AI Receptionist Right Now","description":"Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it","image":"https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       
 
       

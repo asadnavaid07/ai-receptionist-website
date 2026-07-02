@@ -28,6 +28,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/how-ai-phone-agents-handle-multiple-calls"},"headline":"How AI Phone Agents Handle Multiple Calls at the Same Time","description":"Discover how AI phone agents can handle thousands of simultaneous calls using cloud infrastructure, instance-based architecture, and auto-scaling systems.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />

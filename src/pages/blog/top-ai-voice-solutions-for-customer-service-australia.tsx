@@ -27,6 +27,7 @@ export default function TopAIVoiceSolutionsAustralia() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/top-ai-voice-solutions-for-customer-service-australia"},"headline":"Top AI Voice Solutions for Customer Service in Australia","description":"Answer every call instantly, 24/7. The top AI voice solutions for customer service in Australia compared — features, pricing & Privacy Act compliance.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />

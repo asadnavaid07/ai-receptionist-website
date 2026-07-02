@@ -28,6 +28,7 @@ export default function BestAIReceptionistDentalClinics() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/best-ai-receptionist-dental-clinics"},"headline":"Best AI Receptionist for Dental Clinics in 2026","description":"Find the best AI receptionist for dental clinics in 2026. Compare top platforms, pricing, Dentrix and Open Dental integration, ROI, and the right pick for your US practice.","image":"https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
 
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
