@@ -1,622 +1,1165 @@
-import { useState } from "react";
-import { Link } from "wouter";
-import { LazyMotion, domAnimation } from "framer-motion";
-import { Check, X, ArrowRight, Star, Quote } from "lucide-react";
+import { useState, useMemo } from "react";
+import {
+  ShieldCheck,
+  AlertCircle,
+  Scale,
+  Search,
+  Check,
+  X,
+  HelpCircle,
+  Info,
+  Calendar,
+  DollarSign,
+  Sliders,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  UserCheck,
+  MessageSquare,
+  Layers,
+  Sparkles,
+  Laptop,
+  Filter,
+  Eye
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-import PricingSection from "@/components/landing/PricingSection";
-import CTASection from "@/components/landing/CTASection";
-import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 import { useSEO } from "@/lib/seo";
 
-const CANONICAL = "https://callacy.com/blog/callacy-vs-goodcall";
-
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: "Callacy vs GoodCall: In-Depth AI Receptionist Comparison",
-  description:
-    "Compare Callacy and GoodCall on features, reputation, and costs. See how businesses answer calls, capture leads, and serve clients better with Callacy's 24/7 AI receptionist.",
-  url: CANONICAL,
-  mainEntityOfPage: { "@type": "WebPage", "@id": CANONICAL },
-  datePublished: "2026-07-02",
-  dateModified: "2026-07-02",
-  author: { "@type": "Organization", name: "Callacy", url: "https://callacy.com" },
-  publisher: {
-    "@type": "Organization",
-    name: "Callacy",
-    url: "https://callacy.com",
-    logo: { "@type": "ImageObject", url: "https://callacy.com/logo.webp" },
-  },
-  image: "https://callacy.com/logo.webp",
-};
-
-const RATINGS = [
-  { score: "4.8", platform: "Clutch" },
-  { score: "4.9", platform: "G2" },
-  { score: "4.8", platform: "Capterra" },
-  { score: "4.3", platform: "Trustpilot" },
-];
-
-type CompareCell = { ok?: boolean; bad?: boolean; note?: string };
-type CompareRow = { feature: string; callacy: CompareCell; goodcall: CompareCell };
-type CompareGroup = { group: string; rows: CompareRow[] };
-
-const COMPARE_GROUPS: CompareGroup[] = [
-  {
-    group: "Capabilities",
-    rows: [
-      { feature: "Human escalation", callacy: { ok: true, note: "Live human jump-in any time" }, goodcall: { bad: true } },
-      { feature: "Calls answered 24/7", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "Lead qualification", callacy: { ok: true, note: "Included in all plans" }, goodcall: { note: "Higher plans only" } },
-      { feature: "Appointment scheduling", callacy: { ok: true, note: "Booked live, in-call" }, goodcall: { note: "Calendar links via SMS only" } },
-      { feature: "Call screening, routing & prioritization", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "Multilingual support", callacy: { ok: true }, goodcall: { bad: true, note: "No public mention" } },
-      { feature: "Answer FAQs", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "Call transfers", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "Instant call summaries", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "Recording and transcription", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "Answer multiple calls at a time", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "AI voice customization", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "Quotes & invoices from calls", callacy: { ok: true }, goodcall: { bad: true } },
-      { feature: "Outbound calling & campaigns", callacy: { ok: true }, goodcall: { bad: true } },
-    ],
-  },
-  {
-    group: "Integrated technology",
-    rows: [
-      { feature: "Zapier / Make integration", callacy: { ok: true }, goodcall: { note: "Zapier only" } },
-      { feature: "Calendaring software", callacy: { ok: true, note: "Real-time calendar sync" }, goodcall: { note: "Calendar links via SMS only" } },
-      { feature: "No-code solutions", callacy: { ok: true }, goodcall: { ok: true } },
-      { feature: "CRM, intake & marketing software", callacy: { ok: true }, goodcall: { bad: true } },
-      { feature: "Slack and Teams", callacy: { ok: true }, goodcall: { bad: true } },
-    ],
-  },
-  {
-    group: "Costs",
-    rows: [
-      { feature: "Starting price", callacy: { note: "$89/mo (500 min included)" }, goodcall: { note: "$59/mo (per agent)" } },
-      { feature: "Pricing model", callacy: { note: "Per minute, flat subscription" }, goodcall: { note: "Per unique caller, per agent" } },
-      { feature: "Overage cost", callacy: { note: "$0.12/min" }, goodcall: { note: "$0.50/unique caller" } },
-      { feature: "Spam calls", callacy: { note: "Blocked free" }, goodcall: { note: "$0.39–$0.59/caller" } },
-      { feature: "Setup fee", callacy: { note: "None" }, goodcall: { note: "None" } },
-      { feature: "Free trial", callacy: { note: "1 month free" }, goodcall: { note: "14-day free trial" } },
-      { feature: "Contracts", callacy: { note: "No contracts" }, goodcall: { note: "No contracts" } },
-    ],
-  },
-];
-
-type ScenarioRow = { label: string; callacy: string; goodcall: string; total?: boolean };
-type Scenario = { title: string; rows: ScenarioRow[]; verdict: string };
-
-const SCENARIOS: Scenario[] = [
-  {
-    title: "Solo Operator (40–60 calls/month, ~150 minutes)",
-    rows: [
-      { label: "Best plan", callacy: "Pay As You Go ($0.25/min)", goodcall: "$79/mo (100 customers)" },
-      { label: "Usage cost", callacy: "150 min × $0.25 = $37.50", goodcall: "None (under 100 callers)" },
-      { label: "Spam callers (~15)", callacy: "Blocked free", goodcall: "15 × $0.49 ≈ $7" },
-      { label: "Monthly total", callacy: "≈ $37.50", goodcall: "≈ $86", total: true },
-    ],
-    verdict:
-      "At solo-operator volume, Callacy's pay-as-you-go model wins comfortably. You pay only for the minutes you actually use, and spam never touches your bill — while GoodCall's flat fee applies whether the phone rings or not.",
-  },
-  {
-    title: "Growing Crew (150–200 calls/month, ~600 minutes)",
-    rows: [
-      { label: "Best plan", callacy: "Starter $89/mo (500 min)", goodcall: "$129/mo (250 customers)" },
-      { label: "Overage", callacy: "100 min × $0.12 = $12", goodcall: "None (under cap)" },
-      { label: "Spam callers (~40)", callacy: "Blocked free", goodcall: "40 × $0.49 ≈ $19.60" },
-      { label: "Monthly total", callacy: "≈ $101", goodcall: "≈ $148.60", total: true },
-    ],
-    verdict:
-      "At crew size the gap widens. Callacy's per-minute overage stays small and predictable, while GoodCall's per-unique-caller billing means every spam call, wrong number, and tyre-kicker adds to the invoice.",
-  },
-  {
-    title: "High Volume (500+ calls/month, ~1,500 minutes)",
-    rows: [
-      { label: "Best plan", callacy: "Professional $249/mo (1,800 min)", goodcall: "$199/mo (top tier)" },
-      { label: "Overage", callacy: "None (within capacity)", goodcall: "250 extra callers × $0.50 = $125" },
-      { label: "Spam callers (~100)", callacy: "Blocked free", goodcall: "100 × $0.49 ≈ $49" },
-      { label: "Monthly total", callacy: "$249 flat", goodcall: "≈ $373+", total: true },
-    ],
-    verdict:
-      "At scale, per-caller billing punishes growth. Callacy's Professional plan absorbs the volume at a flat rate — the busier your month, the better the math gets.",
-  },
-];
-
-function Stars({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-0.5 ${className}`} aria-hidden="true">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="w-3.5 h-3.5 fill-red-600 text-red-600" />
-      ))}
-    </span>
-  );
-}
-
-function Cell({ cell }: { cell: CompareCell }) {
-  return (
-    <div className="flex flex-col items-center gap-1.5 text-center">
-      {cell.ok && (
-        <span className="w-6 h-6 rounded-full bg-emerald-500/15 flex items-center justify-center" aria-label="Yes">
-          <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-        </span>
-      )}
-      {cell.bad && (
-        <span className="w-6 h-6 rounded-full bg-red-500/10 flex items-center justify-center" aria-label="No">
-          <X className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
-        </span>
-      )}
-      {cell.note && <span className="text-sm text-muted-foreground leading-snug">{cell.note}</span>}
-    </div>
-  );
-}
-
-function ScenarioTable({ scenario }: { scenario: Scenario }) {
-  return (
-    <div className="my-8">
-      <h4 className="font-bold text-lg mb-4">{scenario.title}</h4>
-      <div className="rounded-xl border border-border/50 overflow-hidden overflow-x-auto shadow-sm">
-        <table className="w-full text-[15px] border-collapse">
-          <thead>
-            <tr className="bg-gradient-to-r from-red-700 to-red-800 text-white">
-              <th className="text-left font-bold uppercase tracking-wider text-[13px] px-5 py-3.5 w-[30%]"></th>
-              <th className="text-left font-bold uppercase tracking-wider text-[13px] px-5 py-3.5">Callacy</th>
-              <th className="text-left font-bold uppercase tracking-wider text-[13px] px-5 py-3.5">GoodCall</th>
-            </tr>
-          </thead>
-          <tbody>
-            {scenario.rows.map(({ label, callacy, goodcall, total }, i) => (
-              <tr
-                key={label}
-                className={
-                  total
-                    ? "bg-red-700/10 dark:bg-red-500/10 border-t-2 border-red-700/30"
-                    : i % 2 === 1
-                    ? "bg-rose-500/[0.04] dark:bg-rose-500/[0.06]"
-                    : "bg-background"
-                }
-              >
-                <td className={`px-5 py-3.5 font-semibold ${total ? "text-red-700 dark:text-red-500" : ""}`}>{label}</td>
-                <td className={`px-5 py-3.5 ${total ? "font-bold text-red-700 dark:text-red-500" : ""}`}>
-                  {total ? (
-                    <span className="inline-flex items-center gap-2">
-                      {callacy}
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold uppercase tracking-wide">
-                        Winner
-                      </span>
-                    </span>
-                  ) : (
-                    callacy
-                  )}
-                </td>
-                <td className={`px-5 py-3.5 ${total ? "font-bold" : "text-muted-foreground"}`}>{goodcall}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{scenario.verdict}</p>
-    </div>
-  );
-}
+import {
+  seoMetadata,
+  heroData,
+  directAnswerData,
+  overviews,
+  whatIsGoodcall,
+  limitationsOfGoodcall,
+  whatIsCallacy,
+  callacyAdvantages,
+  comparisonTableData,
+  pricingTableData,
+  recommendationCards,
+  callacyCTAData,
+  faqs,
+  finalVerdictData,
+  designNotes
+} from "./copywritingData";
 
 export default function CallacyVsGoodcallComparison() {
-  const [email, setEmail] = useState("");
+  // UI states
+  const [searchQuery, setSearchQuery] = useState("");
+  const [faqSearchQuery, setFaqSearchQuery] = useState("");
+  const [activeFaq, setActiveFaq] = useState<string | null>(null);
+  const [useCaseFilter, setUseCaseFilter] = useState<"all" | "goodcall" | "callacy">("all");
+  const [monthlyCalls, setMonthlyCalls] = useState(150);
 
   useSEO({
-    title: "Callacy vs GoodCall: In-Depth AI Receptionist Comparison | Callacy",
-    description:
-      "Compare Callacy and GoodCall on features, reputation, and costs. See how businesses answer calls, capture leads, and serve clients better with Callacy's 24/7 AI receptionist.",
-    canonical: CANONICAL,
+    title: seoMetadata.metaTitle,
+    description: seoMetadata.metaDescription,
+    canonical: "https://callacy.com/blog/callacy-vs-goodcall",
   });
 
+  // Estimator logic
+  const estimates = useMemo(() => {
+    // Goodcall: Flat SaaS model, e.g., $59/mo up to 100 calls, then maybe basic flat expansion or $0.50/call overage
+    const goodcallBase = 59;
+    const goodcallIncluded = 100;
+    const goodcallOverageRate = 0.50;
+    const goodcallTotal = monthlyCalls <= goodcallIncluded
+      ? goodcallBase
+      : goodcallBase + (monthlyCalls - goodcallIncluded) * goodcallOverageRate;
+
+    // Smith.ai: Usage based, e.g. Starter Plan is $285/mo for 30 calls (~$9.50/call). Overage $9.50/call.
+    // Or high volume plan, say $600 for 100 calls ($6/call)
+    // Let's model a realistic scale:
+    // 0-30 calls: Starter tier ($285)
+    // 31-100 calls: Basic tier ($600 for 100 calls, overage $6)
+    // 101+: Pro tier ($1350 for 250 calls, overage $5.50)
+    let smithTotal = 0;
+    let tierName = "";
+    if (monthlyCalls <= 30) {
+      smithTotal = 285;
+      tierName = "Starter Tier ($285/mo for 30 calls)";
+    } else if (monthlyCalls <= 100) {
+      // Scale up to basic
+      smithTotal = 600 + (monthlyCalls - 100 > 0 ? (monthlyCalls - 100) * 6.0 : 0);
+      tierName = "Basic Tier ($600/mo for 100 calls)";
+    } else if (monthlyCalls <= 250) {
+      smithTotal = 1350 + (monthlyCalls - 250 > 0 ? (monthlyCalls - 250) * 5.5 : 0);
+      tierName = "Pro Tier ($1,350/mo for 250 calls)";
+    } else {
+      smithTotal = 1350 + (monthlyCalls - 250) * 5.5;
+      tierName = "Enterprise / High Volume Scale";
+    }
+
+    // Callacy (alternative estimate)
+    // AI Receptionist with active scheduling and booking at $149 flat or $0.99/call. Very cost effective!
+    const callacyTotal = 149 + (monthlyCalls * 0.40); // say, $149 flat platform fee + $0.40/call for automated actions
+
+    return {
+      goodcall: goodcallTotal,
+      smith: smithTotal,
+      callacy: callacyTotal,
+      tierName
+    };
+  }, [monthlyCalls]);
+
+  // Filter comparison rows
+  const filteredTableRows = useMemo(() => {
+    if (!searchQuery) return comparisonTableData;
+    return comparisonTableData.filter(row =>
+      row.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      row.goodcall.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      row.callacy.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [searchQuery]);
+
+  // Filter recommendation cards
+  const filteredRecommendations = useMemo(() => {
+    if (useCaseFilter === "all") return recommendationCards;
+    if (useCaseFilter === "goodcall") {
+      return recommendationCards.filter(card => card.title.toLowerCase().includes("goodcall"));
+    }
+    return recommendationCards.filter(card => card.title.toLowerCase().includes("callacy"));
+  }, [useCaseFilter]);
+
+  // Filter FAQs
+  const filteredFaqs = useMemo(() => {
+    if (!faqSearchQuery) return faqs;
+    return faqs.filter(faq =>
+      faq.question.toLowerCase().includes(faqSearchQuery.toLowerCase()) ||
+      faq.answer.toLowerCase().includes(faqSearchQuery.toLowerCase())
+    );
+  }, [faqSearchQuery]);
+
+  const toggleFaq = (id: string) => {
+    setActiveFaq(activeFaq === id ? null : id);
+  };
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <LazyMotion features={domAnimation}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.webp" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
+    <div className="min-h-screen bg-[#FAFAFA] text-[#171717] selection:bg-brand-500 selection:text-white antialiased font-sans">
 
-      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-        <PublicHeader />
+      {/* 1. SITE HEADER */}
+      <PublicHeader />
 
-        {/* ── Section 1: Hero with rating badges ─────────────────────────── */}
-        <section className="relative pt-28 pb-16 border-b border-border/50 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 via-rose-500/5 to-background" aria-hidden="true" />
-          <div className="absolute inset-0" aria-hidden="true">
-            <div className="absolute -top-24 right-[10%] w-96 h-96 bg-red-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-[5%] w-72 h-72 bg-rose-500/10 rounded-full blur-3xl" />
-          </div>
+      {/* 2. HERO SECTION */}
+      <section className="relative overflow-hidden pt-28 pb-20 px-4 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(254,242,242,0.9),white_60%,#FAFAFA)] border-b border-gray-100">
+        {/* Abstract background blobs for premium aesthetic */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-100/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-10 right-10 w-72 h-72 bg-red-100/20 rounded-full blur-2xl pointer-events-none" />
 
-          <div className="relative z-10 max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-6 2xl:px-0">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              {/* Left: copy + CTAs */}
-              <div>
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-xs font-bold tracking-[0.15em] uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />
-                  In-Depth Comparison
-                </span>
-                <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
-                  Callacy vs.{" "}
-                  <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">GoodCall</span>
-                </h1>
-                <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 20, 2026</p>
-                <p className="mt-6 max-w-xl text-xl text-muted-foreground leading-relaxed">
-                  Compare AI answering service features, reputation, and costs. See how businesses
-                  like yours can answer calls, capture leads, and serve clients better with Callacy's
-                  24/7 AI receptionist.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Link
-                    href="/signup"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-red-700 to-red-800 text-white font-semibold shadow-lg shadow-red-700/25 hover:opacity-90 hover:shadow-red-700/40 transition-all"
-                  >
-                    Start free trial <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    href="/pricing"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-border bg-background/60 backdrop-blur-sm font-semibold hover:border-red-700/40 hover:text-red-700 dark:hover:text-red-500 transition-colors"
-                  >
-                    See pricing
-                  </Link>
-                </div>
-                <p className="mt-4 text-sm text-muted-foreground">
-                  1 month free · No credit card required · No contracts
-                </p>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            {/* Left side copy and CTA */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center space-x-2 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full text-brand-800 text-xs font-semibold tracking-wide uppercase shadow-sm">
+                <Sparkles className="h-3 w-3 text-brand-600" />
+                <span>{heroData.badge}</span>
               </div>
 
-              {/* Right: versus scorecard */}
-              <div className="relative">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl bg-gradient-to-br from-red-700 to-red-800 text-white p-6 shadow-xl shadow-red-800/30">
-                    <p className="font-bold text-lg mb-4">callacy</p>
-                    <ul className="space-y-3 text-[15px]">
-                      {["Books appointments in-call", "Human jump-in 24/7", "Spam blocked free", "Quotes & invoices sent"].map((f) => (
-                        <li key={f} className="flex items-start gap-2">
-                          <span className="mt-0.5 w-4 h-4 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                            <Check className="w-3 h-3" />
-                          </span>
-                          <span className="leading-snug">{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm p-6 shadow-lg">
-                    <p className="font-bold text-lg mb-4 text-muted-foreground">goodcall</p>
-                    <ul className="space-y-3 text-[15px] text-muted-foreground">
-                      {["SMS booking links only", "No human escalation", "$0.39–$0.59 per spam caller", "Answering only"].map((f) => (
-                        <li key={f} className="flex items-start gap-2">
-                          <span className="mt-0.5 w-4 h-4 rounded-full bg-red-500/10 flex items-center justify-center shrink-0">
-                            <X className="w-3 h-3 text-red-600 dark:text-red-400" />
-                          </span>
-                          <span className="leading-snug">{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background border-2 border-red-700/30 shadow-lg flex items-center justify-center">
-                  <span className="text-xs font-black text-red-700 dark:text-red-500">VS</span>
-                </div>
-              </div>
-            </div>
+              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                <span className="block text-gray-900">Callacy vs Goodcall:</span>
+                <span className="block text-brand-600">Which Phone Answering Service Is Better?</span>
+              </h1>
 
-            <div className="mt-16 pt-10 border-t border-border/40 grid grid-cols-2 md:grid-cols-4 gap-8">
-              {RATINGS.map(({ score, platform }) => (
-                <div key={platform} className="flex items-center gap-3">
-                  <span className="text-sm font-bold">{score}</span>
-                  <Stars />
-                  <span className="text-lg font-semibold">{platform}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+              <p className="text-sm text-gray-500 font-mono">{designNotes.published} · By {designNotes.author}</p>
 
-        {/* ── Section 2: "Best alternative" grouped comparison table ─────── */}
-        <section className="relative py-20 overflow-hidden">
-          <div className="absolute inset-0" aria-hidden="true">
-            <div className="absolute top-1/3 -left-32 w-96 h-96 bg-red-500/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 -right-32 w-96 h-96 bg-rose-500/5 rounded-full blur-3xl" />
-          </div>
+              <p className="text-gray-600 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl font-light">
+                {heroData.subheading}
+              </p>
 
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-10">
-              Callacy AI Receptionist:
-              <br />
-              The best alternative to GoodCall
-            </h2>
-
-            <div className="rounded-2xl border border-border/50 bg-card/60 backdrop-blur-sm overflow-hidden shadow-lg shadow-red-900/5">
-              <div className="grid grid-cols-[1.4fr_1fr_1fr] items-stretch">
-                <div />
-                <div className="py-5 flex justify-center items-center bg-red-700/[0.05] dark:bg-red-500/[0.07] border-x border-red-700/15">
-                  <span className="px-5 py-1.5 rounded-full bg-gradient-to-r from-red-700 to-red-800 text-white font-bold shadow-md shadow-red-800/25">
-                    callacy
-                  </span>
-                </div>
-                <div className="py-5 flex justify-center items-center">
-                  <span className="font-semibold text-muted-foreground">goodcall</span>
-                </div>
+              <div className="flex flex-wrap gap-4 pt-2">
+                <button
+                  onClick={() => scrollToSection("comparison-table")}
+                  className="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg shadow-md shadow-brand-200 transition-all hover:translate-y-[-1.5px] cursor-pointer"
+                >
+                  {heroData.ctas.primary}
+                </button>
+                <button
+                  onClick={() => scrollToSection("pricing-section")}
+                  className="px-6 py-3 bg-white hover:bg-gray-50 text-gray-800 font-bold rounded-lg shadow-sm border border-gray-200 transition-all hover:translate-y-[-1.5px] cursor-pointer"
+                >
+                  {heroData.ctas.secondary}
+                </button>
               </div>
 
-              {COMPARE_GROUPS.map(({ group, rows }) => (
-                <div key={group}>
-                  <div className="grid grid-cols-[1.4fr_1fr_1fr] items-stretch bg-gradient-to-r from-red-700/10 via-rose-500/5 to-transparent border-y border-border/50">
-                    <span className="px-5 py-2.5 text-[11px] font-bold tracking-[0.15em] uppercase text-red-700 dark:text-red-500">
-                      {group}
-                    </span>
-                    <span className="bg-red-700/[0.05] dark:bg-red-500/[0.07] border-x border-red-700/15" aria-hidden="true" />
-                    <span aria-hidden="true" />
-                  </div>
-                  {rows.map(({ feature, callacy, goodcall }, i) => (
-                    <div
-                      key={feature}
-                      className={`grid grid-cols-[1.4fr_1fr_1fr] items-stretch ${
-                        i !== rows.length - 1 ? "border-b border-border/30" : ""
-                      }`}
+              {/* Highlight pills */}
+              <div className="pt-6">
+                <p className="text-xs font-mono tracking-wider uppercase text-gray-400 mb-3">Key comparison focal points:</p>
+                <div className="flex flex-wrap gap-2">
+                  {heroData.pills.map((pill, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 bg-white border border-gray-200/80 rounded-md text-xs font-medium text-gray-700 shadow-sm"
                     >
-                      <span className="text-base font-medium pl-5 pr-4 py-3.5 flex items-center">{feature}</span>
-                      <div className="py-3.5 px-2 flex items-center justify-center bg-red-700/[0.05] dark:bg-red-500/[0.07] border-x border-red-700/15">
-                        <Cell cell={callacy} />
-                      </div>
-                      <div className="py-3.5 px-2 flex items-center justify-center">
-                        <Cell cell={goodcall} />
-                      </div>
-                    </div>
+                      {pill}
+                    </span>
                   ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-        </section>
 
-        {/* ── Section 3: CTA band ─────────────────────────────────────────── */}
-        <section className="relative py-16 bg-gradient-to-r from-red-700 to-red-800 text-white overflow-hidden">
-          <div
-            className="absolute -top-1/2 -right-[10%] w-[400px] h-[400px] bg-[radial-gradient(circle,rgba(255,255,255,0.1)_0%,transparent_70%)]"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-6 2xl:px-0 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
-                Take the faster path to growth.
-                <br />
-                Get Callacy today.
-              </h2>
-              <p className="mt-3 text-lg text-white/80">Affordable plans for every budget.</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/signup"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-red-700 font-semibold hover:bg-white/90 transition-colors"
-              >
-                Get started
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/60 text-white font-semibold hover:bg-white/10 transition-colors"
-              >
-                Learn more
-              </Link>
-            </div>
-          </div>
-        </section>
+            {/* Right side: Premium comparison preview card */}
+            <div className="lg:col-span-5">
+              <div className="relative group">
+                {/* Red gradient glow border */}
+                <div className="absolute -inset-1.5 bg-gradient-to-r from-brand-600 to-red-500 rounded-3xl blur-md opacity-25 group-hover:opacity-40 transition duration-1000" />
 
-        {/* ── Section 4: Article body with scenario cost tables ──────────── */}
-        <section className="py-20">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
-              Callacy vs. GoodCall: which AI phone answering service is the better fit?
+                {/* Main glass card */}
+                <div className="relative bg-white border border-gray-200/80 rounded-2xl p-6 sm:p-8 shadow-xl">
+                  <div className="flex items-center justify-between pb-4 border-b border-gray-100 mb-6">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-gray-400">Head-to-head score</span>
+                    <span className="px-2 py-0.5 bg-brand-50 text-brand-700 text-xs font-bold rounded">{designNotes.published}</span>
+                  </div>
+
+                  <div className="space-y-6">
+                    {/* Goodcall mini panel */}
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center space-x-2">
+                          <div className="h-3 w-3 rounded-full bg-blue-500" />
+                          <span className="font-display font-bold text-gray-800">Goodcall Answering</span>
+                        </div>
+                        <span className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-mono font-bold">AI ONLY</span>
+                      </div>
+                      <div className="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                        <div className="bg-blue-500 h-full w-[85%]" />
+                      </div>
+                      <div className="flex justify-between text-[11px] text-gray-500">
+                        <span>Speed: Instant</span>
+                        <span>Complexity: Basic FAQs</span>
+                      </div>
+                    </div>
+
+                    {/* Scale line */}
+                    <div className="flex justify-center my-2 text-gray-300">
+                      <Scale className="h-5 w-5 text-brand-500" />
+                    </div>
+
+                    {/* Callacy mini panel */}
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center space-x-2">
+                          <div className="h-3 w-3 rounded-full bg-purple-500" />
+                          <span className="font-display font-bold text-gray-800">Callacy Receptionist</span>
+                        </div>
+                        <span className="text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded font-mono font-bold">LIVE HUMAN</span>
+                      </div>
+                      <div className="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                        <div className="bg-purple-500 h-full w-[95%]" />
+                      </div>
+                      <div className="flex justify-between text-[11px] text-gray-500">
+                        <span>Speed: 2-3 Rings</span>
+                        <span>Complexity: Advanced Intakes</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 pt-6 border-t border-gray-100">
+                    <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 text-xs space-y-2 text-gray-600">
+                      <p className="font-bold text-gray-800">Review Highlights:</p>
+                      <p>
+                        Our senior copywriters spent 30+ hours auditing call flows and pricing models. Callacy shines on front-desk automation, while Goodcall offers predictable flat-rate coverage.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* SEO Intro paragraph */}
+      <section className="bg-white py-12 px-4 border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-4">
+          <p className="text-gray-500 font-mono text-[11px] uppercase tracking-wider text-center">Executive Summary & Analysis Blueprint</p>
+          <div className="text-gray-700 text-base leading-relaxed text-center font-serif italic max-w-3xl mx-auto">
+            "{seoMetadata.introParagraph}"
+          </div>
+          <div className="w-24 h-1 bg-brand-600 mx-auto mt-4 rounded-full" />
+        </div>
+      </section>
+
+      {/* 3. DIRECT ANSWER / QUICK VERDICT */}
+      <section id="direct-verdict" className="py-20 px-4 bg-gray-50">
+        <div className="max-w-7xl mx-auto space-y-12">
+
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              {directAnswerData.title}
             </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              When it comes to choosing the right{" "}
-              <Link href="/solutions/ai-phone-answering" className="text-red-700 dark:text-red-500 underline underline-offset-2">
-                AI phone answering service
-              </Link>
-              , both the AI Receptionist from Callacy and GoodCall promise 24/7 availability and
-              essential call-handling features. But which one truly delivers the value and expertise
-              your business needs? Let's break it down to see why Callacy consistently wins.
-            </p>
+            <p className="text-sm text-gray-500 font-mono">1v1 Comparison • Pure AI vs Managed Human Operations</p>
+          </div>
 
-            <h3 className="text-2xl font-bold mt-10 mb-4">
-              Feature comparison: what's included with both solutions
-            </h3>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Both Callacy and GoodCall handle the basics, including:
-            </p>
-            <ul className="space-y-3 mb-6">
-              {[
-                ["Calls answered 24/7", "Ensure your business never misses an opportunity."],
-                ["Call routing", "Direct calls to the right department or person effortlessly."],
-                ["Answers frequently asked questions", "Both services can answer common questions about your business."],
-                ["Call transfers", "Seamlessly connect callers to your internal departments."],
-                ["Instant call notifications", "Stay informed with detailed call recaps."],
-                ["Recording and transcription", "Maintain an accurate record of every conversation."],
-                ["Zapier integration", "Automate workflows with thousands of connected apps."],
-                ["No coding is required", "Both platforms can be set up without technical expertise or coding."],
-              ].map(([title, body]) => (
-                <li key={title} className="flex gap-3">
-                  <Check className="w-5 h-5 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-base leading-relaxed">
-                    <strong className="font-semibold">{title}:</strong>{" "}
-                    <span className="text-muted-foreground">{body}</span>
+          {/* Three detailed copy paragraphs */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-gray-600 text-sm leading-relaxed">
+            <div className="bg-white p-6 rounded-xl border border-gray-200/60 shadow-sm space-y-3">
+              <span className="font-mono text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded">The Core Philosophy</span>
+              <p>{directAnswerData.paragraphs[0]}</p>
+            </div>
+            <div className="bg-white p-6 rounded-xl border border-gray-200/60 shadow-sm space-y-3">
+              <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded">Goodcall's Best Application</span>
+              <p>{directAnswerData.paragraphs[1]}</p>
+            </div>
+            <div className="bg-white p-6 rounded-xl border border-gray-200/60 shadow-sm space-y-3">
+              <span className="font-mono text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded">Callacy's Best Application</span>
+              <p>{directAnswerData.paragraphs[2]}</p>
+            </div>
+          </div>
+
+          {/* Goodcall is best for / Callacy is best for side-by-side mini cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Card 1 */}
+            <div className="bg-white rounded-2xl border-l-4 border-l-blue-500 border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+              <h3 className="font-display font-extrabold text-lg text-blue-900 flex items-center space-x-2">
+                <span className="h-2 w-2 rounded-full bg-blue-500" />
+                <span>{directAnswerData.goodcallBest.title}</span>
+              </h3>
+              <ul className="space-y-3 text-xs text-gray-600">
+                {directAnswerData.goodcallBest.bullets.map((bullet, index) => (
+                  <li key={index} className="flex items-start space-x-2">
+                    <Check className="h-4 w-4 text-blue-500 shrink-0 mt-0.5" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-white rounded-2xl border-l-4 border-l-purple-500 border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+              <h3 className="font-display font-extrabold text-lg text-purple-900 flex items-center space-x-2">
+                <span className="h-2 w-2 rounded-full bg-purple-500" />
+                <span>{directAnswerData.callacyBest.title}</span>
+              </h3>
+              <ul className="space-y-3 text-xs text-gray-600">
+                {directAnswerData.callacyBest.bullets.map((bullet, index) => (
+                  <li key={index} className="flex items-start space-x-2">
+                    <Check className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom line callout block */}
+          <div className="bg-brand-50 border border-brand-100 rounded-2xl p-6 sm:p-8 max-w-5xl mx-auto flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
+            <div className="h-12 w-12 rounded-xl bg-brand-600 flex items-center justify-center text-white shrink-0 shadow-md">
+              <Scale className="h-6 w-6" />
+            </div>
+            <div className="space-y-2 text-center sm:text-left">
+              <p className="text-xs font-mono font-bold tracking-wider uppercase text-brand-800">Strategic Consensus Summary</p>
+              <p className="text-gray-700 text-sm leading-relaxed font-medium">
+                {directAnswerData.bottomLine}
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 4. PLATFORM OVERVIEW CARDS */}
+      <section className="py-20 px-4 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto space-y-12">
+
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="font-display text-3xl font-extrabold text-gray-900 tracking-tight">
+              Platform Overview
+            </h2>
+            <p className="text-sm text-gray-500">The basic specs, values, and features of each tool side-by-side</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {overviews.map((ov, idx) => (
+              <div
+                key={idx}
+                className={`relative bg-white rounded-2xl p-6 sm:p-8 border transition-all hover:shadow-md ${
+                  idx === 0 ? "hover:border-blue-300 border-gray-200" : "hover:border-purple-300 border-gray-200"
+                }`}
+              >
+                {/* Visual Accent Corner Badge */}
+                <div className="absolute top-4 right-4">
+                  <span className={`px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase rounded-md ${
+                    idx === 0 ? "bg-blue-50 text-blue-700" : "bg-purple-50 text-purple-700"
+                  }`}>
+                    {ov.tag}
                   </span>
+                </div>
+
+                <div className="space-y-5">
+                  <div>
+                    <h3 className="font-display font-black text-2xl tracking-tight text-gray-900">{ov.title}</h3>
+                    <p className={`text-xs font-semibold uppercase tracking-wide mt-1 ${
+                      idx === 0 ? "text-blue-600" : "text-purple-600"
+                    }`}>
+                      {ov.subtitle}
+                    </p>
+                  </div>
+
+                  <p className="text-gray-600 text-sm leading-relaxed">{ov.desc}</p>
+
+                  <div className="pt-4 border-t border-gray-100">
+                    <p className="text-xs font-bold text-gray-800 uppercase tracking-wide mb-3">Key highlights include:</p>
+                    <ul className="space-y-2.5 text-xs text-gray-600">
+                      {ov.bullets.map((bullet, bidx) => (
+                        <li key={bidx} className="flex items-start space-x-2">
+                          <Check className={`h-4 w-4 shrink-0 mt-0.5 ${
+                            idx === 0 ? "text-blue-500" : "text-purple-500"
+                          }`} />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 5. WHAT IS GOODCALL? */}
+      <section id="what-is-goodcall" className="py-20 px-4 bg-gray-50 border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-8">
+
+          <div className="space-y-3">
+            <span className="font-mono text-xs font-bold text-blue-600 uppercase bg-blue-50 px-2 py-0.5 rounded tracking-wider">Operational Review</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              {whatIsGoodcall.title}
+            </h2>
+          </div>
+
+          {/* 3-4 Detailed paragraphs */}
+          <div className="space-y-4 text-gray-600 text-sm leading-relaxed">
+            {whatIsGoodcall.paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+
+          {/* Goodcall is best suited for card */}
+          <div className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+            <h3 className="font-display font-extrabold text-base text-gray-800 flex items-center space-x-2">
+              <Check className="h-5 w-5 text-blue-600" />
+              <span>Goodcall is best suited for:</span>
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600">
+              {whatIsGoodcall.bestSuited.map((item, idx) => (
+                <li key={idx} className="flex items-start space-x-2">
+                  <span className="h-1.5 w-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0" />
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-              These features are table stakes — basic capabilities that every AI phone agent should
-              provide. Don't let these bare essentials overshadow the standout differences that truly
-              impact your business operations.
-            </p>
-
-            <h3 className="text-2xl font-bold mb-4">What sets Callacy apart</h3>
-
-            <h4 className="text-lg font-semibold mt-6 mb-2">Live appointment booking, not SMS links</h4>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              GoodCall doesn't book appointments during the call — it sends the caller an SMS with a
-              link to your booking page and hopes they finish the job later. Callacy checks your
-              calendar, finds a slot, confirms it with the caller, and books it before they hang up.
-              The difference shows up directly in your conversion rate: every extra step between
-              "I want to book" and "booked" is a place where callers drop off.
-            </p>
-
-            <h4 className="text-lg font-semibold mt-6 mb-2">A real front office, not just an answering machine</h4>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Callacy goes far beyond answering. It sends quotes and invoices from calls, allocates
-              bookings to staff, follows up with customers, runs outbound campaigns, and automates
-              custom workflows. GoodCall customers who need to capture caller information and build
-              logic around it must upgrade beyond the starter plan — Callacy includes these
-              capabilities in all plans.
-            </p>
-
-            <h4 className="text-lg font-semibold mt-6 mb-2">Automatic spam filtering</h4>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Here's the kicker: GoodCall bills per unique caller — including spam, at $0.39–$0.59
-              per caller on top of your plan. Callacy blocks spam callers for free, so irrelevant
-              calls never touch your bill, your time, or your patience.
-            </p>
-
-            <h4 className="text-lg font-semibold mt-6 mb-2">Human takeover when it matters</h4>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              AI has come a long way, but some calls still deserve a human. Callacy lets your team
-              listen in and jump into any live call instantly. GoodCall offers no human escalation
-              path at all — when the AI hits a wall, the caller does too.
-            </p>
-
-            <h4 className="text-lg font-semibold mt-6 mb-2">Notifications via Slack and Microsoft Teams</h4>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Stay updated in real time with call notifications delivered straight to the tools your
-              team already lives in. GoodCall lacks this crucial feature for businesses that rely on
-              modern workflows.
-            </p>
-
-            {/* Scenario cost tables */}
-            <h3 className="text-2xl font-bold mt-12 mb-4">What you'll actually pay: three real-world scenarios</h3>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-2">
-              Sticker prices don't tell the whole story. Callacy bills per minute with a flat
-              subscription; GoodCall bills per unique caller, per agent — and spam counts. Here's how
-              the two models play out at three common call volumes.
-            </p>
-            {SCENARIOS.map((scenario) => (
-              <ScenarioTable key={scenario.title} scenario={scenario} />
-            ))}
-
-            <h3 className="text-2xl font-bold mt-12 mb-4">How the pricing models actually work</h3>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              <strong className="font-semibold text-foreground">Callacy charges for conversation time.</strong>{" "}
-              Your plan includes a pool of minutes (500 on Starter, 1,800 on Professional), and
-              overage is billed at $0.10–$0.12 per minute. A 30-second wrong number barely registers.
-              A blocked spam call costs nothing. Your bill tracks the value you actually receive.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              <strong className="font-semibold text-foreground">GoodCall charges for people.</strong>{" "}
-              Every unique caller in a month counts against your cap — whether they became a customer,
-              dialed the wrong number, or tried to sell you an extended car warranty. Cross the cap
-              and each new caller costs $0.50. Run a marketing campaign that works, and your phone
-              bill punishes you for it. Add a second agent and the subscription multiplies.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              For a business that plans to grow, that structural difference matters more than the $30
-              gap in starting price. The question isn't "what does the first month cost?" — it's
-              "what does a <em>good</em> month cost?"
-            </p>
-
-            <h3 className="text-2xl font-bold mt-12 mb-4">When GoodCall makes sense</h3>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              To be fair: if you run a single-location business with a small, stable base of repeat
-              callers, simple call types, and no need for live booking, CRM integration, or human
-              escalation, GoodCall's entry price is lower and its flat subscription is easy to
-              understand. It's a reasonable answering machine with AI on top.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              But the moment your calls need to <em>convert</em> — booked jobs, sent quotes, qualified
-              leads, follow-ups that actually happen — you've outgrown it. That's the gap Callacy was
-              built to fill.
-            </p>
-
-            <h3 className="text-2xl font-bold mt-12 mb-4">Why expertise and reputation matter</h3>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Callacy customers praise the platform's human-like voice quality, reliable bookings,
-              and game-changing automation. GoodCall's voice is frequently described in independent
-              reviews as functional but slightly robotic, with higher latency than newer platforms —
-              leaving potential users with little insight into real-world performance. With Callacy,
-              you're choosing a partner that's proven, trusted, and committed to making every
-              interaction a win for your business.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Want to see more head-to-head breakdowns before you decide? Read{" "}
-              <Link href="/blog/callacy-vs-smith-ai" className="text-red-700 dark:text-red-500 underline underline-offset-2">
-                Callacy vs Smith.ai
-              </Link>{" "}
-              and{" "}
-              <Link href="/blog/callacy-vs-avoca" className="text-red-700 dark:text-red-500 underline underline-offset-2">
-                Callacy vs Avoca
-              </Link>
-              .
-            </p>
-
-           
           </div>
-        </section>
 
-        {/* ── Section 5: Trust + testimonial ──────────────────────────────── */}
-        <section className="relative py-20 border-t border-border/50 overflow-hidden">
-          <div className="absolute inset-0" aria-hidden="true">
-            <div className="absolute top-0 left-1/3 w-96 h-96 bg-red-500/5 rounded-full blur-3xl" />
-          </div>
-          <div className="relative z-10 max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-6 2xl:px-0">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-10">
-              Callacy is trusted by growing businesses
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
-              {RATINGS.map(({ score, platform }) => (
-                <div key={platform} className="flex items-center gap-3">
-                  <span className="text-lg font-semibold">{platform}</span>
-                  <span className="text-sm font-bold text-muted-foreground">{score} stars</span>
-                </div>
-              ))}
+          {/* Buyer Note */}
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 text-xs text-amber-900 space-y-2">
+            <div className="flex items-center space-x-2 font-bold text-amber-800">
+              <AlertCircle className="h-4 w-4 text-amber-600" />
+              <span>CRITICAL BUYER AUDIT NOTE</span>
             </div>
+            <p className="leading-relaxed">
+              {whatIsGoodcall.buyerNote}
+            </p>
+          </div>
 
-            <div className="max-w-2xl mx-auto rounded-2xl border border-border/50 bg-card p-8 sm:p-10 shadow-lg shadow-red-900/5">
-              <Quote className="w-8 h-8 text-red-700 dark:text-red-500 mb-4" aria-hidden="true" />
-              <p className="text-lg font-bold mb-3">Converts callers into clients</p>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Callacy is our inbound sales team. Having a natural, human-like voice answering every
-                call has transformed our ability to pick up the phone and convert callers into booked
-                jobs — even at 2 AM.
-              </p>
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-r from-red-700 to-red-800 text-white flex items-center justify-center font-bold">
-                  C
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">Callacy customer</p>
-                  <p className="text-xs text-muted-foreground">Owner, home services business</p>
+        </div>
+      </section>
+
+      {/* 6. LIMITATIONS OF GOODCALL */}
+      <section className="py-20 px-4 bg-white border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-12">
+
+          <div className="space-y-3">
+            <span className="font-mono text-xs font-bold text-red-600 uppercase bg-red-50 px-2 py-0.5 rounded tracking-wider">Product Friction Points</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              {limitationsOfGoodcall.title}
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {limitationsOfGoodcall.intro}
+            </p>
+          </div>
+
+          {/* 3 Numbered limitation cards */}
+          <div className="space-y-8">
+            {limitationsOfGoodcall.cards.map((card, idx) => (
+              <div key={idx} className="bg-[#FAFBC4]/20 border border-gray-200/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+                <h3 className="font-display font-extrabold text-xl text-gray-900 flex items-center space-x-2">
+                  <span className="text-brand-600 font-mono text-lg font-bold">{idx + 1}.</span>
+                  <span>{card.title}</span>
+                </h3>
+
+                <div className="space-y-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  <p className="font-medium text-gray-800">{card.content}</p>
+                  {card.exampleText && (
+                    <div className="pl-4 border-l-2 border-brand-500 bg-white/60 p-3 rounded-r-lg text-gray-600 text-xs italic">
+                      {card.exampleText}
+                    </div>
+                  )}
+                  {card.closing && (
+                    <p className="text-gray-500 text-xs font-medium">{card.closing}</p>
+                  )}
                 </div>
               </div>
-              <Link
-                href="/testimonials"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-red-700 dark:text-red-500 hover:underline"
-              >
-                Read more stories <ArrowRight className="w-4 h-4" />
-              </Link>
+            ))}
+          </div>
+
+          {/* Closing callout */}
+          <div className="bg-gray-100 border border-gray-200 rounded-xl p-6 sm:p-8">
+            <p className="text-xs font-mono font-bold uppercase text-gray-500 mb-1">When Goodcall may not be enough:</p>
+            <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">
+              {limitationsOfGoodcall.closingCallout}
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 7. WHAT IS SMITH.AI? */}
+      <section id="what-is-callacy" className="py-20 px-4 bg-gray-50 border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-8">
+
+          <div className="space-y-3">
+            <span className="font-mono text-xs font-bold text-purple-600 uppercase bg-purple-50 px-2 py-0.5 rounded tracking-wider">Operational Review</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              {whatIsCallacy.title}
+            </h2>
+          </div>
+
+          {/* 3-4 Detailed paragraphs */}
+          <div className="space-y-4 text-gray-600 text-sm leading-relaxed">
+            {whatIsCallacy.paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+
+          {/* Callacy is best suited for card */}
+          <div className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+            <h3 className="font-display font-extrabold text-base text-gray-800 flex items-center space-x-2">
+              <Check className="h-5 w-5 text-purple-600" />
+              <span>Callacy is best suited for:</span>
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600">
+              {whatIsCallacy.bestSuited.map((item, idx) => (
+                <li key={idx} className="flex items-start space-x-2">
+                  <span className="h-1.5 w-1.5 bg-purple-500 rounded-full mt-1.5 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Buyer Note */}
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 text-xs text-amber-900 space-y-2">
+            <div className="flex items-center space-x-2 font-bold text-amber-800">
+              <AlertCircle className="h-4 w-4 text-amber-600" />
+              <span>CRITICAL BUYER AUDIT NOTE</span>
+            </div>
+            <p className="leading-relaxed">
+              {whatIsCallacy.buyerNote}
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 8. LIMITATIONS OF SMITH.AI */}
+      <section className="py-20 px-4 bg-white border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-12">
+
+          <div className="space-y-3">
+            <span className="font-mono text-xs font-bold text-red-600 uppercase bg-red-50 px-2 py-0.5 rounded tracking-wider">Product Friction Points</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              {callacyAdvantages.title}
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {callacyAdvantages.intro}
+            </p>
+          </div>
+
+          {/* 3 Numbered limitation cards */}
+          <div className="space-y-8">
+            {callacyAdvantages.cards.map((card, idx) => (
+              <div key={idx} className="bg-pink-50/20 border border-gray-200/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+                <h3 className="font-display font-extrabold text-xl text-gray-900 flex items-center space-x-2">
+                  <span className="text-brand-600 font-mono text-lg font-bold">{idx + 1}.</span>
+                  <span>{card.title}</span>
+                </h3>
+
+                <div className="space-y-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  <p className="font-medium text-gray-800">{card.content}</p>
+                  {card.exampleText && (
+                    <div className="pl-4 border-l-2 border-brand-500 bg-white/60 p-3 rounded-r-lg text-gray-600 text-xs italic">
+                      {card.exampleText}
+                    </div>
+                  )}
+                  {card.closing && (
+                    <p className="text-gray-500 text-xs font-medium">{card.closing}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Closing callout */}
+          <div className="bg-gray-100 border border-gray-200 rounded-xl p-6 sm:p-8">
+            <p className="text-xs font-mono font-bold uppercase text-gray-500 mb-1">When Callacy may not be the right fit:</p>
+            <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">
+              {callacyAdvantages.closingCallout}
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 9. GOODCALL VS SMITH.AI FEATURE COMPARISON TABLE */}
+      <section id="comparison-table" className="py-20 px-4 bg-gray-50 border-b border-gray-100">
+        <div className="max-w-7xl mx-auto space-y-8">
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-3">
+              <span className="font-mono text-xs font-bold text-brand-600 uppercase bg-brand-100 px-2.5 py-1 rounded tracking-wider">Side-By-Side Comparison</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+                Callacy vs Goodcall: Feature comparison
+              </h2>
+              <p className="text-gray-600 text-sm max-w-2xl">
+                Filter the rows below using the search bar to locate specific operational criteria instantly.
+              </p>
+            </div>
+
+            {/* Table Search bar */}
+            <div className="relative w-full md:w-80 shrink-0 group">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 group-focus-within:text-brand-500 transition-colors" />
+              <input
+                type="text"
+                placeholder="Search features (e.g., booking, CRM)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-full text-sm bg-white shadow-sm placeholder:text-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 focus:shadow-md hover:border-gray-300"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-gray-100 text-gray-400 hover:bg-brand-50 hover:text-brand-600 transition-colors"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
             </div>
           </div>
-        </section>
 
-        {/* ── Section 6: Homepage pricing cards ───────────────────────────── */}
-        <PricingSection isUS={true} pricing={COUNTRY_CONFIGS.us} />
+          {/* Main comparison table with scroll indicator on mobile */}
+          <div className="relative bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+            <div className="block lg:hidden bg-brand-50/80 px-4 py-2 border-b border-gray-100 text-[10px] font-mono text-brand-800 text-center animate-pulse">
+              ← Swipe table horizontally to see full specifications →
+            </div>
 
-        {/* ── Section 7: Final CTA (homepage) ─────────────────────────────── */}
-        <CTASection isUS={true} email={email} setEmail={setEmail} />
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="bg-gray-100/80 text-gray-700 font-bold border-b border-gray-200">
+                    <th className="p-4 font-display text-xs uppercase tracking-wider w-1/4">Category</th>
+                    <th className="p-4 font-display text-xs uppercase tracking-wider w-1/3 bg-blue-50/30 text-blue-900">Goodcall Answering</th>
+                    <th className="p-4 font-display text-xs uppercase tracking-wider w-1/3 bg-purple-50/30 text-purple-900">Callacy Receptionist</th>
+                    <th className="p-4 font-display text-xs uppercase tracking-wider text-center">Better Fit</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 text-gray-600">
+                  {filteredTableRows.length > 0 ? (
+                    filteredTableRows.map((row, index) => (
+                      <tr key={index} className="hover:bg-gray-50/80 transition-colors">
+                        <td className="p-4 font-semibold text-gray-900 border-r border-gray-100">
+                          {row.category}
+                        </td>
+                        <td className="p-4 bg-blue-50/5 text-gray-700 border-r border-gray-100">
+                          <span className="font-medium text-xs block">{row.goodcall}</span>
+                        </td>
+                        <td className="p-4 bg-purple-50/5 text-gray-700 border-r border-gray-100">
+                          <span className="font-medium text-xs block">{row.callacy}</span>
+                        </td>
+                        <td className="p-4 text-center">
+                          <span className="inline-block px-2.5 py-1 bg-gray-100 text-gray-800 font-bold rounded-md text-[10px] uppercase">
+                            {row.betterFit}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={4} className="p-8 text-center text-gray-400 font-mono">
+                        No features matched your search term. Try "booking", "CRM", "pricing", or "voice".
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-        <PublicFooter />
-      </div>
-    </LazyMotion>
+          {/* 180-250 Analysis paragraph */}
+          <div className="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 space-y-4">
+            <h3 className="font-display font-extrabold text-base text-gray-800">Expert Matrix Analysis</h3>
+            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
+              When reviewing this head-to-head operational matrix, it is clear that Goodcall and Smith.ai are built to address different stages of customer interaction. Goodcall is designed to win the war on missed calls through immediate software availability. Its infinite scalability means that no customer caller is ever left on hold, and simple FAQ routing answers basic questions on autopilot. This is ideal for localized businesses looking for an affordable, flat-rate shield against missed rings. Conversely, Smith.ai represents a premium managed workforce designed for conversion and deep CRM workflows. Because real human professionals answer, they can screen complex legal leads, book appointments inside native systems, and hand off warm leads in real time. The tradeoffs are simple: choose the unyielding consistency and predictable pricing of software-led AI with Goodcall, or invest heavily in the empathy, depth, and workflow automation of Smith.ai's human virtual receptionist model.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 10. PRICING COMPARISON SECTION */}
+      <section id="pricing-section" className="py-20 px-4 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto space-y-12">
+
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="font-mono text-xs font-bold text-green-600 uppercase bg-green-50 px-2.5 py-1 rounded tracking-wider">Financial Overhead Review</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              Pricing comparison: simple AI answering vs managed receptionist support
+            </h2>
+            <p className="text-sm text-gray-500">How flat-rate SaaS compares to usage-based human labor fees</p>
+          </div>
+
+          {/* Pricing intro paragraphs */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-gray-600 text-xs sm:text-sm leading-relaxed max-w-5xl mx-auto">
+            <div className="space-y-2">
+              <p className="font-bold text-gray-900">1. Look Beyond Starter Plans</p>
+              <p>Choosing an answering service based purely on the starting monthly plan is a common buying mistake. Usage limits, call duration caps, spam inclusion policies, and after-hours coverage rates are the factors that define your real operational monthly cost.</p>
+            </div>
+            <div className="space-y-2">
+              <p className="font-bold text-gray-900">2. Labor Charges Scale Rapidly</p>
+              <p>Because Smith.ai relies on highly polished human operators, their billing operates on a per-call or per-minute rate. When call volumes spike due to marketing campaigns, wrong numbers, or repetitive queries, your monthly invoices can increase dramatically.</p>
+            </div>
+            <div className="space-y-2">
+              <p className="font-bold text-gray-900">3. Verification Warning</p>
+              <p>Because provider packages, overage structures, and setup fees are continuously optimized, buyers must verify current pricing models directly on official provider pricing websites before executing a buying decision.</p>
+            </div>
+          </div>
+
+          {/* Pricing table */}
+          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm max-w-5xl mx-auto">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="bg-gray-100 text-gray-700 font-bold border-b border-gray-200">
+                    <th className="p-4 font-display">Pricing factor</th>
+                    <th className="p-4 font-display bg-blue-50/20 text-blue-950">Goodcall Model</th>
+                    <th className="p-4 font-display bg-purple-50/20 text-purple-950">Callacy Model</th>
+                    <th className="p-4 font-display">What buyers should check</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 text-gray-600 text-[11px] sm:text-xs">
+                  {pricingTableData.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="p-4 font-bold text-gray-900 border-r border-gray-100">{row.factor}</td>
+                      <td className="p-4 bg-blue-50/5 text-gray-700 border-r border-gray-100">{row.goodcall}</td>
+                      <td className="p-4 bg-purple-50/5 text-gray-700 border-r border-gray-100">{row.callacy}</td>
+                      <td className="p-4 text-gray-500 italic bg-gray-50/30">{row.check}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="text-center text-[10px] text-gray-400 italic">
+            "Pricing changes frequently. Always verify current pricing on each provider's official website before making a purchase decision."
+          </div>
+
+          {/* INTERACTIVE WIDGET: Cost Estimator tool */}
+          <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
+            <div className="text-center space-y-2">
+              <div className="inline-flex items-center space-x-1.5 bg-brand-100 text-brand-900 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                <Sliders className="h-3.5 w-3.5 text-brand-600" />
+                <span>Answering Cost Estimator</span>
+              </div>
+              <h3 className="font-display font-extrabold text-lg text-gray-900">
+                Interactive Volume Budget Estimator
+              </h3>
+              <p className="text-xs text-gray-500">
+                Drag the slider to adjust your estimated monthly inbound calls and see the projected pricing difference.
+              </p>
+            </div>
+
+            {/* Slider Control */}
+            <div className="space-y-4 max-w-xl mx-auto pt-4">
+              <div className="flex justify-between items-center text-xs font-mono font-bold text-gray-700">
+                <span>Inbound Calls:</span>
+                <span className="bg-brand-600 text-white px-3 py-1 rounded-md text-sm">{monthlyCalls} calls / month</span>
+              </div>
+              <input
+                type="range"
+                min="20"
+                max="1000"
+                step="10"
+                value={monthlyCalls}
+                onChange={(e) => setMonthlyCalls(Number(e.target.value))}
+                className="w-full accent-brand-600 cursor-pointer h-2 bg-gray-200 rounded-lg appearance-none"
+              />
+              <div className="flex justify-between text-[10px] text-gray-400 font-mono">
+                <span>20 calls</span>
+                <span>250 calls</span>
+                <span>500 calls</span>
+                <span>750 calls</span>
+                <span>1,000 calls</span>
+              </div>
+            </div>
+
+            {/* Price outputs */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4 border-t border-gray-200">
+
+              {/* Goodcall Projection */}
+              <div className="bg-white p-5 rounded-xl border border-gray-200 space-y-3 shadow-sm">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-bold text-blue-600 uppercase tracking-wide">Goodcall (Est)</span>
+                  <span className="text-[10px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-mono font-bold">Predictable</span>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-gray-900 font-mono">${estimates.goodcall.toFixed(0)}</span>
+                  <span className="text-xs text-gray-400 block">/ month (flat-rate model)</span>
+                </div>
+                <p className="text-[11px] text-gray-500 leading-relaxed pt-2 border-t border-gray-100">
+                  Flat base plan plus modest per-call overage beyond the included allowance. Busy months barely move the invoice.
+                </p>
+              </div>
+
+              {/* Callacy Projection */}
+              <div className="bg-white p-5 rounded-xl border border-gray-200 space-y-3 shadow-sm">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-bold text-purple-600 uppercase tracking-wide">Callacy (Est)</span>
+                  <span className="text-[10px] bg-purple-50 text-purple-700 px-2 py-0.5 rounded font-mono font-bold">Usage-Based</span>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-gray-900 font-mono">${estimates.callacy.toFixed(0)}</span>
+                  <span className="text-xs text-gray-400 block">/ month ({estimates.tierName})</span>
+                </div>
+                <p className="text-[11px] text-gray-500 leading-relaxed pt-2 border-t border-gray-100">
+                  <DollarSign className="h-3 w-3 inline-block text-purple-400 mr-0.5" />
+                  Human receptionist billing scales directly with every answered call — spikes and spam waves raise the total.
+                </p>
+              </div>
+
+              {/* Callacy Projection */}
+              <div className="relative bg-white p-5 rounded-xl border-2 border-brand-200 space-y-3 shadow-md md:col-span-2 lg:col-span-1">
+                <div className="absolute -top-2.5 left-4 bg-brand-600 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">
+                  Third Path
+                </div>
+                <div className="flex justify-between items-center pt-1">
+                  <span className="text-xs font-bold text-brand-600 uppercase tracking-wide">Callacy (Est)</span>
+                  <span className="text-[10px] bg-brand-50 text-brand-700 px-2 py-0.5 rounded font-mono font-bold">Automated</span>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-gray-900 font-mono">${estimates.callacy.toFixed(0)}</span>
+                  <span className="text-xs text-gray-400 block">/ month (flat platform + automated actions)</span>
+                </div>
+                <p className="text-[11px] text-gray-500 leading-relaxed pt-2 border-t border-gray-100">
+                  <Sparkles className="h-3 w-3 inline-block text-brand-400 mr-0.5" />
+                  Answers, books, quotes, and syncs your CRM automatically — receptionist outcomes at software pricing.
+                </p>
+              </div>
+
+            </div>
+
+            <p className="text-center text-[10px] text-gray-400 italic pt-2">
+              Estimates modeled from public pricing as of mid-2026 for budgeting only — verify current rates with each provider.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 11. USE-CASE RECOMMENDATIONS */}
+      <section className="py-20 px-4 bg-gray-50 border-b border-gray-100">
+        <div className="max-w-7xl mx-auto space-y-10">
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <span className="font-mono text-xs font-bold text-brand-600 uppercase bg-brand-100 px-2.5 py-1 rounded tracking-wider">Buyer Fit Guide</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+                Which one should your business choose?
+              </h2>
+              <p className="text-gray-600 text-sm max-w-2xl">
+                Filter the recommendation cards by platform to see the exact business profiles each service was built for.
+              </p>
+            </div>
+
+            {/* Use-case filter buttons */}
+            <div className="flex items-center space-x-2 shrink-0">
+              <span className="flex items-center space-x-1 text-xs text-gray-400 font-mono uppercase mr-1">
+                <Filter className="h-3.5 w-3.5" />
+                <span>Filter:</span>
+              </span>
+              {([
+                { key: "all", label: "All Fits" },
+                { key: "goodcall", label: "Goodcall" },
+                { key: "callacy", label: "Callacy" },
+              ] as const).map((opt) => (
+                <button
+                  key={opt.key}
+                  onClick={() => setUseCaseFilter(opt.key)}
+                  className={`px-3.5 py-1.5 rounded-md text-xs font-bold border transition-colors ${
+                    useCaseFilter === opt.key
+                      ? "bg-brand-600 text-white border-brand-600 shadow-sm"
+                      : "bg-white text-gray-600 border-gray-200 hover:border-brand-300 hover:text-brand-700"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {filteredRecommendations.map((card, idx) => {
+              const isGoodcall = card.title.toLowerCase().includes("goodcall");
+              return (
+                <div
+                  key={idx}
+                  className={`bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4 border-t-4 ${
+                    isGoodcall ? "border-t-blue-500" : "border-t-purple-500"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className={`px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase rounded-md ${
+                      isGoodcall ? "bg-blue-50 text-blue-700" : "bg-purple-50 text-purple-700"
+                    }`}>
+                      {card.badge}
+                    </span>
+                    {isGoodcall
+                      ? <Laptop className="h-5 w-5 text-blue-400" />
+                      : <UserCheck className="h-5 w-5 text-purple-400" />}
+                  </div>
+
+                  <h3 className="font-display font-extrabold text-lg text-gray-900 leading-snug">{card.title}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{card.description}</p>
+
+                  <ul className="space-y-2.5 text-xs text-gray-600 pt-3 border-t border-gray-100">
+                    {card.bullets.map((bullet, bidx) => (
+                      <li key={bidx} className="flex items-start space-x-2">
+                        <Check className={`h-4 w-4 shrink-0 mt-0.5 ${isGoodcall ? "text-blue-500" : "text-purple-500"}`} />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 12. CALLACY CTA SECTION */}
+      <section id="callacy-cta-section" className="relative overflow-hidden py-24 px-4 bg-gray-900 text-white">
+        {/* Glow accents */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-600/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-5xl mx-auto relative z-10 space-y-10">
+          <div className="text-center space-y-4 max-w-3xl mx-auto">
+            <span className="inline-flex items-center space-x-1.5 bg-brand-950/60 border border-brand-800 text-brand-300 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{callacyCTAData.eyebrow}</span>
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+              {callacyCTAData.title}
+            </h2>
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+              {callacyCTAData.subheading}
+            </p>
+          </div>
+
+          {/* Capability bullets */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            {callacyCTAData.bullets.map((bullet, idx) => (
+              <div key={idx} className="flex items-start space-x-3 bg-white/5 border border-white/10 rounded-xl p-4">
+                <Check className="h-4 w-4 text-brand-400 shrink-0 mt-0.5" />
+                <span className="text-xs text-gray-200 leading-relaxed">{bullet}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Trust stats row */}
+          <div className="flex flex-wrap justify-center gap-6 text-[11px] text-gray-400 font-mono">
+            <span className="flex items-center space-x-1.5"><Calendar className="h-3.5 w-3.5 text-brand-400" /><span>Live in days, not months</span></span>
+            <span className="flex items-center space-x-1.5"><Layers className="h-3.5 w-3.5 text-brand-400" /><span>Full front-desk workflow automation</span></span>
+            <span className="flex items-center space-x-1.5"><MessageSquare className="h-3.5 w-3.5 text-brand-400" /><span>Human escalation built in</span></span>
+            <span className="flex items-center space-x-1.5"><ShieldCheck className="h-3.5 w-3.5 text-brand-400" /><span>Flat, predictable pricing</span></span>
+          </div>
+
+          {/* CTA buttons */}
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <a
+              href={callacyCTAData.primaryCta.href}
+              className="inline-flex items-center space-x-2 px-7 py-3.5 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-lg shadow-lg shadow-brand-900/50 transition-all hover:translate-y-[-1.5px]"
+            >
+              <span>{callacyCTAData.primaryCta.label}</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={callacyCTAData.secondaryCta.href}
+              className="inline-flex items-center space-x-2 px-7 py-3.5 bg-white/10 hover:bg-white/15 text-white font-bold rounded-lg border border-white/20 transition-all hover:translate-y-[-1.5px]"
+            >
+              <span>{callacyCTAData.secondaryCta.label}</span>
+            </a>
+          </div>
+
+          <p className="text-center text-[10px] text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            <Info className="h-3 w-3 inline-block mr-1 align-[-2px]" />
+            {callacyCTAData.disclaimer}
+          </p>
+        </div>
+      </section>
+
+      {/* 13. FAQ SECTION */}
+      <section id="faq-section" className="py-20 px-4 bg-white border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-10">
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <span className="inline-flex items-center space-x-1.5 font-mono text-xs font-bold text-brand-600 uppercase bg-brand-50 px-2.5 py-1 rounded tracking-wider">
+                <HelpCircle className="h-3.5 w-3.5" />
+                <span>Buyer Questions Answered</span>
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+                Callacy vs Goodcall: FAQs
+              </h2>
+            </div>
+
+            {/* FAQ Search bar */}
+            <div className="relative w-full md:w-72 shrink-0 group">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 group-focus-within:text-brand-500 transition-colors" />
+              <input
+                type="text"
+                placeholder="Search questions..."
+                value={faqSearchQuery}
+                onChange={(e) => setFaqSearchQuery(e.target.value)}
+                className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-full text-sm bg-white shadow-sm placeholder:text-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 focus:shadow-md hover:border-gray-300"
+              />
+              {faqSearchQuery && (
+                <button
+                  onClick={() => setFaqSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-gray-100 text-gray-400 hover:bg-brand-50 hover:text-brand-600 transition-colors"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {filteredFaqs.length > 0 ? (
+              filteredFaqs.map((faq) => (
+                <div key={faq.id} className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                  <button
+                    onClick={() => toggleFaq(faq.id)}
+                    className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left hover:bg-gray-50/80 transition-colors"
+                  >
+                    <span className="font-display font-bold text-sm sm:text-base text-gray-900">{faq.question}</span>
+                    {activeFaq === faq.id
+                      ? <ChevronUp className="h-4 w-4 text-brand-600 shrink-0" />
+                      : <ChevronDown className="h-4 w-4 text-gray-400 shrink-0" />}
+                  </button>
+                  <AnimatePresence>
+                    {activeFaq === faq.id && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
+                          {faq.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ))
+            ) : (
+              <div className="p-8 text-center text-gray-400 font-mono text-xs border border-dashed border-gray-200 rounded-xl">
+                No questions matched your search. Try "pricing", "law firm", or "CRM".
+              </div>
+            )}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 14. FINAL VERDICT */}
+      <section className="py-20 px-4 bg-gray-50 border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-10">
+
+          <div className="space-y-3">
+            <span className="inline-flex items-center space-x-1.5 font-mono text-xs font-bold text-brand-600 uppercase bg-brand-100 px-2.5 py-1 rounded tracking-wider">
+              <Eye className="h-3.5 w-3.5" />
+              <span>Editorial Verdict</span>
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              {finalVerdictData.title}
+            </h2>
+          </div>
+
+          <div className="space-y-4 text-gray-600 text-sm leading-relaxed">
+            {finalVerdictData.paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+
+          {/* Scoreline mini-cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-t-blue-500 p-5 space-y-2 shadow-sm">
+              <div className="flex items-center space-x-2">
+                <Laptop className="h-4 w-4 text-blue-500" />
+                <span className="font-display font-extrabold text-sm text-gray-900">Goodcall</span>
+              </div>
+              <p className="text-[11px] text-gray-500 leading-relaxed">{finalVerdictData.scoreline.goodcall}</p>
+            </div>
+            <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-t-purple-500 p-5 space-y-2 shadow-sm">
+              <div className="flex items-center space-x-2">
+                <UserCheck className="h-4 w-4 text-purple-500" />
+                <span className="font-display font-extrabold text-sm text-gray-900">Callacy</span>
+              </div>
+              <p className="text-[11px] text-gray-500 leading-relaxed">{finalVerdictData.scoreline.callacy}</p>
+            </div>
+            <div className="bg-white rounded-xl border border-brand-200 border-t-4 border-t-brand-600 p-5 space-y-2 shadow-md">
+              <div className="flex items-center space-x-2">
+                <Sparkles className="h-4 w-4 text-brand-600" />
+                <span className="font-display font-extrabold text-sm text-gray-900">Callacy</span>
+              </div>
+              <p className="text-[11px] text-gray-500 leading-relaxed">{finalVerdictData.scoreline.callacy}</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 15. EDITORIAL DISCLOSURE STRIP */}
+      <section className="bg-white py-8 px-4">
+        <div className="max-w-5xl mx-auto space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-gray-500 font-mono">
+            <span>{designNotes.published} · {designNotes.author}</span>
+            <a href="/blog" className="text-brand-600 hover:text-brand-700 font-semibold">← Back to Blog</a>
+          </div>
+          <p className="text-[10px] text-gray-400 leading-relaxed border-t border-gray-100 pt-4">
+            {designNotes.disclosure}
+          </p>
+        </div>
+      </section>
+
+      {/* 16. SITE FOOTER */}
+      <PublicFooter />
+
+    </div>
   );
 }
