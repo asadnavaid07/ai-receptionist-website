@@ -26,6 +26,7 @@ export default function TheAnatomyOfAIPhoneAgent() {
               <h1 className="text-3xl sm:text-4xl lg:text-4xl font-bold mb-6">
                 The Anatomy of an AI Phone Agent: A Complete Overview
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 5, 2026</p>
                <img 
                   src="/ai-agent-anatomy-diagram.webp" 
                   alt="AI Agent Anatomy Diagram showing the 5 core components: Perception, Understanding, Decision-Making, Memory, and Action modules"

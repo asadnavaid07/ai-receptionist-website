@@ -37,6 +37,7 @@ export default function HowToBuildAIReceptionists() {
               <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
                 How to Build AI Receptionists
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 26, 2026</p>
               <img
                 src="/BlogPictures/how-to-build-ai-receptionists.webp"
                 alt="How to Build AI Receptionists"

@@ -45,6 +45,7 @@ export default function BlogPost() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight mb-6 bg-gradient-to-r from-green-600 via-emerald-600 to-blue-600 bg-clip-text text-transparent">
               The Ultimate White Label Voice AI Checklist: 25 Features Agencies Must Demand in 2026
             </h1>
+            <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 20, 2026</p>
             
             <div className="flex flex-wrap items-center gap-6 mb-12 pb-8 border-b border-slate-200 dark:border-slate-700">
               <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">

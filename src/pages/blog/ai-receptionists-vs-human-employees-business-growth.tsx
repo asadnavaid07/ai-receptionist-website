@@ -94,6 +94,7 @@ export default function AIReceptionistsVsHumanEmployees() {
                   Effective for Business Growth?
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 12, 2026</p>
                <img 
                   src="/BlogPictures/AI-Receptionists-vs-Human-Employees.webp" 
                   alt="AI Receptionists vs Human Employees comparison"

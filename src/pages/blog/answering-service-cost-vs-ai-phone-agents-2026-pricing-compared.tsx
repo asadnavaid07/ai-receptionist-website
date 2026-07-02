@@ -31,6 +31,7 @@ const BlogPost = () => {
       <article className="max-w-6xl md:ml-20 mx-auto px-4 py-12 prose prose-lg prose-gray mt-10 dark:prose-invert">
             <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
         <h1>Answering Service Cost vs AI Phone Agents 2026 Pricing Compared</h1>
+<p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 23, 2026</p>
   <img 
                 src="/BlogPictures/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared.webp" 
                 alt="answering-service-cost-vs-ai-phone-agents-2026-pricing-compared "

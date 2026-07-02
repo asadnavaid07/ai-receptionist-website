@@ -162,7 +162,7 @@ export default function BestAIReceptionistsAustralia() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on June 6, 2026</span>
               <span>•</span>
               <span>16 min read</span>
               <span>•</span>

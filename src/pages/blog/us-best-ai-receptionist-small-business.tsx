@@ -811,7 +811,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on May 18, 2026</span>
               <span>•</span>
               <span>9 min read</span>
             </div>

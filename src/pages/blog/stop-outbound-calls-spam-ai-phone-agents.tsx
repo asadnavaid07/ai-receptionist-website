@@ -106,6 +106,7 @@ export default function StopOutboundCallsSpamBlog() {
             <h1 className="text-4xl md:text-5xl font-bold  mb-6 leading-tight">
               How to Stop Outbound Calls From Being Labeled as Spam Using AI Phone Agents
             </h1>
+            <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 8, 2026</p>
            
             <div className="flex items-center gap-6 text-muted-foreground mb-8">
               <div className="flex items-center gap-2">

@@ -176,7 +176,7 @@ export default function TraditionalSystemsVsCallacyAI() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on May 25, 2026</span>
               <span>•</span>
               <span>9 min read</span>
             </div>

@@ -38,6 +38,7 @@ export default function VoiceAICallManagementBlog() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
               <strong>How Voice AI Powers Smarter Call Management for Receptionists</strong>
             </h1>
+            <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 15, 2026</p>
             
             {/* Meta information */}
             <div className="flex flex-wrap items-center gap-6 mb-12 pb-8 border-b border-slate-200 dark:border-slate-700">

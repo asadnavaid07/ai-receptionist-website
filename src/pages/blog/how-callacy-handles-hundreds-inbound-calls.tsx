@@ -242,7 +242,7 @@ export default function HowCallacyHandlesHundredsInboundCalls() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 26, 2026</span>
               <span>•</span>
               <span>12 min read</span>
               <span>•</span>

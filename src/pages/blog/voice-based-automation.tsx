@@ -79,6 +79,7 @@ export default function VoiceBasedAutomation() {
                   Let Your Voice Drive Workflow
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on February 10, 2025</p>
               
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
                 With Callacy, when a customer speaks to our AI, it's not just having a conversation — the AI can execute actions in real time. Book appointments, create tickets, modify orders, send follow-ups, log data — all initiated by voice.

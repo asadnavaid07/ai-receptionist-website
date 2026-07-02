@@ -218,7 +218,7 @@ export default function AIReceptionistMedicalClinicsAustralia() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 25, 2026</span>
               <span>•</span>
               <span>11 min read</span>
               <span>•</span>

@@ -80,6 +80,7 @@ export default function AppointmentSchedulingAI() {
                   Book Meetings Without Human Help
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on January 11, 2025</p>
               
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
                 Our AI can handle the entire scheduling process in a natural conversation. Whether it's a patient booking a doctor visit, a client scheduling a demo, or a customer reserving a service slot — the AI finds an available time, confirms it, and records it, all on the same call.

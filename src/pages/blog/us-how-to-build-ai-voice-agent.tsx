@@ -164,7 +164,7 @@ export default function USHowToBuildAIVoiceAgent() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on May 19, 2026</span>
               <span>•</span>
               <span>12 min read</span>
             </div>

@@ -58,6 +58,7 @@ export default function BestAIAppointmentBookingHealthcare() {
                   <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
                     Best AI Appointment Booking for Healthcare
                   </h1>
+                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 22, 2026</p>
                 </div>
 
                 <img 

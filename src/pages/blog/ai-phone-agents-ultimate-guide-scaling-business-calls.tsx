@@ -90,6 +90,7 @@ export default function AIPhoneAgentsUltimateGuide() {
                   Scaling Business Calls Without Losing the Human Feel
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 11, 2026</p>
                <img 
                   src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls.webp" 
                   alt="ai-phone-agents-ultimate-guide-scaling-business-calls"

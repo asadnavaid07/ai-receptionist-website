@@ -176,7 +176,7 @@ export default function AIAgentsInModernCustomerSupport() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on May 16, 2026</span>
               <span>•</span>
               <span>11 min read</span>
             </div>

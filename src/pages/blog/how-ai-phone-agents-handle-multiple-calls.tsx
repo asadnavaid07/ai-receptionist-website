@@ -70,6 +70,7 @@ export default function HowAIPhoneAgentsHandleMultipleCalls() {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
                 How AI Phone Agents Handle Multiple Calls at the Same Time
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 6, 2026</p>
                 <img 
                 src="/BlogPictures/how-ai-phone-agents-handle-multiple-calls.webp" 
                 alt="how-ai-phone-agents-handle-multiple-calls"

@@ -255,7 +255,7 @@ export default function PhoneAnsweringMistakesSmallBusinesses() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 15, 2026</span>
               <span>•</span>
               <span>8 min read</span>
             </div>

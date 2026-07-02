@@ -173,7 +173,7 @@ export default function HowToCustomizeAIReceptionistForYourBusiness() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 24, 2026</span>
               <span>•</span>
               <span>16 min read</span>
               <span>•</span>

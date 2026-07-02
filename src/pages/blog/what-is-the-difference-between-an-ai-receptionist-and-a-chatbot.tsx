@@ -62,6 +62,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
                     What Is the Difference Between an AI Receptionist and a Chatbot?
                   </h1>
+                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 3, 2026</p>
                 </div>
 
                 <img

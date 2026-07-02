@@ -166,7 +166,7 @@ export default function WhatToAvoidCustomerServiceOutsourcingCompany() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on June 30, 2026</span>
               <span>•</span>
               <span>14 min read</span>
             </div>

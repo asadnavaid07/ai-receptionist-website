@@ -41,6 +41,7 @@ export default function HowAIReceptionistsHelpHospitalsUrgentCareCenters() {
                   <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
                     How AI Receptionists Can Help Hospitals and Urgent Care Centers
                   </h1>
+                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on July 2, 2026</p>
                 </div>
                <img 
                     src="/BlogPictures/how-ai-receptionists-help-hospitals-urgent-care-centers.webp" 

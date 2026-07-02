@@ -37,6 +37,7 @@ export default function AIVoiceAgentMathBlog() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight mb-6 bg-gradient-to-r from-green-600 via-emerald-600 to-blue-600 bg-clip-text text-transparent">
               $50K Custom Build or $97 White Label? The Real <strong>AI voice agent</strong> Math for Agencies
             </h1>
+            <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on July 2, 2026</p>
             
             {/* Meta information */}
             <div className="flex flex-wrap items-center gap-6 mb-12 pb-8 border-b border-slate-200 dark:border-slate-700">

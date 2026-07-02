@@ -233,7 +233,7 @@ export default function TopAIPoweredCRMSmallBusinesses2026() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 27, 2026</span>
               <span>•</span>
               <span>16 min read</span>
               <span>•</span>

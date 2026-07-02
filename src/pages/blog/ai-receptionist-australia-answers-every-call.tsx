@@ -159,7 +159,7 @@ export default function AIReceptionistAustraliaAnswersEveryCall() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on July 2, 2026</span>
               <span>•</span>
               <span>12 min read</span>
             </div>

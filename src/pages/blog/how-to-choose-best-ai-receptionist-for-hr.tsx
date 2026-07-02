@@ -170,7 +170,7 @@ export default function HowToChooseBestAIReceptionistForHR() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on June 2, 2026</span>
               <span>•</span>
               <span>16 min read</span>
             </div>

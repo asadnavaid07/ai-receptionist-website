@@ -79,6 +79,7 @@ export default function WhiteLabelCalling() {
                   Your Brand, Our AI
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on February 15, 2025</p>
               
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
                 Offer Callacy's AI phone agent platform as if it were your own product. Rebrand the entire calling solution — from dashboard to call prompts — so it reflects your company's brand, not ours. Perfect for agencies, BPOs, and software companies.

@@ -264,7 +264,7 @@ export default function BestAIChatbotShopifyCustomerSupport() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on July 2, 2026</span>
               <span>•</span>
               <span>16 min read</span>
             </div>

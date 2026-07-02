@@ -243,6 +243,7 @@ export default function CallacyVsGoodcallComparison() {
                   Callacy vs.{" "}
                   <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">GoodCall</span>
                 </h1>
+                <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 20, 2026</p>
                 <p className="mt-6 max-w-xl text-xl text-muted-foreground leading-relaxed">
                   Compare AI answering service features, reputation, and costs. See how businesses
                   like yours can answer calls, capture leads, and serve clients better with Callacy's

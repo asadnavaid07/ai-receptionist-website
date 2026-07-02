@@ -158,7 +158,7 @@ export default function CallacyVsTraditionalReceptionist() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 23, 2026</span>
               <span>•</span>
               <span>12 min read</span>
               <span>•</span>

@@ -96,6 +96,7 @@ export default function HealthcareLegalRealEstateAutomateAppointments() {
                   <strong>Automate Appointments With Callacy AI</strong>
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 13, 2026</p>
                <img 
                   src="/BlogPictures/healthcare-legal-real-estate-automate-appointments-callacy-ai.webp" 
                   alt="Healthcare Legal Real Estate Automate Appointments"

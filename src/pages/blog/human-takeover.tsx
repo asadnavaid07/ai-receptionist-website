@@ -79,6 +79,7 @@ export default function HumanTakeover() {
                   AI Calls With a Human Safety Net
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on February 1, 2025</p>
               
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
                 The capability for a human agent to assume control of a call that was being handled by an AI agent, while the call is in progress. Think of it like a pilot and co-pilot: the AI is flying the plane, but a human can step in at any moment.

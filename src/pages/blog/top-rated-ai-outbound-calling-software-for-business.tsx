@@ -170,7 +170,7 @@ export default function TopRatedAIOutboundCallingSoftware() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated 2026</span>
+              <span>Published on May 12, 2026</span>
               <span>•</span>
               <span>16 min read</span>
             </div>

@@ -17,6 +17,7 @@ const BlogPost = () => {
       <article className="max-w-5xl mx-auto px-1 ml-40 py-12 prose prose-lg prose-gray mt-10 dark:prose-invert">
             <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
         <h1>How AI Call Monitoring Ensures Quality in Call Automation Platforms</h1>
+<p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 18, 2026</p>
         <ExploreAISummary
           title="How AI Call Monitoring Ensures Quality in Call Automation Platforms"
           url="https://callacy.com/au/blog/ai-call-monitoring-quality-call-automation-platforms"

@@ -79,6 +79,7 @@ export default function SmartVoicemailFallback() {
                   Never Miss a Call
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on February 25, 2025</p>
               
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
                 Never lose a lead just because you missed a call. Smart Voicemail Fallback is Callacy's AI-powered safety net that catches every call your team can't answer. Unlike a dull voicemail box, this intelligent agent actively engages the caller and captures their needs.

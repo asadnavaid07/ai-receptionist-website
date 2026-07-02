@@ -59,6 +59,7 @@ export default function TopAIVoiceSolutionsAustralia() {
                   <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
                     What Are the Top AI Voice Solutions for Customer Service in Australia?
                   </h1>
+                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 11, 2026</p>
                 </div>
 
                 <img

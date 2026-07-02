@@ -216,7 +216,7 @@ export default function CallacyVsSmithAi() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 13, 2026</span>
               <span>•</span>
               <span>18 min read</span>
               <span>•</span>

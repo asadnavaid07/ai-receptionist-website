@@ -90,6 +90,7 @@ export default function AgenticAIHandlingCalls() {
                   Handling Calls Without Human Help
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 9, 2026</p>
               <img 
                 src="/BlogPictures/Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help.webp" 
                 alt="Agentic-AI-Is-Here-and-It-Is-Handling-Calls-Without-Human-Help"

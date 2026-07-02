@@ -55,6 +55,7 @@ export default function BestAISolutionsForHospitality() {
                 <h1 className="text-4xl sm:text-5xl font-bold mb-4">
                   Best AI Solutions Transforming Hospitality in Australia
                 </h1>
+                <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 15, 2026</p>
                  <img
                   src="/BlogPictures/best-ai-solutions-for-hospitality.webp"
                   alt="best-ai-solutions-for-hospitality"

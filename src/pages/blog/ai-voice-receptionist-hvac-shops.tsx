@@ -172,7 +172,7 @@ export default function AIVoiceReceptionistHvacShops() {
                 By Callacy Team
               </span>
               <span>*</span>
-              <span>Updated July 2026</span>
+              <span>Published on June 14, 2026</span>
               <span>*</span>
               <span>10 min read</span>
               <span>*</span>

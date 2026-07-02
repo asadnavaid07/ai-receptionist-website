@@ -55,6 +55,7 @@ export default function WhatIsAnAIVoiceAgent() {
                   <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
                     What Is an AI Voice Agent?
                   </h1>
+                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 1, 2026</p>
                 </div>
                  <img
                   src="/BlogPictures/what-is-an-ai-voice-agent .webp"

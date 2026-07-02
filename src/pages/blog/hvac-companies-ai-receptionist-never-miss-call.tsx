@@ -157,7 +157,7 @@ export default function HVACCompaniesAIReceptionist() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 22, 2026</span>
               <span>•</span>
               <span>7 min read</span>
               <span>•</span>

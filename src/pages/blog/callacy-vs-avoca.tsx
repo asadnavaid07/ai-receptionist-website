@@ -215,7 +215,7 @@ export default function CallacyVsAvoca() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on July 2, 2026</span>
               <span>•</span>
               <span>10 min read</span>
               <span>•</span>

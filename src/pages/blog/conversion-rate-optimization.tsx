@@ -750,7 +750,7 @@ export default function ConversionRateOptimization() {
                 <span>By Callacy Team</span>
               </div>
               <span>•</span>
-              <span>Updated July 2026</span>
+              <span>Published on July 2, 2026</span>
               <span>•</span>
               <span>14 min read</span>
             </div>

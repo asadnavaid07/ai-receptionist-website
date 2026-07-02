@@ -57,6 +57,7 @@ export default function BestAIReceptionistForLawFirms() {
                   <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
                     Best AI Receptionist for Law Firms in 2026 (USA Guide)
                   </h1>
+                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 26, 2026</p>
                 </div>
                   <img
                   src="/BlogPictures/best-ai-receptionist-for-law-firms.webp"

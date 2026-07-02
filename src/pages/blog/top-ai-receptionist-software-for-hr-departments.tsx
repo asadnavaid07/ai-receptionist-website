@@ -55,6 +55,7 @@ export default function TopAIReceptionistSoftwareForHRDepartments() {
                 <h1 className="text-4xl sm:text-5xl font-bold mb-4">
                   Top AI Receptionist Software for HR Departments in Australia
                 </h1>
+                <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 13, 2026</p>
                 <img
                   src="/BlogPictures/top-ai-receptionist-software-for-hr-departments.webp"
                   alt="Top AI Receptionist Software for HR Departments"

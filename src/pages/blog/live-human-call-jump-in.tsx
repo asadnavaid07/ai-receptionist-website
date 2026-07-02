@@ -78,6 +78,7 @@ export default function LiveHumanCallJumpIn() {
                   When AI Isn't Enough
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on February 20, 2025</p>
               
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
                 This feature lets your agents seamlessly join an ongoing AI-handled call in real time, so customers never feel stranded with a bot. No more frustration or repeating issues — the moment human empathy is needed, Callacy brings a live agent on the line.

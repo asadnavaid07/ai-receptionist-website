@@ -177,7 +177,7 @@ export default function HowCallacyAutomatesFrontDeskTradiesAustralia() {
                 By Callacy Team
               </span>
               <span>•</span>
-              <span>Updated June 2026</span>
+              <span>Published on June 29, 2026</span>
               <span>•</span>
               <span>14 min read</span>
               <span>•</span>

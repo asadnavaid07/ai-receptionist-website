@@ -75,6 +75,7 @@ export default function HowToSellAIVoiceAgents() {
                   A Complete 2026 Playbook
                 </span>
               </h1>
+              <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 21, 2026</p>
             </motion.div>
             <img 
                     src="/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls.webp" 
