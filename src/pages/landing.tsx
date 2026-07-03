@@ -19,7 +19,7 @@ const PricingSection = lazy(() => import("@/components/landing/PricingSection"))
 const TestimonialsSection = lazy(() => import("@/components/landing/TestimonialsSection"));
 const FAQSection = lazy(() => import("@/components/landing/FAQSection"));
 const CTASection = lazy(() => import("@/components/landing/CTASection"));
-const Dashboard=lazy(() => import("@/components/landing/Dashboard"));
+// const Dashboard=lazy(() => import("@/components/landing/Dashboard"));
 const VibeBuilderWidgetDemo = lazy(() =>
   import("@/components/vibe-builder-widget-demo").then((m) => ({ default: m.VibeBuilderWidgetDemo }))
 );
@@ -218,7 +218,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   vibeBuilderRef={vibeBuilderRef}
                   isUS={isUS}
                 />
-                <Dashboard/>
+                {/* <Dashboard/> */}
                 <FeaturesSection isUS={isUS} />
                 <NLWorkflowSection isUS={isUS} />
                 <WorkflowsSection isUS={isUS} />
