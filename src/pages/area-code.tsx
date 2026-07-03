@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
+import { getAreaCodePath } from "@/data/areaCodes";
 import {
   ArrowUpRight,
   MapPin,
@@ -33,7 +34,7 @@ import {
 /* Data                                                               */
 /* ------------------------------------------------------------------ */
 
-const areaCodes = [
+const areaCodes: { code: string; city: string; available: string; slug?: string }[] = [
   { code: "617", city: "Boston, MA", available: "1,200 numbers available" },
   { code: "857", city: "Boston, MA", available: "1,500 numbers available" },
   { code: "212", city: "New York, NY", available: "Fewer than 500 numbers available" },
@@ -54,7 +55,10 @@ const areaCodes = [
   { code: "615", city: "Nashville, TN", available: "900 numbers available" },
   { code: "504", city: "New Orleans, LA", available: "500 numbers available" },
   { code: "303", city: "Denver, CO", available: "900 numbers available" },
-  { code: "218", city: "Duluth, MN", available: "1,300+ numbers available" },
+  { code: "315", city: "Syracuse, NY", available: "1,300+ numbers available", slug: "/area-code/315-syracuse-ny" },
+  { code: "939", city: "San Juan, PR", available: "1,000+ numbers available", slug: "/area-code/939-san-juan-pr" },
+  { code: "203", city: "Bridgeport, CT", available: "1,100+ numbers available", slug: "/area-code/203-bridgeport-ct" },
+  { code: "218", city: "Duluth, MN", available: "1,300+ numbers available", slug: "/area-code/218-duluth-mn" },
 ];
 
 const states = [
@@ -437,7 +441,7 @@ export default function AreaCodePage() {
                   viewport={{ once: true }}
                   transition={{ delay: (i % 4) * 0.05 }}
                 >
-                  <Link href={`/area-code/${area.code}`} className="block">
+                  <Link href={area.slug ?? getAreaCodePath(area.code)} className="block">
                   <article className="group relative cursor-pointer rounded-[1.4rem] p-[1.5px] bg-gradient-to-br from-gray-200/80 to-gray-100/40 dark:from-white/10 dark:to-white/[0.02] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-red-500/10 hover:from-red-500/60 hover:to-rose-500/20">
                     <div className="relative h-full overflow-hidden rounded-[1.3rem] bg-white dark:bg-[#0b0b11] p-6">
                       {/* ambient glow + grid */}

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
-import { getAreaCode } from "@/data/areaCodes";
+import { getAreaCode, getAreaCodePath } from "@/data/areaCodes";
 import {
   ArrowUpRight,
   MapPin,
@@ -71,9 +71,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
     description: data
       ? data.seoDescription ?? `Get a local ${data.code} (${data.city}, ${data.stateAbbr}) business number answered 24/7 by AI. Coverage, time zone, overlay codes, and instant setup.`
       : "Browse local AI-answered business numbers by area code with Callacy.",
-    canonical: data?.canonicalSlug
-      ? `https://callacy.com/${data.canonicalSlug}`
-      : `https://callacy.com/area-code/${code}`,
+    canonical: `https://callacy.com${getAreaCodePath(code)}`,
   });
 
   if (!data) {
@@ -446,7 +444,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 {data.surrounding.map((s) => (
-                  <Link key={s.code} href={`/area-code/${s.code}`} className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:border-red-500/40 hover:bg-white/[0.07] transition-all">
+                  <Link key={s.code} href={getAreaCodePath(s.code)} className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:border-red-500/40 hover:bg-white/[0.07] transition-all">
                     <div className="flex items-center justify-between">
                       <span className="text-2xl font-extrabold">{s.code}</span>
                       <ArrowUpRight className="w-4 h-4 text-gray-500 group-hover:text-red-400 transition-colors" />

@@ -511,3 +511,10 @@ export function getAreaCode(code: string): AreaCodeData | null {
 }
 
 export const ALL_AREA_CODES = Object.keys(BASE);
+
+// Landing-page path for a code. Flagship codes with a canonicalSlug route to
+// their slugged URL (e.g. /area-code/315-syracuse-ny); all others use the code.
+export function getAreaCodePath(code: string): string {
+  const slug = DETAILS[code]?.canonicalSlug;
+  return slug ? `/area-code/${slug.replace(/^area-code-/, "")}` : `/area-code/${code}`;
+}

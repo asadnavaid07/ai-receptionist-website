@@ -222,7 +222,7 @@ const useCases = [
                   AI Voice Solution
                 </div>
                 <h1 className="text-4xl font-bold tracking-tight sm:text-7xl lg:leading-[1.1] mb-6 text-foreground">
-                  Never Miss a Call Your
+                  Never Miss a Call Your {" "}
                   <span className="bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">
                     AI Workflow Automation Platform, Running 24/7
                   </span>
