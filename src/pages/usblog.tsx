@@ -31,6 +31,24 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/ai-agent-lead-qualification",
+    title: "How to Build an AI Agent for Lead Qualification (2026 Guide)",
+    excerpt: "A step-by-step guide to building an AI agent that qualifies leads, scores them automatically, and syncs straight into your CRM, plus mistakes most teams make.",
+    icon: TrendingUp,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "12 min",
+  },
+  {
+    slug: "/blog/how-to-set-up-ai-call-center",
+    title: "How to Use AI Software to Set Up a Call Center Business",
+    excerpt: "Set up an AI call center for your business in an afternoon: the real steps, tools and pricing comparison, compliance basics, and how to avoid a robotic setup.",
+    icon: Headphones,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "13 min",
+  },
+  {
     slug: "/blog/ai-receptionist-real-estate-business",
     title: "How an AI Receptionist Helps Your Real Estate Business",
     excerpt: "See how real estate agents use AI receptionists to catch after-hours leads, cut missed calls, and sync intake data straight into their CRM.",
