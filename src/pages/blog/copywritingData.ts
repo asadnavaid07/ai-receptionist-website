@@ -1,86 +1,82 @@
-// Content data for the Callacy vs Goodcall comparison page (callacy-vs-goodcall.tsx)
+// Content data for the Goodcall vs Smith.ai comparison page (callacy-vs-goodcall.tsx)
 
 export const seoMetadata = {
-  metaTitle: "Callacy vs Goodcall: Which AI Receptionist Is Better in 2026?",
+  metaTitle: "Goodcall vs Smith.ai: Which Answering Service Is Better in 2026?",
   metaDescription:
-    "Callacy vs Goodcall compared: full front-desk automation vs basic AI answering. Pricing, features, booking, CRM sync & which fits your business best in 2026.",
+    "Goodcall vs Smith.ai compared: AI phone answering software vs managed human receptionist support. Pricing, features, scalability, intake quality, and best-fit buyers.",
   urlSlug: "/blog/callacy-vs-goodcall",
   introParagraph:
-    "Callacy and Goodcall both answer your business phone with AI, but they stop at very different points. Goodcall is built to answer calls, handle FAQs, and take messages at a flat rate. Callacy is built to run the entire front desk — answering every call 24/7, booking jobs into your calendar, sending quotes, and syncing your CRM automatically. This review breaks down where each platform wins, where each strains, and how to match the right one to your call profile.",
+    "Goodcall and Smith.ai both help small businesses answer more calls, but they use very different operating models. Goodcall is software-first AI answering for routine calls, FAQs, and lead capture. Smith.ai is a managed receptionist service with human agents, deeper intake workflows, and higher usage-based costs. This guide compares the two so buyers can match coverage, quality, and budget to the way their callers actually behave.",
 };
 
 export const heroData = {
-  badge: "AI Receptionist Comparison",
+  badge: "Answering Service Comparison",
   subheading:
-    "Looking to streamline your inbound business calls without hiring full-time staff? We compare a full front-desk automation platform against a flat-rate AI answering tool to help you choose the best fit for your team's workflow and budget.",
+    "Goodcall and Smith.ai both reduce missed calls, but one is a lightweight AI answering platform and the other is a managed receptionist service. This guide compares coverage, cost, scalability, intake depth, and buyer fit.",
   ctas: {
-    primary: "Compare the Options",
-    secondary: "Explore AI Phone Answering",
+    primary: "Compare Features",
+    secondary: "Compare Pricing",
   },
   pills: [
-    "AI Call Answering",
-    "Lead Capture & Booking",
-    "Quotes, Invoices & CRM Sync",
-    "Pricing & Scalability",
+    "AI vs Human Receptionists",
+    "Lead Capture & Intake",
+    "Pricing & Call Volume",
+    "Scalability & Brand Control",
   ],
 };
 
 export const directAnswerData = {
-  title: "The Quick Verdict: Callacy or Goodcall?",
+  title: "Direct Answer: Goodcall vs Smith.ai",
   paragraphs: [
-    "Callacy and Goodcall are not the same product with different logos — they answer two different questions. Goodcall asks: 'How do we make sure no call goes unanswered?' Callacy asks: 'How do we make sure every call ends with the work actually done — the job booked, the quote sent, the CRM updated?'",
-    "Goodcall is the better fit when your needs stop at coverage. It answers instantly, handles hours-and-pricing questions, captures the caller's details, and takes structured messages at a low flat rate. If your team is happy to do the follow-up work themselves, it's a very reliable shield against missed calls.",
-    "Callacy is the better fit when you want outcomes, not messages. It answers every call 24/7, books appointments directly into your calendar during the call, sends quotes and invoices automatically, escalates to a human the moment a caller needs one, and keeps your CRM in sync — all at flat, predictable pricing.",
+    "When deciding between Goodcall and Smith.ai, the choice is defined by the fundamental approach your business takes to phone support. You are weighing a fully automated software-based conversational assistant against a higher-touch, human-receptionist service.",
+    "Goodcall is generally better for businesses that want a simple AI answering solution for basic call handling, FAQs, and message taking. It handles straightforward interactions, operates on predictable subscription lines, and requires no staffing configuration.",
+    "Smith.ai is generally better for businesses that want a more managed receptionist-style service with human support options. It excels when your brand demands live, personalized professional dialogue, extensive intake questions, and active CRM scheduling handled by physical operators.",
   ],
   goodcallBest: {
     title: "Goodcall is best for:",
     bullets: [
-      "Businesses that only need calls answered and messages taken",
-      "Simple FAQ traffic — hours, pricing, and location questions",
-      "Teams happy to handle booking and follow-up themselves",
-      "Owners looking for the lowest possible entry price",
-      "Replacing voicemail rather than replacing a receptionist",
+      "Basic AI answering and pre-configured FAQ scripts",
+      "Small teams looking to minimize live phone distractions",
+      "Simple call flows and standard lead-link message delivery",
     ],
   },
   callacyBest: {
-    title: "Callacy is best for:",
+    title: "Smith.ai is best for:",
     bullets: [
-      "Businesses that want calls converted into booked jobs automatically",
-      "Trades, clinics, and service teams that quote and schedule daily",
-      "Workflows that need CRM sync, quotes, and invoices handled end to end",
-      "Teams that want human escalation built in for sensitive calls",
-      "Owners who want receptionist outcomes at flat software pricing",
+      "Human-backed receptionist support and professional warm transfers",
+      "Professional services such as law firms, medical clinics, consulting firms",
+      "Detailed lead screening, custom intakes, and managed call handling",
     ],
   },
   bottomLine:
-    "If you only need your phone answered, Goodcall does that job at a fair flat rate. If you want the whole front desk handled — answered calls, booked appointments, sent quotes, synced records, and a human safety net — Callacy delivers receptionist-grade outcomes at software-grade pricing. Demo both against a real week of your calls before you decide.",
+    "Ultimately, the right choice depends on whether the buyer wants simple AI automation or a more service-led receptionist solution.",
 };
 
 export const overviews = [
   {
-    tag: "AI Answering Tool",
+    tag: "Software AI",
     title: "Goodcall",
-    subtitle: "Flat-rate AI phone answering",
-    desc: "Goodcall is a software-only AI phone agent built for small and local businesses. It answers instantly on every ring, handles FAQs, captures leads, and takes structured messages — with no human staff in the loop and no per-minute billing.",
+    subtitle: "AI-first call answering for simple use cases",
+    desc: "Goodcall summarizes fully automated phone support for local and inbound call volume. It focuses on speed, basic prompt resolution, and immediate, clean message delivery without human support staff.",
     bullets: [
-      "Answers 100% of calls instantly, including simultaneous callers",
-      "Flat monthly plans — pricing does not spike with call volume",
-      "Configurable skills for FAQs, lead capture, and message taking",
-      "Basic integrations with calendars, spreadsheets, and Zapier",
-      "Quick self-serve setup, typically live in under an hour",
+      "Answers incoming calls with low latency",
+      "Handles basic pre-programmed FAQ queries",
+      "Captures basic caller contact details",
+      "Can help reduce missed calls during peak hours",
+      "Suitable for simple, straightforward call flows",
     ],
   },
   {
-    tag: "Front-Desk Automation",
-    title: "Callacy",
-    subtitle: "Full AI receptionist with workflow automation",
-    desc: "Callacy is an AI receptionist platform that completes the work a front desk would: it answers every call 24/7, books jobs into your calendar during the call, sends quotes and invoices, syncs your CRM, and hands off to a human whenever a caller needs one.",
+    tag: "Managed Service",
+    title: "Smith.ai",
+    subtitle: "Receptionist-style call handling with human support",
+    desc: "Smith.ai is a virtual receptionist and web chat service with a managed support layer. It is geared toward brands that require specialized screening scripts, active outbound follow-up, and live-agent communication.",
     bullets: [
-      "Answers every call 24/7, including unlimited simultaneous callers",
-      "Books appointments directly into your calendar during the call",
-      "Sends quotes, invoices, and follow-ups automatically",
-      "Live human takeover and smart escalation built in",
-      "Flat, predictable pricing that doesn't punish busy months",
+      "Human receptionist support options on every plan",
+      "Detailed lead intake and warm transfer rules",
+      "Live appointment scheduling support inside your calendar",
+      "Built for businesses wanting managed call coverage",
+      "Highly useful for professional service and consultative teams",
     ],
   },
 ];
@@ -88,355 +84,354 @@ export const overviews = [
 export const whatIsGoodcall = {
   title: "What is Goodcall?",
   paragraphs: [
-    "Goodcall is an AI phone agent platform designed to make sure a small business never misses a call. Instead of hiring staff or routing to voicemail, Goodcall's software answers immediately, greets the caller by your business name, and works through the tasks you have configured — answering hours and pricing questions, capturing the caller's details, or taking a structured message.",
-    "The product is built around templates and 'skills.' You pick what the agent should be able to do, feed it your business information, and it goes live the same day. Because it is pure software, it answers every call on the first ring, handles multiple callers at the same time, and never calls in sick.",
-    "Goodcall's commercial model is its sharpest weapon: flat monthly pricing. A landscaping company that gets slammed after a storm pays the same as it does in a quiet month. For owners who have been burned by per-minute answering service invoices, that predictability is the whole pitch.",
-    "The tradeoff is depth. Goodcall handles routine, structured calls extremely well, but the call usually ends with a message or a captured lead — the booking, quoting, and follow-up work still lands on your team.",
+    "Goodcall is an AI answering platform built to give small businesses immediate phone coverage without hiring reception staff. It answers calls, responds to common questions, captures caller details, and sends the business a structured message or lead notification.",
+    "The platform is strongest when calls follow predictable paths: hours, pricing, location, availability, basic screening, and contact collection. Because the agent is software-based, it can answer simultaneous calls and avoid the bottlenecks that happen when one receptionist is already busy.",
+    "Goodcall's buyer appeal is simplicity. For owners who lose revenue to voicemail or missed calls, it offers a fast way to put a consistent voice on the line without the overhead of a staffed desk.",
+    "The tradeoff is conversational depth. Goodcall is not designed to behave like a managed receptionist team. If a caller needs negotiation, nuanced judgment, or a complex custom intake, the interaction usually becomes a message for a human to resolve later.",
   ],
   bestSuited: [
-    "Home service trades that miss calls while on jobs",
-    "Salons, gyms, and clinics with heavy FAQ traffic",
-    "Restaurants fielding hours, menu, and booking questions",
-    "Multi-location local businesses standardizing phone coverage",
-    "Owners who want flat-rate billing with no volume anxiety",
-    "Businesses replacing voicemail rather than replacing a receptionist",
+    "Local businesses with repetitive inbound questions",
+    "Solo operators who miss calls while serving customers",
+    "Teams that want simple message capture",
+    "Businesses with straightforward FAQ scripts",
+    "Owners prioritizing predictable software pricing",
+    "Use cases where speed matters more than high-touch handling",
   ],
   buyerNote:
-    "Verify which 'skills' are included in the tier you are quoted. Some capabilities that appear in Goodcall's marketing — such as certain integrations or advanced routing — sit in higher tiers, and per-call overage rates apply beyond your plan's included volume. Confirm current limits on Goodcall's official pricing page before you buy.",
+    "Confirm Goodcall's current plan limits, included call volume, supported integrations, and overage terms before buying. Feature availability can vary by tier, and the practical fit depends on how complex your actual caller requests are.",
 };
 
 export const limitationsOfGoodcall = {
   title: "Limitations of Goodcall",
   intro:
-    "Goodcall is honest software: it does what it is configured to do, every time. But three structural limits matter if you need more than coverage — especially in high-ticket industries like trades, home services, legal practices, and medical clinics.",
+    "Goodcall solves the missed-call problem for straightforward conversations, but it is still a software-first system. Buyers should understand where automation can become thin compared with a managed receptionist service.",
   cards: [
     {
-      title: "The call ends with a message, not an outcome",
+      title: "Limited human judgment",
       content:
-        "Goodcall captures the caller's details and intent, but the actual work — booking the job, sending the quote, updating the CRM — still lands on your team. Every captured lead is a to-do item, not a done item.",
+        "Goodcall can follow scripts, answer known questions, and capture structured details. It is less suitable when callers need reassurance, negotiation, sensitive handling, or judgment that depends on context.",
       exampleText:
-        "Example: A caller wants a Tuesday morning air-conditioning service. Goodcall takes the details; someone on your team still has to call back, agree on a time, create the job, and send the confirmation — hours later, when the customer may have already booked a competitor.",
-      closing: "If speed-to-booking wins jobs in your industry, message-taking is a leaky bucket.",
+        "Example: A legal prospect describing a complicated matter may need careful qualification and warm transfer logic. A simple AI flow can capture the message, but it may not create the same confidence as a trained receptionist.",
+      closing: "Use Goodcall for repeatable call paths, not as a full replacement for nuanced human intake.",
     },
     {
-      title: "Limited context handling",
+      title: "Call outcomes often become follow-up tasks",
       content:
-        "Goodcall is highly effective when callers follow a linear path, asking straightforward, pre-defined questions. Real-world service calls are rarely that tidy — a stressed homeowner with a burst pipe speaks in fragmented, non-linear sentences and needs triage, reassurance, and dynamic questioning.",
+        "Goodcall can collect the lead and notify your team, but many businesses still need staff to review the message, call back, confirm details, update systems, or decide what should happen next.",
       exampleText:
-        "Example: If a clinic patient calls with a complex, multi-part request, a configured FAQ bot typically defaults to taking a message. The caller feels unheard, hangs up, and dials the next provider who offers real-time assurance.",
-      closing: "Test Goodcall's conversational boundaries thoroughly before making it your primary public-facing phone line.",
+        "Example: A caller asks whether your team can handle a specialized service request. Goodcall captures the inquiry; someone internally still has to review, respond, and move the prospect forward.",
+      closing: "The more after-call work your team must do, the less complete the automation feels.",
     },
     {
-      title: "Thinner integration and workflow catalog",
+      title: "Brand voice can feel standardized",
       content:
-        "Goodcall covers calendars, spreadsheets, and Zapier-style connections, but it does not natively complete multi-step workflows — quote generation, invoice delivery, CRM record updates, and human escalation chains sit outside its core design.",
+        "A configurable AI assistant can be consistent, but consistency is not the same as a polished, human front-desk experience. High-value service buyers may notice when the interaction is highly templated.",
       exampleText:
-        "Example: A plumbing company wants every answered call to create a job, send a quote for approval, and log the interaction in the CRM — that chain isn't a native Goodcall workflow.",
-      closing: "Expect to glue systems together yourself if your back office is complex.",
+        "Example: A consulting firm that sells trust over the phone may prefer live agents who can mirror tone, ask follow-up questions, and adapt the conversation naturally.",
+      closing: "For consultative selling, test the actual call experience before assigning Goodcall to your main public number.",
     },
   ],
   closingCallout:
-    "If your callers routinely need bookings made, quotes sent, or judgment calls handled during the call, Goodcall will feel like a very reliable message-taker rather than a receptionist. That is exactly the gap full automation platforms like Callacy were built to close.",
+    "Goodcall is a strong fit when your main need is instant answering, FAQ handling, and lead capture. It becomes weaker when calls require judgment, detailed intake, or a professional human handoff.",
 };
 
 export const whatIsCallacy = {
-  title: "What is Callacy?",
+  title: "What is Smith.ai?",
   paragraphs: [
-    "Callacy is an AI receptionist platform built around a simple idea: answering the phone is only half the job. When your line rings, Callacy's AI answers instantly with your business greeting, understands what the caller needs, and then completes the work — booking the appointment into your calendar, generating and sending the quote, capturing payment details where configured, and syncing everything to your CRM.",
-    "Because it is software-first, Callacy answers every call on the first ring, 24 hours a day, and handles unlimited simultaneous callers — a heatwave week of air-conditioning emergencies gets the same instant answer as a quiet Tuesday. When a call turns sensitive or a caller asks for a person, built-in human takeover routes the call to your team live, with full context.",
-    "The commercial model matches Goodcall's strongest feature: flat, predictable pricing. Busy months don't produce scary invoices, and the automation means each answered call arrives in your systems as a completed outcome rather than a callback task.",
-    "Callacy is used across trades, home services, medical and dental clinics, law firms, and real estate — industries where the distance between 'we got your message' and 'you're booked for Tuesday at 9' is measured in lost revenue.",
+    "Smith.ai is a comprehensive receptionist and call answering service that combines standard phone communication technology with professional human support. It is designed as a managed outsourced front desk that intercepts incoming calls, qualifies prospects, and interacts with business calendars manually.",
+    "Unlike fully self-serve AI voice bots, Smith.ai employs real, physical receptionist networks. When a customer dials your line, a real human answers with your custom greeting, walks the caller through pre-programmed screening rules, registers detailed answers, and processes live phone transfers to your primary office line.",
+    "Smith.ai is especially relevant for professional law practices, consulting agencies, local medical clinics, and established boutique operations that strictly mandate human-to-human interaction. It is highly valued by businesses that want a fully managed service, but its physical human labor model translates to per-minute or per-call pricing that can grow significantly as call volume spikes.",
   ],
   bestSuited: [
-    "Trades and home services that book jobs off inbound calls",
-    "Clinics and dental practices scheduling appointments 24/7",
-    "Law firms and agencies that need intake completed, not noted",
-    "Businesses sending quotes and invoices as part of every call",
-    "Teams that want CRM records updated without lifting a finger",
-    "Owners who want a human safety net behind the AI",
+    "Law firms and legal intake teams",
+    "Medical, dental, and professional clinics",
+    "Consulting firms that rely on warm first impressions",
+    "Businesses needing live transfer logic",
+    "Teams that want managed intake scripts",
+    "Brands willing to pay more for human voice support",
   ],
   buyerNote:
-    "Callacy publishes its plans on the official pricing page — as with any platform, confirm the current tier limits, included automated actions, and integration list against your actual workflow before you commit. The fastest way to evaluate fit is to run a live demo against a real week of your call scenarios.",
+    "Verify Smith.ai's current plan terms, included calls, per-call rates, transfer fees, bilingual support, and annual-contract discounts directly with Smith.ai before purchasing. Usage-based receptionist plans can change the economics quickly when call volume rises.",
 };
 
 export const callacyAdvantages = {
-  title: "What Makes Callacy Different",
+  title: "Limitations of Smith.ai",
   intro:
-    "Callacy keeps everything that makes flat-rate AI answering attractive — instant answers, unlimited parallel calls, predictable billing — and extends it into the work that actually grows revenue. Three differences matter most.",
+    "Smith.ai solves some problems that simple AI bots cannot, but the human-heavy model comes with operational and financial friction points that can hinder rapid scaling.",
   cards: [
     {
-      title: "Calls end in booked jobs, not callback lists",
+      title: "High cost per interaction",
       content:
-        "Callacy books appointments directly into your calendar while the caller is still on the line, confirms the slot, and sends the confirmation automatically. The customer hangs up with a time; your team wakes up to a schedule, not a message queue.",
+        "Smith.ai charges based on usage, typically per call or per minute. Starter plans can begin around a few hundred dollars per month for limited call volume, while per-call costs often sit in a premium range depending on volume and features.",
       exampleText:
-        "Example: A 2 AM caller with a broken water heater is triaged, booked into the first morning slot, and confirmed by text — before your team has even seen the call.",
-      closing: "Speed-to-booking is the single biggest revenue lever an answering layer can pull.",
+        "Example: A marketing campaign that generates hundreds of short calls can create a surprisingly large invoice because every wrong number, solicitor, spam call, and quick inquiry consumes billable receptionist time.",
+      closing: "This model can punish growth unless your lead value is high enough to absorb the variable cost.",
     },
     {
-      title: "Full workflow automation behind every call",
+      title: "Scalability bottlenecks",
       content:
-        "Quotes, invoices, follow-ups, and CRM updates happen as part of the call flow. Each conversation arrives in your systems as structured, completed work — synced records, sent documents, and scheduled next steps.",
+        "Human-staffed call centers cannot scale instantly. A sudden influx from a storm, seasonal spike, or viral ad can overwhelm receptionists and lead to hold times or missed calls.",
       exampleText:
-        "Example: A landscaping enquiry ends with a quote emailed to the caller, the lead logged in the CRM with call summary attached, and a follow-up reminder scheduled — zero admin time spent.",
-      closing: "The platform replaces front-desk workload, not just the act of picking up the phone.",
+        "Example: An AI system can answer dozens of simultaneous calls. A receptionist model is constrained by available trained agents at that moment.",
+      closing: "For businesses with unpredictable surges, human capacity limits deserve serious attention.",
     },
     {
-      title: "Human escalation is built in, not bolted on",
+      title: "Inconsistent brand voice",
       content:
-        "The moment a caller is upset, a situation is sensitive, or someone simply asks for a person, Callacy transfers the call live to your team with full context — or captures a priority callback with an intelligent summary when nobody is available.",
+        "Smith.ai agents are professionals, but they are not your employees. They work across many different companies in different industries, so the tone can vary from call to call.",
       exampleText:
-        "Example: During a billing dispute, an upset customer who wants 'a real person right now' is routed straight to your on-call staff member, with the AI's notes already on their screen.",
-      closing: "AI handles the volume; humans handle the moments that need them. Neither is left covering for the other.",
+        "Example: One minute an agent may represent a law firm; the next, a plumbing dispatcher. Scripts help, but they do not fully recreate your in-house context.",
+      closing: "The more specialized your brand voice is, the more carefully you should test live-call quality.",
     },
   ],
   closingCallout:
-    "The honest comparison: if your phone needs stop at answered calls and captured messages, Goodcall's simpler tool may be all you need. The moment bookings, quotes, CRM hygiene, or human escalation enter the picture, Callacy does the whole job for a similar flat monthly spend.",
+    "Smith.ai is powerful when your calls need human warmth and managed intake. It is less ideal when your business needs low-cost scaling, perfectly consistent brand voice, or instant handling of large simultaneous call spikes.",
 };
 
 export const comparisonTableData = [
   {
     category: "Core Operational Engine",
-    goodcall: "Voice-AI answering software",
-    callacy: "Voice-AI + full workflow automation",
-    betterFit: "Callacy for end-to-end work",
+    goodcall: "Fully automated AI answering software",
+    callacy: "Managed receptionist service with human agents",
+    betterFit: "Depends on depth needed",
   },
   {
     category: "Primary Brand Strength",
-    goodcall: "Low-cost FAQ automation",
-    callacy: "Calls converted into booked, synced outcomes",
-    betterFit: "Depends on what you need done",
+    goodcall: "Fast, simple, low-friction call coverage",
+    callacy: "Higher-touch human conversation and intake",
+    betterFit: "Goodcall for speed, Smith.ai for nuance",
   },
   {
     category: "Pricing Model",
-    goodcall: "Flat monthly SaaS tiers with call allowances",
-    callacy: "Flat platform fee + automated actions",
-    betterFit: "Both beat per-call billing",
+    goodcall: "Predictable monthly subscription lines",
+    callacy: "Usage-based plans with per-call or per-minute exposure",
+    betterFit: "Goodcall for predictable cost",
   },
   {
     category: "24/7 Coverage",
-    goodcall: "Included — AI never sleeps",
-    callacy: "Included — AI never sleeps",
+    goodcall: "Available through AI automation",
+    callacy: "Available through managed receptionist coverage",
     betterFit: "Tie",
   },
   {
     category: "Simultaneous Call Handling",
-    goodcall: "Unlimited parallel calls",
-    callacy: "Unlimited parallel calls",
-    betterFit: "Tie",
+    goodcall: "Software can handle many calls at once",
+    callacy: "Limited by available staffed capacity",
+    betterFit: "Goodcall for spikes",
   },
   {
-    category: "Appointment Booking",
-    goodcall: "Calendar booking on supported plans",
-    callacy: "Books into your calendar live, with confirmations",
-    betterFit: "Callacy",
+    category: "Human Conversation",
+    goodcall: "AI voice interaction only",
+    callacy: "Human receptionists can speak naturally and adapt",
+    betterFit: "Smith.ai",
   },
   {
-    category: "Quotes & Invoices",
-    goodcall: "Not a core capability",
-    callacy: "Generated and sent automatically from the call",
-    betterFit: "Callacy",
+    category: "Lead Intake",
+    goodcall: "Structured capture for simple forms and FAQs",
+    callacy: "Detailed custom screening and warm transfer workflows",
+    betterFit: "Smith.ai for complex intake",
   },
   {
-    category: "CRM & Tool Integrations",
-    goodcall: "Calendars, sheets, Zapier-style connectors",
-    callacy: "Native CRM sync with call summaries attached",
-    betterFit: "Callacy",
+    category: "CRM & Scheduling",
+    goodcall: "Basic integrations and notifications",
+    callacy: "Managed scheduling and CRM support on supported plans",
+    betterFit: "Smith.ai for managed workflows",
   },
   {
-    category: "Human Escalation",
-    goodcall: "Transfers to your phone; no fallback if unanswered",
-    callacy: "Live human takeover with context, plus smart voicemail fallback",
-    betterFit: "Callacy",
+    category: "Spam & Low-Value Calls",
+    goodcall: "Cheap to absorb through automation",
+    callacy: "Can become costly if every call consumes billable staff time",
+    betterFit: "Goodcall",
   },
   {
-    category: "Complex Conversation Handling",
-    goodcall: "Scripted responses within configured skills",
-    callacy: "Dynamic triage with escalation when judgment is needed",
-    betterFit: "Callacy",
+    category: "Setup Complexity",
+    goodcall: "Fast self-serve setup",
+    callacy: "Requires receptionist instructions and workflow setup",
+    betterFit: "Goodcall for speed",
   },
   {
-    category: "Setup Speed",
-    goodcall: "Self-serve, often live same day",
-    callacy: "Guided setup, typically live in days",
-    betterFit: "Goodcall for pure speed",
+    category: "Brand Control",
+    goodcall: "Highly consistent but templated",
+    callacy: "Human but may vary across agents",
+    betterFit: "Depends on brand needs",
   },
   {
     category: "Best-Fit Buyer Profile",
-    goodcall: "Needs calls answered and messages taken",
-    callacy: "Needs the whole front desk handled",
-    betterFit: "Depends on scope",
+    goodcall: "Needs basic answering and messages",
+    callacy: "Needs managed professional reception",
+    betterFit: "Depends on call value",
   },
 ];
 
 export const pricingTableData = [
   {
-    factor: "Entry price point",
-    goodcall: "Low flat monthly fee (roughly $59+/mo)",
-    callacy: "Flat platform fee (roughly $149+/mo)",
-    check: "Confirm current entry tiers on each official pricing page",
+    factor: "Pricing model",
+    goodcall: "Predictable monthly software subscription lines",
+    callacy: "Usage-based plan with per-call or per-minute pricing exposure",
+    check: "Confirm current plan allowances and overage rules",
   },
   {
-    factor: "Billing unit",
-    goodcall: "Monthly subscription with included call volume",
-    callacy: "Monthly platform fee + per automated action",
-    check: "Ask exactly what counts toward allowances",
+    factor: "Entry-level fee",
+    goodcall: "Low monthly baseline entry",
+    callacy: "High monthly minimum commitment",
+    check: "Compare total cost at your real call volume, not just starter pricing",
   },
   {
-    factor: "What the price includes",
-    goodcall: "Answering, FAQs, lead capture, messages",
-    callacy: "Answering plus booking, quotes, CRM sync & escalation",
-    check: "Price the follow-up labor Goodcall leaves on your team",
+    factor: "Usage risk",
+    goodcall: "Moderate to low cost movement as volume changes",
+    callacy: "Higher exposure when campaigns, spam, or seasonality raise call count",
+    check: "Model a 2x or 3x call-volume month",
   },
   {
-    factor: "Overage handling",
-    goodcall: "Modest per-call overage beyond the allowance",
-    callacy: "Per-action pricing beyond included automation",
-    check: "Model a 2x volume month and compare invoices",
+    factor: "Overage risk",
+    goodcall: "Low to manageable software adders",
+    callacy: "High variable fees can appear when included calls are exceeded",
+    check: "Ask for exact per-call and transfer costs",
   },
   {
-    factor: "Spam & wrong numbers",
-    goodcall: "Absorbed cheaply by flat-rate software",
-    callacy: "Filtered and absorbed by flat-rate software",
-    check: "Get spam-filtering policies in writing",
+    factor: "Human support cost",
+    goodcall: "No live receptionist labor cost",
+    callacy: "Humanly integrated into all core paid options",
+    check: "Only pay for live support if callers truly need it",
   },
   {
-    factor: "After-hours & weekends",
-    goodcall: "Included — same AI, all hours",
-    callacy: "Included — same AI and booking, all hours",
-    check: "Confirm booking (not just answering) works after hours",
+    factor: "Best value fit",
+    goodcall: "Simple FAQ support and missed-message replacement",
+    callacy: "High-value intake where every qualified call is worth more",
+    check: "Tie cost to lead value and conversion rate",
   },
   {
-    factor: "Hidden cost to watch",
-    goodcall: "Staff time spent working every captured message",
-    callacy: "Automated actions beyond your plan's allowance",
-    check: "Count the admin hours behind each model honestly",
+    factor: "Billing note",
+    goodcall: "Highly predictable for small teams with basic needs",
+    callacy: "Can scale rapidly with customer billing volume",
+    check: "Get current provider quotes before signing",
   },
 ];
 
 export const recommendationCards = [
   {
-    title: "Choose Goodcall if you only need calls answered",
-    badge: "Coverage Fit",
+    title: "Choose Goodcall if calls are simple and repetitive",
+    badge: "AI Fit",
     description:
-      "Your phone rings with the same fifteen questions, you lose jobs to voicemail, and your team is happy to handle the booking and follow-up work themselves once the lead is captured.",
+      "Your phone traffic is mostly hours, pricing, location, availability, and basic lead capture. You want every caller answered quickly without paying for human reception time.",
     bullets: [
-      "Simple FAQ and message-taking needs",
-      "Lowest possible entry price is the priority",
-      "In-house staff available to work every captured lead",
-      "You want coverage live today with zero onboarding",
+      "Basic FAQ and message-taking needs",
+      "Low tolerance for missed calls",
+      "Predictable software billing matters",
+      "Call scripts are short and repeatable",
     ],
   },
   {
-    title: "Choose Goodcall if you're replacing voicemail, not a receptionist",
-    badge: "Coverage Fit",
+    title: "Choose Goodcall if call spikes are common",
+    badge: "Scale Fit",
     description:
-      "You never had front-desk staff and don't want the full workflow automated yet. You need every call answered and every lead captured — nothing more exotic than that.",
+      "Your business receives seasonal surges, ad campaign spikes, or many low-value calls. Software automation handles simultaneous volume more economically than a staffed receptionist model.",
     bullets: [
-      "Solo operators testing AI answering for the first time",
-      "After-hours and overflow message coverage",
-      "Lead capture with instant notifications",
-      "Minimal integration requirements",
+      "Frequent wrong numbers or spam",
+      "Multiple callers during peak periods",
+      "After-hours and overflow coverage",
+      "Simple notifications to your team",
     ],
   },
   {
-    title: "Choose Callacy if calls should end in booked jobs",
-    badge: "Automation Fit",
+    title: "Choose Smith.ai if caller quality is high",
+    badge: "Human Fit",
     description:
-      "You're a trade, clinic, or service business where speed-to-booking wins the job. You want the caller scheduled, confirmed, and logged before they can dial a competitor.",
+      "Every qualified call is valuable enough to justify a higher service cost. You want a professional human voice to qualify leads, follow intake rules, and create a strong first impression.",
     bullets: [
-      "Live calendar booking during the call, 24/7",
-      "Automatic confirmations and reminders",
-      "Emergency triage with human escalation",
-      "CRM records updated with every call summary",
+      "Legal, medical, consulting, and high-value service calls",
+      "Detailed intake scripts",
+      "Warm transfers and managed handoff rules",
+      "Human empathy matters to conversion",
     ],
   },
   {
-    title: "Choose Callacy if you want the whole front desk automated",
-    badge: "Automation Fit",
+    title: "Choose Smith.ai if you want managed reception",
+    badge: "Service Fit",
     description:
-      "You'd rather eliminate the admin work than redistribute it. Quotes, invoices, follow-ups, and record-keeping should happen as part of the call — not as tasks afterwards.",
+      "You would rather outsource front-desk handling than configure a self-serve AI agent. Smith.ai is better suited when the business wants a managed process with people behind it.",
     bullets: [
-      "Quotes and invoices sent automatically from calls",
-      "Native CRM sync without manual data entry",
-      "Human takeover built in for sensitive moments",
-      "Flat pricing that scales with automation, not anxiety",
+      "Custom receptionist instructions",
+      "Live call handling expectations",
+      "Managed appointment and CRM support",
+      "Higher budget for higher-touch intake",
     ],
   },
 ];
 
 export const callacyCTAData = {
-  eyebrow: "The Bottom Line",
-  title: "Ready for an AI receptionist that does the whole job?",
+  eyebrow: "Third Path",
+  title: "Want AI speed without giving up complete front-desk outcomes?",
   subheading:
-    "Goodcall answers your calls. Callacy runs your front desk: it answers every call 24/7, books the job into your calendar, sends the quote, and syncs your CRM — automatically, at a flat rate.",
+    "Goodcall is simple AI answering. Smith.ai is managed human reception. Callacy gives teams another option: AI phone handling that can answer, book, quote, sync your CRM, and escalate to humans when the call needs it.",
   bullets: [
     "Answers every call instantly, including simultaneous callers",
     "Books appointments directly into your calendar during the call",
     "Sends quotes and follow-ups without human touch",
     "Escalates to a human the moment a caller needs one",
-    "Flat, predictable pricing that doesn't punish busy months",
+    "Flat, predictable pricing that does not punish busy months",
   ],
   primaryCta: { label: "Get Started with Callacy", href: "https://app.callacy.com/signup" },
   secondaryCta: { label: "View Callacy Pricing", href: "/pricing" },
   disclaimer:
-    "Callacy publishes this comparison as an editorial resource. Goodcall was reviewed on its public documentation and pricing as of mid-2026 — verify current details with each provider.",
+    "Callacy publishes this comparison as an editorial resource. Goodcall and Smith.ai were reviewed from public-facing information and buyer-research assumptions as of mid-2026. Verify current details with each provider.",
 };
 
 export const faqs = [
   {
     id: "faq-1",
-    question: "Is Callacy more expensive than Goodcall?",
+    question: "Is Smith.ai more expensive than Goodcall?",
     answer:
-      "Goodcall's entry price is lower, but the comparison isn't like-for-like. Goodcall's fee buys answered calls and captured messages; your team still does the booking, quoting, and data entry. Callacy's flat fee covers that downstream work too. Price the admin hours honestly and the total cost of ownership often favors Callacy — especially for businesses booking multiple jobs a day.",
+      "Usually, yes. Goodcall is positioned as software-first AI answering, while Smith.ai includes managed human receptionist labor. That human layer can be valuable, but buyers should model real monthly call volume because usage-based receptionist pricing can rise quickly.",
   },
   {
     id: "faq-2",
-    question: "Do callers know they're talking to AI?",
+    question: "Which platform is better for simple FAQ calls?",
     answer:
-      "On both platforms, usually yes — and for routine calls that's fine. Modern AI voices are clear and fast, and most callers care more about getting an outcome than who delivered it. The difference is what happens next: Callacy can complete the booking or quote during the call, and hands off to a live human the moment a conversation turns sensitive.",
+      "Goodcall is usually the better fit for simple FAQ calls. If callers mostly ask about hours, pricing, location, and basic availability, a fast AI answering workflow can handle the work without human staffing cost.",
   },
   {
     id: "faq-3",
-    question: "Can both platforms really answer 24/7?",
+    question: "Which platform is better for legal or professional intake?",
     answer:
-      "Yes — both are software-first, so nights, weekends, and simultaneous call spikes are covered identically. The distinction is that Callacy's after-hours calls end in booked appointments and confirmed slots, while Goodcall's typically end in messages waiting for your morning team.",
+      "Smith.ai is usually stronger for legal, medical, consulting, and other high-value professional intake where the first conversation benefits from human tone, detailed screening, and warm transfer handling.",
   },
   {
     id: "faq-4",
-    question: "What happens when a caller demands a real person?",
+    question: "Can Goodcall handle multiple callers at once?",
     answer:
-      "Goodcall can transfer the call to your phone, but if nobody picks up there's no human anywhere in the loop. Callacy has live human takeover built in: the call routes to your team with the AI's context on screen, and if nobody is available, a smart voicemail fallback captures a priority summary for rapid callback.",
+      "As software, Goodcall is better suited to simultaneous call handling than a human receptionist queue. Buyers should still confirm current plan limits and practical call-volume allowances before purchasing.",
   },
   {
     id: "faq-5",
-    question: "Which is better for a trades or home services business?",
+    question: "Can Smith.ai scale during sudden call spikes?",
     answer:
-      "Callacy, in most cases. Trades win or lose jobs on speed-to-booking — an emergency caller who gets booked into tomorrow's first slot doesn't ring your competitor. Goodcall captures that caller's details, but the booking race starts only when your team calls back.",
+      "Smith.ai can handle significant call volume, but any human-staffed model depends on agent availability and usage-based billing. Sudden spikes may create higher costs, hold times, or capacity constraints depending on plan and timing.",
   },
   {
     id: "faq-6",
-    question: "Can I switch from Goodcall to Callacy later?",
+    question: "Which is better for small local businesses?",
     answer:
-      "Yes. Both are month-to-month software platforms, and Callacy's onboarding imports your business information, FAQs, and calendar connections in days. Many teams start with basic AI answering, feel the follow-up workload pile up, and upgrade to full automation once the gap is obvious.",
+      "Goodcall is often better for small local businesses with repeatable calls and budget sensitivity. Smith.ai is better when the call value is high enough to justify managed human support.",
   },
   {
     id: "faq-7",
     question: "How accurate is the pricing in this review?",
     answer:
-      "All figures are estimates based on publicly available pricing as of mid-2026, and both providers adjust plans regularly. Treat the numbers here as directional for modeling, and verify current tiers, allowances, and overage rates on the official Callacy and Goodcall pricing pages before purchasing.",
+      "Treat all pricing references as directional. Providers change plans, allowances, and overage terms frequently. Verify current costs on the official Goodcall and Smith.ai pricing pages before purchasing.",
   },
 ];
 
 export const finalVerdictData = {
-  title: "Final Verdict: Coverage vs Completion",
+  title: "Final Verdict: Simple AI vs Managed Human Receptionists",
   paragraphs: [
-    "There is no universal winner between Callacy and Goodcall — there is a right match for what you need a phone call to become. Audit one month of your calls: how many ended in work your team still had to do, and how many could have ended in a booked, confirmed, logged outcome?",
-    "If your answer is 'we just need the phone answered,' Goodcall delivers exactly that at the lowest flat entry price on the market, and its simplicity is a genuine feature. You will do the follow-up work, but you'll never miss a ring.",
-    "If missed bookings, slow quotes, or CRM gaps are costing you real revenue, Callacy closes the whole loop — answering, booking, quoting, syncing, and escalating to humans when it matters — for a similar flat monthly spend once you count the admin hours. Demo both against a real week of your calls before signing anything.",
+    "Goodcall and Smith.ai are not interchangeable. Goodcall is built for fast automated answering, basic FAQs, simple lead capture, and predictable software economics. Smith.ai is built for higher-touch receptionist handling, detailed intake, warm transfers, and professional service workflows.",
+    "Choose Goodcall when your calls are repeatable, your budget is tight, and you mostly need to eliminate missed rings. Choose Smith.ai when each qualified caller is valuable enough to justify human handling and your brand benefits from a polished live receptionist experience.",
+    "The clean buying test is simple: review one month of calls, separate routine conversations from high-value nuanced conversations, and price both services against that real mix. The best answer depends less on the logo and more on what each call is worth.",
   ],
   scoreline: {
-    goodcall: "Best low-cost AI answering for simple coverage needs",
-    callacy: "Best full front-desk automation with human escalation built in",
+    goodcall: "Best simple AI answering for basic coverage and predictable cost",
+    callacy: "Best managed receptionist option for high-value human intake",
   },
 };
 
@@ -444,5 +439,5 @@ export const designNotes = {
   published: "Published on June 20, 2026",
   author: "Callacy Editorial Team",
   disclosure:
-    "Comparison by the Callacy editorial team. Estimates modeled from public pricing as of mid-2026; verify current rates with each provider. Goodcall is a trademark of its respective owner.",
+    "Comparison by the Callacy editorial team. Estimates modeled from public information as of mid-2026; verify current rates with each provider. Goodcall and Smith.ai are trademarks of their respective owners.",
 };
