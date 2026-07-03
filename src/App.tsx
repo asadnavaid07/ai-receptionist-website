@@ -770,6 +770,8 @@ export default function App() {
           <Route path="/area-code/939-san-juan-pr">{() => <AreaCodeDetail code="939" />}</Route>
           <Route path="/area-code/203-bridgeport-ct">{() => <AreaCodeDetail code="203" />}</Route>
           <Route path="/area-code/218-duluth-mn">{() => <AreaCodeDetail code="218" />}</Route>
+          <Route path="/area-code/785-topeka-ks">{() => <AreaCodeDetail code="785" />}</Route>
+          <Route path="/area-code/507-rochester-mn">{() => <AreaCodeDetail code="507" />}</Route>
           <Route path="/area-code/:code">{(params) => <AreaCodeDetail code={params.code} />}</Route>
           <Route path="/au/blog/ai-receptionist-medical-practice-sydney">{() => <AIReceptionistMedicalPracticeSydney />}</Route>
           <Route path="/au/blog/the-anatomy-of-an-ai-phone-agent">{() => <TheAnatomyOfAIPhoneAgent />}</Route>
