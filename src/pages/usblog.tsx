@@ -31,6 +31,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/ai-receptionist-real-estate-business",
+    title: "How an AI Receptionist Helps Your Real Estate Business",
+    excerpt: "See how real estate agents use AI receptionists to catch after-hours leads, cut missed calls, and sync intake data straight into their CRM.",
+    icon: Building2,
+    color: "from-orange-500 to-amber-600",
+    category: "Industry",
+    readTime: "12 min",
+  },
+  {
     slug: "/blog/conversion-rate-optimization",
     title: "Conversion Rate Optimization: Strategy, Costs & CRO Tips 2026",
     excerpt: "Everything you need to know about conversion rate optimization in 2026, from the real math behind it to what CRO actually costs, plus the conversion channel most businesses forget to track.",
