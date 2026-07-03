@@ -263,6 +263,37 @@ export const comparisonTableData = [
   },
 ];
 
+// Quick-glance feature matrix (icon-based: yes / no / partial)
+export type FeatureAvailability = "yes" | "no" | "partial";
+
+export const featureMatrixData = {
+  title: "Goodcall vs Smith.ai: Features at a Glance",
+  subtitle: "A quick-scan checklist of what each provider includes out of the box",
+  columns: { goodcall: "Goodcall", smithai: "Smith.ai" },
+  rows: [
+    { feature: "AI Call Handling", goodcall: "yes", smithai: "yes" },
+    { feature: "Appointment Booking", goodcall: "yes", smithai: "yes" },
+    { feature: "Lead Capture", goodcall: "yes", smithai: "yes" },
+    { feature: "Call Recording", goodcall: "yes", smithai: "yes" },
+    { feature: "Call Transfers", goodcall: "yes", smithai: "yes" },
+    { feature: "Voicemail", goodcall: "yes", smithai: "partial" },
+    { feature: "SMS Notifications", goodcall: "yes", smithai: "yes" },
+    { feature: "Bilingual Support", goodcall: "partial", smithai: "no" },
+    { feature: "HIPAA Compliance", goodcall: "yes", smithai: "partial" },
+    { feature: "CRM Integration", goodcall: "yes", smithai: "yes" },
+    { feature: "Dedicated Phone Number", goodcall: "yes", smithai: "yes" },
+    { feature: "Custom AI Training", goodcall: "partial", smithai: "yes" },
+    { feature: "Custom Greetings", goodcall: "yes", smithai: "yes" },
+    { feature: "Quick Setup", goodcall: "no", smithai: "no" },
+  ] as { feature: string; goodcall: FeatureAvailability; smithai: FeatureAvailability }[],
+  textRows: [
+    { feature: "Starting price", goodcall: "$79/month per agent", smithai: "$95/month (AI Receptionist self-service)" },
+    { feature: "Type", goodcall: "AI-First", smithai: "Hybrid" },
+  ],
+  footnote:
+    "Pricing reflects each provider's public pricing page on the most recent verification date. Callacy is the \"third option\" in this comparison — see the full breakdown below.",
+};
+
 export const pricingTableData = [
   {
     factor: "Pricing model",

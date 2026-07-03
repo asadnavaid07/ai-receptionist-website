@@ -37,6 +37,8 @@ import {
   whatIsCallacy,
   callacyAdvantages,
   comparisonTableData,
+  featureMatrixData,
+  type FeatureAvailability,
   pricingTableData,
   recommendationCards,
   callacyCTAData,
@@ -134,6 +136,16 @@ export default function CallacyVsGoodcallComparison() {
 
   const toggleFaq = (id: string) => {
     setActiveFaq(activeFaq === id ? null : id);
+  };
+
+  const renderAvailability = (value: FeatureAvailability) => {
+    if (value === "yes") {
+      return <Check className="h-4 w-4 text-green-500 inline-block" aria-label="Included" />;
+    }
+    if (value === "no") {
+      return <X className="h-4 w-4 text-red-500 inline-block" aria-label="Not available" />;
+    }
+    return <HelpCircle className="h-4 w-4 text-gray-300 inline-block" aria-label="Partial or limited" />;
   };
 
   const scrollToSection = (id: string) => {
@@ -578,7 +590,61 @@ export default function CallacyVsGoodcallComparison() {
         </div>
       </section>
 
-     
+      {/* 10. FEATURES-AT-A-GLANCE MATRIX */}
+      <section id="feature-matrix" className="py-20 px-4 bg-white border-b border-gray-100">
+        <div className="max-w-4xl mx-auto space-y-8">
+
+          <div className="text-center space-y-3">
+            <span className="font-mono text-xs font-bold text-brand-600 uppercase bg-brand-50 px-2.5 py-1 rounded tracking-wider">Quick-Scan Checklist</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+              {featureMatrixData.title}
+            </h2>
+            <p className="text-sm text-gray-500">{featureMatrixData.subtitle}</p>
+          </div>
+
+          <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-gray-200 text-gray-800">
+                    <th className="p-4 font-semibold w-2/5">Feature</th>
+                    <th className="p-4 font-semibold text-center">{featureMatrixData.columns.goodcall}</th>
+                    <th className="p-4 font-semibold text-center">{featureMatrixData.columns.smithai}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {featureMatrixData.rows.map((row) => (
+                    <tr key={row.feature} className="hover:bg-gray-50/80 transition-colors">
+                      <td className="p-4 font-medium text-gray-700">{row.feature}</td>
+                      <td className="p-4 text-center">{renderAvailability(row.goodcall)}</td>
+                      <td className="p-4 text-center">{renderAvailability(row.smithai)}</td>
+                    </tr>
+                  ))}
+                  {featureMatrixData.textRows.map((row) => (
+                    <tr key={row.feature} className="hover:bg-gray-50/80 transition-colors bg-gray-50/40">
+                      <td className="p-4 font-medium text-gray-700">{row.feature}</td>
+                      <td className="p-4 text-center text-gray-600">{row.goodcall}</td>
+                      <td className="p-4 text-center text-gray-600">{row.smithai}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap justify-center gap-5 text-[11px] text-gray-500">
+              <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-green-500" /> Included</span>
+              <span className="flex items-center gap-1.5"><HelpCircle className="h-3.5 w-3.5 text-gray-300" /> Partial / limited</span>
+              <span className="flex items-center gap-1.5"><X className="h-3.5 w-3.5 text-red-500" /> Not available</span>
+            </div>
+            <p className="text-center text-[10px] text-gray-400 italic">
+              {featureMatrixData.footnote}
+            </p>
+          </div>
+
+        </div>
+      </section>
 
       {/* 11. GOODCALL VS SMITH.AI FEATURE COMPARISON TABLE */}
       <section id="comparison-table" className="py-20 px-4 bg-gray-50 border-b border-gray-100">

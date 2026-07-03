@@ -19,7 +19,7 @@ const PricingSection = lazy(() => import("@/components/landing/PricingSection"))
 const TestimonialsSection = lazy(() => import("@/components/landing/TestimonialsSection"));
 const FAQSection = lazy(() => import("@/components/landing/FAQSection"));
 const CTASection = lazy(() => import("@/components/landing/CTASection"));
-
+const Dashboard=lazy(() => import("@/components/landing/Dashboard"));
 const VibeBuilderWidgetDemo = lazy(() =>
   import("@/components/vibe-builder-widget-demo").then((m) => ({ default: m.VibeBuilderWidgetDemo }))
 );
@@ -34,7 +34,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   const shouldReduceAnimations = useShouldReduceAnimations();
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
-
+  // Content variant: AU has its own copy; every other market (us, nz, ca, uk)
+  // uses the .com/US content. Pricing/currency stays per-country via `pricing`.
   const isUS = countryConfig?.country !== "au";
 
   useEffect(() => {
@@ -123,6 +124,37 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       faqScript.type = "application/ld+json";
       faqScript.textContent = JSON.stringify(faqSchema);
       document.head.appendChild(faqScript);
+
+      const articleSchema = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: isCountryPage
+          ? countryConfig!.pageTitle
+          : "AI Receptionist for Businesses | Human-Like Voice AI | Callacy",
+        description: desc,
+        url: canonicalUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+        datePublished: "2025-02-15",
+        dateModified: "2026-07-02",
+        author: { "@type": "Organization", name: "Callacy", url: "https://callacy.com" },
+        publisher: {
+          "@type": "Organization",
+          name: "Callacy",
+          url: "https://callacy.com",
+          logo: { "@type": "ImageObject", url: "https://callacy.com/logo.webp" },
+        },
+        image: "https://callacy.com/logo.webp",
+        inLanguage: isCountryPage
+          ? ({ us: "en-US", uk: "en-GB", au: "en-AU", nz: "en-NZ", ca: "en-CA" } as Record<string, string>)[countryConfig!.country] ?? "en-US"
+          : "en-US",
+      };
+      const existingArticleScript = document.getElementById("article-schema");
+      if (existingArticleScript) existingArticleScript.remove();
+      const articleScript = document.createElement("script");
+      articleScript.id = "article-schema";
+      articleScript.type = "application/ld+json";
+      articleScript.textContent = JSON.stringify(articleSchema);
+      document.head.appendChild(articleScript);
     };
 
     requestAnimationFrame(updates);
@@ -130,6 +162,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
     return () => {
       const s = document.getElementById("faq-schema");
       if (s) s.remove();
+      const a = document.getElementById("article-schema");
+      if (a) a.remove();
     };
   }, []);
 
@@ -184,6 +218,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   vibeBuilderRef={vibeBuilderRef}
                   isUS={isUS}
                 />
+                <Dashboard/>
                 <FeaturesSection isUS={isUS} />
                 <NLWorkflowSection isUS={isUS} />
                 <WorkflowsSection isUS={isUS} />

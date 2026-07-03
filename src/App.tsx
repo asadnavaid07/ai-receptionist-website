@@ -128,6 +128,7 @@ const BestVirtualAnsweringServicesSmallBusinesses = lazy(() => import("@/pages/b
 const TwoAMMissedCallsNoAnswer = lazy(() => import("@/pages/blog/2am-missed-calls-no-answer"));
 const HowMuchOutsourceCustomerService = lazy(() => import("@/pages/blog/how-much-does-it-cost-to-outsource-customer-service"));
 const WhatToAvoidCustomerServiceOutsourcing = lazy(() => import("@/pages/blog/what-to-avoid-customer-service-outsourcing-company"));
+const LegalAnsweringServiceCost = lazy(() => import("@/pages/blog/legal-answering-service-cost"));
 const HowToChooseBestAIReceptionistForHR = lazy(() => import("@/pages/blog/how-to-choose-best-ai-receptionist-for-hr"));
 const BestAIChatbotShopifyCustomerSupport = lazy(() => import("@/pages/blog/best-ai-chatbot-shopify-customer-support"));
 const BestAIPracticeManagementSoloLawFirm = lazy(() => import("@/pages/blog/best-ai-practice-management-setup-solo-law-firm"));
@@ -836,6 +837,7 @@ export default function App() {
           <Route path="/blog/2am-missed-calls-no-answer">{() => <TwoAMMissedCallsNoAnswer />}</Route>
           <Route path="/blog/how-much-does-it-cost-to-outsource-customer-service">{() => <HowMuchOutsourceCustomerService />}</Route>
           <Route path="/blog/what-to-avoid-customer-service-outsourcing-company">{() => <WhatToAvoidCustomerServiceOutsourcing />}</Route>
+          <Route path="/blog/legal-answering-service-cost">{() => <LegalAnsweringServiceCost />}</Route>
           <Route path="/blog/callacy-vs-traditional-receptionist-front-office-comparison">{() => <CallacyVsTraditionalReceptionist />}</Route>
           <Route path="/blog/can-ai-send-quotes-invoices-automatically-small-business">{() => <CanAISendQuotesInvoicesAutomatically />}</Route>
           {/* <Route path="/blog/ai-quotes-invoices-automatically-small-business">{() => <AIQuotesInvoicesAutomaticallySmallBusiness />}</Route> */}

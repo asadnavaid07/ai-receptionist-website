@@ -67,6 +67,15 @@ const blogPosts = [
     readTime: "15 min",
   },
   {
+    slug: "/blog/legal-answering-service-cost",
+    title: "How Much Does a Legal Answering Service Cost? Pricing Guide",
+    excerpt: "Real legal answering service pricing for 2026, including hidden fees, per-minute vs flat-rate costs, and comparisons across Callacy, Answering Legal, Smith.ai, Ruby, and more.",
+    icon: DollarSign,
+    color: "from-rose-500 to-red-600",
+    category: "Pricing",
+    readTime: "14 min",
+  },
+  {
     slug: "/blog/top-ai-powered-crm-small-businesses-2026",
     title: "Top AI-Powered CRM for Small Businesses in 2026",
     excerpt: "The best AI CRM for small businesses automates lead scoring, follow-ups, and pipeline management without a dedicated sales team. Here are the top picks for 2026.",
@@ -396,6 +405,7 @@ const categoryColors: Record<string, string> = {
   "Solutions": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
   "Partners": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
   "Comparison": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  "Pricing": "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
   "Industry": "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
   "Features": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
   "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
