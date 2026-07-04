@@ -32,7 +32,7 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
-    slug: "/blog/healthcare-automation-improve-systems",
+    slug: "/blog/handle-missed-calls-with-patients",
     title: "How Is Automation in Healthcare Being Used to Improve Systems?",
     excerpt: "See how healthcare automation actually works across documentation, admin operations, and patient communication, backed by real data, not just AI hype.",
     icon: Stethoscope,

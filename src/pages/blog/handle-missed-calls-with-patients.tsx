@@ -101,14 +101,14 @@ const th = "text-left p-4 text-[13px] font-semibold uppercase tracking-wide text
 const td = "p-4 align-top text-[14.5px] text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-white/5";
 const tdFirst = "p-4 align-top text-[14.5px] font-semibold text-black dark:text-white border-b border-gray-100 dark:border-white/5";
 
-export default function HealthcareAutomationImproveSystems() {
+export default function HandleMissedCallsWithPatients() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useSEO({
     title: "Automation in Healthcare Improves Systems (2026)",
     description:
       "See how healthcare automation actually works across documentation, admin operations, and patient communication, backed by real data, not just AI hype.",
-    canonical: "https://callacy.com/blog/healthcare-automation-improve-systems",
+    canonical: "https://callacy.com/blog/handle-missed-calls-with-patients",
   });
 
   return (
@@ -119,7 +119,7 @@ export default function HealthcareAutomationImproveSystems() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
-            mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/healthcare-automation-improve-systems" },
+            mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/handle-missed-calls-with-patients" },
             headline: "How Is Automation in Healthcare Being Used to Improve Systems?",
             description:
               "See how healthcare automation actually works across documentation, admin operations, and patient communication, backed by real data, not just AI hype.",
