@@ -24,12 +24,31 @@ import {
   Sparkles,
   TrendingUp,
   AlertTriangle,
-  Hash
+  Hash,
+  MessageSquare
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
+  {
+    slug: "/blog/healthcare-automation-improve-systems",
+    title: "How Is Automation in Healthcare Being Used to Improve Systems?",
+    excerpt: "See how healthcare automation actually works across documentation, admin operations, and patient communication, backed by real data, not just AI hype.",
+    icon: Stethoscope,
+    color: "from-rose-500 to-red-600",
+    category: "Healthcare",
+    readTime: "12 min",
+  },
+  {
+    slug: "/blog/-ai-powered-chatbots-help-businesses",
+    title: "AI-Powered Chatbots Help Businesses in 2026",
+    excerpt: "Learn how AI chatbots cut response times, lower support costs, and improve customer data, plus where they fall short and when voice AI makes more sense.",
+    icon: MessageSquare,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "11 min",
+  },
   {
     slug: "/blog/ai-agent-lead-qualification",
     title: "How to Build an AI Agent for Lead Qualification (2026 Guide)",
