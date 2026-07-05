@@ -164,7 +164,7 @@ export default function HandleMissedCallsWithPatients() {
             </h1>
 
             <img
-              src="/BlogPictures/handle-missed-calls-with-patients.webp"
+              src="/BlogPictures/healthcare-automation-improve-systems.webp"
               alt="Healthcare automation improving clinical documentation, administrative operations, and patient communication"
               className="rounded-md w-full my-4"
             />
