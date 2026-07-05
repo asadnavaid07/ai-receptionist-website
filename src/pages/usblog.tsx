@@ -32,6 +32,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/ai-automated-business-quotes",
+    title: "How to Use AI Software to Set Up Business Automated Quotes",
+    excerpt: "A practical guide to automating business quotes with AI, from simple flat-rate pricing to full CPQ systems, plus how phone-based intake fits into the process.",
+    icon: DollarSign,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "13 min",
+  },
+  {
     slug: "/blog/ai-auto-shop-receptionist",
     title: "What the Heck Is an AI Auto Shop Receptionist?",
     excerpt: "A clear breakdown of what an AI auto shop receptionist actually does, how it differs from AI estimating tools, real costs, and honest answers to common objections.",

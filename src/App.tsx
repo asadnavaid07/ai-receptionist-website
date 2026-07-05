@@ -138,6 +138,7 @@ const AIPoweredChatbotsHelpBusinesses = lazy(() => import("@/pages/blog/-ai-powe
 const HandleMissedCallsWithPatients = lazy(() => import("@/pages/blog/handle-missed-calls-with-patients"));
 const HealthcareAutomationImproveSystems = lazy(() => import("@/pages/blog/healthcare-automation-improve-systems"));
 const AIAutoShopReceptionist = lazy(() => import("@/pages/blog/ai-auto-shop-receptionist"));
+const AIAutomatedBusinessQuotes = lazy(() => import("@/pages/blog/ai-automated-business-quotes"));
 const BestAIPracticeManagementSoloLawFirm = lazy(() => import("@/pages/blog/best-ai-practice-management-setup-solo-law-firm"));
 const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/blog/ai-quotes-invoices-automatically-small-business"));
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
@@ -838,6 +839,7 @@ export default function App() {
           <Route path="/blog/handle-missed-calls-with-patients">{() => <HandleMissedCallsWithPatients />}</Route>
           <Route path="/blog/healthcare-automation-improve-systems">{() => <HealthcareAutomationImproveSystems />}</Route>
           <Route path="/blog/ai-auto-shop-receptionist">{() => <AIAutoShopReceptionist />}</Route>
+          <Route path="/blog/ai-automated-business-quotes">{() => <AIAutomatedBusinessQuotes />}</Route>
           <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia">{() => <TopAIVoiceSolutionsAustralia />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>
