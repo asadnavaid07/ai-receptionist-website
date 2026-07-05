@@ -32,7 +32,25 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/ai-auto-shop-receptionist",
+    title: "What the Heck Is an AI Auto Shop Receptionist?",
+    excerpt: "A clear breakdown of what an AI auto shop receptionist actually does, how it differs from AI estimating tools, real costs, and honest answers to common objections.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Industry",
+    readTime: "12 min",
+  },
+  {
     slug: "/blog/handle-missed-calls-with-patients",
+    title: "How Do You Handle Missed Calls When You're With Patients?",
+    excerpt: "Real ways clinics and small businesses handle missed calls, from voicemail to call centers to AI receptionists, plus what actually stops you losing bookings.",
+    icon: PhoneForwarded,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "11 min",
+  },
+  {
+    slug: "/blog/healthcare-automation-improve-systems",
     title: "How Is Automation in Healthcare Being Used to Improve Systems?",
     excerpt: "See how healthcare automation actually works across documentation, admin operations, and patient communication, backed by real data, not just AI hype.",
     icon: Stethoscope,
