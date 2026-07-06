@@ -32,6 +32,24 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/future-of-ai-automotive-repair-shop",
+    title: "Future of AI in the Automotive Repair Shop in 2026: Trends, Use Cases and Real Examples",
+    excerpt: "See where AI is actually heading in auto repair shops, from predictive maintenance to diagnostics, parts forecasting, and instant customer communication.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Industry",
+    readTime: "13 min",
+  },
+  {
+    slug: "/blog/best-automated-quoting-software-small-business",
+    title: "Best Automated Quoting Software for Small Businesses in 2026",
+    excerpt: "A practical, no-fluff guide to choosing quoting software for small businesses, by category, with real migration risks and where AI actually helps.",
+    icon: DollarSign,
+    color: "from-rose-500 to-red-600",
+    category: "Comparison",
+    readTime: "13 min",
+  },
+  {
     slug: "/blog/ai-automated-business-quotes",
     title: "How to Use AI Software to Set Up Business Automated Quotes",
     excerpt: "A practical guide to automating business quotes with AI, from simple flat-rate pricing to full CPQ systems, plus how phone-based intake fits into the process.",

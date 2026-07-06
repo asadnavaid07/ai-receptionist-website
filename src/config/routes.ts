@@ -47,6 +47,8 @@ export const routes: RouteConfig[] = [
   { path: "/blog/healthcare-automation-improve-systems",                                                 priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-auto-shop-receptionist",                                                             priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-automated-business-quotes",                                                          priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/best-automated-quoting-software-small-business",                                        priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/future-of-ai-automotive-repair-shop",                                                   priority: 0.8, changefreq: "monthly" },
   { path: "/blog/appointment-scheduling-ai",                                                             priority: 0.7, changefreq: "monthly" },
   { path: "/blog/live-human-call-jump-in",                                                               priority: 0.7, changefreq: "monthly" },
   { path: "/blog/the-anatomy-of-an-ai-phone-agent",                                                     priority: 0.7, changefreq: "monthly" },
