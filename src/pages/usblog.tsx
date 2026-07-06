@@ -25,12 +25,40 @@ import {
   TrendingUp,
   AlertTriangle,
   Hash,
-  MessageSquare
+  MessageSquare,
+  HeartPulse
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
+  {
+    slug: "/blog/ai-voice-receptionist-veterinary-client-service",
+    title: "AI Voice Receptionists Improve Vet Client Service",
+    excerpt: "See how AI voice receptionists reduce hold times, answer after hours, improve retention, and hand sensitive veterinary calls to humans.",
+    icon: HeartPulse,
+    color: "from-rose-500 to-red-600",
+    category: "Veterinary",
+    readTime: "10 min",
+  },
+  {
+    slug: "/blog/ai-voice-receptionist-veterinary-clinics",
+    title: "Complete Guide to AI Voice Receptionists for Vet Clinics",
+    excerpt: "How AI voice receptionists book visits, triage emergencies, handle grief calls, integrate with PIMS, and protect after-hours veterinary demand.",
+    icon: Stethoscope,
+    color: "from-rose-500 to-red-600",
+    category: "Veterinary",
+    readTime: "12 min",
+  },
+  {
+    slug: "/blog/ai-receptionist-cost-automotive-repair-shop",
+    title: "AI Receptionist Cost for Auto Repair Shops (2026 Guide)",
+    excerpt: "Real pricing for AI receptionists at auto repair shops, from flat-rate to per-minute plans, plus hidden costs and how to test lead qualification.",
+    icon: DollarSign,
+    color: "from-rose-500 to-red-600",
+    category: "Pricing",
+    readTime: "11 min",
+  },
   {
     slug: "/blog/future-of-ai-automotive-repair-shop",
     title: "Future of AI in the Automotive Repair Shop in 2026: Trends, Use Cases and Real Examples",
