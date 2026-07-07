@@ -1,405 +1,425 @@
-import PublicFooter from '@/components/layout/public-footer';
-import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
-import { Link } from 'wouter';
-
+import { useEffect, useState } from "react";
+import { ChevronDown, Phone } from "lucide-react";
+import PublicFooter from "@/components/layout/public-footer";
+import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
-const headings = [
-  { id: "hidden-cost-missed-calls", title: "The Hidden Cost of Missed Calls for Small Businesses" },
-  { id: "what-is-ai-receptionist", title: "What Is an AI Receptionist?" },
-  { id: "why-small-businesses-switching", title: "Why Small Businesses in Australia and the US Are Suddenly All Over This" },
-  { id: "features-that-matter", title: "Features That Actually Matter" },
-  { id: "best-platforms-2026", title: "Best AI Receptionist Platforms in 2026" },
-  { id: "how-much-does-it-cost", title: "How Much Does an AI Receptionist Cost?" },
-  { id: "which-is-best", title: "Which Is the Best AI Receptionist?" },
-  { id: "ai-beyond-receptionists", title: "Which AI Is Best for Small Business Owners Beyond Receptionists?" },
-  { id: "agency-pricing", title: "How Much Should You Charge? For Agencies and Resellers" },
-  { id: "ai-vs-human", title: "AI Receptionist vs Human Receptionist: The Honest Comparison" },
-  { id: "industries", title: "Industries Where AI Receptionists Are Becoming Essential" },
-  { id: "mistakes-to-avoid", title: "Mistakes Small Businesses Make When Choosing an AI Receptionist" },
-  { id: "future", title: "Where AI Receptionists Are Heading Next" },
-  { id: "final-thoughts", title: "Final Thoughts" },
+import { Link } from "wouter";
+
+const TOC_ITEMS = [
+  { id: "comparison", label: "Comparison" },
+  { id: "problem", label: "The Real Problem" },
+  { id: "what-is", label: "What It Is" },
+  { id: "unscripted", label: "Unscripted Calls" },
+  { id: "features", label: "Key Features" },
+  { id: "pricing", label: "Callacy Pricing" },
+  { id: "platforms", label: "Platform Breakdown" },
+  { id: "industries", label: "Use Cases" },
+  { id: "cost", label: "Cost Comparison" },
+  { id: "choose", label: "How to Choose" },
+  { id: "faq", label: "FAQs" },
+  { id: "bottom-line", label: "Bottom Line" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+
+  useEffect(() => {
+    const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Contents
+      </div>
+      <ol className="flex flex-col gap-0.5">
+        {TOC_ITEMS.map(({ id, label }, i) => (
+          <li key={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {label}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+const FAQ_ITEMS = [
+  {
+    q: "What is the best AI receptionist for a small business in Australia?",
+    a: "The best option is the one that answers routine calls, handles messy off-script questions, connects with your CRM or calendar, and gives you predictable pricing. For growing Australian service businesses, Callacy Professional is built around that mix.",
+  },
+  {
+    q: "How much does Callacy cost?",
+    a: "Callacy starts with Pay As You Go at A$0.35/min, then Starter at A$129/month and Professional at A$329/month. Every new account gets one month free, capped at 90 minutes, so you can test real calls before committing.",
+  },
+  {
+    q: "Can an AI receptionist handle Australian callers and accents?",
+    a: "A good AI receptionist should understand Australian place names, casual phrasing, and common industry terms. The best test is to call it during a trial with your own real-world questions, not just a polished demo script.",
+  },
+  {
+    q: "What happens when the AI does not understand a caller?",
+    a: "It should ask a useful clarifying question or escalate to a human with the call context attached. If it restarts the script or makes the caller repeat everything, that is a red flag.",
+  },
+  {
+    q: "Is an AI receptionist better than a virtual assistant?",
+    a: "For live phone answering, usually yes. A virtual assistant can be useful for wider admin work, but an AI receptionist is purpose-built to answer calls instantly, book appointments, qualify leads, and route urgent calls 24/7.",
+  },
+  {
+    q: "Do I need to change my business phone number?",
+    a: "No. In most setups, your existing business number forwards to the AI receptionist, so customers keep calling the number they already know.",
+  },
+];
+
+const h2 = "text-2xl sm:text-3xl font-bold tracking-tight mt-12 mb-4 text-black dark:text-white";
+const h3 = "text-xl font-semibold mt-8 mb-3 text-black dark:text-white";
+const p = "mb-4 text-[18px] leading-relaxed text-gray-700 dark:text-gray-300";
+const ul = "mb-6 space-y-2";
+const li = "flex gap-3 text-[16.5px] leading-relaxed text-gray-700 dark:text-gray-300";
+const bullet = <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-600 flex-shrink-0" />;
+const th = "text-left p-4 text-[14px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-white/10";
+const td = "p-4 align-top text-[14.5px] text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-white/5";
+const tdFirst = "p-4 align-top text-[14.5px] font-semibold text-black dark:text-white border-b border-gray-100 dark:border-white/5";
+const link = "text-red-600 dark:text-red-400 underline underline-offset-2 hover:text-red-700 dark:hover:text-red-300";
+
 export default function BestAIReceptionistForSmallBusiness() {
-  useSEO({ title: "Best AI Receptionist for Small Business | Callacy", description: "Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US.", canonical: "https://callacy.com/au/blog/best-ai-receptionist-for-small-business" });
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useSEO({
+    title: "Best AI Receptionist for Small Business Australia (2026)",
+    description:
+      "Compare Callacy, Nexwin, Sophiie & Vozi on pricing, features, and real-call handling. See which AI receptionist actually works for Aussie small businesses.",
+    canonical: "https://callacy.com/au/blog/best-ai-receptionist-for-small-business",
+  });
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/best-ai-receptionist-for-small-business"},"headline":"Best AI Receptionist for Small Business","description":"Looking for the best AI receptionist for a small business? Explore top AI receptionist solutions, pricing, features, and benefits for businesses in Australia and the US.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
-
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": "https://callacy.com/au/blog/best-ai-receptionist-for-small-business",
+            },
+            headline: "Best AI Receptionist for Small Business Australia (2026)",
+            description:
+              "Compare Callacy, Nexwin, Sophiie & Vozi on pricing, features, and real-call handling. See which AI receptionist actually works for Aussie small businesses.",
+            image: "https://callacy.com/BlogPictures/best-ai-receptionist-for-small-business.webp",
+            author: { "@type": "Organization", name: "Callacy", url: "https://callacy.com" },
+            publisher: {
+              "@type": "Organization",
+              name: "Callacy",
+              logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" },
+            },
+            datePublished: "2026-07-02",
+            dateModified: "2026-07-07",
+          }),
+        }}
+      />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.webp" />
+      <meta property="og:image" content="https://callacy.com/BlogPictures/best-ai-receptionist-for-small-business.webp" />
       <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="https://callacy.com/BlogPictures/best-ai-receptionist-for-small-business.webp" />
 
-      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
+      <PublicHeader />
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+            <li><Link href="/au" className="hover:text-red-600 transition-colors">Home</Link></li>
+            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
+            <li><Link href="/au/blog" className="hover:text-red-600 transition-colors">Blog</Link></li>
+            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
+            <li className="text-black dark:text-white">Best AI Receptionist</li>
+          </ol>
+        </nav>
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-        <PublicHeader />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
+          <article className="flex-1 min-w-0">
+            <Link href="/au/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+              &larr; Back to Blog
+            </Link>
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
-
-              {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href="/au/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">20 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    Best AI Receptionist for Small Business
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 29, 2026</p>
-                </div>
-                <img
-                  src="/BlogPictures/best-ai-receptionist-for-small-business.webp"
-                  alt="Best AI Receptionist for Small Business"
-                  title="Best AI Receptionist for Small Business"
-                  className="w-full rounded-2xl shadow-xl"
-                />
-
-                {/* Introduction */}
-                <p>
-                  If you run a small business, you've probably had this exact moment: you're elbow-deep in a job, stuck on a sales call, or finally trying to eat a sandwich that's already gone cold three times, and suddenly your phone starts ringing. You glance at the screen. "Unknown Number." Could be a new customer ready to book. It could also be a robot trying to sell you solar panels or extended car warranties. So you let it ring out and move on with your day.
-                </p>
-                <p>
-                  The problem is that that missed call might not have been just another call. Industry research suggests a single missed lead can easily be worth anywhere from $100 to $1,000, depending on your business. Now multiply that by the fact that many small businesses miss between 60% and 80% of incoming calls. Yep, most of them. Not because owners are lazy, but because running a business already feels like juggling chainsaws while replying to emails.
-                </p>
-                <p>
-                  That's exactly why AI receptionists exploded so quickly. Back in 2022, they sounded like one of those tech trends people talked about on podcasts but never actually used. Fast forward to 2026, and suddenly your local plumber, dentist, real estate agent, and even the guy fixing garage doors all seem to have one. And honestly? Some of them are surprisingly good.
-                </p>
-                <p>
-                  So this guide is going to break it all down properly without the fake "AI will change humanity forever" speeches. We'll talk about the best AI receptionists for small businesses, how they actually work, what they cost in Australia and the US, which platforms sound genuinely human, and which ones still sound like a confused GPS giving directions through a tunnel. More importantly, we'll help you figure out which option actually makes sense for your business instead of throwing money at software you'll hate using after two weeks.
-                </p>
-
-                <h2 id="hidden-cost-missed-calls">The Hidden Cost of Missed Calls for Small Businesses</h2>
-                <p>
-                  Here's something nobody likes admitting out loud: most small businesses are leaking money through their phone line.
-                </p>
-                <p>
-                  A potential customer calls. Nobody picks up. They hang up. They Google the next guy. That's it. Game over. They don't leave a voicemail saying, "Hey, I was hoping you'd call back, I'll just wait patiently for three business days!" Nope. Roughly 60–80% of callers who hit voicemail just call a competitor instead. Welcome to the modern attention span.
-                </p>
-                <p>Meanwhile, you're trying to do the math on hiring a receptionist:</p>
-                <ul>
-                  <li>Median receptionist salary in the US? About $33,960/year, which works out to roughly $2,830/month before benefits.</li>
-                  <li>Add health insurance, payroll taxes, paid leave, and the awkward office birthday cake budget — you're looking at $3,750 to $4,000 per month.</li>
-                  <li>And that human? They work 40 hours a week. Not nights. Not weekends. Definitely not at 2 AM when someone's pipe is gushing water across their kitchen floor.</li>
-                </ul>
-                <p>
-                  An AI receptionist works 168 hours a week. No sick days. No "I forgot to mute myself on the Zoom call" moments. No lunch theft.
-                </p>
-                <p>
-                  So this isn't really a "tech upgrade" anymore. It's basic small-business math. For a detailed cost breakdown, see our guide on <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service costs versus AI phone agents in 2026</Link>.
-                </p>
-
-                <h2 id="what-is-ai-receptionist">What Is an AI Receptionist?</h2>
-                <p>Okay, simplest possible explanation:</p>
-                <p>
-                  An AI receptionist is software that answers your phone, talks to your callers like a human would, and handles the boring repetitive stuff like booking appointments, answering FAQs, taking messages, transferring calls — without anyone actually being there.
-                </p>
-                <p>That's it. That's the whole pitch.</p>
-                <p>Think of it like this. You know that one really capable receptionist who knew your business inside-out, never forgot a detail, and could juggle five things at once? Now imagine that person, except:</p>
-                <ul>
-                  <li>They never take a coffee break.</li>
-                  <li>They don't steal lunches from the office fridge.</li>
-                  <li>They work at 3 AM on a public holiday without complaining.</li>
-                  <li>They can answer 47 calls simultaneously.</li>
-                </ul>
-                <p>It's basically your dream employee, minus the dental plan.</p>
-                <p>Now, quick clarification because people mix these up all the time:</p>
-                <ul>
-                  <li><strong>AI receptionist</strong> = software powered by AI. Talks naturally, books appointments, and integrates with your tools.</li>
-                  <li><strong>Virtual receptionist</strong> = usually a real human working remotely (think Smith.ai's human side, Ruby, AnswerConnect).</li>
-                  <li><strong>Traditional answering service</strong> = the old-school version. Humans, scripts, often expensive when calls spike.</li>
-                </ul>
-                <p>
-                  Modern AI receptionists in 2026 can handle calls, book directly into your calendar, qualify leads ("Are you looking to buy or rent?"), send SMS follow-ups, route emergencies to your mobile, and even transcribe the whole conversation so you wake up to a neat little summary. For a full technical breakdown of how this works, read our piece on <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.
-                </p>
-                <p>Some of them are good. Some sound like a GPS having an existential crisis. The trick is knowing the difference.</p>
-
-                <h2 id="why-small-businesses-switching">Why Small Businesses in Australia and the US Are Suddenly All Over This</h2>
-                <p>Let me paint two pictures.</p>
-                <p>
-                  Picture one: It's Saturday at 8:47 PM. A homeowner in Brisbane just discovered her hot water system is dead. She googles "emergency plumber near me." She calls the top three results. Two go to voicemail. One picks up — an AI receptionist that politely confirms it's an emergency, books the plumber for 7 AM Sunday, sends her a confirmation SMS, and texts the plumber the address. Guess who's getting that $850 job?
-                </p>
-                <p>
-                  Picture two: A dental clinic in Austin closes at 5 PM. Between 5 PM and 9 AM the next morning, they get 14 calls. Six are new patient inquiries. Without an AI receptionist, those six calls = voicemails most callers never leave. Three of them had already booked with a competitor by morning.
-                </p>
-                <p>
-                  This is why AI receptionists exploded. The virtual receptionist market hit $6.26 billion, and one stat keeps showing up across every industry report — roughly 42% of small businesses lose $500 or more per month to missed calls. Some lose way, way more.
-                </p>
-                <p>The reasons small businesses are switching are pretty straightforward:</p>
-                <ul>
-                  <li>They answer every call — 24/7, weekends, holidays, the lot</li>
-                  <li>They cost 10x to 100x less than a full-time receptionist</li>
-                  <li>They scale instantly (50 calls coming in at once? Cool, all handled)</li>
-                  <li>Customers in 2026 expect instant responses (82% of them, actually)</li>
-                  <li>They make a one-person business look like a five-person operation</li>
-                </ul>
-                <p>
-                  That last point matters more than people realize. A solo tradie with a good AI receptionist sounds just as professional as a 20-person company. Perception is currency. This is exactly what we explored in our guide on <Link href="/au/blog/how-ai-phone-agents-handle-multiple-calls" className="text-primary hover:underline font-medium">how AI phone agents handle multiple calls at the same time</Link>.
-                </p>
-
-                <h2 id="features-that-matter">Features That Actually Matter — And the Ones That Are Just Marketing Glitter</h2>
-                <img 
-                src="/BlogPictures/best-ai-receptionist-for-small-business-2.webp" 
-                alt="best-ai-receptionist-for-small-business"
-                className="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700"
-              />
-                <p>Every AI receptionist website lists 47 features. Most of them don't matter. Here's what actually does.</p>
-                <p><strong>The non-negotiables:</strong></p>
-                <ul>
-                  <li>Natural-sounding voice — if your AI sounds like Microsoft Sam from 2003, callers will hang up faster than you can say "press 1."</li>
-                  <li>Appointment booking — direct integration with Google Calendar, Outlook, or your scheduling tool</li>
-                  <li>Call transfers — because some calls genuinely need a human</li>
-                  <li>CRM integration — so leads automatically land in HubSpot, Salesforce, or whatever you use</li>
-                  <li>SMS follow-ups — for sending confirmations, directions, and intake forms mid-call</li>
-                  <li>Custom scripts and FAQs — train it on your business, not generic templates</li>
-                  <li>Voicemail and call summaries — wake up to "Sarah called at 11:43 PM about a quote for kitchen remodeling, here's her number."</li>
-                  <li>Multi-location support — if you run more than one location, obviously</li>
-                </ul>
-                <p><strong>The nice-to-haves that genuinely add value:</strong></p>
-                <ul>
-                  <li>AI lead qualification — sorts the serious buyers from the price shoppers</li>
-                  <li>Multilingual support — bilingual English/Spanish is now table stakes in the US; English/Mandarin/Vietnamese matters in parts of Australia</li>
-                  <li>Analytics dashboard — call volume, common questions, peak times, drop-off points</li>
-                  <li>Emergency routing — urgent calls ring your mobile while normal ones get handled by AI</li>
-                  <li>Spam filtering — top platforms block around 7% of incoming calls as junk before they even reach you</li>
-                </ul>
-                <p>
-                  Stuff that sounds cool but rarely matters: 50+ voice options, fancy AI accents, "personality modes." Nice marketing. Almost never the thing that decides whether your business grows. For a deeper look at what separates genuine features from fluff, see <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline font-medium">how Callacy AI manages intelligent phone workflows</Link>.
-                </p>
-
-                <h2 id="best-platforms-2026">The Best AI Receptionist Platforms for Small Businesses in 2026</h2>
-                <p>
-                  Okay, the part you actually came here for. I'll tell you straight up there is no single "best" AI receptionist. Anyone who says otherwise is selling you one. The best one depends on your industry, call volume, and budget.
-                </p>
-                <p>But here are the platforms that consistently show up at the top of independent comparisons in 2026, and what each one actually does well:</p>
-                <ul>
-                  <li><strong>AIRA</strong> — Best overall value at $24.95/month. Includes bilingual English/Spanish support with every plan (a huge deal in the US market). Strong on appointment booking and CRM integrations. The plan most small businesses should at least demo.</li>
-                  <li><strong>Smith.ai</strong> — Around $95/month. The hybrid option: AI handles routine calls, and real human agents catch the edge cases. Worth the price if every single call is high-value, which is why law firms, agencies, and high-ticket service businesses love it.</li>
-                  <li><strong>Trillet</strong> — Starts at $49/month with 150 included minutes. Famous for the 5-minute setup and multi-channel handling (voice, SMS, WhatsApp). Good middle-ground option for businesses that don't want to spend a Sunday afternoon configuring software.</li>
-                  <li><strong>Rosie AI</strong> — $49/month entry, built specifically for home services contractors. Plumbers, electricians, HVAC, and roofers. It learns from your website and Google Business Profile automatically.</li>
-                  <li><strong>Dialzara</strong> — From $29/month. Budget-friendly, decent voice quality, but per-minute overages around $0.48/min mean costs can creep up fast if call volume grows. Good for testing the waters.</li>
-                  <li><strong>Allo</strong> — Starts at $25/month, with a Business plan at $45/month/user for unlimited AI receptionist usage. It's a full phone system with AI built in — great for businesses that want one platform instead of stitching three together.</li>
-                  <li><strong>Slang.ai</strong> — Built specifically for restaurants and hospitality. Handles menus, reservations, and waitlists. If you run a restaurant, this is the one.</li>
-                  <li><strong>Goodcall</strong> — Starts at $79/month. Strong customization, learns from your website and Google Business Profile, and integrates with Zapier.</li>
-                  <li><strong>Abby Connect</strong> — $99 to $690/month for AI; $329 to $1,380 for human service. HIPAA-compliant tier, which makes it the go-to for healthcare practices that cannot compromise on compliance.</li>
-                </ul>
-                <p>
-                  Quick honesty check: some of these AI receptionists genuinely sound like real people. Others sound like a GPS arguing with your car's autopilot at 2 AM. Always — and I mean always — do a demo call before signing up. Your ears will tell you everything in 30 seconds.
-                </p>
-
-                <h2 id="how-much-does-it-cost">How Much Does an AI Receptionist Cost for a Small Business?</h2>
-                <p>Straight answer, because this is the question Google gets asked the most:</p>
-                <p>
-                  Most small businesses pay between $25 and $500 per month for an AI receptionist, depending on call volume and features. Budget plans start around $25–$50/month for basic call answering. Mid-tier plans run $99–$200/month for higher volume and integrations. Hybrid AI + human services start around $95/month.
-                </p>
-                <p>That's the short version. Here's the real-world breakdown:</p>
-                <ul>
-                  <li><strong>Starter / budget tier ($25–$50/month):</strong> Good for solo operators or businesses with under 100 calls a month. Examples: AIRA Starter ($24.95), Allo Starter ($25), Dialzara ($29), Rosie ($49), Trillet ($49).</li>
-                  <li><strong>Growth tier ($79–$200/month):</strong> Higher minute caps, more integrations, better voice quality, and lead qualification. Examples: Goodcall ($79), Smith.ai ($95), Abby Connect ($99), Rosie AI ($149 for 1,000 minutes).</li>
-                  <li><strong>Enterprise tier ($250–$1,000+/month):</strong> Unlimited volume, advanced compliance (HIPAA, SOC 2, GDPR), white-label, dedicated support. Custom pricing in most cases.</li>
-                </ul>
-                <p><strong>Costs to watch for that nobody mentions upfront:</strong></p>
-                <ul>
-                  <li>Per-minute overages can range from $0.20 to $0.48/minute. A "cheap" plan can quietly become expensive once you cross the included minutes.</li>
-                  <li>Setup fees — some platforms charge $99–$499 one-time.</li>
-                  <li>Add-ons — multi-language support, CRM integration, and white-labeling can each cost extra on lower tiers.</li>
-                  <li>Annual contracts — most reputable platforms now offer month-to-month, but always check.</li>
-                </ul>
-                <p className="font-semibold text-gray-900 dark:text-white">Now the math that should make you pause for a second:</p>
-                <div className="not-prose overflow-x-auto my-6">
-                  <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
-                    <thead>
-                      <tr className="bg-gray-100 dark:bg-black">
-                        <th className="text-left px-5 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Option</th>
-                        <th className="text-left px-5 py-3 font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">Monthly cost</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr className="bg-white dark:bg-black">
-                        <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">Full-time receptionist (US)</td>
-                        <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">$3,750–$4,000 (with benefits)</td>
-                      </tr>
-                      <tr className="bg-gray-50 dark:bg-black/50">
-                        <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">Traditional answering service (100 calls)</td>
-                        <td className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300">$500–$800 (more during busy season)</td>
-                      </tr>
-                      <tr className="bg-white dark:bg-black">
-                        <td className="px-5 py-3 text-gray-700 dark:text-gray-300">AI receptionist (small business)</td>
-                        <td className="px-5 py-3 font-semibold text-primary">$25–$200</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p>
-                  A pure AI receptionist is roughly 10x to 100x cheaper than a human equivalent for the same coverage hours. For most small businesses pulling in 30+ calls a month, the entire monthly cost is paid back by a single captured job. See our full comparison of <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className="text-primary hover:underline font-medium">answering service cost vs AI phone agents</Link> for the full breakdown.
-                </p>
-
-                <h2 id="which-is-best">Which Is the Best AI Receptionist?</h2>
-                <p>Direct answer for the snippet hunters:</p>
-                <p>
-                  The best AI receptionist for most small businesses in 2026 is AIRA, starting at $24.95/month with bilingual support, 24/7 answering, appointment booking, and CRM integrations included on every plan. For businesses that want AI with human backup, Smith.ai (from $95/month) is the strongest hybrid option. For home services contractors, Rosie AI ($49/month) is purpose-built. Restaurants should look at Slang.ai. Healthcare practices needing HIPAA compliance should consider Abby Connect.
-                </p>
-                <p>But honestly, "best" is industry-specific. Here's the real cheat sheet:</p>
-                <ul>
-                  <li><strong>Plumbers, electricians, HVAC, tradies</strong> → Rosie AI or Trillet (emergency routing matters)</li>
-                  <li><strong>Medical and dental clinics</strong> → Abby Connect (HIPAA), Allo, or Goodcall</li>
-                  <li><strong>Real estate agencies</strong> → AIRA or Smith.ai (lead qualification is everything)</li>
-                  <li><strong>Law firms</strong> → Smith.ai, hands down (every call is high-value, human backup pays for itself)</li>
-                  <li><strong>Marketing agencies and consultants</strong> → Trillet or Allo (multi-channel handling)</li>
-                  <li><strong>E-commerce stores</strong> → Goodcall or Allo (FAQ handling, order tracking integrations)</li>
-                  <li><strong>Restaurants and cafés</strong> → Slang.ai (literally built for this)</li>
-                  <li><strong>Solopreneurs and side-hustlers</strong> → AIRA, Dialzara, or Rosie (cheap entry point)</li>
-                </ul>
-                <p>
-                  For a broader comparison of how AI platforms stack up against legacy systems, read our piece on <Link href="/au/blog/traditional-systems-vs-callacy-ai-solutions" className="text-primary hover:underline font-medium">traditional systems vs Callacy AI solutions</Link>.
-                </p>
-
-                <h2 id="ai-beyond-receptionists">Which AI Is Best for Small Business Owners Beyond Just Receptionists?</h2>
-                <p>
-                  Quick answer: The best AI tools for small business owners in 2026 are AI receptionists for calls (AIRA, Trillet, Rosie), Claude or ChatGPT for content and customer emails, Calendly with AI scheduling for bookings, HubSpot or GoHighLevel for AI-powered CRM and follow-ups, and Zapier or Make for automating workflows between them all.
-                </p>
-                <p>
-                  Voice AI in particular is having a moment. People keep predicting "calls are dead," but real customer behavior says otherwise — people still prefer calling for anything urgent, high-value, or service-related. When was the last time you booked a plumber via chat?
-                </p>
-                <p>
-                  This is why voice AI — specifically not chatbots, not generic AI tools — is the category quietly making the biggest difference for small businesses right now. Our guide on <Link href="/au/blog/types-of-ai-agents-and-how-to-choose" className="text-primary hover:underline font-medium">what types of AI agents exist and how to choose the right one</Link> breaks down where each type fits in a small business stack.
-                </p>
-
-                <h2 id="agency-pricing">How Much Should You Charge for an AI Receptionist? For Agencies and Resellers</h2>
-                <p>
-                  If you're an agency or service provider reselling AI receptionist setups to clients, here's the realistic 2026 pricing landscape:
-                </p>
-                <p>
-                  Most agencies charge between $300 and $1,500 per month per client for a fully-managed AI receptionist, depending on call volume, custom integrations, and industry. Setup fees typically run $500 to $2,500 one-time.
-                </p>
-                <p><strong>Common pricing models:</strong></p>
-                <ul>
-                  <li><strong>Monthly retainer:</strong> $300–$800/month for small local businesses, $800–$2,500/month for medical, legal, multi-location</li>
-                  <li><strong>Setup + monthly:</strong> $1,000–$2,500 one-time setup + $300–$1,000/month management</li>
-                  <li><strong>Usage-based:</strong> flat platform fee + per-minute or per-call markup on top of underlying platform cost</li>
-                  <li><strong>Performance-based:</strong> per-qualified-lead pricing (riskier but high upside for agencies that can prove ROI)</li>
-                </ul>
-                <p>
-                  The margin math: if your underlying platform cost is $49–$99/month and you charge the client $500–$1,000/month, you're running roughly 70–90% margin on recurring revenue. That's why AI automation agencies are growing so fast right now.
-                </p>
-                <p>
-                  White-label options matter here. Platforms like Trillet White-Label (Studio at $99/month for up to 3 sub-accounts, Agency at $299/month for unlimited) let you put your own brand on top, which means clients don't see the underlying tool, and you don't get awkward "wait, why am I paying you when this costs $49?" conversations. For the full economics, see our piece on <Link href="/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies" className="text-primary hover:underline font-medium">$50K custom build versus $97 white label AI voice agent math for agencies</Link>. And for the actual sales playbook, read our <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline font-medium">complete 2026 playbook for selling AI voice agents to local businesses</Link>.
-                </p>
-
-                <h2 id="ai-vs-human">AI Receptionist vs Human Receptionist: The Honest Comparison</h2>
-                <p>
-                  Time for the unfiltered side-by-side. Both have a place. Anyone telling you AI completely replaces humans is selling something. Anyone telling you AI can't handle real calls hasn't tested one in 2026.
-                </p>
-                <p><strong>Where AI wins:</strong></p>
-                <ul>
-                  <li>Never sleeps, never calls in sick, never has a bad Monday</li>
-                  <li>Handles dozens of calls simultaneously</li>
-                  <li>Costs a fraction of a salary</li>
-                  <li>Perfectly consistent — same answer, same tone, every single time</li>
-                  <li>Logs every conversation automatically</li>
-                  <li>Scales instantly with no hiring</li>
-                </ul>
-                <p><strong>Where humans still win:</strong></p>
-                <ul>
-                  <li>Emotional, sensitive conversations (a grieving client calling a funeral home, for example)</li>
-                  <li>Highly complex, multi-step queries with weird edge cases</li>
-                  <li>That subtle human warmth that builds long-term relationships</li>
-                  <li>Spotting context the AI might miss ("this caller sounds frustrated, let me transfer to the manager")</li>
-                </ul>
-                <p>
-                  The honest truth most platforms won't tell you: the best setup for most small businesses is hybrid. AI handles 80% of the routine stuff. Humans catch the 20% that needs a real person. For a full breakdown of this comparison, see our detailed analysis of <Link href="/au/blog/ai-receptionists-vs-human-employees-business-growth" className="text-primary hover:underline font-medium">AI receptionists versus human employees for business growth</Link>.
-                </p>
-
-                <h2 id="industries">Industries Where AI Receptionists Are Quietly Becoming Essential</h2>
-                <p>Some industries are seeing massive ROI from AI receptionists right now:</p>
-                <ul>
-                  <li><strong>Healthcare and dental clinics</strong> — appointment booking, prescription refill questions, after-hours triage. See our deep-dive on <Link href="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-primary hover:underline font-medium">how AI receptionists help hospitals and urgent care centers</Link>.</li>
-                  <li><strong>Home services</strong> — plumbers, electricians, HVAC, roofers (those after-hours emergency calls? Goldmines.)</li>
-                  <li><strong>Real estate</strong> — instant lead qualification on inbound rental and sales inquiries</li>
-                  <li><strong>Law firms</strong> — every missed call is potentially a $5,000+ lost client</li>
-                  <li><strong>Security companies</strong> — 24/7 coverage is non-negotiable</li>
-                  <li><strong>Marketing and creative agencies</strong> — clients calling outside business hours, prospect intake</li>
-                  <li><strong>Restaurants and hospitality</strong> — reservations, waitlist management, FAQs</li>
-                  <li><strong>HVAC and plumbing</strong> — already covered, but worth saying twice because the ROI is wild</li>
-                </ul>
-                <p>
-                  If your business depends on inbound calls and you're missing more than 20% of them, an AI receptionist is one of the highest-ROI tools you can buy this year. For more on industry-specific rollouts, see how <Link href="/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai" className="text-primary hover:underline font-medium">healthcare, legal, and real estate businesses automate appointments with Callacy AI</Link>.
-                </p>
-
-                <h2 id="mistakes-to-avoid">Mistakes Small Businesses Make When Choosing an AI Receptionist</h2>
-                <p>A quick list of the pitfalls people fall into:</p>
-                <ul>
-                  <li><strong>Choosing based on price alone.</strong> The cheapest plan often becomes the most expensive once overages hit.</li>
-                  <li><strong>Ignoring integrations.</strong> If your AI can't talk to your calendar and CRM, you're just adding extra work.</li>
-                  <li><strong>Not testing call quality first.</strong> Always book a demo and listen with fresh ears.</li>
-                  <li><strong>Robotic, over-scripted setups.</strong> Let the AI sound natural. Don't force it to read a 14-step intro before saying hello.</li>
-                  <li><strong>Forgetting the caller's experience.</strong> It's not about how the AI sounds to you — it's about how it sounds to a stressed customer at 9 PM.</li>
-                  <li><strong>No human fallback.</strong> Always set up emergency routing. Always.</li>
-                </ul>
-                <p>
-                  For guidance on getting quality monitoring right after you launch, see our coverage of <Link href="/au/blog/ai-call-monitoring-quality-call-automation-platforms" className="text-primary hover:underline font-medium">AI call monitoring and quality in call automation platforms</Link>.
-                </p>
-
-                <h2 id="future">Where AI Receptionists Are Heading Next</h2>
-                <p>Quick crystal ball moment, because the category is moving fast:</p>
-                <ul>
-                  <li><strong>Voices keep getting better</strong> — by mid-2026, blind tests show most callers can't reliably identify the AI on the first 30 seconds of a call.</li>
-                  <li><strong>Smarter context handling</strong> — AI receptionists are getting better at remembering past callers, picking up on emotion, and adjusting tone accordingly.</li>
-                  <li><strong>Omnichannel becoming standard</strong> — voice + SMS + WhatsApp + email handled by one AI brain, not three separate tools.</li>
-                  <li><strong>Tighter regulation</strong> — Australia's APRA CPS 230 (effective July 2026) is starting to classify voice AI vendors as material service providers for regulated industries. Compliance is the next moat.</li>
-                  <li><strong>AI receptionists becoming as standard as having a website</strong> — by 2027, not having one will look as outdated as not having an email address in 2010.</li>
-                </ul>
-                <p>
-                  To understand where the deeper agentic capabilities are heading, see our piece on <Link href="/au/blog/agentic-ai-handling-calls-without-human-help" className="text-primary hover:underline font-medium">agentic AI handling calls without human help</Link>. And if you want to build your own fluency in this space, our guide on <Link href="/au/blog/how-to-learn-ai-workflow-automation" className="text-primary hover:underline font-medium">how to learn AI workflow automation</Link> is a good place to start.
-                </p>
-
-                <h2 id="final-thoughts">Final Thoughts</h2>
-                <p>
-                  The "best AI receptionist for small business" isn't really one product. It's the one that:
-                </p>
-                <ul>
-                  <li>Saves you time</li>
-                  <li>Captures more leads</li>
-                  <li>Improves the experience your customers have</li>
-                  <li>Fits inside your actual budget, not the marketing-page budget</li>
-                </ul>
-                <p>
-                  For most small businesses in Australia and the US, the smartest move in 2026 is starting with a $25–$99/month plan, running it for 30 days, and looking at three numbers at the end: how many extra calls got answered, how many leads got captured, and how much time you got back.
-                </p>
-                <p>
-                  If those three numbers are positive — and for most businesses they will be — you've just made one of the highest-ROI decisions of the year.
-                </p>
-                <p>
-                  And if your AI receptionist does end up stealing your lunch from the office fridge? Well. At least it'll log the incident, transcribe its own confession, and book you a refund. That's more accountability than most coworkers I've had, honestly.
-                </p>
-
-              </article>
-
-              {/* Table of Contents */}
-              <aside className="hidden xl:block w-64 shrink-0">
-                <div className="sticky top-28">
-                  <TableOfContents  />
-                </div>
-              </aside>
-
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
+              <Phone className="w-3.5 h-3.5" />
+              Small Business Guide
             </div>
-          </div>
-        </main>
 
-        <PublicFooter />
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">
+              Best AI Receptionist for Small Business Australia (2026)
+            </h1>
+
+            <img
+              src="/BlogPictures/best-ai-receptionist-for-small-business.webp"
+              alt="Best AI receptionist for small business in Australia"
+              title="Best AI Receptionist for Small Business Australia"
+              className="rounded-md w-full my-4"
+            />
+
+            <div className="flex flex-wrap items-center gap-3 text-[13px] text-gray-500 dark:text-gray-400 mb-8 pb-6 border-b border-gray-200 dark:border-white/10">
+              <span className="flex items-center gap-2">
+                <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
+                By Callacy Team
+              </span>
+              <span>-</span>
+              <span>Published on July 2, 2026</span>
+              <span>-</span>
+              <span>14 min read</span>
+            </div>
+
+            <div className="rounded-xl border-l-4 border-red-500 bg-red-50 dark:bg-red-950/20 px-6 py-5 mb-8 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-200">
+              The best AI receptionist for a small Australian business is one that does more than answer routine questions politely. It needs to hold its own when callers go off-script, get trained on your actual business, and bill you in a way you can predict. <Link href="/au" className={link}>Callacy</Link>'s Professional plan is built around that exact problem: A$329/month, 1,800 minutes, 10 AI agents, custom agent personas, and <Link href="/au/solutions/ai-crm-platform" className={link}>CRM</Link> integrations.
+            </div>
+
+            <h2 className={h2}>Key Takeaways</h2>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span>Most small businesses in Australia lose a meaningful share of inbound calls to voicemail, especially after hours and during overflow periods.</span></li>
+              <li className={li}>{bullet}<span>The real difference in 2026 is not whether an <Link href="/au/solutions/ai-receptionist" className={link}>AI receptionist</Link> can answer a simple hours question. It is what happens when a caller changes their mind, asks a messy follow-up, or needs something unscripted.</span></li>
+              <li className={li}>{bullet}<span>Callacy Starter starts at A$129/month for 500 minutes, while Professional at A$329/month is built for growing teams that need CRM integrations, custom personas, and advanced analytics.</span></li>
+              <li className={li}>{bullet}<span>Nexwin, Sophiie, and Vozi are the Australian names buyers compare most often, but pricing transparency, workflow depth, and handoff quality vary sharply.</span></li>
+              <li className={li}>{bullet}<span>AI receptionists work best for businesses getting 20+ calls a month with reasonably predictable questions. Complex calls should still be answered, qualified, and routed.</span></li>
+            </ul>
+
+            <h2 id="comparison" className={h2}>Best AI Receptionist for Small Business: Comparison at a Glance</h2>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 mb-6">
+              <table className="w-full border-collapse">
+                <thead className="bg-gray-50 dark:bg-white/5">
+                  <tr>
+                    <th className={th}>Platform</th>
+                    <th className={th}>Best For</th>
+                    <th className={th}>Starting Price</th>
+                    <th className={th}>Free Trial</th>
+                    <th className={th}>Custom Training</th>
+                    <th className={th}>CRM Integrations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td className={tdFirst}>Callacy</td><td className={td}>Growing service businesses wanting transparent tiers and real customisation</td><td className={td}>A$129/mo</td><td className={td}>1 month free, capped at 90 min</td><td className={td}>Yes, from Professional</td><td className={td}>Yes, from Professional</td></tr>
+                  <tr><td className={tdFirst}>Nexwin</td><td className={td}>Solo tradies wanting the simplest possible setup</td><td className={td}>A$249/mo</td><td className={td}>7 days, 100 minutes</td><td className={td}>Limited</td><td className={td}>Not published</td></tr>
+                  <tr><td className={tdFirst}>Sophiie</td><td className={td}>Established trades businesses wanting a built-in CRM</td><td className={td}>Custom quote</td><td className={td}>Not publicly listed</td><td className={td}>Yes</td><td className={td}>Built-in CRM included</td></tr>
+                  <tr><td className={tdFirst}>Vozi</td><td className={td}>Businesses prioritising Australian accent and slang handling</td><td className={td}>Not publicly listed</td><td className={td}>Not publicly listed</td><td className={td}>Yes, voice-focused</td><td className={td}>Google/Outlook calendar only</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className={p}>A note on pricing transparency: Callacy and Nexwin publish pricing openly. Sophiie and Vozi require a sales conversation before you see a number, which is not automatically bad, but it makes budget comparison harder.</p>
+
+            <h2 id="problem" className={h2}>The Problem Nobody's Blog Post Admits</h2>
+            <p className={p}>A customer calls. The AI answers instantly, sounds pleasant, and handles the first question fine. Then the customer asks something the script did not expect. Maybe they change what service they want halfway through the sentence. Maybe they ask a follow-up that connects two topics the AI treats as separate. Maybe they just talk the way real people talk: a bit messy, a bit non-linear.</p>
+            <p className={p}>And the AI stumbles. It repeats itself. It restarts the conversation from the top. It answers a question the caller did not ask. The caller either hangs up frustrated or asks to speak to a real person, and now the business owner is fielding a call that should have been resolved automatically.</p>
+            <p className={p}>That is the lens for this comparison. If you are evaluating an AI receptionist for your business, messy real conversations should be your number one filter.</p>
+
+            <h2 id="what-is" className={h2}>What Is an AI Receptionist, and How Does It Actually Work?</h2>
+            <p className={p}>An AI receptionist is a voice AI system that answers your business phone line, understands what the caller wants using natural language processing, and either resolves the call itself or routes it to a human when it should.</p>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">The call comes in.</strong> The AI answers in seconds, before a caller gives up and calls someone else.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">It listens for intent.</strong> Strong systems interpret what the caller means, including follow-ups and clarifications.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Routine questions get answered.</strong> Hours, service areas, pricing ranges, appointment availability, and simple policies can be handled immediately.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Bookings go into your calendar.</strong> No double entry, no phone tag.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Urgent or complex calls get escalated.</strong> A good AI knows the difference between "what time do you close" and "there is water pouring through my ceiling right now."</span></li>
+            </ul>
+            <p className={p}>The part that separates a good receptionist from a frustrating one is what happens when the caller does not follow the expected path. That is where understanding <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className={link}>how an AI phone agent actually works</Link> matters more than marketing copy.</p>
+
+            <h2 id="unscripted" className={h2}>Why AI Receptionists Sound Robotic on Unscripted Calls</h2>
+            <p className={p}>Vendors love quoting accuracy numbers. What they rarely explain is which calls were measured. Almost every AI receptionist can handle simple hours questions, basic FAQs, and straightforward bookings. The number that matters is what happens on calls that do not fit the mould.</p>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Context loss.</strong> The caller mentions something in turn one, then refers back to it later. A weak system loses the thread.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Topic switching.</strong> A caller starts with pricing, pivots to booking, then asks another pricing question. Linear scripts often break here.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Ambiguous requests.</strong> "I need someone to look at my hot water thing" should trigger a clarifying question, not a demand for perfect terminology.</span></li>
+            </ul>
+            <div className="rounded-xl border border-gray-200 bg-gray-50 dark:border-white/10 dark:bg-white/[0.04] p-6 mb-6">
+              <h3 className="text-lg font-bold text-black dark:text-white mb-3">A five-minute test before buying</h3>
+              <ol className="space-y-2 text-[16px] leading-relaxed text-gray-700 dark:text-gray-300">
+                <li>1. Call and ask a normal question.</li>
+                <li>2. Mid-conversation, change your mind or add unrelated context.</li>
+                <li>3. Ask a vague real-world question instead of a textbook one.</li>
+                <li>4. See whether it clarifies naturally or restarts the script.</li>
+                <li>5. Test whether escalation hands off with context.</li>
+              </ol>
+            </div>
+            <p className={p}>This is why training and personalisation matter. Callacy's workflow automation and <Link href="/au/blog/how-to-customize-ai-receptionist-for-your-business" className={link}>custom agent</Link> setup are designed around flexible call flows rather than one rigid script.</p>
+
+            <h2 className={h2}>What's the Difference Between an AI Receptionist and a Virtual Assistant?</h2>
+            <p className={p}>These two terms get mixed together, but they are not the same thing. An AI receptionist is purpose-built for live phone call handling: answering, routing, booking, and taking messages in real time. A virtual assistant usually handles broader admin tasks like email, research, scheduling, and data entry, often asynchronously.</p>
+            <p className={p}>If your core problem is missed calls and lost jobs, you want a dedicated phone agent. We go deeper on the distinction in our full guide to <Link href="/au/blog/ai-receptionist-vs-virtual-assistant-australia" className={link}>AI receptionist vs virtual assistant</Link>.</p>
+
+            <h2 id="features" className={h2}>Key Features to Look For</h2>
+          
+            <h3 className={h3}>Must-have features in 2026</h3>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span>Natural-sounding voice that handles interruptions without breaking.</span></li>
+              <li className={li}>{bullet}<span>24/7 availability, including public holidays.</span></li>
+              <li className={li}>{bullet}<span>Real-time calendar integration for bookings.</span></li>
+              <li className={li}>{bullet}<span>Smart call routing for anything the AI should not handle alone.</span></li>
+              <li className={li}>{bullet}<span>Detailed message capture with full contact details and reason for calling.</span></li>
+            </ul>
+            <h3 className={h3}>Advanced features worth paying for</h3>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Custom agent personas.</strong> The AI should sound like your business, not a generic template.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Natural language workflow automation.</strong> This determines whether callers can go off-script without breaking the conversation.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">CRM integrations.</strong> Calls, leads, bookings, and summaries should land in your CRM without manual re-entry.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Quote and appointment automation.</strong> <Link href="/au/solutions/automated-quoting" className={link}>Quote automation</Link> turns a phone call into work your team does not have to manually rebuild.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Outbound calling.</strong> <Link href="/au/solutions/ai-outbound-calling" className={link}>Outbound calling</Link> helps with reminders, callbacks, follow-ups, and reactivation campaigns.</span></li>
+            </ul>
+
+            <div className="my-8 rounded-2xl border border-red-500/20 bg-gradient-to-br from-red-50 to-rose-50 dark:from-red-950/30 dark:to-rose-950/20 px-7 py-7">
+              <h3 className="text-xl font-bold text-black dark:text-white mb-2">Want to Test Real Calls, Not Demo Scripts?</h3>
+              <p className="text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-300 mb-5">Try Callacy with your actual caller questions, CRM needs, and escalation rules. Every new account gets one month free, capped at 90 minutes.</p>
+              <a
+                href="https://app.callacy.com/signup"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-700 px-7 py-3 text-[15px] font-bold text-white transition-transform hover:scale-105"
+              >
+                Try Callacy free
+              </a>
+            </div>
+
+            <h2 id="pricing" className={h2}>Callacy Pricing: What You Actually Pay</h2>
+            <p className={p}>Callacy uses transparent, published <Link href="/au/pricing" className={link}>pricing</Link> across four tiers, and every new account gets one month free, capped at 90 minutes, to test it properly before committing.</p>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 mb-6">
+              <table className="w-full border-collapse">
+                <thead className="bg-gray-50 dark:bg-white/5">
+                  <tr>
+                    <th className={th}>Plan</th>
+                    <th className={th}>Price</th>
+                    <th className={th}>Minutes</th>
+                    <th className={th}>AI Agents</th>
+                    <th className={th}>Concurrent Calls</th>
+                    <th className={th}>Best For</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td className={tdFirst}>Pay As You Go</td><td className={td}>A$0.35/min</td><td className={td}>Pay per use</td><td className={td}>3</td><td className={td}>2</td><td className={td}>Occasional or seasonal use</td></tr>
+                  <tr><td className={tdFirst}>Starter</td><td className={td}>A$129/mo</td><td className={td}>500</td><td className={td}>3</td><td className={td}>2</td><td className={td}>Small businesses missing too many calls</td></tr>
+                  <tr><td className={tdFirst}>Professional</td><td className={td}>A$329/mo</td><td className={td}>1,800</td><td className={td}>10</td><td className={td}>5</td><td className={td}>Growing teams needing CRM sync and flexible workflows</td></tr>
+                  <tr><td className={tdFirst}>Enterprise</td><td className={td}>Custom</td><td className={td}>Unlimited</td><td className={td}>Unlimited</td><td className={td}>Unlimited</td><td className={td}>Organisations needing scale, SLAs, and custom controls</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className={p}>Every plan includes quote, invoice, and appointment automation plus a free included phone number. Professional adds the deeper feature set most growing teams need: CRM integrations, custom agent personas, advanced analytics, HD voice quality, and more room for concurrent calls.</p>
+
+            <h2 id="platforms" className={h2}>Platform-by-Platform Breakdown</h2>
+            <h3 className={h3}>Callacy: Best for Flexibility Without a Sales Call</h3>
+            <p className={p}>Best for service businesses that have outgrown a single generic script and want an AI receptionist trained on their terminology, industry, and edge cases without needing a custom enterprise contract.</p>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span>Transparent pricing published upfront.</span></li>
+              <li className={li}>{bullet}<span>Custom agent personas and <Link href="/au/solutions/ai-workflow-automation" className={link}>workflow automation</Link> from the mid-tier.</span></li>
+              <li className={li}>{bullet}<span>Broad coverage for home services, healthcare, professional services, retail, and hospitality.</span></li>
+              <li className={li}>{bullet}<span><Link href="/au/solutions/ai-lead-qualification" className={link}>Lead qualification</Link>, outbound calling, appointment booking, quote automation, and invoice automation are part of the platform.</span></li>
+            </ul>
+            <h3 className={h3}>Nexwin: Best for the Simplest Possible Setup</h3>
+            <p className={p}>Nexwin suits solo tradies who want to forward their number and get something working quickly. At A$249/month, it sits above Callacy Starter while offering a narrower published feature set. For a deeper side-by-side, see our <Link href="/au/blog/callacy-vs-nexwin-ai-receptionist-australia" className={link}>Callacy vs Sophiie-style comparisons</Link>.</p>
+            <h3 className={h3}>Sophiie: Best If You Want a Built-In CRM</h3>
+            <p className={p}>Sophiie is strongest for trades businesses that do not already run a CRM and want one bundled into the answering system. The tradeoff is that pricing is not public, so you need a quote call before you can compare total cost.</p>
+            <h3 className={h3}>Vozi: Best for Accent and Slang Handling</h3>
+            <p className={p}>Vozi focuses heavily on Australian speech patterns, post-call SMS confirmations, and calendar sync. If suburb pronunciation and casual phrasing matter above everything else, it is worth trialling alongside Callacy and comparing the same messy call tests.</p>
+
+            <h2 id="industries" className={h2}>AI Receptionist Use Cases by Industry</h2>
+            <p className={p}>Different industries hit different failure points, so the "best" choice shifts depending on what your callers actually ask for.</p>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Home services.</strong> Emergency calls do not happen on a schedule. <Link href="/au/industries/locksmith" className={link}>Home services</Link> businesses need fast emergency detection, booking, and routing while the owner is on the tools.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Healthcare.</strong> <Link href="/au/industries/medical-clinic" className={link}>Healthcare</Link> teams need booking, rescheduling, cancellation handling, and clear human handoff for clinical questions. See our guide to <Link href="/au/blog/ai-receptionist-medical-clinics-australia" className={link}>AI receptionists for medical clinics</Link>.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Real estate.</strong> A <Link href="/au/blog/best-ai-receptionist-for-real-estate-agents" className={link}>real estate agent who cannot answer during a showing</Link> loses buyers and tenants to whoever responds first.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Restaurants and hospitality.</strong> High-volume calls about tables, hours, menus, and order status are a strong fit. See our guides to <Link href="/au/blog/ai-receptionist-for-restaurants-australia" className={link}>AI receptionists for restaurants</Link> and <Link href="/au/blog/best-ai-solutions-for-hospitality" className={link}>hospitality more broadly</Link>.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Outbound-heavy teams.</strong> Follow-ups, appointment reminders, lead callbacks, and reactivation campaigns are where <Link href="/au/blog/ai-outbound-calling-home-service-businesses-australia" className={link}>outbound calling</Link> starts to matter.</span></li>
+            </ul>
+
+            <h2 className={h2}>A Real Example: What an Unscripted Call Sounds Like</h2>
+            <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-6 mb-6">
+              <p className="mb-4 text-[16px] leading-relaxed text-gray-700 dark:text-gray-300"><strong className="text-black dark:text-white">Caller:</strong> "Hey, I called last week about getting my hot water thing looked at, but now my sink's also blocked, can someone come out for both? Actually, is Thursday still okay, or does it need to be sooner since it's the sink?"</p>
+              <p className="mb-4 text-[16px] leading-relaxed text-gray-700 dark:text-gray-300"><strong className="text-black dark:text-white">Weak AI:</strong> "I'm sorry, I didn't understand that. Are you calling about a hot water system installation?"</p>
+              <p className="text-[16px] leading-relaxed text-gray-700 dark:text-gray-300"><strong className="text-black dark:text-white">Well-trained AI:</strong> "Got it, so we're looking at two things: the hot water system from before, and now a blocked sink as well. The sink sounds more urgent. Would you like me to check for something earlier than Thursday, or is Thursday still fine for both?"</p>
+            </div>
+            <p className={p}>The difference is not vocabulary. It is whether the system can track two threads, recognise the change in urgency, and ask a useful follow-up.</p>
+
+            <h2 id="cost" className={h2}>AI Receptionist vs Human Receptionist: The Real Cost Comparison</h2>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 mb-6">
+              <table className="w-full border-collapse">
+                <thead className="bg-gray-50 dark:bg-white/5">
+                  <tr>
+                    <th className={th}></th>
+                    <th className={th}>In-House Receptionist</th>
+                    <th className={th}>Live Answering Service</th>
+                    <th className={th}>Callacy Professional</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td className={tdFirst}>Typical monthly cost</td><td className={td}>A$4,000-4,600+ with salary, super, and leave</td><td className={td}>A$500-800+ for limited volume</td><td className={td}>A$329/mo for 1,800 minutes</td></tr>
+                  <tr><td className={tdFirst}>Coverage</td><td className={td}>Business hours only</td><td className={td}>Often business hours, 24/7 costs more</td><td className={td}>24/7/365</td></tr>
+                  <tr><td className={tdFirst}>Call surges</td><td className={td}>One call at a time</td><td className={td}>Limited by staffing</td><td className={td}>5 concurrent calls</td></tr>
+                  <tr><td className={tdFirst}>Sick days and leave</td><td className={td}>Yes</td><td className={td}>Service stays up, individual agents vary</td><td className={td}>None</td></tr>
+                  <tr><td className={tdFirst}>Setup cost</td><td className={td}>Recruitment and training</td><td className={td}>Usually included</td><td className={td}>No setup fees</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className={p}>A full-time in-house receptionist in Australia typically costs upwards of A$55,000-65,000 a year once superannuation and leave are factored in, and covers roughly 40 of the 168 hours in a week. Learn more about <Link href="/au/blog/why-businesses-switching-ai-receptionists-2026" className={link}>why businesses are switching</Link> and the full <Link href="/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared" className={link}>cost comparison</Link> against traditional answering services.</p>
+
+            <h2 id="choose" className={h2}>How to Choose the Right AI Receptionist for Your Business</h2>
+            <ul className={ul}>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Under 500 calls/month, mostly predictable questions:</strong> Callacy Starter covers this comfortably, and the one-month free trial lets you test real call handling before committing.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Growing volume with CRM sync:</strong> Callacy Professional is built for this, with custom agent personas and CRM integrations included.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Multi-location or complex routing:</strong> Enterprise gives unlimited minutes, agents, and concurrent calls plus SLAs and custom controls.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Australian accent handling above all else:</strong> Trial Vozi alongside Callacy with identical calls and compare results.</span></li>
+              <li className={li}>{bullet}<span><strong className="text-black dark:text-white">Need a bundled CRM:</strong> Sophiie is worth a quote call, but compare the total cost against Callacy Professional plus your existing CRM subscription.</span></li>
+            </ul>
+
+            <h2 id="faq" className={h2}>Frequently Asked Questions</h2>
+            <div className="space-y-3 mb-8">
+              {FAQ_ITEMS.map((item, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div key={item.q} className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                    >
+                      <span className="text-[16px] font-semibold text-black dark:text-white">{item.q}</span>
+                      <ChevronDown className={`h-4 w-4 flex-shrink-0 text-red-600 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isOpen && <div className="px-5 pb-5 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-300">{item.a}</div>}
+                  </div>
+                );
+              })}
+            </div>
+
+            <h2 id="bottom-line" className={h2}>The Bottom Line</h2>
+            <p className={p}>Most AI receptionists in Australia can now handle the easy calls. The businesses getting real value in 2026 are paying attention to the harder 20%: the calls that do not follow the script, the callers who change direction mid-sentence, and the enquiries that need clean handoff rather than a loop back to the start.</p>
+            <p className={p}>Test that specifically during your free trial, whichever platform you choose. It is the best predictor of whether your AI receptionist will feel like a genuine part of your team, or just a slightly better voicemail box.</p>
+          </article>
+
+          <StickyTOC />
+        </div>
       </div>
+      <PublicFooter />
     </>
   );
 }
