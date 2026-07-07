@@ -25,6 +25,14 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/virtual-receptionist-cost",
+    title: "Virtual Receptionist Cost (2026 Pricing Guide)",
+    excerpt: "Compare virtual receptionist pricing models, real 2026 AU costs, and the hidden expenses most pricing guides skip.",
+    icon: DollarSign,
+    color: "from-emerald-500 to-teal-600",
+    category: "Pricing",
+    readTime: "13 min",
+  }, {
     slug: "/au/blog/ai-receptionist-australia-answers-every-call",
     title: "AI Receptionist in Australia: Answers Every Call, Around the Clock",
     excerpt: "See how an AI receptionist works, what it costs versus a human hire, and why Australian businesses are using it to stop losing calls and jobs after hours.",
@@ -550,6 +558,7 @@ const categories = [
   { name: "Solutions", icon: TrendingUp },
   { name: "Partners", icon: Shield },
   { name: "Comparison", icon: Scale },
+  { name: "Pricing", icon: DollarSign },
   { name: "Industry", icon: Building2 },
   { name: "Features", icon: Mic },
   { name: "Technology", icon: Headphones },
@@ -561,6 +570,7 @@ const categoryColors: Record<string, string> = {
   "Solutions": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
   "Partners": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
   "Comparison": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  "Pricing": "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
   "Industry": "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
   "Features": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
   "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
