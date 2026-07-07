@@ -191,6 +191,7 @@ const CostlyMistakesAICallHandlingAU=lazy(()=>import("@/pages/blog/costly-mistak
 const BestAIVirtualReceptionistHvacAU=lazy(()=>import("@/pages/blog/best-ai-virtual-receptionist-hvac-australia"));
 const CallacyVsNexwin=lazy(()=>import("@/pages/blog/callacy-vs-nexwin-ai-receptionist-australia"));
 const VirtualReceptionistCost=lazy(()=>import("@/pages/blog/virtual-receptionist-cost"));
+const AIReceptionistFinancialServices=lazy(()=>import("@/pages/blog/ai-receptionist-financial-services"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -812,6 +813,7 @@ export default function App() {
           <Route path="/au/blog/ai-receptionist-australia-answers-every-call">{() => <AIReceptionistAustraliaAnswersEveryCall />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-small-business">{() => <BestAIReceptionistForSmallBusiness />}</Route>
           <Route path="/au/blog/virtual-receptionist-cost">{() => <VirtualReceptionistCost />}</Route>
+          <Route path="/au/blog/ai-receptionist-financial-services">{() => <AIReceptionistFinancialServices />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>

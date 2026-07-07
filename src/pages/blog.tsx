@@ -25,6 +25,14 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/ai-receptionist-financial-services",
+    title: "AI Receptionist for Financial Services",
+    excerpt: "See how an AI receptionist qualifies calls, books consultations, and flags urgent clients for Australian financial advisers.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Financial Services",
+    readTime: "12 min",
+  }, {
     slug: "/au/blog/virtual-receptionist-cost",
     title: "Virtual Receptionist Cost (2026 Pricing Guide)",
     excerpt: "Compare virtual receptionist pricing models, real 2026 AU costs, and the hidden expenses most pricing guides skip.",
