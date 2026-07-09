@@ -33,6 +33,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/why-outbound-calling-fails",
+    title: "Why Outbound Calling Fails And How AI Voice Agents Improve Results",
+    excerpt: "Low answer rates, poor timing, and inconsistent follow-ups hurt outbound calling. Learn how AI voice agents solve these problems and improve campaign results.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Outbound Calling",
+    readTime: "16 min",
+  },
+  {
     slug: "/blog/complete-guide-ai-inbound-outbound-calling-system",
     title: "Complete Guide to Building an AI-Powered Inbound and Outbound Calling System",
     excerpt: "Learn how to build an AI-powered inbound and outbound calling system step by step, including the tech stack, real costs, common mistakes, and whether to build it yourself or use a managed platform.",
