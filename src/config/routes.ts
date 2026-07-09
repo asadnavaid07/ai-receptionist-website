@@ -70,6 +70,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026",  priority: 0.7, changefreq: "monthly" },
   { path: "/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook",             priority: 0.7, changefreq: "monthly" },
   { path: "/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared",                      priority: 0.7, changefreq: "monthly" },
+  { path: "/blog/complete-guide-ai-inbound-outbound-calling-system",                                    priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/why-businesses-switching-ai-receptionists-2026",                                    priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/virtual-receptionist-cost",                                                         priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/ai-receptionist-financial-services",                                                priority: 0.8, changefreq: "monthly" },

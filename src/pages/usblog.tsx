@@ -33,6 +33,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/complete-guide-ai-inbound-outbound-calling-system",
+    title: "Complete Guide to Building an AI-Powered Inbound and Outbound Calling System",
+    excerpt: "Learn how to build an AI-powered inbound and outbound calling system step by step, including the tech stack, real costs, common mistakes, and whether to build it yourself or use a managed platform.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Voice AI",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/ai-voice-receptionist-veterinary-client-service",
     title: "AI Voice Receptionists Improve Vet Client Service",
     excerpt: "See how AI voice receptionists reduce hold times, answer after hours, improve retention, and hand sensitive veterinary calls to humans.",

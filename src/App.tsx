@@ -76,6 +76,7 @@ const USBestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/us-best-ai
 const USBestAIReceptionistSmallBusiness = lazy(() => import("@/pages/blog/us-best-ai-receptionist-small-business"))
 const ConversionRateOptimization = lazy(() => import("@/pages/blog/conversion-rate-optimization"))
 const USHowToBuildAIVoiceAgent = lazy(() => import("@/pages/blog/us-how-to-build-ai-voice-agent"))
+const CompleteGuideAIInboundOutboundCallingSystem = lazy(() => import("@/pages/blog/complete-guide-ai-inbound-outbound-calling-system"))
 const USWhatAreTheBestAIVoiceAgents = lazy(() => import("@/pages/blog/us-what-are-the-best-ai-voice-agents"))
 const AUaireceptionistmedicalclinicsaustralia = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"))
 const UsElectrician = lazy(() => import("@/pages/usindustries/electrician"))
@@ -834,6 +835,7 @@ export default function App() {
           <Route path="/blog/best-ai-receptionist-small-business-in-2026">{() => <USBestAIReceptionistSmallBusiness />}</Route>
           <Route path="/blog/conversion-rate-optimization">{() => <ConversionRateOptimization />}</Route>
           <Route path="/blog/how-to-build-ai-voice-agent">{() => <USHowToBuildAIVoiceAgent />}</Route>
+          <Route path="/blog/complete-guide-ai-inbound-outbound-calling-system">{() => <CompleteGuideAIInboundOutboundCallingSystem />}</Route>
           <Route path="/blog/best-ai-voice-agents-small-business">{() => <USWhatAreTheBestAIVoiceAgents />}</Route>
           <Route path="/blog/best-ai-appointment-booking-healthcare">{() => <Aubloghowaireceptionistsworkaustralia />}</Route>
           <Route path="/blog/best-ai-scheduling-assistants">{() => <BestAISchedulingAssistants />}</Route>
