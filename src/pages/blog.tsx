@@ -25,6 +25,14 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/johnni-ai-alternatives-call-answering-service",
+    title: "5 Best Johnni AI Alternatives for Call Answering Service",
+    excerpt: "Comparing Johnni AI alternatives for call answering in Australia? See pricing, features, and real pros and cons for Callacy AI, Nexwin, Sophiie, AiDial, and Hooroo.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Comparison",
+    readTime: "17 min",
+  }, {
     slug: "/au/blog/ai-receptionist-financial-services",
     title: "AI Receptionist for Financial Services",
     excerpt: "See how an AI receptionist qualifies calls, books consultations, and flags urgent clients for Australian financial advisers.",
