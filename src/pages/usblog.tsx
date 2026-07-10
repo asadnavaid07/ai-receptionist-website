@@ -33,6 +33,24 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/inbound-calls-explained",
+    title: "Inbound Calls Explained: How Businesses Improve Customer Communication",
+    excerpt: "What inbound calls are, why they matter, and how to route, staff, and measure them so every call strengthens customer trust.",
+    icon: PhoneForwarded,
+    color: "from-rose-500 to-red-600",
+    category: "Customer Service",
+    readTime: "16 min",
+  },
+  {
+    slug: "/blog/inbound-call-handling-strategies-better-customer-service",
+    title: "13 Inbound Call Handling Strategies for Better Customer Service",
+    excerpt: "13 proven inbound call handling strategies to cut wait times, reduce transfers, and turn support calls into loyal customers, fast.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Customer Service",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/why-outbound-calling-fails",
     title: "Why Outbound Calling Fails And How AI Voice Agents Improve Results",
     excerpt: "Low answer rates, poor timing, and inconsistent follow-ups hurt outbound calling. Learn how AI voice agents solve these problems and improve campaign results.",
@@ -530,6 +548,7 @@ const categories = [
   { name: "Solutions", icon: TrendingUp },
   { name: "Partners", icon: Shield },
   { name: "Comparison", icon: Scale },
+  { name: "Customer Service", icon: Headphones },
   { name: "Industry", icon: Building2 },
   { name: "Features", icon: Mic },
   { name: "Technology", icon: Headphones },
@@ -542,6 +561,7 @@ const categoryColors: Record<string, string> = {
   "Solutions": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
   "Partners": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
   "Comparison": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  "Customer Service": "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
   "Pricing": "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
   "Industry": "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
   "Features": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
