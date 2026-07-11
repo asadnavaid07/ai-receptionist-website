@@ -74,13 +74,13 @@ export default function WhatToAvoidCustomerServiceOutsourcingCompany() {
   useSEO({
     title: "5 Big Mistakes to Avoid Before Outsourcing Customer Service",
     description: "Outsourcing customer service can backfire fast. Here are 5 costly mistakes businesses make before signing a contract, and how to avoid every one of them.",
-    canonical: "https://callacy.com/blog/what-to-avoid-customer-service-outsourcing-company",
+    canonical: "https://callacy.com/blog/mistakes-to-avoid-customer-service-outsourcing",
   });
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/what-to-avoid-customer-service-outsourcing-company" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/mistakes-to-avoid-customer-service-outsourcing" },
     headline: "5 Big Mistakes to Avoid Before Outsourcing Customer Service",
     description: "Outsourcing customer service can backfire fast. Here are 5 costly mistakes businesses make before signing a contract, and how to avoid every one of them.",
     image: "https://callacy.com/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp",

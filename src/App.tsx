@@ -879,7 +879,7 @@ export default function App() {
            <Route path="/blog/how-to-set-up-ai-call-center">{() => <HowToSetUpAICallCenter />}</Route>
            <Route path="/blog/ai-agent-lead-qualification">{() => <AIAgentLeadQualification />}</Route>
            <Route path="/blog/how-much-does-it-cost-to-outsource-customer-service">{() => <HowMuchOutsourceCustomerService />}</Route>
-          <Route path="/blog/what-to-avoid-customer-service-outsourcing-company">{() => <WhatToAvoidCustomerServiceOutsourcing />}</Route>
+          <Route path="/blog/mistakes-to-avoid-customer-service-outsourcing">{() => <WhatToAvoidCustomerServiceOutsourcing />}</Route>
           <Route path="/blog/legal-answering-service-cost">{() => <LegalAnsweringServiceCost />}</Route>
           <Route path="/blog/callacy-vs-traditional-receptionist-front-office-comparison">{() => <CallacyVsTraditionalReceptionist />}</Route>
           <Route path="/blog/can-ai-send-quotes-invoices-automatically-small-business">{() => <CanAISendQuotesInvoicesAutomatically />}</Route>

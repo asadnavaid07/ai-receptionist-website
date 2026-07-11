@@ -204,7 +204,7 @@ const blogPosts = [
     readTime: "16 min",
   },
   {
-    slug: "/blog/what-to-avoid-customer-service-outsourcing-company",
+    slug: "/blog/mistakes-to-avoid-customer-service-outsourcing",
     title: "What to Avoid in a Customer Service Outsourcing Company (2026 Guide)",
     excerpt: "Picking the wrong outsourcing partner costs more than hiring in-house. Here are the 10 red flags to avoid — from hidden attrition costs to SLAs that mean nothing.",
     icon: AlertTriangle,
