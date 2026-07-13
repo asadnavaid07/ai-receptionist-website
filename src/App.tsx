@@ -759,6 +759,7 @@ export default function App() {
          <Route path="/industries/car-dealership">{() => <USCar />}</Route>
           <Route path="/industries/healthcare">{() => <UsHealthcare />}</Route>
           <Route path="/industries/tradies">{() => <UStradies />}</Route>
+          <Route path="/industries/podiatrist">{() => <USPodiatrist />}</Route>
           <Route path="/au/industries/recruitment-hr">{() => <Auhr />}</Route>
           <Route path="/au/industries/mechanic-shop">{() => <AUMechanic />}</Route>
           <Route path="/industries/education">{() => <UsEducation />}</Route>
