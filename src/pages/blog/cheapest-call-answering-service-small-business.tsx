@@ -199,7 +199,7 @@ export default function CheapestCallAnsweringServiceSmallBusiness() {
             </h1>
 
             <img
-              src="/BlogPictures/cheapest-call-answering-service-small-business.png"
+              src="/BlogPictures/cheapest-call-answering-service-small-business.webp"
               alt="Cheapest call answering service for small businesses in Australia"
               title="Cheapest Call Answering Service for Small Business"
               className="rounded-md w-full my-4"
