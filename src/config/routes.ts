@@ -79,6 +79,7 @@ export const routes: RouteConfig[] = [
   { path: "/au/blog/virtual-receptionist-cost",                                                         priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/ai-receptionist-financial-services",                                                priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/johnni-ai-alternatives-call-answering-service",                                      priority: 0.8, changefreq: "monthly" },
+  { path: "/au/blog/cheapest-call-answering-service-small-business",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-for-dentists",                                                        priority: 0.8, changefreq: "monthly" },

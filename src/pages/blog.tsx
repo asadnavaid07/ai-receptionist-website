@@ -25,6 +25,14 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/cheapest-call-answering-service-small-business",
+    title: "Cheapest Call Answering Service for Small Businesses",
+    excerpt: "Compare AI, live human, and virtual assistant answering services in Australia and work out which one is actually cheapest for your real call volume.",
+    icon: DollarSign,
+    color: "from-emerald-500 to-teal-600",
+    category: "Pricing",
+    readTime: "13 min",
+  }, {
     slug: "/au/blog/johnni-ai-alternatives-call-answering-service",
     title: "5 Best Johnni AI Alternatives for Call Answering Service",
     excerpt: "Comparing Johnni AI alternatives for call answering in Australia? See pricing, features, and real pros and cons for Callacy AI, Nexwin, Sophiie, AiDial, and Hooroo.",
