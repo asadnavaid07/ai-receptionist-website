@@ -8,11 +8,33 @@ interface Props {
   isUS: boolean;
   isUK?: boolean;
   isCA?: boolean;
+  isNZ?: boolean;
 }
 
-export default function TestimonialsSection({ isUS, isUK = false, isCA = false }: Props) {
+export default function TestimonialsSection({ isUS, isUK = false, isCA = false, isNZ = false }: Props) {
   const shouldReduce = useShouldReduceAnimations();
-  const secondaryTestimonials = isCA
+  const secondaryTestimonials = isNZ
+    ? [
+        {
+          quote: "We kept missing calls whenever we were out on a job. Callacy picks up now, takes down the details, and gets the message to the right tradie before we're even back at the van.",
+          name: "Mick Sullivan",
+          initials: "MS",
+          title: "Trade Business Owner",
+          company: "Hamilton",
+          metric: "No more missed job calls",
+          color: "from-orange-500 to-amber-500",
+        },
+        {
+          quote: "Callacy answers every rental enquiry the moment it comes in, qualifies the caller, and books the viewing straight into our calendar. Our agents walk into every open home already briefed.",
+          name: "Sales Manager",
+          initials: "AP",
+          title: "Sales Manager",
+          company: "Auckland Property Group",
+          metric: "Faster viewing bookings",
+          color: "from-red-700 to-red-800",
+        },
+      ]
+    : isCA
     ? [
         {
           quote: "Being a mortgage broker means I am always on a call when new clients try to reach me. Callacy handles those inbound calls now, qualifies the basics, and drops me a summary. Three new clients in the first month came through calls I would have missed without it.",
@@ -89,7 +111,7 @@ export default function TestimonialsSection({ isUS, isUK = false, isCA = false }
         >
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-600 dark:text-yellow-400 text-sm font-medium mb-6">
             <Star className="w-4 h-4 fill-current" />
-            {isCA ? "What Canadian Businesses Are Saying" : isUK ? "Trusted by 500+ UK Businesses" : "Trusted by 500+ Businesses"}
+            {isNZ ? "Trusted by Businesses Across New Zealand" : isCA ? "What Canadian Businesses Are Saying" : isUK ? "Trusted by 500+ UK Businesses" : "Trusted by 500+ Businesses"}
           </span>
           <h3 className="text-3xl sm:text-4xl font-bold mb-4">
             Real Results from{" "}
@@ -98,7 +120,9 @@ export default function TestimonialsSection({ isUS, isUK = false, isCA = false }
             </span>
           </h3>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {isCA
+            {isNZ
+              ? "Businesses across New Zealand — from Hamilton tradies to Auckland clinics — rely on Callacy to answer every call. Here is what changed for them."
+              : isCA
               ? "Businesses across Canada — from Ontario clinics to BC brokers — rely on Callacy to answer every call. Here is what changed for them."
               : isUK
               ? "Hundreds of businesses across the UK have already made the switch. Here's what changed for them."
@@ -128,13 +152,15 @@ export default function TestimonialsSection({ isUS, isUK = false, isCA = false }
     <div className="flex flex-col md:flex-row items-center gap-8">
       {/* avatar */}
       <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center text-white text-3xl font-bold shadow-xl flex-shrink-0 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.5)]">
-      {isCA ? "ON" : isUK ? "PS" : isUS ? "SC" : "MS"}
+      {isNZ ? "ND" : isCA ? "ON" : isUK ? "PS" : isUS ? "SC" : "MS"}
       </div>
 
       {/* content */}
       <div className="flex-1 text-center md:text-left">
         <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
-          {isCA
+          {isNZ
+            ? "Monday mornings used to bury our front desk. Now Callacy takes the overflow, and our reception team only deals with calls that actually need a person. Bookings land straight in the calendar and nothing slips through anymore."
+            : isCA
             ? "We have two clinic locations in Ontario and call management was genuinely out of control during peak hours. Callacy stepped in and handled the entire front desk call load. Bookings went up, our staff got breathing room, and our French-speaking patients finally get the same quality of service as everyone else."
             : isUK
             ? "Callacy completely changed how we handle patient calls. We stopped losing appointment requests, our practice management system stays up to date on its own, and invoicing's sorted before I've even opened my laptop. It replaced four different tools we were paying for."
@@ -145,9 +171,9 @@ export default function TestimonialsSection({ isUS, isUK = false, isCA = false }
 
         <div className="flex items-center justify-center md:justify-start gap-4">
           <div>
-            <div className="font-bold text-lg">{isCA ? "Clinic Operations Manager" : isUK ? "Dr. Priya Sharma" : isUS ? "Dr. Sarah Chen" : "Mick Sullivan"}</div>
+            <div className="font-bold text-lg">{isNZ ? "Practice Manager" : isCA ? "Clinic Operations Manager" : isUK ? "Dr. Priya Sharma" : isUS ? "Dr. Sarah Chen" : "Mick Sullivan"}</div>
             <div className="text-muted-foreground">
-              {isCA ? "Multi-location Clinic, Ontario" : isUK ? "Practice Manager, Thameside Dental Practice" : isUS ? "Medical Director, Wellness Medical Group" : "Owner, Sullivan & Sons Electrical"}
+              {isNZ ? "North Shore Dental Clinic" : isCA ? "Multi-location Clinic, Ontario" : isUK ? "Practice Manager, Thameside Dental Practice" : isUS ? "Medical Director, Wellness Medical Group" : "Owner, Sullivan & Sons Electrical"}
             </div>
           </div>
 
@@ -165,7 +191,7 @@ export default function TestimonialsSection({ isUS, isUK = false, isCA = false }
 
     {/* badge */}
     <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-green-500 text-white text-sm font-medium rounded-full shadow-lg transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(34,197,94,0.5)]">
-      {isCA ? "More bookings, less front-desk overload" : isUK ? "40% increase in bookings" : isUS ? "40% increase in bookings" : "Zero missed callouts"}
+      {isNZ ? "Front desk overflow handled" : isCA ? "More bookings, less front-desk overload" : isUK ? "40% increase in bookings" : isUS ? "40% increase in bookings" : "Zero missed callouts"}
     </div>
   </div>
 </m.div>

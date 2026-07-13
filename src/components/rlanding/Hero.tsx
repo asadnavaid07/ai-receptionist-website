@@ -568,7 +568,7 @@ const handleMicClick = useCallback(async () => {
   "
 >
 {(() => {
-  const phrases = ["Sick or Goes on Holiday", "Full Front Desk"];
+  const phrases = ["Sick or Goes on Holiday", "Full Front Desk", "Front Desk"];
   const phrase = phrases.find((ph) => headline?.includes(ph));
   if (headline && phrase) {
     const [before, after] = headline.split(phrase);

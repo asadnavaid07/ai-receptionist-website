@@ -27,6 +27,7 @@ const IndustriesPage            = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
 const SolutionPage                = lazy(() => import("@/pages/Solution"));
 const AIPhoneAnsweringPage        = lazy(() => import("@/pages/solutions/ai-phone-answering"));
+const NzLanding =lazy(()=>import("@/pages/nzlanding"));
 
 const USWhitelabel=lazy(()=>import("@/pages/blog/white-label-calling"));
 const USworkflow=lazy(()=>import("@/pages/blog/voice-based-automation"));
@@ -567,7 +568,7 @@ export default function App() {
           <Route path="/">{() => <Landing countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/uk">{() => <UkLanding countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
-          <Route path="/nz">{() => <Landing countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
+          <Route path="/nz">{() => <NzLanding countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
           <Route path="/ca">{() => <CaLanding countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
           
           <Route path="/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>

@@ -144,11 +144,11 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
       period: "/month",
       overageRate: "NZ$0.16/min",
     },
-    pageTitle: "AI Phone Agents for New Zealand Businesses | Callacy AI",
+    pageTitle: "AI Front Desk for New Zealand Businesses | Callacy AI",
     metaDescription:
-      "Callacy AI brings intelligent AI phone agents to New Zealand businesses. Handle inbound & outbound calls 24/7. Plans from NZ$139/month excl. GST. Start with 1st month free (capped at 90 min), no credit card required.",
+      "Callacy answers your calls, books appointments, and follows up automatically - a full AI front desk for New Zealand businesses. Start your free trial today.",
     ogDescription:
-      "AI phone agents for New Zealand businesses. Plans from NZ$139/month NZD excl. GST.",
+      "Callacy answers your calls, books appointments, and follows up automatically - a full AI front desk for New Zealand businesses.",
   },
   ca: {
     country: "ca",
