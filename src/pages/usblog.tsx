@@ -33,6 +33,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/automate-plumbing-answering-service-emergency-calls",
+    title: "How to Automate Your Plumbing Answering Service to Capture More Emergency Calls",
+    excerpt: "How to automate your plumbing answering service so every emergency call gets captured, booked, and dispatched, day or night.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Plumbing",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/inbound-calls-explained",
     title: "Inbound Calls Explained: How Businesses Improve Customer Communication",
     excerpt: "What inbound calls are, why they matter, and how to route, staff, and measure them so every call strengthens customer trust.",

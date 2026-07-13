@@ -74,6 +74,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/why-outbound-calling-fails",                                                           priority: 0.8, changefreq: "monthly" },
   { path: "/blog/inbound-call-handling-strategies-better-customer-service",                             priority: 0.8, changefreq: "monthly" },
   { path: "/blog/inbound-calls-explained",                                                              priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/automate-plumbing-answering-service-emergency-calls",                                  priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-are-the-best-ai-voice-agents",                                                    priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/why-businesses-switching-ai-receptionists-2026",                                    priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/virtual-receptionist-cost",                                                         priority: 0.8, changefreq: "monthly" },
