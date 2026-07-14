@@ -161,6 +161,7 @@ export default function CallacyVsGoodcallComparison() {
         .dark .smith-goodcall-page {
           background: #050505 !important;
           color: #ffffff !important;
+          color-scheme: dark;
         }
 
         .dark .smith-goodcall-page section {
@@ -175,7 +176,11 @@ export default function CallacyVsGoodcallComparison() {
         .dark .smith-goodcall-page .bg-blue-50,
         .dark .smith-goodcall-page .bg-purple-50,
         .dark .smith-goodcall-page .bg-red-50,
+        .dark .smith-goodcall-page .bg-green-50,
+        .dark .smith-goodcall-page .bg-slate-50,
         .dark .smith-goodcall-page .bg-pink-50\\/20,
+        .dark .smith-goodcall-page .bg-brand-100\\/30,
+        .dark .smith-goodcall-page .bg-red-100\\/20,
         .dark .smith-goodcall-page .bg-\\[\\#FAFBC4\\]\\/20 {
           background-color: rgba(255, 255, 255, 0.045) !important;
         }
@@ -192,6 +197,10 @@ export default function CallacyVsGoodcallComparison() {
         .dark .smith-goodcall-page .border-gray-200,
         .dark .smith-goodcall-page .border-gray-200\\/80,
         .dark .smith-goodcall-page .border-brand-100,
+        .dark .smith-goodcall-page .border-brand-200,
+        .dark .smith-goodcall-page .border-blue-200,
+        .dark .smith-goodcall-page .border-purple-200,
+        .dark .smith-goodcall-page .border-slate-200,
         .dark .smith-goodcall-page .border-amber-200 {
           border-color: rgba(255, 255, 255, 0.12) !important;
         }
@@ -199,6 +208,9 @@ export default function CallacyVsGoodcallComparison() {
         .dark .smith-goodcall-page .text-gray-900,
         .dark .smith-goodcall-page .text-gray-800,
         .dark .smith-goodcall-page .text-gray-700,
+        .dark .smith-goodcall-page .text-slate-900,
+        .dark .smith-goodcall-page .text-slate-800,
+        .dark .smith-goodcall-page .text-slate-700,
         .dark .smith-goodcall-page .text-amber-900,
         .dark .smith-goodcall-page .text-amber-800 {
           color: #ffffff !important;
@@ -206,8 +218,35 @@ export default function CallacyVsGoodcallComparison() {
 
         .dark .smith-goodcall-page .text-gray-600,
         .dark .smith-goodcall-page .text-gray-500,
-        .dark .smith-goodcall-page .text-gray-400 {
+        .dark .smith-goodcall-page .text-gray-400,
+        .dark .smith-goodcall-page .text-slate-600,
+        .dark .smith-goodcall-page .text-slate-500,
+        .dark .smith-goodcall-page .text-slate-400 {
           color: #d1d5db !important;
+        }
+
+        .dark .smith-goodcall-page .text-brand-800,
+        .dark .smith-goodcall-page .text-brand-700,
+        .dark .smith-goodcall-page .text-brand-600 {
+          color: #f87171 !important;
+        }
+
+        .dark .smith-goodcall-page .text-blue-700,
+        .dark .smith-goodcall-page .text-blue-600 {
+          color: #60a5fa !important;
+        }
+
+        .dark .smith-goodcall-page .text-purple-700,
+        .dark .smith-goodcall-page .text-purple-600 {
+          color: #c084fc !important;
+        }
+
+        .dark .smith-goodcall-page .text-green-600 {
+          color: #4ade80 !important;
+        }
+
+        .dark .smith-goodcall-page .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+          border-color: rgba(255, 255, 255, 0.1) !important;
         }
 
         .dark .smith-goodcall-page input,
@@ -230,6 +269,20 @@ export default function CallacyVsGoodcallComparison() {
         .dark .smith-goodcall-page th,
         .dark .smith-goodcall-page td {
           border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .dark .smith-goodcall-page thead {
+          background-color: rgba(255, 255, 255, 0.055) !important;
+        }
+
+        .dark .smith-goodcall-page tbody {
+          color: #d1d5db !important;
+        }
+
+        .dark .smith-goodcall-page .hover\\:bg-gray-50:hover,
+        .dark .smith-goodcall-page .hover\\:bg-white:hover,
+        .dark .smith-goodcall-page .hover\\:bg-white\\/15:hover {
+          background-color: rgba(255, 255, 255, 0.09) !important;
         }
 
         .dark .smith-goodcall-page .shadow-sm,

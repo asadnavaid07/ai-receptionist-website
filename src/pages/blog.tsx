@@ -25,6 +25,14 @@ import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [{
+    slug: "/au/blog/answering-service-alternative-under-30-per-month",
+    title: "Cheap Answering Service Alternatives: Under $30/Month",
+    excerpt: "Compare Ruby, Callacy AI, and other affordable options for setting up automated call answering for less than $30 a month.",
+    icon: DollarSign,
+    color: "from-emerald-500 to-teal-600",
+    category: "Pricing",
+    readTime: "16 min",
+  }, {
     slug: "/au/blog/cheapest-call-answering-service-small-business",
     title: "Cheapest Call Answering Service for Small Businesses",
     excerpt: "Compare AI, live human, and virtual assistant answering services in Australia and work out which one is actually cheapest for your real call volume.",
