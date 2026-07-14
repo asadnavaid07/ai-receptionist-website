@@ -156,7 +156,92 @@ export default function CallacyVsGoodcallComparison() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#171717] selection:bg-brand-500 selection:text-white antialiased font-sans">
+    <div className="smith-goodcall-page min-h-screen bg-[#FAFAFA] text-[#171717] selection:bg-brand-500 selection:text-white antialiased font-sans dark:bg-black dark:text-white">
+      <style>{`
+        .dark .smith-goodcall-page {
+          background: #050505 !important;
+          color: #ffffff !important;
+        }
+
+        .dark .smith-goodcall-page section {
+          background: #050505 !important;
+          border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .dark .smith-goodcall-page .bg-white,
+        .dark .smith-goodcall-page .bg-gray-50,
+        .dark .smith-goodcall-page .bg-gray-100,
+        .dark .smith-goodcall-page .bg-brand-50,
+        .dark .smith-goodcall-page .bg-blue-50,
+        .dark .smith-goodcall-page .bg-purple-50,
+        .dark .smith-goodcall-page .bg-red-50,
+        .dark .smith-goodcall-page .bg-pink-50\\/20,
+        .dark .smith-goodcall-page .bg-\\[\\#FAFBC4\\]\\/20 {
+          background-color: rgba(255, 255, 255, 0.045) !important;
+        }
+
+        .dark .smith-goodcall-page .bg-amber-50 {
+          background-color: rgba(251, 191, 36, 0.12) !important;
+        }
+
+        .dark .smith-goodcall-page .bg-white\\/60 {
+          background-color: rgba(255, 255, 255, 0.06) !important;
+        }
+
+        .dark .smith-goodcall-page .border-gray-100,
+        .dark .smith-goodcall-page .border-gray-200,
+        .dark .smith-goodcall-page .border-gray-200\\/80,
+        .dark .smith-goodcall-page .border-brand-100,
+        .dark .smith-goodcall-page .border-amber-200 {
+          border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+
+        .dark .smith-goodcall-page .text-gray-900,
+        .dark .smith-goodcall-page .text-gray-800,
+        .dark .smith-goodcall-page .text-gray-700,
+        .dark .smith-goodcall-page .text-amber-900,
+        .dark .smith-goodcall-page .text-amber-800 {
+          color: #ffffff !important;
+        }
+
+        .dark .smith-goodcall-page .text-gray-600,
+        .dark .smith-goodcall-page .text-gray-500,
+        .dark .smith-goodcall-page .text-gray-400 {
+          color: #d1d5db !important;
+        }
+
+        .dark .smith-goodcall-page input,
+        .dark .smith-goodcall-page select,
+        .dark .smith-goodcall-page textarea {
+          background-color: rgba(255, 255, 255, 0.06) !important;
+          border-color: rgba(255, 255, 255, 0.14) !important;
+          color: #ffffff !important;
+        }
+
+        .dark .smith-goodcall-page input::placeholder,
+        .dark .smith-goodcall-page textarea::placeholder {
+          color: #9ca3af !important;
+        }
+
+        .dark .smith-goodcall-page table {
+          color: #e5e7eb !important;
+        }
+
+        .dark .smith-goodcall-page th,
+        .dark .smith-goodcall-page td {
+          border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .dark .smith-goodcall-page .shadow-sm,
+        .dark .smith-goodcall-page .shadow-md,
+        .dark .smith-goodcall-page .shadow-xl {
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35) !important;
+        }
+
+        .dark .smith-goodcall-page .shadow-brand-200 {
+          box-shadow: 0 16px 40px rgba(220, 38, 38, 0.18) !important;
+        }
+      `}</style>
 
       {/* 1. SITE HEADER */}
       <PublicHeader />

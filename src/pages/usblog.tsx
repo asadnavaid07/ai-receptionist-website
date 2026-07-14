@@ -33,6 +33,15 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
+    title: "10 Best AI Receptionist Services for Auto Locksmiths",
+    excerpt: "The 10 best AI receptionist services for auto locksmiths, ranked for vehicle lockouts, after-hours coverage, and instant call summaries.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Auto Locksmiths",
+    readTime: "17 min",
+  },
+  {
     slug: "/blog/automate-plumbing-answering-service-emergency-calls",
     title: "How to Automate Your Plumbing Answering Service to Capture More Emergency Calls",
     excerpt: "How to automate your plumbing answering service so every emergency call gets captured, booked, and dispatched, day or night.",
