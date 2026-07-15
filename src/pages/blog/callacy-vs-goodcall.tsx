@@ -1278,7 +1278,7 @@ export default function CallacyVsGoodcallComparison() {
           </div>
 
           {/* Scoreline mini-cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-t-blue-500 p-5 space-y-2 shadow-sm">
               <div className="flex items-center space-x-2">
                 <Laptop className="h-4 w-4 text-blue-500" />
@@ -1289,13 +1289,6 @@ export default function CallacyVsGoodcallComparison() {
             <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-t-purple-500 p-5 space-y-2 shadow-sm">
               <div className="flex items-center space-x-2">
                 <UserCheck className="h-4 w-4 text-purple-500" />
-                <span className="font-display font-extrabold text-sm text-gray-900">Smith.ai</span>
-              </div>
-              <p className="text-[11px] text-gray-500 leading-relaxed">{finalVerdictData.scoreline.callacy}</p>
-            </div>
-            <div className="bg-white rounded-xl border border-brand-200 border-t-4 border-t-brand-600 p-5 space-y-2 shadow-md">
-              <div className="flex items-center space-x-2">
-                <Sparkles className="h-4 w-4 text-brand-600" />
                 <span className="font-display font-extrabold text-sm text-gray-900">Smith.ai</span>
               </div>
               <p className="text-[11px] text-gray-500 leading-relaxed">{finalVerdictData.scoreline.callacy}</p>

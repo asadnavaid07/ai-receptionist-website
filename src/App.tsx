@@ -10,6 +10,7 @@ const Landing = lazy(() => import("@/pages/landing"));
 const CaLanding = lazy(() => import("@/pages/calanding"));
 const UkLanding = lazy(() => import("@/pages/uklanding"));
 const PricingPage               = lazy(() => import("@/pages/pricing"));
+const HowItWorksPage            = lazy(() => import("@/pages/how-it-works"));
 const AboutPage                 = lazy(() => import("@/pages/about"));
 const CareersPage               = lazy(() => import("@/pages/careers"));
 const ContactPage               = lazy(() => import("@/pages/contact"));
@@ -573,6 +574,12 @@ export default function App() {
           <Route path="/au">{() => <Landing countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/nz">{() => <NzLanding countryConfig={COUNTRY_CONFIGS.nz} />}</Route>
           <Route path="/ca">{() => <CaLanding countryConfig={COUNTRY_CONFIGS.ca} />}</Route>
+
+          <Route path="/how-it-works">{() => <HowItWorksPage />}</Route>
+          <Route path="/uk/how-it-works">{() => <HowItWorksPage />}</Route>
+          <Route path="/au/how-it-works">{() => <HowItWorksPage />}</Route>
+          <Route path="/ca/how-it-works">{() => <HowItWorksPage />}</Route>
+          <Route path="/nz/how-it-works">{() => <HowItWorksPage />}</Route>
           
           <Route path="/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/au/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>

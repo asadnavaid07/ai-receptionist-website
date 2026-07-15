@@ -13,15 +13,17 @@ export default function PublicFooter() {
   const [location] = useLocation();
   const isAU = location === "/au" || location.startsWith("/au/");
   const isUK = location === "/uk" || location.startsWith("/uk/");
-  // Region-aware path prefix: "" for US (root), "/au" or "/uk" otherwise.
-  const regionPrefix = isUK ? "/uk" : isAU ? "/au" : "";
+  const isCA = location === "/ca" || location.startsWith("/ca/");
+  const isNZ = location === "/nz" || location.startsWith("/nz/");
+  const isUS = !isAU && !isUK && !isCA && !isNZ;
+  const regionPrefix = isUK ? "/uk" : isAU ? "/au" : isCA ? "/ca" : isNZ ? "/nz" : "";
   const p = (path: string) => `${regionPrefix}${path}`;
   const contactHref = isAU ? "/au/contact" : isUK ? "/uk/contact" : "/contact-us";
 
     return (
      <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 bg-background border-t border-border/50">
         <div className="max-w-[1350px] mx-auto  px-4 sm:px-6 lg:px-6 2xl:px-0">
-          <div className="grid md:grid-cols-6 gap-8 mb-12">
+          <div className={`grid gap-8 mb-12 ${isUS ? "md:grid-cols-2 lg:grid-cols-7" : "md:grid-cols-6"}`}>
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <img src="/logo.webp" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="w-9 h-9 rounded-xl object-cover" />
@@ -102,9 +104,8 @@ export default function PublicFooter() {
               <h4 className="font-semibold mb-4">Product</h4>
               <ul className="space-y-2" role="list">
                 <li><Link href={p("/pricing")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-pricing">Pricing</Link></li>
+                <li><Link href={p("/how-it-works")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-how-it-works">How It Works</Link></li>
                 <li><Link href={p("/docs")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-api">API Docs</Link></li>
-              {!isAU && !isUK && (  <li><Link href="/blog/Smithai-vs-goodcall" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-goodcall">Smith AI vs GoodCall</Link></li>)}
-                {/* <li><Link href="/blog/callacy-vs-smith-ai" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-smith-ai">Callacy vs Smith.ai</Link></li> */}
               </ul>
             </nav>
 
@@ -236,7 +237,7 @@ export default function PublicFooter() {
   </nav>
 )}
 
-{!isAU && !isUK && (
+{isUS && (
   <nav aria-label="Industries">
     <h4 className="font-semibold mb-4">Industries</h4>
     <ul className="space-y-2" role="list">
@@ -274,7 +275,7 @@ export default function PublicFooter() {
   </nav>
 )}
 
-{!isAU && !isUK && (
+{isUS && (
   <nav aria-label="Solutions">
     <h4 className="font-semibold mb-4">Solutions</h4>
     <ul className="space-y-2" role="list">
@@ -308,6 +309,20 @@ export default function PublicFooter() {
           AI Call Center
         </Link>
       </li>
+    </ul>
+  </nav>
+)}
+
+{isUS && (
+  <nav aria-label="Compare">
+    <h4 className="font-semibold mb-4">Compare</h4>
+    <ul className="space-y-2" role="list">
+      <li><Link href="/all-comparisons" className="text-sm text-muted-foreground hover:text-foreground transition-colors">All Comparisons</Link></li>
+      <li><Link href="/ai-vs-human" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI vs Human</Link></li>
+      <li><Link href="/blog/Smithai-vs-goodcall" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-goodcall">Smith AI vs GoodCall</Link></li>
+      <li><Link href="/smith-ai-alternative" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Smith.ai Alternative</Link></li>
+      <li><Link href="/ruby-alternative" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Ruby Alternative</Link></li>
+      <li><Link href="/cities-we-serve" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Cities We Serve</Link></li>
     </ul>
   </nav>
 )}
