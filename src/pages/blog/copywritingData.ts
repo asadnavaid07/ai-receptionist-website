@@ -4,7 +4,7 @@ export const seoMetadata = {
   metaTitle: "Goodcall vs Smith.ai: Which Answering Service Is Better in 2026?",
   metaDescription:
     "Goodcall vs Smith.ai compared: AI phone answering software vs managed human receptionist support. Pricing, features, scalability, intake quality, and best-fit buyers.",
-  urlSlug: "/blog/callacy-vs-goodcall",
+  urlSlug: "/comparison/goodcall-vs-smith-ai",
   introParagraph:
     "Goodcall and Smith.ai both help small businesses answer more calls, but they use very different operating models. Goodcall is software-first AI answering for routine calls, FAQs, and lead capture. Smith.ai is a managed receptionist service with human agents, deeper intake workflows, and higher usage-based costs. This guide compares the two so buyers can match coverage, quality, and budget to the way their callers actually behave.",
 };

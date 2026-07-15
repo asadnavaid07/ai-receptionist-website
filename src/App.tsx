@@ -11,6 +11,7 @@ const CaLanding = lazy(() => import("@/pages/calanding"));
 const UkLanding = lazy(() => import("@/pages/uklanding"));
 const PricingPage               = lazy(() => import("@/pages/pricing"));
 const HowItWorksPage            = lazy(() => import("@/pages/how-it-works"));
+const ComparisonPage            = lazy(() => import("@/pages/comparison"));
 const AboutPage                 = lazy(() => import("@/pages/about"));
 const CareersPage               = lazy(() => import("@/pages/careers"));
 const ContactPage               = lazy(() => import("@/pages/contact"));
@@ -580,7 +581,13 @@ export default function App() {
           <Route path="/au/how-it-works">{() => <HowItWorksPage />}</Route>
           <Route path="/ca/how-it-works">{() => <HowItWorksPage />}</Route>
           <Route path="/nz/how-it-works">{() => <HowItWorksPage />}</Route>
-          
+
+          <Route path="/comparison">{() => <ComparisonPage />}</Route>
+          <Route path="/uk/comparison">{() => <ComparisonPage />}</Route>
+          <Route path="/au/comparison">{() => <ComparisonPage />}</Route>
+          <Route path="/ca/comparison">{() => <ComparisonPage />}</Route>
+          <Route path="/nz/comparison">{() => <ComparisonPage />}</Route>
+
           <Route path="/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.us} />}</Route>
           <Route path="/au/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.au} />}</Route>
           <Route path="/uk/pricing">{() => <PricingPage countryConfig={COUNTRY_CONFIGS.uk} />}</Route>
@@ -917,7 +924,7 @@ export default function App() {
             <Route path="/blog/top-ai-powered-crm-small-businesses-2026">{() => <TopAIPoweredCRMSmallBusinesses2026 />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
             <Route path="/blog/callacy-vs-goodcall-ai-receptionist">{() => <CallacyVsGoodcall />}</Route>
-            <Route path="/blog/smithai-vs-goodcall">{() => <CallacyVsGoodcallComparison />}</Route>
+            <Route path="/comaprison/smithai-vs-goodcall">{() => <CallacyVsGoodcallComparison />}</Route>
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
  <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
  <Route path="/au/blog/callacy-vs-vozi">{() => <Callacyvsvozi  />}</Route>

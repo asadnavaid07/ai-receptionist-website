@@ -47,7 +47,8 @@ export default function PublicPageLayout({ children, title, description, activeN
 
        <PublicHeader  />
 
-      <main className="pt-16">
+      {/* Header is fixed at h-20 (80px) — this offset must match it or content slides underneath. */}
+      <main className="pt-20">
         {children}
       </main>
 

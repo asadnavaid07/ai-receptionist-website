@@ -6,7 +6,6 @@ import PublicHeader from "@/components/layout/public-header";
 import { 
   Phone, 
   ArrowRight, 
-  GitBranch, 
   Headphones, 
   Shield,
   Clock,
@@ -24,21 +23,37 @@ import {
   Sparkles,
   TrendingUp,
   AlertTriangle,
-  Hash,
   MessageSquare,
-  HeartPulse
+  HeartPulse,
+  Hash,
+  BookOpen,
+  Newspaper,
+  Trophy,
+  BookMarked,
+  FileText,
+  Handshake,
+  Bot
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const blogPosts = [
   {
+    slug: "/comparison",
+    title: "Callacy vs Competitors: See All Comparisons",
+    excerpt: "Every comparison in one place. Callacy priced against Smith.ai, Ruby, Goodcall, Rosie, Avoca, AnswerForce and 10 more — with pricing verified from each provider's own page.",
+    icon: Scale,
+    color: "from-rose-500 to-red-600",
+    category: "Compare",
+    readTime: "5 min",
+  },
+  {
     slug: "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
     title: "10 Best AI Receptionist Services for Auto Locksmiths",
     excerpt: "The 10 best AI receptionist services for auto locksmiths, ranked for vehicle lockouts, after-hours coverage, and instant call summaries.",
     icon: Wrench,
     color: "from-rose-500 to-red-600",
-    category: "Auto Locksmiths",
+    category: "Blog",
     readTime: "17 min",
   },
   {
@@ -47,7 +62,7 @@ const blogPosts = [
     excerpt: "How to automate your plumbing answering service so every emergency call gets captured, booked, and dispatched, day or night.",
     icon: Wrench,
     color: "from-rose-500 to-red-600",
-    category: "Plumbing",
+    category: "Blog",
     readTime: "18 min",
   },
   {
@@ -56,7 +71,7 @@ const blogPosts = [
     excerpt: "What inbound calls are, why they matter, and how to route, staff, and measure them so every call strengthens customer trust.",
     icon: PhoneForwarded,
     color: "from-rose-500 to-red-600",
-    category: "Customer Service",
+    category: "Blog",
     readTime: "16 min",
   },
   {
@@ -65,7 +80,7 @@ const blogPosts = [
     excerpt: "13 proven inbound call handling strategies to cut wait times, reduce transfers, and turn support calls into loyal customers, fast.",
     icon: Phone,
     color: "from-rose-500 to-red-600",
-    category: "Customer Service",
+    category: "Blog",
     readTime: "18 min",
   },
   {
@@ -74,7 +89,7 @@ const blogPosts = [
     excerpt: "Low answer rates, poor timing, and inconsistent follow-ups hurt outbound calling. Learn how AI voice agents solve these problems and improve campaign results.",
     icon: Phone,
     color: "from-rose-500 to-red-600",
-    category: "Outbound Calling",
+    category: "Blog",
     readTime: "16 min",
   },
   {
@@ -83,7 +98,7 @@ const blogPosts = [
     excerpt: "Learn how to build an AI-powered inbound and outbound calling system step by step, including the tech stack, real costs, common mistakes, and whether to build it yourself or use a managed platform.",
     icon: Phone,
     color: "from-rose-500 to-red-600",
-    category: "Voice AI",
+    category: "Blog",
     readTime: "18 min",
   },
   {
@@ -92,7 +107,7 @@ const blogPosts = [
     excerpt: "See how AI voice receptionists reduce hold times, answer after hours, improve retention, and hand sensitive veterinary calls to humans.",
     icon: HeartPulse,
     color: "from-rose-500 to-red-600",
-    category: "Veterinary",
+    category: "Blog",
     readTime: "10 min",
   },
   {
@@ -101,7 +116,7 @@ const blogPosts = [
     excerpt: "How AI voice receptionists book visits, triage emergencies, handle grief calls, integrate with PIMS, and protect after-hours veterinary demand.",
     icon: Stethoscope,
     color: "from-rose-500 to-red-600",
-    category: "Veterinary",
+    category: "Blog",
     readTime: "12 min",
   },
   {
@@ -110,7 +125,7 @@ const blogPosts = [
     excerpt: "Real pricing for AI receptionists at auto repair shops, from flat-rate to per-minute plans, plus hidden costs and how to test lead qualification.",
     icon: DollarSign,
     color: "from-rose-500 to-red-600",
-    category: "Pricing",
+    category: "Blog",
     readTime: "11 min",
   },
   {
@@ -119,7 +134,7 @@ const blogPosts = [
     excerpt: "See where AI is actually heading in auto repair shops, from predictive maintenance to diagnostics, parts forecasting, and instant customer communication.",
     icon: Wrench,
     color: "from-rose-500 to-red-600",
-    category: "Industry",
+    category: "Industry Guides",
     readTime: "13 min",
   },
   {
@@ -128,7 +143,7 @@ const blogPosts = [
     excerpt: "A practical, no-fluff guide to choosing quoting software for small businesses, by category, with real migration risks and where AI actually helps.",
     icon: DollarSign,
     color: "from-rose-500 to-red-600",
-    category: "Comparison",
+    category: "Compare",
     readTime: "13 min",
   },
   {
@@ -137,7 +152,7 @@ const blogPosts = [
     excerpt: "A practical guide to automating business quotes with AI, from simple flat-rate pricing to full CPQ systems, plus how phone-based intake fits into the process.",
     icon: DollarSign,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "13 min",
   },
   {
@@ -146,7 +161,7 @@ const blogPosts = [
     excerpt: "A clear breakdown of what an AI auto shop receptionist actually does, how it differs from AI estimating tools, real costs, and honest answers to common objections.",
     icon: Wrench,
     color: "from-rose-500 to-red-600",
-    category: "Industry",
+    category: "Industry Guides",
     readTime: "12 min",
   },
   {
@@ -155,7 +170,7 @@ const blogPosts = [
     excerpt: "Real ways clinics and small businesses handle missed calls, from voicemail to call centers to AI receptionists, plus what actually stops you losing bookings.",
     icon: PhoneForwarded,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "11 min",
   },
   {
@@ -164,7 +179,7 @@ const blogPosts = [
     excerpt: "See how healthcare automation actually works across documentation, admin operations, and patient communication, backed by real data, not just AI hype.",
     icon: Stethoscope,
     color: "from-rose-500 to-red-600",
-    category: "Healthcare",
+    category: "Blog",
     readTime: "12 min",
   },
   {
@@ -173,7 +188,7 @@ const blogPosts = [
     excerpt: "Learn how AI chatbots cut response times, lower support costs, and improve customer data, plus where they fall short and when voice AI makes more sense.",
     icon: MessageSquare,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "11 min",
   },
   {
@@ -182,7 +197,7 @@ const blogPosts = [
     excerpt: "A step-by-step guide to building an AI agent that qualifies leads, scores them automatically, and syncs straight into your CRM, plus mistakes most teams make.",
     icon: TrendingUp,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "12 min",
   },
   {
@@ -191,7 +206,7 @@ const blogPosts = [
     excerpt: "Set up an AI call center for your business in an afternoon: the real steps, tools and pricing comparison, compliance basics, and how to avoid a robotic setup.",
     icon: Headphones,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "13 min",
   },
   {
@@ -200,7 +215,7 @@ const blogPosts = [
     excerpt: "See how real estate agents use AI receptionists to catch after-hours leads, cut missed calls, and sync intake data straight into their CRM.",
     icon: Building2,
     color: "from-orange-500 to-amber-600",
-    category: "Industry",
+    category: "Industry Guides",
     readTime: "12 min",
   },
   {
@@ -209,7 +224,7 @@ const blogPosts = [
     excerpt: "Everything you need to know about conversion rate optimization in 2026, from the real math behind it to what CRO actually costs, plus the conversion channel most businesses forget to track.",
     icon: TrendingUp,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "14 min",
   },
   {
@@ -218,7 +233,7 @@ const blogPosts = [
     excerpt: "Write vs read actions, the Gorgias double-billing trap, Black Friday pricing, and hallucination risk — the real guide to Shopify AI chatbots in 2026 that other comparison lists skip.",
     icon: ShoppingCart,
     color: "from-rose-500 to-red-600",
-    category: "Comparison",
+    category: "Compare",
     readTime: "16 min",
   },
   {
@@ -227,7 +242,7 @@ const blogPosts = [
     excerpt: "Picking the wrong outsourcing partner costs more than hiring in-house. Here are the 10 red flags to avoid — from hidden attrition costs to SLAs that mean nothing.",
     icon: AlertTriangle,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "14 min",
   },
   {
@@ -236,7 +251,7 @@ const blogPosts = [
     excerpt: "Real 2026 pricing for outsourced customer service models, hidden costs, and how to calculate your actual budget before signing anything.",
     icon: DollarSign,
     color: "from-emerald-500 to-teal-600",
-    category: "Pricing",
+    category: "Blog",
     readTime: "15 min",
   },
   {
@@ -245,7 +260,7 @@ const blogPosts = [
     excerpt: "Real legal answering service pricing for 2026, including hidden fees, per-minute vs flat-rate costs, and comparisons across Callacy, Answering Legal, Smith.ai, Ruby, and more.",
     icon: DollarSign,
     color: "from-rose-500 to-red-600",
-    category: "Pricing",
+    category: "Blog",
     readTime: "14 min",
   },
   {
@@ -254,7 +269,7 @@ const blogPosts = [
     excerpt: "The best AI CRM for small businesses automates lead scoring, follow-ups, and pipeline management without a dedicated sales team. Here are the top picks for 2026.",
     icon: DollarSign,
     color: "from-blue-500 to-indigo-600",
-    category: "Comparison",
+    category: "Compare",
     readTime: "16 min",
   },
   {
@@ -263,7 +278,7 @@ const blogPosts = [
     excerpt: "Most businesses miss 22–62% of inbound calls. Here's exactly how Callacy answers every call simultaneously, 24/7, and why no call ever hits voicemail again.",
     icon: PhoneForwarded,
     color: "from-rose-500 to-red-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "12 min",
   },
   {
@@ -272,7 +287,7 @@ const blogPosts = [
     excerpt: "AI now handles the entire quote-to-payment cycle for small businesses. Here's exactly how it works, which tools do it best, and how to set it up without an IT team.",
     icon: DollarSign,
     color: "from-emerald-500 to-teal-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "13 min",
   },
   {
@@ -281,7 +296,7 @@ const blogPosts = [
     excerpt: "A traditional receptionist costs $40,000+ a year and works one shift. Here's a full front office comparison of Callacy vs a human receptionist across cost, availability, and performance.",
     icon: DollarSign,
     color: "from-rose-500 to-red-600",
-    category: "Comparison",
+    category: "Compare",
     readTime: "12 min",
   },
   // {
@@ -290,7 +305,7 @@ const blogPosts = [
   //   excerpt: "Yes, AI can generate, send, and follow up on quotes and invoices automatically. Here's exactly how small businesses are using it to save hours and get paid faster in 2026.",
   //   icon: DollarSign,
   //   color: "from-emerald-500 to-teal-600",
-  //   category: "Guide",
+  //   category: "Phone Resources",
   //   readTime: "10 min",
   // },
   {
@@ -299,7 +314,7 @@ const blogPosts = [
     excerpt: "Compare the best AI voice receptionists for HVAC companies in 2026, including Callacy, Smith.ai, Rosie, Ruby, PATLive, and AnswerConnect.",
     icon: Wrench,
     color: "from-orange-500 to-amber-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "12 min",
   },
   {
@@ -308,7 +323,7 @@ const blogPosts = [
     excerpt: "HVAC shops lose real jobs to missed calls every week. See how an AI voice receptionist answers 24/7, books jobs automatically, and handles emergencies the right way.",
     icon: Wrench,
     color: "from-orange-500 to-amber-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "10 min",
   },
   {
@@ -317,7 +332,7 @@ const blogPosts = [
     excerpt: "HVAC companies lose jobs every day to missed calls. Here's how AI receptionists are changing that by answering every call, automatically booking jobs, and handling emergencies 24/7.",
     icon: Wrench,
     color: "from-orange-500 to-amber-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "7 min",
   }, {
     slug: "/blog/best-ai-receptionist-dental-clinics",
@@ -325,7 +340,7 @@ const blogPosts = [
     excerpt: "Find the best AI receptionist for dental clinics in 2026. Compare top platforms, pricing, Dentrix and Open Dental integration, ROI, and the right pick for your US practice.",
     icon: Phone,
     color: "from-blue-500 to-indigo-500",
-    category: "Comparison",
+    category: "Compare",
     readTime: "35 min",
   },
   {
@@ -334,7 +349,7 @@ const blogPosts = [
     excerpt: "Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company.",
     icon: Wrench,
     color: "from-blue-500 to-cyan-500",
-    category: "Industry",
+    category: "Industry Guides",
     readTime: "30 min",
   },
   {
@@ -343,7 +358,7 @@ const blogPosts = [
     excerpt: "The complete buyer's framework for how to choose the best AI voice agent for your business in 2026, with platform tiers, pricing, integrations & key features.",
     icon: Mic,
     color: "from-violet-500 to-purple-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "28 min",
   },
    {
@@ -352,7 +367,7 @@ const blogPosts = [
     excerpt: "Comparing Callacy vs Smith.ai for your business? Read this unbiased breakdown of features, pricing, lead capture, and ROI before you decide. Written for USA businesses in 2026.",
     icon: Mic,
     color: "from-violet-500 to-purple-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "28 min",
   },
   {
@@ -361,7 +376,7 @@ const blogPosts = [
     excerpt: "Discover the best AI voice agents in 2026 for customer support, call automation, scheduling, and smarter business communication. Compare platforms, features, and US deployment guidance.",
     icon: Mic,
     color: "from-violet-500 to-purple-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "26 min",
   },
   {
@@ -370,7 +385,7 @@ const blogPosts = [
     excerpt: "Learn how to build an AI voice agent step by step. From choosing your tech stack and training intents to deploying phone integrations and optimizing NLP — a complete 2026 guide.",
     icon: Mic,
     color: "from-blue-500 to-indigo-500",
-    category: "Technology",
+    category: "Blog",
     readTime: "28 min",
   },
   {
@@ -379,7 +394,7 @@ const blogPosts = [
     excerpt: "Traditional IVR routes calls. AI voice agents resolve them. Here's what that difference actually means for small businesses losing customers to outdated phone systems in 2026.",
     icon: Phone,
     color: "from-blue-500 to-indigo-500",
-    category: "Comparison",
+    category: "Compare",
     readTime: "10 min",
   },
   {
@@ -388,7 +403,7 @@ const blogPosts = [
     excerpt: "Callacy and Avoca are both AI receptionists, but they serve very different businesses. Here's an honest side-by-side comparison to help you choose the right one.",
     icon: Phone,
     color: "from-red-500 to-rose-500",
-    category: "Comparison",
+    category: "Compare",
     readTime: "10 min",
   },
   {
@@ -397,7 +412,7 @@ const blogPosts = [
     excerpt: "Callacy and Goodcall both promise to handle your business calls with AI. Here's an honest side-by-side breakdown of voice quality, pricing, integrations, and real-world fit.",
     icon: Phone,
     color: "from-red-500 to-rose-500",
-    category: "Comparison",
+    category: "Compare",
     readTime: "12 min",
   },
   {
@@ -406,7 +421,7 @@ const blogPosts = [
     excerpt: "Phone answering mistakes are costing small businesses thousands in lost revenue. Discover the 10 most common call handling errors and exactly how to fix them in 2026.",
     icon: Phone,
     color: "from-red-500 to-rose-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "8 min",
   },
   {
@@ -415,7 +430,7 @@ const blogPosts = [
     excerpt: "Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "24 min",
   },
   {
@@ -424,7 +439,7 @@ const blogPosts = [
     excerpt: "Compare the best AI phone answering services for US businesses in 2026. Explore top providers, pricing, automation features, HIPAA-ready tools, and smart AI voice agents.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "22 min",
   },
   {
@@ -433,7 +448,7 @@ const blogPosts = [
     excerpt: "Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "22 min",
     
   },
@@ -443,7 +458,7 @@ const blogPosts = [
     excerpt: "Find the best AI outbound calling tools for automating sales conversations and boosting productivity. Compare Retell AI, Bland AI, Synthflow, and more.",
     icon: Phone,
     color: "from-blue-500 to-cyan-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "20 min",
   },
   {
@@ -452,7 +467,7 @@ const blogPosts = [
     excerpt: "Discover the 5 biggest disadvantages of AI, from job loss and privacy risks to bias and high costs. Learn how to use AI responsibly in 2026.",
     icon: Shield,
     color: "from-orange-500 to-red-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "18 min",
     featured: true,
   },
@@ -462,7 +477,7 @@ const blogPosts = [
     excerpt: "Discover the best AI phone call agent with background noise cancellation. Compare Retell AI, Vapi, PolyAI, Krisp, and more for crystal-clear business calls.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
-    category: "Comparison",
+    category: "Compare",
     readTime: "18 min",
     
   },
@@ -472,7 +487,7 @@ const blogPosts = [
     excerpt: "Discover the best AI appointment booking for healthcare in 2026. Compare HIPAA-compliant platforms, EHR integrations, no-show reduction, and ROI for US medical practices.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
-    category: "Comparison",
+    category: "Compare",
     readTime: "18 min",
 
   },
@@ -482,7 +497,7 @@ const blogPosts = [
     excerpt: "Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow.",
     icon: Calendar,
     color: "from-blue-500 to-indigo-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "25 min",
   },
   {
@@ -491,7 +506,7 @@ const blogPosts = [
     excerpt: "The best AI agent for customer service depends on your stack & volume. Compare Agentforce, Fin, Sierra & Decagon by resolution rate, pricing & fit for 2026.",
     icon: Users,
     color: "from-emerald-500 to-teal-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "22 min",
   },
   {
@@ -500,7 +515,7 @@ const blogPosts = [
     excerpt: "AI receptionists answer every call 24/7, qualify leads, book consultations, and capture missed cases. See how law firms across the US win with instant intake.",
     icon: Scale,
     color: "from-indigo-500 to-blue-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "32 min",
   },
   {
@@ -509,7 +524,7 @@ const blogPosts = [
     excerpt: "Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times.",
     icon: Wrench,
     color: "from-orange-500 to-red-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "35 min",
   },
   {
@@ -518,7 +533,7 @@ const blogPosts = [
     excerpt: "Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "20 min",
   },
   {
@@ -527,7 +542,7 @@ const blogPosts = [
     excerpt: "Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue.",
     icon: Phone,
     color: "from-sky-500 to-blue-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "25 min",
   },
   {
@@ -536,7 +551,7 @@ const blogPosts = [
     excerpt: "Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems.",
     icon: Mic,
     color: "from-violet-500 to-indigo-500",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "18 min",
   },
   {
@@ -545,7 +560,7 @@ const blogPosts = [
     excerpt: "Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it's time to switch to an AI receptionist and why US businesses are making the move right now.",
     icon: Phone,
     color: "from-red-500 to-rose-600",
-    category: "Guide",
+    category: "Phone Resources",
     readTime: "24 min",
   },
   {
@@ -554,37 +569,46 @@ const blogPosts = [
     excerpt: "Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations.",
     icon: Phone,
     color: "from-teal-500 to-emerald-600",
-    category: "Industry",
+    category: "Industry Guides",
     readTime: "22 min",
   },
  
 ];
 
 const categories = [
-  { name: "All", icon: Sparkles },
-  { name: "Product", icon: GitBranch },
-  { name: "Solutions", icon: TrendingUp },
-  { name: "Partners", icon: Shield },
-  { name: "Comparison", icon: Scale },
-  { name: "Customer Service", icon: Headphones },
-  { name: "Industry", icon: Building2 },
-  { name: "Features", icon: Mic },
-  { name: "Technology", icon: Headphones },
-  { name: "Guide", icon: ArrowRight },
-  { name: "Area Codes", icon: Hash }
+  { name: "All", icon: Sparkles, description: "Everything we publish" },
+  { name: "Industry Guides", icon: BookOpen, description: "Tailored for your profession" },
+  { name: "Blog", icon: Newspaper, description: "Tips and updates" },
+  { name: "Best AI Receptionists", icon: Trophy, description: "10 services tested and compared" },
+  { name: "Compare", icon: Scale, description: "vs. alternatives" },
+  { name: "Glossary", icon: BookMarked, description: "Learn the terms" },
+  { name: "Phone Resources", icon: FileText, description: "Scripts, checklists & guides" },
+  { name: "Partner Program", icon: Handshake, description: "Resell AI voice agents" },
+  { name: "For AI Agents", icon: Bot, description: "MCP integration guide" },
+  // Not a filter — links out to the area-code directory.
+  { name: "Area Codes", icon: Hash, description: "Find a local number" }
 ];
 
+/** Article count per chip. "All" and the Area Codes link are handled separately. */
+const categoryCounts: Record<string, number> = blogPosts.reduce((acc, post) => {
+  acc[post.category] = (acc[post.category] ?? 0) + 1;
+  return acc;
+}, {} as Record<string, number>);
+
 const categoryColors: Record<string, string> = {
-  "Product": "bg-primary/10 text-primary border-primary/20",
-  "Solutions": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
-  "Partners": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-  "Comparison": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  // Chip categories (white-menu naming)
+  "Industry Guides": "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
+  "Blog": "bg-primary/10 text-primary border-primary/20",
+  "Best AI Receptionists": "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+  "Compare": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  "Glossary": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
+  "Phone Resources": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
+  "Partner Program": "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
+  "For AI Agents": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+  // Topic categories that still tag posts but have no chip
   "Customer Service": "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
   "Pricing": "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
-  "Industry": "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
-  "Features": "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
-  "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
-  "Guide": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
+  "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
 };
 
 export default function Blog() {
@@ -641,33 +665,110 @@ export default function Blog() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="flex flex-wrap justify-center gap-2 mb-12"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-12 max-w-6xl mx-auto"
           >
-            {categories.map((cat) =>
-              cat.name === "Area Codes" ? (
-                <Link
-                  key={cat.name}
-                  href="/area-code"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white dark:bg-black text-muted-foreground hover:text-foreground border border-slate-200 dark:border-slate-700 hover:border-primary/50"
+            {categories.map((cat) => {
+              const isLink = cat.name === "Area Codes";
+              const isActive = !isLink && activeCategory === cat.name;
+              const count = cat.name === "All" ? blogPosts.length : categoryCounts[cat.name] ?? 0;
+
+              // Gradient-border shell: 1px padding reveals the layer beneath the inner card.
+              const shell = `group relative block h-full rounded-2xl p-px text-left transition-all duration-300 ${
+                isActive
+                  ? "shadow-[0_12px_36px_-10px_rgba(225,29,72,0.55)]"
+                  : "hover:-translate-y-1 hover:shadow-[0_12px_30px_-12px_rgba(15,23,42,0.35)]"
+              }`;
+
+              const borderLayer = (
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-0 rounded-2xl transition-all duration-300 ${
+                    isActive
+                      ? "bg-gradient-to-br from-rose-400 via-primary to-rose-600"
+                      : "bg-slate-200 dark:bg-slate-800 group-hover:bg-gradient-to-br group-hover:from-primary/70 group-hover:to-rose-500/40"
+                  }`}
+                />
+              );
+
+              const body = (
+                <span
+                  className={`relative flex h-full items-start gap-3 overflow-hidden rounded-[15px] p-3.5 ${
+                    isActive
+                      ? "bg-gradient-to-br from-primary to-rose-500"
+                      : "bg-white dark:bg-slate-950"
+                  }`}
                 >
-                  <cat.icon className="w-4 h-4" />
-                  {cat.name}
+                  {/* specular highlight on the active card */}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-white/25 blur-2xl"
+                    />
+                  )}
+
+                  <span
+                    className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${
+                      isActive
+                        ? "bg-white/20 text-white ring-1 ring-inset ring-white/30"
+                        : "bg-gradient-to-br from-primary/15 to-rose-500/10 text-primary ring-1 ring-inset ring-primary/10"
+                    }`}
+                  >
+                    <cat.icon className="h-4 w-4" />
+                  </span>
+
+                  <span className="relative min-w-0 flex-1">
+                    <span className="flex items-center gap-1">
+                      <span
+                        className={`truncate text-[13px] font-semibold leading-tight ${
+                          isActive ? "text-white" : "text-foreground"
+                        }`}
+                      >
+                        {cat.name}
+                      </span>
+                      {isLink && (
+                        <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-70" />
+                      )}
+                    </span>
+                    <span
+                      className={`mt-1 block text-[11px] leading-snug ${
+                        isActive ? "text-white/75" : "text-muted-foreground"
+                      }`}
+                    >
+                      {cat.description}
+                    </span>
+                  </span>
+
+                  {!isLink && count > 0 && (
+                    <span
+                      className={`relative shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  )}
+                </span>
+              );
+
+              return isLink ? (
+                <Link key={cat.name} href="/area-code" className={shell}>
+                  {borderLayer}
+                  {body}
                 </Link>
               ) : (
                 <button
                   key={cat.name}
                   onClick={() => setActiveCategory(cat.name)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                    activeCategory === cat.name
-                      ? "bg-gradient-to-r from-primary to-rose-500 text-white shadow-lg shadow-primary/25"
-                      : "bg-white dark:bg-black text-muted-foreground hover:text-foreground border border-slate-200 dark:border-slate-700 hover:border-primary/50"
-                  }`}
+                  aria-pressed={isActive}
+                  className={shell}
                 >
-                  <cat.icon className="w-4 h-4" />
-                  {cat.name}
+                  {borderLayer}
+                  {body}
                 </button>
-              )
-            )}
+              );
+            })}
           </motion.div>
 
           {activeCategory === "All" && featuredPost && (

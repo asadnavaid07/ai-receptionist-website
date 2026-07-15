@@ -5,6 +5,8 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { getAreaCode, getAreaCodePath } from "@/data/areaCodes";
+import ExploreAISummary from "@/components/blog/ExploreAISummary";
+import SharePost from "@/components/blog/SharePost";
 import {
   ArrowUpRight,
   MapPin,
@@ -64,6 +66,12 @@ export default function AreaCodeDetail({ code }: { code: string }) {
   const [activeStep, setActiveStep] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  // Shared by the SEO canonical and the AI-summary / share links so they can't drift.
+  const shareUrl = `https://callacy.com${getAreaCodePath(code)}`;
+  const shareTitle = data
+    ? `${data.code} Area Code — Local ${data.city}, ${data.stateAbbr} Business Number`
+    : "Area Code Directory | Callacy";
+
   useSEO({
     title: data
       ? data.seoTitle ?? `${data.code} Area Code — Local ${data.city} Business Number | Callacy`
@@ -71,7 +79,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
     description: data
       ? data.seoDescription ?? `Get a local ${data.code} (${data.city}, ${data.stateAbbr}) business number answered 24/7 by AI. Coverage, time zone, overlay codes, and instant setup.`
       : "Browse local AI-answered business numbers by area code with Callacy.",
-    canonical: `https://callacy.com${getAreaCodePath(code)}`,
+    canonical: shareUrl,
   });
 
   if (!data) {
@@ -155,6 +163,11 @@ export default function AreaCodeDetail({ code }: { code: string }) {
                   <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-500" /> 4.9/5 rated</span>
                   <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-500" /> HIPAA compliant</span>
                   <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-500" /> No setup fees</span>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-4 border-t border-gray-200 dark:border-white/10 pt-6">
+                  <ExploreAISummary compact url={shareUrl} title={shareTitle} />
+                  <SharePost compact url={shareUrl} title={shareTitle} heading="Share this page" />
                 </div>
               </motion.div>
 

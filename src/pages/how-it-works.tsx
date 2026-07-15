@@ -42,9 +42,7 @@ export default function HowItWorksPage() {
               <button onClick={scrollToCta} className="inline-flex items-center justify-center gap-2 rounded-md bg-red-700 px-8 py-4 font-semibold text-white shadow-lg shadow-red-700/20 transition hover:bg-red-800">
                 Start free trial <ArrowRight className="h-5 w-5" />
               </button>
-              <button onClick={scrollToCta} className="inline-flex items-center justify-center rounded-md border border-gray-200 bg-white px-8 py-4 font-semibold text-gray-900 transition hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-950 dark:text-white">
-                Book a demo
-              </button>
+              
             </div>
             <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-gray-100 pt-6 text-xs font-semibold text-gray-500 dark:border-gray-900">
               {["Instant setup", "No credit card", "Cancel anytime"].map((item) => (
