@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, type CSSProperties } from "react";
-import { Switch, Route, useLocation, Link } from "wouter";
+import { Switch, Route, Redirect, useLocation, Link } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
@@ -85,6 +85,7 @@ const InboundCallHandlingStrategiesBetterCustomerService = lazy(() => import("@/
 const InboundCallsExplained = lazy(() => import("@/pages/blog/inbound-calls-explained"))
 const AutomatePlumbingAnsweringServiceEmergencyCalls = lazy(() => import("@/pages/blog/automate-plumbing-answering-service-emergency-calls"))
 const BestAIReceptionistAutoLocksmithsVehicleLockouts = lazy(() => import("@/pages/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts"))
+const SetupAfterHoursCallDispatchingLocksmith = lazy(() => import("@/pages/blog/setup-24-7-after-hours-call-dispatching-locksmith"))
 const USWhatAreTheBestAIVoiceAgents = lazy(() => import("@/pages/blog/us-what-are-the-best-ai-voice-agents"))
 const AUaireceptionistmedicalclinicsaustralia = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"))
 const UsElectrician = lazy(() => import("@/pages/usindustries/electrician"))
@@ -801,7 +802,10 @@ export default function App() {
           {/* <Route path="/industry/:slug">{() => <ServicesType />}</Route> */}
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
-          <Route path="/blog">{() => <UsBlog />}</Route>
+          <Route path="/resources">{() => <UsBlog />}</Route>
+          {/* /blog was the old US listing URL and is indexed — keep it redirecting so existing
+              links and search results don't 404. Posts still live at /blog/<slug>. */}
+          <Route path="/blog">{() => <Redirect to="/resources" replace />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
          <Route path="/area-code/315-syracuse-ny">{() => <AreaCodeDetail code="315" />}</Route>
           <Route path="/area-code/939-san-juan-pr">{() => <AreaCodeDetail code="939" />}</Route>
@@ -868,6 +872,7 @@ export default function App() {
           <Route path="/blog/inbound-calls-explained">{() => <InboundCallsExplained />}</Route>
           <Route path="/blog/automate-plumbing-answering-service-emergency-calls">{() => <AutomatePlumbingAnsweringServiceEmergencyCalls />}</Route>
           <Route path="/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts">{() => <BestAIReceptionistAutoLocksmithsVehicleLockouts />}</Route>
+          <Route path="/blog/setup-24-7-after-hours-call-dispatching-locksmith">{() => <SetupAfterHoursCallDispatchingLocksmith />}</Route>
           <Route path="/blog/what-are-the-best-ai-voice-agents">{() => <USWhatAreTheBestAIVoiceAgents />}</Route>
           <Route path="/blog/best-ai-voice-agents-small-business">{() => <USWhatAreTheBestAIVoiceAgents />}</Route>
           <Route path="/blog/best-ai-appointment-booking-healthcare">{() => <Aubloghowaireceptionistsworkaustralia />}</Route>

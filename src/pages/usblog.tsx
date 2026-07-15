@@ -48,6 +48,15 @@ const blogPosts = [
     readTime: "5 min",
   },
   {
+    slug: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
+    title: "How to Set Up 24/7 After-Hours Call Dispatching",
+    excerpt: "A step-by-step guide to setting up 24/7 after-hours call dispatching for your locksmith business, so no emergency call goes unanswered.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
     title: "10 Best AI Receptionist Services for Auto Locksmiths",
     excerpt: "The 10 best AI receptionist services for auto locksmiths, ranked for vehicle lockouts, after-hours coverage, and instant call summaries.",

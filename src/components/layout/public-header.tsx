@@ -638,6 +638,9 @@ const isUK =
 // Region-aware path prefix: "" for US (root), "/au" or "/uk" otherwise.
 const regionPrefix = isUK ? "/uk" : isAU ? "/au" : "";
 
+// US is the default branch — same rule the industries/solutions lists use below.
+const isUS = !isUK && !isAU;
+
 const industries = isUK ? ukIndustries : isAU ? globalIndustries : usIndustries;
 const solutionsList = isUK ? ukSolutions : isAU ? solutions : usSolutions;
 
@@ -654,9 +657,11 @@ const navLinks: NavLink[] = [
   },
   { name: "About Us", href: `${regionPrefix}/about` },
   { name: "Pricing", href: `${regionPrefix}/pricing` },
-  { name: "Docs", href: `${regionPrefix}/docs` },
-  { name: "Blog", href: `${regionPrefix}/blog` },
-
+  // Docs lives in the footer ("API Docs") rather than the header.
+  // US listing moved to /resources; other regions keep /blog.
+  isUS
+    ? { name: "Resources", href: "/resources" }
+    : { name: "Blog", href: `${regionPrefix}/blog` },
 ];
   const handleAnchorClick = (href: string) => {
     if (!href) return;
