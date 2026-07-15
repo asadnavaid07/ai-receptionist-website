@@ -439,7 +439,7 @@ const blogPosts = [
     excerpt: "Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
-    category: "Phone Resources",
+    category: "Best AI Receptionists",
     readTime: "24 min",
   },
   {
