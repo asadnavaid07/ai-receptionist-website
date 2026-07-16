@@ -19,11 +19,13 @@ import {
   Calendar,
   Sparkles,
   TrendingUp,
-  Wind
+  Wind,
+  Search
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
+import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
     slug: "/au/blog/answering-service-alternative-under-30-per-month",
     title: "Cheap Answering Service Alternatives: Under $30/Month",
@@ -611,13 +613,24 @@ const categoryColors: Record<string, string> = {
 
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState("All");
-  
-  const filteredPosts = activeCategory === "All" 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === activeCategory);
-  
-  const featuredPost = blogPosts.find(post => post.featured);
-  const regularPosts = filteredPosts.filter(post => !post.featured);
+  const [query, setQuery] = useState("");
+
+  const q = query.trim().toLowerCase();
+  const filteredPosts = blogPosts.filter((post) => {
+    const catOk = activeCategory === "All" || post.category === activeCategory;
+    const queryOk =
+      q === "" ||
+      post.title.toLowerCase().includes(q) ||
+      post.excerpt.toLowerCase().includes(q);
+    return catOk && queryOk;
+  });
+
+  // The featured card only makes sense on the unfiltered "All" view with no
+  // active search — hide it once the reader narrows the list.
+  const isBrowsing = activeCategory === "All" && q === "";
+  const featuredPost = isBrowsing ? blogPosts.find((post) => post.featured) : undefined;
+  const regularPosts = filteredPosts.filter((post) => !post.featured);
+  const featTint = CARD_TINTS[3]; // rose — matches the DirectoryCard grid accent
   useSEO({ title: "Blog | AI Phone Agent Insights & Resources | Callacy", description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.", canonical: "https://callacy.com/au/blog" });
 
   return (
@@ -662,6 +675,24 @@ export default function Blog() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08 }}
+            className="mx-auto mb-6 max-w-md"
+          >
+            <label className="relative block">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search articles..."
+                className="w-full rounded-full border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-black"
+              />
+            </label>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="flex flex-wrap justify-center gap-2 mb-12"
           >
@@ -681,7 +712,7 @@ export default function Blog() {
             ))}
           </motion.div>
 
-          {activeCategory === "All" && featuredPost && (
+          {featuredPost && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -689,35 +720,46 @@ export default function Blog() {
               className="mb-12"
             >
               <Link href={featuredPost.slug}>
-                <article className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-rose-500 to-pink-600 p-1 cursor-pointer">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-rose-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative bg-white dark:bg-black rounded-[22px] p-8 md:p-12">
-                    <div className="flex flex-col md:flex-row gap-8 items-start">
-                      <div className={`flex-shrink-0 w-20 h-20 rounded-2xl bg-gradient-to-br ${featuredPost.color} flex items-center justify-center shadow-xl`}>
-                        <featuredPost.icon className="w-10 h-10 text-white" />
-                      </div>
+                <article className="group relative block rounded-3xl p-px transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(225,29,72,0.35)]">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 rounded-3xl bg-gradient-to-br via-border/60 to-border/60 ${featTint.border}`}
+                  />
+                  <div className="relative overflow-hidden rounded-[23px] bg-card p-6 md:p-8">
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full blur-3xl ${featTint.blob}`}
+                    />
+                    <div className="relative flex flex-col gap-6 md:flex-row md:items-center">
+                      <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset transition-transform duration-300 group-hover:scale-105 ${featTint.chip}`}>
+                        <featuredPost.icon className={`h-8 w-8 ${featTint.icon}`} />
+                      </span>
                       <div className="flex-1">
-                        <div className="flex flex-wrap items-center gap-3 mb-4">
-                          <span className="px-3 py-1 rounded-full bg-gradient-to-r from-primary to-rose-500 text-white text-xs font-semibold uppercase tracking-wider">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="rounded-full bg-gradient-to-r from-primary to-rose-500 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                             Featured
                           </span>
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium border ${categoryColors[featuredPost.category]}`}>
+                          <span className="rounded-full border border-border/60 bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
                             {featuredPost.category}
                           </span>
-                          <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                            <Clock className="w-4 h-4" />
-                            {featuredPost.readTime} read
-                          </span>
                         </div>
-                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 group-hover:text-primary transition-colors">
+                        <h2 className="mt-4 font-serif text-2xl font-semibold leading-tight tracking-tight md:text-3xl">
                           {featuredPost.title}
                         </h2>
-                        <p className="text-lg text-muted-foreground mb-6 max-w-2xl">
+                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
                           {featuredPost.excerpt}
                         </p>
-                        <div className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-                          Read full article
-                          <ArrowRight className="w-5 h-5" />
+                        <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
+                          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                            <Clock className="h-3.5 w-3.5" />
+                            {featuredPost.readTime} read
+                          </span>
+                          <span className="flex items-center gap-2 text-sm font-semibold text-primary">
+                            Read full article
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-muted transition-colors duration-300 group-hover:bg-primary">
+                              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-all duration-300 group-hover:translate-x-px group-hover:text-white" />
+                            </span>
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -734,7 +776,7 @@ export default function Blog() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
+              className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-start"
             >
               {regularPosts.map((post, i) => (
                 <motion.div
@@ -743,41 +785,26 @@ export default function Blog() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Link href={post.slug}>
-                    <article className="group h-full relative overflow-hidden rounded-2xl bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-700/50 hover:border-primary/30 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 flex flex-col">
-                      <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${post.color} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                      <div className="p-6 flex flex-col flex-1 h-full">
-                        <div className="flex items-center justify-between gap-4 mb-4">
-                          <div className={`flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${post.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                            <post.icon className="w-6 h-6 text-white" />
-                          </div>
-                          <span className={`px-2.5 py-1 rounded-full text-xs font-medium border ${categoryColors[post.category]}`}>
-                            {post.category}
-                          </span>
-                        </div>
-                        <h2 className="text-lg font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                          {post.title}
-                        </h2>
-                        <p className="text-sm text-muted-foreground mb-4 flex-1 line-clamp-3 leading-relaxed">
-                          {post.excerpt}
-                        </p>
-                        <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-700/50">
-                          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                            <Clock className="w-3.5 h-3.5" />
-                            {post.readTime} read
-                          </span>
-                          <span className="flex items-center gap-1 text-sm text-primary font-medium group-hover:gap-2 transition-all">
-                            Read
-                            <ArrowRight className="w-4 h-4" />
-                          </span>
-                        </div>
-                      </div>
-                    </article>
-                  </Link>
+                  <DirectoryCard
+                    href={post.slug}
+                    icon={post.icon}
+                    title={post.title}
+                    description={post.excerpt}
+                    meta={`${post.readTime} read`}
+                    tint={CARD_TINTS[i % CARD_TINTS.length]}
+                    headingClass="text-sm font-semibold leading-snug tracking-tight line-clamp-2"
+                  />
                 </motion.div>
               ))}
             </motion.div>
           </AnimatePresence>
+
+          {regularPosts.length === 0 && (
+            <p className="py-16 text-center text-sm text-muted-foreground">
+              No articles match{query ? ` “${query}”` : ""}
+              {activeCategory !== "All" ? ` in ${activeCategory}` : ""}.
+            </p>
+          )}
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
