@@ -1298,6 +1298,45 @@ export default function CallacyVsGoodcallComparison() {
         </div>
       </section>
 
+      {/* 14b. COMPARE SMITH.AI WITH OTHER SERVICES */}
+      <section className="bg-gray-50 py-16 px-4">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-center text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
+            Compare Smith.ai With Other AI Phone Services
+          </h2>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              { label: "Smith.ai vs Goodcall" },
+              { label: "Smith.ai vs Ruby" },
+              { label: "Smith.ai vs My AI Front Desk" },
+              { label: "Smith.ai vs Upfirst" },
+              { label: "Smith.ai vs Rosie" },
+              { label: "Smith.ai vs RingCentral" },
+              { label: "Smith.ai vs Allo" },
+              { label: "Smith.ai vs Quo" },
+              { label: "Smith.ai vs JustCall" },
+              { label: "View All Comparisons", href: "/comparison" },
+              { label: "Smith.ai Pricing Details" },
+            ].map(({ label, href }) => {
+              const cls =
+                "group flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3.5 transition-colors duration-200 hover:border-brand-600/40";
+              const inner = (
+                <>
+                  <span className="text-sm font-medium text-gray-800">{label}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-gray-300 transition-colors duration-200 group-hover:text-brand-600" />
+                </>
+              );
+              return href ? (
+                <a key={label} href={href} className={`${cls} cursor-pointer`}>{inner}</a>
+              ) : (
+                <div key={label} className={cls}>{inner}</div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* 15. EDITORIAL DISCLOSURE STRIP */}
       <section className="bg-white py-8 px-4">
         <div className="max-w-5xl mx-auto space-y-4">

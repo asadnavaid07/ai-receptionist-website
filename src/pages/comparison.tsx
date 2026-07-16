@@ -46,7 +46,7 @@ const HEAD_TO_HEAD = [
 
 /** Pairs that have a real comparison page — rendered as links, not static tiles. */
 const HEAD_TO_HEAD_LINKS: Record<string, string> = {
-  "Smith.ai|Goodcall": "/comparison/smith-ai-vs-goodcall",
+  "Smith.ai|Goodcall": "/comaprison/smithai-vs-goodcall",
 };
 
 const pairKey = (a: string, b: string) => `${a}|${b}`;

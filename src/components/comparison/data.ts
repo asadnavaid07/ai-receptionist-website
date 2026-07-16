@@ -239,7 +239,14 @@ export const comparisonCards: ComparisonCard[] = [
     tagline: "Human receptionists at $292.50/mo for 30 calls",
     description:
       "Compare Callacy vs Smith.ai on price, per-call overages, call handling, and when managed human intake is worth paying for.",
-    href: "/blog/callacy-vs-smith-ai",
+    href: "/comparison/callacy-vs-smith-ai",
+  },
+  {
+    competitor: "Dialzara",
+    tagline: "Tiered, minute-based plans with per-minute overage",
+    description:
+      "Compare Callacy vs Dialzara on flat-rate vs tiered minute pricing, overage risk, bilingual and spam coverage, and workflow fit.",
+    href: "/comparison/callacy-vs-dialzara",
   },
   {
     competitor: "Goodcall",
