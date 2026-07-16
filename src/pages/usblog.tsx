@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import PublicHeader from "@/components/layout/public-header";
 import { 
@@ -8,7 +7,6 @@ import {
   ArrowRight, 
   Headphones, 
   Shield,
-  Clock,
   Scale,
   Stethoscope,
   Wrench,
@@ -620,303 +618,357 @@ const categoryColors: Record<string, string> = {
   "Technology": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
 };
 
+/**
+ * Industry facet over the blog.
+ *
+ * Each group lists the posts covering that line of work. Posts keep their own
+ * `category` and still appear in the content-type sections below — this is a
+ * second way to browse the same articles, not a recategorisation. Slugs are
+ * validated against `blogPosts` at render, so a typo drops the card rather
+ * than crashing the page.
+ */
+const INDUSTRY_POST_GROUPS: { name: string; slugs: string[] }[] = [
+  {
+    name: "Trades & Services",
+    slugs: [
+      "/blog/ai-receptionist-plumbing-businesses-san-francisco",
+      "/blog/automate-plumbing-answering-service-emergency-calls",
+      "/blog/ai-voice-receptionist-for-hvac-in-2026",
+      "/blog/ai-voice-receptionist-hvac-shops",
+      "/blog/hvac-companies-ai-receptionist-never-miss-call",
+      "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
+      "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
+      "/blog/how-to-choose-the-best-ai-receptionist-for-home-services",
+    ],
+  },
+  {
+    name: "Automotive",
+    slugs: [
+      "/blog/future-of-ai-automotive-repair-shop",
+      "/blog/ai-auto-shop-receptionist",
+      "/blog/ai-receptionist-cost-automotive-repair-shop",
+    ],
+  },
+  {
+    name: "Medical & Wellness",
+    slugs: [
+      "/blog/ai-receptionist-for-dentists",
+      "/blog/best-ai-receptionist-dental-clinics",
+      "/blog/ai-voice-receptionist-veterinary-client-service",
+      "/blog/ai-voice-receptionist-veterinary-clinics",
+      "/blog/healthcare-automation-improve-systems",
+      "/blog/handle-missed-calls-with-patients",
+      "/blog/best-ai-appointment-booking-healthcare",
+    ],
+  },
+  {
+    name: "Professional Services",
+    slugs: [
+      "/blog/ai-receptionist-real-estate-business",
+      "/blog/best-ai-receptionist-for-law-firms",
+      "/blog/legal-answering-service-cost",
+    ],
+  },
+];
+
+/** Accent per card, cycled by index. Each drives the border wash, the corner
+ *  glow, and the icon chip so a card reads as one colour. All are shown at
+ *  rest; hover only adds lift and moves the arrow. */
+const CARD_TINTS = [
+  { border: "from-sky-500/70",     blob: "bg-sky-500/25",     chip: "bg-sky-500/10 ring-sky-500/20",         icon: "text-sky-600 dark:text-sky-400" },
+  { border: "from-amber-500/70",   blob: "bg-amber-500/25",   chip: "bg-amber-500/10 ring-amber-500/20",     icon: "text-amber-600 dark:text-amber-400" },
+  { border: "from-violet-500/70",  blob: "bg-violet-500/25",  chip: "bg-violet-500/10 ring-violet-500/20",   icon: "text-violet-600 dark:text-violet-400" },
+  { border: "from-rose-500/70",    blob: "bg-rose-500/25",    chip: "bg-rose-500/10 ring-rose-500/20",       icon: "text-rose-600 dark:text-rose-400" },
+  { border: "from-emerald-500/70", blob: "bg-emerald-500/25", chip: "bg-emerald-500/10 ring-emerald-500/20", icon: "text-emerald-600 dark:text-emerald-400" },
+  { border: "from-blue-500/70",    blob: "bg-blue-500/25",    chip: "bg-blue-500/10 ring-blue-500/20",       icon: "text-blue-600 dark:text-blue-400" },
+];
+
+/**
+ * One card in either directory grid.
+ *
+ * Gradient-border shell: the 1px padding reveals the layer beneath, which
+ * washes to the accent colour on hover — same idiom the category chips used.
+ */
+function DirectoryCard({
+  href,
+  icon: Icon,
+  title,
+  description,
+  meta,
+  tint,
+  headingClass,
+}: {
+  href: string;
+  icon: typeof Wrench;
+  title: string;
+  description: string;
+  meta: string;
+  tint: (typeof CARD_TINTS)[number];
+  headingClass?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group relative block rounded-2xl p-px transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(15,23,42,0.35)]"
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 rounded-2xl bg-gradient-to-br via-border/60 to-border/60 ${tint.border}`}
+      />
+
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[15px] bg-card p-5">
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full blur-2xl ${tint.blob}`}
+        />
+
+        <div className="relative flex items-center gap-3">
+          <span
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset transition-transform duration-300 group-hover:scale-110 ${tint.chip}`}
+          >
+            <Icon className={`h-4 w-4 ${tint.icon}`} />
+          </span>
+          <h3 className={headingClass ?? "text-sm font-semibold leading-snug tracking-tight"}>
+            {title}
+          </h3>
+        </div>
+
+        <p className="relative mt-3 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+
+        <div className="relative mt-auto pt-5">
+          <div className="flex items-center justify-between border-t border-border/60 pt-3">
+            <span className="text-[11px] font-medium text-muted-foreground">{meta}</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-muted transition-colors duration-300 group-hover:bg-primary">
+              <ArrowRight className="h-3 w-3 text-muted-foreground transition-all duration-300 group-hover:translate-x-px group-hover:text-white" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function Blog() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  
-  const filteredPosts = activeCategory === "All" 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === activeCategory);
-  
-  const featuredPost = blogPosts.find(post => post.featured);
-  const regularPosts = filteredPosts.filter(post => !post.featured);
-  useSEO({ title: "Tips and Guides for Small Businesses I Blogs", description: "Guides, tips, and real-world insights on AI phone answering, front office automation, and growing your small business without missing a call.", canonical: "https://callacy.com/blog" });
+  useSEO({
+    title: "Tips and Guides for Small Businesses I Blogs",
+    description:
+      "Guides, tips, and real-world insights on AI phone answering, front office automation, and growing your small business without missing a call.",
+    canonical: "https://callacy.com/blog",
+  });
+
+  // Sections follow the order of `categories`; "All" is not a section and
+  // "Area Codes" links out rather than tagging posts. "Industry Guides" is
+  // superseded by the industry facet above. Categories with no posts yet
+  // (Glossary, Partner Program, For AI Agents) drop out here.
+  const sections = categories
+    .filter((cat) => !["All", "Area Codes", "Industry Guides"].includes(cat.name))
+    .map((cat) => ({ ...cat, posts: blogPosts.filter((p) => p.category === cat.name) }))
+    .filter((section) => section.posts.length > 0);
+
+  const postsBySlug = new Map(blogPosts.map((p) => [p.slug, p]));
+  const industryGroups = INDUSTRY_POST_GROUPS.map((group) => ({
+    name: group.name,
+    posts: group.slugs.flatMap((slug) => postsBySlug.get(slug) ?? []),
+  })).filter((group) => group.posts.length > 0);
 
   return (
     <>
-
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute top-1/4 right-1/4 w-80 h-80 bg-rose-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-violet-500/5 rounded-full blur-3xl" />
-      </div>
 
-      <PublicHeader />
+      <div className="min-h-screen bg-background text-foreground">
+        <PublicHeader />
 
-      <main className="relative pt-28 pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
-              Insights & Resources
+        {/* pt clears the h-20 fixed nav */}
+        <main className="mx-auto max-w-7xl px-6 pb-24 pt-32 lg:px-8">
+          {/* ── Hero ───────────────────────────────────────────────────────── */}
+          <div className="relative isolate">
+            {/* Ambient wash. Sits above the page background but below the copy,
+                so it reads as a glow rather than a panel. Clipped to the hero so
+                the negative offsets can't push the page into horizontal scroll. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+            >
+              <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
+              <div className="absolute -top-16 left-1/3 h-72 w-72 rounded-full bg-rose-500/10 blur-3xl" />
+              <div className="absolute -right-16 top-0 h-64 w-64 rounded-full bg-violet-500/10 blur-3xl" />
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
-              The Callacy{" "}
-              <span className="bg-gradient-to-r from-primary via-rose-500 to-pink-500 bg-clip-text text-transparent">
-                Blog
-              </span>
-            </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Expert insights on AI voice automation, call handling strategies, and building the future of business communication.
-            </p>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-12 max-w-6xl mx-auto"
-          >
-            {categories.map((cat) => {
-              const isLink = cat.name === "Area Codes";
-              const isActive = !isLink && activeCategory === cat.name;
-              const count = cat.name === "All" ? blogPosts.length : categoryCounts[cat.name] ?? 0;
-
-              // Gradient-border shell: 1px padding reveals the layer beneath the inner card.
-              const shell = `group relative block h-full rounded-2xl p-px text-left transition-all duration-300 ${
-                isActive
-                  ? "shadow-[0_12px_36px_-10px_rgba(225,29,72,0.55)]"
-                  : "hover:-translate-y-1 hover:shadow-[0_12px_30px_-12px_rgba(15,23,42,0.35)]"
-              }`;
-
-              const borderLayer = (
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-0 rounded-2xl transition-all duration-300 ${
-                    isActive
-                      ? "bg-gradient-to-br from-rose-400 via-primary to-rose-600"
-                      : "bg-slate-200 dark:bg-slate-800 group-hover:bg-gradient-to-br group-hover:from-primary/70 group-hover:to-rose-500/40"
-                  }`}
-                />
-              );
-
-              const body = (
-                <span
-                  className={`relative flex h-full items-start gap-3 overflow-hidden rounded-[15px] p-3.5 ${
-                    isActive
-                      ? "bg-gradient-to-br from-primary to-rose-500"
-                      : "bg-white dark:bg-slate-950"
-                  }`}
-                >
-                  {/* specular highlight on the active card */}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-white/25 blur-2xl"
-                    />
-                  )}
-
-                  <span
-                    className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${
-                      isActive
-                        ? "bg-white/20 text-white ring-1 ring-inset ring-white/30"
-                        : "bg-gradient-to-br from-primary/15 to-rose-500/10 text-primary ring-1 ring-inset ring-primary/10"
-                    }`}
-                  >
-                    <cat.icon className="h-4 w-4" />
-                  </span>
-
-                  <span className="relative min-w-0 flex-1">
-                    <span className="flex items-center gap-1">
-                      <span
-                        className={`truncate text-[13px] font-semibold leading-tight ${
-                          isActive ? "text-white" : "text-foreground"
-                        }`}
-                      >
-                        {cat.name}
-                      </span>
-                      {isLink && (
-                        <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-70" />
-                      )}
-                    </span>
-                    <span
-                      className={`mt-1 block text-[11px] leading-snug ${
-                        isActive ? "text-white/75" : "text-muted-foreground"
-                      }`}
-                    >
-                      {cat.description}
-                    </span>
-                  </span>
-
-                  {!isLink && count > 0 && (
-                    <span
-                      className={`relative shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-                        isActive
-                          ? "bg-white/20 text-white"
-                          : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  )}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="relative max-w-3xl"
+            >
+              {/* Eyebrow */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 backdrop-blur-sm">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
                 </span>
-              );
-
-              return isLink ? (
-                <Link key={cat.name} href="/area-code" className={shell}>
-                  {borderLayer}
-                  {body}
-                </Link>
-              ) : (
-                <button
-                  key={cat.name}
-                  onClick={() => setActiveCategory(cat.name)}
-                  aria-pressed={isActive}
-                  className={shell}
-                >
-                  {borderLayer}
-                  {body}
-                </button>
-              );
-            })}
-          </motion.div>
-
-          {activeCategory === "All" && featuredPost && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="mb-12"
-            >
-              <Link href={featuredPost.slug}>
-                <article className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-rose-500 to-pink-600 p-1 cursor-pointer">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-rose-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative bg-white dark:bg-black rounded-[22px] p-8 md:p-12">
-                    <div className="flex flex-col md:flex-row gap-8 items-start">
-                      <div className={`flex-shrink-0 w-20 h-20 rounded-2xl bg-gradient-to-br ${featuredPost.color} flex items-center justify-center shadow-xl`}>
-                        <featuredPost.icon className="w-10 h-10 text-white" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex flex-wrap items-center gap-3 mb-4">
-                          <span className="px-3 py-1 rounded-full bg-gradient-to-r from-primary to-rose-500 text-white text-xs font-semibold uppercase tracking-wider">
-                            Featured
-                          </span>
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium border ${categoryColors[featuredPost.category]}`}>
-                            {featuredPost.category}
-                          </span>
-                          <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                            <Clock className="w-4 h-4" />
-                            {featuredPost.readTime} read
-                          </span>
-                        </div>
-                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 group-hover:text-primary transition-colors">
-                          {featuredPost.title}
-                        </h2>
-                        <p className="text-lg text-muted-foreground mb-6 max-w-2xl">
-                          {featuredPost.excerpt}
-                        </p>
-                        <div className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-                          Read full article
-                          <ArrowRight className="w-5 h-5" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </Link>
-            </motion.div>
-          )}
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeCategory}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
-            >
-              {regularPosts.map((post, i) => (
-                <motion.div
-                  key={post.slug}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <Link href={post.slug}>
-                    <article className="group h-full relative overflow-hidden rounded-2xl bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-700/50 hover:border-primary/30 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 flex flex-col">
-                      <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${post.color} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                      <div className="p-6 flex flex-col flex-1 h-full">
-                        <div className="flex items-center justify-between gap-4 mb-4">
-                          <div className={`flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${post.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                            <post.icon className="w-6 h-6 text-white" />
-                          </div>
-                          <span className={`px-2.5 py-1 rounded-full text-xs font-medium border ${categoryColors[post.category]}`}>
-                            {post.category}
-                          </span>
-                        </div>
-                        <h2 className="text-lg font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                          {post.title}
-                        </h2>
-                        <p className="text-sm text-muted-foreground mb-4 flex-1 line-clamp-3 leading-relaxed">
-                          {post.excerpt}
-                        </p>
-                        <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-700/50">
-                          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                            <Clock className="w-3.5 h-3.5" />
-                            {post.readTime} read
-                          </span>
-                          <span className="flex items-center gap-1 text-sm text-primary font-medium group-hover:gap-2 transition-all">
-                            Read
-                            <ArrowRight className="w-4 h-4" />
-                          </span>
-                        </div>
-                      </div>
-                    </article>
-                  </Link>
-                </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="mt-20 relative overflow-hidden rounded-3xl"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-rose-500 to-pink-600" />
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yIDItNCAyLTRzMiAyIDIgNC0yIDQtMiA0LTItMi0yLTR6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30" />
-            <div className="relative px-8 py-16 md:py-20 text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white text-sm font-medium mb-6 backdrop-blur-sm">
-                <Sparkles className="w-4 h-4" />
-                Start your AI journey
+                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Insights &amp; Resources
+                </span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Ready to Transform Your Business Calls?
-              </h2>
-              <p className="text-white/80 text-lg mb-8 max-w-xl mx-auto">
-                Join thousands of businesses using Callacy's AI phone agents to automate call handling and drive real outcomes.
+
+              <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+                The Callacy{" "}
+                <span className="bg-gradient-to-r from-primary via-rose-500 to-pink-500 bg-clip-text text-transparent">
+                  Blog
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                Expert insights on AI voice automation, call handling strategies, and building
+                the future of business communication.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl">
-                    Start Free Trial
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
-                </a>
-                <Link href="/docs">
-                  <Button size="lg" variant="outline" className="border-white/50 bg-white/20 !text-black hover:bg-white/30 backdrop-blur-sm">
-                    View Documentation
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </main>
 
-     <PublicFooter/>
-    </div>
+              {/* Stats */}
+              <div className="mt-10 flex flex-wrap gap-3">
+                <div className="flex items-baseline gap-2 rounded-2xl border border-border/70 bg-card/50 px-4 py-2.5 backdrop-blur-sm">
+                  <span className="font-serif text-2xl font-semibold tabular-nums">
+                    {industryGroups.length + sections.length}
+                  </span>
+                  <span className="text-xs text-muted-foreground">Categories</span>
+                </div>
+                <div className="flex items-baseline gap-2 rounded-2xl border border-border/70 bg-card/50 px-4 py-2.5 backdrop-blur-sm">
+                  <span className="font-serif text-2xl font-semibold tabular-nums">
+                    {blogPosts.length}
+                  </span>
+                  <span className="text-xs text-muted-foreground">Guides</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-2xl border border-border/70 bg-card/50 px-4 py-2.5 backdrop-blur-sm">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  </span>
+                  <span className="text-xs text-muted-foreground">Updated weekly</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* ── Industry facet ─────────────────────────────────────────────── */}
+          {industryGroups.map((group) => (
+            <section key={group.name} className="mt-12 scroll-mt-24">
+              <div className="mb-5 flex items-baseline gap-3">
+                <h2 className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight">
+                  {group.name}
+                </h2>
+                <span className="whitespace-nowrap text-xs text-muted-foreground">
+                  {group.posts.length} {group.posts.length === 1 ? "guide" : "guides"}
+                </span>
+                <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {group.posts.map((post, i) => (
+                  <DirectoryCard
+                    key={post.slug}
+                    href={post.slug}
+                    icon={post.icon}
+                    title={post.title}
+                    description={post.excerpt}
+                    meta={`${post.readTime} read`}
+                    tint={CARD_TINTS[i % CARD_TINTS.length]}
+                    headingClass="text-sm font-semibold leading-snug tracking-tight line-clamp-2"
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {/* ── Category sections ──────────────────────────────────────────── */}
+          {sections.map((section) => (
+            <section key={section.name} className="mt-16 scroll-mt-24">
+              <div className="mb-5 flex items-baseline gap-3">
+                <h2 className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight">
+                  {section.name}
+                </h2>
+                <span className="whitespace-nowrap text-xs text-muted-foreground">
+                  {section.posts.length} {section.posts.length === 1 ? "guide" : "guides"}
+                </span>
+                <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {section.posts.map((post, i) => (
+                  <DirectoryCard
+                    key={post.slug}
+                    href={post.slug}
+                    icon={post.icon}
+                    title={post.title}
+                    description={post.excerpt}
+                    meta={`${post.readTime} read`}
+                    tint={CARD_TINTS[i % CARD_TINTS.length]}
+                    headingClass="text-sm font-semibold leading-snug tracking-tight line-clamp-2"
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {/* ── Area codes: a directory link-out, not a post category ───────── */}
+          <section className="mt-16">
+            <div className="mb-5 flex items-baseline gap-3">
+              <h2 className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight">
+                Area Codes
+              </h2>
+              <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
+            </div>
+            <Link
+              href="/area-code"
+              className="group flex items-center justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_rgba(15,23,42,0.25)]"
+            >
+              <div className="flex items-start gap-3">
+                <Hash className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <div>
+                  <h3 className="text-sm font-semibold tracking-tight">Find a local number</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Browse the full area-code directory to claim a local presence anywhere.
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
+          </section>
+
+          {/* ── CTA ────────────────────────────────────────────────────────── */}
+          <div className="mt-20 overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-rose-500 to-pink-600 p-10 text-center md:p-14">
+            <h2 className="font-serif text-2xl font-semibold text-white sm:text-3xl">
+              Ready to Transform Your Business Calls?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm text-white/80 sm:text-base">
+              Join thousands of businesses using Callacy's AI phone agents to automate call
+              handling and drive real outcomes.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+              <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-white text-primary shadow-xl hover:bg-white/90">
+                  Start Free Trial
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
+              <Link href="/docs">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white/50 bg-white/20 !text-black backdrop-blur-sm hover:bg-white/30"
+                >
+                  View Documentation
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </main>
+
+        <PublicFooter />
+      </div>
     </>
   );
 }
