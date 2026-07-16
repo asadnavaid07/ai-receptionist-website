@@ -10,6 +10,7 @@ import {
   Clock3,
   ExternalLink,
   Minus,
+  Scale,
   Sparkles,
   TrendingDown,
   Users,
@@ -32,6 +33,40 @@ const filters: { key: RowGroup | "all"; label: string }[] = [
   { key: "human", label: "Human services" },
   { key: "ai", label: "AI receptionists" },
 ];
+
+/**
+ * Head-to-head grid. Tiles are presentational except the one linked pair below.
+ * Names are the real competitors from the comparison data plus Abby Connect.
+ */
+const HEAD_TO_HEAD = [
+  "Abby Connect", "Avoca", "Smith.ai", "AnswerForce", "Ruby", "Nexa",
+  "AnswerConnect", "Numa", "My AI Front Desk", "Goodcall", "Phonely", "Rosie",
+  "Synthflow", "Dialzara", "Upfirst", "Grasshopper",
+];
+
+/** Pairs that have a real comparison page — rendered as links, not static tiles. */
+const HEAD_TO_HEAD_LINKS: Record<string, string> = {
+  "Smith.ai|Goodcall": "/comparison/smith-ai-vs-goodcall",
+};
+
+const pairKey = (a: string, b: string) => `${a}|${b}`;
+
+const ALL_HEAD_TO_HEAD_PAIRS: [string, string][] = HEAD_TO_HEAD.flatMap((a, i) =>
+  HEAD_TO_HEAD.slice(i + 1).map((b) => [a, b] as [string, string]),
+);
+
+// Show 8. Linked pairs are hoisted to the front so they lead the grid.
+const HEAD_TO_HEAD_PAIRS: [string, string][] = (() => {
+  const isLinked = ([a, b]: [string, string]) => Boolean(HEAD_TO_HEAD_LINKS[pairKey(a, b)]);
+  const linked = ALL_HEAD_TO_HEAD_PAIRS.filter(isLinked);
+  const rest = ALL_HEAD_TO_HEAD_PAIRS.filter((p) => !isLinked(p));
+  return [...linked, ...rest].slice(0, 8);
+})();
+
+const pairTagline = (a: string, b: string) =>
+  `${a} and ${b}, compared side by side`;
+const pairDescription = (a: string, b: string) =>
+  `Compare ${a} and ${b} on pricing, per-call fees, call handling, integrations, and which one is the better fit for your business.`;
 
 const heroStats = [
   { icon: Wallet, value: "16", label: "services compared" },
@@ -297,6 +332,79 @@ export default function ComparisonPage() {
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ================= HEAD-TO-HEAD ================= */}
+        <section className="px-4 py-24">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400">
+                <Scale className="h-5 w-5" />
+              </span>
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Head-to-Head Competitor{" "}
+                <span className="bg-gradient-to-r from-red-700 to-rose-500 bg-clip-text italic text-transparent">
+                  Comparisons
+                </span>
+              </h2>
+            </div>
+            <p className="mt-3 max-w-xl text-sm text-gray-600 dark:text-gray-400">
+              Compare any two AI phone answering services side by side. See pricing, features,
+              strengths, and weaknesses for every combination.
+            </p>
+
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {HEAD_TO_HEAD_PAIRS.map(([a, b]) => {
+                const href = HEAD_TO_HEAD_LINKS[pairKey(a, b)];
+                const cls =
+                  "group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-xl hover:shadow-gray-200/50 dark:border-gray-800 dark:bg-black dark:hover:border-red-900 dark:hover:shadow-none sm:p-7";
+                const inner = (
+                  <>
+                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-sm">
+                        <span className="rounded-md bg-gray-950 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-white dark:bg-white dark:text-black">
+                          {a}
+                        </span>
+                        <span className="text-[10px] font-bold uppercase text-gray-400">vs</span>
+                        <span className="text-sm font-bold">{b}</span>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-gray-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-700" />
+                    </div>
+
+                    <h3 className="mt-5 text-xl font-bold tracking-tight">{a} vs {b}</h3>
+                    <p className="mt-1.5 text-xs font-semibold text-red-700 dark:text-red-500">
+                      {pairTagline(a, b)}
+                    </p>
+                    <p className="mt-4 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                      {pairDescription(a, b)}
+                    </p>
+
+                    <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-gray-200">
+                      Read full comparison
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </>
+                );
+
+                return href ? (
+                  <Link key={`${a}-${b}`} href={href} className={`${cls} cursor-pointer`}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div key={`${a}-${b}`} className={cls}>
+                    {inner}
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="mt-6 text-[11px] text-gray-400">
+              {HEAD_TO_HEAD_PAIRS.length} combinations across {HEAD_TO_HEAD.length} services.
+              All trademarks belong to their respective owners.
+            </p>
           </div>
         </section>
 
