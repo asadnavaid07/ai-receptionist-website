@@ -20,13 +20,22 @@ import {
   Sparkles,
   TrendingUp,
   Wind,
-  Search
+  Search,
+  Wrench
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/quote-followups-ai-australian-tradies",
+    title: "Stop Wasting 5 Hours on Follow-Ups: AI for Tradies in 2026",
+    excerpt: "See how AI helps tradies quote faster, never miss a call, and close more jobs with less admin.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Tradies",
+    readTime: "17 min",
+  }, {
     slug: "/au/blog/answering-service-alternative-under-30-per-month",
     title: "Cheap Answering Service Alternatives: Under $30/Month",
     excerpt: "Compare Ruby, Callacy AI, and other affordable options for setting up automated call answering for less than $30 a month.",

@@ -209,6 +209,7 @@ const AIReceptionistFinancialServices=lazy(()=>import("@/pages/blog/ai-reception
 const JohnniAIAlternativesCallAnsweringService=lazy(()=>import("@/pages/blog/johnni-ai-alternatives-call-answering-service"));
 const CheapestCallAnsweringServiceSmallBusiness=lazy(()=>import("@/pages/blog/cheapest-call-answering-service-small-business"));
 const AnsweringServiceAlternativeUnder30PerMonth=lazy(()=>import("@/pages/blog/answering-service-alternative-under-30-per-month"));
+const QuoteFollowupsAIAustralianTradies=lazy(()=>import("@/pages/blog/quote-followups-ai-australian-tradies"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -827,6 +828,7 @@ export default function App() {
           <Route path="/au/blog/johnni-ai-alternatives-call-answering-service">{() => <JohnniAIAlternativesCallAnsweringService />}</Route>
           <Route path="/au/blog/cheapest-call-answering-service-small-business">{() => <CheapestCallAnsweringServiceSmallBusiness />}</Route>
           <Route path="/au/blog/answering-service-alternative-under-30-per-month">{() => <AnsweringServiceAlternativeUnder30PerMonth />}</Route>
+          <Route path="/au/blog/quote-followups-ai-australian-tradies">{() => <QuoteFollowupsAIAustralianTradies />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>
