@@ -100,6 +100,7 @@ const Guide = lazy(() => import("@/pages/guide"));
 const BlogIndex = lazy(() => import("@/pages/blog-index"));
 const IndustryGuidePage = lazy(() => import("@/pages/industry-guide"));
 const ForAiAgents = lazy(() => import("@/pages/for-ai-agents"));
+const IndustryGuideArticle = lazy(() => import("@/pages/industry-guide-article"));
 const AreaCodePage = lazy(() => import("@/pages/area-code"));
 const AreaCodeDetail = lazy(() => import("@/pages/area-code-detail"));
 const Resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
@@ -784,6 +785,7 @@ export default function App() {
           <Route path="/resources">{() => <UsBlog />}</Route>
           <Route path="/guide">{() => <Guide />}</Route>
           <Route path="/guides/:industry">{(params) => <IndustryGuidePage slug={params.industry} />}</Route>
+          <Route path="/guides/:industry/:blog">{(params) => <IndustryGuideArticle industry={params.industry} blog={params.blog} />}</Route>
           <Route path="/for-agents">{() => <ForAiAgents />}</Route>
           {/* /blog is the full article index; /resources groups the same catalogue
               by industry and content type. Posts live at /blog/<slug>. */}

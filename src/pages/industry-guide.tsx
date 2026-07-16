@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
-import { getIndustryGuide } from "@/data/industry-guides";
+import { getIndustryGuide, slugifyIndustry } from "@/data/industry-guides";
 import {
   ArrowRight, ChevronRight, ExternalLink, FileText, Clock, Home,
   Users, Volume2, ShieldAlert, AlertTriangle, CalendarClock,
@@ -207,7 +207,7 @@ export default function IndustryGuidePage({ slug }: { slug: string }) {
               ? "border-l-sky-500 bg-sky-50/60 dark:bg-sky-950/20"
               : "border-l-violet-500 bg-violet-50/60 dark:bg-violet-950/20";
             return (
-              <Link key={i} href={guide.productHref}>
+              <Link key={i} href={`/guides/${guide.slug}/${slugifyIndustry(g.question)}`}>
                 <div className={`group h-full cursor-pointer rounded-xl border border-border/60 border-l-4 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_-18px_rgba(15,23,42,0.3)] ${accent}`}>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                     {g.category}
