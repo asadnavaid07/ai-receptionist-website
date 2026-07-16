@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, type CSSProperties } from "react";
-import { Switch, Route, Redirect, useLocation, Link } from "wouter";
+import { Switch, Route, useLocation, Link } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
@@ -96,6 +96,10 @@ const UsLaw = lazy(() => import("@/pages/usindustries/LawFirms"));
 const UsHavc = lazy(() => import("@/pages/usindustries/Hvac"));
 const UsEducation = lazy(() => import("@/pages/usindustries/education"));
 const UsBlog = lazy(() => import("@/pages/usblog"));
+const Guide = lazy(() => import("@/pages/guide"));
+const BlogIndex = lazy(() => import("@/pages/blog-index"));
+const IndustryGuidePage = lazy(() => import("@/pages/industry-guide"));
+const ForAiAgents = lazy(() => import("@/pages/for-ai-agents"));
 const AreaCodePage = lazy(() => import("@/pages/area-code"));
 const AreaCodeDetail = lazy(() => import("@/pages/area-code-detail"));
 const Resturant = lazy(() => import("@/pages/usindustries/Restaurants"));
@@ -777,9 +781,12 @@ export default function App() {
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/resources">{() => <UsBlog />}</Route>
-          {/* /blog was the old US listing URL and is indexed — keep it redirecting so existing
-              links and search results don't 404. Posts still live at /blog/<slug>. */}
-          <Route path="/blog">{() => <Redirect to="/resources" replace />}</Route>
+          <Route path="/guide">{() => <Guide />}</Route>
+          <Route path="/guides/:industry">{(params) => <IndustryGuidePage slug={params.industry} />}</Route>
+          <Route path="/for-agents">{() => <ForAiAgents />}</Route>
+          {/* /blog is the full article index; /resources groups the same catalogue
+              by industry and content type. Posts live at /blog/<slug>. */}
+          <Route path="/blog">{() => <BlogIndex />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
          <Route path="/area-code/315-syracuse-ny">{() => <AreaCodeDetail code="315" />}</Route>
           <Route path="/area-code/939-san-juan-pr">{() => <AreaCodeDetail code="939" />}</Route>

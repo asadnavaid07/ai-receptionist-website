@@ -74,6 +74,12 @@ import {
   
   ShieldCheck,
   SmilePlus,
+  BookOpen,
+  Newspaper,
+  Trophy,
+  BookMarked,
+  Handshake,
+  Hash,
 
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
@@ -239,6 +245,8 @@ type NavItem = {
   name: string;
   href: string;
   icon?: LucideIcon;
+  /** Optional subtitle. Only the Resources menu renders this today. */
+  description?: string;
 };
 
 type NavLink = {
@@ -644,6 +652,26 @@ const isUS = !isUK && !isAU;
 const industries = isUK ? ukIndustries : isAU ? globalIndustries : usIndustries;
 const solutionsList = isUK ? ukSolutions : isAU ? solutions : usSolutions;
 
+/**
+ * US "Resources" menu. Anchors match the section ids rendered by pages/usblog.tsx
+ * (`slugify` there), plus the #industry-guides anchor at the head of the
+ * industry groups.
+ *
+ * Glossary, Partner Program and For AI Agents have no pages yet — these hrefs
+ * are placeholders and will 404 until those routes exist.
+ */
+const resourcesList: NavItem[] = [
+  { name: "Industry Guides", href: "/guide", icon: BookOpen, description: "Tailored for your profession" },
+  { name: "Blog", href: "/blog", icon: Newspaper, description: "Tips and updates" },
+  { name: "Best AI Receptionists", href: "/blog/best-ai-receptionist-small-business-in-2026", icon: Trophy, description: "10 services tested and compared" },
+  { name: "Compare", href: "/comparison", icon: Scale, description: "vs. alternatives" },
+ 
+  { name: "Phone Resources", href: "/resources", icon: FileText, description: "Scripts, checklists & guides" },
+  { name: "Partner Program", href: "/white-label-ai-calling", icon: Handshake, description: "Resell AI voice agents" },
+  { name: "For AI Agents", href: "/for-agents", icon: Bot, description: "MCP integration guide" },
+  { name: "Area Codes", href: "/area-code", icon: Hash, description: "Find a local number" },
+];
+
 const navLinks: NavLink[] = [
   {
     name: "Solutions",
@@ -660,7 +688,7 @@ const navLinks: NavLink[] = [
   // Docs lives in the footer ("API Docs") rather than the header.
   // US listing moved to /resources; other regions keep /blog.
   isUS
-    ? { name: "Resources", href: "/resources" }
+    ? { name: "Resources", isDropdown: true, items: resourcesList }
     : { name: "Blog", href: `${regionPrefix}/blog` },
 ];
   const handleAnchorClick = (href: string) => {
@@ -1138,6 +1166,40 @@ const navLinks: NavLink[] = [
         View All Industries →
       </span>
     </Link>
+  </div>
+) : link.name === "Resources" ? (
+  <div className="w-[250px] p-2">
+    <div className="space-y-0.5">
+      {link.items?.map((item) => {
+        const Icon = item.icon;
+
+        return (
+          <Link key={item.name} href={item.href}>
+            <span className="group/item flex cursor-pointer items-start justify-between gap-3 rounded-xl px-2.5 py-2 transition hover:bg-primary/10 dark:hover:bg-white/5">
+              <span className="flex items-start gap-2.5">
+                {Icon && (
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                )}
+                <span className="flex flex-col">
+                  <span className="text-sm font-medium leading-snug text-foreground/90 transition group-hover/item:text-primary">
+                    {item.name}
+                  </span>
+                  {item.description && (
+                    <span className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                      {item.description}
+                    </span>
+                  )}
+                </span>
+              </span>
+
+              <ChevronRight className="mt-1 h-3.5 w-3.5 shrink-0 opacity-0 transition group-hover/item:translate-x-0.5 group-hover/item:opacity-100" />
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+
+   
   </div>
 ) : (
   <div></div>
