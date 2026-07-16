@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import {
   Sparkles, Scale, Check, X, Minus, DollarSign, Sliders,
-  ChevronDown, ShieldCheck, Zap, UserCheck,
+  ChevronDown, ShieldCheck, Zap, UserCheck, ArrowRight,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
@@ -568,6 +568,17 @@ export default function CallacyVsSmithAi() {
       </Section>
 
       {/* ── DISCLOSURE ───────────────────────────────────────────────────── */}
+      <Section tinted>
+        <SectionHead eyebrow="Explore More" title="Compare Callacy With Other AI Phone Services" />
+        <a
+          href="/comparison/callacy-vs-dialzara"
+          className="group flex items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-5 font-semibold text-gray-800 transition hover:border-brand-300 hover:text-brand-700 hover:shadow-sm dark:border-gray-800 dark:bg-gray-950 dark:text-gray-200 dark:hover:border-brand-800 dark:hover:text-brand-400"
+        >
+          <span>Callacy vs Dialzara</span>
+          <ArrowRight className="h-5 w-5 shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-brand-600" />
+        </a>
+      </Section>
+
       <section className="bg-white px-4 py-8 dark:bg-black">
         <div className="mx-auto max-w-5xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-gray-500">
