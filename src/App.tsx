@@ -499,31 +499,6 @@ function PageLoader() {
   );
 }
 
-function GeoRedirect() {
-  const [location, navigate] = useLocation();
-
-  useEffect(() => {
-    if (location !== "/") return;
-
-    const cached = sessionStorage.getItem("callacy_geo");
-    if (cached) {
-      if (cached === "US") navigate("/us", { replace: true });
-      return;
-    }
-
-    fetch("https://ipapi.co/country/", { signal: AbortSignal.timeout(3000) })
-      .then((r) => r.text())
-      .then((country) => {
-        const code = country.trim();
-        sessionStorage.setItem("callacy_geo", code);
-        if (code === "US") navigate("/us", { replace: true });
-      })
-      .catch(() => { /* silently fail — show default page */ });
-  }, [location, navigate]);
-
-  return null;
-}
-
 function CanonicalManager() {
   const [location] = useLocation();
   useEffect(() => {
@@ -564,7 +539,6 @@ export default function App() {
       <CanonicalManager />
       <ScrollToTop />
       <LangManager />
-      <GeoRedirect />
       {/* Keyed by location so a chunk-load failure on one route doesn't wedge
           the boundary — navigating elsewhere remounts it and recovers. */}
       <ErrorBoundary key={location}>
