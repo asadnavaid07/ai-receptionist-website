@@ -106,6 +106,7 @@ const CallacyVsDialzaraComparison = lazy(() => import("@/pages/comparisonblogs/c
 const CallacyVsNexaComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-nexa"));
 const CallacyVsRosieAiComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-rosie-ai"));
 const CallacyVsMyAiFrontDeskComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-my-ai-front-desk"));
+const CallacyVsSynthflowAiComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-synthflow-ai"));
 // const CallacyVsDialzaraComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-dialzara"));
 const AreaCodePage = lazy(() => import("@/pages/area-code"));
 const AreaCodeDetail = lazy(() => import("@/pages/area-code-detail"));
@@ -217,6 +218,7 @@ const JohnniAIAlternativesCallAnsweringService=lazy(()=>import("@/pages/blog/joh
 const CheapestCallAnsweringServiceSmallBusiness=lazy(()=>import("@/pages/blog/cheapest-call-answering-service-small-business"));
 const AnsweringServiceAlternativeUnder30PerMonth=lazy(()=>import("@/pages/blog/answering-service-alternative-under-30-per-month"));
 const QuoteFollowupsAIAustralianTradies=lazy(()=>import("@/pages/blog/quote-followups-ai-australian-tradies"));
+const AIJobManagementForAussieTradies=lazy(()=>import("@/pages/blog/ai-job-management-for-aussie-tradies"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -575,6 +577,7 @@ export default function App() {
           <Route path="/comparison/callacy-vs-nexa">{() => <CallacyVsNexaComparison />}</Route>
           <Route path="/comparison/callacy-vs-rosie-ai">{() => <CallacyVsRosieAiComparison />}</Route>
           <Route path="/comparison/callacy-vs-my-ai-front-desk">{() => <CallacyVsMyAiFrontDeskComparison />}</Route>
+          <Route path="/comparison/callacy-vs-synthflow-ai">{() => <CallacyVsSynthflowAiComparison />}</Route>
           <Route path="/comparison/callacy-vs-dialzara">{() => <CallacyVsDialzaraComparison />}</Route>
           <Route path="/uk/comparison">{() => <ComparisonPage />}</Route>
           <Route path="/au/comparison">{() => <ComparisonPage />}</Route>
@@ -804,6 +807,8 @@ export default function App() {
           <Route path="/blog">{() => <BlogIndex />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
           <Route path="/area-code/303-denver-co">{() => <AreaCodeDetail code="303" />}</Route>
+          <Route path="/area-code/415-san-francisco-ca">{() => <AreaCodeDetail code="415" />}</Route>
+          <Route path="/area-code/617-boston-ma">{() => <AreaCodeDetail code="617" />}</Route>
          <Route path="/area-code/315-syracuse-ny">{() => <AreaCodeDetail code="315" />}</Route>
           <Route path="/area-code/939-san-juan-pr">{() => <AreaCodeDetail code="939" />}</Route>
           <Route path="/area-code/203-bridgeport-ct">{() => <AreaCodeDetail code="203" />}</Route>
@@ -844,6 +849,7 @@ export default function App() {
           <Route path="/au/blog/cheapest-call-answering-service-small-business">{() => <CheapestCallAnsweringServiceSmallBusiness />}</Route>
           <Route path="/au/blog/answering-service-alternative-under-30-per-month">{() => <AnsweringServiceAlternativeUnder30PerMonth />}</Route>
           <Route path="/au/blog/quote-followups-ai-australian-tradies">{() => <QuoteFollowupsAIAustralianTradies />}</Route>
+          <Route path="/au/blog/ai-job-management-for-aussie-tradies">{() => <AIJobManagementForAussieTradies />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>

@@ -270,6 +270,13 @@ export const comparisonCards: ComparisonCard[] = [
     href: "/comparison/callacy-vs-my-ai-front-desk",
   },
   {
+    competitor: "Synthflow AI",
+    tagline: "Build-your-own voice AI development platform",
+    description:
+      "Compare Callacy's ready-to-use front desk against Synthflow's developer-first platform on setup time, technical skill, and cost at real usage.",
+    href: "/comparison/callacy-vs-synthflow-ai",
+  },
+  {
     competitor: "Goodcall",
     tagline: "Simple AI answering with unique-caller caps",
     description:

@@ -28,6 +28,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/ai-job-management-for-aussie-tradies",
+    title: "The Future of AI Job Management for Aussie Tradies",
+    excerpt: "See how AI job management helps tradies with quoting, scheduling, invoicing, and missed calls.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Tradies",
+    readTime: "16 min",
+  }, {
     slug: "/au/blog/quote-followups-ai-australian-tradies",
     title: "Stop Wasting 5 Hours on Follow-Ups: AI for Tradies in 2026",
     excerpt: "See how AI helps tradies quote faster, never miss a call, and close more jobs with less admin.",

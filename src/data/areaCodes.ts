@@ -73,11 +73,11 @@ const STATE_NAMES: Record<string, string> = {
 // code -> [primary city, state abbr, available label]
 const BASE: Record<string, [string, string, string]> = {
   "303": ["Denver", "CO", "1,400+ numbers available"],
-  "617": ["Boston", "MA", "1,200 numbers available"],
+  "617": ["Boston", "MA", "1,200+ numbers available"],
   "857": ["Boston", "MA", "1,500 numbers available"],
   "212": ["New York", "NY", "Fewer than 500 numbers available"],
   "312": ["Chicago", "IL", "900 numbers available"],
-  "415": ["San Francisco", "CA", "1,100 numbers available"],
+  "415": ["San Francisco", "CA", "1,300+ numbers available"],
   "213": ["Los Angeles", "CA", "700 numbers available"],
   "305": ["Miami", "FL", "900 numbers available"],
   "404": ["Atlanta", "GA", "600 numbers available"],
@@ -122,6 +122,81 @@ const BASE: Record<string, [string, string, string]> = {
 
 // Rich overrides for flagship codes.
 const DETAILS: Record<string, Partial<AreaCodeData>> = {
+  "415": {
+    region: "San Francisco & Marin County",
+    timeZone: "Pacific Time (PT)",
+    majorCities: "San Francisco, San Rafael, Novato",
+    overlayCode: "Overlay for area code 628",
+    numberPool: "1,300+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 415 Business Number | AI Answering for San Francisco, CA",
+    seoDescription:
+      "Get a local 415 San Francisco business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across the Bay Area. Start free.",
+    canonicalSlug: "area-code-415-san-francisco-ca",
+    heroTitle: "Get a San Francisco, CA 415 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 415 serves businesses across San Francisco and Marin County, including San Rafael, Novato, Sausalito, and Mill Valley. Bring an AI receptionist onto a local 415 line and it'll take every call, fill your booking calendar, and separate the leads worth chasing from the noise, all without you lifting the phone.",
+    trialCtaLabel: "Start 14-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "A Call That Rings Out in San Francisco Doesn't Wait Around for a Callback.",
+    finalCtaDescription:
+      "Bay Area businesses are already putting AI on the phones, so calls get picked up before they ever reach voicemail.",
+    about: [
+      "Area code 415 serves San Francisco and the communities across the Golden Gate in Marin County. It's one of the original 86 area codes from 1947, and back then it covered a huge swath of Northern and Central California, San Francisco included, long before the state needed dozens of separate codes.",
+      "Growth eventually caught up with it. In 1997, the South Bay and Peninsula split off into what became 650, trimming 415 down to roughly its current footprint. By 2015, even that smaller territory was running low on combinations, so 628 arrived as an overlay covering the exact same ground. A 415 number today is arguably the most recognizable area code in the country outside of New York, shorthand for San Francisco itself in a way few other codes can claim.",
+    ],
+    coverage: [
+      { city: "San Francisco", county: "San Francisco", zips: "94102 - 94188", businesses: "~68,000" },
+      { city: "San Rafael", county: "Marin", zips: "94901 - 94903", businesses: "~6,200" },
+      { city: "Novato", county: "Marin", zips: "94945 - 94949", businesses: "~3,800" },
+      { city: "Daly City", county: "San Mateo", zips: "94014 - 94015", businesses: "~4,900" },
+      { city: "Mill Valley", county: "Marin", zips: "94941", businesses: "~2,100" },
+      { city: "Sausalito", county: "Marin", zips: "94965", businesses: "~1,600" },
+      { city: "Tiburon", county: "Marin", zips: "94920", businesses: "~1,300" },
+      { city: "Corte Madera", county: "Marin", zips: "94925", businesses: "~1,400" },
+      { city: "San Anselmo", county: "Marin", zips: "94960", businesses: "~1,100" },
+      { city: "Fairfax", county: "Marin", zips: "94930", businesses: "~700" },
+      { city: "Larkspur", county: "Marin", zips: "94939", businesses: "~1,000" },
+      { city: "Belvedere", county: "Marin", zips: "94920", businesses: "~500" },
+    ],
+    coverageNote:
+      "This covers the largest population centers in the 415 region. The full 415 footprint spans San Francisco County, most of Marin County, and a small slice of northeastern San Mateo County.",
+    spamStats: {
+      reports: "1,620 total",
+      flaggedPrefixes: "415-209, 415-475",
+      trend: "Top 20% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 415 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(415) 209-6743", "(415) 475-8021", "(415) 356-9147", "(415) 821-5936"],
+    whyIntro:
+      "Few area codes in the country carry the instant recognition 415 does, and that's exactly why over 1,500 Bay Area businesses keep their calls running through one instead of settling for the newer 628 overlay.",
+    whyAnswerRates: [
+      { label: "Local 415 Number", pct: 87 },
+      { label: "Toll-Free 415-Area Number", pct: 26 },
+      { label: "Out-of-State Number", pct: 17 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "303", region: "Denver, CO" },
+      { code: "785", region: "Topeka, KS" },
+      { code: "507", region: "Rochester, MN" },
+      { code: "939", region: "San Juan, PR" },
+    ],
+    faqs: [
+      { q: "Where is the 415 area code located geographically?", a: "San Francisco and most of Marin County, plus a small corner of northeastern San Mateo County, covering San Rafael, Novato, Sausalito, Mill Valley, Daly City, and Tiburon." },
+      { q: "What time zone is the 415 area code in?", a: "Pacific Time (PT), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 415 vanity number?", a: "Yes, the builder lets you search current availability and hold onto a memorable or sequential pattern the moment you find one." },
+      { q: "Do I need a physical office in San Francisco to use a 415 number?", a: "No. Your 415 number runs entirely through cloud-based AI calling, so you can operate from anywhere while still presenting a genuine San Francisco presence to callers." },
+      { q: "Can I have multiple 415 numbers for different marketing campaigns?", a: "Yes, run a separate number for each campaign and track them individually to see exactly what's converting." },
+      { q: "How does the AI receptionist sound to callers?", a: "Warm and conversational, closer to a well-trained front-desk hire than a phone menu." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it links straight into your calendar and books, reschedules, or confirms appointments while the call is still happening." },
+    ],
+  },
   "303": {
     region: "Denver Metro, Colorado",
     timeZone: "Mountain Time (MT)",
@@ -630,21 +705,74 @@ const DETAILS: Record<string, Partial<AreaCodeData>> = {
     ],
   },
   "617": {
-    region: "Boston, MA & Inner Metro",
+    region: "Boston & Inner Metro",
+    timeZone: "Eastern Time (ET)",
     majorCities: "Boston, Cambridge, Brookline",
-    overlayCode: "Area Code 857",
+    overlayCode: "Overlay for area code 857",
     numberPool: "1,200+ numbers ready",
     established: "1947",
+    seoTitle: "Area Code 617 Business Number | AI Answering for Boston, MA",
+    seoDescription:
+      "Get a local 617 Boston business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across the Boston metro. Start free.",
+    canonicalSlug: "area-code-617-boston-ma",
+    heroTitle: "Get a Boston, MA 617 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 617 serves businesses across Boston and the inner metro, including Cambridge, Brookline, Somerville, and Chelsea. Hand your calls to an AI receptionist on a local 617 line, and it'll pick up, fill your booking calendar, and flag the leads worth your attention, whether it's the middle of a workday or the middle of the night.",
+    trialCtaLabel: "Start 14-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "Boston Doesn't Wait for a Callback. Your Phones Shouldn't Either.",
+    finalCtaDescription:
+      "Over a thousand Boston-area businesses have already handed their calls to AI, and their customers notice the difference before they even hang up.",
     about: [
-      "Area code 617 is a North American telephone area code assigned to Boston and its inner metro communities, including Cambridge and Brookline. It was one of the original NANP codes introduced in 1947, making it among the oldest area codes in the country.",
-      "For decades, 617 covered all of eastern Massachusetts before splits and overlays carved out new codes for the wider metro. Today, 617 is the recognizable Boston identifier, used by long-established institutions across finance, healthcare, and higher education. The code remains tightly bound to Boston's civic identity, the kind of number locals recognize instantly.",
+      "Area code 617 serves Boston and its closest neighbors. It goes back to 1947, part of the founding batch of 86 area codes, and covered the whole of Massachusetts before the state eventually needed more room and split off separate codes for everywhere outside the capital.",
+      "By 2001, even the trimmed-down Boston footprint was filling up, so 857 arrived as an overlay to keep pace, sharing the same ground rather than carving out new territory. Boston's slice of 617 today holds the financial district, the hospitals, the universities packed into Cambridge and Brookline, a number that reads as authentically Boston to just about anyone who sees it.",
     ],
     coverage: [
-      { city: "Boston", county: "Suffolk", zips: "02108 – 02137", businesses: "~92,000" },
-      { city: "Cambridge", county: "Middlesex", zips: "02138 – 02142", businesses: "~18,500" },
-      { city: "Brookline", county: "Norfolk", zips: "02445 / 02446", businesses: "~7,800" },
-      { city: "Somerville", county: "Middlesex", zips: "02143 – 02145", businesses: "~6,900" },
+      { city: "Boston", county: "Suffolk", zips: "02108 - 02137", businesses: "~92,000" },
+      { city: "Cambridge", county: "Middlesex", zips: "02138 - 02142", businesses: "~18,500" },
+      { city: "Brookline", county: "Norfolk", zips: "02445 - 02446", businesses: "~7,800" },
+      { city: "Somerville", county: "Middlesex", zips: "02143 - 02145", businesses: "~6,900" },
       { city: "Chelsea", county: "Suffolk", zips: "02150", businesses: "~2,400" },
+      { city: "Quincy", county: "Norfolk", zips: "02169 - 02171", businesses: "~5,600" },
+      { city: "Newton", county: "Middlesex", zips: "02458 - 02468", businesses: "~5,100" },
+      { city: "Revere", county: "Suffolk", zips: "02151", businesses: "~2,900" },
+    ],
+    coverageNote:
+      "This covers the largest population centers in the 617 region. The full 617 footprint spans Suffolk County and parts of Middlesex and Norfolk counties, tucked inside Boston's inner ring.",
+    spamStats: {
+      reports: "1,420 total",
+      flaggedPrefixes: "617-201, 617-555",
+      trend: "Top 20% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 617 Business Line", pct: 84 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 53 },
+      { label: "Out-of-State / Unverified Number", pct: 19 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(617) 584-1829", "(617) 367-9041", "(617) 429-7766", "(617) 805-5912"],
+    whyIntro:
+      "The trust built into a 617 number is hard to replicate, 1,200+ Boston companies already run their calls through one, drawing on the same legacy recognition as a number that's outlasted most of the businesses using it, with more inventory left to claim than you'd expect.",
+    whyAnswerRates: [
+      { label: "Local Number", pct: 87 },
+      { label: "Toll-Free 617 Number", pct: 23 },
+      { label: "Out-of-State Number", pct: 14 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "315", region: "Syracuse, NY" },
+      { code: "939", region: "San Juan, PR" },
+      { code: "507", region: "Rochester, MN" },
+      { code: "785", region: "Topeka, KS" },
+    ],
+    faqs: [
+      { q: "Where is the 617 area code located geographically?", a: "The 617 area code is primarily located in Massachusetts and covers Boston and its immediate surrounding communities." },
+      { q: "What time zone is the 617 area code in?", a: "Eastern Time (ET)." },
+      { q: "Can I get a specific, memorable 617 vanity number?", a: "Yes, current openings are searchable, and you can grab a memorable or sequential pattern the moment setup starts." },
+      { q: "Do I need a physical office in Boston to use a 617 number?", a: "No. Everything runs on cloud-based AI calling, so you're free to work from wherever you actually are, while callers still see a Boston-based line ringing through." },
+      { q: "Can I have multiple 617 numbers for different marketing campaigns?", a: "Yes, put a distinct number behind each campaign and track them on their own, so you can see exactly which one is pulling its weight." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Steady and personable, more like a receptionist who's worked the desk for years than a system reading off a script." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it plugs into your calendar directly and can book, move, or confirm appointments while the caller is still on the line." },
     ],
   },
 };
