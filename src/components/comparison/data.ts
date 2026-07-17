@@ -249,6 +249,27 @@ export const comparisonCards: ComparisonCard[] = [
     href: "/comparison/callacy-vs-dialzara",
   },
   {
+    competitor: "Nexa",
+    tagline: "Human call center billed by the minute",
+    description:
+      "Compare Callacy's complete AI front desk against Nexa's minute-based human call center on pricing, concurrency, setup speed, and coverage.",
+    href: "/comparison/callacy-vs-nexa",
+  },
+  {
+    competitor: "Rosie AI",
+    tagline: "Booking and transfers gated to a higher tier",
+    description:
+      "Compare Callacy's all-inclusive front desk against Rosie AI's tiered plans, where appointment booking and call transfers require the Scale plan.",
+    href: "/comparison/callacy-vs-rosie-ai",
+  },
+  {
+    competitor: "My AI Front Desk",
+    tagline: "200-minute Starter cap, booking gated to Growth",
+    description:
+      "Compare Callacy's included-by-default front desk against My AI Front Desk's tiered plans, minute caps, and Enterprise-only integrations.",
+    href: "/comparison/callacy-vs-my-ai-front-desk",
+  },
+  {
     competitor: "Goodcall",
     tagline: "Simple AI answering with unique-caller caps",
     description:

@@ -6,8 +6,9 @@ import {
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
+import OtherComparisons from "./other-comparisons";
 
-const PUBLISHED = "16 July 2026";
+const PUBLISHED = "17 July 2026";
 const AUTHOR = "Callacy Editorial";
 
 const HERO_PILLS = ["Pricing Model", "Per-Call Add-Ons", "Setup & Automation", "Scalability"];
@@ -566,6 +567,9 @@ export default function CallacyVsSmithAi() {
           </div>
         </div>
       </Section>
+
+      {/* ── OTHER COMPARISONS ────────────────────────────────────────────── */}
+      <OtherComparisons current="callacy-vs-smith-ai" />
 
       {/* ── DISCLOSURE ───────────────────────────────────────────────────── */}
       <Section tinted>
