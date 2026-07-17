@@ -192,7 +192,7 @@ export default function CallacyVsSmithAi() {
             </div>
 
             <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-              <span className="block text-gray-900 dark:text-white">Callacy vs. Smith.ai:</span>
+              <span className="block text-gray-900 dark:text-white">Callacy vs. <a href='https://smith.ai/' className="text-brand-600 hover:text-brand-700">Smith.ai:</a></span>
               <span className="block text-brand-600">Stop Paying Per Call for Your AI Receptionist</span>
             </h1>
 
