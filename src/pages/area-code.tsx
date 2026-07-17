@@ -37,6 +37,7 @@ import {
 const areaCodes: { code: string; city: string; available: string; slug?: string }[] = [
   { code: "315", city: "Syracuse, NY", available: "1,300+ numbers available", slug: "/area-code/315-syracuse-ny" },
   { code: "939", city: "San Juan, PR", available: "1,000+ numbers available", slug: "/area-code/939-san-juan-pr" },
+  { code: "303", city: "Denver, CO", available: "900 numbers available" },
   { code: "203", city: "Bridgeport, CT", available: "1,100+ numbers available", slug: "/area-code/203-bridgeport-ct" },
   { code: "218", city: "Duluth, MN", available: "1,300+ numbers available", slug: "/area-code/218-duluth-mn" },
   { code: "785", city: "Topeka, KS", available: "1,200+ numbers available", slug: "/area-code/785-topeka-ks" },
@@ -60,7 +61,6 @@ const areaCodes: { code: string; city: string; available: string; slug?: string 
   { code: "408", city: "San Jose, CA", available: "700 numbers available" },
   { code: "615", city: "Nashville, TN", available: "900 numbers available" },
   { code: "504", city: "New Orleans, LA", available: "500 numbers available" },
-  { code: "303", city: "Denver, CO", available: "900 numbers available" },
 ];
 
 const states = [

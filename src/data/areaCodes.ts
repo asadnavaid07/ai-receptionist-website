@@ -72,6 +72,7 @@ const STATE_NAMES: Record<string, string> = {
 
 // code -> [primary city, state abbr, available label]
 const BASE: Record<string, [string, string, string]> = {
+  "303": ["Denver", "CO", "1,400+ numbers available"],
   "617": ["Boston", "MA", "1,200 numbers available"],
   "857": ["Boston", "MA", "1,500 numbers available"],
   "212": ["New York", "NY", "Fewer than 500 numbers available"],
@@ -91,7 +92,6 @@ const BASE: Record<string, [string, string, string]> = {
   "408": ["San Jose", "CA", "700 numbers available"],
   "615": ["Nashville", "TN", "900 numbers available"],
   "504": ["New Orleans", "LA", "500 numbers available"],
-  "303": ["Denver", "CO", "900 numbers available"],
   "602": ["Phoenix", "AZ", "1,000 numbers available"],
   "503": ["Portland", "OR", "700 numbers available"],
   "313": ["Detroit", "MI", "600 numbers available"],
@@ -122,6 +122,81 @@ const BASE: Record<string, [string, string, string]> = {
 
 // Rich overrides for flagship codes.
 const DETAILS: Record<string, Partial<AreaCodeData>> = {
+  "303": {
+    region: "Denver Metro, Colorado",
+    timeZone: "Mountain Time (MT)",
+    majorCities: "Denver, Aurora, Boulder",
+    overlayCode: "Overlay for area codes 720 & 983",
+    numberPool: "1,400+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 303 Business Number | AI Answering for Denver, CO",
+    seoDescription:
+      "Get a local 303 Denver business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across the Denver metro. Start free.",
+    canonicalSlug: "area-code-303-denver-co",
+    heroTitle: "Get a Denver, CO 303 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 303 serves businesses across the Denver metro, including Denver, Aurora, Boulder, Lakewood, and Arvada. Set up a local 303 number, hand the phones to an AI receptionist, and watch it handle bookings, screen incoming leads, and keep the line open long after your team has gone home.",
+    trialCtaLabel: "Start 14-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "A Missed Call in Denver Is a Customer Someone Else Answers First.",
+    finalCtaDescription:
+      "Businesses across the Denver metro are already letting AI cover the phones, so no call goes unanswered while you're busy running the business.",
+    about: [
+      "Area code 303 serves the Denver metro. It's one of the original 86 area codes handed out in 1947, and for its first forty years it covered every phone in Colorado, mountain towns and all. That changed in 1988 when the southeastern part of the state split off, the first sign that a single code couldn't keep up with a state growing as fast as Colorado was.",
+      "303 has since become the anchor of a three-code overlay complex, the most crowded number setup in the state. Denver's explosive growth through the 1990s brought 720 online in 1998, and by 2022 even that wasn't enough, so 983 joined as a second overlay. All three codes now share the exact same Denver-Boulder-Aurora footprint, though 303 remains the one locals reach for first, the number tied to the Mile High City since the beginning.",
+    ],
+    coverage: [
+      { city: "Denver", county: "Denver", zips: "80201 - 80299", businesses: "~42,000" },
+      { city: "Aurora", county: "Arapahoe", zips: "80010 - 80019", businesses: "~11,600" },
+      { city: "Boulder", county: "Boulder", zips: "80301 - 80305", businesses: "~8,900" },
+      { city: "Lakewood", county: "Jefferson", zips: "80211 - 80235", businesses: "~9,200" },
+      { city: "Arvada", county: "Jefferson", zips: "80001 - 80007", businesses: "~6,400" },
+      { city: "Westminster", county: "Adams", zips: "80020 - 80031", businesses: "~5,800" },
+      { city: "Centennial", county: "Arapahoe", zips: "80111 - 80112", businesses: "~4,900" },
+      { city: "Longmont", county: "Boulder", zips: "80501 - 80504", businesses: "~4,300" },
+      { city: "Littleton", county: "Arapahoe", zips: "80120 - 80130", businesses: "~4,100" },
+      { city: "Broomfield", county: "Broomfield", zips: "80020 - 80023", businesses: "~3,600" },
+      { city: "Castle Rock", county: "Douglas", zips: "80104 - 80109", businesses: "~3,900" },
+      { city: "Golden", county: "Jefferson", zips: "80401 - 80403", businesses: "~2,700" },
+    ],
+    coverageNote:
+      "This covers the largest population centers in the 303 region. The full 303 footprint spans roughly 12 counties across the Denver metro, from the front range foothills to the eastern plains, and includes dozens of additional suburbs and smaller cities beyond this list.",
+    spamStats: {
+      reports: "1,380 total",
+      flaggedPrefixes: "303-214, 303-489",
+      trend: "Top 20% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 303 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    sampleNumbers: ["(303) 214-6058", "(303) 489-7123", "(303) 356-9042", "(303) 821-5940"],
+    whyIntro:
+      "A code with this much history is hard to compete with, over 1,400 businesses across the Denver metro currently route calls through a local 303 line, backed by nearly 80 years of regional recognition that neither 720 nor 983 has had time to match.",
+    whyAnswerRates: [
+      { label: "Local 303 Number", pct: 87 },
+      { label: "Toll-Free 303-Area Number", pct: 25 },
+      { label: "Out-of-State Number", pct: 16 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "315", region: "Syracuse, NY" },
+      { code: "939", region: "San Juan, PR" },
+      { code: "203", region: "Bridgeport, CT" },
+      { code: "218", region: "Duluth, MN" },
+    ],
+    faqs: [
+      { q: "Where is the 303 area code located geographically?", a: "The Denver metro area, covering Denver, Aurora, Boulder, Lakewood, Arvada, Westminster, Centennial, Longmont, Littleton, Broomfield, Castle Rock, and Golden." },
+      { q: "What time zone is the 303 area code in?", a: "Mountain Time (MT), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 303 vanity number?", a: "Yes, the setup flow lets you search current inventory and reserve a memorable sequence on the spot." },
+      { q: "Do I need a physical office in Denver to use a 303 number?", a: "No. Your 303 number runs entirely through cloud-based AI calling, so you can operate from anywhere while still showing up local to Denver metro callers." },
+      { q: "Can I have multiple 303 numbers for different marketing campaigns?", a: "Yes, set up separate numbers per campaign and track each independently to see which one's actually converting." },
+      { q: "How does the AI receptionist sound to callers?", a: "Natural and personable, more like a well-trained receptionist than an automated menu." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it hooks into your calendar directly and books, reschedules, or confirms appointments as the call unfolds." },
+    ],
+  },
   "203": {
     region: "Southwestern Connecticut",
     majorCities: "Bridgeport, New Haven, Stamford",

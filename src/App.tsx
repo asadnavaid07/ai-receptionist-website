@@ -803,6 +803,7 @@ export default function App() {
               by industry and content type. Posts live at /blog/<slug>. */}
           <Route path="/blog">{() => <BlogIndex />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
+          <Route path="/area-code/303-denver-co">{() => <AreaCodeDetail code="303" />}</Route>
          <Route path="/area-code/315-syracuse-ny">{() => <AreaCodeDetail code="315" />}</Route>
           <Route path="/area-code/939-san-juan-pr">{() => <AreaCodeDetail code="939" />}</Route>
           <Route path="/area-code/203-bridgeport-ct">{() => <AreaCodeDetail code="203" />}</Route>
