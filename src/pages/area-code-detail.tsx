@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
@@ -63,11 +63,18 @@ const WHY_FEATURES = [
 
 export default function AreaCodeDetail({ code }: { code: string }) {
   const data = getAreaCode(code);
+  const [location] = useLocation();
   const [activeStep, setActiveStep] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  const canonicalPath = getAreaCodePath(code);
+  // A code with its own slug (e.g. /area-code/212-manhattan-ny) must not also
+  // resolve at the bare /area-code/212 URL — that's duplicate content, so the
+  // non-canonical path 404s.
+  const nonCanonical = !!data?.canonicalSlug && location !== canonicalPath;
+
   // Shared by the SEO canonical and the AI-summary / share links so they can't drift.
-  const shareUrl = `https://callacy.com${getAreaCodePath(code)}`;
+  const shareUrl = `https://callacy.com${canonicalPath}`;
   const shareTitle = data
     ? `${data.code} Area Code — Local ${data.city}, ${data.stateAbbr} Business Number`
     : "Area Code Directory | Callacy";
@@ -82,7 +89,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
     canonical: shareUrl,
   });
 
-  if (!data) {
+  if (!data || nonCanonical) {
     return (
       <>
         <PublicHeader />

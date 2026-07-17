@@ -809,6 +809,8 @@ export default function App() {
           <Route path="/area-code/303-denver-co">{() => <AreaCodeDetail code="303" />}</Route>
           <Route path="/area-code/415-san-francisco-ca">{() => <AreaCodeDetail code="415" />}</Route>
           <Route path="/area-code/617-boston-ma">{() => <AreaCodeDetail code="617" />}</Route>
+          <Route path="/area-code/857-boston-ma">{() => <AreaCodeDetail code="857" />}</Route>
+          <Route path="/area-code/212-manhattan-ny">{() => <AreaCodeDetail code="212" />}</Route>
          <Route path="/area-code/315-syracuse-ny">{() => <AreaCodeDetail code="315" />}</Route>
           <Route path="/area-code/939-san-juan-pr">{() => <AreaCodeDetail code="939" />}</Route>
           <Route path="/area-code/203-bridgeport-ct">{() => <AreaCodeDetail code="203" />}</Route>
