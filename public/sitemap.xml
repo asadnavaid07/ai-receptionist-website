@@ -666,6 +666,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://callacy.com/comparison/callacy-vs-upfirst</loc>
+    <lastmod>2026-07-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://callacy.com/comparison/callacy-vs-ruby-receptionists</loc>
+    <lastmod>2026-07-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- Local numbers (area codes) -->
   <url>
     <loc>https://callacy.com/area-code/212-manhattan-ny</loc>

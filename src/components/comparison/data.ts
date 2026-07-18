@@ -297,6 +297,20 @@ export const comparisonCards: ComparisonCard[] = [
       "Compare Callacy's complete front desk that quotes, invoices, and automates follow-up against Clara's app-first answering experience and voice library.",
     href: "/comparison/callacy-vs-clara-ai-receptionist",
   },
+  {
+    competitor: "Upfirst",
+    tagline: "Per-call answering tiers from $24.95/mo, 35+ languages",
+    description:
+      "Compare Callacy's per-minute front desk with quoting and invoicing against Upfirst's per-call pricing tiers and broad language support.",
+    href: "/comparison/callacy-vs-upfirst",
+  },
+  {
+    competitor: "Ruby Receptionists",
+    tagline: "Live human answering from ~$250/mo, per-minute overage",
+    description:
+      "Compare Callacy's instant, concurrent AI front desk with included automation against Ruby's premium per-minute live human answering service.",
+    href: "/comparison/callacy-vs-ruby-receptionists",
+  },
 ];
 
 export const hiringColumns = [
