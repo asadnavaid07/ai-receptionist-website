@@ -53,7 +53,7 @@ export const priceRows: PriceRow[] = [
     tone: "save",
     caveat: "Quote-only, per-minute billing",
     source: "https://www.avoca.ai/",
-    comparisonHref: "/blog/callacy-vs-avoca",
+    comparisonHref: "/comparison/callacy-vs-avoca",
     shortName: "Avoca",
   },
   {
@@ -277,39 +277,25 @@ export const comparisonCards: ComparisonCard[] = [
     href: "/comparison/callacy-vs-synthflow-ai",
   },
   {
-    competitor: "Goodcall",
-    tagline: "Simple AI answering with unique-caller caps",
-    description:
-      "Compare Callacy vs Goodcall on pricing model, skills setup, integrations, and which one actually completes work after the call.",
-    href: "/blog/callacy-vs-goodcall-ai-receptionist",
-  },
-  {
     competitor: "Avoca AI",
     tagline: "Quote-only AI CSR aimed at $3M+ home-service firms",
     description:
       "Compare Callacy vs Avoca on pricing transparency, per-minute billing, target business size, and fit for small operators.",
-    href: "/blog/callacy-vs-avoca",
+    href: "/comparison/callacy-vs-avoca",
   },
   {
-    competitor: "Traditional Receptionist",
-    tagline: "$45,000+/year fully loaded, 9-to-5 only",
+    competitor: "CallBird AI",
+    tagline: "Tiered call answering with bilingual gated to Enterprise",
     description:
-      "Compare Callacy vs hiring a front-desk receptionist across cost, coverage, turnover, and what happens to calls after hours.",
-    href: "/blog/callacy-vs-traditional-receptionist-front-office-comparison",
+      "Compare Callacy's complete front desk with quoting, invoicing, and workflow automation against CallBird's call-limit tiers and feature gating.",
+    href: "/comparison/callacy-vs-callbird-ai",
   },
   {
-    competitor: "Traditional IVR",
-    tagline: "Press 1, press 2, hang up",
+    competitor: "Clara AI Receptionist",
+    tagline: "App-first receptionist, $49.99/mo Solo, Teams quote-only",
     description:
-      "Compare an AI voice agent against a traditional IVR phone tree on caller experience, abandonment, and booked outcomes.",
-    href: "/blog/ai-voice-agent-vs-traditional-ivr-small-business",
-  },
-  {
-    competitor: "Smith.ai vs Goodcall",
-    tagline: "Head-to-head: managed humans vs simple AI",
-    description:
-      "Our editorial breakdown of Smith.ai against Goodcall — pricing models, buyer fit, and which to pick for your call mix.",
-    href: "/comaprison/smithai-vs-goodcall",
+      "Compare Callacy's complete front desk that quotes, invoices, and automates follow-up against Clara's app-first answering experience and voice library.",
+    href: "/comparison/callacy-vs-clara-ai-receptionist",
   },
 ];
 

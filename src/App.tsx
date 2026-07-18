@@ -107,6 +107,9 @@ const CallacyVsNexaComparison = lazy(() => import("@/pages/comparisonblogs/calla
 const CallacyVsRosieAiComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-rosie-ai"));
 const CallacyVsMyAiFrontDeskComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-my-ai-front-desk"));
 const CallacyVsSynthflowAiComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-synthflow-ai"));
+const CallacyVsAvocaComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-avoca"));
+const CallacyVsCallBirdAiComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-callbird-ai"));
+const CallacyVsClaraAiComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-clara-ai-receptionist"));
 // const CallacyVsDialzaraComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-dialzara"));
 const AreaCodePage = lazy(() => import("@/pages/area-code"));
 const AreaCodeDetail = lazy(() => import("@/pages/area-code-detail"));
@@ -578,6 +581,9 @@ export default function App() {
           <Route path="/comparison/callacy-vs-rosie-ai">{() => <CallacyVsRosieAiComparison />}</Route>
           <Route path="/comparison/callacy-vs-my-ai-front-desk">{() => <CallacyVsMyAiFrontDeskComparison />}</Route>
           <Route path="/comparison/callacy-vs-synthflow-ai">{() => <CallacyVsSynthflowAiComparison />}</Route>
+          <Route path="/comparison/callacy-vs-avoca">{() => <CallacyVsAvocaComparison />}</Route>
+          <Route path="/comparison/callacy-vs-callbird-ai">{() => <CallacyVsCallBirdAiComparison />}</Route>
+          <Route path="/comparison/callacy-vs-clara-ai-receptionist">{() => <CallacyVsClaraAiComparison />}</Route>
           <Route path="/comparison/callacy-vs-dialzara">{() => <CallacyVsDialzaraComparison />}</Route>
           <Route path="/uk/comparison">{() => <ComparisonPage />}</Route>
           <Route path="/au/comparison">{() => <ComparisonPage />}</Route>
@@ -811,6 +817,10 @@ export default function App() {
           <Route path="/area-code/617-boston-ma">{() => <AreaCodeDetail code="617" />}</Route>
           <Route path="/area-code/857-boston-ma">{() => <AreaCodeDetail code="857" />}</Route>
           <Route path="/area-code/212-manhattan-ny">{() => <AreaCodeDetail code="212" />}</Route>
+          <Route path="/area-code/312-chicago-il">{() => <AreaCodeDetail code="312" />}</Route>
+          <Route path="/area-code/213-los-angeles-ca">{() => <AreaCodeDetail code="213" />}</Route>
+          <Route path="/area-code/305-miami-fl">{() => <AreaCodeDetail code="305" />}</Route>
+          <Route path="/area-code/404-atlanta-ga">{() => <AreaCodeDetail code="404" />}</Route>
          <Route path="/area-code/315-syracuse-ny">{() => <AreaCodeDetail code="315" />}</Route>
           <Route path="/area-code/939-san-juan-pr">{() => <AreaCodeDetail code="939" />}</Route>
           <Route path="/area-code/203-bridgeport-ct">{() => <AreaCodeDetail code="203" />}</Route>

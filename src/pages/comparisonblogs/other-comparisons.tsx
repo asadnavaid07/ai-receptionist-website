@@ -16,6 +16,9 @@ export const COMPARISON_BLOGS = [
   { slug: "callacy-vs-rosie-ai", label: "Callacy vs Rosie AI" },
   { slug: "callacy-vs-my-ai-front-desk", label: "Callacy vs My AI Front Desk" },
   { slug: "callacy-vs-synthflow-ai", label: "Callacy vs Synthflow AI" },
+  { slug: "callacy-vs-avoca", label: "Callacy vs Avoca" },
+  { slug: "callacy-vs-callbird-ai", label: "Callacy vs CallBird AI" },
+  { slug: "callacy-vs-clara-ai-receptionist", label: "Callacy vs Clara AI Receptionist" },
 ];
 
 export default function OtherComparisons({ current }: { current: string }) {

@@ -36,10 +36,14 @@ export interface AreaCodeData {
   trialCtaLabel?: string;
   finalCtaLabel?: string;
   spamStats?: { reports: string; flaggedPrefixes: string; trend: string };
+  spamIntro?: string;
+  spamFix?: string;
   answerRates?: { label: string; pct: number }[];
   whyIntro?: string;
   whyAnswerRates?: { label: string; pct: number }[];
   sampleNumbers?: string[];
+  stepsIntro?: string;
+  steps?: { label: string; title: string; desc: string }[];
   finalCtaTitle?: string;
   finalCtaDescription?: string;
 }
@@ -76,11 +80,11 @@ const BASE: Record<string, [string, string, string]> = {
   "617": ["Boston", "MA", "1,200+ numbers available"],
   "857": ["Boston", "MA", "1,500+ numbers available"],
   "212": ["Manhattan", "NY", "900+ numbers available"],
-  "312": ["Chicago", "IL", "900 numbers available"],
+  "312": ["Chicago", "IL", "1,000+ numbers available"],
   "415": ["San Francisco", "CA", "1,300+ numbers available"],
-  "213": ["Los Angeles", "CA", "700 numbers available"],
-  "305": ["Miami", "FL", "900 numbers available"],
-  "404": ["Atlanta", "GA", "600 numbers available"],
+  "213": ["Los Angeles", "CA", "800+ numbers available"],
+  "305": ["Miami", "FL", "1,100+ numbers available"],
+  "404": ["Atlanta", "GA", "1,200+ numbers available"],
   "202": ["Washington", "DC", "500 numbers available"],
   "214": ["Dallas", "TX", "800 numbers available"],
   "713": ["Houston", "TX", "700 numbers available"],
@@ -917,6 +921,336 @@ const DETAILS: Record<string, Partial<AreaCodeData>> = {
       { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it links to your calendar directly and handles booking, rescheduling, and confirmations while the caller's still on the phone." },
     ],
   },
+  "312": {
+    region: "Downtown Chicago, Illinois",
+    timeZone: "Central Time (CT)",
+    majorCities: "Chicago Loop, River North, Streeterville",
+    overlayCode: "Overlay for area code 872",
+    numberPool: "1,000+ numbers ready",
+    established: "1947",
+    seoTitle: "312 Area Code | Chicago's Original Downtown Number",
+    seoDescription:
+      "312 numbers are limited downtown. Reserve yours now, connect an AI receptionist, and never miss a Chicago customer call again. Free 14-day trial.",
+    canonicalSlug: "area-code-312-chicago-il",
+    heroTitle: "Get a Chicago, IL 312 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 312 serves downtown Chicago, covering the Loop, River North, and Streeterville. Route your calls through an AI receptionist on a local 312 line, and it handles the ringing phone, keeps the calendar filling up, and separates the serious leads from the rest while your team focuses on the actual work.",
+    trialCtaLabel: "Start 14-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Chicago's Loop Runs at Full Speed. Your Phone Line Should Keep Up.",
+    finalCtaDescription:
+      "Downtown businesses are already letting AI take their calls around the clock, so nothing gets lost between a ringing phone and a booked appointment.",
+    about: [
+      "Area code 312 serves the heart of downtown Chicago. It's one of the original 86 area codes from 1947 and was the very first ever assigned to Illinois, covering the whole state before anyone imagined dozens of codes would eventually be needed.",
+      "Chicago's population growth forced a split in 1996, when 773 took over everywhere outside the central business core, leaving 312 as a tight enclave wrapped around the Loop. Even that smaller footprint filled up fast, so in 2009 an overlay called 872 arrived to cover both 312 and 773 at once. What's stayed constant through all of it is what 312 signals: a business planted right in Chicago's commercial and financial center, not the wider metro, the middle of it.",
+    ],
+    coverage: [
+      { city: "The Loop", county: "Cook", zips: "60601 – 60607", businesses: "~19,600" },
+      { city: "Gold Coast", county: "Cook", zips: "60610", businesses: "~4,900" },
+      { city: "Streeterville", county: "Cook", zips: "60611", businesses: "~5,700" },
+      { city: "River North", county: "Cook", zips: "60654", businesses: "~8,200" },
+      { city: "West Loop", county: "Cook", zips: "60661", businesses: "~6,300" },
+      { city: "South Loop", county: "Cook", zips: "60605", businesses: "~4,100" },
+      { city: "Near North Side", county: "Cook", zips: "60610 – 60611", businesses: "~7,400" },
+    ],
+    coverageNote:
+      "This covers 312's core commercial neighborhoods. The whole footprint sits inside a compact stretch of Cook County, bounded roughly by North Avenue, Western Avenue, and 35th Street, with Lake Michigan as its eastern edge.",
+    spamStats: {
+      reports: "1,780 total",
+      flaggedPrefixes: "312-217, 312-460",
+      trend: "Top 20% of safe codes",
+    },
+    spamIntro:
+      "Our diagnostic reports check active threat filters, STIR/SHAKEN registries, and spam complaint data reported by carriers operating across Chicagoland, kept current instead of checked once and left alone.",
+    spamFix:
+      "312's downtown reputation makes it a target for spoofers looking to borrow instant credibility, which unfortunately drags real Loop businesses into the same automatic suspicion carriers apply to unverified VoIP traffic. Getting a local 312 line properly registered pulls it out of that default flagging almost entirely, and it's usually obvious within days how many more calls actually connect.",
+    answerRates: [
+      { label: "Verified Local 312 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(312) 217-6045", "(312) 460-8231", "(312) 356-9174", "(312) 821-5963"],
+    stepsIntro:
+      "Nothing to unbox, no site visit to schedule. Setup runs start to finish through the builder, no separate technician involved.",
+    steps: [
+      { label: "Grab a Number", title: "Grab a Number", desc: "Search for what's open in Chicago's 312 pool right now. A basic sequence works, or holds out for something distinctive if the timing allows." },
+      { label: "Brief Your AI", title: "Brief Your AI", desc: "Cover what a first-day employee would need to know, offerings, pricing, hours, and the couple of things people always ask before they book." },
+      { label: "Switch It On", title: "Switch It On", desc: "Once setup's saved, the line starts answering right away, no carrier approval pending, nothing to carry over from an old provider." },
+      { label: "Let the Calls Convert", title: "Let the Calls Convert", desc: "Every call is transcribed and scored the moment it ends, then routed into your calendar or CRM automatically, sitting there ready before you've checked back in." },
+    ],
+    whyIntro:
+      "A 312 number tells a caller you're planted in the Loop itself, not somewhere out in the suburbs, and that distinction still matters to plenty of clients who equate it with an established downtown presence.",
+    whyAnswerRates: [
+      { label: "Local 312 Number", pct: 86 },
+      { label: "Toll-Free 312-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "857", region: "Boston, MA" },
+      { code: "617", region: "Boston, MA" },
+      { code: "785", region: "Topeka, KS" },
+      { code: "415", region: "San Francisco, CA" },
+    ],
+    faqs: [
+      { q: "Where is the 312 area code located geographically?", a: "Downtown Chicago, covering the Loop, Gold Coast, Streeterville, River North, West Loop, and South Loop, all within Cook County." },
+      { q: "What time zone is the 312 area code in?", a: "Central Time (CT), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 312 vanity number?", a: "Yes, browse current openings and reserve a memorable or sequential pattern as part of setup." },
+      { q: "Do I need a physical office in Chicago to use a 312 number?", a: "No. AI-powered cloud calling handles everything, so your team works from wherever suits you, and the number itself is still the one that lands in a Chicago caller's phone." },
+      { q: "Can I have multiple 312 numbers for different marketing campaigns?", a: "Yes, set up a distinct number per campaign and track each one separately to see what's actually driving calls." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Professional and easygoing, closer to a seasoned front-desk person than a scripted phone system." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it hooks into your calendar and takes care of booking, shifting, or confirming appointments right there in the middle of the call." },
+    ],
+  },
+  "213": {
+    region: "Downtown Los Angeles, California",
+    timeZone: "Pacific Time (PT)",
+    majorCities: "Downtown LA, Koreatown, Chinatown",
+    overlayCode: "Overlay partners: 323 & 738",
+    numberPool: "800+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 213 Business Number | AI Answering for Los Angeles, CA",
+    seoDescription:
+      "Get a local 213 Downtown LA business number answered 24/7 by AI. Capture leads, book appointments, and build instant local credibility. Start free.",
+    canonicalSlug: "area-code-213-los-angeles-ca",
+    heroTitle: "Get a Los Angeles, CA 213 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 213 covers the historic core of Los Angeles, from Downtown and the Financial District through Koreatown and Chinatown. Put an AI receptionist behind a local 213 line and it fields the calls, keeps your calendar moving, and sorts the leads that matter from everything else, no matter the hour.",
+    trialCtaLabel: "Start 14-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Downtown LA Never Really Stops. Neither Should Your Phone Line.",
+    finalCtaDescription:
+      "Businesses across the city are already letting AI handle their calls day and night, turning what used to be missed opportunities into booked appointments.",
+    about: [
+      "Area code 213 serves the historic heart of Los Angeles. It's one of the original 86 area codes from 1947, and back then it stretched across the entire Southern California coast, San Diego included, long before anyone imagined the region would eventually need over a dozen separate codes.",
+      "A string of splits chipped away at it over the decades: Orange County and San Diego broke off in 1951, the San Fernando Valley followed in 1984, and West LA split away in 1991. By 1998, a new code, 323, took over the ring of neighborhoods surrounding what remained. Then in 2017, regulators reversed course on separation entirely, merging 213 and 323 into a shared overlay, and a third code, 738, joined that same complex in 2024. Three area codes now answer to the exact same downtown LA footprint, though 213 remains the one carrying the deepest cultural weight, practically shorthand for the city in film and music for generations.",
+    ],
+    coverage: [
+      { city: "Downtown LA / Historic Core", county: "Los Angeles", zips: "90012 – 90014", businesses: "~16,300" },
+      { city: "Koreatown", county: "Los Angeles", zips: "90005 – 90006", businesses: "~9,800" },
+      { city: "Westlake", county: "Los Angeles", zips: "90057", businesses: "~6,100" },
+      { city: "Chinatown", county: "Los Angeles", zips: "90012", businesses: "~2,900" },
+      { city: "Little Tokyo", county: "Los Angeles", zips: "90012", businesses: "~1,800" },
+      { city: "South Park", county: "Los Angeles", zips: "90015", businesses: "~4,600" },
+      { city: "Arts District", county: "Los Angeles", zips: "90013", businesses: "~3,200" },
+      { city: "Huntington Park", county: "Los Angeles", zips: "90255", businesses: "~3,700" },
+    ],
+    coverageNote:
+      "This covers 213's densest neighborhoods within a roughly 17-square-mile stretch of central LA. The footprint also extends into several southeast Los Angeles County cities, including Bell, Vernon, and Montebello.",
+    spamStats: {
+      reports: "2,310 total",
+      flaggedPrefixes: "213-228, 213-514",
+      trend: "Top 15% of safe codes",
+    },
+    spamIntro:
+      "Our diagnostic reports monitor active threat filters, STIR/SHAKEN registries, and spam complaint data reported by carriers across Los Angeles County, refreshed continuously rather than checked once and set aside.",
+    spamFix:
+      "213's near-mythical status in pop culture makes it a favorite target for spoofers, which means genuine downtown LA businesses sometimes get caught in the same default suspicion carriers apply to unverified VoIP traffic. A registered, verified local 213 line escapes most of that filtering, and the change in how often calls actually connect tends to show up within the first week or two.",
+    answerRates: [
+      { label: "Verified Local 213 Business Line", pct: 86 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 53 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 4 },
+    ],
+    sampleNumbers: ["(213) 228-6194", "(213) 514-8027", "(213) 361-9542", "(213) 807-5926"],
+    stepsIntro:
+      "No hardware to set up, no on-site technician needed. Everything happens through the builder, beginning to end.",
+    steps: [
+      { label: "Lock In a Number", title: "Lock In a Number", desc: "Look through what's currently open in the tight 213 pool. Inventory here is scarcer than most, so take what fits your budget and branding, or wait it out if you've got the time." },
+      { label: "Load In Your Business Details", title: "Load In Your Business Details", desc: "Cover the same ground you'd walk a new employee through, what you do, what it costs, when you're open, and the handful of things people ask before committing." },
+      { label: "Bring the Line Live", title: "Bring the Line Live", desc: "Save your configuration and the number starts answering right away, no carrier sign-off, nothing left over from a previous setup." },
+      { label: "Turn Calls Into Bookings", title: "Turn Calls Into Bookings", desc: "Every call gets transcribed and scored as soon as it ends, then dropped into your calendar or CRM automatically, ready whenever you check." },
+    ],
+    whyIntro:
+      "Few numbers carry as much built-in identity as 213, decades of film, music, and downtown business history have made it a kind of shorthand for Los Angeles itself, something the newer 323 and 738 overlays simply haven't accumulated yet.",
+    whyAnswerRates: [
+      { label: "Local 213 Number", pct: 87 },
+      { label: "Toll-Free 213-Area Number", pct: 25 },
+      { label: "Out-of-State Number", pct: 16 },
+      { label: "Unknown / VoIP", pct: 4 },
+    ],
+    surrounding: [
+      { code: "312", region: "Chicago, IL" },
+      { code: "507", region: "Rochester, MN" },
+      { code: "303", region: "Denver, CO" },
+      { code: "939", region: "San Juan, PR" },
+    ],
+    faqs: [
+      { q: "Where is the 213 area code located geographically?", a: "Downtown Los Angeles and its immediate neighborhoods, including Koreatown, Westlake, Chinatown, Little Tokyo, and the Arts District, plus a handful of southeast LA County cities like Huntington Park and Bell." },
+      { q: "What time zone is the 213 area code in?", a: "Pacific Time (PT), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 213 vanity number?", a: "Availability is tight given how compact the territory is, but you can search current openings and grab a memorable pattern if one happens to be free." },
+      { q: "Do I need a physical office in Los Angeles to use a 213 number?", a: "No. Everything runs through cloud-based AI calling, so you can be based wherever works for you while the number itself still reads as downtown LA." },
+      { q: "Can I have multiple 213 numbers for different marketing campaigns?", a: "Yes, though 213's pool is tight enough that plenty of businesses lean on 323 or 738 for overflow campaigns and save 213 for their main line." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Smooth and personable, the kind of tone you'd expect from someone who's genuinely good at their job, not a script being read aloud." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it plugs into your calendar and handles booking, moving, or confirming appointments mid-call." },
+    ],
+  },
+  "305": {
+    region: "Miami-Dade County & the Florida Keys",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Miami, Miami Beach, Coral Gables",
+    overlayCode: "Overlay partners: 786 & 645",
+    numberPool: "1,100+ numbers ready",
+    established: "1947",
+    seoTitle: "Miami 305 Number + AI Receptionist | Callacy",
+    seoDescription:
+      "Get a 305 number and an AI receptionist that never misses a call, day or night. Setup takes under 2 minutes. Start your free trial.",
+    canonicalSlug: "area-code-305-miami-fl",
+    heroTitle: "Get a Miami, FL 305 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 305 covers Miami-Dade County and the Florida Keys, from Miami Beach through Coral Gables and Hialeah. Put an AI receptionist on a local 305 line and it takes the calls, keeps your booking calendar moving, and flags the leads worth chasing, day or night, without anyone glued to the phone.",
+    trialCtaLabel: "Start 14-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Miami Runs Late. Make Sure Your Phone Line Does Too.",
+    finalCtaDescription:
+      "South Florida businesses are already handing their calls to AI, picking up leads at 2 a.m. that a voicemail box would have lost for good.",
+    about: [
+      "Area code 305 serves Miami-Dade County and the Florida Keys. It was Florida's very first area code, one of the original 86 from 1947, and it held that title alone, the only code the entire state needed, for its first six years on the books.",
+      "Growth eventually forced it to give ground. Fort Lauderdale and Broward County split off in 1995, narrowing 305 to Miami-Dade and the Keys, and by 1998 even that territory needed help, so 786 joined as an overlay. A third code, 645, followed in 2023 once demand outpaced even two codes combined. Through all of it, 305 has held onto something the newer overlays haven't matched, it's become a genuine local shorthand, the number South Florida claims as its own in music, sports, and everyday conversation.",
+    ],
+    coverage: [
+      { city: "Miami", county: "Miami-Dade", zips: "33101 – 33199", businesses: "~38,400" },
+      { city: "Miami Beach", county: "Miami-Dade", zips: "33139 – 33141", businesses: "~9,700" },
+      { city: "Coral Gables", county: "Miami-Dade", zips: "33134 – 33146", businesses: "~6,200" },
+      { city: "Hialeah", county: "Miami-Dade", zips: "33010 – 33018", businesses: "~11,300" },
+      { city: "Homestead", county: "Miami-Dade", zips: "33030 – 33035", businesses: "~4,100" },
+      { city: "Kendall", county: "Miami-Dade", zips: "33156 – 33183", businesses: "~7,600" },
+      { city: "Key Largo", county: "Monroe", zips: "33037", businesses: "~1,400" },
+      { city: "Key West", county: "Monroe", zips: "33040", businesses: "~2,200" },
+    ],
+    coverageNote:
+      "This covers 305's largest population centers. The full footprint spans all of Miami-Dade County and stretches south through Monroe County into the Florida Keys.",
+    spamStats: {
+      reports: "1,960 total",
+      flaggedPrefixes: "305-224, 305-467",
+      trend: "Top 20% of safe codes",
+    },
+    spamIntro:
+      "Our diagnostic reports monitor active threat filters, STIR/SHAKEN registries, and spam complaint data reported by carriers across South Florida, refreshed continuously rather than checked once and set aside.",
+    spamFix:
+      "305's fame cuts both ways, its recognizability makes it an appealing target for spoofers, and that puts genuine Miami businesses in the same default suspicion bucket carriers apply to unverified VoIP traffic. A verified, registered local 305 line largely sidesteps that filtering, and the improvement in answer rates tends to show up within the first couple of weeks.",
+    answerRates: [
+      { label: "Verified Local 305 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(305) 224-6083", "(305) 467-8215", "(305) 371-9546", "(305) 812-5937"],
+    stepsIntro:
+      "No hardware to unpack, no technician showing up at your office. Setup runs entirely through the builder from start to finish.",
+    steps: [
+      { label: "Pick a Number", title: "Pick a Number", desc: "Look through what's live in the 305 pool right now. A basic sequence is easy enough to grab, or wait a bit if you want something more distinctive." },
+      { label: "Set Up Your AI", title: "Set Up Your AI", desc: "Cover the same ground you'd walk a new hire through, what you offer, pricing, hours, and the questions that come up before people decide to book." },
+      { label: "Go Live", title: "Go Live", desc: "Once you confirm setup, the line starts answering immediately, no carrier approval pending, nothing carried over from an old provider." },
+      { label: "Convert the Calls", title: "Convert the Calls", desc: "Every call gets transcribed and scored right as it ends, then dropped into your calendar or CRM automatically, sorted and waiting for you." },
+    ],
+    whyIntro:
+      "A 305 number carries something 786 and 645 simply can't replicate, generations of local identity baked into music, sports, and everyday Miami culture, the kind of recognition that tells a customer this business has genuine roots in the city.",
+    whyAnswerRates: [
+      { label: "Local 305 Number", pct: 87 },
+      { label: "Toll-Free 305-Area Number", pct: 25 },
+      { label: "Out-of-State Number", pct: 16 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "212", region: "New York, NY" },
+      { code: "218", region: "Duluth, MN" },
+      { code: "415", region: "San Francisco, CA" },
+      { code: "507", region: "Rochester, MN" },
+    ],
+    faqs: [
+      { q: "Where is the 305 area code located geographically?", a: "Miami-Dade County and the Florida Keys, covering Miami, Miami Beach, Coral Gables, Hialeah, Homestead, Kendall, Key Largo, and Key West." },
+      { q: "What time zone is the 305 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 305 vanity number?", a: "Yes, browse what's currently open and reserve a memorable or sequential pattern during setup." },
+      { q: "Do I need a physical office in Miami to use a 305 number?", a: "No. It's all handled through cloud-based AI calling, which means you can be located wherever makes sense for you, while the number itself still reads as Miami on a caller's screen." },
+      { q: "Can I have multiple 305 numbers for different marketing campaigns?", a: "Yes, keep a distinct number behind each campaign and track them on their own so you can pinpoint exactly which one's bringing in calls." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Warm and confident, closer to talking with an experienced receptionist than working through an automated system." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it links up with your calendar and takes care of booking, rescheduling, or confirming appointments mid-call." },
+    ],
+  },
+  "404": {
+    region: "Metro Atlanta, Georgia",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Atlanta, Sandy Springs, Decatur",
+    overlayCode: "Overlay partners: 678, 470 & 943",
+    numberPool: "1,200+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 404 | Atlanta Business Phone Numbers",
+    seoDescription:
+      "Claim a local 404 number for your Atlanta business. AI answers every call, books appointments, and qualifies leads, 24/7. No setup fees.",
+    canonicalSlug: "area-code-404-atlanta-ga",
+    heroTitle: "Get an Atlanta, GA 404 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 404 covers core Atlanta, inside the I-285 perimeter, reaching Midtown, Buckhead, Decatur, and Sandy Springs. Set an AI receptionist behind a local 404 line, and it fields the calls, keeps appointments booking themselves, and separates real opportunities from the rest, whether the office is open or closed for the night.",
+    trialCtaLabel: "Start 14-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Atlanta Traffic Might Slow You Down. Your Phone Line Doesn't Have To.",
+    finalCtaDescription:
+      "Metro Atlanta businesses are already letting AI take their calls day and night, catching leads that a voicemail box would otherwise lose.",
+    about: [
+      "Area code 404 serves core Atlanta and the neighborhoods inside the I-285 perimeter. It was Georgia's first and only area code from 1947, and for its first several years it covered the whole state without any competition.",
+      "The state's growth chipped away at that single-code arrangement over time: the southern and central regions split off into 912 in 1954, and Atlanta's own suburbs broke away into 770 in 1995, narrowing 404 down to the urban core. Even that trimmed footprint didn't last long, 678 arrived as an overlay in 1998 covering both 404 and 770, then 470 joined in 2001, and 943 rounded things out in 2022. Four codes now answer to the same combined Atlanta metro territory, though a 404 number still reads as the one tied to the city's actual core rather than its ring of suburbs.",
+    ],
+    coverage: [
+      { city: "Downtown/Midtown Atlanta", county: "Fulton", zips: "30303 – 30309", businesses: "~24,600" },
+      { city: "Buckhead", county: "Fulton", zips: "30305 – 30326", businesses: "~9,100" },
+      { city: "Sandy Springs", county: "Fulton", zips: "30328", businesses: "~6,700" },
+      { city: "Decatur", county: "DeKalb", zips: "30030", businesses: "~4,300" },
+      { city: "East Point", county: "Fulton", zips: "30344", businesses: "~2,900" },
+      { city: "Tucker", county: "DeKalb", zips: "30084", businesses: "~3,100" },
+      { city: "College Park", county: "Fulton", zips: "30337", businesses: "~2,200" },
+    ],
+    coverageNote:
+      "This covers 404's densest neighborhoods, largely inside the I-285 perimeter across Fulton and DeKalb counties. The full combined footprint with its overlays reaches much further into metro Atlanta.",
+    spamStats: {
+      reports: "1,860 total",
+      flaggedPrefixes: "404-219, 404-473",
+      trend: "Top 20% of safe codes",
+    },
+    spamIntro:
+      "Our diagnostic reports scan active threat filters, STIR/SHAKEN registries, and spam complaint data reported by carriers across metro Atlanta, refreshed continuously rather than checked once and set aside.",
+    spamFix:
+      "404's decades of recognition make it a frequent target for spoofers, and genuine Atlanta businesses end up in the same default bucket of suspicion reserved for unverified VoIP traffic. Getting a local 404 line properly registered clears most of that automatically, and the shift in answer rates is usually obvious within the first week or two.",
+    answerRates: [
+      { label: "Verified Local 404 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(404) 219-6058", "(404) 473-8214", "(404) 361-9527", "(404) 806-5943"],
+    stepsIntro:
+      "Nothing to install, no site visit required. Setup happens entirely within the builder, one sitting from start to finish.",
+    steps: [
+      { label: "Grab a Number", title: "Grab a Number", desc: "Take a look at what's live in the 404 pool. A basic sequence gets the job done, or hold out briefly for something more distinctive." },
+      { label: "Set Up Your AI", title: "Set Up Your AI", desc: "Cover what a new employee would need on day one, services, pricing, hours, and the questions that tend to come up before someone books." },
+      { label: "Bring It Live", title: "Bring It Live", desc: "Once configuration is saved, the number starts answering right away, no carrier sign-off pending, nothing left over from a prior setup." },
+      { label: "Let Calls Convert", title: "Let Calls Convert", desc: "Every call gets transcribed and scored as it wraps, then routed automatically into your calendar or CRM, sorted and waiting." },
+    ],
+    whyIntro:
+      "A 404 number still signals something the newer overlays haven't caught up to, decades of association with Atlanta's actual urban core rather than its suburbs, a distinction plenty of clients notice without realizing why.",
+    whyAnswerRates: [
+      { label: "Local 404 Number", pct: 86 },
+      { label: "Toll-Free 404-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "617", region: "Boston, MA" },
+      { code: "303", region: "Denver, CO" },
+      { code: "203", region: "Bridgeport, CT" },
+      { code: "857", region: "Boston, MA" },
+    ],
+    faqs: [
+      { q: "Where is the 404 area code located geographically?", a: "Core Atlanta inside the I-285 perimeter, covering Downtown, Midtown, Buckhead, Sandy Springs, Decatur, East Point, Tucker, and College Park." },
+      { q: "What time zone is the 404 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 404 vanity number?", a: "Yes, search what's currently available and reserve a memorable or sequential pattern during setup." },
+      { q: "Do I need a physical office in Atlanta to use a 404 number?", a: "No. Everything runs on cloud-based AI calling, so your team can sit anywhere, and the number itself is still what an Atlanta caller sees ringing through." },
+      { q: "Can I have multiple 404 numbers for different marketing campaigns?", a: "Yes, run a separate line per campaign and check each one's performance on its own to spot what's actually working." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Friendly and composed, more like an experienced front-desk hire than an automated system reading a script." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it links directly to your calendar and handles booking, moving, or confirming appointments while the call is happening." },
+    ],
+  },
 };
 
 function genericAbout(d: { city: string; stateName: string; code: string }): string[] {
@@ -981,10 +1315,14 @@ export function getAreaCode(code: string): AreaCodeData | null {
     trialCtaLabel: detail.trialCtaLabel,
     finalCtaLabel: detail.finalCtaLabel,
     spamStats: detail.spamStats,
+    spamIntro: detail.spamIntro,
+    spamFix: detail.spamFix,
     answerRates: detail.answerRates,
     whyIntro: detail.whyIntro,
     whyAnswerRates: detail.whyAnswerRates,
     sampleNumbers: detail.sampleNumbers,
+    stepsIntro: detail.stepsIntro,
+    steps: detail.steps,
     finalCtaTitle: detail.finalCtaTitle,
     finalCtaDescription: detail.finalCtaDescription,
   };

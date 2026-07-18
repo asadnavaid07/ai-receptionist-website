@@ -67,6 +67,8 @@ export default function AreaCodeDetail({ code }: { code: string }) {
   const [activeStep, setActiveStep] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  const steps = data?.steps ?? STEPS;
+
   const canonicalPath = getAreaCodePath(code);
   // A code with its own slug (e.g. /area-code/212-manhattan-ny) must not also
   // resolve at the bare /area-code/212 URL — that's duplicate content, so the
@@ -161,9 +163,6 @@ export default function AreaCodeDetail({ code }: { code: string }) {
                 <div className="mt-8 flex flex-col sm:flex-row gap-3">
                   <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition-transform hover:scale-105">
                     {data.trialCtaLabel ?? "Start 14-Day Free Trial →"}
-                  </a>
-                  <a href="/area-code" className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 dark:border-white/15 bg-white dark:bg-white/5 px-7 py-3 text-sm font-bold text-black dark:text-white hover:bg-gray-50 dark:hover:bg-white/10 transition-colors">
-                    Try AI Demo
                   </a>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-500 dark:text-gray-400">
@@ -303,7 +302,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
             <div className="text-center max-w-2xl mx-auto mb-14">
               <span className="text-[11px] font-bold uppercase tracking-widest text-red-400">Reputational Intelligence</span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-2">Is Area Code {data.code} Associated with Spam?</h2>
-              <p className="mt-4 text-gray-400">Our live diagnostic reports compile active threat filters, STIR/SHAKEN regulatory registries, and spam complaints across {data.stateName} telecom carriers.</p>
+              <p className="mt-4 text-gray-400">{data.spamIntro ?? `Our live diagnostic reports compile active threat filters, STIR/SHAKEN regulatory registries, and spam complaints across ${data.stateName} telecom carriers.`}</p>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8 items-start">
@@ -336,7 +335,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-red-400">The Answer Rate Ranking</span>
                 <h3 className="text-2xl font-bold mt-2 mb-3">Why Legitimate Businesses Still Get Screened — and How to Fix It</h3>
-                <p className="text-gray-400 text-[15px] mb-6">Even though the {data.code} area code is extremely safe, major carriers flag unverified out-of-state or VoIP trunks as "Spam Likely." Pairing a verified local {data.code} line with Callacy's compliant calling registry drives instant answers.</p>
+                <p className="text-gray-400 text-[15px] mb-6">{data.spamFix ?? `Even though the ${data.code} area code is extremely safe, major carriers flag unverified out-of-state or VoIP trunks as "Spam Likely." Pairing a verified local ${data.code} line with Callacy's compliant calling registry drives instant answers.`}</p>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-4">
                   {(data.answerRates
                     ? data.answerRates.map((r, i) => ({ ...r, color: SPAM_RATE_COLORS[i] ?? SPAM_RATE_COLORS[SPAM_RATE_COLORS.length - 1] }))
@@ -371,12 +370,12 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               Get Your Local {data.code} Line Configured in{" "}
               <span className="bg-gradient-to-r from-red-500 to-rose-600 bg-clip-text text-transparent">4 Simple Steps</span>
             </h2>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">No software engineering or complicated telephone routing hardware required. Set up your AI receptionist dynamically inside our interactive builder.</p>
+            <p className="mt-4 text-gray-600 dark:text-gray-400">{data.stepsIntro ?? "No software engineering or complicated telephone routing hardware required. Set up your AI receptionist dynamically inside our interactive builder."}</p>
           </div>
 
           {/* Step tabs */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-8">
-            {STEPS.map((s, i) => (
+            {steps.map((s, i) => (
               <button
                 key={s.label}
                 onClick={() => setActiveStep(i)}
@@ -402,8 +401,8 @@ export default function AreaCodeDetail({ code }: { code: string }) {
           >
             <div>
               <div className="text-[11px] font-bold uppercase tracking-widest text-red-500 mb-2">Step 0{activeStep + 1}</div>
-              <h3 className="text-2xl font-bold mb-3">{STEPS[activeStep].title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{STEPS[activeStep].desc}</p>
+              <h3 className="text-2xl font-bold mb-3">{steps[activeStep].title}</h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{steps[activeStep].desc}</p>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/40 p-6">
               {activeStep === 0 && (
