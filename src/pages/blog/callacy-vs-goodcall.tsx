@@ -26,6 +26,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
+import ExploreAISummary from "@/components/blog/ExploreAISummary";
+import SharePost from "@/components/blog/SharePost";
 
 import {
   seoMetadata,
@@ -339,6 +341,11 @@ export default function CallacyVsGoodcallComparison() {
                 >
                   {heroData.ctas.secondary}
                 </button>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-start gap-x-10 gap-y-4 border-t border-gray-200 dark:border-white/10 pt-6">
+                <ExploreAISummary compact url="https://callacy.com/comaprison/smithai-vs-goodcall" title="Smith.ai vs Goodcall" />
+                <SharePost compact url="https://callacy.com/comaprison/smithai-vs-goodcall" title="Smith.ai vs Goodcall" heading="Share this page" />
               </div>
 
               {/* Highlight pills */}

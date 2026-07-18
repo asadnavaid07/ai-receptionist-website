@@ -18,6 +18,8 @@ import {
   X,
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
+import ExploreAISummary from "@/components/blog/ExploreAISummary";
+import SharePost from "@/components/blog/SharePost";
 import {
   callacyRow,
   comparisonCards,
@@ -151,12 +153,12 @@ export default function ComparisonPage() {
                   See Callacy Pricing
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-                <a
-                  href="#price-comparison"
-                  className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-7 py-3.5 text-sm font-semibold text-gray-900 transition hover:border-gray-300 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-950 dark:text-white dark:hover:bg-gray-900"
-                >
-                  Jump to price table
-                </a>
+               
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-4 border-t border-gray-200 dark:border-white/10 pt-6">
+                <ExploreAISummary compact url="https://callacy.com/comparison" title="Callacy vs Competitors — The honest comparison" />
+                <SharePost compact url="https://callacy.com/comparison" title="Callacy vs Competitors — The honest comparison" heading="Share this page" />
               </div>
             </div>
 

@@ -7,6 +7,8 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import OtherComparisons from "./other-comparisons";
+import ExploreAISummary from "@/components/blog/ExploreAISummary";
+import SharePost from "@/components/blog/SharePost";
 
 const PUBLISHED = "17 July 2026";
 const AUTHOR = "Callacy Editorial";
@@ -221,6 +223,11 @@ export default function CallacyVsRosieAi() {
               <button onClick={() => scrollTo("pricing-section")} className="cursor-pointer rounded-lg border border-gray-200 bg-white px-6 py-3 font-bold text-gray-800 shadow-sm transition-all hover:translate-y-[-1.5px] hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-950 dark:text-white">
                 See pricing
               </button>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-4 border-t border-gray-200 dark:border-white/10 pt-6">
+              <ExploreAISummary compact url="https://callacy.com/comparison/callacy-vs-rosie-ai" title="Callacy vs Rosie AI" />
+              <SharePost compact url="https://callacy.com/comparison/callacy-vs-rosie-ai" title="Callacy vs Rosie AI" heading="Share this page" />
             </div>
 
             <div className="pt-6">
