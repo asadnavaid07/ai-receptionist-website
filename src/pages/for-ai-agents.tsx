@@ -7,7 +7,7 @@ import { useSEO } from "@/lib/seo";
 import {
   ArrowRight, Bot, ShieldCheck, Plug, Zap, Check,
   Headphones, PhoneCall, UserCheck, Calendar, Database, MessageSquare,
-  UserPlus, Link2, KeyRound, PhoneIncoming, type LucideIcon,
+  UserPlus, Link2, KeyRound, PhoneIncoming, Terminal, type LucideIcon,
 } from "lucide-react";
 
 const CAPABILITIES: { title: string; description: string; icon: LucideIcon; href: string }[] = [
@@ -88,9 +88,11 @@ export default function ForAiAgents() {
               <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="gap-2">Start Free Trial <ArrowRight className="h-4 w-4" /></Button>
               </a>
-              <Link href="/docs">
-                <Button size="lg" variant="outline">View Docs</Button>
-              </Link>
+              <a href="/llms.txt" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="gap-2 bg-white text-black hover:bg-white/90">
+                  <Terminal className="h-4 w-4" /> View llms.txt
+                </Button>
+              </a>
             </div>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
