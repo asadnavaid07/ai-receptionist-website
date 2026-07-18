@@ -584,18 +584,8 @@ export default function CallacyVsDialzara() {
 
       {/* ── OTHER COMPARISONS ────────────────────────────────────────────── */}
       <OtherComparisons current="callacy-vs-dialzara" />
+      
 
-      {/* ── DISCLOSURE ───────────────────────────────────────────────────── */}
-      <Section tinted>
-        <SectionHead eyebrow="Explore More" title="Compare Callacy With Other AI Phone Services" />
-        <a
-          href="/comparison/callacy-vs-smith-ai"
-          className="group flex items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-5 font-semibold text-gray-800 transition hover:border-brand-300 hover:text-brand-700 hover:shadow-sm dark:border-gray-800 dark:bg-gray-950 dark:text-gray-200 dark:hover:border-brand-800 dark:hover:text-brand-400"
-        >
-          <span>Callacy vs Smith.ai</span>
-          <ArrowRight className="h-5 w-5 shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-brand-600" />
-        </a>
-      </Section>
 
       <section className="bg-white px-4 py-8 dark:bg-black">
         <div className="mx-auto max-w-5xl space-y-4">
