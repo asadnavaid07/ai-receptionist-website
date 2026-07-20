@@ -91,12 +91,12 @@ export default function AlternativePage({ slug }: { slug: string }) {
   const { competitor, competitorShort, hero, competitorCard, callacyCard, finalCta } = data;
 
   return (
-    <div className="h-screen overflow-y-auto bg-white dark:bg-black font-sans selection:bg-red-100 selection:text-red-900 scroll-smooth snap-y snap-proximity">
+    <div className="min-h-screen bg-white dark:bg-black font-sans selection:bg-red-100 selection:text-red-900 scroll-smooth">
 
       <PublicHeader />
 
       {/* -------------------- 1. HERO SECTION -------------------- */}
-      <section className="relative min-h-screen flex items-center snap-start pt-24 pb-16 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white dark:from-gray-950 dark:via-black dark:to-black">
+      <section className="relative flex items-center snap-start pt-40 pb-20 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white dark:from-gray-950 dark:via-black dark:to-black">
         <div className="absolute top-1/4 right-0 w-96 h-96 bg-red-100/30 dark:bg-red-500/10 rounded-full blur-3xl -z-10"></div>
         <div className="absolute bottom-10 left-10 w-72 h-72 bg-blue-50/50 dark:bg-blue-500/5 rounded-full blur-3xl -z-10"></div>
 
@@ -107,9 +107,15 @@ export default function AlternativePage({ slug }: { slug: string }) {
               {hero.badge}
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display mb-4 leading-tight">
               Best <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">{hero.headlineHighlight}</span> Alternative
             </h1>
+
+            {hero.savingsLine && (
+              <p className="text-lg sm:text-xl md:text-2xl font-bold font-display text-slate-800 dark:text-gray-100 tracking-tight mb-6">
+                {hero.savingsLine}
+              </p>
+            )}
 
             <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-gray-400 font-normal leading-relaxed max-w-3xl mx-auto mb-8">
               {hero.description}
@@ -127,10 +133,10 @@ export default function AlternativePage({ slug }: { slug: string }) {
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-semibold text-slate-400 dark:text-gray-500">
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm sm:text-base md:text-lg font-semibold text-slate-500 dark:text-gray-400">
               {hero.trustBadges.map((badge) => (
-                <div key={badge} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-red-500" />
+                <div key={badge} className="flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-red-500 shrink-0" />
                   {badge}
                 </div>
               ))}
@@ -140,7 +146,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
       </section>
 
       {/* -------------------- 1b. PRICING HEAD-TO-HEAD -------------------- */}
-      <section className="relative min-h-screen flex items-center snap-start py-20 bg-white dark:bg-black" id="pricing-head-to-head">
+      <section className="relative flex items-center snap-start pt-4 pb-20 bg-white dark:bg-black" id="pricing-head-to-head">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">

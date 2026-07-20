@@ -70,6 +70,8 @@ export interface AlternativeLandingData {
     badge: string;
     /** Rendered as: Best <highlight> Alternative */
     headlineHighlight: string;
+    /** Short savings claim shown directly beneath the H1. Omit to hide. */
+    savingsLine?: string;
     description: string;
     trustBadges: string[];
   };
@@ -195,6 +197,7 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
     hero: {
       badge: "The Intelligent Voice Answering Service Built for Scale",
       headlineHighlight: "Ruby Receptionist",
+      savingsLine: "Callacy offers the same features for 75% OFF",
       description:
         "Why pay hundreds of dollars for limited human minutes and busy hold lines? Callacy handles 24/7 client booking, FAQ resolution, and smart lead routing instantly on the first ring—at 90% less cost than Ruby Receptionists.",
       trustBadges: ["No Credit Card Required", "Set Up in under 10 Minutes", "HIPAA / GDPR Compliant"],
