@@ -28,6 +28,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/ai-voice-agent-roofing-inbound-outbound-calls",
+    title: "AI Voice Agents for Roofers: Emergency Calls and Outbound Quotes",
+    excerpt: "See how an AI voice agent handles emergency roofing calls and automated outbound quote follow-ups.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Roofing",
+    readTime: "18 min",
+  }, {
     slug: "/au/blog/ai-job-management-for-aussie-tradies",
     title: "The Future of AI Job Management for Aussie Tradies",
     excerpt: "See how AI job management helps tradies with quoting, scheduling, invoicing, and missed calls.",
