@@ -311,6 +311,20 @@ export const comparisonCards: ComparisonCard[] = [
       "Compare Callacy's instant, concurrent AI front desk with included automation against Ruby's premium per-minute live human answering service.",
     href: "/comparison/callacy-vs-ruby-receptionists",
   },
+  {
+    competitor: "Phonely",
+    tagline: "Starter capped at 50 calls, ~3x jump to Professional",
+    description:
+      "Compare Callacy's gradually scaling per-minute front desk with quoting and invoicing against Phonely's steep per-call tier jumps.",
+    href: "/comparison/callacy-vs-phonely",
+  },
+  {
+    competitor: "Numa",
+    tagline: "Dealership-specific voice and messaging, quote-only pricing",
+    description:
+      "Compare Callacy's general-purpose front desk with published pricing against Numa's automotive dealership voice and messaging platform.",
+    href: "/comparison/callacy-vs-numa",
+  },
 ];
 
 export const hiringColumns = [
