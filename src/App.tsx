@@ -114,6 +114,9 @@ const CallacyVsUpfirstComparison = lazy(() => import("@/pages/comparisonblogs/ca
 const CallacyVsRubyComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-ruby-receptionists"));
 const CallacyVsPhonelyComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-phonely"));
 const CallacyVsNumaComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-numa"));
+const CallacyVsWelcoComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-welco"));
+const CallacyVsGrasshopperComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-grasshopper"));
+const AlternativePage = lazy(() => import("@/pages/alternatives/alternative-page"));
 // const CallacyVsDialzaraComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-dialzara"));
 const AreaCodePage = lazy(() => import("@/pages/area-code"));
 const AreaCodeDetail = lazy(() => import("@/pages/area-code-detail"));
@@ -592,6 +595,9 @@ export default function App() {
           <Route path="/comparison/callacy-vs-ruby-receptionists">{() => <CallacyVsRubyComparison />}</Route>
           <Route path="/comparison/callacy-vs-phonely">{() => <CallacyVsPhonelyComparison />}</Route>
           <Route path="/comparison/callacy-vs-numa">{() => <CallacyVsNumaComparison />}</Route>
+          <Route path="/comparison/callacy-vs-welco">{() => <CallacyVsWelcoComparison />}</Route>
+          <Route path="/comparison/callacy-vs-grasshopper">{() => <CallacyVsGrasshopperComparison />}</Route>
+          <Route path="/alternative/:slug">{(params) => <AlternativePage slug={params.slug} />}</Route>
           <Route path="/comparison/callacy-vs-dialzara">{() => <CallacyVsDialzaraComparison />}</Route>
           <Route path="/uk/comparison">{() => <ComparisonPage />}</Route>
           <Route path="/au/comparison">{() => <ComparisonPage />}</Route>

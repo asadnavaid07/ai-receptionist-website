@@ -502,8 +502,11 @@ export default function ComparisonPage() {
             <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {priceRows.map((row) => {
                 const label = row.shortName ?? row.name;
-                const href = row.comparisonHref ?? "#price-comparison";
-                const hasPage = Boolean(row.comparisonHref);
+                // Cards read "<name> Alternative", so a dedicated
+                // /alternative/:slug page wins when one is published.
+                const altHref = row.alternativeSlug ? `/alternative/${row.alternativeSlug}` : undefined;
+                const href = altHref ?? row.comparisonHref ?? "#price-comparison";
+                const hasPage = Boolean(altHref ?? row.comparisonHref);
 
                 const inner = (
                   <>

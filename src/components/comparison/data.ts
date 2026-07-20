@@ -28,6 +28,13 @@ export interface PriceRow {
    * table on /comparison rather than to a 404.
    */
   comparisonHref?: string;
+  /**
+   * Slug of a dedicated /alternative/:slug landing page, when published.
+   * The alternatives directory cards prefer this over comparisonHref, since
+   * those cards read "<name> Alternative". Add the slug here once its entry
+   * exists in src/pages/alternatives/data/landingData.ts.
+   */
+  alternativeSlug?: string;
   /** Short label for the alternatives directory, e.g. "Smith.ai". */
   shortName?: string;
 }
@@ -82,6 +89,7 @@ export const priceRows: PriceRow[] = [
   },
   {
     name: "Ruby Receptionists",
+    alternativeSlug: "ruby-receptionists",
     group: "human",
     monthly: "$245/mo",
     annual: "$2,940/year",
@@ -324,6 +332,20 @@ export const comparisonCards: ComparisonCard[] = [
     description:
       "Compare Callacy's general-purpose front desk with published pricing against Numa's automotive dealership voice and messaging platform.",
     href: "/comparison/callacy-vs-numa",
+  },
+  {
+    competitor: "Welco",
+    tagline: "Just 60 minutes on the $39/mo Starter tier",
+    description:
+      "Compare Callacy's 500-minute Starter tier with quoting and invoicing against Welco's tight 60-minute entry plan and overage exposure.",
+    href: "/comparison/callacy-vs-welco",
+  },
+  {
+    competitor: "Grasshopper",
+    tagline: "Virtual number and voicemail, doesn't answer calls",
+    description:
+      "Compare Callacy's AI front desk that actually answers and converses against Grasshopper's call forwarding and voicemail system.",
+    href: "/comparison/callacy-vs-grasshopper",
   },
 ];
 

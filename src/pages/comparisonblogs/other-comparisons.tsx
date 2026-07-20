@@ -23,6 +23,8 @@ export const COMPARISON_BLOGS = [
   { slug: "callacy-vs-ruby-receptionists", label: "Callacy vs Ruby Receptionists" },
   { slug: "callacy-vs-phonely", label: "Callacy vs Phonely" },
   { slug: "callacy-vs-numa", label: "Callacy vs Numa" },
+  { slug: "callacy-vs-welco", label: "Callacy vs Welco" },
+  { slug: "callacy-vs-grasshopper", label: "Callacy vs Grasshopper" },
 ];
 
 export default function OtherComparisons({ current }: { current: string }) {
