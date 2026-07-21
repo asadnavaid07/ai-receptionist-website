@@ -108,7 +108,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display mb-4 leading-tight">
-              Best <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">{hero.headlineHighlight}</span> Alternative
+              The Best <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">{hero.headlineHighlight}</span> Alternative
             </h1>
 
             {hero.savingsLine && (
@@ -219,7 +219,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
                   rel="noopener noreferrer"
                   className="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3.5 px-4 rounded-xl text-center text-sm shadow-md transition-colors cursor-pointer block"
                 >
-                  Start Saving Now
+                  Start Saving Today
                 </a>
               </div>
 
@@ -233,10 +233,10 @@ export default function AlternativePage({ slug }: { slug: string }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center max-w-xl mx-auto">
             <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white">
-              Compare Monthly Costs Real-Time
+              See Your Savings Instantly
             </h3>
             <p className="text-slate-500 dark:text-gray-400 text-xs sm:text-sm mt-1">
-              Adjust the slider below to see how the billing gaps widen as your call volumes grow.
+              Move the slider to match how many calls your business handles, and watch the difference add up.
             </p>
           </div>
           <InteractiveSimulator competitorName={competitor} pricing={data.simulator} />
@@ -249,13 +249,13 @@ export default function AlternativePage({ slug }: { slug: string }) {
 
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 px-3 py-1 rounded-full">
-              Side-By-Side Comparison
+              Feature Comparison
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight mt-4 mb-4">
               Callacy vs. {competitor}
             </h2>
             <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-              Before committing to long-term high monthly retainers, look closely at how our features stack up against traditional receptionist models.
+              Before you sign a long-term contract, see how the two actually stack up feature by feature.
             </p>
           </div>
 
@@ -314,7 +314,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
           </div>
 
           <div className="mt-6 text-center text-slate-400 dark:text-gray-500 text-xs">
-            * Comparison parameters are based on standard public offering specs as of July 2026.
+            Comparison based on publicly listed pricing and plan details as of 2026.
           </div>
         </div>
       </section>
@@ -325,13 +325,13 @@ export default function AlternativePage({ slug }: { slug: string }) {
 
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400 bg-red-100/50 dark:bg-red-950/40 px-3 py-1 rounded-full">
-              SaaS Pain Points Resolved
+              Common Pain Points, Solved
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight mt-4 mb-4">
-              Why Businesses Switch from {competitorShort}
+              Why Teams Are Leaving Ruby Receptionists Behind
             </h2>
             <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-              Traditional off-site reception companies face systematic bottlenecks that frustrate customers and drain operations budgets. Here is how Callacy solves them.
+              Traditional answering services come with the same recurring problems. Here's how Callacy fixes each one.
             </p>
           </div>
 
@@ -378,13 +378,13 @@ export default function AlternativePage({ slug }: { slug: string }) {
 
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 px-3 py-1 rounded-full">
-              Engineered for Conversion
+              Built for Real Business, Not a Demo
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight mt-4 mb-4">
-              All the Bells &amp; Whistles. None of the Bloat.
+              Every Feature You Need. Nothing You Don't.
             </h2>
             <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-              We did not compromise on features. Callacy handles advanced routing, live context syncing, and direct operations out of the box.
+              We didn't strip down the essentials to hit a low price. Callacy handles complex routing, keeps full call history, and works with the tools you already run your business on.
             </p>
           </div>
 
@@ -426,13 +426,13 @@ export default function AlternativePage({ slug }: { slug: string }) {
 
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400 bg-red-100/50 dark:bg-red-950/40 px-3 py-1 rounded-full">
-              Zero Friction Integration
+              Zero Friction Setup
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight mt-4 mb-4">
-              Get Started in 3 Simple Steps
+              Live in Three Simple Steps
             </h2>
             <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-              No technical barrier or long-winded contracts. You can deploy your Callacy virtual voice receptionist to live phone lines today.
+              No developers, no long contracts. Most businesses have Callacy answering calls the same day they sign up.
             </p>
           </div>
 
@@ -470,7 +470,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
 
           <div className="mt-10 text-center bg-white dark:bg-black border border-slate-100 dark:border-gray-800 max-w-lg mx-auto p-4 rounded-xl shadow-sm dark:shadow-none text-xs font-semibold text-slate-500 dark:text-gray-400 flex items-center justify-center gap-2">
             <Lock className="w-4 h-4 text-red-500" />
-            <span>Secure integration • Port back or stop forwarding at any time.</span>
+            <span>Full setup usually takes less than a day.</span>
           </div>
 
         </div>

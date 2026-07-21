@@ -211,10 +211,10 @@ export default function InteractiveSimulator({ competitorName, pricing }: Intera
         </div>
 
         <h3 className="text-2xl font-bold font-display text-slate-900 dark:text-white tracking-tight mb-2">
-          Calculate Your Instant Savings
+          Cost Calculator
         </h3>
         <p className="text-slate-500 dark:text-gray-400 text-sm mb-6">
-          {competitorName} charges by cumulative billed minutes. Callacy's cloud AI scales instantly with call quantity. Drag the slider to compare.
+          Move the slider to match how many calls your business handles, and watch the difference add up.
         </p>
 
         {/* Slider Input */}
@@ -284,10 +284,10 @@ export default function InteractiveSimulator({ competitorName, pricing }: Intera
                 Total Annual Value
               </span>
               <div className="text-2xl font-black text-slate-900 dark:text-white tracking-tight font-display my-0.5">
-                Save ${yearlySavings.toLocaleString()} / year
+                Save roughly ${yearlySavings.toLocaleString()} a year
               </div>
               <p className="text-red-800 dark:text-red-300 text-xs font-medium leading-relaxed">
-                That's a <span className="font-bold underline">{Math.round((monthlySavings / rubyCost) * 100)}% budget reduction</span> you can reinvest into marketing or product development.
+                Based on average per-minute overage charges reported by legacy receptionist plans.
               </p>
             </div>
           </div>
@@ -301,7 +301,7 @@ export default function InteractiveSimulator({ competitorName, pricing }: Intera
             rel="noopener noreferrer"
             className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-gray-200 dark:text-black text-white font-semibold py-3 px-4 rounded-xl text-center text-sm shadow-md transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer"
           >
-            Claim Your Free Trial
+            Get My Free Trial
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
           <span className="text-[11px] text-slate-400 dark:text-gray-500 text-center block">

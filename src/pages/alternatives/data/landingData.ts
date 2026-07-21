@@ -119,39 +119,39 @@ export const CHOOSE_CALLACY_FEATURES: ChoiceFeatureItem[] = [
   {
     id: "ai-recep",
     title: "AI Receptionist",
-    description: "An ultra-realistic, context-aware voice assistant customized for your brand. It speaks naturally, handles objections, and answers instantly.",
+    description: "Trained on your business, your tone, and your services. It sounds natural, handles objections, and answers questions the way your best staff member would.",
     iconName: "Bot",
     badge: "Most Popular"
   },
   {
     id: "booking",
     title: "Appointment Booking",
-    description: "Connects securely with your booking calendar. Callacy directly checks open slots and schedules meetings on the call.",
+    description: "Connects straight to your calendar. Callacy books, reschedules, and confirms appointments while you focus on the actual work.",
     iconName: "Calendar"
   },
   {
     id: "routing",
     title: "Smart Call Routing",
-    description: "Uses custom logic to qualify the caller. Urgencies are routed immediately to your phone, while general FAQs are handled autonomously.",
+    description: "Understands what the caller needs and sends them to the right person immediately, instead of forcing them through a generic menu.",
     iconName: "GitMerge"
   },
   {
     id: "crm",
     title: "CRM Integrations",
-    description: "Syncs caller profiles, qualified status, and detailed call logs straight to HubSpot, Salesforce, Clio, or thousands of other tools.",
+    description: "Syncs caller details and call logs directly into HubSpot, Salesforce, or whichever CRM your team already relies on.",
     iconName: "Database"
   },
   {
     id: "summaries",
     title: "Instant Summaries",
-    description: "Immediately after the call, receive structured recaps, full audio recordings, parsed metadata, and actionable next steps via SMS, Slack, or email.",
+    description: "The moment a call ends, you get a clean written recap, key details, requests, and next steps included, with no manual note-taking.",
     iconName: "FileText",
     badge: "AI Powered"
   },
   {
     id: "always-on",
-    title: "24/7 Availability",
-    description: "No sick days, shift handovers, or busy signals. Callacy handles up to 100 simultaneous calls effortlessly, ensuring zero leads go cold.",
+    title: "Available 24/7",
+    description: "No shifts, no sick days, no missed calls. Callacy answers every single call, any time of day, anywhere in the world.",
     iconName: "ShieldAlert"
   }
 ];
@@ -159,24 +159,24 @@ export const CHOOSE_CALLACY_FEATURES: ChoiceFeatureItem[] = [
 export const STEPS: StepItem[] = [
   {
     number: "01",
-    title: "Connect your business number",
-    description: "Simply forward your existing phone number to your designated Callacy number, or register a brand-new local or toll-free number through our dashboard.",
-    badge: "Takes 2 Mins",
-    details: "Works with landlines, VoIP, cell phones, and legacy PBX systems."
+    title: "Connect Your Number",
+    description: "Forward your existing business line to Callacy, or claim a brand new number, whichever fits your setup better.",
+    badge: "Step 1",
+    details: "Keep your current number or choose a new one."
   },
   {
     number: "02",
-    title: "Customize your AI receptionist",
-    description: "Upload your existing business FAQ, connect your favorite calendar booking links, and define custom instructions for call transfer routing and lead qualification questions.",
-    badge: "No Code Required",
-    details: "Preview and test-call your AI assistant instantly in your browser before going live."
+    title: "Train Your AI Receptionist",
+    description: "Upload your FAQs, services, and pricing. Callacy learns your business in minutes and starts sounding like part of your team.",
+    badge: "Step 2",
+    details: "No developers or code required."
   },
   {
     number: "03",
-    title: "Start answering every call automatically",
-    description: "Callacy takes over background or after-hours call routing instantly. Get detailed transcripts, qualified logs, and synced appointments fed directly into your CRM.",
-    badge: "100% Automated",
-    details: "Watch your scheduling rate double while saving thousands of dollars in staff hours."
+    title: "Start Answering Every Call",
+    description: "Callacy takes over immediately, handling bookings, questions, and qualified leads while syncing everything back to your CRM.",
+    badge: "Step 3",
+    details: "Full setup usually takes less than a day."
   }
 ];
 
@@ -195,139 +195,139 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
       "Looking for a Ruby Receptionists alternative? Callacy answers every call on the first ring 24/7, books appointments, and syncs your CRM — without per-minute receptionist billing.",
 
     hero: {
-      badge: "The Intelligent Voice Answering Service Built for Scale",
-      headlineHighlight: "Ruby Receptionist",
-      savingsLine: "Callacy offers the same features for 75% OFF",
+      badge: "Your Complete Virtual Front Desk",
+      headlineHighlight: "Ruby Receptionists",
+      savingsLine: "Callacy offers the same features for 92% less.",
       description:
-        "Why pay hundreds of dollars for limited human minutes and busy hold lines? Callacy handles 24/7 client booking, FAQ resolution, and smart lead routing instantly on the first ring—at 90% less cost than Ruby Receptionists.",
-      trustBadges: ["No Credit Card Required", "Set Up in under 10 Minutes", "HIPAA / GDPR Compliant"],
+        "Looking for a virtual receptionist to replace or compare with Ruby Receptionists? Callacy is a complete front desk, not just a call answering service. It answers every call instantly, books appointments, handles common questions, and routes leads to the right person, at a fraction of the cost.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
     },
 
     competitorCard: {
-      eyebrow: "Legacy Provider",
-      badge: "Expensive Overage Fees",
-      price: "$365",
-      priceSuffix: "/mo starting plan",
+      eyebrow: "The Old Way",
+      badge: "Extra charges apply",
+      price: "$250",
+      priceSuffix: "/month",
       bullets: [
-        "Limited to only 50 Receptionist Minutes per month.",
-        "Massive overages of up to $3.40 per minute.",
-        "Human hold times and transfer durations count against your active balance.",
-        "No native real-time API or direct calendar scheduling without manual add-ons.",
+        "Billed per minute, extra charges apply",
+        "Covers only 30 receptionist minutes per month",
+        "Rates jump sharply once you go over your limit",
+        "No live rollover if a call runs long or transfers fail",
       ],
-      footnote: "Billing averages $7.30 per phone call",
+      footnote: "Ruby Receptionists — $250/month",
     },
 
     callacyCard: {
-      eyebrow: "The Modern Choice",
-      ribbon: "PROVEN SAVINGS WINNER",
-      price: "$49",
-      priceSuffix: "/mo starting plan",
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
       bullets: [
-        "Unlimited minutes included in standard plan options.",
-        "No overages or surprise charges. Up to 90% cheaper monthly.",
-        "Immediate first-ring answers 24/7/365 with absolutely zero queue waiting.",
-        "Direct CRM syncing, Calendly booking, and automatic call summaries out of the box.",
+        "Every minute included, no hidden per-call fees",
+        "Costs significantly less every month",
+        "Calls answered instantly, day or night",
+        "Direct calendar booking and automatic call summaries after every conversation",
       ],
     },
 
     simulator: {
-      avgCallMinutes: 2.2,
+      avgCallMinutes: 1,
       bands: [
-        { maxMinutes: 50, cost: 365 },
-        { maxMinutes: 100, cost: 715 },
-        { maxMinutes: 200, cost: 1285 },
-        { maxMinutes: 500, cost: 2875 },
+        { maxMinutes: 50, cost: 530 },
+        { maxMinutes: 100, cost: 1061 },
+        { maxMinutes: 200, cost: 2121 },
+        { maxMinutes: 500, cost: 3712 },
       ],
-      overage: { fromMinutes: 500, baseCost: 2875, perMinute: 3.1 },
+      overage: { fromMinutes: 500, baseCost: 3712, perMinute: 10.606 },
     },
 
     comparisonFeatures: [
       {
-        name: "24/7/365 Coverage",
-        description: "Answering calls around the clock, including weekends, nights, and holidays.",
+        name: "Round-the-clock coverage",
+        description: "Every call answered, including nights, weekends, and holidays.",
         callacyHas: true,
         rubyHas: true,
-        notes: "Ruby charges massive overage premiums for after-hours calls."
+        notes: "Ruby Receptionists: No"
       },
       {
         name: "AI Receptionist",
-        description: "Instant voice answers trained specifically on your business information.",
+        description: "Trained specifically on your business, not a shared script.",
         callacyHas: true,
         rubyHas: false,
-        notes: "Ruby relies entirely on human receptionists who require script training."
+        notes: "Ruby Receptionists: No"
       },
       {
-        name: "No-Delay Response",
-        description: "Calls answered on the very first ring, eliminating hold times and busy signals.",
+        name: "Zero hold time",
+        description: "Calls picked up instantly, no queue, no waiting.",
         callacyHas: true,
         rubyHas: false,
-        notes: "Ruby calls experience queue delays during peak hours, causing hang-ups."
+        notes: "Ruby Receptionists: Limited"
       },
       {
         name: "Appointment Booking",
-        description: "Integrates with Calendly, Cal.com, Google Calendar, and HubSpot to book leads directly.",
+        description: "Syncs directly with your calendar in real time.",
         callacyHas: true,
         rubyHas: true,
-        notes: "Ruby charges extra for external integrations and manual calendar coordination."
+        notes: "Ruby Receptionists: Add-on"
       },
       {
         name: "Smart Call Routing",
-        description: "Intelligently forwards urgent calls to your cell or specific team members.",
+        description: "Sends each caller to the right department automatically.",
         callacyHas: true,
         rubyHas: true,
-        notes: "Ruby has manual transfer rules that frequently result in wrong routing."
+        notes: "Ruby Receptionists: Limited"
       },
       {
         name: "Live Call Transfer",
-        description: "Warm transfers of qualified leads based on real-time conversational context.",
+        description: "Hands off urgent calls to a real person in seconds.",
         callacyHas: true,
         rubyHas: true,
-        notes: "Ruby charges receptionist minutes during the entire transfer process."
+        notes: "Ruby Receptionists: Yes"
       },
       {
         name: "CRM Integration",
-        description: "Automated syncing of lead details directly into Salesforce, HubSpot, Zoho, or Clio.",
+        description: "Connects with the tools you already use.",
         callacyHas: true,
         rubyHas: false,
-        notes: "Ruby has limited direct CRM support and relies heavily on email recaps."
+        notes: "Ruby Receptionists: Limited"
       },
       {
         name: "AI Lead Qualification",
-        description: "Asks custom questions to pre-qualify leads before notifying your team.",
+        description: "Filters and scores leads before they reach your team.",
         callacyHas: true,
         rubyHas: false,
-        notes: "Ruby can only write down message details from a basic static intake sheet."
+        notes: "Ruby Receptionists: No"
       },
       {
         name: "Instant Call Summaries",
-        description: "Deep AI-generated summaries and call transcriptions delivered to SMS or email.",
+        description: "A written recap lands in your inbox after every call.",
         callacyHas: true,
         rubyHas: false,
-        notes: "Ruby provides basic brief manual text notes with human typo risks."
+        notes: "Ruby Receptionists: No"
       },
       {
         name: "Multilingual Support",
-        description: "Fluently answers, books, and qualifies leads in English, Spanish, and 20+ other languages.",
+        description: "Serves customers in the language they're comfortable with.",
         callacyHas: true,
         rubyHas: false,
-        notes: "Ruby charges extra recurring fees for bilingual receptionist services."
+        notes: "Ruby Receptionists: No"
       }
     ],
 
     switchReasons: [
       {
         id: "costs",
-        title: "Higher Monthly Costs",
-        description: "Ruby's plans start at hundreds of dollars for just a few receptionist minutes. Every second they talk, put clients on hold, or coordinate with you drains your budget rapidly.",
-        metric: "92% Save",
-        metricLabel: "Cost reduction average",
+        title: "Rising Monthly Bills",
+        description: "Ruby's per-minute pricing adds up fast. One busy month can quietly double your invoice.",
+        metric: "Save up to 92%",
+        metricLabel: "Top reason for switching",
         iconName: "TrendingUp",
         highlightColor: "text-red-600 bg-red-50 border-red-100"
       },
       {
         id: "hours",
-        title: "Limited Business Hours",
-        description: "Capturing leads shouldn't stop at 5 PM. While Ruby offers after-hours support, their pricing plans skyrocket for evening, weekend, and holiday receptionist coverage.",
+        title: "Restricted Coverage Hours",
+        description: "Most human receptionist plans stop nights and weekends, right when urgent calls tend to happen.",
         metric: "24/7/365",
         metricLabel: "Always-on availability",
         iconName: "Clock",
@@ -335,10 +335,10 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
       },
       {
         id: "manual",
-        title: "Manual Call Handling",
-        description: "Human queues lead to delays, wrong transfers, and high call drop rates. Script updates can take days to distribute, whereas Callacy updates instantly.",
-        metric: "0s Wait",
-        metricLabel: "Immediate call answers",
+        title: "Manual, Inconsistent Handling",
+        description: "Human agents get tired, put callers on hold, and forget to log details. Callacy never does.",
+        metric: "0 seconds on hold",
+        metricLabel: "Immediate answers",
         iconName: "Zap",
         highlightColor: "text-amber-600 bg-amber-50 border-amber-100"
       }
@@ -349,43 +349,43 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
 
     faqs: [
       {
-        question: "What is Callacy and how does it compare to Ruby Receptionists?",
-        answer: "Callacy is an AI-powered voice answering service. While Ruby Receptionists relies on traditional, off-site human operators, Callacy uses ultra-realistic conversational AI. This means your calls are answered immediately on the first ring, 24/7/365, with zero hold times, at a fraction of the cost. Callacy also integrates directly with your booking software and CRMs, updating details in real-time.",
+        question: "What is Callacy, and how is it different from Ruby Receptionists?",
+        answer: "Callacy is an AI-powered phone receptionist that answers calls instantly, books appointments, and qualifies leads around the clock. Unlike Ruby, there's no reliance on human availability, no per-minute overage fees, and no waiting on hold.",
         category: "General"
       },
       {
-        question: "How does the pricing comparison work?",
-        answer: "Ruby Receptionists charges by 'Receptionist Minutes' (which includes hold times, greeting scripts, and manual transfer times), with plans starting around $365/month for only 50 minutes (additional minutes are up to $3.40/min). Callacy provides clean pricing tiers based on active call volume or unlimited packages starting as low as $49/month. You pay up to 90% less for equivalent or better support.",
+        question: "How does the pricing actually compare?",
+        answer: "Ruby charges per minute past a set monthly limit, so costs climb quickly once call volume rises. Callacy runs on a flat monthly rate that stays predictable no matter how busy your business gets.",
         category: "Pricing"
       },
       {
-        question: "Can Callacy forward calls to my actual cell phone?",
-        answer: "Absolutely! Callacy supports intelligent call routing. You can set rules like: 'If the caller is an existing client with an emergency, route the call directly to my personal line.' For general inquiries, FAQ support, or booking calls, Callacy will handle it entirely on its own and send you an immediate transcript.",
+        question: "Can Callacy transfer calls to my real phone?",
+        answer: "Yes. Callacy can hand off any call to you or a teammate in real time whenever a conversation needs a human touch.",
         category: "Features"
       },
       {
-        question: "Does it sound like a robot? Will my clients notice?",
-        answer: "Not at all. Callacy uses cutting-edge, low-latency synthetic speech models with human-like breathing, professional tone, and natural inflections. It responds in less than 500 milliseconds, resulting in a fluid, natural conversation. Many customers don't even realize they're talking to an AI, appreciating the immediate support and helpfulness.",
+        question: "Does it sound robotic on the phone?",
+        answer: "No. Callacy is trained on natural, conversational speech patterns and your specific business details, so callers get clear, helpful answers instead of a stiff script.",
         category: "Technology"
       },
       {
         question: "How long does it take to set up?",
-        answer: "You can be fully set up in under 10 minutes. Simply create an account, paste or link your business FAQs/website, choose your AI's voice and greeting, and configure your routing guidelines. You can test your new assistant directly in your browser, then forward your current phone line when you're ready.",
+        answer: "Most businesses are fully live within a day. You connect your number, add your business details, and Callacy starts handling calls right away.",
         category: "Setup"
       },
       {
-        question: "Is Callacy secure and HIPAA compliant?",
-        answer: "Yes, Callacy takes security extremely seriously. All call recordings, transcripts, and database inputs are fully encrypted in transit and at rest. We support HIPAA-compliant options for medical practices, legal firms, and financial organizations, ensuring sensitive patient or client data is fully safeguarded.",
+        question: "Is Callacy secure and compliant?",
+        answer: "Yes. Callacy follows HIPAA and GDPR standards, so your customer data and call records stay protected.",
         category: "Security"
       }
     ],
 
     finalCta: {
-      badge: "Special Introductory Pricing: Risk Free For 14 Days",
-      heading: "Ready to Switch from Ruby Receptionists?",
+      badge: "Your Complete Virtual Front Desk",
+      heading: "Ready to Leave Ruby Receptionists Behind?",
       description:
-        "See how Callacy helps businesses answer every call, book appointments, and automate customer conversations with an AI receptionist available 24/7. Join over 1,200 firms who cut calling overhead without losing the professional touch.",
-      trustPoints: ["Instant Integration", "14-day absolute trial guarantee", "Keep your current business number"],
+        "See for yourself how Callacy answers every call, books every appointment, and never puts a customer on hold.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
     },
   },
 };
