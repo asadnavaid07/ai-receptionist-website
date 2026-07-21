@@ -37,18 +37,32 @@ function getBlogRoutes() {
   }
 }
 
+function getComparisonRoutes() {
+  const comparisonPath = path.join(__dirname, "../src/pages/comparisonblogs");
+  try {
+    return readdirSync(comparisonPath)
+      .filter((file) => file.startsWith("callacy-vs-") && file.endsWith(".tsx"))
+      .map((file) => `/comparison/${file.replace(".tsx", "")}`);
+  } catch {
+    return [];
+  }
+}
+
 async function generateSitemap() {
   const sitemap = new SitemapStream({ hostname });
   const writeStream = createWriteStream("./public/sitemap.xml");
 
   sitemap.pipe(writeStream);
 
-  const allRoutes = [...staticRoutes, ...getBlogRoutes()];
+  const allRoutes = [...staticRoutes, ...getBlogRoutes(), ...getComparisonRoutes()];
 
   allRoutes.forEach((route) => {
     sitemap.write({
       url: route,
-      changefreq: route.startsWith("/blog/") ? "monthly" : "weekly",
+      changefreq:
+        route.startsWith("/blog/") || route.startsWith("/comparison/")
+          ? "monthly"
+          : "weekly",
       priority:
         route === "/"
           ? 1.0

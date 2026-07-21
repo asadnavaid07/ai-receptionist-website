@@ -28,6 +28,11 @@ export const routes: RouteConfig[] = [
   { path: "/solutions/ai-call-center",          priority: 0.9, changefreq: "weekly" },
   { path: "/solutions/ai-virtual-receptionist", priority: 0.9, changefreq: "weekly" },
   { path: "/solutions/ai-appointment-scheduling", priority: 0.9, changefreq: "weekly" },
+
+  // Comparison guides
+  { path: "/comparison/callacy-vs-answerforce", priority: 0.8, changefreq: "monthly" },
+  { path: "/comparison/callacy-vs-justcall",    priority: 0.8, changefreq: "monthly" },
+  { path: "/comparison/callacy-vs-allo",       priority: 0.8, changefreq: "monthly" },
   
   // Industries
   { path: "/industries/healthcare",      priority: 0.8, changefreq: "weekly"  },

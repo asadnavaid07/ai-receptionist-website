@@ -86,6 +86,7 @@ export const priceRows: PriceRow[] = [
     tone: "save",
     caveat: "$99 setup + $1.80/min overage",
     source: "https://www.answerforce.com/services",
+    comparisonHref: "/comparison/callacy-vs-answerforce",
   },
   {
     name: "Ruby Receptionists",
@@ -318,6 +319,27 @@ export const comparisonCards: ComparisonCard[] = [
     description:
       "Compare Callacy's instant, concurrent AI front desk with included automation against Ruby's premium per-minute live human answering service.",
     href: "/comparison/callacy-vs-ruby-receptionists",
+  },
+  {
+    competitor: "AnswerForce",
+    tagline: "Live dispatch from $259–$349/mo with minute overage",
+    description:
+      "Compare Callacy's concurrent AI front desk and predictable pricing against AnswerForce's live human dispatch, minute buckets, and native trade-software integrations.",
+    href: "/comparison/callacy-vs-answerforce",
+  },
+  {
+    competitor: "JustCall",
+    tagline: "Sales phone platform with AI at $0.99/min extra",
+    description:
+      "Compare Callacy's dedicated AI front desk against JustCall's per-user sales platform, outbound dialers, CRM integrations, and metered AI Voice Agent add-on.",
+    href: "/comparison/callacy-vs-justcall",
+  },
+  {
+    competitor: "Allo",
+    tagline: "Per-user business phone system with AI receptionist",
+    description:
+      "Compare Callacy's dedicated minute-based AI front desk against Allo's per-user phone system, bundled calling, SMS, apps, and AI receptionist.",
+    href: "/comparison/callacy-vs-allo",
   },
   {
     competitor: "Phonely",
