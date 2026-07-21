@@ -300,6 +300,13 @@ export const comparisonCards: ComparisonCard[] = [
     href: "/comparison/callacy-vs-callbird-ai",
   },
   {
+    competitor: "Goodcall",
+    tagline: "Unlimited minutes with unique-customer caps and per-agent pricing",
+    description:
+      "Compare Callacy's minute-based AI front desk against Goodcall's unique-customer limits, per-location agent fees, overages, and included human QA review.",
+    href: "/comparison/callacy-vs-goodcall",
+  },
+  {
     competitor: "Clara AI Receptionist",
     tagline: "App-first receptionist, $49.99/mo Solo, Teams quote-only",
     description:
