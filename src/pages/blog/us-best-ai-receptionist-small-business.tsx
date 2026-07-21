@@ -4,23 +4,14 @@ import PublicHeader from '@/components/layout/public-header';
 import { useSEO } from "@/lib/seo";
 
 const DEMO_SCRIPT = [
-  { start: 0,   end: 6,   speaker: 'ai'     as const, text: "Thank you for calling Green Valley Dental Clinic. This is Sarah, your AI receptionist. How can I help you today?" },
-  { start: 6,   end: 13,  speaker: 'caller' as const, text: "Hi, I'd like to schedule a dental cleaning appointment sometime next week." },
-  { start: 13,  end: 23,  speaker: 'ai'     as const, text: "Absolutely. I'd be happy to help with that. May I have your name and the best phone number to reach you if we need to follow up?" },
-  { start: 23,  end: 30,  speaker: 'caller' as const, text: "Sure. My name is Michael Johnson, and my number is 555-123-4567." },
-  { start: 30,  end: 42,  speaker: 'ai'     as const, text: "Thank you, Michael. I can see availability next Tuesday at 10:00 AM or Wednesday at 2:30 PM. Which time works better for you?" },
-  { start: 42,  end: 47,  speaker: 'caller' as const, text: "Tuesday at 10 AM sounds good." },
-  { start: 47,  end: 58,  speaker: 'ai'     as const, text: "Perfect. I've reserved Tuesday at 10:00 AM for your dental cleaning. Would you also like a text message confirmation and reminder before your appointment?" },
-  { start: 58,  end: 62,  speaker: 'caller' as const, text: "Yes, that would be great." },
-  { start: 62,  end: 75,  speaker: 'ai'     as const, text: "Done. You'll receive a confirmation shortly. Before I finalize everything, is this your first visit with our clinic or are you an existing patient?" },
-  { start: 75,  end: 80,  speaker: 'caller' as const, text: "This will be my first visit." },
-  { start: 80,  end: 94,  speaker: 'ai'     as const, text: "Wonderful. I'll send a quick patient information form to your phone so you can complete it before your appointment. It only takes a few minutes." },
-  { start: 94,  end: 102, speaker: 'caller' as const, text: "Sounds easy enough. Thank you." },
-  { start: 102, end: 113, speaker: 'ai'     as const, text: "You're very welcome. Is there anything else I can help you with today, such as checking insurance information or booking another family member?" },
-  { start: 113, end: 118, speaker: 'caller' as const, text: "No, that's everything." },
-  { start: 118, end: 128, speaker: 'ai'     as const, text: "Great. Your appointment is confirmed for Tuesday at 10:00 AM. Thank you for calling Green Valley Dental Clinic. Have a wonderful day!" },
+  { start: 0,  end: 5,  speaker: 'ai' as const, audioSrc: '/voices/dental/aiscript1.mp3', text: "Thank you for calling Green Valley Dental Clinic. This is Sarah, your AI receptionist. How can I help you today?" },
+  { start: 5,  end: 10, speaker: 'caller' as const, audioSrc: '/voices/dental/sscript1.mp3', text: "Hi, I'd like to know what services your clinic offers." },
+  { start: 10, end: 18, speaker: 'ai' as const, audioSrc: '/voices/dental/aiscript2.mp3', text: "We provide dental cleanings, exams, fillings, teeth whitening, crowns, and emergency dental care." },
+  { start: 18, end: 24, speaker: 'caller' as const, audioSrc: '/voices/dental/sscript2.mp3', text: "Can I book an appointment after business hours, maybe in the evening or on the weekend?" },
+  { start: 24, end: 33, speaker: 'ai' as const, audioSrc: '/voices/dental/aiscript3.mp3', text: "Absolutely. I can schedule appointments 24/7 and send you a text confirmation right after booking." },
+  { start: 33, end: 44, speaker: 'caller' as const, audioSrc: '/voices/dental/sscript3.mp3', text: "That's really convenient. I usually don't have time to call during business hours, so being able to book in the evening and receive a confirmation right away would make things much easier for me." },
+  { start: 44, end: 54, speaker: 'ai' as const, audioSrc: '/voices/dental/aiscript4.mp3', text: "Thank you. Whenever you're ready, I can help you book an appointment in just a few minutes. Have a wonderful day!" },
 ];
-const DEMO_DURATION = 128;
 
 const DEMO_SCRIPT_2 = [
   { start: 0,   end: 5,   speaker: 'ai'     as const, text: "Thank you for calling Callacy. I'm your AI receptionist. How can I help you today?" },
@@ -40,9 +31,9 @@ const DEMO_SCRIPT_2 = [
   { start: 118, end: 128, speaker: 'ai'     as const, text: "Thank you. If you'd like to experience it yourself, start your free trial today and see how Callacy can help your business answer every call and capture every opportunity." },
 ];
 
-type DemoLine = { start: number; end: number; speaker: 'ai' | 'caller'; text: string };
+type DemoLine = { start: number; end: number; speaker: 'ai' | 'caller'; text: string; audioSrc?: string };
 
-function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: string; script: DemoLine[] }) {
+function VoiceDemo({ title, subtitle, script, displayDuration }: { title: string; subtitle: string; script: DemoLine[]; displayDuration?: number }) {
   const duration = script[script.length - 1].end;
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -53,6 +44,8 @@ function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: strin
   const pausedElapsedRef = useRef(0);
   const wallStartRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const completionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const isMountedRef = useRef(true);
   const shouldContinueRef = useRef(false);
 
@@ -62,6 +55,8 @@ function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: strin
       isMountedRef.current = false;
       shouldContinueRef.current = false;
       if (timerRef.current) clearInterval(timerRef.current);
+      if (completionTimerRef.current) clearTimeout(completionTimerRef.current);
+      audioRef.current?.pause();
       if (typeof window !== 'undefined') window.speechSynthesis?.cancel();
     };
   }, []);
@@ -107,13 +102,36 @@ function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: strin
     const speakNext = () => {
       if (!isMountedRef.current || !shouldContinueRef.current) return;
       if (idx >= script.length) {
-        setIsPlaying(false);
-        setActiveIndex(script.length - 1);
-        stopTimer();
+        setActiveIndex(script.length);
+        const targetDuration = displayDuration ?? duration;
+        const remainingMs = Math.max(0, targetDuration * 1000 - (Date.now() - wallStartRef.current));
+        completionTimerRef.current = setTimeout(() => {
+          if (!isMountedRef.current || !shouldContinueRef.current) return;
+          setElapsed(targetDuration);
+          setIsPlaying(false);
+          setActiveIndex(script.length - 1);
+          stopTimer();
+        }, remainingMs);
         return;
       }
       const line = script[idx];
       setActiveIndex(idx);
+
+      if (line.audioSrc) {
+        const audio = new Audio(line.audioSrc);
+        audioRef.current = audio;
+        audio.currentTime = idx === startIndex
+          ? Math.max(0, fromElapsed - line.start)
+          : 0;
+        audio.onended = () => {
+          if (shouldContinueRef.current) { idx++; speakNext(); }
+        };
+        audio.onerror = () => {
+          if (shouldContinueRef.current) { idx++; speakNext(); }
+        };
+        void audio.play();
+        return;
+      }
 
       const utt = new SpeechSynthesisUtterance(line.text);
       utt.rate = line.speaker === 'ai' ? 1.0 : 0.95;
@@ -136,6 +154,11 @@ function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: strin
   const toggle = () => {
     if (isPlaying) {
       shouldContinueRef.current = false;
+      if (completionTimerRef.current) {
+        clearTimeout(completionTimerRef.current);
+        completionTimerRef.current = null;
+      }
+      audioRef.current?.pause();
       window.speechSynthesis.cancel();
       stopTimer();
       pausedAtRef.current = activeIndex;
@@ -151,7 +174,8 @@ function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: strin
   };
 
   const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const progress = Math.min((elapsed / duration) * 100, 100);
+  const progressDuration = displayDuration ?? duration;
+  const progress = Math.min((elapsed / progressDuration) * 100, 100);
 
   const prevLine = activeIndex > 0 ? script[activeIndex - 1] : null;
   const currLine = activeIndex >= 0 ? script[activeIndex] : null;
@@ -173,7 +197,7 @@ function VoiceDemo({ title, subtitle, script }: { title: string; subtitle: strin
           <div className="smb-progress-bar">
             <div className="smb-progress-fill" style={{width: `${progress}%`, transition: 'width 0.4s ease'}}></div>
           </div>
-          <div className="smb-progress-time">{formatTime(elapsed)} / 2:08</div>
+          <div className="smb-progress-time">{formatTime(elapsed)} / {formatTime(displayDuration ?? duration)}</div>
         </div>
         <div className="smb-demo-transcript">
           {activeIndex < 0 && (
@@ -849,6 +873,7 @@ export default function USBestAIReceptionistSmallBusiness() {
               title="Hear a Callacy AI Receptionist for Small Businesses"
               subtitle="Real call · Natural pauses · Live booking flow"
               script={DEMO_SCRIPT}
+              displayDuration={45}
             />
 
             {/* Comparison table */}
