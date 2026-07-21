@@ -14,21 +14,19 @@ const DEMO_SCRIPT = [
 ];
 
 const DEMO_SCRIPT_2 = [
-  { start: 0,   end: 5,   speaker: 'ai'     as const, text: "Thank you for calling Callacy. I'm your AI receptionist. How can I help you today?" },
-  { start: 5,   end: 11,  speaker: 'caller' as const, text: "Hi, I heard about your AI receptionist service and wanted to learn more." },
-  { start: 11,  end: 22,  speaker: 'ai'     as const, text: "Absolutely. Callacy helps businesses answer every call, qualify leads, book appointments, and provide customer support 24/7 without hiring additional staff." },
-  { start: 22,  end: 29,  speaker: 'caller' as const, text: "So it's like having a virtual receptionist?" },
-  { start: 29,  end: 40,  speaker: 'ai'     as const, text: "Exactly, but smarter. I can have natural conversations, answer questions, collect customer details, schedule appointments, and transfer calls when needed." },
-  { start: 40,  end: 46,  speaker: 'caller' as const, text: "Does it work after business hours too?" },
-  { start: 46,  end: 57,  speaker: 'ai'     as const, text: "Yes. Callacy answers calls 24 hours a day, 7 days a week, so your business never misses a potential customer." },
-  { start: 57,  end: 64,  speaker: 'caller' as const, text: "What types of businesses use it?" },
-  { start: 64,  end: 76,  speaker: 'ai'     as const, text: "Home service companies, real estate agencies, healthcare providers, law firms, automotive businesses, and many other service-based businesses use Callacy every day." },
-  { start: 76,  end: 83,  speaker: 'caller' as const, text: "How long does it take to get started?" },
-  { start: 83,  end: 95,  speaker: 'ai'     as const, text: "Most businesses can be up and running within minutes. Simply connect your phone number, customize how calls are handled, and you're ready to go." },
-  { start: 95,  end: 102, speaker: 'caller' as const, text: "Can it book appointments automatically?" },
-  { start: 102, end: 112, speaker: 'ai'     as const, text: "Absolutely. I can schedule appointments, send confirmations, qualify leads, and capture customer information automatically." },
-  { start: 112, end: 118, speaker: 'caller' as const, text: "Sounds impressive." },
-  { start: 118, end: 128, speaker: 'ai'     as const, text: "Thank you. If you'd like to experience it yourself, start your free trial today and see how Callacy can help your business answer every call and capture every opportunity." },
+  { start: 0,  end: 5,  speaker: 'ai' as const, audioSrc: '/voices/callacy/sscript1.mp3', text: "Thank you for calling Callacy. I'm your AI receptionist. How can I help you today?" },
+
+  { start: 5,  end: 10, speaker: 'caller' as const, audioSrc: '/voices/callacy/cscript.mp3', text: "Hi, I'd like to know how Callacy can help my business." },
+
+  { start: 10, end: 19, speaker: 'ai' as const, audioSrc: '/voices/callacy/sscript2.mp3', text: "Callacy answers every call, qualifies leads, books appointments, and provides 24/7 customer support using AI." },
+
+  { start: 19, end: 23, speaker: 'caller' as const, audioSrc: '/voices/callacy/cscript2.mp3', text: "Can it transfer calls to the right person and send appointment confirmations automatically, or would my team still need to handle that?" },
+
+  { start: 23, end: 32, speaker: 'ai' as const, audioSrc: '/voices/callacy/sscript3.mp3', text: "Yes. It can transfer calls, schedule appointments, send confirmations, and capture customer details automatically." },
+
+  { start: 32, end: 38, speaker: 'caller' as const, audioSrc: '/voices/callacy/cscript3.mp3', text: "That sounds great. Having calls handled and confirmations sent automatically would make our daily workflow much more efficient." },
+
+  { start: 38, end: 45, speaker: 'ai' as const, audioSrc: '/voices/callacy/sscript4.mp3', text: "Start your free trial today and let Callacy answer every call for your business." },
 ];
 
 type DemoLine = { start: number; end: number; speaker: 'ai' | 'caller'; text: string; audioSrc?: string };
