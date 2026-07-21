@@ -54,6 +54,8 @@ export interface SimulatorPricing {
   bands: { maxMinutes: number; cost: number }[];
   /** Applied once minutes exceed the final band. */
   overage: { fromMinutes: number; baseCost: number; perMinute: number };
+  /** Optional flat Callacy price for competitor pages built around flat-rate messaging. */
+  callacyFlatCost?: number;
 }
 
 export interface AlternativeLandingData {
@@ -74,6 +76,8 @@ export interface AlternativeLandingData {
     savingsLine?: string;
     description: string;
     trustBadges: string[];
+    headlineFull?: string;
+    ctaText?: string;
   };
 
   competitorCard: {
@@ -95,6 +99,13 @@ export interface AlternativeLandingData {
 
   simulator: SimulatorPricing;
 
+  sectionCopy?: {
+    switchHeading: string;
+    switchDescription: string;
+    featureDescription: string;
+    stepsDescription: string;
+  };
+
   comparisonFeatures: FeatureComparisonItem[];
   switchReasons: SwitchReasonItem[];
   chooseCallacyFeatures: ChoiceFeatureItem[];
@@ -106,6 +117,7 @@ export interface AlternativeLandingData {
     heading: string;
     description: string;
     trustPoints: string[];
+    ctaText?: string;
   };
 }
 
@@ -190,9 +202,9 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
     competitor: "Ruby Receptionists",
     competitorShort: "Ruby Receptionist",
 
-    seoTitle: "Best Ruby Receptionist Alternative | Callacy AI Receptionist",
+    seoTitle: "Best Ruby Receptionists Alternative | Callacy AI",
     seoDescription:
-      "Looking for a Ruby Receptionists alternative? Callacy answers every call on the first ring 24/7, books appointments, and syncs your CRM — without per-minute receptionist billing.",
+      "Compare Callacy AI vs Ruby Receptionists. Get 24/7 call answering, appointment booking, and lead routing for 92% less than Ruby's per-minute pricing.",
 
     hero: {
       badge: "Your Complete Virtual Front Desk",
@@ -386,6 +398,121 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
       description:
         "See for yourself how Callacy answers every call, books every appointment, and never puts a customer on hold.",
       trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+    },
+  },
+  "smith-ai": {
+    slug: "smith-ai",
+    competitor: "Smith.ai",
+    competitorShort: "Smith.ai",
+
+    seoTitle: "Smith.ai Alternative: Callacy AI Virtual Receptionist",
+    seoDescription: "See how Callacy AI compares to Smith.ai. One flat monthly rate, a dedicated AI receptionist, and instant call answering, no per-call fees.",
+
+    hero: {
+      badge: "Your Complete Virtual Front Desk",
+      headlineHighlight: "Smarter Smith.ai",
+      headlineFull: "The Smarter Smith.ai Alternative",
+      ctaText: "Start Your Free Trial",
+      savingsLine: "Callacy offers the same coverage for a fraction of the price.",
+      description: "Comparing virtual receptionist services and wondering if there's something better than Smith.ai? Callacy is a complete front-desk solution, not just a call-answering service. It picks up every call instantly, books appointments, answers common questions, and routes leads to the right person, without the per-call fees.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Per-call fees",
+      price: "$292",
+      priceSuffix: "/month",
+      bullets: [
+        "Priced per call, with overage fees once you pass your plan",
+        "Human agents shared across multiple client accounts",
+        "Costs rise fast during busy seasons or marketing pushes",
+        "Setup and onboarding can take a week or more",
+      ],
+      footnote: "Smith.ai — $292/month",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "Flat monthly rate, no per-call charges",
+        "Dedicated AI receptionist trained only on your business",
+        "Answers instantly, with zero wait time for callers",
+        "Live in under a day, with calendar syncing and call summaries included",
+      ],
+    },
+
+    simulator: {
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 50, cost: 420 },
+        { maxMinutes: 100, cost: 840 },
+        { maxMinutes: 200, cost: 1680 },
+        { maxMinutes: 500, cost: 2940 },
+      ],
+      overage: { fromMinutes: 500, baseCost: 2940, perMinute: 8.4 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving On From Smith.ai",
+      switchDescription: "Outsourced call services share the same recurring frustrations. Here's how Callacy removes them.",
+      featureDescription: "We didn't cut corners to undercut Smith.ai on price. Callacy still handles complex routing, maintains full call history, and integrates with the tools you already use to run your business.",
+      stepsDescription: "No lengthy onboarding, no waiting on a training period. Most businesses have Callacy answering calls the same day they sign up.",
+    },
+
+    comparisonFeatures: [
+      { name: "Flat monthly pricing", description: "No surprise charges when call volume spikes", callacyHas: true, rubyHas: false, notes: "Smith.ai: No" },
+      { name: "Dedicated AI receptionist", description: "Trained only on your business, not shared across clients", callacyHas: true, rubyHas: false, notes: "Smith.ai: No" },
+      { name: "Zero hold time", description: "Every caller answered instantly, no queue", callacyHas: true, rubyHas: false, notes: "Smith.ai: Limited" },
+      { name: "Appointment booking", description: "Books directly into your calendar in real time", callacyHas: true, rubyHas: true, notes: "Smith.ai: Yes" },
+      { name: "Smart call routing", description: "Sends callers to the right department automatically", callacyHas: true, rubyHas: true, notes: "Smith.ai: Limited" },
+      { name: "Live call transfer", description: "Escalates urgent calls to a real person in seconds", callacyHas: true, rubyHas: true, notes: "Smith.ai: Yes" },
+      { name: "CRM integration", description: "Works with the tools your team already uses", callacyHas: true, rubyHas: true, notes: "Smith.ai: Limited" },
+      { name: "AI lead qualification", description: "Scores and filters leads before they reach your team", callacyHas: true, rubyHas: true, notes: "Smith.ai: Limited" },
+      { name: "Instant call summaries", description: "A written recap after every single call", callacyHas: true, rubyHas: false, notes: "Smith.ai: Add-on" },
+      { name: "Multilingual support", description: "Talks to customers in the language they prefer", callacyHas: true, rubyHas: true, notes: "Smith.ai: Limited" },
+    ],
+
+    switchReasons: [
+      { id: "costs", title: "Unpredictable Monthly Costs", description: "Per-call pricing means your bill swings with every marketing campaign or seasonal rush. Budgeting becomes a guessing game.", metric: "Flat rate", metricLabel: "Every month", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "hours", title: "Shared, Rotating Agents", description: "Your callers rarely speak to the same person twice, so answers can be inconsistent and details get lost between shifts.", metric: "One dedicated AI", metricLabel: "Receptionist", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "manual", title: "Slow Onboarding", description: "Getting a human team trained on your business can take days or weeks before calls sound right.", metric: "Under a day", metricLabel: "To go live", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Trained on your business, your services, and your tone. It answers naturally and consistently, call after call, without rotating between different agents.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Syncs directly with your calendar. Callacy books, reschedules, and confirms appointments without you lifting a finger.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Understands the reason for the call and sends it to the right person immediately, instead of relying on a generic script.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Logs caller details and call history straight into HubSpot, Salesforce, or whichever CRM your team already uses.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "As soon as a call ends, a clean written recap lands in your inbox, including key points, requests, and next steps.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "No shift schedules, no rotating agents, no missed calls. Callacy answers every call, any time, anywhere.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Connect Your Number", description: "Forward your existing business line to Callacy, or claim a new number, whichever suits your setup.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Train Your AI Receptionist", description: "Upload your FAQs, services, and pricing. Callacy learns your business in minutes and starts sounding like part of your team.", badge: "Step 2", details: "No lengthy training period." },
+      { number: "03", title: "Start Answering Every Call", description: "Callacy takes over right away, handling bookings, questions, and qualified leads, while syncing everything back to your CRM.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "What is Callacy, and how is it different from Smith.ai?", answer: "Callacy is an AI-powered virtual receptionist that answers every call instantly, books appointments, and qualifies leads around the clock. Unlike Smith.ai, there's a dedicated AI trained only on your business, a flat monthly rate, and no per-call billing.", category: "General" },
+      { question: "How does the pricing actually compare?", answer: "Smith.ai charges per call, so costs climb whenever your call volume rises. Callacy runs on one flat monthly rate that stays the same no matter how busy your business gets.", category: "Pricing" },
+      { question: "Can Callacy transfer calls to my real phone?", answer: "Yes. Callacy can hand off any call to you or a teammate in real time whenever a conversation needs a human touch.", category: "Features" },
+      { question: "Will callers notice they're talking to an AI?", answer: "Callacy is trained on natural, conversational speech and your specific business details, so callers get clear, helpful answers instead of a generic script read by a rotating agent.", category: "Technology" },
+      { question: "How long does setup take?", answer: "Most businesses are fully live within a day. You connect your number, add your business details, and Callacy starts handling calls right away.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy complies with HIPAA and GDPR standards, so your customer data and call records remain protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Your Complete Virtual Front Desk",
+      heading: "Ready to Leave Smith.ai Behind?",
+      description: "See for yourself how Callacy answers every call, books every appointment, and never puts a customer on hold.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
     },
   },
 };

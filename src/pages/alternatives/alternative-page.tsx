@@ -108,7 +108,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display mb-4 leading-tight">
-              The Best <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">{hero.headlineHighlight}</span> Alternative
+              {hero.headlineFull ?? <>The Best <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">{hero.headlineHighlight}</span> Alternative</>}
             </h1>
 
             {hero.savingsLine && (
@@ -128,7 +128,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto bg-red-500 hover:bg-red-600 hover:scale-[1.02] text-white font-bold px-8 py-4 rounded-xl text-sm transition-all duration-150 shadow-lg shadow-red-500/10 flex items-center justify-center gap-2 group cursor-pointer"
               >
-                Start Free Trial
+                {hero.ctaText ?? "Start Free Trial"}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
@@ -328,10 +328,10 @@ export default function AlternativePage({ slug }: { slug: string }) {
               Common Pain Points, Solved
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight mt-4 mb-4">
-              Why Teams Are Leaving Ruby Receptionists Behind
+              {data.sectionCopy?.switchHeading ?? `Why Teams Are Leaving ${competitor} Behind`}
             </h2>
             <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-              Traditional answering services come with the same recurring problems. Here's how Callacy fixes each one.
+              {data.sectionCopy?.switchDescription ?? "Traditional answering services come with the same recurring problems. Here's how Callacy fixes each one."}
             </p>
           </div>
 
@@ -384,7 +384,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
               Every Feature You Need. Nothing You Don't.
             </h2>
             <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-              We didn't strip down the essentials to hit a low price. Callacy handles complex routing, keeps full call history, and works with the tools you already run your business on.
+              {data.sectionCopy?.featureDescription ?? "We didn't strip down the essentials to hit a low price. Callacy handles complex routing, keeps full call history, and works with the tools you already run your business on."}
             </p>
           </div>
 
@@ -432,7 +432,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
               Live in Three Simple Steps
             </h2>
             <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-              No developers, no long contracts. Most businesses have Callacy answering calls the same day they sign up.
+              {data.sectionCopy?.stepsDescription ?? "No developers, no long contracts. Most businesses have Callacy answering calls the same day they sign up."}
             </p>
           </div>
 
@@ -562,7 +562,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto bg-red-500 hover:bg-red-400 text-white font-extrabold px-8 py-4 rounded-xl text-sm transition-all duration-150 shadow-lg shadow-red-500/20 cursor-pointer inline-flex items-center justify-center"
                 >
-                  Start Free Trial
+                  {finalCta.ctaText ?? "Start Free Trial"}
                 </a>
               </div>
 

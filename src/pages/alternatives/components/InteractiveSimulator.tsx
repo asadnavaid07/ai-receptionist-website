@@ -134,11 +134,11 @@ export default function InteractiveSimulator({ competitorName, pricing }: Intera
   );
 
   // Callacy standard Tier Pricing
-  const callacyCost = Math.round(
+  const callacyCost = pricing.callacyFlatCost ?? Math.round(
     callVolume <= 100 ? 49 :
-    callVolume <= 500 ? 49 + ((callVolume - 100) * 0.25) : // $49 + scaling up to $149
-    callVolume <= 1500 ? 149 + ((callVolume - 500) * 0.15) : // $149 + scaling up to $299
-    299 + ((callVolume - 1500) * 0.13) // scaling up to $499
+    callVolume <= 500 ? 49 + ((callVolume - 100) * 0.25) :
+    callVolume <= 1500 ? 149 + ((callVolume - 500) * 0.15) :
+    299 + ((callVolume - 1500) * 0.13)
   );
 
   const monthlySavings = rubyCost - callacyCost;

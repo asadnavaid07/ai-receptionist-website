@@ -73,7 +73,7 @@ export const priceRows: PriceRow[] = [
     tone: "save",
     caveat: "$9.75–$10.50 per call over plan",
     source: "https://smith.ai/pricing/receptionists",
-    comparisonHref: "/blog/callacy-vs-smith-ai",
+    comparisonHref: "/alternative/smith-ai",
     shortName: "Smith.ai",
   },
   {
