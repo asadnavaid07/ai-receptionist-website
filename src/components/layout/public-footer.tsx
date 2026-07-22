@@ -319,7 +319,7 @@ export default function PublicFooter() {
     <ul className="space-y-2" role="list">
       <li><Link href="/comparison" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-comparison">All Comparisons</Link></li>
       <li><Link href="/ai-vs-human" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI vs Human</Link></li>
-      <li><Link href="/comaprison/Smithai-vs-goodcall" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-goodcall">Smith AI vs GoodCall</Link></li>
+      <li><Link href="/comparison/Smithai-vs-goodcall" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-goodcall">Smith AI vs GoodCall</Link></li>
       <li><Link href="/smith-ai-alternative" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Smith.ai Alternative</Link></li>
       <li><Link href="/ruby-alternative" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Ruby Alternative</Link></li>
       <li><Link href="/cities-we-serve" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Cities We Serve</Link></li>

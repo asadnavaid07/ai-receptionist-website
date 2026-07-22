@@ -48,7 +48,7 @@ const HEAD_TO_HEAD = [
 
 /** Pairs that have a real comparison page — rendered as links, not static tiles. */
 const HEAD_TO_HEAD_LINKS: Record<string, string> = {
-  "Smith.ai|Goodcall": "/comaprison/smithai-vs-goodcall",
+  "Smith.ai|Goodcall": "/comparison/smithai-vs-goodcall",
 };
 
 const pairKey = (a: string, b: string) => `${a}|${b}`;
@@ -597,12 +597,7 @@ export default function ComparisonPage() {
                     Start free trial
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
-                  <Link
-                    href={contactHref}
-                    className="inline-flex items-center justify-center rounded-xl border border-gray-700 px-7 py-3.5 text-sm font-semibold text-gray-200 transition hover:bg-gray-900"
-                  >
-                    Book a demo
-                  </Link>
+                
                 </div>
               </div>
             </div>

@@ -197,8 +197,8 @@ export const STEPS: StepItem[] = [
 // ---------------------------------------------------------------------------
 
 export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
-  "ruby-receptionists": {
-    slug: "ruby-receptionists",
+  "ruby": {
+    slug: "ruby",
     competitor: "Ruby Receptionists",
     competitorShort: "Ruby Receptionist",
 

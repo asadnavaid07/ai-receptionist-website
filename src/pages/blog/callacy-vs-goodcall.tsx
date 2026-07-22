@@ -344,8 +344,8 @@ export default function CallacyVsGoodcallComparison() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-start gap-x-10 gap-y-4 border-t border-gray-200 dark:border-white/10 pt-6">
-                <ExploreAISummary compact url="https://callacy.com/comaprison/smithai-vs-goodcall" title="Smith.ai vs Goodcall" />
-                <SharePost compact url="https://callacy.com/comaprison/smithai-vs-goodcall" title="Smith.ai vs Goodcall" heading="Share this page" />
+                <ExploreAISummary compact url="https://callacy.com/comparison/smithai-vs-goodcall" title="Smith.ai vs Goodcall" />
+                <SharePost compact url="https://callacy.com/comparison/smithai-vs-goodcall" title="Smith.ai vs Goodcall" heading="Share this page" />
               </div>
 
               {/* Highlight pills */}

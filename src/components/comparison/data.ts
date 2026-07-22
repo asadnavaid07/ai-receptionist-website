@@ -90,7 +90,7 @@ export const priceRows: PriceRow[] = [
   },
   {
     name: "Ruby Receptionists",
-    alternativeSlug: "ruby-receptionists",
+    alternativeSlug: "ruby",
     group: "human",
     monthly: "$245/mo",
     annual: "$2,940/year",

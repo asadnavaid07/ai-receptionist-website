@@ -969,7 +969,7 @@ export default function App() {
             <Route path="/blog/top-ai-powered-crm-small-businesses-2026">{() => <TopAIPoweredCRMSmallBusinesses2026 />}</Route>
             <Route path="/blog/callacy-vs-avoca">{() => <CallacyvsAvoca />}</Route>
             <Route path="/blog/callacy-vs-goodcall-ai-receptionist">{() => <CallacyVsGoodcall />}</Route>
-            <Route path="/comaprison/smithai-vs-goodcall">{() => <CallacyVsGoodcallComparison />}</Route>
+            <Route path="/comparison/smithai-vs-goodcall">{() => <CallacyVsGoodcallComparison />}</Route>
             <Route path="/blog/ai-voice-agent-vs-traditional-ivr-small-business">{() => <AIVoiceAgentVsIVR />}</Route>
  <Route path="/au/blog/ai-receptionist-medical-clinics-australia">{() => <AUaireceptionistmedicalclinicsaustralia  />}</Route>
  <Route path="/au/blog/callacy-vs-vozi">{() => <Callacyvsvozi  />}</Route>
