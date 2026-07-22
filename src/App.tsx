@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from "react";
 import { Switch, Route, useLocation, Link } from "wouter";
-import { Toaster } from "@/components/ui/toaster";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 
 const PromoPopupController = lazy(() => import("@/components/promo-popup").then(m => ({ default: m.PromoPopupController })));
 const CookieConsentBanner = lazy(() => import("@/components/cookie-consent").then(m => ({ default: m.CookieConsentBanner })));
+const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 const Landing = lazy(() => import("@/pages/landing"));
 const CaLanding = lazy(() => import("@/pages/calanding"));
 const UkLanding = lazy(() => import("@/pages/uklanding"));
@@ -564,6 +564,26 @@ function LangManager() {
   return null;
 }
 
+function DeferredToaster() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const mount = () => setMounted(true);
+    const timeout = window.setTimeout(mount, 2000);
+    window.addEventListener("pointerdown", mount, { once: true, passive: true });
+    window.addEventListener("keydown", mount, { once: true });
+
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener("pointerdown", mount);
+      window.removeEventListener("keydown", mount);
+    };
+  }, []);
+
+  if (!mounted) return null;
+  return <Suspense fallback={null}><Toaster /></Suspense>;
+}
+
 export default function App() {
   const [location] = useLocation();
   return (
@@ -996,7 +1016,7 @@ export default function App() {
 
       <Suspense fallback={null}><PromoPopupController /></Suspense>
       <Suspense fallback={null}><CookieConsentBanner /></Suspense>
-      <Toaster />
+      <DeferredToaster />
     </>
   );
 }

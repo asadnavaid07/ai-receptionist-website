@@ -30,7 +30,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
   const demoRef = useRef<ConversationDemoHandle>(null);
   const vibeBuilderRef = useRef<VibeBuilderWidgetDemoHandle>(null);
   const [customAgent, setCustomAgent] = useState<{ demoToken: string; agentName: string } | null>(null);
-  const [belowFoldMounted, setBelowFoldMounted] = useState(false);
   const shouldReduceAnimations = useShouldReduceAnimations();
 
   const pricing = countryConfig ?? COUNTRY_CONFIGS.us;
@@ -180,15 +179,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       window.removeEventListener("callacy:scrollUnlock", onUnlock);
       removeLock();
     };
-  }, []);
-
-  useEffect(() => {
-    let id1: number;
-    let id2: number;
-    id1 = requestAnimationFrame(() => {
-      id2 = requestAnimationFrame(() => setBelowFoldMounted(true));
-    });
-    return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2); };
   }, []);
 
   return (

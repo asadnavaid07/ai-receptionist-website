@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
 import {
   Menu,
   X,
@@ -1296,7 +1295,7 @@ const navLinks: NavLink[] = [
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <a href={`${APP_BASE}/login`}>
-              <Button variant="outline">Sign In</Button>
+              <span className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Sign In</span>
             </a>
             <a href={`${APP_BASE}/signup`}>
               <button className="relative overflow-hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
@@ -1476,7 +1475,7 @@ const navLinks: NavLink[] = [
           {/* Theme toggle row */}
          
           <a href={`${APP_BASE}/login`} className="w-full">
-            <Button variant="outline" className="w-full">Sign In</Button>
+            <span className="inline-flex h-10 w-full items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Sign In</span>
           </a>
           <a href={`${APP_BASE}/signup`} className="w-full">
             <button className="relative w-full overflow-hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
