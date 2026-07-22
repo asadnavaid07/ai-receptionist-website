@@ -21,13 +21,22 @@ import {
   TrendingUp,
   Wind,
   Search,
-  Wrench
+  Wrench,
+  ShoppingCart
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/why-ecommerce-customers-love-ai-receptionists",
+    title: "Why Ecommerce Customers Actually Love AI Receptionists",
+    excerpt: "See why online shoppers prefer AI receptionists over waiting on hold and how better phone handling lifts ecommerce sales.",
+    icon: ShoppingCart,
+    color: "from-rose-500 to-red-600",
+    category: "Ecommerce",
+    readTime: "17 min",
+  }, {
     slug: "/au/blog/ai-voice-agent-roofing-inbound-outbound-calls",
     title: "AI Voice Agents for Roofers: Emergency Calls and Outbound Quotes",
     excerpt: "See how an AI voice agent handles emergency roofing calls and automated outbound quote follow-ups.",
