@@ -20,6 +20,7 @@ const staticRoutes = [
   "/cookies",
   "/alternative/nexa",
   "/alternative/AnswerConnect",
+  "/alternative/dialzara",
   
 ];
 

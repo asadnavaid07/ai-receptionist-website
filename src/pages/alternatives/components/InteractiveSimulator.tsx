@@ -113,7 +113,7 @@ interface InteractiveSimulatorProps {
 
 export default function InteractiveSimulator({ competitorName, pricing }: InteractiveSimulatorProps) {
   // Calculator State
-  const [callVolume, setCallVolume] = useState<number>(350);
+  const [callVolume, setCallVolume] = useState<number>(pricing.initialCallVolume ?? 350);
 
   // Simulation Sandbox State
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>("booking");

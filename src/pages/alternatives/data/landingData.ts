@@ -48,6 +48,8 @@ export interface FAQItem {
 
 /** Drives the competitor side of the ROI calculator. */
 export interface SimulatorPricing {
+  /** Initial calculator position for this competitor (defaults to 350 calls). */
+  initialCallVolume?: number;
   /** Average minutes per call, used to convert call volume into billed minutes. */
   avgCallMinutes: number;
   /** Flat-cost bands, evaluated in order against total billed minutes. */
@@ -742,6 +744,122 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
       badge: "Your Complete Virtual Front Desk",
       heading: "Ready to Leave AnswerConnect Behind?",
       description: "See for yourself how Callacy answers every call, books every appointment, and never charges you by the minute.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
+
+  "dialzara": {
+    slug: "dialzara",
+    competitor: "Dialzara",
+    competitorShort: "Dialzara",
+
+    seoTitle: "Comparing Complete AI Front Desk | Callacy AI",
+    seoDescription: "Get the full picture on Callacy AI vs Dialzara, from call limits and CRM depth to pricing and setup time.",
+
+    hero: {
+      badge: "Your Complete Virtual Front Desk",
+      headlineHighlight: "Dialzara",
+      headlineFull: "A More Complete Alternative to Dialzara",
+      savingsLine: "Skip Dialzara and Save $720 a Year",
+      description: "Dialzara works fine for the basics, but tiered call limits and shallow integrations start to show once your business grows. Callacy gives you unlimited calls, deep CRM syncing, and a receptionist trained specifically on how your business runs, not a generic template.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Capped plan",
+      price: "$49",
+      priceSuffix: "/month",
+      bullets: [
+        "Call minutes capped, with a forced upgrade once you hit the ceiling",
+        "Limited to basic CRM connections",
+        "Customization options are fairly shallow out of the box",
+        "Higher tiers needed to unlock reporting and multi-location support",
+      ],
+      footnote: "Dialzara — $49/month (capped plan)",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "Unlimited calls, no tier upgrades needed as you grow",
+        "Deep CRM syncing with the tools you already use",
+        "Fully customizable to your scripts, tone, and workflows",
+        "Multi-location and detailed reporting included by default",
+      ],
+    },
+
+    simulator: {
+      initialCallVolume: 600,
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 100, cost: 49 },
+        { maxMinutes: 300, cost: 99 },
+        { maxMinutes: 600, cost: 149 },
+      ],
+      overage: { fromMinutes: 600, baseCost: 149, perMinute: 0.25 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Growing Teams Move Past Dialzara",
+      switchDescription: "Entry-level AI receptionists work well early on, but a few limits tend to surface as call volume and complexity increase.",
+      featureDescription: "Callacy is built to handle complexity as your business grows, not just the basics you'd expect from an entry-level plan.",
+      stepsDescription: "Moving from Dialzara doesn't mean starting over. Most businesses are fully set up with Callacy within a day.",
+    },
+
+    comparisonFeatures: [
+      { name: "Unlimited calls", description: "No tier upgrades required as volume grows", callacyHas: true, rubyHas: false, notes: "Dialzara: Capped by plan" },
+      { name: "Custom-trained receptionist", description: "Learns your specific services, pricing, and tone", callacyHas: true, rubyHas: false, notes: "Dialzara: Limited" },
+      { name: "Zero hold time", description: "Every call answered instantly", callacyHas: true, rubyHas: true, notes: "Dialzara: Yes" },
+      { name: "Appointment booking", description: "Real-time calendar sync", callacyHas: true, rubyHas: true, notes: "Dialzara: Yes" },
+      { name: "Deep CRM integration", description: "Two-way sync with major CRMs", callacyHas: true, rubyHas: false, notes: "Dialzara: Basic only" },
+      { name: "Multi-location support", description: "Handles separate scripts per location", callacyHas: true, rubyHas: false, notes: "Dialzara: Add-on" },
+      { name: "Advanced call routing", description: "Routes based on intent, not just keywords", callacyHas: true, rubyHas: false, notes: "Dialzara: Limited" },
+      { name: "Detailed reporting", description: "Call analytics included from the start", callacyHas: true, rubyHas: false, notes: "Dialzara: Higher tier only" },
+      { name: "Instant call summaries", description: "Full recap after every call", callacyHas: true, rubyHas: true, notes: "Dialzara: Yes" },
+      { name: "Multilingual support", description: "Included across all plans", callacyHas: true, rubyHas: false, notes: "Dialzara: Limited" },
+    ],
+
+    switchReasons: [
+      { id: "call-cap", title: "Hitting the Call Cap", description: "Once monthly minutes run out, you're forced into a pricier tier just to keep the lights on. Callacy has no cap to hit in the first place.", metric: "Truly unlimited", metricLabel: "Calls", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "integrations", title: "Shallow Integrations", description: "Basic CRM connections cover the surface but miss deeper syncing needs like custom fields or two-way updates. Callacy goes further out of the box.", metric: "Full CRM sync", metricLabel: "Included", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "generic", title: "Generic Script Feel", description: "Entry-level bots can sound templated once conversations get specific. Callacy is trained directly on your business, not a shared script.", metric: "Purpose-built", metricLabel: "For your business", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Learns your services, pricing, and tone in detail, so conversations stay accurate and specific instead of falling back on generic responses.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Books, reschedules, and confirms appointments directly through your calendar, with no manual double-checking required.", iconName: "Calendar" },
+      { id: "routing", title: "Advanced Call Routing", description: "Reads the intent behind a call and routes it correctly, even when the request doesn't match an obvious keyword.", iconName: "GitMerge" },
+      { id: "crm", title: "Deep CRM Integrations", description: "Two-way sync with HubSpot, Salesforce, and other major CRMs, including custom fields, not just a basic contact log.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries and Reporting", description: "Every call generates a written recap, and full call analytics are available from day one, no upgrade required.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Handles unlimited call volume around the clock, with no risk of hitting a plan ceiling during a busy stretch.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Port Your Number Over", description: "Bring your existing business line across, or set up a new number if you'd rather start clean.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Give Callacy the Details", description: "Share your services, pricing, and any scripts you want kept. Callacy uses these to sound like an accurate extension of your business right away.", badge: "Step 2", details: "No developers or code required." },
+      { number: "03", title: "Switch Callacy On", description: "From here, Callacy takes every call, handles bookings and questions, and keeps your CRM updated in real time.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "Why would I switch from Dialzara if it's already AI-powered?", answer: "Dialzara covers the basics well, but call caps, shallow CRM connections, and limited customization become noticeable as your business scales. Callacy is built for that next stage, with unlimited calls and deeper integrations.", category: "General" },
+      { question: "What happens once I go over Dialzara's call limit?", answer: "Dialzara requires an upgrade to a higher tier once you hit your monthly cap. Callacy has no such cap, so call volume never forces a plan change.", category: "Pricing" },
+      { question: "Can Callacy match the scripts or tone I already use?", answer: "Yes. During setup, you can share your existing scripts, FAQs, and preferred tone, and Callacy builds its responses around them.", category: "Setup" },
+      { question: "Does Callacy support more than one business location?", answer: "Yes. Callacy can run separate scripts and settings per location without needing a separate add-on plan.", category: "Features" },
+      { question: "How long does switching over take?", answer: "Most businesses are fully live within a day, including number porting and initial setup.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy meets HIPAA and GDPR standards, keeping customer data and call records protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Your Complete Virtual Front Desk",
+      heading: "Ready for an AI Receptionist That Scales With You?",
+      description: "See how Callacy handles the complexity Dialzara's entry-level plans weren't built for.",
       trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
       ctaText: "Start Your Free Trial",
     },

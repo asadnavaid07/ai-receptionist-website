@@ -208,6 +208,7 @@ export const priceRows: PriceRow[] = [
   {
     name: "Dialzara",
     group: "ai",
+    alternativeSlug: "dialzara",
     monthly: "$29/mo",
     annual: "$348/year",
     included: "60 minutes",
