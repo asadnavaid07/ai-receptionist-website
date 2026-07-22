@@ -631,6 +631,121 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
       ctaText: "Start Your Free Trial",
     },
   },
+
+  "AnswerConnect": {
+    slug: "AnswerConnect",
+    competitor: "AnswerConnect",
+    competitorShort: "AnswerConnect",
+
+    seoTitle: "Best AnswerConnect Alternative for 2026 | Callacy AI",
+    seoDescription: "Stop paying by the minute. Callacy AI offers unlimited call handling, appointment booking, and CRM sync for one flat monthly price.",
+
+    hero: {
+      badge: "Your Complete Virtual Front Desk",
+      headlineHighlight: "AnswerConnect",
+      headlineFull: "A Smarter Way to Replace AnswerConnect",
+      description: "Comparing AnswerConnect against other virtual receptionist options? Callacy handles your entire front desk, not just an outsourced call queue. It answers instantly, books appointments, clears up routine questions, and sends leads to the right person, all for one flat monthly price.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Try It Free",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Per-minute billing",
+      price: "$310",
+      priceSuffix: "/month",
+      bullets: [
+        "Priced per minute, with charges rising once you pass your plan",
+        "Calls handled by a rotating team of outsourced agents",
+        "Custom scripting and integrations often cost extra",
+        "Onboarding can stretch out over several days",
+      ],
+      footnote: "AnswerConnect — $310/month",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "One flat monthly rate, no per-minute billing",
+        "A single dedicated AI receptionist trained on your business",
+        "Custom scripting, CRM sync, and call summaries included",
+        "Live and answering calls within a day",
+      ],
+    },
+
+    simulator: {
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 50, cost: 310 },
+        { maxMinutes: 100, cost: 775 },
+        { maxMinutes: 200, cost: 1550 },
+        { maxMinutes: 350, cost: 3100 },
+      ],
+      overage: { fromMinutes: 350, baseCost: 3100, perMinute: 8.86 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving On From AnswerConnect",
+      switchDescription: "Outsourced answering services share the same recurring frustrations. Here's how Callacy removes them.",
+      featureDescription: "We didn't cut features to beat AnswerConnect on price. Callacy still handles complex routing, keeps a complete call history, and works alongside the tools you already run your business on.",
+      stepsDescription: "No lengthy scripting sessions, no waiting through a training period. Most businesses have Callacy live and taking calls the same day they sign up.",
+    },
+
+    comparisonFeatures: [
+      { name: "Flat monthly pricing", description: "No per-minute billing or overage charges", callacyHas: true, rubyHas: false, notes: "AnswerConnect: No" },
+      { name: "Dedicated AI receptionist", description: "The same trained assistant on every call", callacyHas: true, rubyHas: false, notes: "AnswerConnect: No" },
+      { name: "Zero hold time", description: "Calls answered instantly, no queue", callacyHas: true, rubyHas: false, notes: "AnswerConnect: Limited" },
+      { name: "Appointment booking", description: "Books directly into your calendar in real time", callacyHas: true, rubyHas: true, notes: "AnswerConnect: Yes" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: false, notes: "AnswerConnect: Limited" },
+      { name: "Live call transfer", description: "Escalates urgent calls to a real person in seconds", callacyHas: true, rubyHas: true, notes: "AnswerConnect: Yes" },
+      { name: "CRM integration", description: "Included by default, no setup fees", callacyHas: true, rubyHas: false, notes: "AnswerConnect: Add-on" },
+      { name: "AI lead qualification", description: "Scores leads before they reach your team", callacyHas: true, rubyHas: false, notes: "AnswerConnect: No" },
+      { name: "Instant call summaries", description: "A written recap after every call, included", callacyHas: true, rubyHas: false, notes: "AnswerConnect: Add-on" },
+      { name: "Multilingual support", description: "Included, not billed separately", callacyHas: true, rubyHas: false, notes: "AnswerConnect: Add-on" },
+    ],
+
+    switchReasons: [
+      { id: "minute-bills", title: "Unpredictable Per-Minute Bills", description: "Every extra minute on the phone adds to your invoice, so a busy month can quietly cost far more than expected.", metric: "One flat rate", metricLabel: "Always", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "rotating-agents", title: "Rotating Outsourced Agents", description: "Calls get picked up by whoever is available on the team, so your customers rarely speak to the same voice twice.", metric: "Same AI", metricLabel: "Every call", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "customization", title: "Extra Fees for Customization", description: "Custom scripts, integrations, and detailed reporting often come as paid add-ons on top of the base plan.", metric: "Everything", metricLabel: "Included", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Built around your business, your services, and how you talk to customers, so every caller hears the same clear, accurate answers instead of a rotating cast of agents.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Reads and writes directly to your calendar. Callacy books, moves, and confirms appointments on its own, no back-and-forth emails needed.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Figures out what the caller actually wants and sends the call to the right place on the first try, skipping the usual menu of options.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Pushes caller information and call history into HubSpot, Salesforce, or whatever CRM your team is already using, set up from the very first day.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "A clear written recap shows up in your inbox right after each call wraps up, covering what was said, what was requested, and what happens next.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Runs around the clock with no shifts to schedule and no outsourced queue to wait in. Callacy picks up at any hour, every day of the year.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Forward Your Number", description: "Point your existing business line to Callacy, or pick up a brand new number if you'd rather start fresh.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Set Up Your AI Receptionist", description: "Share your FAQs, services, and pricing details. Callacy picks up your business quickly and starts answering the way your team would.", badge: "Step 2", details: "No lengthy training period." },
+      { number: "03", title: "Go Live", description: "Callacy takes every incoming call from that point on, handling bookings and questions while pushing every detail into your CRM automatically.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "Why do businesses move away from AnswerConnect?", answer: "Most switch because per-minute billing makes costs hard to predict, and calls get spread across a rotating team instead of one consistent voice. Callacy solves both with a flat rate and a single trained AI.", category: "General" },
+      { question: "What happens to calls that need a real person?", answer: "Callacy escalates them immediately. The moment a caller needs more than a quick answer, the call gets passed to you or your team without any delay.", category: "Features" },
+      { question: "Do I lose the custom scripts and greetings I already use?", answer: "No. Whatever tone, greeting, or scripted responses your business relies on can be rebuilt inside Callacy during setup, so nothing about your brand voice gets lost in the switch.", category: "Setup" },
+      { question: "Does Callacy work with the CRM I already have set up?", answer: "Yes. Callacy connects with common CRMs like HubSpot and Salesforce out of the box, so caller information flows in automatically without extra configuration.", category: "Integrations" },
+      { question: "What does switching from AnswerConnect actually involve?", answer: "You forward your existing number, share your business details and pricing, and Callacy is ready to take calls, usually within a day, with no long transition period.", category: "Setup" },
+      { question: "Is my customer data handled safely?", answer: "Yes. Callacy meets HIPAA and GDPR requirements, so sensitive caller information and records are protected throughout.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Your Complete Virtual Front Desk",
+      heading: "Ready to Leave AnswerConnect Behind?",
+      description: "See for yourself how Callacy answers every call, books every appointment, and never charges you by the minute.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
 };
 
 /** Slugs that currently have published data. */

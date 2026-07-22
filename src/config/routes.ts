@@ -38,6 +38,7 @@ export const routes: RouteConfig[] = [
   { path: "/comparison/callacy-vs-quo", priority: 0.8, changefreq: "monthly" },
   { path: "/comparison/callacy-vs-posh", priority: 0.8, changefreq: "monthly" },
   { path: "/alternative/nexa",           priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/AnswerConnect",  priority: 0.8, changefreq: "monthly" },
   
   // Industries
   { path: "/industries/healthcare",      priority: 0.8, changefreq: "weekly"  },

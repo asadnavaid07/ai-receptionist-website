@@ -79,6 +79,7 @@ export const priceRows: PriceRow[] = [
   {
     name: "AnswerForce",
     group: "human",
+    alternativeSlug: "answerforce",
     monthly: "$259/mo",
     annual: "$3,108/year",
     included: "200 minutes + 50 chats",
@@ -115,6 +116,7 @@ export const priceRows: PriceRow[] = [
   {
     name: "AnswerConnect",
     group: "human",
+    alternativeSlug: "AnswerConnect",
     monthly: "$179/mo",
     annual: "$2,148/year",
     included: "100 minutes, 24/7 live agents",

@@ -19,6 +19,7 @@ const staticRoutes = [
   "/terms",
   "/cookies",
   "/alternative/nexa",
+  "/alternative/AnswerConnect",
   
 ];
 
