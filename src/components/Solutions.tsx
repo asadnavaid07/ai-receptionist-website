@@ -620,7 +620,7 @@ export default function IndustriesPage() {
             <div className="grid md:grid-cols-4 gap-8 mb-12">
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <img src="/logo.webp" alt="Callacy AI" className="w-9 h-9 rounded-xl object-cover" />
+                  <img src="/logo-64.webp" alt="Callacy AI" className="w-9 h-9 rounded-xl object-cover" />
                   <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Callacy AI</span>
                 </div>
                 <p className="text-sm text-muted-foreground mb-4">AI-powered voice agents that transform your business communications.</p>

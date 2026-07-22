@@ -825,12 +825,13 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
 <picture className="hidden lg:block">
   <source
-    media="(max-width: 767px)"
-    srcSet="/new32-480.webp"
+    type="image/webp"
+    srcSet="/new32-640.webp 640w, /new32-800.webp 800w"
+    sizes="(min-width: 1536px) 665px, (min-width: 1280px) 590px, 53vw"
   />
 
   <img
-    src="/new32.webp"
+    src="/new32-640.webp"
     alt="girl"
     fetchPriority="high"
     loading="eager"

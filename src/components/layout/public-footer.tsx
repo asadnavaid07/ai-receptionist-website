@@ -26,7 +26,7 @@ export default function PublicFooter() {
           <div className={`grid gap-8 mb-12 ${isUS ? "md:grid-cols-2 lg:grid-cols-7" : "md:grid-cols-6"}`}>
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <img src="/logo.webp" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="w-9 h-9 rounded-xl object-cover" />
+                <img src="/logo-64.webp" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="w-9 h-9 rounded-xl object-cover" />
                 <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                   Callacy AI
                 </span>

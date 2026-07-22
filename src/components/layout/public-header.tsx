@@ -880,7 +880,7 @@ const navLinks: NavLink[] = [
           <div className="flex items-center gap-2">
             <Link href={regionPrefix || "/"}>
               <div className="flex items-center gap-2 cursor-pointer">
-                <img src="/logo.webp" className="w-8 h-8" width="32" height="32" />
+                <img src="/logo-64.webp" className="w-8 h-8" width="32" height="32" />
                 <span className="text-xl font-semibold">
                   Callacy AI
                 </span>
@@ -1360,7 +1360,7 @@ const navLinks: NavLink[] = [
         <div className="flex items-center justify-between px-5 py-5 border-b border-gray-100">
           <Link href={regionPrefix || "/"} onClick={() => setMobileMenuOpen(false)}>
             <div className="flex items-center gap-2">
-              <img src="/logo.webp" className="w-7 h-7" width="28" height="28" />
+              <img src="/logo-64.webp" className="w-7 h-7" width="28" height="28" />
               <span className="text-lg font-semibold">Callacy AI</span>
             </div>
           </Link>

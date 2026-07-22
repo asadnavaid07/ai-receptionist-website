@@ -389,7 +389,7 @@ function NotFound() {
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           {/* Logo */}
           <Link href={home} className="mb-8 inline-flex items-center gap-2.5">
-            <img src="/logo.webp" alt="Callacy AI" width={36} height={36} className="h-9 w-9" />
+            <img src="/logo-64.webp" alt="Callacy AI" width={36} height={36} className="h-9 w-9" />
             <span className="text-2xl font-semibold tracking-tight">Callacy AI</span>
           </Link>
 

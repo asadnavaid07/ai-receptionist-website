@@ -338,7 +338,7 @@ function useLiveVoiceConversation({ scenario = 'receptionist', agentId, demoToke
 }
 
 const DEMO_AGENTS = [
-  { id: 'callacy',        emoji: '🤖', img: '/callgirl3.webp',activeimg:'/logo.webp', label: 'Callacy',   business: 'Callacy AI Platform', description: 'Ask anything about the platform, the features, or how it would work for your business' },
+  { id: 'callacy',        emoji: '🤖', img: '/callgirl3.webp',activeimg:'/logo-64.webp', label: 'Callacy',   business: 'Callacy AI Platform', description: 'Ask anything about the platform, the features, or how it would work for your business' },
   { id: 'plumbing',       emoji: '🔧', img: null,         label: 'Plumbing',  business: "Mike's Plumbing",     description: 'Book a job or report an emergency with a 24/7 plumbing response agent.' },
   { id: 'dentist',        emoji: '🦷', img: null,         label: 'Dental',    business: 'Bright Smile Dental', description: 'Book appointments and ask about treatments. Warm and reassuring tone for nervous patients.' },
   { id: 'car_dealership', emoji: '🚗', img: null,         label: 'Car Sales', business: 'Apex Motors',         description: 'Book test drives, handle service bookings, trade-in enquiries, and finance questions.' },

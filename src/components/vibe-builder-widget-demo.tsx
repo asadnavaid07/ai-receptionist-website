@@ -110,7 +110,7 @@ function Orb({ state, speaking }: { state: SessionState; speaking: boolean }) {
           ? <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-red-600 flex items-center justify-center"><Loader2 className="w-4 h-4 text-white animate-spin" /></div>
           : state === "done"
             ? <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center"><CheckCircle className="w-4 h-4 text-white" /></div>
-            : <img src="/logo.webp" alt="Callacy" className="w-9 h-9 rounded-xl object-cover" />}
+            : <img src="/logo-64.webp" alt="Callacy" className="w-9 h-9 rounded-xl object-cover" />}
       </div>
     </div>
   );
@@ -301,7 +301,7 @@ function BuildAnimation2({ state }: { state: BuildAnimState }) {
 
         {/* Sticky header — sticks to top of the scroll container on tall-content / small screens */}
         <div style={{ position: "sticky", top: 0, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, paddingTop: 14, paddingBottom: 10, paddingLeft: 16, paddingRight: 16, background: "linear-gradient(to bottom, #020009 80%, transparent)" }}>
-          <img src="/logo.webp" alt="Callacy" style={{ width: 44, height: 44, borderRadius: 12, objectFit: "cover" }} />
+          <img src="/logo-64.webp" alt="Callacy" style={{ width: 44, height: 44, borderRadius: 12, objectFit: "cover" }} />
           <div style={{ textAlign: "center" }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: "rgba(255,255,255,0.92)", letterSpacing: "-0.02em", lineHeight: 1.15 }}>
               Callacy Smart Agent Builder
@@ -1372,7 +1372,7 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
               </div>
 
               <div className="px-4 pt-3 pb-3 flex flex-col items-center text-center">
-                <img src="/logo.webp" alt="Callacy AI" className="w-14 h-14 rounded-2xl object-contain shadow-lg shadow-black/40 mb-2.5" />
+                <img src="/logo-64.webp" alt="Callacy AI" className="w-14 h-14 rounded-2xl object-contain shadow-lg shadow-black/40 mb-2.5" />
                 <span className="text-[18px] font-bold text-white leading-tight tracking-tight mb-2">Try the Agent Builder — Free</span>
                 <p className="text-[11.5px] text-white/40 leading-snug max-w-[280px]">
                   No account needed. Just speak, and watch your AI phone agent come to life.
