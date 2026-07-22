@@ -34,6 +34,9 @@ export const routes: RouteConfig[] = [
   { path: "/comparison/callacy-vs-justcall",    priority: 0.8, changefreq: "monthly" },
   { path: "/comparison/callacy-vs-allo",       priority: 0.8, changefreq: "monthly" },
   { path: "/comparison/callacy-vs-goodcall",   priority: 0.8, changefreq: "monthly" },
+  { path: "/comparison/callacy-vs-ringcentral-ai-receptionist", priority: 0.8, changefreq: "monthly" },
+  { path: "/comparison/callacy-vs-quo", priority: 0.8, changefreq: "monthly" },
+  { path: "/comparison/callacy-vs-posh", priority: 0.8, changefreq: "monthly" },
   
   // Industries
   { path: "/industries/healthcare",      priority: 0.8, changefreq: "weekly"  },

@@ -307,6 +307,27 @@ export const comparisonCards: ComparisonCard[] = [
     href: "/comparison/callacy-vs-goodcall",
   },
   {
+    competitor: "RingCentral AI Receptionist",
+    tagline: "100 included minutes with $0.50/min overage",
+    description:
+      "Compare Callacy's dedicated AI front desk against RingCentral's UCaaS add-on, including minute allowances, overage pricing, languages, CRM integrations, and multi-site routing.",
+    href: "/comparison/callacy-vs-ringcentral-ai-receptionist",
+  },
+  {
+    competitor: "Quo",
+    tagline: "Per-user phone system with metered Sona AI credits",
+    description:
+      "Compare Callacy's dedicated AI front desk against Quo's per-user phone system and Sona AI credit tiers, including real usage costs, summaries, transfers, and CRM integrations.",
+    href: "/comparison/callacy-vs-quo",
+  },
+  {
+    competitor: "Posh",
+    tagline: "Live human receptionists with tiered minute buckets",
+    description:
+      "Compare Callacy's concurrent AI front desk against Posh's small, consistent live receptionist team, including minute buckets, overage, onboarding, CRM integrations, and outbound calling.",
+    href: "/comparison/callacy-vs-posh",
+  },
+  {
     competitor: "Clara AI Receptionist",
     tagline: "App-first receptionist, $49.99/mo Solo, Teams quote-only",
     description:
