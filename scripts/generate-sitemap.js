@@ -18,6 +18,7 @@ const staticRoutes = [
   "/privacy-policy",
   "/terms",
   "/cookies",
+  "/alternative/nexa",
   
 ];
 

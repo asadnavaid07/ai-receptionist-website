@@ -515,6 +515,122 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
       ctaText: "Start Your Free Trial",
     },
   },
+
+  "nexa": {
+    slug: "nexa",
+    competitor: "Nexa",
+    competitorShort: "Nexa",
+
+    seoTitle: "The Best Nexa Alternative | Callacy AI",
+    seoDescription: "Compare Callacy AI to Nexa. Get a dedicated AI receptionist and one flat monthly rate, without Nexa's bundled minute packages.",
+
+    hero: {
+      badge: "Your Complete Virtual Front Desk",
+      headlineHighlight: "Nexa",
+      headlineFull: "The Simpler Nexa Alternative for Small Businesses",
+      savingsLine: "Callacy gives you the same coverage without the minute-package math.",
+      description: "Callacy is a complete front desk for small businesses looking for a Nexa alternative, not just a shared call center pool. It answers instantly, books appointments, resolves common questions, and routes leads, all on one flat monthly plan.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Try It Free",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Bundled minute packages",
+      price: "$270",
+      priceSuffix: "/month",
+      bullets: [
+        "Sold as bundled minute packages, with fees once you go over",
+        "Calls picked up by whichever agent is free in the shared pool",
+        "Bilingual support and CRM sync usually cost extra",
+        "Onboarding can take several business days",
+      ],
+      footnote: "Nexa — $270/month",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "One flat monthly rate, unlimited calls included",
+        "The same dedicated AI receptionist answers every time",
+        "Multilingual support and CRM sync included, no extra fees",
+        "Live and answering calls within a day",
+      ],
+    },
+
+    simulator: {
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 50, cost: 270 },
+        { maxMinutes: 100, cost: 540 },
+        { maxMinutes: 200, cost: 1350 },
+        { maxMinutes: 350, cost: 2650 },
+      ],
+      overage: { fromMinutes: 350, baseCost: 2650, perMinute: 7.57 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving On From Nexa",
+      switchDescription: "Bundled call center plans come with the same recurring frustrations. Here's how Callacy removes them.",
+      featureDescription: "We didn't cut features to beat Nexa on price. Callacy still handles complex routing, keeps full call history, and connects with the tools your team already uses.",
+      stepsDescription: "No bundled plans to configure, no minute limits to track. Most businesses have Callacy answering calls the same day they sign up.",
+    },
+
+    comparisonFeatures: [
+      { name: "Flat monthly pricing", description: "No minute packages or overage tracking", callacyHas: true, rubyHas: false, notes: "Nexa: No" },
+      { name: "Dedicated AI receptionist", description: "The same trained assistant on every call", callacyHas: true, rubyHas: false, notes: "Nexa: No" },
+      { name: "Zero hold time", description: "Calls answered instantly, no queue", callacyHas: true, rubyHas: false, notes: "Nexa: Limited" },
+      { name: "Appointment booking", description: "Books directly into your calendar in real time", callacyHas: true, rubyHas: true, notes: "Nexa: Yes" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: false, notes: "Nexa: Limited" },
+      { name: "Live call transfer", description: "Escalates urgent calls to a real person in seconds", callacyHas: true, rubyHas: true, notes: "Nexa: Yes" },
+      { name: "CRM integration", description: "Included by default, no setup fees", callacyHas: true, rubyHas: false, notes: "Nexa: Add-on" },
+      { name: "AI lead qualification", description: "Scores leads before they reach your team", callacyHas: true, rubyHas: false, notes: "Nexa: No" },
+      { name: "Instant call summaries", description: "A written recap after every call, included", callacyHas: true, rubyHas: false, notes: "Nexa: Add-on" },
+      { name: "Multilingual support", description: "Included, not billed separately", callacyHas: true, rubyHas: false, notes: "Nexa: Add-on" },
+    ],
+
+    switchReasons: [
+      { id: "minutes", title: "Confusing Minute Packages", description: "Keeping track of how many minutes are left, and getting hit with overage charges, turns a simple service into a monthly puzzle.", metric: "One flat rate", metricLabel: "Always", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "quality", title: "Inconsistent Call Quality", description: "Different agents pick up different calls, so what your customers hear depends entirely on who's on shift.", metric: "Same AI", metricLabel: "Every call", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "addons", title: "Paid Add-Ons Everywhere", description: "Bilingual support, CRM syncing, and call summaries often show up as extra charges on top of the base plan.", metric: "Everything", metricLabel: "Included", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Trained specifically on your business, so every caller gets the same accurate, consistent answers, not whoever happens to be on shift.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Connects directly to your calendar. Callacy books, reschedules, and confirms appointments without any manual back and forth.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Understands why someone is calling and sends it to the right place immediately, instead of a generic hold menu.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Logs caller details and call history straight into HubSpot, Salesforce, or whichever CRM your team already runs on, included from day one.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "The moment a call ends, a clean written recap lands in your inbox, key details and next steps included.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "No shift changes, no call center queue. Callacy answers every call, any time of day.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Connect Your Number", description: "Forward your existing business line to Callacy, or claim a new number, whichever suits your setup.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Train Your AI Receptionist", description: "Upload your FAQs, services, and pricing. Callacy learns your business in minutes and starts sounding like part of your team.", badge: "Step 2", details: "No developers or code required." },
+      { number: "03", title: "Start Answering Every Call", description: "Callacy takes over right away, handling bookings, questions, and qualified leads, while syncing everything back to your CRM.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "What is Callacy, and how is it different from Nexa?", answer: "Callacy is an AI-powered virtual receptionist that answers every call instantly, books appointments, and qualifies leads around the clock. Unlike Nexa, there are no minute packages, no shared agent pool, and no paid add-ons for basic features.", category: "General" },
+      { question: "How does the pricing actually compare?", answer: "Nexa sells its service in bundled minute packages, so costs rise once you go past your allotment. Callacy runs on one flat monthly rate that covers unlimited call handling.", category: "Pricing" },
+      { question: "Can Callacy transfer calls to my real phone?", answer: "Yes. Callacy can hand off any call to you or a teammate in real time whenever a conversation needs a human touch.", category: "Features" },
+      { question: "Will every call sound the same?", answer: "Yes. Since one dedicated AI handles every call, your customers get consistent answers every time, unlike a shared agent pool where quality can shift.", category: "Technology" },
+      { question: "How long does setup take?", answer: "Most businesses are fully live within a day. You connect your number, add your business details, and Callacy starts handling calls right away.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy follows HIPAA and GDPR standards, so your customer data and call records stay protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Your Complete Virtual Front Desk",
+      heading: "Ready to Leave Nexa Behind?",
+      description: "See for yourself how Callacy answers every call, books every appointment, and never charges you for going over a minute limit.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
 };
 
 /** Slugs that currently have published data. */

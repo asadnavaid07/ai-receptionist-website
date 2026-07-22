@@ -103,6 +103,7 @@ export const priceRows: PriceRow[] = [
   {
     name: "Nexa",
     group: "human",
+    alternativeSlug: "nexa",
     monthly: "$200–$900/mo",
     annual: "$2,400+/year",
     included: "Per-minute with a monthly minimum",
