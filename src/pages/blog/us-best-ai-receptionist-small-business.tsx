@@ -864,7 +864,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
             {/* Why switching */}
             <h2 id="why-switching">Why Are Small Businesses Switching to AI Receptionists?</h2>
-            <p>Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around $126,000 a year to missed calls, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.</p>
+            <p>Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around <a href='https://www.usatoday.com/press-release/story/34372/the-126000-leak-new-missed-calls-research-brief-published-by-lane-houk' className='text-primary'>$126,000 a year to missed calls</a>, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.</p>
 
             {/* Voice demo 1 */}
             <VoiceDemo
