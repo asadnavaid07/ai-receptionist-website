@@ -53,6 +53,7 @@ export const priceRows: PriceRow[] = [
   {
     name: "Avoca AI",
     group: "human",
+    alternativeSlug: "avoca",
     monthly: "$1,000–$3,500/mo",
     annual: "$12,000+/year",
     included: "Managed AI CSR for large home-service firms",
@@ -116,7 +117,7 @@ export const priceRows: PriceRow[] = [
   {
     name: "AnswerConnect",
     group: "human",
-    alternativeSlug: "AnswerConnect",
+    alternativeSlug: "answerconnect",
     monthly: "$179/mo",
     annual: "$2,148/year",
     included: "100 minutes, 24/7 live agents",
