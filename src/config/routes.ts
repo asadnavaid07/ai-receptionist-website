@@ -41,6 +41,7 @@ export const routes: RouteConfig[] = [
   { path: "/alternative/answerconnect",  priority: 0.8, changefreq: "monthly" },
   { path: "/alternative/dialzara",       priority: 0.8, changefreq: "monthly" },
   { path: "/alternative/avoca",          priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/answerforce",    priority: 0.8, changefreq: "monthly" },
   
   // Industries
   { path: "/industries/healthcare",      priority: 0.8, changefreq: "weekly"  },
