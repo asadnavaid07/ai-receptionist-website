@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/automate-hvac-booking-emergency-calls",
+    title: "How to Automate HVAC Booking and Emergency Calls",
+    excerpt: "A practical guide to automating HVAC call answering in Melbourne, covering emergency triage, booking, maintenance, and ROI.",
+    icon: Wind,
+    color: "from-rose-500 to-red-600",
+    category: "HVAC",
+    readTime: "18 min",
+  }, {
     slug: "/au/blog/why-ecommerce-customers-love-ai-receptionists",
     title: "Why Ecommerce Customers Actually Love AI Receptionists",
     excerpt: "See why online shoppers prefer AI receptionists over waiting on hold and how better phone handling lifts ecommerce sales.",

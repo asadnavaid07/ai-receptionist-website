@@ -21,6 +21,7 @@ import {
   DollarSign
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
+import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 const articleSchema = {
@@ -306,6 +307,8 @@ export default function WhiteLabelCalling() {
             </a>
           </div>
         </section>
+
+        <PublicFooter />
       </div>
     </>
   );
