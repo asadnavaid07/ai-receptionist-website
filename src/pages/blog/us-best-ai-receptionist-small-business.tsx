@@ -259,19 +259,36 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="smb-toc-sidebar">
-      <div className="smb-toc-heading">Contents</div>
-      <ol className="smb-toc-list">
-        {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
-            <button onClick={() => scrollTo(id)}>
-              <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="smb-toc-label">{label}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <div className="smb-toc-col">
+      <nav className="smb-toc-sidebar">
+        <div className="smb-toc-heading">Contents</div>
+        <ol className="smb-toc-list">
+          {TOC_ITEMS.map(({ id, label }, i) => (
+            <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
+              <button onClick={() => scrollTo(id)}>
+                <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="smb-toc-label">{label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {/* Try Callacy CTA card */}
+      <div className="smb-toc-cta">
+        <img src="/logo-64.webp" alt="Callacy" className="smb-toc-cta-logo" width="48" height="48" />
+        <div className="smb-toc-cta-title">Want to try Callacy?</div>
+        <div className="smb-toc-cta-sub">Enjoy a <strong>30-Day</strong> Free Trial</div>
+        <div className="smb-toc-cta-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <input type="email" placeholder="What's your work email?" aria-label="Work email" />
+        </div>
+        <a href="/" className="smb-toc-cta-btn">
+          Get Started for Free
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+        </a>
+      </div>
+    </div>
   );
 }
 
@@ -707,18 +724,79 @@ export default function USBestAIReceptionistSmallBusiness() {
           min-width: 0;
         }
         /* TOC sidebar */
-        .smb-toc-sidebar {
+        .smb-toc-col {
           width: 220px;
           flex-shrink: 0;
           position: sticky;
           top: 88px;
           align-self: flex-start;
+          margin-top: 48px;
+          margin-bottom: 48px;
+        }
+        .smb-toc-sidebar {
           background: var(--bg);
           border: 1px solid var(--border);
           border-radius: var(--radius-lg);
           padding: 22px 20px 20px;
-          margin-top: 48px;
         }
+        /* TOC CTA card */
+        .smb-toc-cta {
+          margin-top: 16px;
+          background: linear-gradient(160deg, #A93226 0%, #7B1D1D 100%);
+          border-radius: var(--radius-lg);
+          padding: 22px 18px 20px;
+          text-align: center;
+          color: #fff;
+          position: relative;
+          overflow: hidden;
+          box-shadow: 0 10px 26px rgba(169,50,38,0.24);
+        }
+        .smb-toc-cta::before {
+          content: ''; position: absolute; top: -30%; right: -25%;
+          width: 180px; height: 180px;
+          background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .smb-toc-cta-logo {
+          width: 48px; height: 48px; margin: 0 auto 12px;
+          display: block; object-fit: contain; position: relative;
+        }
+        .smb-toc-cta-title {
+          font-size: 18px; font-weight: 700; line-height: 1.25;
+          margin-bottom: 4px; color: #fff; position: relative;
+        }
+        .smb-toc-cta-title::after {
+          content: ''; display: block; width: 26px; height: 3px;
+          background: rgba(255,255,255,0.85); border-radius: 2px;
+          margin: 8px auto 10px;
+        }
+        .smb-toc-cta-sub {
+          font-size: 12.5px; opacity: 0.92; margin-bottom: 16px;
+          color: #fff; position: relative;
+        }
+        .smb-toc-cta-sub strong { font-weight: 700; }
+        .smb-toc-cta-input {
+          display: flex; align-items: center; gap: 8px;
+          background: #fff; border-radius: 10px;
+          padding: 9px 12px; margin-bottom: 10px; position: relative;
+        }
+        .smb-toc-cta-input svg { width: 15px; height: 15px; color: #9AA3AF; flex-shrink: 0; }
+        .smb-toc-cta-input input {
+          border: none; outline: none; width: 100%;
+          font-family: inherit; font-size: 12.5px; color: #1A1A1A; background: transparent;
+        }
+        .smb-toc-cta-input input::placeholder { color: #9AA3AF; }
+        .smb-toc-cta-btn {
+          display: flex; align-items: center; justify-content: center; gap: 6px;
+          width: 100%; background: #fff; color: var(--brand-primary);
+          border: none; cursor: pointer;
+          padding: 11px 12px; border-radius: 10px;
+          font-family: inherit; font-size: 13px; font-weight: 700;
+          text-decoration: none; position: relative;
+          transition: transform 0.15s, box-shadow 0.15s;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+        }
+        .smb-toc-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
         .smb-toc-heading {
           font-size: 11px;
           font-weight: 700;
@@ -758,7 +836,7 @@ export default function USBestAIReceptionistSmallBusiness() {
         .smb-toc-list li.smb-toc-active .smb-toc-num { color: var(--brand-primary); }
         .smb-toc-list li.smb-toc-active .smb-toc-label { color: var(--text); font-weight: 600; }
         @media (max-width: 960px) {
-          .smb-toc-sidebar { display: none; }
+          .smb-toc-col { display: none; }
           .smb-outer-wrap { display: block; padding: 0; }
           .smb-container { max-width: 100%; }
         }
