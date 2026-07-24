@@ -123,6 +123,8 @@ const CallacyVsGrasshopperComparison = lazy(() => import("@/pages/comparisonblog
 const CallacyVsAnswerForceComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-answerforce"));
 const CallacyVsJustCallComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-justcall"));
 const CallacyVsAlloComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-allo"));
+const CallacyVsAbbyConnectComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-abby-connect"));
+const CallacyVsAnsweringLegalComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-answering-legal"));
 const AlternativePage = lazy(() => import("@/pages/alternatives/alternative-page"));
 // const CallacyVsDialzaraComparison = lazy(() => import("@/pages/comparisonblogs/callacy-vs-dialzara"));
 const AreaCodePage = lazy(() => import("@/pages/area-code"));
@@ -633,6 +635,8 @@ export default function App() {
           <Route path="/comparison/callacy-vs-answerforce">{() => <CallacyVsAnswerForceComparison />}</Route>
           <Route path="/comparison/callacy-vs-justcall">{() => <CallacyVsJustCallComparison />}</Route>
           <Route path="/comparison/callacy-vs-allo">{() => <CallacyVsAlloComparison />}</Route>
+          <Route path="/comparison/callacy-vs-abby-connect">{() => <CallacyVsAbbyConnectComparison />}</Route>
+          <Route path="/comparison/callacy-vs-answering-legal">{() => <CallacyVsAnsweringLegalComparison />}</Route>
           <Route path="/alternative/:slug">{(params) => <AlternativePage slug={params.slug} />}</Route>
           <Route path="/comparison/callacy-vs-dialzara">{() => <CallacyVsDialzaraComparison />}</Route>
           <Route path="/uk/comparison">{() => <ComparisonPage />}</Route>
@@ -877,6 +881,11 @@ export default function App() {
           <Route path="/area-code/218-duluth-mn">{() => <AreaCodeDetail code="218" />}</Route>
           <Route path="/area-code/785-topeka-ks">{() => <AreaCodeDetail code="785" />}</Route>
           <Route path="/area-code/507-rochester-mn">{() => <AreaCodeDetail code="507" />}</Route>
+          <Route path="/area-code/740-southeastern-oh">{() => <AreaCodeDetail code="740" />}</Route>
+          <Route path="/area-code/618-southern-il">{() => <AreaCodeDetail code="618" />}</Route>
+          <Route path="/area-code/989-Saginaw-MI">{() => <AreaCodeDetail code="989" />}</Route>
+          <Route path="/area-code/216-cleveland-oh">{() => <AreaCodeDetail code="216" />}</Route>
+          <Route path="/area-code/567-toledo-oh">{() => <AreaCodeDetail code="567" />}</Route>
           <Route path="/area-code/:code">{(params) => <AreaCodeDetail code={params.code} />}</Route>
           <Route path="/au/blog/ai-receptionist-medical-practice-sydney">{() => <AIReceptionistMedicalPracticeSydney />}</Route>
           <Route path="/au/blog/the-anatomy-of-an-ai-phone-agent">{() => <TheAnatomyOfAIPhoneAgent />}</Route>

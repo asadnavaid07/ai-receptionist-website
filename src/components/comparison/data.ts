@@ -403,6 +403,20 @@ export const comparisonCards: ComparisonCard[] = [
       "Compare Callacy's AI front desk that actually answers and converses against Grasshopper's call forwarding and voicemail system.",
     href: "/comparison/callacy-vs-grasshopper",
   },
+  {
+    competitor: "Abby Connect",
+    tagline: "Dedicated 5–7 receptionist team, mid-to-high hundreds/mo for ~100 min",
+    description:
+      "Compare Callacy's instant, concurrent AI front desk with included quoting and invoicing against Abby Connect's premium dedicated-team live receptionist service.",
+    href: "/comparison/callacy-vs-abby-connect",
+  },
+  {
+    competitor: "Answering Legal",
+    tagline: "Legal-only human intake, per-minute billing at $1.50–$3/min",
+    description:
+      "Compare Callacy's instant, concurrent AI front desk with included quoting and invoicing against Answering Legal's legal-specialist live receptionists and per-minute billing.",
+    href: "/comparison/callacy-vs-answering-legal",
+  },
 ];
 
 export const hiringColumns = [

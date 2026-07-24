@@ -109,7 +109,7 @@ const BASE: Record<string, [string, string, string]> = {
   "901": ["Memphis", "TN", "500 numbers available"],
   "813": ["Tampa", "FL", "800 numbers available"],
   "502": ["Louisville", "KY", "600 numbers available"],
-  "216": ["Cleveland", "OH", "500 numbers available"],
+  "216": ["Cleveland", "OH", "1,000+ numbers available"],
   "414": ["Milwaukee", "WI", "600 numbers available"],
   "816": ["Kansas City", "MO", "700 numbers available"],
   "651": ["St. Paul", "MN", "900 numbers available"],
@@ -122,10 +122,435 @@ const BASE: Record<string, [string, string, string]> = {
   "939": ["San Juan", "PR", "1,000+ numbers available"],
   "785": ["Topeka", "KS", "1,200+ numbers available"],
   "218": ["Duluth", "MN", "1,300+ numbers available"],
+  "740": ["Newark", "OH", "1,400+ numbers available"],
+  "618": ["Belleville", "IL", "1,300+ numbers available"],
+  "989": ["Saginaw", "MI", "1,200+ numbers available"],
+  "567": ["Toledo", "OH", "1,100+ numbers available"],
 };
 
 // Rich overrides for flagship codes.
 const DETAILS: Record<string, Partial<AreaCodeData>> = {
+  "567": {
+    region: "Northwest & North Central Ohio",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Toledo, Findlay, Lima",
+    overlayCode: "Overlay partner: area code 419",
+    numberPool: "1,100+ numbers ready",
+    established: "2002",
+    seoTitle: "Area Code 567 Business Number | AI Answering for Toledo, OH",
+    seoDescription:
+      "Get a local 567 Toledo business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across northwest Ohio. Start free.",
+    canonicalSlug: "area-code-567-toledo-oh",
+    heroTitle: "Get a Toledo, OH 567 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "567 shares the same northwest Ohio footprint as 419, covering Toledo, Findlay, Lima, and Bowling Green. Connect an AI receptionist to a local 567 line and every incoming call gets answered, every booking lands on the calendar automatically, and the leads worth following up on rise straight to the top.",
+    trialCtaLabel: "Start 14-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Toledo Businesses Don't Close at 5. Your Phone Line Shouldn't Either.",
+    finalCtaDescription:
+      "Companies across northwest Ohio already rely on AI to pick up every call, no matter what hour it comes in.",
+    about: [
+      "567 shares its territory entirely with 419, Toledo's original 1947 code. When Ohio's four founding codes were drawn up, each was handed one quadrant of the state, and 419 covered the northwest. What makes 419 unusual among its siblings is how long it held out on its own, it went 55 years without needing a split or an overlay, longer than any of the other three.",
+      "That streak ended on January 1, 2002, when 567 arrived to relieve the growing pressure on 419's number supply. Rather than dividing Toledo and its surrounding cities into separate zones, regulators layered the new code directly over the same ground. A 567 number today reaches exactly the same towns a 419 number does, Toledo, Findlay, Lima, Bowling Green, and everywhere in between.",
+    ],
+    coverage: [
+      { city: "Toledo", county: "Lucas", zips: "43601 – 43620", businesses: "~11,300" },
+      { city: "Findlay", county: "Hancock", zips: "45840", businesses: "~2,600" },
+      { city: "Lima", county: "Allen", zips: "45801 – 45807", businesses: "~3,100" },
+      { city: "Bowling Green", county: "Wood", zips: "43402", businesses: "~1,900" },
+      { city: "Sandusky", county: "Erie", zips: "44870", businesses: "~1,700" },
+      { city: "Mansfield", county: "Richland", zips: "44902 – 44907", businesses: "~2,400" },
+      { city: "Sylvania", county: "Lucas", zips: "43560", businesses: "~1,800" },
+      { city: "Perrysburg", county: "Wood", zips: "43551", businesses: "~1,600" },
+    ],
+    coverageNote:
+      "This list covers 567's largest population centers, identical to 419's own footprint. Together the two codes span 18 counties across northwest and north central Ohio.",
+    spamStats: {
+      reports: "640 total",
+      flaggedPrefixes: "567-213, 567-346",
+      trend: "Top 25% of safe codes",
+    },
+    spamIntro:
+      "This report checks live threat-filter data, STIR/SHAKEN registry activity, and spam complaints logged by carriers across northwest Ohio, refreshed continuously instead of pulled once and left alone.",
+    spamFix:
+      "Being the newer of Toledo's two codes doesn't shield 567 from spam filtering, unregistered VoIP traffic and out-of-region trunks get flagged automatically whether the underlying business is legitimate or not. Registering a 567 line properly moves it out of that default suspicion, and callers respond, more of them pick up once the change takes effect.",
+    answerRates: [
+      { label: "Verified Local 567 Business Line", pct: 83 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 50 },
+      { label: "Out-of-State / Unverified Number", pct: 16 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    sampleNumbers: ["(567) 213-6042", "(567) 346-8217", "(567) 358-9146", "(567) 810-5932"],
+    stepsIntro:
+      "Skip the equipment order and the technician's schedule entirely, everything happens in one self-serve builder.",
+    steps: [
+      { label: "Select a Number", title: "Select a Number", desc: "Browse what's open in the 567 pool today. Plenty of straightforward sequences are ready to claim, with a smaller stock of distinctive ones for those willing to wait." },
+      { label: "Brief the Receptionist", title: "Brief the Receptionist", desc: "Give it the version of your business a brand-new hire would need, what you offer, what it runs, when the doors are open, and whatever customers tend to ask before booking." },
+      { label: "Switch On", title: "Switch On", desc: "The line answers immediately once you confirm setup, no carrier delay, nothing left over from a prior number." },
+      { label: "Watch Results Come In", title: "Watch Results Come In", desc: "Calls get logged and scored right when they finish, landing in your calendar or CRM automatically, sorted and waiting whenever you look." },
+    ],
+    whyIntro:
+      "A 567 number carries the same standing as a 419 line to anyone calling in, they're identical on the surface, but 567 usually has an easier time turning up a sequence that fits a business's branding.",
+    whyAnswerRates: [
+      { label: "Local 567 Number", pct: 85 },
+      { label: "Toll-Free 567-Area Number", pct: 23 },
+      { label: "Out-of-State Number", pct: 14 },
+      { label: "Unknown / VoIP", pct: 6 },
+    ],
+    surrounding: [
+      { code: "315", region: "Syracuse, NY" },
+      { code: "785", region: "Topeka, KS" },
+      { code: "312", region: "Chicago, IL" },
+      { code: "617", region: "Boston, MA" },
+    ],
+    faqs: [
+      { q: "Where is the 567 area code located geographically?", a: "Northwest and north central Ohio, covering Toledo, Findlay, Lima, Bowling Green, Sandusky, Mansfield, Sylvania, and Perrysburg." },
+      { q: "What time zone is the 567 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 567 vanity number?", a: "Yes, since 567 launched more recently than 419, it often has a larger pool of distinctive sequences still open to claim." },
+      { q: "Do I need a physical office in Toledo to use a 567 number?", a: "No, everything routes through cloud-based AI calling, which means location doesn't matter for your team, and the number still reads as northwest Ohio to anyone calling in." },
+      { q: "Can I have multiple 567 numbers for different marketing campaigns?", a: "Yes, assign one number per campaign and compare their performance to figure out what's actually working." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Steady and approachable, closer to an experienced office manager than an automated system reading from a script." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it plugs directly into your calendar to book, shift, or confirm appointments while the call is still in progress." },
+    ],
+  },
+  "216": {
+    region: "Cleveland & Cuyahoga County, Ohio",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Cleveland, Lakewood, Shaker Heights",
+    overlayCode: "Standalone (no overlay)",
+    numberPool: "1,000+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 216 Business Number | AI Answering for Cleveland, OH",
+    seoDescription:
+      "Get a local 216 Cleveland business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across Cuyahoga County. Start free.",
+    canonicalSlug: "area-code-216-cleveland-oh",
+    heroTitle: "Get a Cleveland, OH 216 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "216 belongs to Cleveland and its inner-ring suburbs, Lakewood, Shaker Heights, Parma, and Euclid among them, all packed into Cuyahoga County along Lake Erie. Bring an AI receptionist onto a local 216 line and every call gets picked up, every booking gets logged, and the leads that actually matter rise above the rest.",
+    trialCtaLabel: "Start 14-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Cleveland Never Really Clocks Out. Your Phone Line Shouldn't Either.",
+    finalCtaDescription:
+      "Businesses across Cuyahoga County already trust AI to answer around the clock, catching calls that would otherwise slip into voicemail.",
+    about: [
+      "216 has belonged to Cleveland since 1947, one of the founding 86 codes, and at the outset it covered a much wider stretch of northeastern Ohio than it does now, reaching as far as Youngstown to the east and Lorain to the west.",
+      "Two splits trimmed it down over the following decades: 330 broke away in 1996 to take Akron, Canton, and Youngstown, and 440 followed in 1997 for the outer suburbs, leaving 216 focused squarely on Cleveland proper and its closest neighbors in Cuyahoga County. What sets 216 apart from busier metro codes is how much runway it still has, projections put its number supply as stable through at least 2046, no overlay needed anytime soon. For a lot of people who've moved away, holding onto a 216 number is as much about identity as it is about a phone line.",
+    ],
+    coverage: [
+      { city: "Cleveland", county: "Cuyahoga", zips: "44101 – 44199", businesses: "~22,400" },
+      { city: "Lakewood", county: "Cuyahoga", zips: "44107", businesses: "~3,900" },
+      { city: "Cleveland Heights", county: "Cuyahoga", zips: "44118 – 44121", businesses: "~2,800" },
+      { city: "Shaker Heights", county: "Cuyahoga", zips: "44120 – 44122", businesses: "~2,300" },
+      { city: "Parma", county: "Cuyahoga", zips: "44129 – 44134", businesses: "~4,600" },
+      { city: "Euclid", county: "Cuyahoga", zips: "44117 – 44132", businesses: "~2,900" },
+      { city: "Garfield Heights", county: "Cuyahoga", zips: "44125", businesses: "~1,700" },
+      { city: "Beachwood", county: "Cuyahoga", zips: "44122", businesses: "~1,900" },
+      { city: "Rocky River", county: "Cuyahoga", zips: "44116", businesses: "~1,400" },
+      { city: "University Heights", county: "Cuyahoga", zips: "44118", businesses: "~1,100" },
+    ],
+    coverageNote:
+      "This list covers 216's densest neighborhoods and suburbs. The full territory sits entirely inside Cuyahoga County, one of the more compact area code footprints in this library.",
+    spamStats: {
+      reports: "1,340 total",
+      flaggedPrefixes: "216-224, 216-458",
+      trend: "Top 20% of safe codes",
+    },
+    spamIntro:
+      "This report pulls from live threat-filter activity, STIR/SHAKEN registry checks, and spam complaints reported by carriers across Cuyahoga County, updated on a rolling basis rather than checked once and set aside.",
+    spamFix:
+      "216's long history and instant recognition make it an easy target for spoofers, which puts genuine Cleveland businesses in the awkward position of getting filtered alongside the scam traffic carriers are actually trying to catch. Registering a local 216 line properly pulls it out of that default suspicion, and the lift in answered calls tends to show within the first couple of weeks.",
+    answerRates: [
+      { label: "Verified Local 216 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(216) 224-6053", "(216) 458-8219", "(216) 356-9147", "(216) 812-5936"],
+    stepsIntro:
+      "No shipment to track, no technician's calendar to work around, the whole thing happens inside one browser tab.",
+    steps: [
+      { label: "Find Your Number", title: "Find Your Number", desc: "Scan the current 216 listings for something that fits. Some patterns are gone quickly, so if a specific sequence matters to you, check sooner rather than later." },
+      { label: "Introduce Your Business", title: "Introduce Your Business", desc: "Give the AI receptionist a picture of what you do, what things cost, your hours, and the two or three things customers always want to know upfront." },
+      { label: "Flip It Live", title: "Flip It Live", desc: "As soon as you confirm setup, the number answers on its own, no delay for carrier approval, nothing to unwind from a previous line." },
+      { label: "Follow the Pipeline", title: "Follow the Pipeline", desc: "Calls are transcribed and rated the second they wrap, then handed off to your calendar or CRM, waiting the next time you look." },
+    ],
+    whyIntro:
+      "216 works almost like a badge in this city, athletes, musicians, and lifelong residents wear it as proof of where they're actually from, and a business that carries the same number picks up on that same sense of belonging.",
+    whyAnswerRates: [
+      { label: "Local 216 Number", pct: 87 },
+      { label: "Toll-Free 216-Area Number", pct: 25 },
+      { label: "Out-of-State Number", pct: 16 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    surrounding: [
+      { code: "303", region: "Denver, CO" },
+      { code: "939", region: "San Juan, PR" },
+      { code: "404", region: "Atlanta, GA" },
+      { code: "203", region: "Bridgeport, CT" },
+    ],
+    faqs: [
+      { q: "Where is the 216 area code located geographically?", a: "Cleveland and its inner-ring suburbs within Cuyahoga County, including Lakewood, Cleveland Heights, Shaker Heights, Parma, Euclid, and Beachwood." },
+      { q: "What time zone is the 216 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 216 vanity number?", a: "Yes, check current listings and grab a distinctive sequence if one happens to be open when you set up." },
+      { q: "Do I need a physical office in Cleveland to use a 216 number?", a: "No, the entire system runs through cloud-based AI calling, so you can work from anywhere while the number still comes across as local Cleveland." },
+      { q: "Can I have multiple 216 numbers for different marketing campaigns?", a: "Yes, put a separate number behind each campaign and compare performance to see what's actually bringing calls in." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Confident and easygoing, the kind of voice that sounds like it's handled a thousand calls before yours and knows exactly how to help." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, appointments get booked, moved, or confirmed on your calendar right in the middle of the call." },
+    ],
+  },
+  "989": {
+    region: "North-Central & Eastern Michigan",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Saginaw, Bay City, Midland",
+    overlayCode: "Standalone (no overlay)",
+    numberPool: "1,200+ numbers ready",
+    established: "2001",
+    seoTitle: "Get a 989 Michigan Number Today | 1,200+ Available",
+    seoDescription:
+      "Local 989 numbers are ready now across Saginaw, Bay City, and Midland. Reserve yours, connect an AI receptionist, never miss a call again.",
+    canonicalSlug: "area-code-989-Saginaw-MI",
+    heroTitle: "Get a Saginaw, MI 989 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "989 stretches across the Great Lakes Bay tri-cities of Saginaw, Bay City, and Midland, up through Mount Pleasant, and out to Alpena on Lake Huron. Hand the phone to an AI receptionist and watch it pick up around the clock, log bookings on its own, and surface the leads actually worth your time.",
+    trialCtaLabel: "Start 14-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "The Tri-Cities Never Stopped Growing. Your Phone Coverage Shouldn't Lag Behind.",
+    finalCtaDescription:
+      "Businesses across the Great Lakes Bay Region already trust AI to answer, day or night, so calls stop disappearing into voicemail.",
+    about: [
+      "989 anchors the Great Lakes Bay Region, the trio of Saginaw, Bay City, and Midland, along with everything stretching north to Alpena and Gaylord. It's a fairly young code by this library's standards, carved out in 2001 when 517, one of Michigan's three founding 1947 codes, could no longer keep up with the eastern half of the Lower Peninsula on its own.",
+      "Unlike most splits, this one didn't happen because a metro area boomed, it happened because 517 had simply gone 54 years without ever needing to divide. Michigan's regulators drew a clean line instead of layering on an overlay, giving the northern and eastern reaches their own dedicated code. That's kept 989 free of the shared-territory complications that codes like 305 or 213 deal with, every number here belongs to 989 and nowhere else.",
+    ],
+    coverage: [
+      { city: "Saginaw", county: "Saginaw", zips: "48601 – 48609", businesses: "~5,900" },
+      { city: "Bay City", county: "Bay", zips: "48706 – 48708", businesses: "~3,400" },
+      { city: "Midland", county: "Midland", zips: "48640 – 48642", businesses: "~4,800" },
+      { city: "Mount Pleasant", county: "Isabella", zips: "48858", businesses: "~2,300" },
+      { city: "Alpena", county: "Alpena", zips: "49707", businesses: "~1,400" },
+      { city: "Owosso", county: "Shiawassee", zips: "48867", businesses: "~1,600" },
+      { city: "Gaylord", county: "Otsego", zips: "49735", businesses: "~900" },
+      { city: "Alma", county: "Gratiot", zips: "48801", businesses: "~1,100" },
+    ],
+    coverageNote:
+      "This list covers the tri-cities and the largest surrounding towns. The full 989 territory spans nearly 30 counties across north-central and eastern Michigan.",
+    spamStats: {
+      reports: "590 total",
+      flaggedPrefixes: "989-207, 989-345",
+      trend: "Top 25% of safe codes",
+    },
+    spamIntro:
+      "This report draws on live threat-filter activity, STIR/SHAKEN registry checks, and spam complaints logged by carriers throughout mid-Michigan, kept current rather than pulled once and shelved.",
+    spamFix:
+      "Carriers treat unverified VoIP traffic as suspect no matter where it originates, so a genuine Saginaw or Midland business can end up flagged right alongside actual scam calls. Registering a 989 line properly moves it out of that default category, and the gap in how often calls get answered narrows fast once that's done.",
+    answerRates: [
+      { label: "Verified Local 989 Business Line", pct: 84 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 51 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    sampleNumbers: ["(989) 207-6041", "(989) 345-8216", "(989) 356-9142", "(989) 819-5937"],
+    stepsIntro:
+      "No hardware shipment to wait on, no technician's schedule to work around. It's all handled inside one builder.",
+    steps: [
+      { label: "Choose a Number", title: "Choose a Number", desc: "Check what's currently available across the 989 range. Plenty of straightforward options exist, plus a smaller pool of sequences worth waiting for if branding matters to you." },
+      { label: "Describe Your Business", title: "Describe Your Business", desc: "Give the AI what it needs to sound like it belongs there, your services, pricing, hours, and the questions that come up most before someone books." },
+      { label: "Activate", title: "Activate", desc: "Confirm the setup and the line is live immediately, no carrier delay, nothing pending from an old provider." },
+      { label: "Track What Comes In", title: "Track What Comes In", desc: "Calls are transcribed and rated as soon as they wrap, then pushed into your calendar or CRM automatically, waiting whenever you check." },
+    ],
+    whyIntro:
+      "Between the region's chemical and manufacturing base, Central Michigan University's presence in Mount Pleasant, and the Lake Huron shoreline towns further north, a 989 number tells a customer you're actually part of this stretch of Michigan, not calling in from somewhere else entirely.",
+    whyAnswerRates: [
+      { label: "Local 989 Number", pct: 85 },
+      { label: "Toll-Free 989-Area Number", pct: 23 },
+      { label: "Out-of-State Number", pct: 14 },
+      { label: "Unknown / VoIP", pct: 6 },
+    ],
+    surrounding: [
+      { code: "507", region: "Rochester, MN" },
+      { code: "785", region: "Topeka, KS" },
+      { code: "857", region: "Boston, MA" },
+      { code: "213", region: "Los Angeles, CA" },
+    ],
+    faqs: [
+      { q: "Where is the 989 area code located geographically?", a: "North-central and eastern Michigan, covering the Great Lakes Bay tri-cities of Saginaw, Bay City, and Midland, along with Mount Pleasant, Alpena, Owosso, Gaylord, and Alma." },
+      { q: "What time zone is the 989 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 989 vanity number?", a: "You can search what's open and reserve a distinctive sequence if one happens to be available when you set up." },
+      { q: "Do I need a physical office in Michigan to use a 989 number?", a: "No, the system is entirely cloud-based, so your team can work from anywhere while the number itself still presents as local to the region." },
+      { q: "Can I have multiple 989 numbers for different marketing campaigns?", a: "Yes, assign a different number to each campaign and compare how each one performs against the others." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Warm and clear, with the kind of natural back-and-forth you'd expect from someone who actually works the front desk, not a recording." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, appointments get booked, rescheduled, or confirmed directly on your calendar in the middle of the call." },
+    ],
+  },
+  "618": {
+    region: "Southern Illinois",
+    timeZone: "Central Time (CT)",
+    majorCities: "Belleville, Carbondale, Edwardsville",
+    overlayCode: "Overlay partner: area code 730",
+    numberPool: "1,300+ numbers ready",
+    established: "1947",
+    seoTitle: "Area Code 618 | Southern Illinois Business Numbers",
+    seoDescription:
+      "Claim a local 618 number for your southern Illinois business. AI answers every call, books appointments, and qualifies leads, 24/7. No setup fees.",
+    canonicalSlug: "area-code-618-southern-il",
+    heroTitle: "Get a Belleville, IL 618 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 618 covers Belleville, Carbondale, Edwardsville, and the Metro East region directly across the river from St. Louis. An AI receptionist on a local 618 number takes every call that comes in, keeps bookings moving without a gap, and pulls out the leads that matter before anything gets lost in the shuffle.",
+    trialCtaLabel: "Start Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Metro East Doesn't Run on Business Hours. Neither Should Your Phone.",
+    finalCtaDescription:
+      "Local businesses across southern Illinois already trust AI to pick up every call, no matter what time it comes in.",
+    about: [
+      "618 belongs to southern Illinois, an area code from the original 1947 batch that never covered the whole state to begin with; its middle digit gave that away from day one. While a handful of other original codes started out statewide before eventually splitting apart, 618 was purpose-built for the state's southern half.",
+      "Its territory runs from the Metro East communities just across the Mississippi from St. Louis, straight down through Carbondale to Cairo at Illinois's southernmost tip, a stretch that stayed untouched for over 75 years. Demand only caught up in 2023, when 730 landed as an overlay to keep new numbers flowing. Even so, locals still default to calling it \"the 618,\" the number that's meant this region since before most of them were born.",
+    ],
+    coverage: [
+      { city: "Belleville", county: "St. Clair", zips: "62220 – 62226", businesses: "~5,800" },
+      { city: "Carbondale", county: "Jackson", zips: "62901 – 62903", businesses: "~2,900" },
+      { city: "Edwardsville", county: "Madison", zips: "62025 – 62026", businesses: "~3,600" },
+      { city: "Alton", county: "Madison", zips: "62002", businesses: "~2,700" },
+      { city: "Granite City", county: "Madison", zips: "62040", businesses: "~2,400" },
+      { city: "Collinsville", county: "Madison", zips: "62234", businesses: "~2,100" },
+      { city: "O'Fallon", county: "St. Clair", zips: "62269", businesses: "~3,300" },
+      { city: "Marion", county: "Williamson", zips: "62959", businesses: "~2,200" },
+      { city: "Centralia", county: "Marion", zips: "62801", businesses: "~1,600" },
+      { city: "Mount Vernon", county: "Jefferson", zips: "62864", businesses: "~1,900" },
+    ],
+    coverageNote:
+      "This list covers 618's biggest population centers. Zoom out and the territory spans close to 40 counties, one of the widest stretches of any Illinois area code.",
+    spamStats: {
+      reports: "830 total",
+      flaggedPrefixes: "618-215, 618-392",
+      trend: "Top 20% of safe codes",
+    },
+    spamIntro:
+      "Live threat-filter data, STIR/SHAKEN registry checks, and spam complaints from carriers across southern Illinois all feed into this report, updated continuously rather than pulled once and forgotten.",
+    spamFix:
+      "A carrier's spam filter can't tell the difference between a scam call and a real Belleville business dialing out, both get lumped into the same \"unverified\" bucket by default unless the line is registered. That registration step is what separates a 618 number that answers reliably from one that quietly bleeds calls to voicemail.",
+    answerRates: [
+      { label: "Verified Local 618 Business Line", pct: 84 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 51 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    sampleNumbers: ["(618) 215-6042", "(618) 392-8217", "(618) 356-9148", "(618) 821-5934"],
+    stepsIntro:
+      "There's no box to unpack and no appointment to wait on for a technician. It's a self-serve builder from beginning to end.",
+    steps: [
+      { label: "Grab a Number", title: "Grab a Number", desc: "Scroll through what's available in the 618 pool today. Something simple takes seconds; something more distinctive might take a little longer to find." },
+      { label: "Teach the AI Your Business", title: "Teach the AI Your Business", desc: "Type out the version of your business a new employee would need on their first day, what you sell, what it costs, when you're open, and the handful of questions people always ask before they commit." },
+      { label: "Flip the Switch", title: "Flip the Switch", desc: "The number goes live as soon as you confirm the setup, no waiting on a carrier, nothing to transfer from a previous line." },
+      { label: "Watch the Pipeline Fill", title: "Watch the Pipeline Fill", desc: "Calls get transcribed and rated the moment they end, then land directly in your calendar or CRM, sorted and ready the next time you glance at it." },
+    ],
+    whyIntro:
+      "Nobody in Metro East or Carbondale mistakes a 618 number for a Chicago call center, it reads as home turf, and in a region where word of mouth still carries a lot of weight, that matters more than most marketing spend.",
+    whyAnswerRates: [
+      { label: "Local 618 Number", pct: 86 },
+      { label: "Toll-Free 618-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 6 },
+    ],
+    surrounding: [
+      { code: "312", region: "Chicago, IL" },
+      { code: "202", region: "Washington, DC" },
+      { code: "218", region: "Duluth, MN" },
+      { code: "315", region: "Syracuse, NY" },
+    ],
+    faqs: [
+      { q: "Where is the 618 area code located geographically?", a: "Southern Illinois, stretching from Belleville and the Metro East communities near St. Louis down to Carbondale, Marion, and Mount Vernon." },
+      { q: "What time zone is the 618 area code in?", a: "Central Time (CT), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 618 vanity number?", a: "Search what's open right now, if a distinctive pattern happens to be free, you can grab it during setup." },
+      { q: "Do I need a physical office in Illinois to use a 618 number?", a: "Not at all. Calls route through the cloud from end to end, so wherever you happen to be working, the number itself still comes across as southern Illinois." },
+      { q: "Can I have multiple 618 numbers for different marketing campaigns?", a: "Sure, run each campaign on its own number and compare results side by side to see what's actually pulling weight." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "It comes across as an actual person who knows the business, not a menu of pre-recorded options." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, appointments get booked, moved, or confirmed directly on your calendar while the caller's still talking." },
+    ],
+  },
+  "740": {
+    region: "Southeastern & Central Ohio",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Newark, Lancaster, Zanesville",
+    overlayCode: "Overlay partner: area code 220",
+    numberPool: "1,400+ numbers ready",
+    established: "1997",
+    seoTitle: "740 Area Code | Southeastern Ohio's Local Number",
+    seoDescription:
+      "Get a local 740 number for Newark, Lancaster, or Zanesville. AI answers 24/7, books appointments, and captures leads. Start your free trial today.",
+    canonicalSlug: "area-code-740-southeastern-oh",
+    heroTitle: "Get a Newark, OH 740 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 740 serves businesses across southeastern and central Ohio, including Newark, Lancaster, Zanesville, and Marion. Put an AI receptionist on a local 740 line and it takes the calls, keeps your booking calendar moving, and flags the leads worth chasing, whether the shop is open or closed for the night.",
+    trialCtaLabel: "Start 30-Day Free Trial →",
+    finalCtaLabel: "Book a 15-min call →",
+    finalCtaTitle: "Small Towns Deserve Big-City Call Coverage Too.",
+    finalCtaDescription:
+      "Businesses across southeastern Ohio are already letting AI answer their calls around the clock, catching leads that a voicemail box would otherwise lose.",
+    about: [
+      "Area code 740 serves southeastern and central Ohio, a mostly rural stretch of the state dotted with small cities and county seats. It's newer than most of the codes in this library, put into service in December 1997 when Columbus's growing 614 territory needed to shed its eastern reaches.",
+      "Rather than splitting Ohio further, regulators kept 740 intact for nearly two decades before demand caught up with it too, and in 2015 an overlay called 220 arrived to cover the same ground. What makes 740 distinctive is its footprint, it's one of the largest area codes in Ohio by land area, stretching across dozens of counties even though the population inside them is comparatively modest.",
+    ],
+    coverage: [
+      { city: "Newark", county: "Licking", zips: "43055 – 43058", businesses: "~6,900" },
+      { city: "Lancaster", county: "Fairfield", zips: "43130", businesses: "~4,200" },
+      { city: "Zanesville", county: "Muskingum", zips: "43701 – 43702", businesses: "~3,800" },
+      { city: "Marion", county: "Marion", zips: "43302", businesses: "~3,100" },
+      { city: "Athens", county: "Athens", zips: "45701", businesses: "~2,400" },
+      { city: "Chillicothe", county: "Ross", zips: "45601", businesses: "~2,600" },
+      { city: "Marietta", county: "Washington", zips: "45750", businesses: "~2,000" },
+      { city: "Portsmouth", county: "Scioto", zips: "45662", businesses: "~1,900" },
+      { city: "Steubenville", county: "Jefferson", zips: "43952", businesses: "~1,700" },
+      { city: "Mount Vernon", county: "Knox", zips: "43050", businesses: "~1,800" },
+    ],
+    coverageNote:
+      "This covers 740's largest population centers. The full footprint spans dozens of counties across southeastern and central Ohio, one of the broadest, most rural area code territories in the state.",
+    spamStats: {
+      reports: "720 total",
+      flaggedPrefixes: "740-212, 740-388",
+      trend: "Top 25% of safe codes",
+    },
+    spamIntro:
+      "Our diagnostic reports scan active threat filters, STIR/SHAKEN registries, and spam complaint data reported by carriers across southeastern Ohio, refreshed continuously rather than checked once and forgotten.",
+    spamFix:
+      "Carrier spam filters don't check whether a 740 number belongs to a real business in Newark or Zanesville before deciding whether to trust it, unverified VoIP and out-of-region trunks get auto-flagged by default, regardless of who's actually calling. Getting a local 740 line properly registered clears most of that suspicion, and the improvement in answer rates tends to show up within the first week or two.",
+    answerRates: [
+      { label: "Verified Local 740 Business Line", pct: 84 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 51 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 6 },
+    ],
+    sampleNumbers: ["(740) 212-6053", "(740) 388-8217", "(740) 356-9148", "(740) 821-5934"],
+    stepsIntro:
+      "Nothing to install, no technician needed on-site. Setup runs entirely through the builder, one sitting from start to finish.",
+    steps: [
+      { label: "Pick a Number", title: "Pick a Number", desc: "Look through what's open in the 740 pool right now. A basic sequence is easy to grab, or hold out for something more distinctive if timing allows." },
+      { label: "Set Up Your AI", title: "Set Up Your AI", desc: "Cover the same ground you'd walk a new hire through, what you offer, pricing, hours, and the questions that come up before someone commits." },
+      { label: "Turn It On", title: "Turn It On", desc: "Once configuration is saved, the line starts answering right away, no carrier sign-off pending, nothing carried over from a previous setup." },
+      { label: "Let Calls Convert", title: "Let Calls Convert", desc: "Every call gets transcribed and scored as soon as it ends, then dropped into your calendar or CRM automatically, sorted and waiting for you." },
+    ],
+    whyIntro:
+      "A 740 number tells a caller you're rooted in the region itself, not routed through Columbus or somewhere out of state, a distinction that still carries weight in the smaller, tighter-knit communities scattered across this part of Ohio.",
+    whyAnswerRates: [
+      { label: "Local 740 Number", pct: 86 },
+      { label: "Toll-Free 740-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 6 },
+    ],
+    surrounding: [
+      { code: "415", region: "San Francisco, CA" },
+      { code: "212", region: "New York, NY" },
+      { code: "857", region: "Boston, MA" },
+      { code: "404", region: "Atlanta, GA" },
+    ],
+    faqs: [
+      { q: "Where is the 740 area code located geographically?", a: "Southeastern and central Ohio, covering Newark, Lancaster, Zanesville, Marion, Athens, Chillicothe, Marietta, Portsmouth, Steubenville, and Mount Vernon." },
+      { q: "What time zone is the 740 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 740 vanity number?", a: "Yes, browse current openings and reserve a memorable or sequential pattern as part of setup." },
+      { q: "Do I need a physical office in Ohio to use a 740 number?", a: "No. It runs entirely through cloud-based AI calling, so you can be located anywhere while the number itself still reads as southeastern Ohio to callers." },
+      { q: "Can I have multiple 740 numbers for different marketing campaigns?", a: "Yes, keep a separate number behind each campaign and track them individually to see what's actually driving calls." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "Down-to-earth and conversational, closer to a familiar local receptionist than an automated phone system." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it connects to your calendar directly and handles booking, rescheduling, or confirming appointments while the caller's still on the line." },
+    ],
+  },
   "415": {
     region: "San Francisco & Marin County",
     timeZone: "Pacific Time (PT)",

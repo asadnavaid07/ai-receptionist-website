@@ -32,6 +32,8 @@ export const COMPARISON_BLOGS = [
   { slug: "callacy-vs-answerforce", label: "Callacy vs AnswerForce" },
   { slug: "callacy-vs-justcall", label: "Callacy vs JustCall" },
   { slug: "callacy-vs-allo", label: "Callacy vs Allo" },
+  { slug: "callacy-vs-abby-connect", label: "Callacy vs Abby Connect" },
+  { slug: "callacy-vs-answering-legal", label: "Callacy vs Answering Legal" },
 ];
 
 export default function OtherComparisons({ current }: { current: string }) {
