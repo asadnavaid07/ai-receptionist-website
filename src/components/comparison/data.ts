@@ -165,6 +165,7 @@ export const priceRows: PriceRow[] = [
   {
     name: "Goodcall",
     group: "ai",
+    alternativeSlug: "goodcall",
     monthly: "$79/mo",
     annual: "$948/year",
     included: "Unlimited minutes, capped unique callers",

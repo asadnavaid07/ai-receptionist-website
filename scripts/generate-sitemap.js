@@ -19,8 +19,11 @@ const staticRoutes = [
   "/terms",
   "/cookies",
   "/alternative/nexa",
-  "/alternative/AnswerConnect",
+  "/alternative/answerconnect",
   "/alternative/dialzara",
+  "/alternative/avoca",
+  "/alternative/answerforce",
+  "/alternative/goodcall",
   
 ];
 
