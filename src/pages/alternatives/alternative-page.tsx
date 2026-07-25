@@ -609,7 +609,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
       </section>
 
       {/* -------------------- 8. RELATED COMPARISONS & ALTERNATIVES -------------------- */}
-      <section className="py-16 sm:pt-2 pb-20  border-t border-slate-100 dark:border-gray-900">
+      <section className="py-16 sm:pt-6 pb-20  border-t border-slate-100 dark:border-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight mb-2">
             Compare Callacy with Other Services

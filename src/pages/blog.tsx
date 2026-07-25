@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/ai-voice-agents-government-citizen-support",
+    title: "AI Voice Agents for Government: Citizen Support in 2026",
+    excerpt: "See how AI voice agents help Australian government agencies and councils handle citizen calls, risks, trust, and provider evaluation.",
+    icon: Building2,
+    color: "from-rose-500 to-red-600",
+    category: "Government",
+    readTime: "18 min",
+  }, {
     slug: "/au/blog/automate-hvac-booking-emergency-calls",
     title: "How to Automate HVAC Booking and Emergency Calls",
     excerpt: "A practical guide to automating HVAC call answering in Melbourne, covering emergency triage, booking, maintenance, and ROI.",
