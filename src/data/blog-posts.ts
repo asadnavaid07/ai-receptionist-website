@@ -46,6 +46,15 @@ export const blogPosts = [
     readTime: "5 min",
   },
   {
+    slug: "/blog/after-hours-lead-capture-system-plumbers",
+    title: "70% Evening Call Loss: After-Hours Lead Capture",
+    excerpt: "Why plumbers lose most leads after 5 pm, and how to build an after-hours lead capture system that books the job before a competitor answers.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
     title: "How to Set Up 24/7 After-Hours Call Dispatching",
     excerpt: "A step-by-step guide to setting up 24/7 after-hours call dispatching for your locksmith business, so no emergency call goes unanswered.",

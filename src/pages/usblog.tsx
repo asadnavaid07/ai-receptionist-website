@@ -69,6 +69,7 @@ const INDUSTRY_POST_GROUPS: { name: string; slugs: string[] }[] = [
     slugs: [
       "/blog/ai-receptionist-plumbing-businesses-san-francisco",
       "/blog/automate-plumbing-answering-service-emergency-calls",
+      "/blog/after-hours-lead-capture-system-plumbers",
       "/blog/ai-voice-receptionist-for-hvac-in-2026",
       "/blog/ai-voice-receptionist-hvac-shops",
       "/blog/hvac-companies-ai-receptionist-never-miss-call",

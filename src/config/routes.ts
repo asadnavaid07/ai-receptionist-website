@@ -92,6 +92,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/inbound-call-handling-strategies-better-customer-service",                             priority: 0.8, changefreq: "monthly" },
   { path: "/blog/inbound-calls-explained",                                                              priority: 0.8, changefreq: "monthly" },
   { path: "/blog/automate-plumbing-answering-service-emergency-calls",                                  priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/after-hours-lead-capture-system-plumbers",                                             priority: 0.8, changefreq: "monthly" },
   { path: "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",                                priority: 0.8, changefreq: "monthly" },
   { path: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-are-the-best-ai-voice-agents",                                                    priority: 0.8, changefreq: "monthly" },
