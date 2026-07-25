@@ -417,6 +417,13 @@ export const comparisonCards: ComparisonCard[] = [
       "Compare Callacy's instant, concurrent AI front desk with included quoting and invoicing against Answering Legal's legal-specialist live receptionists and per-minute billing.",
     href: "/comparison/callacy-vs-answering-legal",
   },
+  {
+    competitor: "Lex Reception",
+    tagline: "Boutique legal reception, per-minute billing at $2–$3/min",
+    description:
+      "Compare Callacy's instant, concurrent AI front desk with included quoting and invoicing against Lex Reception's boutique live receptionists and per-minute billing.",
+    href: "/comparison/callacy-vs-lex-reception",
+  },
 ];
 
 export const hiringColumns = [

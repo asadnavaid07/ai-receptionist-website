@@ -34,6 +34,7 @@ export const COMPARISON_BLOGS = [
   { slug: "callacy-vs-allo", label: "Callacy vs Allo" },
   { slug: "callacy-vs-abby-connect", label: "Callacy vs Abby Connect" },
   { slug: "callacy-vs-answering-legal", label: "Callacy vs Answering Legal" },
+  { slug: "callacy-vs-lex-reception", label: "Callacy vs Lex Reception" },
 ];
 
 export default function OtherComparisons({ current }: { current: string }) {
