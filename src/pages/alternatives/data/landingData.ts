@@ -1164,6 +1164,694 @@ export const ALTERNATIVES: Record<string, AlternativeLandingData> = {
       ctaText: "Start Your Free Trial",
     },
   },
+
+  "my-ai-front-desk": {
+    slug: "my-ai-front-desk",
+    competitor: "My AI Front Desk",
+    competitorShort: "My AI Front Desk",
+
+    seoTitle: "My AI Front Desk Alternative | Callacy AI",
+    seoDescription: "Callacy AI is trained specifically on your business instead of a generic template, with guided setup and deeper CRM sync than My AI Front Desk.",
+
+    hero: {
+      badge: "Built Around Your Business, Not a Template",
+      headlineHighlight: "My AI Front Desk",
+      headlineFull: "A Better Alternative to My AI Front Desk",
+      savingsLine: "Callacy Saves You Up to $360 a Year at Scale",
+      description: "My AI Front Desk mostly hands you a template and leaves you to figure out the rest. Callacy learns your actual services, pricing, and tone, and someone walks you through setup, so you're not stuck configuring everything by yourself.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Self-serve template",
+      price: "$16",
+      priceSuffix: "/month",
+      bullets: [
+        "Setup relies on generic templates you configure yourself",
+        "Limited guidance during onboarding",
+        "Industry-specific scripts often need heavy manual editing",
+        "CRM syncing limited to a short list of supported platforms",
+      ],
+      footnote: "My AI Front Desk — $16/month ($192/year)",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "Trained directly on your specific business details",
+        "Guided setup, with support through the entire process",
+        "Scripts built around your actual services from day one",
+        "CRM syncing works with a broad range of platforms",
+      ],
+    },
+
+    simulator: {
+      initialCallVolume: 400,
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 100, cost: 65 },
+        { maxMinutes: 250, cost: 90 },
+        { maxMinutes: 500, cost: 119 },
+      ],
+      overage: { fromMinutes: 500, baseCost: 119, perMinute: 0.3 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving Past My AI Front Desk",
+      switchDescription: "Self-serve setup tools work fine for straightforward businesses, but a few gaps tend to surface once things get more specific.",
+      featureDescription: "Callacy replaces the generic template with something actually built around how your business operates.",
+      stepsDescription: "No generic template to edit on your own. Someone walks you through setup, and Callacy is ready to take calls within a day.",
+    },
+
+    comparisonFeatures: [
+      { name: "Guided setup", description: "Support through the entire onboarding process", callacyHas: true, rubyHas: false, notes: "My AI Front Desk: Mostly self-serve" },
+      { name: "Business-specific training", description: "Learns your actual services and pricing", callacyHas: true, rubyHas: false, notes: "My AI Front Desk: Generic templates" },
+      { name: "Zero hold time", description: "Every call answered instantly", callacyHas: true, rubyHas: true, notes: "My AI Front Desk: Yes" },
+      { name: "Appointment booking", description: "Real-time calendar sync", callacyHas: true, rubyHas: true, notes: "My AI Front Desk: Yes" },
+      { name: "Wide CRM compatibility", description: "Works with a broad range of CRMs", callacyHas: true, rubyHas: false, notes: "My AI Front Desk: Limited" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: false, notes: "My AI Front Desk: Limited" },
+      { name: "Live call transfer", description: "Escalates to a real person in seconds", callacyHas: true, rubyHas: true, notes: "My AI Front Desk: Yes" },
+      { name: "AI lead qualification", description: "Scores leads before they reach your team", callacyHas: true, rubyHas: false, notes: "My AI Front Desk: Basic" },
+      { name: "Instant call summaries", description: "Full recap after every call", callacyHas: true, rubyHas: true, notes: "My AI Front Desk: Yes" },
+      { name: "Multilingual support", description: "Included across all plans", callacyHas: true, rubyHas: false, notes: "My AI Front Desk: Add-on" },
+    ],
+
+    switchReasons: [
+      { id: "configure-alone", title: "Left to Configure It Alone", description: "Generic templates mean you're doing most of the setup work yourself, often without much guidance. Callacy walks you through it.", metric: "Guided setup", metricLabel: "Top reason for switching", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "generic-scripts", title: "Scripts That Don't Quite Fit", description: "Templates built for a general business rarely match specific services or pricing exactly. Callacy is trained on your actual details.", metric: "Built around your business", metricLabel: "Tailored, not templated", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "limited-crm", title: "Limited CRM Options", description: "Only a short list of CRMs are supported out of the box, so some setups need workarounds. Callacy connects more broadly by default.", metric: "Wider CRM compatibility", metricLabel: "More connections by default", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Learns your specific services, pricing, and tone during setup, so it sounds accurate from the first call instead of a general-purpose script.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Books, reschedules, and confirms appointments directly through your calendar, without any template to adjust first.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Understands what a caller actually needs and routes it correctly, even for requests that don't fit a generic category.", iconName: "GitMerge" },
+      { id: "crm", title: "Wide CRM Integrations", description: "Connects with a broad set of CRMs by default, so you're not stuck working around a short supported list.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "A clear written recap of every call lands in your inbox right after it ends, with details specific to what was actually discussed.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Answers calls at any hour, with the same tailored responses whether it's the middle of the day or the middle of the night.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Connect Your Number", description: "Forward your existing business line to Callacy, or set up a new number if you'd rather start fresh.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Walk Through Setup Together", description: "Share your services, pricing, and tone with guided support, so nothing gets left half-finished.", badge: "Step 2", details: "Guided setup, not a template to edit alone." },
+      { number: "03", title: "Go Live", description: "Callacy starts answering every call, handling bookings and questions while keeping your CRM updated automatically.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "How is Callacy different from My AI Front Desk if both are AI receptionists?", answer: "My AI Front Desk relies mostly on a self-serve template you configure on your own. Callacy is trained directly on your business details, with guided support through setup.", category: "General" },
+      { question: "Do I have to configure everything myself?", answer: "No. Setup is guided, so you're not left figuring out a generic template alone.", category: "Setup" },
+      { question: "Will the AI sound generic, like a template?", answer: "No. Callacy is trained on your actual services, pricing, and tone, so responses reflect your business specifically.", category: "Technology" },
+      { question: "Does Callacy support more CRMs than My AI Front Desk?", answer: "Yes. Callacy connects with a wider range of CRMs by default, without needing a workaround for less common platforms.", category: "Integrations" },
+      { question: "How long does setup take?", answer: "Most businesses are fully live within a day, with support throughout the process.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy follows HIPAA and GDPR standards, keeping customer data and call records protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Built Around Your Business, Not a Template",
+      heading: "Ready for an AI Receptionist Built Around You?",
+      description: "Skip the generic template. See how Callacy sounds when it's trained on your actual business.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
+
+  "phonely": {
+    slug: "phonely",
+    competitor: "Phonely",
+    competitorShort: "Phonely",
+
+    seoTitle: "Phonely Alternative | Callacy AI Virtual Receptionist",
+    seoDescription: "Callacy AI bundles CRM sync, call recording, and multi-line support into one flat price, no add-ons stacking on top like Phonely charges.",
+
+    hero: {
+      badge: "Everything Included, Nothing Tacked On",
+      headlineHighlight: "Phonely",
+      headlineFull: "A More Complete Alternative to Phonely",
+      savingsLine: "Save Up to $480 a Year Once the Add-Ons Are Added Up",
+      description: "Phonely looks affordable at first glance, but the price climbs fast once you add the things most businesses actually need, CRM sync, call recording, multi-line support. Callacy includes all of that from day one, at one flat monthly price.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Add-ons stack up",
+      price: "$33",
+      priceSuffix: "/month",
+      bullets: [
+        "Base plan covers only basic call answering",
+        "CRM sync, call recording, and multi-line support cost extra",
+        "Real cost often lands closer to $129/month once fully equipped",
+        "Feature availability varies depending on which add-ons you pick",
+      ],
+      footnote: "Phonely — $33/month (base plan)",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "CRM sync, call recording, and multi-line support all included",
+        "One flat price, no add-on menu to work through",
+        "Everything set up together from the start",
+        "No surprise jump once you actually need the full feature set",
+      ],
+    },
+
+    simulator: {
+      initialCallVolume: 400,
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 100, cost: 69 },
+        { maxMinutes: 250, cost: 99 },
+        { maxMinutes: 500, cost: 129 },
+      ],
+      overage: { fromMinutes: 500, baseCost: 129, perMinute: 0.3 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving Past Phonely",
+      switchDescription: "A low starting price can be a little misleading once you see what's actually included. Here's what tends to come up.",
+      featureDescription: "Callacy doesn't split its features across a menu of add-ons. Everything ships together, from the first day you're live.",
+      stepsDescription: "No add-on menu to sort through first. Most businesses have the complete Callacy setup running the same day they sign up.",
+    },
+
+    comparisonFeatures: [
+      { name: "Included in base price", description: "No extra charges for core features", callacyHas: true, rubyHas: false, notes: "Phonely: No" },
+      { name: "CRM integration", description: "Bundled in every plan", callacyHas: true, rubyHas: false, notes: "Phonely: Add-on" },
+      { name: "Call recording", description: "Included by default", callacyHas: true, rubyHas: false, notes: "Phonely: Add-on" },
+      { name: "Multi-line support", description: "No separate fee", callacyHas: true, rubyHas: false, notes: "Phonely: Add-on" },
+      { name: "Appointment booking", description: "Real-time calendar sync", callacyHas: true, rubyHas: true, notes: "Phonely: Yes" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: false, notes: "Phonely: Limited" },
+      { name: "Live call transfer", description: "Escalates to a real person in seconds", callacyHas: true, rubyHas: true, notes: "Phonely: Yes" },
+      { name: "AI lead qualification", description: "Scores leads before they reach your team", callacyHas: true, rubyHas: false, notes: "Phonely: Limited" },
+      { name: "Instant call summaries", description: "Full recap after every call", callacyHas: true, rubyHas: false, notes: "Phonely: Add-on" },
+      { name: "Multilingual support", description: "Included across all plans", callacyHas: true, rubyHas: false, notes: "Phonely: Add-on" },
+    ],
+
+    switchReasons: [
+      { id: "add-ons", title: "The Add-Ons Add Up", description: "CRM sync, call recording, and multi-line support all sit behind separate charges, so the real monthly cost ends up well above the advertised price.", metric: "One price, everything in it", metricLabel: "Top reason for switching", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "inconsistent", title: "Feature Availability Feels Inconsistent", description: "Which features you get depends on which add-ons you've picked, so two businesses on Phonely can end up with pretty different setups.", metric: "Same full feature set for everyone", metricLabel: "No add-on lottery", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "piecing", title: "Piecing It Together Yourself", description: "Choosing the right combination of add-ons takes some trial and error before the setup actually fits. Callacy comes complete from the start.", metric: "Set up once, done", metricLabel: "Complete from day one", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Trained on your business from the start, answering calls naturally without needing an upgraded plan to sound complete.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Books, reschedules, and confirms appointments straight through your calendar, included in the base setup.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Reads the purpose of a call and routes it correctly, across multiple lines if your business needs that, with no separate fee involved.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Syncs caller details and call history into HubSpot, Salesforce, or your CRM of choice, bundled in from day one.", iconName: "Database" },
+      { id: "summaries", title: "Call Recording and Instant Summaries", description: "Every call is recorded and summarized automatically, so nothing depends on picking the right add-on tier.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Answers calls around the clock, with the full feature set active no matter the time of day.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Bring Your Number Over", description: "Forward your existing business line to Callacy, or grab a new number if you'd rather start fresh.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Tell Callacy About Your Business", description: "Share your services, pricing, and how you'd like calls handled. Everything, including CRM sync and call recording, comes standard.", badge: "Step 2", details: "Full feature set included, no add-ons to pick." },
+      { number: "03", title: "Go Live", description: "Callacy starts answering calls right away, with the full feature set active from the very first one.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "Why switch to Callacy if Phonely's starting price is lower?", answer: "Phonely's base price only covers basic call answering. Once you add CRM sync, call recording, and multi-line support, the real monthly cost often ends up higher than Callacy's single flat rate, which includes all of it already.", category: "Pricing" },
+      { question: "Do I need to pick and choose which features I want?", answer: "No. Every Callacy plan includes the same full feature set, so there's no add-on menu to work through.", category: "General" },
+      { question: "Is call recording included, or is that extra?", answer: "It's included. Call recording comes standard with every Callacy plan, no upgrade required.", category: "Features" },
+      { question: "Can Callacy handle more than one phone line?", answer: "Yes. Multi-line support is part of the base plan, not a separate charge.", category: "Features" },
+      { question: "How long does it take to get set up?", answer: "Most businesses are fully live within a day, with every feature active from the start.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy is built to HIPAA and GDPR standards, so customer data and call records stay protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Everything Included, Nothing Tacked On",
+      heading: "Ready to Stop Paying for Add-Ons?",
+      description: "See what Callacy includes from day one, no upgrade path required to get the features you actually need.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
+
+  "rosie-ai": {
+    slug: "rosie-ai",
+    competitor: "Rosie AI",
+    competitorShort: "Rosie AI",
+
+    seoTitle: "Rosie AI Alternative | Callacy AI",
+    seoDescription: "Callacy AI costs less than Rosie AI and works across any type of business, not just home service calls. See how much you'd save.",
+
+    hero: {
+      badge: "Built for Any Business, Not Just One Industry",
+      headlineHighlight: "Rosie AI",
+      headlineFull: "A More Affordable Alternative to Rosie AI",
+      savingsLine: "Save $720 a Year Switching From Rosie AI",
+      description: "Rosie AI works well if you're running a home service business, but the price stays high whether you need that specific setup or not. Callacy costs less every month and adapts to how your business actually operates, whatever industry you're in.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Premium for one use case",
+      price: "$149",
+      priceSuffix: "/month",
+      bullets: [
+        "Priced around dispatch-style workflows for home service calls",
+        "Less flexible if your business doesn't fit that specific mold",
+        "Higher monthly cost regardless of call volume",
+        "Setup leans toward one particular use case",
+      ],
+      footnote: "Rosie AI — $149/month ($1,788/year)",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "Built to adapt to whatever kind of business you run",
+        "Costs $60 less every month, no matter your industry",
+        "Same full feature set whether you're in services, retail, or anything else",
+        "Trained specifically on how your business works, not one fixed workflow",
+      ],
+    },
+
+    simulator: {
+      initialCallVolume: 400,
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 500, cost: 149 },
+      ],
+      overage: { fromMinutes: 500, baseCost: 149, perMinute: 0.3 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving On From Rosie AI",
+      switchDescription: "Rosie AI does its job well within a specific niche, but that focus comes with a couple of trade-offs.",
+      featureDescription: "Callacy delivers the same reliable call handling Rosie AI offers, without charging a premium for a narrower focus.",
+      stepsDescription: "No dispatch-style workflow to configure first. Callacy is typically answering calls the same day you sign up.",
+    },
+
+    comparisonFeatures: [
+      { name: "Monthly price", description: "Lower cost, same core capability", callacyHas: true, rubyHas: false, notes: "Rosie AI: $149" },
+      { name: "Works across industries", description: "Not locked into one type of business", callacyHas: true, rubyHas: false, notes: "Rosie AI: Limited" },
+      { name: "Appointment booking", description: "Real-time calendar sync", callacyHas: true, rubyHas: true, notes: "Rosie AI: Yes" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: true, notes: "Rosie AI: Yes" },
+      { name: "Live call transfer", description: "Escalates to a real person in seconds", callacyHas: true, rubyHas: true, notes: "Rosie AI: Yes" },
+      { name: "CRM integration", description: "Works with major CRMs by default", callacyHas: true, rubyHas: false, notes: "Rosie AI: Limited" },
+      { name: "AI lead qualification", description: "Scores leads before they reach your team", callacyHas: true, rubyHas: false, notes: "Rosie AI: Limited" },
+      { name: "Instant call summaries", description: "Full recap after every call", callacyHas: true, rubyHas: true, notes: "Rosie AI: Yes" },
+      { name: "Multilingual support", description: "Included across all plans", callacyHas: true, rubyHas: false, notes: "Rosie AI: Add-on" },
+      { name: "Setup flexibility", description: "Adapts to your specific business model", callacyHas: true, rubyHas: false, notes: "Rosie AI: Built for one use case" },
+    ],
+
+    switchReasons: [
+      { id: "premium-niche", title: "Paying a Premium for One Use Case", description: "The pricing reflects a setup built mainly for home service dispatching, so businesses outside that mold end up paying for a fit they don't fully need.", metric: "$720 saved a year", metricLabel: "Top reason for switching", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "adapt", title: "Less Room to Adapt", description: "Businesses that don't run like a typical service company can find the workflow a bit rigid. Callacy adjusts to your actual setup instead.", metric: "Works for any business type", metricLabel: "Flexible by design", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "extras", title: "Fewer Built-In Extras", description: "Features like broader CRM syncing and multilingual support aren't always part of the base plan. Callacy includes them from the start.", metric: "More included as standard", metricLabel: "Nothing held back", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Trained on your specific business, whatever that looks like, so it sounds accurate whether you run a service company, a clinic, or a retail shop.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Books, reschedules, and confirms appointments directly through your calendar, without needing a dispatch-style setup to work properly.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Understands what a caller needs and routes it correctly, regardless of what type of business is on the other end.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Connects with a wide range of CRMs by default, so your setup isn't limited to a short supported list.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "A clear written recap of every call arrives in your inbox right after it ends, no matter the industry or call type.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Answers calls at any hour, with the same reliable performance whether it's a routine day or your busiest stretch of the year.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Point Your Number to Callacy", description: "Forward your existing business line over, or pick up a new number if that works better for your setup.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Tell Callacy How Your Business Runs", description: "Share your services, pricing, and how you'd like calls handled, whatever your industry looks like.", badge: "Step 2", details: "Works for any business type." },
+      { number: "03", title: "Switch It On", description: "Callacy takes every call from here, handling bookings and questions while your CRM stays updated in real time.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "How much would I actually save switching from Rosie AI to Callacy?", answer: "Rosie AI runs $149 a month, or $1,788 a year. Callacy runs $89 a month, or $1,068 a year, which works out to $720 in savings annually.", category: "Pricing" },
+      { question: "Does Callacy work if my business isn't a home service company?", answer: "Yes. Callacy is built to adapt to whatever kind of business you run, not just one specific use case.", category: "General" },
+      { question: "Will I lose any features by switching?", answer: "Most businesses find Callacy includes more as standard, like broader CRM syncing and multilingual support, rather than fewer.", category: "Features" },
+      { question: "Can Callacy transfer calls to my real phone?", answer: "Yes, in real time. Whenever a caller needs a real person, Callacy connects them to you or your team right away.", category: "Features" },
+      { question: "How long does setup take?", answer: "Most businesses are fully live within a day, with your business details in place from the start.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy is built around HIPAA and GDPR requirements, so customer data and call records stay protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Built for Any Business, Not Just One Industry",
+      heading: "Ready to Save $720 a Year?",
+      description: "See how Callacy handles your calls just as well as Rosie AI, for $60 less every month.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
+
+  "synthflow-ai": {
+    slug: "synthflow-ai",
+    competitor: "Synthflow",
+    competitorShort: "Synthflow",
+
+    seoTitle: "Synthflow Alternative | Callacy AI",
+    seoDescription: "Callacy AI answers calls out of the box for a fraction of Synthflow's enterprise pricing. See how much you could save every year.",
+
+    hero: {
+      badge: "Ready to Answer Calls, No Build Required",
+      headlineHighlight: "Synthflow",
+      headlineFull: "A Better Alternative to Synthflow",
+      savingsLine: "Save Roughly $28,932 a Year Switching to Callacy",
+      description: "Synthflow is built for teams who want to design and configure their own voice AI agents from scratch, and the enterprise pricing reflects that. Callacy comes ready to answer calls right away, with no development work needed, at a fraction of the cost.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Enterprise build platform",
+      price: "$2,500",
+      priceSuffix: "/month",
+      bullets: [
+        "Priced for teams building and customizing their own voice agents",
+        "Often requires engineering time to configure and maintain",
+        "Enterprise-level pricing regardless of your actual call volume",
+        "Built more for developers than for a business that just wants calls answered",
+      ],
+      footnote: "Synthflow — around $2,500/month ($30,000/year)",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "Ready to answer calls immediately, no build process involved",
+        "No engineering time needed to get set up",
+        "One flat price that fits a business, not a development team",
+        "Trained on your business details in a single setup session",
+      ],
+    },
+
+    simulator: {
+      initialCallVolume: 400,
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 500, cost: 2500 },
+      ],
+      overage: { fromMinutes: 500, baseCost: 2500, perMinute: 1 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving Away From Synthflow",
+      switchDescription: "Synthflow is a strong option if you have a team ready to build a custom voice agent. Most businesses just want their calls answered, and that gap tends to show up fast.",
+      featureDescription: "Callacy gives you the reliability of a custom-built voice agent, without the development time or the enterprise price tag.",
+      stepsDescription: "No custom agent to design or test. Setup usually finishes in hours, not weeks.",
+    },
+
+    comparisonFeatures: [
+      { name: "Ready out of the box", description: "No build process required to start answering calls", callacyHas: true, rubyHas: false, notes: "Synthflow: No" },
+      { name: "No engineering needed", description: "Setup handled without developer involvement", callacyHas: true, rubyHas: false, notes: "Synthflow: Limited" },
+      { name: "Flat business pricing", description: "Priced for a business, not a development budget", callacyHas: true, rubyHas: false, notes: "Synthflow: No" },
+      { name: "Appointment booking", description: "Real-time calendar sync", callacyHas: true, rubyHas: false, notes: "Synthflow: Depends on build" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: false, notes: "Synthflow: Depends on build" },
+      { name: "Live call transfer", description: "Escalates to a real person in seconds", callacyHas: true, rubyHas: false, notes: "Synthflow: Depends on build" },
+      { name: "CRM integration", description: "Works with major CRMs by default", callacyHas: true, rubyHas: false, notes: "Synthflow: Depends on build" },
+      { name: "Instant call summaries", description: "Full recap after every call", callacyHas: true, rubyHas: false, notes: "Synthflow: Depends on build" },
+      { name: "Multilingual support", description: "Included across all plans", callacyHas: true, rubyHas: false, notes: "Synthflow: Depends on build" },
+      { name: "Setup time", description: "Typically live within a day", callacyHas: true, rubyHas: false, notes: "Synthflow: Weeks, depending on scope" },
+    ],
+
+    switchReasons: [
+      { id: "enterprise-price", title: "Paying Enterprise Prices for Basic Needs", description: "The pricing is built around custom agent development, so a business that just wants reliable call answering ends up paying far more than it needs to.", metric: "$28,932 saved a year", metricLabel: "Top reason for switching", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "engineering", title: "Engineering Time Required", description: "Getting a working setup often means dedicating developer hours to configuration and testing. Callacy skips that step entirely.", metric: "Live without writing code", metricLabel: "No developers needed", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "launch", title: "Slower Time to Launch", description: "Building a custom agent from scratch takes real time before it's ready. Callacy is typically answering calls the same day you sign up.", metric: "Set up in a day, not weeks", metricLabel: "Fast to launch", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Trained on your specific business during setup, so it sounds accurate and consistent without any custom development work.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Books, reschedules, and confirms appointments directly through your calendar, working the moment you go live.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Understands what a caller needs and routes it correctly, already configured rather than something you have to build.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Connects with HubSpot, Salesforce, and other major CRMs out of the box, with no custom integration work required.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "A clear written recap of every call lands in your inbox right after it ends, active from the first day.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Answers calls at any hour, with the same reliable setup whether it's day one or month twelve.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Bring Your Number Over", description: "Forward your existing business line to Callacy, or set up a new number if you'd rather start fresh.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Share Your Business Details", description: "Add your services, pricing, and how you'd like calls handled. Callacy uses this to start sounding accurate right away.", badge: "Step 2", details: "No custom agent to build or test." },
+      { number: "03", title: "Go Live", description: "Callacy starts taking calls immediately, handling bookings and questions while keeping your CRM updated in real time.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "How much would switching from Synthflow to Callacy actually save?", answer: "Synthflow's enterprise pricing runs around $30,000 a year. Callacy costs $1,068 a year, which works out to roughly $28,932 in savings annually.", category: "Pricing" },
+      { question: "Do I need a developer to set Callacy up?", answer: "No. Callacy is ready to answer calls after a short setup session, with no custom build or engineering work required.", category: "Setup" },
+      { question: "Is Callacy a good fit if I don't have a technical team?", answer: "Yes. Callacy is built for businesses that want reliable call answering without needing to design or maintain a custom voice agent.", category: "General" },
+      { question: "Can Callacy transfer calls to my real phone?", answer: "Yes, right away. If a call needs a real person, Callacy connects it to you or your team without any delay.", category: "Features" },
+      { question: "How long does setup take?", answer: "Most businesses are fully live within a day, compared to the weeks a custom build can take.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy is built to HIPAA and GDPR standards, keeping customer data and call records protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Ready to Answer Calls, No Build Required",
+      heading: "Ready to Save Nearly $29,000 a Year?",
+      description: "See how Callacy answers calls reliably from day one, without the enterprise price tag or the build time.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
+
+  "upfirst": {
+    slug: "upfirst",
+    competitor: "Upfirst",
+    competitorShort: "Upfirst",
+
+    seoTitle: "Upfirst Alternative | Callacy AI",
+    seoDescription: "Callacy AI charges one flat monthly rate with no per-call fees, unlike Upfirst's dollar-per-extra-call pricing. See what you'd actually pay.",
+
+    hero: {
+      badge: "One Flat Rate, No Per-Call Surprises",
+      headlineHighlight: "Upfirst",
+      headlineFull: "A More Predictable Alternative to Upfirst",
+      savingsLine: "Save Roughly $3,251 a Year Switching From Upfirst",
+      description: "Upfirst starts at a reasonable base rate, but every call past your plan's allowance adds another dollar to the bill. Once your call volume picks up, that extra charge stacks up fast. Callacy runs on one flat monthly price, so your bill looks the same whether it's a slow week or your busiest one yet.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "$1 per extra call",
+      price: "$59.95",
+      priceSuffix: "/month",
+      bullets: [
+        "Base rate looks affordable on its own",
+        "Every call past the included allowance adds a dollar to your bill",
+        "Costs become harder to predict as call volume grows",
+        "A busy month can push the total well past the advertised rate",
+      ],
+      footnote: "Upfirst — $59.95/month, plus $1 per additional call",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "One flat rate, no per-call charges to track",
+        "Your bill stays the same no matter how many calls come in",
+        "No surprise total at the end of a busy month",
+        "Easier to budget for, since the price never shifts",
+      ],
+    },
+
+    simulator: {
+      initialCallVolume: 400,
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 100, cost: 59.95 },
+      ],
+      overage: { fromMinutes: 100, baseCost: 59.95, perMinute: 1 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving Past Upfirst",
+      switchDescription: "A low starting price can look appealing until the per-call charges start showing up on the invoice. Here's what tends to come up.",
+      featureDescription: "Callacy handles unlimited call volume without turning your invoice into a moving target.",
+      stepsDescription: "No per-call math to keep track of. Callacy usually starts taking calls within hours of signing up.",
+    },
+
+    comparisonFeatures: [
+      { name: "Flat monthly pricing", description: "No per-call charges once you go over a limit", callacyHas: true, rubyHas: false, notes: "Upfirst: No" },
+      { name: "Predictable billing", description: "Same total every month, regardless of volume", callacyHas: true, rubyHas: false, notes: "Upfirst: Limited" },
+      { name: "Unlimited calls", description: "No cap that triggers extra fees", callacyHas: true, rubyHas: false, notes: "Upfirst: No" },
+      { name: "Appointment booking", description: "Real-time calendar sync", callacyHas: true, rubyHas: true, notes: "Upfirst: Yes" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: false, notes: "Upfirst: Limited" },
+      { name: "Live call transfer", description: "Escalates to a real person in seconds", callacyHas: true, rubyHas: true, notes: "Upfirst: Yes" },
+      { name: "CRM integration", description: "Works with major CRMs by default", callacyHas: true, rubyHas: false, notes: "Upfirst: Limited" },
+      { name: "Instant call summaries", description: "Full recap after every call", callacyHas: true, rubyHas: true, notes: "Upfirst: Yes" },
+      { name: "Multilingual support", description: "Included across all plans", callacyHas: true, rubyHas: false, notes: "Upfirst: Add-on" },
+      { name: "Setup time", description: "Typically live within a day", callacyHas: true, rubyHas: false, notes: "Upfirst: Varies" },
+    ],
+
+    switchReasons: [
+      { id: "changing-bill", title: "The Bill Changes Every Month", description: "Once call volume passes the included allowance, each extra call adds a dollar, so the total is never quite the same two months in a row.", metric: "Same price, every month", metricLabel: "Top reason for switching", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "growth-cost", title: "Growth Gets Expensive", description: "The more your business grows and the more calls come in, the more those per-call charges pile up. Callacy stays flat no matter how busy things get.", metric: "No cost penalty for growth", metricLabel: "Flat as you scale", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "budget", title: "Hard to Budget For", description: "Without a fixed monthly number, planning ahead becomes a bit of a guessing game. Callacy gives you one number to work with.", metric: "One predictable price", metricLabel: "Easy to plan around", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Trained on your specific business, answering every call the same way whether it's your tenth call of the month or your four hundredth.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Books, reschedules, and confirms appointments directly through your calendar, with no per-call charge attached to any of it.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Reads the purpose of each call and routes it correctly, no matter how many calls come in that day.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Logs caller details and call history into HubSpot, Salesforce, or your CRM of choice, included in the flat monthly price.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "A clear written recap of every call lands in your inbox right after it ends, with no extra charge per summary.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Answers calls at any hour, with the same flat pricing whether call volume is light or heavy that month.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Forward Your Business Line", description: "Point your existing number to Callacy, or claim a fresh one if that fits your setup better.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Walk Callacy Through Your Business", description: "Give it your services, pricing, and preferred way of handling calls, so responses sound accurate from the very first ring.", badge: "Step 2", details: "Accurate answers from the first call." },
+      { number: "03", title: "Go Live", description: "Callacy starts answering every call immediately, at the same flat rate no matter how many calls come in that month.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "How does Upfirst's per-call pricing actually work?", answer: "Upfirst charges a base monthly rate, then adds a dollar for every call past the plan's included allowance. The more calls you get, the higher your bill climbs above the base price.", category: "Pricing" },
+      { question: "Will my Callacy bill ever go up because of call volume?", answer: "No. Callacy's monthly price stays the same no matter how many calls come in, since there's no per-call charge built into the plan.", category: "Pricing" },
+      { question: "How much could switching actually save me?", answer: "It depends on your call volume, but once you're regularly going past Upfirst's included allowance, the savings from Callacy's flat rate can add up to several thousand dollars a year.", category: "General" },
+      { question: "Can Callacy transfer calls to my real phone?", answer: "Yes. A live call can be handed to you or a teammate the moment it's needed, no delay involved.", category: "Features" },
+      { question: "How long does setup take?", answer: "Getting live typically takes less than a day, starting with number forwarding and a short business overview.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy follows HIPAA and GDPR standards, so customer data and call records stay protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "One Flat Rate, No Per-Call Surprises",
+      heading: "Ready for a Bill That Doesn't Change Every Month?",
+      description: "See how Callacy handles every call for one flat price, with nothing extra added on.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
+
+  "callbird-ai": {
+    slug: "callbird-ai",
+    competitor: "Callbird",
+    competitorShort: "Callbird",
+
+    seoTitle: "Callbird Alternative | Callacy AI",
+    seoDescription: "Callacy AI focuses on answering calls well, without the outbound campaign tools driving up Callbird's price. See how much you'd save every year.",
+
+    hero: {
+      badge: "Built to Answer Calls, Not Run Campaigns",
+      headlineHighlight: "Callbird",
+      headlineFull: "A More Focused Alternative to Callbird",
+      savingsLine: "Save $1,920 a Year Switching From Callbird",
+      description: "Callbird bundles in outbound calling and campaign tools that sales teams love, but if all you need is someone to answer the phone and book appointments, you're paying for a lot you won't touch. Callacy sticks to doing inbound reception really well, at a price that reflects that.",
+      trustBadges: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+
+    competitorCard: {
+      eyebrow: "The Old Way",
+      badge: "Bundled sales platform",
+      price: "$249",
+      priceSuffix: "/month",
+      bullets: [
+        "Priced around a full suite that includes outbound campaign tools",
+        "Useful if you're running sales outreach, less so if you just need reception",
+        "Higher monthly cost even for businesses that only need inbound calls answered",
+        "Setup often involves more configuration than a simple receptionist needs",
+      ],
+      footnote: "Callbird — $249/month ($2,988/year)",
+    },
+
+    callacyCard: {
+      eyebrow: "Most Businesses Pick This",
+      ribbon: "START SAVING TODAY",
+      price: "$89",
+      priceSuffix: "/month",
+      bullets: [
+        "Focused entirely on answering calls and booking appointments well",
+        "Costs $160 less every month for businesses that don't need outbound tools",
+        "Simple setup built around reception, not a full campaign platform",
+        "Trained on your business details in a single session",
+      ],
+    },
+
+    simulator: {
+      initialCallVolume: 400,
+      avgCallMinutes: 1,
+      bands: [
+        { maxMinutes: 500, cost: 249 },
+      ],
+      overage: { fromMinutes: 500, baseCost: 249, perMinute: 0.5 },
+      callacyFlatCost: 89,
+    },
+
+    sectionCopy: {
+      switchHeading: "Why Teams Are Moving On From Callbird",
+      switchDescription: "Callbird works well for sales-heavy teams running outbound campaigns, but that focus adds cost for businesses that just need someone answering the phone.",
+      featureDescription: "Callacy focuses on doing reception well, without charging you for a broader platform you didn't ask for.",
+      stepsDescription: "No campaign platform to configure first. Most businesses have Callacy answering calls the same day they sign up.",
+    },
+
+    comparisonFeatures: [
+      { name: "Monthly price", description: "Lower cost for businesses focused on reception", callacyHas: true, rubyHas: false, notes: "Callbird: $249" },
+      { name: "Built for inbound reception", description: "No unused outbound tools in the price", callacyHas: true, rubyHas: false, notes: "Callbird: Bundled regardless" },
+      { name: "Appointment booking", description: "Real-time calendar sync", callacyHas: true, rubyHas: true, notes: "Callbird: Yes" },
+      { name: "Smart call routing", description: "Understands intent and routes automatically", callacyHas: true, rubyHas: true, notes: "Callbird: Yes" },
+      { name: "Live call transfer", description: "Escalates to a real person in seconds", callacyHas: true, rubyHas: true, notes: "Callbird: Yes" },
+      { name: "CRM integration", description: "Works with major CRMs by default", callacyHas: true, rubyHas: true, notes: "Callbird: Yes" },
+      { name: "AI lead qualification", description: "Scores leads before they reach your team", callacyHas: true, rubyHas: true, notes: "Callbird: Yes" },
+      { name: "Instant call summaries", description: "Full recap after every call", callacyHas: true, rubyHas: true, notes: "Callbird: Yes" },
+      { name: "Setup simplicity", description: "Built specifically around reception", callacyHas: true, rubyHas: false, notes: "Callbird: More configuration involved" },
+      { name: "Multilingual support", description: "Included across all plans", callacyHas: true, rubyHas: false, notes: "Callbird: Add-on" },
+    ],
+
+    switchReasons: [
+      { id: "unused-tools", title: "Paying for Tools You Don't Use", description: "Outbound campaign features are part of the package whether you use them or not, which pushes the price higher than a simple receptionist really needs to cost.", metric: "$1,920 saved a year", metricLabel: "Top reason for switching", iconName: "TrendingUp", highlightColor: "text-red-600 bg-red-50 border-red-100" },
+      { id: "setup", title: "More Setup Than Necessary", description: "Getting the full platform configured takes more time than setting up a straightforward call answering service.", metric: "Simple setup, built for reception", metricLabel: "Less to configure", iconName: "Clock", highlightColor: "text-blue-600 bg-blue-50 border-blue-100" },
+      { id: "sales-pricing", title: "Priced Like a Sales Platform", description: "The cost reflects a broader toolset, so a business that only wants reception ends up paying sales-platform rates for a receptionist's job.", metric: "Priced for the job you actually need", metricLabel: "No platform premium", iconName: "Zap", highlightColor: "text-amber-600 bg-amber-50 border-amber-100" },
+    ],
+
+    chooseCallacyFeatures: [
+      { id: "ai-recep", title: "AI Receptionist", description: "Trained on your specific business, so calls get handled accurately without needing a larger sales platform behind it.", iconName: "Bot", badge: "Most Popular" },
+      { id: "booking", title: "Appointment Booking", description: "Books, reschedules, and confirms appointments directly through your calendar, ready the moment you go live.", iconName: "Calendar" },
+      { id: "routing", title: "Smart Call Routing", description: "Reads the purpose of a call and routes it to the right place, with no extra configuration tied to outbound campaigns.", iconName: "GitMerge" },
+      { id: "crm", title: "CRM Integrations", description: "Connects with HubSpot, Salesforce, and other major CRMs by default, so caller details flow in automatically.", iconName: "Database" },
+      { id: "summaries", title: "Instant Summaries", description: "A clear written recap of every call lands in your inbox right after it ends, focused purely on what came in, not what went out.", iconName: "FileText", badge: "AI Powered" },
+      { id: "always-on", title: "24/7 Availability", description: "Answers calls at any hour, with a setup built specifically for reception rather than a full sales toolkit.", iconName: "ShieldAlert" },
+    ],
+
+    steps: [
+      { number: "01", title: "Forward Your Business Line", description: "Point your existing number to Callacy, or claim a new one if that fits your setup better.", badge: "Step 1", details: "Keep your current number or choose a new one." },
+      { number: "02", title: "Walk Callacy Through Your Business", description: "Share your services, pricing, and preferred way of handling calls, so it sounds accurate from the very first ring.", badge: "Step 2", details: "Accurate answers from the first call." },
+      { number: "03", title: "Go Live", description: "Callacy starts answering calls right away, focused entirely on reception, with nothing extra to configure.", badge: "Step 3", details: "Full setup usually takes less than a day." },
+    ],
+
+    faqs: [
+      { question: "How much would switching from Callbird to Callacy actually save?", answer: "Callbird runs $249 a month, or $2,988 a year. Callacy runs $89 a month, or $1,068 a year, which comes out to $1,920 in savings annually.", category: "Pricing" },
+      { question: "Do I lose any reception features by switching from Callbird?", answer: "No. Callacy handles appointment booking, call routing, CRM syncing, and lead qualification just as well, without the outbound campaign tools you may not use.", category: "Features" },
+      { question: "Is Callbird a bad option?", answer: "Not at all, it's a solid choice if you're running outbound sales campaigns alongside reception. Callacy is built for businesses that mainly need calls answered well.", category: "General" },
+      { question: "Can Callacy transfer calls to my real phone?", answer: "Absolutely. Whenever a caller needs a real person, Callacy passes the call to you or your team right away.", category: "Features" },
+      { question: "How long does setup take?", answer: "Most businesses are fully live within a day, from number forwarding to your first answered call.", category: "Setup" },
+      { question: "Is Callacy secure and compliant?", answer: "Yes. Callacy is built around HIPAA and GDPR requirements, keeping customer data and call records protected.", category: "Security" },
+    ],
+
+    finalCta: {
+      badge: "Built to Answer Calls, Not Run Campaigns",
+      heading: "Ready to Save $1,920 a Year?",
+      description: "See how Callacy handles your calls just as well as Callbird, without paying for tools you don't need.",
+      trustPoints: ["No credit card needed", "Live in under 15 minutes", "HIPAA and GDPR ready"],
+      ctaText: "Start Your Free Trial",
+    },
+  },
 };
 
 /** Slugs that currently have published data. */

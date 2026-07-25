@@ -38,7 +38,13 @@ export const COMPARISON_BLOGS = [
 ];
 
 export default function OtherComparisons({ current }: { current: string }) {
-  const others = COMPARISON_BLOGS.filter((b) => b.slug !== current);
+  // Show only 6, rotated by a per-slug offset so each comparison page surfaces a
+  // different set (the current page is always excluded).
+  const pool = COMPARISON_BLOGS.filter((b) => b.slug !== current);
+  const rotation = current.split("").reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+  const others = pool.length <= 6
+    ? pool
+    : Array.from({ length: 6 }, (_, i) => pool[(rotation + i) % pool.length]);
 
   return (
     <section className="bg-gray-50 px-4 py-16 dark:bg-gray-950">
@@ -56,20 +62,6 @@ export default function OtherComparisons({ current }: { current: string }) {
               </div>
             </Link>
           ))}
-
-          <Link href="/comparison">
-            <div className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-100 px-4 py-3.5 transition-colors duration-200 hover:border-brand-600/40 dark:border-gray-800 dark:bg-gray-900">
-              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">View All Comparisons</span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-gray-300 transition-colors duration-200 group-hover:text-brand-600" />
-            </div>
-          </Link>
-
-          <Link href="/pricing">
-            <div className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-100 px-4 py-3.5 transition-colors duration-200 hover:border-brand-600/40 dark:border-gray-800 dark:bg-gray-900">
-              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">Callacy Pricing Details</span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-gray-300 transition-colors duration-200 group-hover:text-brand-600" />
-            </div>
-          </Link>
         </div>
       </div>
     </section>

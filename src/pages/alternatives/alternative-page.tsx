@@ -19,11 +19,13 @@ import {
   Sparkles,
   CheckCircle2,
   Lock,
+  ArrowUpRight,
 } from "lucide-react";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
-import { getAlternative } from "./data/landingData";
+import { getAlternative, ALTERNATIVES } from "./data/landingData";
+import { comparisonCards } from "@/components/comparison/data";
 import InteractiveSimulator from "./components/InteractiveSimulator";
 
 const SIGNUP_URL = "https://app.callacy.com/login";
@@ -89,6 +91,26 @@ export default function AlternativePage({ slug }: { slug: string }) {
   }
 
   const { competitor, competitorShort, hero, competitorCard, callacyCard, finalCta } = data;
+
+  // Related links shown under the CTA. A per-slug offset rotates the selection
+  // so each alternative page surfaces a different set of cards, and the current
+  // competitor's own comparison/alternative is excluded to avoid near-duplicates.
+  const rotation = slug.split("").reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+  const pick = <T,>(pool: T[], count: number, offset: number): T[] =>
+    pool.length === 0
+      ? []
+      : Array.from({ length: Math.min(count, pool.length) }, (_, i) => pool[(offset + i) % pool.length]);
+
+  const relatedComparisons = pick(
+    comparisonCards.filter((c) => !c.href.includes(slug)),
+    3,
+    rotation,
+  );
+  const relatedAlternatives = pick(
+    Object.values(ALTERNATIVES).filter((a) => a.slug !== slug),
+    3,
+    rotation,
+  );
 
   return (
     <div className="min-h-screen bg-white dark:bg-black font-sans selection:bg-red-100 selection:text-red-900 scroll-smooth">
@@ -533,7 +555,7 @@ export default function AlternativePage({ slug }: { slug: string }) {
       </section>
 
       {/* -------------------- 7. FINAL CALL TO ACTION -------------------- */}
-      <section className="min-h-screen flex items-center snap-start py-20 bg-white dark:bg-black" id="trial-start">
+      <section className="min-h-screen flex items-center snap-start py-10 bg-white dark:bg-black" id="trial-start">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
 
           <div className="bg-slate-900 dark:bg-gray-950 dark:border dark:border-gray-800 rounded-3xl p-8 md:p-12 lg:p-16 text-center relative overflow-hidden shadow-2xl shadow-slate-900/35 dark:shadow-none">
@@ -583,6 +605,56 @@ export default function AlternativePage({ slug }: { slug: string }) {
             with each provider.
           </p>
 
+        </div>
+      </section>
+
+      {/* -------------------- 8. RELATED COMPARISONS & ALTERNATIVES -------------------- */}
+      <section className="py-16 sm:pt-2 pb-20  border-t border-slate-100 dark:border-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight mb-2">
+            Compare Callacy with Other Services
+          </h2>
+          <p className="text-slate-500 dark:text-gray-400 text-sm mb-8">
+            See how Callacy stacks up head-to-head, or explore other providers it replaces.
+          </p>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedComparisons.map((c) => (
+              <Link
+                key={c.href}
+                href={c.href}
+                className="group rounded-xl border border-slate-200 dark:border-gray-800 bg-white dark:bg-black p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md dark:hover:border-red-900"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+                    Callacy vs {c.competitor}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-600" />
+                </div>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                  See comparison →
+                </p>
+              </Link>
+            ))}
+
+            {relatedAlternatives.map((a) => (
+              <Link
+                key={a.slug}
+                href={`/alternative/${a.slug}`}
+                className="group rounded-xl border border-slate-200 dark:border-gray-800 bg-white dark:bg-black p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md dark:hover:border-red-900"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+                    {a.competitor} Alternative
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-600" />
+                </div>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                  See alternative →
+                </p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

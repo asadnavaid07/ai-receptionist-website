@@ -142,25 +142,14 @@ export const priceRows: PriceRow[] = [
   {
     name: "My AI Front Desk",
     group: "ai",
+    alternativeSlug: "my-ai-front-desk",
+    shortName: "My AI Front Desk",
     monthly: "$99/mo",
     annual: "$1,188/year",
     included: "200 voice minutes",
     verdict: "~25% less with Callacy, and it does more",
     tone: "save",
     source: "https://www.myaifrontdesk.com/pricing",
-  },
-  {
-    name: "Smith.ai AI Receptionist",
-    group: "ai",
-    monthly: "$95/mo",
-    annual: "$1,140/year",
-    included: "~60 calls included",
-    verdict: "~22% less with Callacy",
-    tone: "save",
-    caveat: "$2.40 per call over tier",
-    source: "https://smith.ai/pricing/ai-receptionist",
-    comparisonHref: "/blog/callacy-vs-smith-ai",
-    shortName: "Smith.ai AI",
   },
   {
     name: "Goodcall",
@@ -179,6 +168,8 @@ export const priceRows: PriceRow[] = [
   {
     name: "Phonely",
     group: "ai",
+    alternativeSlug: "phonely",
+    shortName: "Phonely",
     monthly: "$50/mo",
     annual: "$600/year",
     included: "250 minutes, up to ~50 calls",
@@ -189,6 +180,8 @@ export const priceRows: PriceRow[] = [
   {
     name: "Rosie AI",
     group: "ai",
+    alternativeSlug: "rosie-ai",
+    shortName: "Rosie AI",
     monthly: "$49/mo",
     annual: "$588/year",
     included: "250 minutes",
@@ -199,6 +192,8 @@ export const priceRows: PriceRow[] = [
   {
     name: "Synthflow AI",
     group: "ai",
+    alternativeSlug: "synthflow-ai",
+    shortName: "Synthflow",
     monthly: "$29/mo",
     annual: "$348/year",
     included: "50 minutes",
@@ -221,6 +216,8 @@ export const priceRows: PriceRow[] = [
   {
     name: "Upfirst",
     group: "ai",
+    alternativeSlug: "upfirst",
+    shortName: "Upfirst",
     monthly: "$24.95/mo",
     annual: "$299/year",
     included: "30 calls",
@@ -237,6 +234,18 @@ export const priceRows: PriceRow[] = [
     verdict: "Not an AI receptionist — it only routes calls, nobody answers them",
     tone: "tradeoff",
     source: "https://grasshopper.com/pricing",
+  },
+  {
+    name: "CallBird AI",
+    group: "ai",
+    alternativeSlug: "callbird-ai",
+    shortName: "CallBird",
+    monthly: "$249/mo",
+    annual: "$2,988/year",
+    included: "Inbound reception bundled with outbound campaign tools",
+    verdict: "~$1,920/year less with Callacy for inbound-only reception",
+    tone: "save",
+    source: "https://callbird.ai/pricing",
   },
 ];
 

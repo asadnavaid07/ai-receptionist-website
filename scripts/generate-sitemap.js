@@ -24,7 +24,13 @@ const staticRoutes = [
   "/alternative/avoca",
   "/alternative/answerforce",
   "/alternative/goodcall",
-  
+  "/alternative/my-ai-front-desk",
+  "/alternative/phonely",
+  "/alternative/rosie-ai",
+  "/alternative/synthflow-ai",
+  "/alternative/upfirst",
+  "/alternative/callbird-ai",
+
 ];
 
 function getBlogRoutes() {

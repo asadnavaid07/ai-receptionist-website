@@ -46,6 +46,12 @@ export const routes: RouteConfig[] = [
   { path: "/alternative/avoca",          priority: 0.8, changefreq: "monthly" },
   { path: "/alternative/answerforce",    priority: 0.8, changefreq: "monthly" },
   { path: "/alternative/goodcall",       priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/my-ai-front-desk", priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/phonely",         priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/rosie-ai",        priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/synthflow-ai",    priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/upfirst",         priority: 0.8, changefreq: "monthly" },
+  { path: "/alternative/callbird-ai",     priority: 0.8, changefreq: "monthly" },
   
   // Industries
   { path: "/industries/healthcare",      priority: 0.8, changefreq: "weekly"  },
