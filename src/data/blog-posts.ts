@@ -55,6 +55,15 @@ export const blogPosts = [
     readTime: "18 min",
   },
   {
+    slug: "/blog/automated-vehicle-lockout-dispatch-ai",
+    title: "Automated Vehicle Lockout Dispatch with AI",
+    excerpt: "How to build an automated after-hours dispatch system for vehicle lockout calls that captures details fast and fixes the trust problem.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
     title: "How to Set Up 24/7 After-Hours Call Dispatching",
     excerpt: "A step-by-step guide to setting up 24/7 after-hours call dispatching for your locksmith business, so no emergency call goes unanswered.",

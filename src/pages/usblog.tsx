@@ -75,6 +75,7 @@ const INDUSTRY_POST_GROUPS: { name: string; slugs: string[] }[] = [
       "/blog/hvac-companies-ai-receptionist-never-miss-call",
       "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
       "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
+      "/blog/automated-vehicle-lockout-dispatch-ai",
       "/blog/how-to-choose-the-best-ai-receptionist-for-home-services",
     ],
   },
