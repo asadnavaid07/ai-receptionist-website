@@ -460,6 +460,7 @@ export const blogPosts = [
   },
   {
     slug: "/blog/what-is-the-best-ai-answering-service",
+    
     title: "What Is the Best AI Answering Service?",
     excerpt: "Looking for the best AI answering service? Compare top platforms, features, pricing, and free options to find the right fit for your business in 2026.",
     icon: Phone,
