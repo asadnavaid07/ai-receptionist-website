@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/hvac-technicians-scheduling-ai-booking",
+    title: "Why HVAC Technicians Waste Hours Scheduling Jobs",
+    excerpt: "See why HVAC scheduling breaks down, why technicians take the blame for office mistakes, and how fixing call intake with AI solves it.",
+    icon: Wind,
+    color: "from-rose-500 to-red-600",
+    category: "HVAC",
+    readTime: "18 min",
+  }, {
     slug: "/au/blog/ai-voice-agents-government-citizen-support",
     title: "AI Voice Agents for Government: Citizen Support in 2026",
     excerpt: "See how AI voice agents help Australian government agencies and councils handle citizen calls, risks, trust, and provider evaluation.",

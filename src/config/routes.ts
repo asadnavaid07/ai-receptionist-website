@@ -116,6 +116,7 @@ export const routes: RouteConfig[] = [
   { path: "/au/blog/why-ecommerce-customers-love-ai-receptionists",                                      priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/automate-hvac-booking-emergency-calls",                                             priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/ai-voice-agents-government-citizen-support",                                        priority: 0.8, changefreq: "monthly" },
+  { path: "/au/blog/hvac-technicians-scheduling-ai-booking",                                            priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-for-dentists",                                                        priority: 0.8, changefreq: "monthly" },
