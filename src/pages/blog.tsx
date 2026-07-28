@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/inbound-vs-outbound-ai-calling-small-business-guide",
+    title: "Inbound vs Outbound AI Calling: Small Business Guide 2026",
+    excerpt: "Understand the real difference between inbound and outbound AI calling, why outbound is harder, and how to choose the right setup.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "AI Calling",
+    readTime: "18 min",
+  }, {
     slug: "/au/blog/hvac-technicians-scheduling-ai-booking",
     title: "Why HVAC Technicians Waste Hours Scheduling Jobs",
     excerpt: "See why HVAC scheduling breaks down, why technicians take the blame for office mistakes, and how fixing call intake with AI solves it.",

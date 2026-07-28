@@ -246,6 +246,7 @@ const WhyEcommerceCustomersLoveAIReceptionists=lazy(()=>import("@/pages/blog/why
 const AutomateHVACBookingEmergencyCalls=lazy(()=>import("@/pages/blog/automate-hvac-booking-emergency-calls"));
 const AIVoiceAgentsGovernmentCitizenSupport=lazy(()=>import("@/pages/blog/ai-voice-agents-government-citizen-support"));
 const HvacTechniciansSchedulingAIBooking=lazy(()=>import("@/pages/blog/hvac-technicians-scheduling-ai-booking"));
+const InboundVsOutboundAICallingSmallBusinessGuide=lazy(()=>import("@/pages/blog/inbound-vs-outbound-ai-calling-small-business-guide"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -933,6 +934,7 @@ export default function App() {
           <Route path="/au/blog/automate-hvac-booking-emergency-calls">{() => <AutomateHVACBookingEmergencyCalls />}</Route>
           <Route path="/au/blog/ai-voice-agents-government-citizen-support">{() => <AIVoiceAgentsGovernmentCitizenSupport />}</Route>
           <Route path="/au/blog/hvac-technicians-scheduling-ai-booking">{() => <HvacTechniciansSchedulingAIBooking />}</Route>
+          <Route path="/au/blog/inbound-vs-outbound-ai-calling-small-business-guide">{() => <InboundVsOutboundAICallingSmallBusinessGuide />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>
