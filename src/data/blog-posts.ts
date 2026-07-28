@@ -46,6 +46,15 @@ export const blogPosts = [
     readTime: "5 min",
   },
   {
+    slug: "/blog/capture-emergency-plumbing-leads",
+    title: "How Plumbing Businesses Capture Late-Night Calls",
+    excerpt: "How plumbing businesses can capture late-night and emergency calls, convert missed leads, and run a 24/7 lead generation strategy.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/after-hours-lead-capture-system-plumbers",
     title: "70% Evening Call Loss: After-Hours Lead Capture",
     excerpt: "Why plumbers lose most leads after 5 pm, and how to build an after-hours lead capture system that books the job before a competitor answers.",
