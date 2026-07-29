@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/automating-outbound-ai-call-workflows-lead-follow-up",
+    title: "Automating Outbound AI Calls for High-Volume Lead Follow-Up",
+    excerpt: "A practical guide to outbound AI call workflows at scale, covering CRM sync, duplicate calls, consent tracking, and Australian compliance.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Outbound Calling",
+    readTime: "18 min",
+  }, {
     slug: "/au/blog/inbound-vs-outbound-ai-calling-small-business-guide",
     title: "Inbound vs Outbound AI Calling: Small Business Guide 2026",
     excerpt: "Understand the real difference between inbound and outbound AI calling, why outbound is harder, and how to choose the right setup.",

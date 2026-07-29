@@ -189,6 +189,7 @@ const FutureOfAIAutomotiveRepairShop = lazy(() => import("@/pages/blog/future-of
 const AIReceptionistCostAutomotiveRepairShop = lazy(() => import("@/pages/blog/ai-receptionist-cost-automotive-repair-shop"));
 const AIVoiceReceptionistVeterinaryClinics = lazy(() => import("@/pages/blog/ai-voice-receptionist-veterinary-clinics"));
 const AIVoiceReceptionistVeterinaryClientService = lazy(() => import("@/pages/blog/ai-voice-receptionist-veterinary-client-service"));
+const AIVoiceAgentVetAfterHoursEmergencyTriage = lazy(() => import("@/pages/blog/ai-voice-agent-vet-after-hours-emergency-triage"));
 const BestAIPracticeManagementSoloLawFirm = lazy(() => import("@/pages/blog/best-ai-practice-management-setup-solo-law-firm"));
 const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/blog/ai-quotes-invoices-automatically-small-business"));
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
@@ -248,6 +249,7 @@ const AutomateHVACBookingEmergencyCalls=lazy(()=>import("@/pages/blog/automate-h
 const AIVoiceAgentsGovernmentCitizenSupport=lazy(()=>import("@/pages/blog/ai-voice-agents-government-citizen-support"));
 const HvacTechniciansSchedulingAIBooking=lazy(()=>import("@/pages/blog/hvac-technicians-scheduling-ai-booking"));
 const InboundVsOutboundAICallingSmallBusinessGuide=lazy(()=>import("@/pages/blog/inbound-vs-outbound-ai-calling-small-business-guide"));
+const AutomatingOutboundAICallWorkflowsLeadFollowUp=lazy(()=>import("@/pages/blog/automating-outbound-ai-call-workflows-lead-follow-up"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -936,6 +938,7 @@ export default function App() {
           <Route path="/au/blog/ai-voice-agents-government-citizen-support">{() => <AIVoiceAgentsGovernmentCitizenSupport />}</Route>
           <Route path="/au/blog/hvac-technicians-scheduling-ai-booking">{() => <HvacTechniciansSchedulingAIBooking />}</Route>
           <Route path="/au/blog/inbound-vs-outbound-ai-calling-small-business-guide">{() => <InboundVsOutboundAICallingSmallBusinessGuide />}</Route>
+          <Route path="/au/blog/automating-outbound-ai-call-workflows-lead-follow-up">{() => <AutomatingOutboundAICallWorkflowsLeadFollowUp />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>
@@ -988,6 +991,7 @@ export default function App() {
           <Route path="/blog/ai-receptionist-cost-automotive-repair-shop">{() => <AIReceptionistCostAutomotiveRepairShop />}</Route>
           <Route path="/blog/ai-voice-receptionist-veterinary-clinics">{() => <AIVoiceReceptionistVeterinaryClinics />}</Route>
           <Route path="/blog/ai-voice-receptionist-veterinary-client-service">{() => <AIVoiceReceptionistVeterinaryClientService />}</Route>
+          <Route path="/blog/ai-voice-agent-vet-after-hours-emergency-triage">{() => <AIVoiceAgentVetAfterHoursEmergencyTriage />}</Route>
           <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia">{() => <TopAIVoiceSolutionsAustralia />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>

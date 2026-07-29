@@ -46,6 +46,15 @@ export const blogPosts = [
     readTime: "5 min",
   },
   {
+    slug: "/blog/ai-voice-agent-vet-after-hours-emergency-triage",
+    title: "How AI Triages After-Hours Vet Emergency Calls",
+    excerpt: "How AI voice agents triage after-hours vet emergencies, prioritize true crises, and still earn client trust on every call.",
+    icon: Stethoscope,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/capture-emergency-plumbing-leads",
     title: "How Plumbing Businesses Capture Late-Night Calls",
     excerpt: "How plumbing businesses can capture late-night and emergency calls, convert missed leads, and run a 24/7 lead generation strategy.",
