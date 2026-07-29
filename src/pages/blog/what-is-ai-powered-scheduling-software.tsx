@@ -67,9 +67,7 @@ export default function WhatIsAIPoweredSchedulingSoftware() {
                 <p>
                   <Link href="/au/solutions/smart-scheduling" className="text-primary hover:underline font-medium">AI-powered scheduling software</Link> is an intelligent tool that uses machine learning to fully automate calendar management, automatically resolving booking conflicts and predicting optimal meeting times to maximize team productivity. Unlike traditional calendars that require manual data entry, this technology learns your work patterns to eliminate back-and-forth emails and put your time management on autopilot. In this guide, we will break down exactly how AI scheduling works, evaluate the top tools available in 2026, and explore how you can leverage it to reclaim hours of your workweek.
                 </p>
-                <p>
-                  Companies across industries are investing in these systems, not only to save time but also to improve team coordination, reduce errors, and enhance overall operational efficiency. If you already use an <Link href="/au/blog/what-is-an-ai-voice-agent" className="text-primary hover:underline font-medium">AI voice agent</Link> to handle incoming calls, combining it with AI scheduling creates an end-to-end automated workflow that handles both communication and booking without human intervention.
-                </p>
+               
 
                 {/* Section 1 */}
                 <h2 id="what-is-it">What is AI-Powered Scheduling?</h2>
