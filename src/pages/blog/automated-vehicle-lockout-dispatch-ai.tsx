@@ -238,10 +238,10 @@ export default function AutomatedVehicleLockoutDispatchAI() {
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
                 <strong>TL;DR:</strong> A locked-out driver at midnight isn't just anxious about the lockout. They're often also worried about getting scammed, about a technician who quotes one price and charges another, about not knowing whether the person showing up is even licensed. Most guides to this topic focus only on speed: answer the phone fast, capture the job. That's necessary but incomplete. This guide covers how to build an automated dispatch system that answers instantly and captures vehicle details, and just as importantly, how that same system can fix the pricing confusion, dispatch mix-ups, and trust gaps that lose jobs even when a locksmith does show up and do the work.
               </p>
+            </section>
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                 <strong>Quick Answer:</strong> Automated vehicle lockout dispatch uses an AI voice agent to answer every after-hours car lockout call instantly, capture the vehicle make, model, year, and exact location, text you the summary while your hands are busy, and give the caller an honest price range upfront instead of a vague promise. This does two things at once: it captures the emergency call before a competitor answers, and it removes the trust gap- unmarked vans, surprise fees, unclear business identity- that makes locked-out customers hesitant to hire anyone in the first place.
               </p>
-            </section>
 
             <h2 className={h2}>Key Takeaways</h2>
             <ul className={ul}>
