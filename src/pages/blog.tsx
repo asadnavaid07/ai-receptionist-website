@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/how-ai-voice-assistants-work-government-sector",
+    title: "How AI Voice Assistants Work in Government Sector",
+    excerpt: "A plain-English breakdown of how AI voice assistants actually work for government and council services, including latency, accessibility, and trust.",
+    icon: Building2,
+    color: "from-rose-500 to-red-600",
+    category: "Government",
+    readTime: "17 min",
+  },{
     slug: "/au/blog/automating-outbound-ai-call-workflows-lead-follow-up",
     title: "Automating Outbound AI Calls for High-Volume Lead Follow-Up",
     excerpt: "A practical guide to outbound AI call workflows at scale, covering CRM sync, duplicate calls, consent tracking, and Australian compliance.",

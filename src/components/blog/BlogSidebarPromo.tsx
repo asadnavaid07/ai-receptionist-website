@@ -3,7 +3,8 @@ import { FaFacebookF, FaLinkedinIn, FaTwitter } from "react-icons/fa6";
 import { Link } from "wouter";
 
 // "Want to try Callacy?" trial card for the sticky article sidebar.
-export function BlogTrialCTA() {
+// `href` lets locale pages point at their own home, e.g. "/au".
+export function BlogTrialCTA({ href = "/" }: { href?: string } = {}) {
   return (
     <div className="mt-4 rounded-2xl bg-gradient-to-b from-red-600 to-red-800 p-5 text-center text-white shadow-lg shadow-red-900/20">
       <img
@@ -30,7 +31,7 @@ export function BlogTrialCTA() {
       </div>
 
       <Link
-        href="/"
+        href={href}
         className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13px] font-bold text-red-700 shadow transition hover:-translate-y-px"
       >
         Get Started for Free

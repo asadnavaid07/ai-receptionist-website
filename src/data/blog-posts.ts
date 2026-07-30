@@ -46,6 +46,15 @@ export const blogPosts = [
     readTime: "5 min",
   },
   {
+    slug: "/blog/ai-receptionist-mistakes-confuse-callers",
+    title: "9 AI Receptionist Mistakes That Confuse Callers",
+    excerpt: "9 common AI receptionist mistakes that confuse callers and cost you jobs, plus exactly how to fix each one before it costs you customers.",
+    icon: AlertTriangle,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "16 min",
+  },
+  {
     slug: "/blog/ai-voice-agent-vet-after-hours-emergency-triage",
     title: "How AI Triages After-Hours Vet Emergency Calls",
     excerpt: "How AI voice agents triage after-hours vet emergencies, prioritize true crises, and still earn client trust on every call.",
