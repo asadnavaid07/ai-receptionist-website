@@ -223,6 +223,67 @@ function VoiceDemo({ title, subtitle, script, displayDuration }: { title: string
   );
 }
 
+/**
+ * Lightweight YouTube facade: renders the thumbnail as an image and only loads
+ * the iframe once the reader clicks, so eight tool cards don't drag the page down.
+ */
+function ToolVideo({
+  id,
+  title,
+  heading,
+  start,
+}: {
+  id: string;
+  title: string;
+  heading: string;
+  start?: number;
+}) {
+  const [playing, setPlaying] = useState(false);
+  const [hq, setHq] = useState(false);
+
+  // Not every video has a maxres thumbnail. When it is missing YouTube answers
+  // 404 with a 120x90 grey placeholder image, which browsers happily render, so
+  // onError never fires — fall back on the decoded width instead.
+  const thumb = `https://i.ytimg.com/vi/${id}/${hq ? "hqdefault" : "maxresdefault"}.jpg`;
+
+  const src =
+    `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` +
+    (start ? `&start=${start}` : "");
+
+  return (
+    <figure className="smb-tool-video">
+      <div className="smb-tool-video-heading">{heading}</div>
+      {playing ? (
+        <iframe
+          src={src}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          type="button"
+          className="smb-tool-video-btn"
+          onClick={() => setPlaying(true)}
+          aria-label={`Play video: ${title}`}
+        >
+          <img
+            src={thumb}
+            alt={title}
+            loading="lazy"
+            onLoad={(e) => {
+              if (e.currentTarget.naturalWidth <= 120) setHq(true);
+            }}
+            onError={() => setHq(true)}
+          />
+          <span className="smb-tool-video-play" aria-hidden="true" />
+        </button>
+      )}
+      <figcaption>{title}</figcaption>
+    </figure>
+  );
+}
+
 const TOC_ITEMS = [
   { id: "article-overview", label: "Article Overview" },
   { id: "introduction",    label: "Introduction" },
@@ -795,6 +856,46 @@ export default function USBestAIReceptionistSmallBusiness() {
           margin-bottom: 4px; font-weight: 600;
         }
         .smb-tool-meta-value { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.4; }
+        /* Tool video */
+        .smb-tool-video { margin: 0 0 18px; }
+        .smb-tool-video-heading {
+          font-size: 17px; font-weight: 600; color: var(--text);
+          line-height: 1.4; margin-bottom: 10px;
+        }
+        .smb-tool-video iframe,
+        .smb-tool-video-btn {
+          display: block; width: 100%; aspect-ratio: 16 / 9;
+          border: 1px solid var(--border); border-radius: var(--radius-lg);
+          overflow: hidden; background: var(--bg-soft);
+        }
+        .smb-tool-video-btn {
+          position: relative; padding: 0; cursor: pointer;
+        }
+        .smb-tool-video-btn img {
+          width: 100%; height: 100%; object-fit: cover; display: block;
+          transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .smb-tool-video-btn:hover img { transform: scale(1.03); filter: brightness(0.88); }
+        .smb-tool-video-play {
+          position: absolute; top: 50%; left: 50%;
+          transform: translate(-50%, -50%);
+          width: 66px; height: 46px; border-radius: 12px;
+          background: rgba(17, 24, 39, 0.72);
+          box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .smb-tool-video-play::after {
+          content: ""; position: absolute; top: 50%; left: 52%;
+          transform: translate(-50%, -50%);
+          border-style: solid; border-width: 9px 0 9px 15px;
+          border-color: transparent transparent transparent #fff;
+        }
+        .smb-tool-video-btn:hover .smb-tool-video-play {
+          background: var(--brand-primary); transform: translate(-50%, -50%) scale(1.06);
+        }
+        .smb-tool-video figcaption {
+          margin-top: 8px; font-size: 13px; color: var(--text-light); line-height: 1.5;
+        }
         /* FAQ */
         .smb-faq-item { border-bottom: 1px solid var(--border); }
         .smb-faq-item:first-child { border-top: 1px solid var(--border); }
@@ -1357,6 +1458,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $95/mo</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Law firms &amp; agencies</div></div>
               </div>
+              <ToolVideo id="myalg5Buu_E" heading="Smith.ai Demo Video" title="Smith.ai AI receptionist walkthrough" />
               <p>Smith.ai pioneered the hybrid model and still owns it. The AI handles routine calls, but anything complex gets handed to a trained US-based human agent, which matters in legal and finance where a fumbled intake can mean a lost $5,000 client. It integrates deeply with Clio, HubSpot, Salesforce, and Calendly. The trade-off is price. It is one of the most expensive options here, making it overkill for businesses that just need simple booking.</p>
             </div>
 
@@ -1373,6 +1475,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $29/mo (60 min)</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Budget testing</div></div>
               </div>
+              <ToolVideo id="AIpR42SDhOY" heading="Dialzara Demo Video" title="Dialzara AI receptionist walkthrough" start={9} />
               <p>Dialzara is the cheapest serious option on the list. For $29 a month, you get a working AI receptionist with 50+ voice choices and decent natural-language handling. The catch sits in the fine print: call transfers are locked behind the $99/month plan, and the $29 tier only includes 60 minutes that active businesses burn through in a week. Overage runs around $0.48/minute. Treat it as a low-risk way to validate the category.</p>
             </div>
 
@@ -1389,6 +1492,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $49/mo (250 min)</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Solo operators</div></div>
               </div>
+              <ToolVideo id="8UZ-EvJ2p8Q" heading="Rosie Demo Video" title="Rosie AI receptionist walkthrough" />
               <p>Rosie keeps things simple. It answers calls, takes messages, books appointments through a calendar link, and pulls answers from your website or Google Business Profile. A contractor or solo therapist who just wants every call answered does not need a 200-integration platform. If you want deep CRM workflows or advanced routing, Rosie will feel thin compared to bigger competitors.</p>
             </div>
 
@@ -1405,6 +1509,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $59/mo</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Custom call flows</div></div>
               </div>
+              <ToolVideo id="bILCONdfaZ8" heading="Goodcall Demo Video" title="Goodcall AI receptionist walkthrough" />
               <p>Goodcall is backed by Google's AI fund and built around a visual workflow builder. If you want the AI to ask three specific qualification questions, only book on Tuesdays, and route emergency calls to a specific number, Goodcall lets you configure that without writing code. It integrates with Google Business Profile and Zapier, and offers HIPAA compliance on the right plan, making it a real option for clinics.</p>
             </div>
 
@@ -1444,6 +1549,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">Free / $65/mo</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Phone + SMS + chat + email</div></div>
               </div>
+              <ToolVideo id="EE8c22cnjwQ" heading="My AI Front Desk Demo Video" title="My AI Front Desk walkthrough" />
               <p>Most receptionists answer phones and stop there. My AI Front Desk extends the same AI to your website chatbot, SMS, and email, then logs every touchpoint into a built-in CRM. The platform comes preconfigured for hundreds of business types including dental, legal, HVAC, and salons. The free tier is real, not a trial, which makes it one of the easiest ways to test the category risk-free.</p>
             </div>
 
@@ -1460,6 +1566,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">Bundled with plan</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Existing RingCentral users</div></div>
               </div>
+              <ToolVideo id="8vXvg6WY-Ec" heading="RingCentral AI Receptionist Demo Video" title="RingCentral AI Receptionist walkthrough" />
               <p>If your business already runs on RingCentral, the native AI Receptionist is an obvious add-on. It handles intent recognition, multi-language support, appointment booking, and smart handoffs inside the phone system you already pay for. Outside the ecosystem, it makes less sense. The standalone value is fine but unremarkable, and the pricing only works if you are already invested.</p>
             </div>
 
@@ -1476,6 +1583,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $49/mo (150 min)</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Value seekers</div></div>
               </div>
+              <ToolVideo id="DU9urjTupbw" heading="Trillet Demo Video" title="Trillet AI receptionist walkthrough" />
               <p>Trillet pairs aggressive pricing with features that competitors charge $100 extra for, including auto-callback scheduling, multi-channel support, and a five-minute setup. It also offers a 28-day money-back guarantee, which removes the typical "is this worth it" risk. The integration library is still catching up to incumbents, but the price-to-feature ratio is one of the strongest in the market.</p>
             </div>
 

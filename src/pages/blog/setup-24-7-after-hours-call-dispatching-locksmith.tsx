@@ -218,12 +218,12 @@ export default function SetupAfterHoursCallDispatchingLocksmith() {
             </div>
 
             <section id="quick-answer">
-              <p className={p}><strong className="text-black dark:text-white">TL;DR</strong> Locksmith emergencies don't wait for business hours, and neither do your competitors. A customer locked out at midnight is usually calling two or three locksmiths at once, and whoever answers first with a professional, accurate response typically wins the job. This guide walks through exactly how to build a 24/7 after-hours dispatching system from scratch, covers what separates a traditional call center from a live dispatcher from an AI-powered setup, and digs into something most guides skip entirely: why getting this right matters even more for a newer <Link href="/industries/locksmith" className={link}>locksmith</Link> who's already stretched thin on equipment costs and hasn't built a reputation yet.</p>
               <div className="rounded-md border border-red-500/20 bg-red-500/5 p-5 mb-6">
+              <p className={p}><strong className="text-black dark:text-white">TL;DR</strong> Locksmith emergencies don't wait for business hours, and neither do your competitors. A customer locked out at midnight is usually calling two or three locksmiths at once, and whoever answers first with a professional, accurate response typically wins the job. This guide walks through exactly how to build a 24/7 after-hours dispatching system from scratch, covers what separates a traditional call center from a live dispatcher from an AI-powered setup, and digs into something most guides skip entirely: why getting this right matters even more for a newer <Link href="/industries/locksmith" className={link}>locksmith</Link> who's already stretched thin on equipment costs and hasn't built a reputation yet.</p>
+              </div>
                 <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-0">
                   <strong className="text-black dark:text-white">Quick Answer:</strong> Setting up 24/7 after-hours call dispatching means building a system that answers every call instantly, gathers the right details in the first 60 to 90 seconds, flags true emergencies, and either books the job or routes it to whoever's on call, without a customer ever hitting voicemail. The fastest path is defining your call modes (available, busy, driving), setting a hard answer-time target, configuring conditional call forwarding to an AI or live answering system, and testing the escalation path before a real emergency puts it under pressure.
                 </p>
-              </div>
               <h2 className={h2}>Key Takeaways</h2>
               <ul className={ul}>
                 <li className={li}>{bullet}<span>Answering an emergency lockout call within 8 to 12 seconds, roughly the second or third ring, is the benchmark that keeps callers from hanging up and dialing the next listing.</span></li>

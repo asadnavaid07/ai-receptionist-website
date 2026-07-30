@@ -238,10 +238,10 @@ export default function AutomateHVACBookingEmergencyCalls() {
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
                 <strong>TL;DR :</strong> Automating HVAC calls in Melbourne means solving two different problems at once: instantly triaging genuine emergencies like no cooling during a heatwave, and handling routine bookings without the natural language confusion that comes with someone saying "Thursday arvo" instead of a clean time slot. The part almost nobody covers is what happens after launch, keeping the AI updated as your pricing, hours, and service area change, and actually measuring whether it recovered real revenue rather than just answering more calls. <Link href="/au" className={link}>Callacy AI</Link> handles both directions from a single platform starting at A$129 a month, with rule updates you can make yourself without needing a developer.
               </p>
+            </section>
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                 <strong>Quick Answer:</strong> To automate HVAC booking and emergency calls in Melbourne, you need an AI receptionist that can tell a genuine "no cooling during a heatwave" emergency from a routine service request, book directly into your calendar using natural time references, and let you update pricing and availability yourself as conditions change. Callacy AI does this from A$129 a month, with escalation rules you configure once and can adjust anytime without technical help.
               </p>
-            </section>
 
             <h2 className={h2}>Key Takeaways</h2>
             <ul className={ul}>

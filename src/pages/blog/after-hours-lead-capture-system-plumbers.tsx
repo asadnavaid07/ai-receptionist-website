@@ -242,10 +242,10 @@ export default function AfterHoursLeadCaptureSystemPlumbers() {
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
                 <strong>TL;DR</strong> Plumbing businesses spend real money generating leads through ads and local search, then quietly lose a large share of that spend the moment the phone rings after business hours, and nobody answers. The caller doesn't wait around. They call the next name on the list, and the ad spend that got them to dial in the first place is gone with them. This guide breaks down exactly why evening and weekend leads disappear, walks through how to build a working after-hours lead capture system step by step, and covers the parts most guides skip: why simple beats complicated, why owners resist automation, and how to stop treating this as a marketing problem when it's actually an operations one.
               </p>
+            </section>
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                 <strong>Quick Answer:</strong> Most plumbing companies don't have a lead problem; they have a response problem. A large share of inbound calls arrive after 5 PM, and when those calls hit voicemail, the caller moves to the next plumber within minutes instead of leaving a message. An after-hours lead capture system fixes this by answering instantly, telling emergencies apart from routine requests, texting a confirmation immediately, and notifying the on-call plumber only when it actually matters, without needing a human awake at midnight to do it.
               </p>
-            </section>
 
             <h2 className={h2}>Key Takeaways</h2>
             <ul className={ul}>

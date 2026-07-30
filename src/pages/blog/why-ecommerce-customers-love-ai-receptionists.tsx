@@ -222,10 +222,10 @@ export default function WhyEcommerceCustomersLoveAIReceptionists() {
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
                 <strong>TL;DR:</strong> Ecommerce customers are not calling because they want a warm chat. They want a fast, accurate answer to a specific question, and an AI receptionist delivers that without hold music, without repeating their order number three times, and without judgement when they ask something that feels obvious. The businesses seeing the biggest gains are not the ones bolting AI onto every channel at once. They are the ones fixing the phone specifically, since callers tend to be further along in their buying decision than someone casually browsing, and losing that call to voicemail is losing a near-certain sale.
               </p>
+            </section>
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                 <strong>Quick Answer:</strong> Ecommerce customers prefer AI receptionists because they get an instant, judgement-free answer at any hour, without waiting on hold or re-explaining their order from scratch. For stores, this shows up as fewer abandoned high-intent calls, faster resolution on routine questions like order status and returns, and lower cost per call than live agents. <Link href="/au" className={link}>Callacy AI</Link> starts at A$129 a month and connects to your store data through APIs and webhooks, so answers come from real order and inventory information rather than a static script.
               </p>
-            </section>
 
             <h2 className={h2}>Key Takeaways</h2>
             <ul className={ul}>

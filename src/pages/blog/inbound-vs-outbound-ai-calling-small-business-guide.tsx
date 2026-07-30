@@ -238,10 +238,10 @@ export default function InboundVsOutboundAICallingSmallBusinessGuide() {
                 <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
                   <strong>TL;DR:</strong> Inbound AI answers calls customers make to you, and it works well almost immediately because the caller already wants to talk to your business. Outbound AI, where your business calls the customer, is a genuinely harder problem, since it involves interruptions, objections, and persuasion that inbound calls rarely require. Most small businesses should start with inbound, get it running reliably, then add outbound for low-friction use cases like appointment reminders and review requests, not cold sales calls. Callacy AI handles both from one platform starting at A$129 a month, with outbound calling built to stay compliant with Australian telemarketing rules.
                 </p>
+              </div>
                 <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                   <strong>Quick Answer:</strong> Inbound AI calling answers calls that customers initiate, handling questions, bookings, and support. Outbound AI calling is where your business initiates the call, typically for reminders, follow-ups, or lead reactivation. Inbound is the easier, higher-converting starting point for almost every small business, since the caller already has intent. Outbound works well for warm, relevant follow-ups to your own customers, but performs poorly for cold sales calls, where objection handling and persuasion are still a genuine weak point for AI voice technology.
                 </p>
-              </div>
 
               <h2 className={h2}>Key Takeaways</h2>
               <ul className={ul}>

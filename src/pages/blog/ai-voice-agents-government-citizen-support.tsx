@@ -232,10 +232,10 @@ export default function AIVoiceAgentsGovernmentCitizenSupport() {
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
                 <strong>TL;DR:</strong> Government agencies and councils are not short on demand for AI voice agents. They are short on trust. The real barrier is not whether the technology can answer a call; it is whether it can be trusted not to invent a compliance answer, whether a citizen can reach a real person when a situation is sensitive, and whether the system stays accurate as council information changes weekly. Any serious evaluation needs to look past a polished demo and ask about data residency, escalation speed, and how the AI's knowledge stays current, not just how natural it sounds.
               </p>
+            </section>
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                 <strong>Quick Answer:</strong> AI voice agents for government improve citizen support by answering calls instantly, in multiple languages, and around the clock for routine enquiries like permits, bin collection, or appointment bookings, while escalating anything sensitive, disputed, or emotionally complex to a human immediately. The technology works best when it answers only from a verified, approved knowledge base rather than generating free-form responses, since a wrong answer in a government context carries real legal and reputational risk.
               </p>
-            </section>
 
             <h2 className={h2}>Key Takeaways</h2>
             <ul className={ul}>
