@@ -532,22 +532,33 @@ export default function USBestAIReceptionistSmallBusiness() {
           margin: 32px 0 12px; line-height: 1.35;
         }
         /* ── Article Overview ── */
-        .smb-overview { margin: 0 0 40px; }
+        .smb-overview {
+          margin: 0 0 40px;
+          padding: 48px 28px 24px;
+          background: #f7f7f7;
+          border: 1px solid var(--border);
+          border-radius: 14px;
+        }
         .smb-overview h2 {
-          margin: 0 0 20px;
-          font-size: 34px; letter-spacing: -0.02em;
+          display: flex; align-items: center; gap: 10px;
+          margin: 0 0 16px;
+          font-size: 22px; line-height: 1.35; letter-spacing: -0.01em;
+        }
+        .smb-overview-icon {
+          width: 20px; height: 20px;
+          color: #e42313; flex: 0 0 auto;
         }
         .smb-overview-list { list-style: none; padding: 0; margin: 0; }
         .smb-overview-list li {
-          position: relative; padding: 0 0 14px 24px;
-          font-size: 16.5px; line-height: 1.65; color: var(--text);
+          position: relative; padding: 4px 0 12px 24px;
+          font-size: 15.5px; line-height: 1.55; color: var(--text-muted);
         }
         .smb-overview-list li::before {
-          content: ''; position: absolute; left: 4px; top: 10px;
-          width: 6px; height: 6px; border-radius: 50%;
-          background: var(--text);
+          content: ''; position: absolute; left: 0; top: 16px;
+          width: 12px; height: 2px;
+          background: #e42313;
         }
-        .smb-overview-list li strong { font-weight: 700; }
+        .smb-overview-list li strong { color: var(--text); font-weight: 700; }
         .smb-article-img {
           width: 100%; border-radius: 8px;
           display: block; margin: 32px 0;
@@ -939,7 +950,6 @@ export default function USBestAIReceptionistSmallBusiness() {
         @media (max-width: 1024px) {
           .smb-hero-inner { grid-template-columns: 1fr; gap: 32px; }
           .smb-page h1 { font-size: 36px; }
-          .smb-overview h2 { font-size: 28px; }
         }
         @media (max-width: 960px) {
           .smb-toc-col { display: none; }
@@ -951,7 +961,8 @@ export default function USBestAIReceptionistSmallBusiness() {
           .smb-container { padding: 32px 0 60px; }
           .smb-page h1 { font-size: 30px; }
           .smb-hero-deck { font-size: 16px; }
-          .smb-overview h2 { font-size: 26px; }
+          .smb-overview { padding: 32px 20px 18px; }
+          .smb-overview h2 { font-size: 20px; }
           .smb-overview-list li { font-size: 15.5px; }
           .smb-page h2 { font-size: 22px; }
           .smb-voice-demo { flex-direction: column; text-align: center; padding: 24px; }
@@ -974,6 +985,7 @@ export default function USBestAIReceptionistSmallBusiness() {
         .dark .smb-cat-badge { background: #3D1A1A; color: #F0C4BE; }
         .dark .smb-toc-sidebar { background: var(--bg); }
         .dark .smb-direct-answer { background: #2A1010; }
+        .dark .smb-overview { background: var(--bg-card); }
         .dark .smb-table-wrap { background: #1C1C1C; border-color: #2D2D2D; }
         .dark .smb-table-wrap thead { background: #252525; }
         .dark .smb-table-wrap td, .dark .smb-table-wrap th { border-color: #2D2D2D; }
@@ -1065,18 +1077,7 @@ export default function USBestAIReceptionistSmallBusiness() {
           <div className="smb-container">
 
             {/* Article Overview */}
-            {/* <div className="smb-overview">
-              <h2 id="article-overview">Article Overview</h2>
-              <ul className="smb-overview-list">
-                <li><strong>Missed calls are the real cost.</strong> Small businesses lose around <strong>$126,000 a year</strong> to missed calls, and 85% of voicemail callers never leave a message.</li>
-                <li><strong>AI receptionists cost $29 to $300 per month</strong> because they answer calls 24/7, book appointments, and qualify leads without adding headcount.</li>
-                <li><strong>Smith.ai is best for legal and finance</strong> because complex calls hand off to a trained US-based human agent.</li>
-                <li><strong>Dialzara is best for testing on a budget</strong> because $29/month gets you a working AI receptionist, though transfers sit on a higher plan.</li>
-                <li><strong>Goodcall is best for custom call flows</strong> because its no-code visual builder lets you script qualification questions and routing rules.</li>
-                <li><strong>Callacy is best for voice quality</strong> because it handles natural pauses, interruptions, and accents, with the full front-desk workflow from $89/month.</li>
-                <li><strong>There is no single winner.</strong> Each tool below is the right answer for a specific kind of small business.</li>
-              </ul>
-            </div> */}
+            
 
             {/* Introduction */}
             <h2 id="introduction">Introduction</h2>
@@ -1087,7 +1088,24 @@ export default function USBestAIReceptionistSmallBusiness() {
             </div>
 
             <p>This guide compares the 8 leading <a href="/" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>AI receptionist</a> tools in 2026 across pricing, features, voice quality, and real-world fit, so you can pick the right one for your business.</p>
-
+            <div className="smb-overview">
+              <h2 id="article-overview">
+                <svg className="smb-overview-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="m9 11 3 3L22 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Key Takeaways
+              </h2>
+              <ul className="smb-overview-list">
+                <li>Small businesses lose around <strong>$126,000 a year</strong> to missed calls, and 85% of voicemail callers never leave a message.</li>
+                <li>AI receptionists answer calls 24/7, book appointments, qualify leads, and typically cost between $29 and $300 per month.</li>
+                <li><strong>Smith.ai</strong> is built for legal, finance, and professional services that need human backup on complex calls.</li>
+                <li><strong>Dialzara</strong> is one of the most affordable serious options and works well for testing the category.</li>
+                <li><strong>Goodcall</strong> offers the most flexibility with a no-code visual workflow builder.</li>
+                <li><strong>Callacy</strong> is a solid pick for businesses that care most about a human-like voice and a simple, scalable setup.</li>
+                <li>Each tool below is the right answer for a specific kind of small business, not a one-size-fits-all winner.</li>
+              </ul>
+            </div>
             {/* Why switching */}
             <h2 id="why-switching">Why Are Small Businesses Switching to AI Receptionists?</h2>
             <p>Most small businesses don't have a dedicated receptionist. With only a few people on the team, everyone is busy serving customers, finishing jobs, or chasing the next sale. Calls slip through the cracks, and the customer on the other end simply moves on to the next name on Google. It adds up fast. Research suggests the average small business loses around <a href='https://www.usatoday.com/press-release/story/34372/the-126000-leak-new-missed-calls-research-brief-published-by-lane-houk' className='text-primary'>$126,000 a year to missed calls</a>, and 85% of callers who hit voicemail never bother leaving a message. That is exactly the gap AI receptionists fill. They answer every call 24/7, capture leads, book appointments, and give callers instant responses, all without the cost of hiring extra staff.</p>
