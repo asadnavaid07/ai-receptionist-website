@@ -224,6 +224,8 @@ function VoiceDemo({ title, subtitle, script, displayDuration }: { title: string
 }
 
 const TOC_ITEMS = [
+  { id: "article-overview", label: "Article Overview" },
+  { id: "introduction",    label: "Introduction" },
   { id: "why-switching",   label: "Why Are Businesses Switching?" },
   { id: "comparison",      label: "Quick Comparison Table" },
   { id: "why-need",        label: "Why Small Businesses Need AI" },
@@ -237,8 +239,17 @@ const TOC_ITEMS = [
   { id: "bottom-line",     label: "The Bottom Line" },
 ];
 
+const CANONICAL_URL = "https://callacy.com/blog/best-ai-receptionist-small-business-in-2026";
+const SHARE_TITLE = "8 Best AI Receptionist for Small Business in 2026";
+
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+
+  // Share the live URL so /au visitors share the page they are actually on.
+  const shareUrl = encodeURIComponent(
+    typeof window !== "undefined" ? window.location.href : CANONICAL_URL
+  );
+  const shareText = encodeURIComponent(SHARE_TITLE);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -261,12 +272,11 @@ function StickyTOC() {
   return (
     <div className="smb-toc-col">
       <nav className="smb-toc-sidebar">
-        <div className="smb-toc-heading">Contents</div>
+        <div className="smb-toc-heading">Table of Contents</div>
         <ol className="smb-toc-list">
-          {TOC_ITEMS.map(({ id, label }, i) => (
+          {TOC_ITEMS.map(({ id, label }) => (
             <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
               <button onClick={() => scrollTo(id)}>
-                <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="smb-toc-label">{label}</span>
               </button>
             </li>
@@ -287,6 +297,43 @@ function StickyTOC() {
           Get Started for Free
           <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
         </a>
+      </div>
+
+      {/* Share this content */}
+      <div className="smb-share">
+        <div className="smb-share-label">Share this content</div>
+        <div className="smb-share-btns">
+          <a
+            className="smb-share-btn"
+            href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on X (Twitter)"
+            title="Share on X (Twitter)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723 9.99 9.99 0 0 1-3.127 1.184 4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.061a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg>
+          </a>
+          <a
+            className="smb-share-btn"
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on LinkedIn"
+            title="Share on LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <a
+            className="smb-share-btn"
+            href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on Facebook"
+            title="Share on Facebook"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.397 20.997v-8.196h2.765l.411-3.209h-3.176V7.548c0-.926.258-1.56 1.587-1.56h1.684V3.127c-.82-.088-1.643-.13-2.467-.129-2.443 0-4.13 1.492-4.13 4.229v2.365H7.332v3.209h2.753v8.196h3.312z"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -319,25 +366,26 @@ const FAQ_ITEMS = [
   },
 ];
 
+// Drop the headshot at public/authors/danial-malik.webp; falls back to initials if missing.
+const AUTHOR_AVATAR = "/authors/danial-malik.webp";
+
 export default function USBestAIReceptionistSmallBusiness() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   useSEO({
     title: "8 Best AI Receptionist for Small Business in 2026 | Callacy",
     description: "Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business.",
-    canonical: "https://callacy.com/blog/best-ai-receptionist-small-business-in-2026",
+    canonical: CANONICAL_URL,
   });
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/best-ai-receptionist-small-business-in-2026"},"headline":"8 Best AI Receptionist for Small Business in 2026","description":"Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/best-ai-receptionist-small-business-in-2026"},"headline":"8 Best AI Receptionist for Small Business in 2026","description":"Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business.","image":"https://callacy.com/logo.webp","author":{"@type":"Person","name":"Danial Malik","url":"https://www.linkedin.com/in/danialmalik1/","image":"https://callacy.com/authors/danial-malik.webp","sameAs":["https://www.linkedin.com/in/danialmalik1/"]},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/logo.webp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
       <style>{`
         :root {
@@ -371,8 +419,8 @@ export default function USBestAIReceptionistSmallBusiness() {
         }
         .smb-page * { box-sizing: border-box; margin: 0; padding: 0; }
         .smb-page {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-          background: var(--bg-soft);
+          font-family: var(--font-sans);
+          background: var(--bg);
           color: var(--text);
           line-height: 1.7;
           font-size: 16px;
@@ -381,49 +429,87 @@ export default function USBestAIReceptionistSmallBusiness() {
         .smb-container {
           max-width: 1500px;
           margin: 0 auto;
-          background: var(--bg);
-          padding: 48px 56px 80px;
-          min-height: 100vh;
+          background: transparent;
+          padding: 48px 0 80px;
         }
         .smb-breadcrumb {
           font-size: 13px;
           color: var(--text-light);
-          margin-bottom: 24px;
+          margin-bottom: 20px;
         }
         .smb-breadcrumb a { color: var(--text-light); text-decoration: none; }
         .smb-breadcrumb a:hover { color: var(--brand-primary); }
-        .smb-back-link {
-          display: inline-flex; align-items: center; gap: 6px;
-          font-size: 13.5px; font-weight: 600; color: var(--text-muted);
-          text-decoration: none; margin-bottom: 20px;
-          transition: color 0.15s;
-        }
-        .smb-back-link svg { width: 16px; height: 16px; }
-        .smb-back-link:hover { color: var(--brand-primary); }
         .smb-page h1 {
-          font-size: 38px;
+          font-size: 46px;
           font-weight: 700;
-          line-height: 1.2;
-          letter-spacing: -0.02em;
-          margin-bottom: 16px;
+          line-height: 1.12;
+          letter-spacing: -0.03em;
+          margin-bottom: 18px;
           color: var(--text);
         }
-        .smb-post-meta {
-          display: flex;
-          gap: 16px;
-          align-items: center;
-          font-size: 13px;
-          color: var(--text-light);
-          margin-bottom: 32px;
-          padding-bottom: 24px;
+        /* ── Hero band (two-column) ── */
+        .smb-hero-band {
+          background: var(--bg-soft);
           border-bottom: 1px solid var(--border);
+          /* top offset clears the fixed PublicHeader */
+          padding: 112px 0 56px;
+        }
+        .smb-hero-inner {
+          display: grid;
+          grid-template-columns: 1.05fr 1fr;
+          gap: 56px;
+          align-items: center;
+        }
+        .smb-hero-copy { min-width: 0; }
+        .smb-cat-badge {
+          display: inline-block;
+          background: var(--brand-light);
+          color: var(--brand-dark);
+          font-size: 12.5px; font-weight: 600;
+          padding: 6px 12px; border-radius: 6px;
+          margin-bottom: 18px;
+        }
+        .smb-hero-deck {
+          font-size: 17.5px; line-height: 1.6;
+          color: var(--text-muted);
+          margin-bottom: 28px; max-width: 60ch;
+        }
+        .smb-hero-author { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+        .smb-hero-author-name {
+          display: flex; align-items: center; gap: 7px;
+          font-size: 14.5px; font-weight: 700; color: var(--text);
+        }
+        .smb-hero-author-li {
+          display: inline-flex; align-items: center;
+          color: var(--text); transition: color 0.15s, transform 0.15s;
+        }
+        .smb-hero-author-li svg { width: 15px; height: 15px; fill: currentColor; display: block; }
+        .smb-hero-author-li:hover { color: #0A66C2; transform: translateY(-1px); }
+        .smb-hero-author-bio { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+        .smb-hero-meta {
+          display: flex; align-items: center; gap: 8px;
+          font-size: 13.5px; color: var(--text-muted);
+        }
+        .smb-hero-meta svg { width: 16px; height: 16px; color: var(--text-light); flex-shrink: 0; }
+        .smb-hero-meta .smb-dot { color: var(--text-light); }
+        .smb-hero-figure { margin: 0; min-width: 0; }
+        .smb-hero-figure img {
+          width: 100%; display: block;
+          aspect-ratio: 3 / 2; object-fit: cover;
+          border-radius: 14px;
+          box-shadow: 0 10px 34px rgba(0,0,0,0.10);
         }
         .smb-author { display: flex; align-items: center; gap: 8px; }
         .smb-author-avatar {
-          width: 28px; height: 28px; border-radius: 50%;
+          width: 40px; height: 40px; border-radius: 50%;
           background: var(--brand-primary); color: white;
           display: flex; align-items: center; justify-content: center;
-          font-size: 12px; font-weight: 600;
+          font-size: 15px; font-weight: 700; flex-shrink: 0;
+          overflow: hidden;
+        }
+        .smb-author-avatar img {
+          width: 100%; height: 100%;
+          object-fit: cover; border-radius: 50%; display: block;
         }
         .smb-direct-answer {
           background: var(--info-bg);
@@ -445,41 +531,28 @@ export default function USBestAIReceptionistSmallBusiness() {
           font-size: 20px; font-weight: 600;
           margin: 32px 0 12px; line-height: 1.35;
         }
-        .smb-hero-img {
-          width: 90%; border-radius: 12px;
-          display: block; margin: 0 0 32px;
-          box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+        /* ── Article Overview ── */
+        .smb-overview { margin: 0 0 40px; }
+        .smb-overview h2 {
+          margin: 0 0 20px;
+          font-size: 34px; letter-spacing: -0.02em;
         }
+        .smb-overview-list { list-style: none; padding: 0; margin: 0; }
+        .smb-overview-list li {
+          position: relative; padding: 0 0 14px 24px;
+          font-size: 16.5px; line-height: 1.65; color: var(--text);
+        }
+        .smb-overview-list li::before {
+          content: ''; position: absolute; left: 4px; top: 10px;
+          width: 6px; height: 6px; border-radius: 50%;
+          background: var(--text);
+        }
+        .smb-overview-list li strong { font-weight: 700; }
         .smb-article-img {
           width: 100%; border-radius: 8px;
           display: block; margin: 32px 0;
           box-shadow: 0 8px 40px rgba(0,0,0,0.1);
         }
-        /* Key Takeaways */
-        .smb-takeaways {
-          background: var(--bg-soft);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-lg);
-          padding: 24px 28px;
-          margin: 24px 0 40px;
-        }
-        .smb-takeaways h2 {
-          font-size: 18px; margin: 0 0 16px;
-          display: flex; align-items: center; gap: 10px;
-        }
-        .smb-takeaways h3 svg { width: 22px; height: 22px; color: var(--brand-primary); }
-        .smb-takeaways ul { list-style: none; padding: 0; margin: 0; }
-        .smb-takeaways li {
-          padding: 8px 0 8px 24px;
-          position: relative; font-size: 14.5px;
-          line-height: 1.6; color: var(--text-muted);
-        }
-        .smb-takeaways li::before {
-          content: ''; position: absolute; left: 0; top: 14px;
-          width: 12px; height: 2px;
-          background: var(--brand-primary); border-radius: 2px;
-        }
-        .smb-takeaways li strong { color: var(--text); font-weight: 600; }
         /* Styled lists */
         .smb-ul { margin: 16px 0 24px; padding-left: 0; list-style: none; }
         .smb-ul li {
@@ -711,13 +784,29 @@ export default function USBestAIReceptionistSmallBusiness() {
         }
         .smb-bottom-line h2 { margin-top: 0; font-size: 22px; }
         /* Two-column layout with sticky TOC */
+        /* Width + gutters mirror the PublicHeader container so the article
+           lines up with the navbar: max-w-[1350px] px-4 sm:px-6 lg:px-5 2xl:px-0 */
+        .smb-hero-inner,
         .smb-outer-wrap {
-          max-width: 1380px;
-          margin: 0 auto;
-          padding: 0 24px;
+          max-width: 1350px;
+          margin-left: auto;
+          margin-right: auto;
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .smb-outer-wrap {
           display: flex;
           gap: 48px;
           align-items: flex-start;
+        }
+        @media (min-width: 1536px) {
+          .smb-hero-inner, .smb-outer-wrap { padding-left: 0; padding-right: 0; }
+        }
+        @media (max-width: 1023px) {
+          .smb-hero-inner, .smb-outer-wrap { padding-left: 24px; padding-right: 24px; }
+        }
+        @media (max-width: 639px) {
+          .smb-hero-inner, .smb-outer-wrap { padding-left: 16px; padding-right: 16px; }
         }
         .smb-container {
           flex: 1;
@@ -725,7 +814,7 @@ export default function USBestAIReceptionistSmallBusiness() {
         }
         /* TOC sidebar */
         .smb-toc-col {
-          width: 220px;
+          width: 290px;
           flex-shrink: 0;
           position: sticky;
           top: 88px;
@@ -737,7 +826,7 @@ export default function USBestAIReceptionistSmallBusiness() {
           background: var(--bg);
           border: 1px solid var(--border);
           border-radius: var(--radius-lg);
-          padding: 22px 20px 20px;
+          padding: 22px 22px 20px;
         }
         /* TOC CTA card */
         .smb-toc-cta {
@@ -797,6 +886,25 @@ export default function USBestAIReceptionistSmallBusiness() {
           box-shadow: 0 4px 12px rgba(0,0,0,0.14);
         }
         .smb-toc-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+        /* Share this content */
+        .smb-share {
+          margin-top: 20px;
+          padding-top: 18px;
+          border-top: 1px solid var(--border);
+        }
+        .smb-share-label {
+          font-size: 14px; color: var(--text-muted);
+          margin-bottom: 10px;
+        }
+        .smb-share-btns { display: flex; gap: 8px; }
+        .smb-share-btn {
+          width: 34px; height: 34px; border-radius: 50%;
+          background: var(--brand-primary);
+          display: inline-flex; align-items: center; justify-content: center;
+          transition: background 0.15s, transform 0.15s;
+        }
+        .smb-share-btn svg { width: 15px; height: 15px; fill: #fff; display: block; }
+        .smb-share-btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
         .smb-toc-heading {
           font-size: 11px;
           font-weight: 700;
@@ -821,28 +929,30 @@ export default function USBestAIReceptionistSmallBusiness() {
           font-family: inherit;
         }
         .smb-toc-list li button:hover { background: rgba(169,50,38,0.06); }
-        .smb-toc-num {
-          font-size: 10px; color: var(--text-light);
-          flex-shrink: 0; margin-top: 2px;
-          font-variant-numeric: tabular-nums;
-          transition: color 0.15s;
-        }
         .smb-toc-label {
-          font-size: 12.5px; line-height: 1.45;
+          font-size: 13.5px; line-height: 1.45;
           color: var(--text-muted);
           transition: color 0.15s;
         }
         .smb-toc-list li.smb-toc-active button { background: rgba(169,50,38,0.07); }
-        .smb-toc-list li.smb-toc-active .smb-toc-num { color: var(--brand-primary); }
         .smb-toc-list li.smb-toc-active .smb-toc-label { color: var(--text); font-weight: 600; }
+        @media (max-width: 1024px) {
+          .smb-hero-inner { grid-template-columns: 1fr; gap: 32px; }
+          .smb-page h1 { font-size: 36px; }
+          .smb-overview h2 { font-size: 28px; }
+        }
         @media (max-width: 960px) {
           .smb-toc-col { display: none; }
-          .smb-outer-wrap { display: block; padding: 0; }
+          .smb-outer-wrap { display: block; }
           .smb-container { max-width: 100%; }
         }
         @media (max-width: 720px) {
-          .smb-container { padding: 32px 20px 60px; }
-          .smb-page h1 { font-size: 28px; }
+          .smb-hero-band { padding: 92px 0 36px; }
+          .smb-container { padding: 32px 0 60px; }
+          .smb-page h1 { font-size: 30px; }
+          .smb-hero-deck { font-size: 16px; }
+          .smb-overview h2 { font-size: 26px; }
+          .smb-overview-list li { font-size: 15.5px; }
           .smb-page h2 { font-size: 22px; }
           .smb-voice-demo { flex-direction: column; text-align: center; padding: 24px; }
           .smb-cta-features { grid-template-columns: 1fr; }
@@ -858,10 +968,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           --success-bg: #052e16; --success: #34D399; --success-text: #A7F3D0;
           --danger-bg: #3B0A0A; --danger: #F87171;
           --warning-bg: #2D1800; --info-bg: #2A1010; --info: #E57373; }
-        .dark .smb-page { background: var(--bg-soft); }
-        .dark .smb-container { background: var(--bg); }
+        .dark .smb-page { background: var(--bg); }
+        .dark .smb-container { background: transparent; }
+        .dark .smb-hero-band { background: var(--bg-soft); border-color: #2D2D2D; }
+        .dark .smb-cat-badge { background: #3D1A1A; color: #F0C4BE; }
         .dark .smb-toc-sidebar { background: var(--bg); }
-        .dark .smb-takeaways { background: #1A1A1A; border-color: #2D2D2D; }
         .dark .smb-direct-answer { background: #2A1010; }
         .dark .smb-table-wrap { background: #1C1C1C; border-color: #2D2D2D; }
         .dark .smb-table-wrap thead { background: #252525; }
@@ -876,45 +987,99 @@ export default function USBestAIReceptionistSmallBusiness() {
         .dark .smb-faq-item { border-color: #2D2D2D; }
         .dark .smb-faq-icon { background: #252525; }
         .dark .smb-bottom-line { background: #1A1A1A; }
+        .dark .smb-share-btn { background: var(--brand-primary); }
+        .dark .smb-share-btn:hover { background: #C0392B; }
       `}</style>
 
       <PublicHeader />
       <div className="smb-page">
+
+        {/* ── Hero band ── */}
+        <section className="smb-hero-band">
+          <div className="smb-hero-inner">
+            <div className="smb-hero-copy">
+
+              {/* Breadcrumb */}
+              <div className="smb-breadcrumb">
+                <a href="/">Home</a> &nbsp;›&nbsp; <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"}>Blog</a> &nbsp;›&nbsp; AI Receptionist Guide
+              </div>
+
+              <span className="smb-cat-badge">AI &amp; Answering Services</span>
+
+              <h1>8 Best AI Receptionist for Small Business in 2026 (Tested &amp; Ranked)</h1>
+
+              <p className="smb-hero-deck">
+                Missed calls cost small businesses booked jobs. See the 8 best AI receptionists for small business, compared on pricing, appointment booking, voice quality, and real-world fit.
+              </p>
+
+              <div className="smb-hero-author">
+                <div className="smb-author-avatar">
+                  {avatarFailed ? "D" : (
+                    <img
+                      src={AUTHOR_AVATAR}
+                      alt="Danial Malik"
+                      width="40"
+                      height="40"
+                      onError={() => setAvatarFailed(true)}
+                    />
+                  )}
+                </div>
+                <div>
+                  <div className="smb-hero-author-name">
+                    Danial Malik
+                    <a
+                      href="https://www.linkedin.com/in/danialmalik1/"
+                      className="smb-hero-author-li"
+                      target="_blank"
+                      rel="noopener noreferrer author"
+                      aria-label="Danial Malik on LinkedIn"
+                      title="Danial Malik on LinkedIn"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                    </a>
+                  </div>
+                  <div className="smb-hero-author-bio">Danial writes about AI voice agents and phone automation for small businesses at Callacy.</div>
+                </div>
+              </div>
+
+              <div className="smb-hero-meta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+                <span>Updated on July 2, 2026</span>
+                <span className="smb-dot">•</span>
+                <span>9 min read</span>
+              </div>
+            </div>
+
+            <figure className="smb-hero-figure">
+              <img
+                src="/BlogPictures/AI-receptionist-for-small-business.webp"
+                alt="Best AI Receptionist for Small Business in 2026"
+                width="800"
+                height="533"
+              />
+            </figure>
+          </div>
+        </section>
+
         <div className="smb-outer-wrap">
           <div className="smb-container">
 
-            {/* Breadcrumb */}
-            <div className="smb-breadcrumb">
-              <a href="/">Home</a> &nbsp;›&nbsp; <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"}>Blog</a> &nbsp;›&nbsp; AI Receptionist Guide
-            </div>
+            {/* Article Overview */}
+            {/* <div className="smb-overview">
+              <h2 id="article-overview">Article Overview</h2>
+              <ul className="smb-overview-list">
+                <li><strong>Missed calls are the real cost.</strong> Small businesses lose around <strong>$126,000 a year</strong> to missed calls, and 85% of voicemail callers never leave a message.</li>
+                <li><strong>AI receptionists cost $29 to $300 per month</strong> because they answer calls 24/7, book appointments, and qualify leads without adding headcount.</li>
+                <li><strong>Smith.ai is best for legal and finance</strong> because complex calls hand off to a trained US-based human agent.</li>
+                <li><strong>Dialzara is best for testing on a budget</strong> because $29/month gets you a working AI receptionist, though transfers sit on a higher plan.</li>
+                <li><strong>Goodcall is best for custom call flows</strong> because its no-code visual builder lets you script qualification questions and routing rules.</li>
+                <li><strong>Callacy is best for voice quality</strong> because it handles natural pauses, interruptions, and accents, with the full front-desk workflow from $89/month.</li>
+                <li><strong>There is no single winner.</strong> Each tool below is the right answer for a specific kind of small business.</li>
+              </ul>
+            </div> */}
 
-            {/* Hero image */}
-           
-
-            {/* Back to blog */}
-            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="smb-back-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-              Back to Blog
-            </a>
-
-            {/* H1 */}
-            <h1>8 Best AI Receptionist for Small Business in 2026 (Tested &amp; Ranked)</h1>
-             <img
-              src="/BlogPictures/AI-receptionist-for-small-business.webp"
-              alt="Best AI Receptionist for Small Business in 2026"
-              className="smb-hero-img"
-            />
-            {/* Post meta */}
-            <div className="smb-post-meta">
-              <div className="smb-author">
-                <div className="smb-author-avatar">C</div>
-                <span>By Callacy Team</span>
-              </div>
-              <span>•</span>
-              <span>Published on May 18, 2026</span>
-              <span>•</span>
-              <span>9 min read</span>
-            </div>
+            {/* Introduction */}
+            <h2 id="introduction">Introduction</h2>
 
             {/* Direct answer */}
             <div className="smb-direct-answer">
@@ -922,23 +1087,6 @@ export default function USBestAIReceptionistSmallBusiness() {
             </div>
 
             <p>This guide compares the 8 leading <a href="/" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>AI receptionist</a> tools in 2026 across pricing, features, voice quality, and real-world fit, so you can pick the right one for your business.</p>
-
-            {/* Key Takeaways */}
-            <div className="smb-takeaways">
-              <h3 className='flex gap-2'>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                Key Takeaways
-              </h3>
-              <ul>
-                <li>Small businesses lose around <strong>$126,000 a year</strong> to missed calls, and 85% of voicemail callers never leave a message.</li>
-                <li>AI receptionists answer calls 24/7, book appointments, qualify leads, and typically cost between $29 and $300 per month.</li>
-                <li><strong>Smith.ai</strong> is built for legal, finance, and professional services that need human backup on complex calls.</li>
-                <li><strong>Dialzara</strong> is one of the most affordable serious options and works well for testing the category.</li>
-                <li><strong>Goodcall</strong> offers the most flexibility with a no-code visual workflow builder.</li>
-                <li><strong>Callacy</strong> is a solid pick for businesses that care most about a human-like voice and a simple, scalable setup.</li>
-                <li>Each tool below is the right answer for a specific kind of small business, not a one-size-fits-all winner.</li>
-              </ul>
-            </div>
 
             {/* Why switching */}
             <h2 id="why-switching">Why Are Small Businesses Switching to AI Receptionists?</h2>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { ChevronDown, Stethoscope } from "lucide-react";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
@@ -108,9 +110,10 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
-        Contents
+        Table of Contents
       </div>
       <ol className="flex flex-col gap-0.5">
         {TOC_ITEMS.map(({ id, label }, i) => (
@@ -131,7 +134,14 @@ function StickyTOC() {
           </li>
         ))}
       </ol>
-    </nav>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/ai-voice-agent-vet-after-hours-emergency-triage"
+        title="How AI Voice Agents Triage After-Hours Emergency Calls for Veterinary Clinics"
+      />
+    </div>
   );
 }
 
@@ -200,48 +210,32 @@ export default function AIVoiceAgentVetAfterHoursEmergencyTriage() {
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><Link href="/" className="hover:text-red-600 transition-colors">Home</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li><Link href="/blog" className="hover:text-red-600 transition-colors">Blog</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li className="text-black dark:text-white">Veterinary</li>
-          </ol>
-        </nav>
+        <BlogHero
+          category="Veterinary"
+          categoryIcon={<Stethoscope className="w-3.5 h-3.5" />}
+          title="How AI Voice Agents Triage After-Hours Emergency Calls for Veterinary Clinics"
+          deck="How AI voice agents triage after-hours vet emergencies, prioritize true crises, and still earn client trust on every call."
+          datePublished="2026-07-29"
+          image={{
+            src: "/BlogPictures/ai-voice-agent-vet-after-hours-emergency-triage.webp",
+            alt: "AI voice agent triaging after-hours veterinary emergency calls",
+            title: "How AI Triages After-Hours Vet Emergency Calls",
+          }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
           <article className="flex-1 min-w-0">
-            <Link href="/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-              &larr; Back to Blog
-            </Link>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
-              <Stethoscope className="w-3.5 h-3.5" />
-              Veterinary
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">
-              How AI Voice Agents Triage After-Hours Emergency Calls for Veterinary Clinics
-            </h1>
-
-            <img
-              src="/BlogPictures/ai-voice-agent-vet-after-hours-emergency-triage.webp"
-              alt="AI voice agent triaging after-hours veterinary emergency calls"
-              title="How AI Triages After-Hours Vet Emergency Calls"
-              loading="eager"
-              className="w-full rounded-2xl border border-gray-200 dark:border-white/10 shadow-2xl shadow-black/5 dark:shadow-red-900/10 mb-10"
-            />
 
             <section className="max-w-none">
               <div id="quick-answer" className="not-prose my-8 rounded-2xl border border-red-500/20 bg-red-50 dark:bg-red-950/20 p-6">
-                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
+                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                   <strong>TL;DR:</strong> Pet emergencies don't wait for business hours, but most veterinary clinics have no real system for handling the calls that come in overnight beyond an exhausted on-call vet or a voicemail box. An AI voice agent built for this specific job asks the right diagnostic questions fast, separates a genuine crisis from a worried owner who needs reassurance, and only interrupts a vet's sleep when it actually matters. This guide covers how that triage logic actually works, walks through building it step by step, and addresses something almost every other guide glosses over: pet owners often trust AI less once they realize what they're talking to, and getting the latency, transparency, and tone right is what determines whether that trust holds or breaks.
                 </p>
-                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
-                  <strong>Quick Answer:</strong> An AI voice agent triages after-hours veterinary calls by asking a short set of targeted questions, identifying whether the situation is a true emergency, something urgent that can wait until morning, or a routine question, and then routing the call accordingly. True emergencies get an on-call vet notified immediately. Everything else gets booked, answered, or scheduled without waking anyone up. The part most guides skip is that this only works if the AI is fast enough to feel natural and clear enough about what it is that clients don't feel misled the moment they realize they're not talking to a person.
-                </p>
               </div>
+
+              <p className={p}>
+                <strong>Quick Answer:</strong> An AI voice agent triages after-hours veterinary calls by asking a short set of targeted questions, identifying whether the situation is a true emergency, something urgent that can wait until morning, or a routine question, and then routing the call accordingly. True emergencies get an on-call vet notified immediately. Everything else gets booked, answered, or scheduled without waking anyone up. The part most guides skip is that this only works if the AI is fast enough to feel natural and clear enough about what it is that clients don't feel misled the moment they realize they're not talking to a person.
+              </p>
 
               <h2 className={h2}>Key Takeaways</h2>
               <ul className={ul}>

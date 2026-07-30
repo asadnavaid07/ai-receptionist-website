@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarClock, ChevronDown } from "lucide-react";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
@@ -97,9 +99,10 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
-        Contents
+        Table of Contents
       </div>
       <ol className="flex flex-col gap-0.5">
         {TOC_ITEMS.map(({ id, label }, i) => (
@@ -120,7 +123,14 @@ function StickyTOC() {
           </li>
         ))}
       </ol>
-    </nav>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/au/blog/hvac-technicians-scheduling-ai-booking"
+        title="Why HVAC Technicians Waste Hours Scheduling Jobs (And How AI Booking Solves It)"
+      />
+    </div>
   );
 }
 
@@ -189,52 +199,37 @@ export default function HvacTechniciansSchedulingAIBooking() {
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><Link href="/au" className="hover:text-red-600 transition-colors">Home</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li><Link href="/au/blog" className="hover:text-red-600 transition-colors">Blog</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li className="text-black dark:text-white">HVAC</li>
-          </ol>
-        </nav>
+        <BlogHero
+          category="HVAC"
+          categoryIcon={<CalendarClock className="w-3.5 h-3.5" />}
+          title="Why HVAC Technicians Waste Hours Scheduling Jobs (And How AI Booking Solves It)"
+          deck="See why HVAC scheduling breaks down, why technicians take the blame for office mistakes, and how fixing call intake with AI solves it at the root."
+          datePublished="2026-07-27"
+          image={{
+            src: "/BlogPictures/hvac-technicians-scheduling-ai-booking.webp",
+            alt: "HVAC technician scheduling jobs with AI booking support",
+            title: "Why HVAC Technicians Waste Hours Scheduling Jobs",
+          }}
+          homeHref="/au"
+          blogHref="/au/blog"
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
           <article className="flex-1 min-w-0">
-            <Link href="/au/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-              &larr; Back to Blog
-            </Link>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
-              <CalendarClock className="w-3.5 h-3.5" />
-              HVAC
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">
-              Why HVAC Technicians Waste Hours Scheduling Jobs (And How AI Booking Solves It)
-            </h1>
-
-            <img
-              src="/BlogPictures/hvac-technicians-scheduling-ai-booking.webp"
-              alt="HVAC technician scheduling jobs with AI booking support"
-              title="Why HVAC Technicians Waste Hours Scheduling Jobs"
-              loading="eager"
-              className="w-full rounded-2xl border border-gray-200 dark:border-white/10 shadow-2xl shadow-black/5 dark:shadow-red-900/10 mb-10"
-            />
-
             <section className="max-w-none">
               <p className={p}>
                 A technician gets a 4 pm job that was booked as "quick service call" and turns out to be a full system diagnosis. The 4:30 appointment is now running two hours late, the customer is furious, and the technician gets the blame for something that went wrong before they even picked up the tools. This is not a routing problem. It is an intake problem, and almost nobody talks about it that way.
               </p>
 
               <div id="quick-answer" className="not-prose my-8 rounded-2xl border border-red-500/20 bg-red-50 dark:bg-red-950/20 p-6">
-                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
+                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                   <strong>TL;DR:</strong> HVAC scheduling breaks down for a simple reason most fixes ignore: the information feeding the schedule is often wrong from the very first phone call. A customer says "it's making a weird noise" and that vague description becomes a fifteen-minute slot for what turns out to be a three-hour repair. Route optimisation and dispatch software can rebalance a schedule once it exists, but they cannot fix bad data at the source. The real fix starts at the call itself, capturing the right details the first time, so the schedule built from that information actually holds. Callacy AI handles this intake step directly, asking the right qualifying questions on every call and booking accurately from the start, starting at A$129 a month.
                 </p>
-                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
-                  <strong>Quick Answer:</strong> HVAC technicians waste hours on scheduling because appointment windows are built on inaccurate information gathered during the initial call, not because dispatchers are careless. Fixing this means capturing accurate job details, urgency, and system type at the point of intake, not just optimising routes after a flawed schedule already exists. AI-powered call handling that asks the right qualifying questions upfront prevents the downstream chaos of wrong ETAs, overbooked technicians, and customers left waiting without updates.
-                </p>
               </div>
+
+              <p className={p}>
+                <strong>Quick Answer:</strong> HVAC technicians waste hours on scheduling because appointment windows are built on inaccurate information gathered during the initial call, not because dispatchers are careless. Fixing this means capturing accurate job details, urgency, and system type at the point of intake, not just optimising routes after a flawed schedule already exists. AI-powered call handling that asks the right qualifying questions upfront prevents the downstream chaos of wrong ETAs, overbooked technicians, and customers left waiting without updates.
+              </p>
 
               <h2 className={h2}>Key Takeaways</h2>
               <ul className={ul}>

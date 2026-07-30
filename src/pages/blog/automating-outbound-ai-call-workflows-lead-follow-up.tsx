@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { ChevronDown, PhoneForwarded } from "lucide-react";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
@@ -114,9 +116,10 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
-        Contents
+        Table of Contents
       </div>
       <ol className="flex flex-col gap-0.5">
         {TOC_ITEMS.map(({ id, label }, i) => (
@@ -137,7 +140,14 @@ function StickyTOC() {
           </li>
         ))}
       </ol>
-    </nav>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/au/blog/automating-outbound-ai-call-workflows-lead-follow-up"
+        title="Automating Outbound AI Call Workflows for High Volume Lead Follow Up"
+      />
+    </div>
   );
 }
 
@@ -206,48 +216,34 @@ export default function AutomatingOutboundAICallWorkflowsLeadFollowUp() {
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><Link href="/au" className="hover:text-red-600 transition-colors">Home</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li><Link href="/au/blog" className="hover:text-red-600 transition-colors">Blog</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li className="text-black dark:text-white">Outbound Calling</li>
-          </ol>
-        </nav>
+        <BlogHero
+          category="Outbound Calling"
+          categoryIcon={<PhoneForwarded className="w-3.5 h-3.5" />}
+          title="Automating Outbound AI Call Workflows for High Volume Lead Follow Up"
+          deck="A practical guide to automating outbound AI call workflows at scale, covering CRM sync, duplicate calls, consent tracking, and Australian compliance."
+          datePublished="2026-07-29"
+          image={{
+            src: "/BlogPictures/automating-outbound-ai-call-workflows-lead-follow-up.webp",
+            alt: "Outbound AI call workflows for high-volume lead follow-up",
+            title: "Automating Outbound AI Calls for High-Volume Lead Follow-Up",
+          }}
+          homeHref="/au"
+          blogHref="/au/blog"
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
           <article className="flex-1 min-w-0">
-            <Link href="/au/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-              &larr; Back to Blog
-            </Link>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
-              <PhoneForwarded className="w-3.5 h-3.5" />
-              Outbound Calling
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">
-              Automating Outbound AI Call Workflows for High Volume Lead Follow Up
-            </h1>
-
-            <img
-              src="/BlogPictures/automating-outbound-ai-call-workflows-lead-follow-up.webp"
-              alt="Outbound AI call workflows for high-volume lead follow-up"
-              title="Automating Outbound AI Calls for High-Volume Lead Follow-Up"
-              loading="eager"
-              className="w-full rounded-2xl border border-gray-200 dark:border-white/10 shadow-2xl shadow-black/5 dark:shadow-red-900/10 mb-10"
-            />
 
             <section className="max-w-none">
               <div id="quick-answer" className="not-prose my-8 rounded-2xl border border-red-500/20 bg-red-50 dark:bg-red-950/20 p-6">
-                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
+                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                   <strong>TL;DR:</strong> Getting an AI to place an outbound call is the easy part. The real difficulty in high-volume lead follow-up shows up downstream, in CRM write-back failures, retry logic that creates duplicate calls, and no clear system of record for who has already opted out, already booked, or already paid. Compliance in Australia adds another layer, since your business remains responsible for consent even when a platform explicitly does not validate it for you. Callacy AI handles outbound calling with built-in Do Not Call Register checks and CRM sync designed to prevent the duplicate-call problem that trips up most high-volume setups.
                 </p>
-                <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
-                  <strong>Quick Answer:</strong> Automating outbound AI calls for high-volume lead follow-up means more than triggering calls at scale. It requires reliable CRM write-back, so leads are not called twice; clear ownership of customer state across phone, SMS, and email so an opted-out contact never gets dialled again; and compliance checks against the Do Not Call Register built into the workflow itself, not left to chance. Get the architecture right first, then scale volume.
-                </p>
               </div>
+
+              <p className={p}>
+                <strong>Quick Answer:</strong> Automating outbound AI calls for high-volume lead follow-up means more than triggering calls at scale. It requires reliable CRM write-back, so leads are not called twice; clear ownership of customer state across phone, SMS, and email so an opted-out contact never gets dialled again; and compliance checks against the Do Not Call Register built into the workflow itself, not left to chance. Get the architecture right first, then scale volume.
+              </p>
 
               <CTABox buttonText="Try Callacy AI free">
                 See a real outbound sequence run end to end. Try Callacy AI free and watch it call, sync, and follow up without double-handling a single lead.
