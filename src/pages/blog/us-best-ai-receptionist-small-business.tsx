@@ -244,6 +244,7 @@ const SHARE_TITLE = "8 Best AI Receptionist for Small Business in 2026";
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
 
   // Share the live URL so /au visitors share the page they are actually on.
   const shareUrl = encodeURIComponent(
@@ -264,6 +265,24 @@ function StickyTOC() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    const visibleTop = list.scrollTop;
+    const visibleBottom = visibleTop + list.clientHeight;
+
+    if (itemTop < visibleTop || itemBottom > visibleBottom) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
@@ -273,9 +292,13 @@ function StickyTOC() {
     <div className="smb-toc-col">
       <nav className="smb-toc-sidebar">
         <div className="smb-toc-heading">Table of Contents</div>
-        <ol className="smb-toc-list">
+        <ol ref={listRef} className="smb-toc-list">
           {TOC_ITEMS.map(({ id, label }) => (
-            <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
+            <li
+              key={id}
+              data-toc-id={id}
+              className={activeId === id ? "smb-toc-active" : ""}
+            >
               <button onClick={() => scrollTo(id)}>
                 <span className="smb-toc-label">{label}</span>
               </button>
@@ -479,6 +502,11 @@ export default function USBestAIReceptionistSmallBusiness() {
           display: flex; align-items: center; gap: 7px;
           font-size: 14.5px; font-weight: 700; color: var(--text);
         }
+        .smb-hero-author-name-link {
+          color: inherit; text-decoration: none;
+          transition: color 0.15s;
+        }
+        .smb-hero-author-name-link:hover { color: #0A66C2; }
         .smb-hero-author-li {
           display: inline-flex; align-items: center;
           color: var(--text); transition: color 0.15s, transform 0.15s;
@@ -928,8 +956,20 @@ export default function USBestAIReceptionistSmallBusiness() {
         }
         .smb-toc-list {
           list-style: none;
-          padding: 0; margin: 0;
+          padding: 0 6px 0 0; margin: 0;
           display: flex; flex-direction: column; gap: 1px;
+          max-height: 205px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          scroll-behavior: smooth;
+        }
+        .smb-toc-list::-webkit-scrollbar { width: 5px; }
+        .smb-toc-list::-webkit-scrollbar-track { background: transparent; }
+        .smb-toc-list::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
         }
         .smb-toc-list li button {
           display: flex; align-items: flex-start; gap: 8px;
@@ -1038,7 +1078,14 @@ export default function USBestAIReceptionistSmallBusiness() {
                 </div>
                 <div>
                   <div className="smb-hero-author-name">
-                    Danial Malik
+                    <a
+                      href="https://www.linkedin.com/in/danialmalik1/"
+                      className="smb-hero-author-name-link"
+                      target="_blank"
+                      rel="noopener noreferrer author"
+                    >
+                      Danial Malik
+                    </a>
                     <a
                       href="https://www.linkedin.com/in/danialmalik1/"
                       className="smb-hero-author-li"
