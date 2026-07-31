@@ -88,6 +88,7 @@ const AfterHoursLeadCaptureSystemPlumbers = lazy(() => import("@/pages/blog/afte
 const CaptureEmergencyPlumbingLeads = lazy(() => import("@/pages/blog/capture-emergency-plumbing-leads"))
 const BestAIReceptionistAutoLocksmithsVehicleLockouts = lazy(() => import("@/pages/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts"))
 const AutomatedVehicleLockoutDispatchAI = lazy(() => import("@/pages/blog/automated-vehicle-lockout-dispatch-ai"))
+const AutoLocksmithsHandleCallsMidJobAI = lazy(() => import("@/pages/blog/auto-locksmiths-handle-calls-mid-job-ai"))
 const SetupAfterHoursCallDispatchingLocksmith = lazy(() => import("@/pages/blog/setup-24-7-after-hours-call-dispatching-locksmith"))
 const USWhatAreTheBestAIVoiceAgents = lazy(() => import("@/pages/blog/us-what-are-the-best-ai-voice-agents"))
 const AUaireceptionistmedicalclinicsaustralia = lazy(() => import("@/pages/blog/ai-receptionist-medical-clinics-australia"))
@@ -971,6 +972,7 @@ export default function App() {
           <Route path="/blog/capture-emergency-plumbing-leads">{() => <CaptureEmergencyPlumbingLeads />}</Route>
           <Route path="/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts">{() => <BestAIReceptionistAutoLocksmithsVehicleLockouts />}</Route>
           <Route path="/blog/automated-vehicle-lockout-dispatch-ai">{() => <AutomatedVehicleLockoutDispatchAI />}</Route>
+          <Route path="/blog/auto-locksmiths-handle-calls-mid-job-ai">{() => <AutoLocksmithsHandleCallsMidJobAI />}</Route>
           <Route path="/bsalog/automated-vehicle-lockout-dispatch-ai">{() => <AutomatedVehicleLockoutDispatchAI />}</Route>
           <Route path="/blog/setup-24-7-after-hours-call-dispatching-locksmith">{() => <SetupAfterHoursCallDispatchingLocksmith />}</Route>
           <Route path="/blog/what-are-the-best-ai-voice-agents">{() => <USWhatAreTheBestAIVoiceAgents />}</Route>

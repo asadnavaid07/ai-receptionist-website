@@ -44,6 +44,14 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Compare",
     readTime: "5 min",
+  },{
+    slug: "/blog/auto-locksmiths-handle-calls-mid-job-ai",
+    title: "Auto Locksmiths Handle Calls Mid-Job with AI",
+    excerpt: "How auto locksmiths use AI to answer calls while their hands are on a job, including where it works well and where it still struggles.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "16 min",
   },
   {
     slug: "/blog/ai-receptionist-mistakes-confuse-callers",
@@ -81,6 +89,7 @@ export const blogPosts = [
     category: "Blog",
     readTime: "18 min",
   },
+  
   {
     slug: "/blog/automated-vehicle-lockout-dispatch-ai",
     title: "Automated Vehicle Lockout Dispatch with AI",
