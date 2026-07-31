@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ChevronDown, Clock } from "lucide-react";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
@@ -82,6 +84,7 @@ const faqItems = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -96,19 +99,53 @@ function StickyTOC() {
     return () => observer.disconnect();
   }, []);
 
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
-        Contents
+        Table of Contents
       </div>
-      <ol className="flex flex-col gap-0.5">
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
         {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id}>
+          <li key={id} data-toc-id={id}>
             <button
               onClick={() => scrollTo(id)}
               className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
@@ -125,7 +162,14 @@ function StickyTOC() {
           </li>
         ))}
       </ol>
-    </nav>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/after-hours-lead-capture-system-plumbers"
+        title="70% Evening Call Loss: Building an After-Hours Lead Capture System for Plumbers"
+      />
+    </div>
   );
 }
 
@@ -195,50 +239,22 @@ export default function AfterHoursLeadCaptureSystemPlumbers() {
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><Link href="/" className="hover:text-red-600 transition-colors">Home</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li><Link href="/blog" className="hover:text-red-600 transition-colors">Blog</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li className="text-black dark:text-white">Plumbing</li>
-          </ol>
-        </nav>
+        <BlogHero
+          category="After-Hours Lead Capture"
+          categoryIcon={<Clock className="w-3.5 h-3.5" />}
+          title="70% Evening Call Loss: Building an After-Hours Lead Capture System for Plumbers"
+          deck="Why plumbers lose most leads after 5 pm, and how to build an after-hours lead capture system that books the job before a competitor answers."
+          datePublished="2026-07-25"
+          image={{
+            src: "/BlogPictures/after-hours-lead-capture-system-plumbers.webp",
+            alt: "After-hours lead capture system for plumbers",
+            title: "After-Hours Lead Capture System for Plumbers",
+          }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
           <article className="flex-1 min-w-0">
-            <Link href="/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-              &larr; Back to Blog
-            </Link>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
-              <Clock className="w-3.5 h-3.5" />
-              After-Hours Lead Capture
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">
-              70% Evening Call Loss: Building an After-Hours Lead Capture System for Plumbers
-            </h1>
-
-            <img
-              src="/BlogPictures/after-hours-lead-capture-system-plumbers.webp"
-              alt="After-hours lead capture system for plumbers"
-              title="After-Hours Lead Capture System for Plumbers"
-              className="rounded-md w-full my-4"
-            />
-
-            <div className="flex flex-wrap items-center gap-3 text-[13px] text-gray-500 dark:text-gray-400 mb-8 pb-6 border-b border-gray-200 dark:border-white/10">
-              <span className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
-                By Callacy Team
-              </span>
-              <span>-</span>
-              <span>Published on July 25, 2026</span>
-              <span>-</span>
-              <span>18 min read</span>
-            </div>
-
-            <section id="quick-answer" className="rounded-2xl border border-red-500/20 bg-red-500/[0.04] p-6 mb-8">
+            <section id="quick-answer" className="not-prose my-8 rounded-2xl border border-red-500/20 bg-red-50 dark:bg-red-950/20 p-6">
               <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200 mb-4">
                 <strong>TL;DR</strong> Plumbing businesses spend real money generating leads through ads and local search, then quietly lose a large share of that spend the moment the phone rings after business hours, and nobody answers. The caller doesn't wait around. They call the next name on the list, and the ad spend that got them to dial in the first place is gone with them. This guide breaks down exactly why evening and weekend leads disappear, walks through how to build a working after-hours lead capture system step by step, and covers the parts most guides skip: why simple beats complicated, why owners resist automation, and how to stop treating this as a marketing problem when it's actually an operations one.
               </p>
