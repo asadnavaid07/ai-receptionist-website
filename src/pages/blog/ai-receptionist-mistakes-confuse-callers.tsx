@@ -296,15 +296,16 @@ export default function AIReceptionistMistakesConfuseCallers() {
           <article className="flex-1 min-w-0">
             <h2 className={h2}>Introduction</h2>
             <section className="max-w-none">
+                 <p className={p}>
+                A poorly configured <Link href="/solutions/ai-receptionist" className={link}>AI receptionist</Link> doesn't fail quietly. It answers the call, sounds confident, and still loses the job because the caller got confused, got a wrong answer, or hit a dead end with no way to reach a person. Most businesses assume the technology is the risk. It rarely is. The setup is. This guide covers the nine mistakes that consistently confuse callers and cost real revenue, why each one happens, how to fix it, and something most guides skip: how to tell a genuine mistake apart from something that only looks like one on a transcript.
+              </p>
               <div id="introduction" className="not-prose my-8 rounded-2xl border border-red-500/20 bg-red-50 dark:bg-red-950/20 p-6">
                 <p className="text-[17px] leading-relaxed text-gray-800 dark:text-gray-200">
                   <strong>TL;DR:</strong> An AI receptionist that answers every call still fails if callers hang up confused, get a promise the business can't keep, or reach a dead end with no path to a human. This guide covers the nine most common mistakes behind that failure, from missing knowledge bases and robotic voices to a deeper issue almost nobody talks about: agents that make promises before confirming anything with the calendar or CRM, and businesses that treat every repeated question or every flagged call as proof something went wrong when it often didn't. Fixing the visible mistakes matters. Learning to tell a real failure apart from a false alarm matters just as much.
                 </p>
               </div>
 
-              <p className={p}>
-                A poorly configured <Link href="/solutions/ai-receptionist" className={link}>AI receptionist</Link> doesn't fail quietly. It answers the call, sounds confident, and still loses the job because the caller got confused, got a wrong answer, or hit a dead end with no way to reach a person. Most businesses assume the technology is the risk. It rarely is. The setup is. This guide covers the nine mistakes that consistently confuse callers and cost real revenue, why each one happens, how to fix it, and something most guides skip: how to tell a genuine mistake apart from something that only looks like one on a transcript.
-              </p>
+           
 
               <h2 className={h2}>Key Takeaways</h2>
               <ul className={ul}>
