@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/why-outbound-calls-fail-inbound-ai-fixes-it",
+    title: "Why 80% of Outbound Calls Fail (And What to Fix First)",
+    excerpt: "Outbound calling has structural problems most businesses can't out-script. See why inbound AI is the higher-ROI fix, and how to actually set it up.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Inbound Calling",
+    readTime: "17 min",
+  },{
     slug: "/au/blog/automating-outbound-ai-call-workflows-lead-follow-up",
     title: "Automating Outbound AI Calls for High-Volume Lead Follow-Up",
     excerpt: "A practical guide to automating outbound AI call workflows at scale, covering the dialer layer, duplicate calls, lead state, and Australian compliance.",

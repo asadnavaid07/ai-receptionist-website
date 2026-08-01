@@ -124,6 +124,7 @@ export const routes: RouteConfig[] = [
   { path: "/au/blog/hvac-technicians-scheduling-ai-booking",                                            priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/inbound-vs-outbound-ai-calling-small-business-guide",                               priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/automating-outbound-ai-call-workflows-lead-follow-up",                              priority: 0.8, changefreq: "monthly" },
+  { path: "/au/blog/why-outbound-calls-fail-inbound-ai-fixes-it",                                       priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-for-dentists",                                                        priority: 0.8, changefreq: "monthly" },
