@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ChevronDown, DollarSign } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
@@ -177,11 +177,11 @@ export default function AIAutomatedBusinessQuotes() {
                 <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
                 By Callacy Team
               </span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>Published on July 5, 2026</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>13 min read</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>United States</span>
             </div>
 
@@ -312,12 +312,12 @@ export default function AIAutomatedBusinessQuotes() {
             <p className={p}>Automating quotes only works once your pricing logic is clear and your intake process is reliable. Software, whether a simple template, a no-code builder, or a full CPQ platform, speeds up a process that already works. It does not fix one that does not.</p>
             <p className={p}>Get the rules right first, then let AI handle the repetitive parts around the edges: pulling details from messy requests, keeping specs current, and catching errors before they reach a customer.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">Start With a Cleaner Intake Call</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 If your quotes start with a phone call, Callacy captures the details accurately from the first ring, so nothing gets lost before the quote is even built. Try Callacy free and see it in action on your next call.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 Try Callacy Free
               </Link>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ChevronDown, Wrench } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
@@ -176,11 +176,11 @@ export default function AIAutoShopReceptionist() {
                 <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
                 By Callacy Team
               </span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>Published on July 5, 2026</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>12 min read</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>United States</span>
             </div>
 
@@ -213,7 +213,7 @@ export default function AIAutoShopReceptionist() {
                 <tbody>
                   <tr><td className={tdFirst}>Service writer answers personally</td><td className={td}>When available</td><td className={td}>Yes</td><td className={td}>Existing salary</td><td className={td}>Business hours only</td></tr>
                   <tr><td className={tdFirst}>Voicemail</td><td className={td}>No</td><td className={td}>No</td><td className={td}>Free</td><td className={td}>24/7, but unattended</td></tr>
-                  <tr><td className={tdFirst}>Traditional call center</td><td className={td}>Mostly</td><td className={td}>Sometimes</td><td className={td}>$1,500–$4,000+/mo</td><td className={td}>Depends on plan</td></tr>
+                  <tr><td className={tdFirst}>Traditional call center</td><td className={td}>Mostly</td><td className={td}>Sometimes</td><td className={td}>$1,500â€“$4,000+/mo</td><td className={td}>Depends on plan</td></tr>
                   <tr><td className={tdFirst}>AI auto shop receptionist (like Callacy)</td><td className={td}>Yes</td><td className={td}>Yes</td><td className={td}>Flat rate, from $89/mo</td><td className={td}>24/7</td></tr>
                   <tr><td className={tdFirst}>AI estimating tool</td><td className={td}>Not applicable</td><td className={td}>Not applicable</td><td className={td}>Varies</td><td className={td}>Not phone-related</td></tr>
                 </tbody>
@@ -255,7 +255,7 @@ export default function AIAutoShopReceptionist() {
 
             <h3 className={h3}>Working Out the ROI for Your Shop</h3>
             <p className={p}>Every shop's numbers are different, but the formula is the same one worth running before committing to anything:</p>
-            <p className={p}><strong className="text-black dark:text-white">Missed calls per month × booking conversion rate × average repair order value − monthly receptionist cost = monthly return</strong></p>
+            <p className={p}><strong className="text-black dark:text-white">Missed calls per month Ã— booking conversion rate Ã— average repair order value âˆ’ monthly receptionist cost = monthly return</strong></p>
             <p className={p}>As an example: a shop missing 20 calls a month, converting one in four of those into a booked appointment, at an average repair order value of $450, is looking at roughly $2,250 a month in recovered work. Against a flat-rate AI receptionist costing well under $300 a month, that return covers the cost several times over, even before accounting for the technician hours saved by not having someone leave a car mid-inspection to answer the phone.</p>
             <p className={p}>Run your own numbers using your actual missed-call volume and average ticket size rather than relying on an industry average, since shop-to-shop variation in both is significant.</p>
 
@@ -309,12 +309,12 @@ export default function AIAutoShopReceptionist() {
             <p className={p}>An AI auto shop receptionist answers calls, gathers vehicle and service details, and books appointments in real time, closing the gap that happens when a service writer is elbow-deep in an engine bay instead of standing next to the phone. It does not diagnose vehicles, and it is not the same tool as AI estimating software, even though shop owners often lump all three together in the same conversation.</p>
             <p className={p}>The shops seeing real results are treating this as a configuration project, not a plug-and-play purchase, and pairing it with a human team rather than trying to replace one.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">See It Answer a Call for Your Shop</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 <Link href="/" className="underline hover:no-underline">Callacy</Link> answers every call instantly, books directly into your schedule, and hands off anything that needs a person. Try Callacy free and see how many calls it catches this week.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 Try Callacy Free
               </Link>
             </div>

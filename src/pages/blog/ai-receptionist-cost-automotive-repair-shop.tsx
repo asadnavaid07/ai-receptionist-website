@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ChevronDown, DollarSign } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
@@ -294,12 +294,12 @@ export default function AIReceptionistCostAutomotiveRepairShop() {
             <p className={p}>The real cost of an AI receptionist for an auto repair shop is not just the number on the pricing page. It is that number, plus what you still have to do manually if the integration is incomplete, plus how the billing model holds up during your busiest weeks, plus whether the tool actually qualifies callers or just books anyone who asks.</p>
             <p className={p}>Flat, predictable pricing tends to win for shops with the bursty call patterns that are normal in this industry, and the ROI math usually clears the cost within the first handful of recovered appointments.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">See What It Actually Costs at Your Shop</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy runs flat-rate plans starting at $89/month with full vehicle intake and direct booking into ServiceTitan, Tekmetric, or Mitchell 1. Try Callacy free and see the real numbers for your call volume.
               </p>
-              <Link href="/pricing" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/pricing" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 View Pricing
               </Link>
             </div>

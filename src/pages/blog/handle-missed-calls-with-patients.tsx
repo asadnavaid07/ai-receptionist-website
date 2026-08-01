@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ChevronDown, PhoneMissed } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
@@ -175,11 +175,11 @@ export default function HandleMissedCallsWithPatients() {
                 <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
                 By Callacy Team
               </span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>Published on July 5, 2026</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>11 min read</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>United States</span>
             </div>
 
@@ -213,7 +213,7 @@ export default function HandleMissedCallsWithPatients() {
                   <tr><td className={tdFirst}>Voicemail only</td><td className={td}>Free</td><td className={td}>No</td><td className={td}>No</td><td className={td}>No</td></tr>
                   <tr><td className={tdFirst}>Call back later</td><td className={td}>Free</td><td className={td}>No</td><td className={td}>Sometimes</td><td className={td}>No</td></tr>
                   <tr><td className={tdFirst}>Auto-text on missed call</td><td className={td}>Low</td><td className={td}>Partial</td><td className={td}>Sometimes</td><td className={td}>No</td></tr>
-                  <tr><td className={tdFirst}>Virtual assistant / remote receptionist</td><td className={td}>$500–$4,000+/mo</td><td className={td}>Mostly</td><td className={td}>Yes</td><td className={td}>Partial</td></tr>
+                  <tr><td className={tdFirst}>Virtual assistant / remote receptionist</td><td className={td}>$500â€“$4,000+/mo</td><td className={td}>Mostly</td><td className={td}>Yes</td><td className={td}>Partial</td></tr>
                   <tr><td className={tdFirst}>AI receptionist (like Callacy)</td><td className={td}>Flat rate, from $89/mo</td><td className={td}>Yes</td><td className={td}>Yes</td><td className={td}>Yes</td></tr>
                 </tbody>
               </table>
@@ -291,12 +291,12 @@ export default function HandleMissedCallsWithPatients() {
             <p className={p}>Every method of handling missed calls involves a trade-off among cost, coverage, and how quickly a caller actually gets help. Voicemail is free and leaks the most bookings. A human receptionist or call center answers reliably but costs real money and often still has gaps. An automated text closes part of the gap without replacing a real conversation.</p>
             <p className={p}>The setups that recover the most lost business are the ones that filter out the noise and answer the calls that matter, the moment they come in, not sometime after.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">See What You're Actually Losing</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy answers every call instantly, filters spam automatically, and books appointments on the spot, even while you're with a patient. Try Callacy free and see how many calls it catches in the first week.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 Try Callacy Free
               </Link>
             </div>

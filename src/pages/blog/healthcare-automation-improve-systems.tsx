@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ChevronDown, Stethoscope } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
@@ -174,11 +174,11 @@ export default function HealthcareAutomationImproveSystems() {
                 <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
                 By Callacy Team
               </span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>Published on July 4, 2026</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>12 min read</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>United States</span>
             </div>
 
@@ -302,12 +302,12 @@ export default function HealthcareAutomationImproveSystems() {
             <p className={p}>Healthcare automation is not a single technology story. It is three separate efforts moving at three different speeds: strong, validated progress in clinical documentation, a large but data-constrained opportunity in administrative operations, and an often-overlooked, comparatively simple opportunity in patient communication.</p>
             <p className={p}>The organizations getting real results are the ones treating these as distinct problems with distinct solutions, sequencing their investment around data readiness rather than chasing whichever layer gets the most attention at a conference.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">Start With the Layer That's Actually Easy to Fix</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy answers patient calls around the clock and books appointments automatically, no EHR overhaul needed. Try Callacy free and see how many missed calls it recovers in the first month.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 Try Callacy Free
               </Link>
             </div>

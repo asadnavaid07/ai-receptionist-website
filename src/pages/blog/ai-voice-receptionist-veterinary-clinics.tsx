@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ChevronDown, Stethoscope } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
@@ -247,12 +247,12 @@ export default function AIVoiceReceptionistVeterinaryClinics() {
             <p className={p}>For a clinic, this is the line between a helpful tool and a liability. A booking bot that treats "my dog was hit by a car" the same as "I need a nail trim" is dangerous. The receptionist has to recognize suspected toxin ingestion, bloat, seizures, heavy bleeding, or trouble breathing, then escalate to a human or emergency line immediately, with the caller's details already captured.</p>
             <p className={p}>Set escalation conservatively. When in doubt, the AI should route to a person rather than attempt to handle it. Booking routine visits automatically while flagging genuine emergencies is the split that keeps a missed call from becoming a harmed animal or a furious client. This is where clean <Link href="/blog/callacy-vs-traditional-receptionist-front-office-comparison" className={link}>human handoff</Link> earns its keep, the thing a <Link href="/blog/callacy-vs-traditional-receptionist-front-office-comparison" className={link}>traditional receptionist</Link> does well and voicemail cannot.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 my-8">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 my-8 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">Never Let an Emergency Hit Voicemail Again</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy answers every call, detects urgency, and connects the owner to a real person or your on-call line in seconds.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 See How It Works
               </Link>
             </div>
@@ -316,12 +316,12 @@ export default function AIVoiceReceptionistVeterinaryClinics() {
             <p className={p}>An AI voice receptionist earns its place in a veterinary clinic by answering every call, booking the routine work, and knowing exactly when to get a human on the line. The routine volume, refills, and after-hours calls are handled automatically, while the emergencies and grief calls, the ones that define your reputation, go straight to a person.</p>
             <p className={p}>Start with after-hours coverage, integrate it with your practice software, disclose the use of AI, and test it on your messiest calls before fully trusting it. Done that way, it recovers the clients you were losing to voicemail without ever making a scared or grieving pet owner feel unheard.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">Give Your Clinic a Receptionist That Never Misses a Call</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy answers, books, and triages 24/7 on flat monthly pricing with a real person one step away when it matters.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 Get Started Free
               </Link>
             </div>

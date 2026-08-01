@@ -270,12 +270,12 @@ export default function AIVoiceReceptionistVeterinaryClientService() {
             <p className={p}>The clearest client-service gain is after hours. A clinic that answers at 9 PM stands out, because most do not. An owner who reaches a helpful voice after closing, gets their question answered or their booking made, walks away thinking the clinic is there when they need it.</p>
             <p className={p}>That is the feeling that earns reviews and referrals. If you want the wider case for it, a <Link href="/blog/2am-missed-calls-no-answer" className={link}>2 AM missed call</Link> shows what silence actually costs.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 my-8">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 my-8 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">Give Every Client an Answer, Day or Night</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy answers your clinic's calls 24/7, books appointments, handles refills, and sends confirmations, so no pet owner ever hits voicemail.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 See How It Works
               </Link>
             </div>
@@ -325,12 +325,12 @@ export default function AIVoiceReceptionistVeterinaryClientService() {
             <p className={p}>An AI voice receptionist improves client service by fixing the exact failures clients most often experience: no answer, long holds, and after-hours silence. Every call gets answered, routine requests are handled on the spot, and the front desk is freed up for clients in the room.</p>
             <p className={p}>The line between helping and hurting is the hard calls. Detect the grief call and the emergency, hand them to a human instantly, disclose the AI, and keep a person one step away. Do that, and clients experience a clinic that is finally reachable, which is the whole point of better service.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">Turn Every Call Into a Better Client Experience</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy answers, books, and confirms 24/7, with a real person one step away for the calls that need one.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 Get Started Free
               </Link>
             </div>

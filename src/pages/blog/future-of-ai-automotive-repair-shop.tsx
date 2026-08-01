@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ChevronDown, Wrench } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
@@ -177,11 +177,11 @@ export default function FutureOfAIAutomotiveRepairShop() {
                 <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
                 By Callacy Team
               </span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>Published on July 6, 2026</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>13 min read</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span>United States</span>
             </div>
 
@@ -291,12 +291,12 @@ export default function FutureOfAIAutomotiveRepairShop() {
             <p className={p}>The future of AI in the repair shop is not a single dramatic change. It is a set of separate shifts, in diagnostics, predictive maintenance, parts forecasting, and customer communication, each maturing at a different pace and each worth adopting on its own timeline rather than waiting for a single complete package.</p>
             <p className={p}>The communication piece is the one shop owners can act on today without waiting for the rest of the industry to catch up, and it is often the difference between capturing a customer responding to any of these other trends and losing them to the next shop that simply answered the phone.</p>
 
-            <div className="rounded-2xl bg-black dark:bg-white text-white dark:text-black p-6 sm:p-8 mt-10 mb-4">
+            <div className="not-prose rounded-2xl border border-red-500/25 bg-red-600 text-white p-6 sm:p-8 mt-10 mb-4 shadow-lg shadow-red-900/10">
               <h3 className="text-2xl font-bold mb-3">See What This Looks Like at Your Shop</h3>
-              <p className="text-white/80 dark:text-black/70 mb-5 leading-relaxed">
+              <p className="text-white/90 mb-5 leading-relaxed">
                 Callacy answers every call, automatically captures vehicle and service details, and books directly into ServiceTitan, Tekmetric, or Mitchell 1. Try Callacy free and see it handle your next call.
               </p>
-              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 transition-colors">
+              <Link href="/contact-us" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-bold text-red-700 hover:bg-red-50 transition-colors">
                 Try Callacy Free
               </Link>
             </div>
