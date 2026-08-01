@@ -1394,37 +1394,54 @@ const navLinks: NavLink[] = [
 
                   {openDropdown === link.name && (
                     <div className="ml-3 mb-1 border-l border-gray-100 dark:border-gray-800 pl-3">
-                      {(link.name === "Solutions" ? SOLUTION_GROUPS : INDUSTRY_GROUPS).map((group) => {
-                        const items = link.items?.filter((it) => group.names.includes(it.name)) ?? [];
-                        if (items.length === 0) return null;
-                        return (
-                          <div key={group.title} className="mb-1.5">
-                            <div className="px-2 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
-                              {group.title}
-                            </div>
-                            {items.map((item) => (
-                              <Link key={item.name} href={item.href}>
-                                <span
-                                  className="flex items-center gap-2.5 px-2 py-2 text-sm rounded-md cursor-pointer transition-colors hover:bg-accent"
-                                  onClick={() => setMobileMenuOpen(false)}
-                                >
-                                  {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
-                                  {item.name}
-                                </span>
-                              </Link>
-                            ))}
-                          </div>
-                        );
-                      })}
-                      <Link href={link.name === "Solutions" ? `${regionPrefix}/solutions` : `${regionPrefix}/industries`}>
-                        <span
-                          className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-primary font-medium hover:bg-primary/5 rounded-md cursor-pointer transition-colors border-t border-gray-100 dark:border-gray-800 mt-1 pt-3"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          <Globe className="w-4 h-4 shrink-0" />
-                          {link.name === "Solutions" ? "View All Solutions →" : "View All Industries →"}
-                        </span>
-                      </Link>
+                      {/* Resources is a flat list, unlike the grouped Solutions/Industries menus. */}
+                      {link.name === "Resources" ? (
+                        link.items?.map((item) => (
+                          <Link key={item.name} href={item.href}>
+                            <span
+                              className="flex items-center gap-2.5 px-2 py-2 text-sm rounded-md cursor-pointer transition-colors hover:bg-accent"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
+                              {item.name}
+                            </span>
+                          </Link>
+                        ))
+                      ) : (
+                        <>
+                          {(link.name === "Solutions" ? SOLUTION_GROUPS : INDUSTRY_GROUPS).map((group) => {
+                            const items = link.items?.filter((it) => group.names.includes(it.name)) ?? [];
+                            if (items.length === 0) return null;
+                            return (
+                              <div key={group.title} className="mb-1.5">
+                                <div className="px-2 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                                  {group.title}
+                                </div>
+                                {items.map((item) => (
+                                  <Link key={item.name} href={item.href}>
+                                    <span
+                                      className="flex items-center gap-2.5 px-2 py-2 text-sm rounded-md cursor-pointer transition-colors hover:bg-accent"
+                                      onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                      {item.icon && <item.icon className="w-4 h-4 text-gray-400 shrink-0" />}
+                                      {item.name}
+                                    </span>
+                                  </Link>
+                                ))}
+                              </div>
+                            );
+                          })}
+                          <Link href={link.name === "Solutions" ? `${regionPrefix}/solutions` : `${regionPrefix}/industries`}>
+                            <span
+                              className="flex items-center gap-2.5 px-2 py-2.5 text-sm text-primary font-medium hover:bg-primary/5 rounded-md cursor-pointer transition-colors border-t border-gray-100 dark:border-gray-800 mt-1 pt-3"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              <Globe className="w-4 h-4 shrink-0" />
+                              {link.name === "Solutions" ? "View All Solutions →" : "View All Industries →"}
+                            </span>
+                          </Link>
+                        </>
+                      )}
                     </div>
                   )}
                 </>
