@@ -188,6 +188,12 @@ export default function AIReceptionistMedicalClinicsAustralia() {
         .dark .smb-faq-icon { background: #252525; }
         .dark .smb-bottom-line { background: #1A1A1A; }
 
+        /* In-content anchor links: brand red, lightened in dark mode for contrast. */
+        .smb-link { color: var(--brand-primary); text-decoration: underline; text-underline-offset: 2px; }
+        .smb-link:hover { color: var(--brand-dark); }
+        .dark .smb-link { color: #E57373; }
+        .dark .smb-link:hover { color: #FCA5A5; }
+
         @media (max-width: 960px) { .smb-toc-sidebar { display: none; } .smb-outer-wrap { display: block; padding: 0; } }
         @media (max-width: 720px) { .smb-container { padding: 32px 20px 60px; } .smb-page h1 { font-size: 28px; } .smb-page h2 { font-size: 22px; } }
       `}</style>
@@ -236,8 +242,8 @@ export default function AIReceptionistMedicalClinicsAustralia() {
               <ul>
                 <li>Over a quarter of Australians waited longer than acceptable for a GP appointment in 2024–25, according to the ABS. Missed calls and booking gaps are major reasons.</li>
                 <li>The average salary for a medical receptionist in Australia is between $65,000 and $75,000 per year, including superannuation and leave entitlements (SEEK, 2026).</li>
-                <li>An estimated 23% of calls to <Link href='/au/blog/ai-receptionist-medical-practice-sydney' className='underline'>medical practices</Link> go unanswered during standard business hours; that number jumps significantly after 6 PM.</li>
-                <li><Link href='/au/blog/top-ai-receptionist-sydney'  className='underline'>AI receptionists</Link> handle appointment booking, FAQ responses, and after-hours calls at a fraction of the cost of an additional front desk hire.</li>
+                <li>An estimated 23% of calls to <Link href='/au/blog/ai-receptionist-medical-practice-sydney' className='smb-link'>medical practices</Link> go unanswered during standard business hours; that number jumps significantly after 6 PM.</li>
+                <li><Link href='/au/blog/top-ai-receptionist-sydney'  className='smb-link'>AI receptionists</Link> handle appointment booking, FAQ responses, and after-hours calls at a fraction of the cost of an additional front desk hire.</li>
                 <li>Every private-sector health service provider in Australia, including solo GPs, physiotherapy clinics, and allied health practices, must comply with the Privacy Act 1988, regardless of turnover.</li>
                 <li>Callacy is built to handle patient calls naturally, book appointments in real time, and operate within Australian privacy obligations.</li>
               </ul>
@@ -320,12 +326,12 @@ export default function AIReceptionistMedicalClinicsAustralia() {
 
             {/* Section 4 */}
             <h2 id="privacy">Privacy Act Compliance: What Australian Clinics Need to Know Before Using AI Phone Tools</h2>
-            <p>This is the section most AI receptionist vendors skip. It matters more in <Link href='/au/industries/healthcare' className='underline'>healthcare</Link> than in any other industry.</p>
+            <p>This is the section most AI receptionist vendors skip. It matters more in <Link href='/au/industries/healthcare' className='smb-link'>healthcare</Link> than in any other industry.</p>
             <p>Under Australia's Privacy Act 1988, all private sector health service providers must comply with the Australian Privacy Principles (APPs) regardless of their annual turnover a solo GP, a small physio practice, or an allied health clinic is fully subject to the Act even if revenue sits well below $3 million.</p>
             <p>Health information under the Privacy Act is classified as "sensitive information" this includes not just clinical notes but also appointment records, Medicare details, and any personal information collected in the course of providing a health service.</p>
             <p>What this means when you use an AI phone receptionist:</p>
             <p>Any patient data collected during a call name, appointment reason, Medicare number, health concerns is health information under the Act. The platform handling that call must store, process, and transmit it in ways that comply with the Australian Privacy Principles.</p>
-            <p>Key questions to ask any  <Link href='/au/blog/top-ai-receptionist-sydney'  className='underline'>AI receptionists</Link> provider before deploying in a medical setting:</p>
+            <p>Key questions to ask any  <Link href='/au/blog/top-ai-receptionist-sydney'  className='smb-link'>AI receptionists</Link> provider before deploying in a medical setting:</p>
             <ul className="smb-ul">
               <li>Where is patient call data stored? (Must be in Australia or a jurisdiction with equivalent protections)</li>
               <li>Is call data encrypted in transit and at rest?</li>
