@@ -212,16 +212,13 @@ export default function AIReceptionistMedicalClinicsAustralia() {
               alt="ai-receptionist-medical-clinics-australia"
               className="mb-[20px] w-[90%] rounded-xl"
             />
-            <div className="smb-post-meta">
+            <div className="smb-post-meta mt-6">
               <div className="smb-author">
                 <div className="smb-author-avatar">C</div>
                 <span>By Callacy Team</span>
               </div>
-              <span>•</span>
               <span>Published on June 25, 2026</span>
-              <span>•</span>
               <span>11 min read</span>
-              <span>•</span>
               <span>Australia</span>
             </div>
 
