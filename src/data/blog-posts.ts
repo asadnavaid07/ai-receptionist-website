@@ -45,6 +45,14 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/ai-answering-features-for-insurance-agencies",
+    title: "7 Must-Have AI Answering Features for Insurance Agencies",
+    excerpt: "Most guides list AI answering features. This one shows the hidden mistakes that break them. 7 must-have features for insurance agencies, done right.",
+    icon: Shield,
+    color: "from-rose-500 to-red-600",
+    category: "Insurance",
+    readTime: "17 min",
+  },{
     slug: "/blog/auto-locksmiths-handle-calls-mid-job-ai",
     title: "Auto Locksmiths Handle Calls Mid-Job with AI",
     excerpt: "How auto locksmiths use AI to answer calls while their hands are on a job, including where it works well and where it still struggles.",
