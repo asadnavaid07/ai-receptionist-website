@@ -227,7 +227,7 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
               name: "Callacy",
               logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" },
             },
-            datePublished: "2026-07-02",
+            datePublished: "2026-05-09",
             dateModified: "2026-08-01",
           }),
         }}
@@ -265,7 +265,7 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
           categoryIcon={<Volume2 className="w-3.5 h-3.5" />}
           title="Best AI Phone Call Agent With Background Noise"
           deck="Discover the best AI phone call agent with background noise cancellation. Compare Retell AI, Vapi, PolyAI, Krisp, and more for crystal-clear business calls."
-          datePublished="2026-07-02"
+          datePublished="2026-05-09"
           image={{
             src: "/BlogPictures/best-ai-phone-call-agent-with-background-noise.webp",
             alt: "AI phone call agent handling a call with heavy background noise",
