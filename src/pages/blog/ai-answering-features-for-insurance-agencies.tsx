@@ -279,7 +279,7 @@ export default function AIAnsweringFeaturesForInsuranceAgencies() {
           categoryIcon={<Shield className="w-3.5 h-3.5" />}
           title="7 Must-Have AI Answering Features for Insurance Agencies (& How to Use Them)"
           deck="Most guides list AI answering features. This one shows the hidden mistakes that break them. 7 must-have features for insurance agencies, done right."
-          datePublished="2026-08-01"
+          datePublished="2026-08-03"
           image={{
             src: "/BlogPictures/ai-answering-features-for-insurance-agencies.webp",
             alt: "AI answering system handling calls for an insurance agency",
