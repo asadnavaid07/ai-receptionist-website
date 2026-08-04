@@ -182,6 +182,7 @@ const LegalAnsweringServiceCost = lazy(() => import("@/pages/blog/legal-answerin
 const HowToChooseBestAIReceptionistForHR = lazy(() => import("@/pages/blog/how-to-choose-best-ai-receptionist-for-hr"));
 const BestAIChatbotShopifyCustomerSupport = lazy(() => import("@/pages/blog/best-ai-chatbot-shopify-customer-support"));
 const AIPoweredChatbotsHelpBusinesses = lazy(() => import("@/pages/blog/ai-powered-chatbots-help-businesses"));
+const SevenCommonCROMistakes = lazy(() => import("@/pages/blog/7-common-cro-mistakes-silently-killing-your-sales"));
 const HandleMissedCallsWithPatients = lazy(() => import("@/pages/blog/handle-missed-calls-with-patients"));
 const HealthcareAutomationImproveSystems = lazy(() => import("@/pages/blog/healthcare-automation-improve-systems"));
 const AIAutoShopReceptionist = lazy(() => import("@/pages/blog/ai-auto-shop-receptionist"));
@@ -886,6 +887,11 @@ export default function App() {
           <Route path="/area-code/415-san-francisco-ca">{() => <AreaCodeDetail code="415" />}</Route>
           <Route path="/area-code/617-boston-ma">{() => <AreaCodeDetail code="617" />}</Route>
           <Route path="/area-code/857-boston-ma">{() => <AreaCodeDetail code="857" />}</Route>
+          <Route path="/area-code/202-washington-dc">{() => <AreaCodeDetail code="202" />}</Route>
+          <Route path="/area-code/214-dallas-tx">{() => <AreaCodeDetail code="214" />}</Route>
+          <Route path="/area-code/713-houston-tx">{() => <AreaCodeDetail code="713" />}</Route>
+          <Route path="/area-code/215-philadelphia-pa">{() => <AreaCodeDetail code="215" />}</Route>
+          <Route path="/area-code/206-seattle-wa">{() => <AreaCodeDetail code="206" />}</Route>
           <Route path="/area-code/212-manhattan-ny">{() => <AreaCodeDetail code="212" />}</Route>
           <Route path="/area-code/312-chicago-il">{() => <AreaCodeDetail code="312" />}</Route>
           <Route path="/area-code/213-los-angeles-ca">{() => <AreaCodeDetail code="213" />}</Route>
@@ -991,6 +997,7 @@ export default function App() {
           <Route path="/au/blog/best-ai-practice-management-setup-solo-law-firm">{() => <BestAIPracticeManagementSoloLawFirm />}</Route>
           <Route path="/blog/best-ai-chatbot-shopify-customer-support">{() => <BestAIChatbotShopifyCustomerSupport />}</Route>
           <Route path="/blog/ai-powered-chatbots-help-businesses">{() => <AIPoweredChatbotsHelpBusinesses />}</Route>
+          <Route path="/blog/7-common-cro-mistakes-silently-killing-your-sales">{() => <SevenCommonCROMistakes />}</Route>
           <Route path="/blog/handle-missed-calls-with-patients">{() => <HandleMissedCallsWithPatients />}</Route>
           <Route path="/blog/healthcare-automation-improve-systems">{() => <HealthcareAutomationImproveSystems />}</Route>
           <Route path="/blog/ai-auto-shop-receptionist">{() => <AIAutoShopReceptionist />}</Route>

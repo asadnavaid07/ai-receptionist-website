@@ -107,6 +107,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/automated-vehicle-lockout-dispatch-ai",                                                priority: 0.8, changefreq: "monthly" },
   { path: "/blog/auto-locksmiths-handle-calls-mid-job-ai",                                              priority: 0.8, changefreq: "monthly" },
   { path: "/blog/best-ai-phone-call-agent-with-background-noise",                                       priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/7-common-cro-mistakes-silently-killing-your-sales",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-answering-features-for-insurance-agencies",                                         priority: 0.8, changefreq: "monthly" },
   { path: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-are-the-best-ai-voice-agents",                                                    priority: 0.8, changefreq: "monthly" },

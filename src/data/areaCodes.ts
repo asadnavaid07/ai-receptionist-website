@@ -23,8 +23,16 @@ export interface AreaCodeData {
   available: string;
   established: string;
   about: string[];
+  /** Overrides the "What is Area Code NNN?" heading above the about copy. */
+  aboutHeading?: string;
+  /** Optional comparison table rendered between the about callout and the remaining paragraphs. */
+  aboutTable?: { heads: string[]; rows: string[][] };
   coverage: CoverageRow[];
   coverageNote?: string;
+  /** Overrides the sub-heading above the coverage table. */
+  coverageIntro?: string;
+  /** Overrides the coverage table column labels (5 entries, last is the CTA column). */
+  coverageColumns?: string[];
   surrounding: { code: string; region: string }[];
   faqs: { q: string; a: string }[];
   // Optional per-code overrides for custom landing copy.
@@ -41,6 +49,8 @@ export interface AreaCodeData {
   answerRates?: { label: string; pct: number }[];
   whyIntro?: string;
   whyAnswerRates?: { label: string; pct: number }[];
+  /** Overrides the three feature cards under "Why go local". Icons stay positional: pin, phone, bolt. */
+  whyCards?: { title: string; desc: string }[];
   sampleNumbers?: string[];
   stepsIntro?: string;
   steps?: { label: string; title: string; desc: string }[];
@@ -85,11 +95,11 @@ const BASE: Record<string, [string, string, string]> = {
   "213": ["Los Angeles", "CA", "800+ numbers available"],
   "305": ["Miami", "FL", "1,100+ numbers available"],
   "404": ["Atlanta", "GA", "1,200+ numbers available"],
-  "202": ["Washington", "DC", "500 numbers available"],
-  "214": ["Dallas", "TX", "800 numbers available"],
-  "713": ["Houston", "TX", "700 numbers available"],
-  "215": ["Philadelphia", "PA", "700 numbers available"],
-  "206": ["Seattle", "WA", "1,000 numbers available"],
+  "202": ["Washington", "DC", "800+ numbers available"],
+  "214": ["Dallas", "TX", "1,300+ numbers available"],
+  "713": ["Houston", "TX", "900+ numbers available"],
+  "215": ["Philadelphia", "PA", "1,000+ numbers available"],
+  "206": ["Seattle", "WA", "1,100+ numbers available"],
   "702": ["Las Vegas", "NV", "800 numbers available"],
   "310": ["Los Angeles", "CA", "600 numbers available"],
   "718": ["New York", "NY", "1,300 numbers available"],
@@ -1275,6 +1285,476 @@ const DETAILS: Record<string, Partial<AreaCodeData>> = {
       { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it ties directly into your calendar and books, moves, or confirms appointments while the caller's still on the line." },
     ],
   },
+  "206": {
+    region: "Seattle & King County, Washington",
+    timeZone: "Pacific Time (PT)",
+    majorCities: "Seattle, Shoreline, Mercer Island",
+    overlayCode: "Overlay partner: 564",
+    numberPool: "1,100+ numbers available",
+    established: "1947",
+    seoTitle: "Area Code 206 Business Number | AI Answering for Seattle, WA",
+    seoDescription:
+      "Get a local 206 Seattle business number answered 24/7 by AI. Capture leads, book appointments, and build instant local credibility. Start free.",
+    canonicalSlug: "area-code-206-seattle-wa",
+    heroTitle: "The Area Code That Shrank on Purpose. Get a 206 Number for Seattle.",
+    heroSubtitle:
+      "Most area codes grow more crowded over time. 206 did the opposite for 78 years, and it still means Seattle more than any code that's come since. Route calls through a local 206 line, hand it to an AI receptionist, and it answers everything, books every appointment, and surfaces the leads actually worth a callback.",
+    trialCtaLabel: "Start 30-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "Seattle Doesn't Take a Coffee Break at 5 PM. Your Phone Line Shouldn't Either.",
+    finalCtaDescription:
+      "Local businesses already let AI handle their calls around the clock, catching the ones that would otherwise disappear into voicemail.",
+    aboutHeading: "The Code That Got Smaller Instead of Bigger",
+    about: [
+      "Almost every area code in this library tells the same growth story, splits and overlays stacking up as a region gets busier. 206 flipped that script entirely.",
+      "Regulators handed Washington a single area code in 1947, and 206 covered every corner of the state. Splits chipped away at that territory decade after decade, 509 for the east, then 360, then 425 and 253 carving off the northern and southern suburbs, until only Seattle proper and its closest islands remained. That long, steady shrinking is exactly why 206 still reads as more local than any newer code could, it survived by getting smaller, not by sharing.",
+    ],
+    aboutTable: {
+      heads: ["", "1947", "Today"],
+      rows: [
+        ["Territory", "All of Washington State, Spokane to Vancouver", "Seattle, King County, and part of Kitsap County"],
+        ["Population Served", "The entire state", "Roughly 2.5 million"],
+        ["Overlay Partners", "None", "564, added June 2025"],
+        ["What Changed It", "Statewide splits (509, 360, 425, 253)", "78 years without an overlay"],
+      ],
+    },
+    coverage: [
+      { city: "Seattle", county: "King", zips: "98101 - 98199", businesses: "~34,700" },
+      { city: "Shoreline", county: "King", zips: "98133 - 98177", businesses: "~2,900" },
+      { city: "Mercer Island", county: "King", zips: "98040", businesses: "~1,600" },
+      { city: "Bainbridge Island", county: "Kitsap", zips: "98110", businesses: "~1,400" },
+      { city: "Kirkland", county: "King", zips: "98033 - 98034", businesses: "~3,800" },
+      { city: "Redmond", county: "King", zips: "98052", businesses: "~4,200" },
+      { city: "Des Moines", county: "King", zips: "98198", businesses: "~1,300" },
+      { city: "Lake Forest Park", county: "King", zips: "98155", businesses: "~700" },
+    ],
+    coverageIntro:
+      "A breakdown of the counties, zip codes, and estimated business density across the active 206 calling region.",
+    coverageNote:
+      "This list covers 206's largest population centers. The full territory sits inside King County and a slice of Kitsap County, including Bainbridge and Vashon Islands.",
+    spamIntro:
+      "This diagnostic tracks active threat filters, STIR/SHAKEN registry data, and spam complaints logged by carriers across the Puget Sound region, refreshing continuously rather than sitting on old numbers.",
+    spamFix:
+      "Precisely because 206 carries eight decades of Seattle recognition, scammers spoof it often, and genuine Seattle businesses end up filtered right alongside the fraudulent calls carriers are actually trying to stop. A properly registered 206 line clears most of that automatic suspicion, and business owners tend to notice the answer-rate shift within a couple of weeks.",
+    spamStats: {
+      reports: "1,680 total",
+      flaggedPrefixes: "206-212, 206-448",
+      trend: "Sits comfortably in the safest bracket",
+    },
+    answerRates: [
+      { label: "Verified Local 206 Business Line", pct: 86 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 53 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 4 },
+    ],
+    sampleNumbers: ["(206) 212-6048", "(206) 448-8213", "(206) 359-9147", "(206) 810-5936"],
+    stepsIntro:
+      "No hardware to unbox, no technician's schedule to coordinate with. A single online builder handles everything.",
+    steps: [
+      { label: "Choose a Number", title: "Choose a Number", desc: "Look through what's open in the 206 pool. Seattle inventory runs tighter than most markets, so distinctive sequences don't sit around long." },
+      { label: "Tell the AI About Your Business", title: "Tell the AI About Your Business", desc: "Cover the basics, services, pricing, hours, and the questions Seattle customers tend to ask before they book." },
+      { label: "Switch It On", title: "Switch It On", desc: "Setup confirmed, and the line starts answering right there, no carrier wait and nothing to unwind from a previous provider." },
+      { label: "Track Every Call", title: "Track Every Call", desc: "The AI transcribes and rates each call as it wraps, then sends it into your calendar or CRM, sorted and ready." },
+    ],
+    whyIntro:
+      "A 206 number carries weight that has nothing to do with size, it earned trust by staying compact and consistent for nearly eight decades while every neighboring code split off around it.",
+    whyAnswerRates: [
+      { label: "Local 206 Number", pct: 87 },
+      { label: "Toll-Free 206-Area Number", pct: 25 },
+      { label: "Out-of-State Number", pct: 16 },
+      { label: "Unknown / VoIP", pct: 4 },
+    ],
+    whyCards: [
+      { title: "Compact and Recognized", desc: "A 206 number tells a Seattle caller you're genuinely local, and that recognition alone lifts how often the phone gets answered." },
+      { title: "Covers the Late Shift", desc: "Long after Pike Place empties out, the AI receptionist is still booking appointments and screening incoming calls." },
+      { title: "Live This Afternoon", desc: "Choose a number, describe the business briefly, and calls start coming through the same day." },
+    ],
+    surrounding: [
+      { code: "415", region: "San Francisco, CA" },
+      { code: "213", region: "Los Angeles, CA" },
+      { code: "303", region: "Denver, CO" },
+      { code: "312", region: "Chicago, IL" },
+    ],
+    faqs: [
+      { q: "What area does the 206 area code actually cover?", a: "Seattle and King County, along with part of Kitsap County, reaching Shoreline, Mercer Island, Bainbridge Island, Kirkland, Redmond, and Des Moines." },
+      { q: "What time zone does the 206 area code run on?", a: "Pacific Time (PT), including Daylight Saving Time adjustments." },
+      { q: "Can a business claim a specific, memorable 206 vanity number?", a: "Availability runs tighter here than in many markets, but checking current openings and grabbing a distinctive sequence when one appears is possible." },
+      { q: "Does a business need a physical office in Seattle to use a 206 number?", a: "No, cloud-based AI calling handles the entire line, freeing a team to work from anywhere while the number still sounds like Seattle to callers." },
+      { q: "Can a business run multiple 206 numbers across different campaigns?", a: "Yes, dedicating a distinct number to each campaign makes it easy to compare results and see what's actually generating calls." },
+      { q: "What does the Callacy AI receptionist sound like to callers?", a: "Steady and professional, with the ease of someone who's answered thousands of calls before, not a canned script." },
+      { q: "Does the AI receptionist manage appointments directly on a calendar?", a: "Yes, it syncs with the calendar in real time and can book, shift, or confirm appointments while the caller stays on the phone." },
+    ],
+  },
+
+  "215": {
+    region: "Philadelphia & Southeastern PA",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Philadelphia, Levittown, Lansdale",
+    overlayCode: "Overlay partners: 267 & 445",
+    numberPool: "1,000+ numbers available",
+    established: "1947",
+    seoTitle: "Area Code 215 Business Number | AI Answering for Philadelphia, PA",
+    seoDescription:
+      "Get a local 215 Philadelphia business number answered 24/7 by AI. Capture leads, book appointments, and build instant local trust. Start free.",
+    canonicalSlug: "area-code-215-philadelphia-pa",
+    heroTitle: "The Number That Signed the Declaration. Get a 215 Line for Your Business.",
+    heroSubtitle:
+      "Independence Hall sits a few blocks from where 215 has rung since 1947. Route your calls through a local 215 line, put an AI receptionist behind it, and it answers everything that comes in, fills your calendar without a gap, and separates the leads worth chasing from everything else.",
+    trialCtaLabel: "Start 30-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "Philadelphia's Been Answering the Call Since 1776. Yours Should Too.",
+    finalCtaDescription:
+      "Local businesses already lean on AI to catch every call, keeping the city's oldest habit, actually picking up, alive around the clock.",
+    aboutHeading: "The 215 Timeline: From Founding City to Triple Overlay",
+    about: [
+      "Philadelphia's phone history reads a lot like the city itself, old, layered, and still standing.",
+      "1947 — Regulators hand Pennsylvania its first four area codes. 215 takes the southeastern quadrant, Philadelphia included, alongside 412 for Pittsburgh, 717 for the central region, and 814 for the northwest.",
+      "1994 — Growth forces the first split. 610 breaks away to cover the Lehigh Valley, Reading, and Philadelphia's western suburbs, trimming 215 down toward the city core.",
+      "1997 — Cell phones and pagers eat through the remaining supply fast. 267 arrives as an overlay, and ten-digit dialing becomes mandatory across the region for the first time.",
+      "2018 — Two decades later, even two codes aren't enough. 445 joins as a second overlay, giving Philadelphia three area codes serving one territory.",
+      "Today — 215 still carries something 267 and 445 haven't earned yet, longtime residents and legacy businesses actively request it, treating the original code almost like a piece of civic history worth holding onto.",
+    ],
+    coverage: [
+      { city: "Philadelphia", county: "Philadelphia", zips: "19102 - 19154", businesses: "~38,900" },
+      { city: "Levittown", county: "Bucks", zips: "19054 - 19057", businesses: "~2,600" },
+      { city: "Lansdale", county: "Montgomery", zips: "19446", businesses: "~2,100" },
+      { city: "Horsham", county: "Montgomery", zips: "19044", businesses: "~1,800" },
+      { city: "Doylestown", county: "Bucks", zips: "18901", businesses: "~1,900" },
+      { city: "Willow Grove", county: "Montgomery", zips: "19090", businesses: "~1,300" },
+      { city: "Southampton", county: "Bucks", zips: "18966", businesses: "~1,100" },
+    ],
+    coverageIntro:
+      "A breakdown of the counties, zip codes, and estimated business density across the active 215 calling region.",
+    coverageNote:
+      "This list covers 215's largest population centers. The full territory sits inside Philadelphia County and reaches into neighboring Bucks and Montgomery counties.",
+    spamIntro:
+      "This diagnostic view watches active threat filters, STIR/SHAKEN registry checks, and spam complaints logged by carriers throughout southeastern Pennsylvania, and it updates on a rolling basis instead of sitting on old numbers.",
+    spamFix:
+      "Philadelphia's original code makes an appealing target for spoofers precisely because callers trust it on sight, and genuine local businesses get swept into the same automatic flagging carriers use against unverified traffic generally. A verified, registered 215 line clears most of that suspicion, and business owners typically see the answer rate shift within a couple of weeks.",
+    spamStats: {
+      reports: "1,470 total",
+      flaggedPrefixes: "215-207, 215-433",
+      trend: "Places in the top safety percentile",
+    },
+    answerRates: [
+      { label: "Verified Local 215 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(215) 207-6041", "(215) 433-8216", "(215) 358-9142", "(215) 811-5937"],
+    stepsIntro:
+      "No hardware ships to your door, no technician comes by. A single browser tab covers the whole process.",
+    steps: [
+      { label: "Pick a Number", title: "Pick a Number", desc: "Look through the current 215 pool. Straightforward sequences stay available longer here than in some markets, giving you room to choose without rushing." },
+      { label: "Brief the AI", title: "Brief the AI", desc: "Cover the essentials, what you offer, what it costs, when you're open, and the two or three things Philadelphia customers ask before booking." },
+      { label: "Flip It Live", title: "Flip It Live", desc: "Once you confirm the setup, the line takes calls right away, no carrier delay and nothing to carry over from a previous number." },
+      { label: "Follow Every Lead", title: "Follow Every Lead", desc: "The AI logs and rates each call the moment it ends, sending it into your calendar or CRM automatically, sorted and waiting." },
+    ],
+    whyIntro:
+      "Multi-generation family businesses and neighborhood institutions gravitate toward 215 specifically because it predates the overlays, a code that's watched the city change without ever changing itself.",
+    whyAnswerRates: [
+      { label: "Local 215 Number", pct: 86 },
+      { label: "Toll-Free 215-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    whyCards: [
+      { title: "Old Philadelphia Trust", desc: "A 215 number reads as established the second someone sees it, and that trust translates into more picked-up calls." },
+      { title: "Never Locks Up Early", desc: "The AI receptionist keeps taking calls well after the corner shops have closed for the night." },
+      { title: "Ready Same Day", desc: "Choose your number, describe the business in a couple of lines, and the phone starts ringing." },
+    ],
+    surrounding: [
+      { code: "202", region: "Washington, DC" },
+      { code: "212", region: "Manhattan, NY" },
+      { code: "203", region: "Bridgeport, CT" },
+      { code: "216", region: "Cleveland, OH" },
+    ],
+    faqs: [
+      { q: "What territory does the 215 area code cover?", a: "Philadelphia County along with parts of Bucks and Montgomery counties, reaching Levittown, Lansdale, Horsham, Doylestown, Willow Grove, and Southampton." },
+      { q: "Which time zone applies to the 215 area code?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Is it possible to reserve a specific 215 vanity number?", a: "Yes, check the current pool during setup, distinctive sequences stay available a bit longer here than in denser markets." },
+      { q: "Does a business need a physical Philadelphia office to use a 215 number?", a: "No, cloud-based AI calling powers the whole line, so a team can be based anywhere while the number itself still comes across as Philadelphia." },
+      { q: "Can a business run several 215 numbers for different campaigns?", a: "Yes, dedicate one number per campaign and compare the outcomes to figure out what's actually driving results." },
+      { q: "What does the Callacy AI receptionist sound like in conversation?", a: "It carries a natural, reassuring tone, closer to a longtime employee than an automated system reading a script." },
+      { q: "Does the AI receptionist manage appointments on a business calendar?", a: "Yes, it books, adjusts, or confirms appointments live, right in the middle of the call." },
+    ],
+  },
+
+  "713": {
+    region: "Houston & Harris County, Texas",
+    timeZone: "Central Time (CT)",
+    majorCities: "Houston, Bellaire, West University Place",
+    overlayCode: "Overlay partners: 281, 832, 346 & 621",
+    numberPool: "900+ numbers available",
+    established: "1947",
+    seoTitle: "Area Code 713 Business Number | AI Answering for Houston, TX",
+    seoDescription:
+      "Get a local 713 Houston business number answered 24/7 by AI. Capture leads, book appointments, and build local trust across Harris County. Start free.",
+    canonicalSlug: "area-code-713-houston-tx",
+    heroTitle: "\"Houston, We Have a Number.\" Get a 713 Line and Let AI Answer It.",
+    heroSubtitle:
+      "Mission Control put Houston on the map in 1970, and 713 has answered for the city ever since. Route your calls through a local 713 line, hand the phone to an AI receptionist, and it takes every call, books every appointment, and flags every lead worth chasing, day or night.",
+    trialCtaLabel: "Start 30-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "Houston Solved a Problem 200,000 Miles Away. Missing a Call Shouldn't Be Yours.",
+    finalCtaDescription:
+      "Businesses across the metro already trust AI to pick up every call, no matter what hour it comes in.",
+    aboutHeading: "The Code Behind \"Houston, We've Had a Problem\"",
+    about: [
+      "Everyone knows the line, even if they know it wrong. When Apollo 13's oxygen tank exploded 200,000 miles from Earth in 1970, the world heard Houston's name for the first time on live television, and it never really let go of it. 713 has carried that identity since 1947, one of the original 86 area codes the Bell System issued, and it originally covered the entire southeastern quarter of Texas.",
+      "Houston kept growing long after the moon missions ended, and its area code situation grew right along with it. A 1983 split spun off 409 for the wider region, a 1996 split created 281 for the suburbs outside Beltway 8, and by 1999 regulators erased that boundary entirely and folded 832 into the mix as a shared overlay. Two more codes joined since: 346 in 2014 and 621 in 2025. Houston now runs on five area codes serving the same 7.3 million people, more overlays than almost any other American metro, and 713 still sits at the center of all of them, the original code behind the energy capital of the world.",
+    ],
+    coverage: [
+      { city: "Houston", county: "Harris", zips: "77001 - 77099", businesses: "~41,200" },
+      { city: "Bellaire", county: "Harris", zips: "77401", businesses: "~2,800" },
+      { city: "West University Place", county: "Harris", zips: "77005", businesses: "~1,900" },
+      { city: "Sugar Land", county: "Fort Bend", zips: "77478", businesses: "~5,600" },
+      { city: "Pasadena", county: "Harris", zips: "77502 - 77506", businesses: "~4,100" },
+      { city: "Baytown", county: "Harris/Chambers", zips: "77520", businesses: "~3,300" },
+      { city: "The Woodlands", county: "Montgomery", zips: "77380", businesses: "~4,900" },
+      { city: "Spring", county: "Harris", zips: "77373", businesses: "~3,700" },
+    ],
+    coverageIntro:
+      "A breakdown of the counties, zip codes, and estimated business density across the active 713 calling region.",
+    coverageNote:
+      "This list covers Houston's largest population centers. The full overlay territory spans nine counties, Harris, Fort Bend, Montgomery, and their neighbors, home to some 7.3 million people combined.",
+    spamIntro:
+      "This diagnostic scans active threat filters, STIR/SHAKEN registry activity, and spam complaints that carriers log across greater Houston, and it stays current instead of relying on outdated data.",
+    spamFix:
+      "Scammers spoof 713 constantly precisely because Houston's name carries weight, and that puts real Houston businesses in an odd spot, filtered right alongside the fraudulent traffic carriers actually want to catch. Registering a local 713 line properly moves it out of that automatic suspicion, and answer rates typically improve within the first couple of weeks.",
+    spamStats: {
+      reports: "2,180 total",
+      flaggedPrefixes: "713-216, 713-449",
+      trend: "Ranks ahead of most peer metro codes",
+    },
+    answerRates: [
+      { label: "Verified Local 713 Business Line", pct: 86 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 53 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 4 },
+    ],
+    sampleNumbers: ["(713) 216-6042", "(713) 449-8217", "(713) 358-9146", "(713) 811-5932"],
+    stepsIntro:
+      "You don't need to launch a rocket to get a Houston number working, just a browser and a few minutes.",
+    steps: [
+      { label: "Pick Your Number", title: "Pick Your Number", desc: "Scan the current 713 pool for a sequence that fits. Standard options go quickly in a market this large, so move on distinctive patterns early if branding matters." },
+      { label: "Brief Your AI", title: "Brief Your AI", desc: "Briefly walk through the essentials, what you sell, what it costs, your hours, and the questions Houston customers usually ask before they book." },
+      { label: "Go Live", title: "Go Live", desc: "Confirm your setup, and the number picks up calls immediately, no carrier wait involved and no old provider to disconnect from." },
+      { label: "Watch Leads Land", title: "Watch Leads Land", desc: "The AI logs and scores every call as it wraps, forwarding it into your calendar or CRM right away, sorted and waiting." },
+    ],
+    whyIntro:
+      "Energy companies, medical center practices, and port-district firms all reach for 713 first, not because the newer overlays work any differently, but because 713 has meant Houston since before the city became the fourth-largest in America.",
+    whyAnswerRates: [
+      { label: "Local 713 Number", pct: 87 },
+      { label: "Toll-Free 713-Area Number", pct: 25 },
+      { label: "Out-of-State Number", pct: 16 },
+      { label: "Unknown / VoIP", pct: 4 },
+    ],
+    whyCards: [
+      { title: "Instantly Houston", desc: "A 713 number registers as this city the moment someone sees it, and that recognition earns more picked-up calls." },
+      { title: "Runs Round the Clock", desc: "Long after the Houston skyline goes dark, the AI receptionist is still booking appointments and screening calls." },
+      { title: "Launches Fast", desc: "Pick your number, jot a couple of sentences about the business, and the phone starts ringing with real calls." },
+    ],
+    surrounding: [
+      { code: "214", region: "Dallas, TX" },
+      { code: "305", region: "Miami, FL" },
+      { code: "312", region: "Chicago, IL" },
+      { code: "303", region: "Denver, CO" },
+    ],
+    faqs: [
+      { q: "Where does the 713 area code cover geographically?", a: "Houston and Harris County, reaching into Bellaire, West University Place, Sugar Land, Pasadena, Baytown, The Woodlands, and Spring." },
+      { q: "Which time zone does the 713 area code run on?", a: "Central Time (CT), including Daylight Saving Time adjustments." },
+      { q: "Can I claim a specific, memorable 713 vanity number?", a: "Check what's open right now, inventory in a market this size shifts constantly, so a distinctive sequence might be waiting if you look today." },
+      { q: "Does my business need a physical office in Houston to use a 713 number?", a: "No, the whole line runs through cloud-based AI calling, freeing your team to sit anywhere while the number keeps sounding authentically Houston." },
+      { q: "Can I run multiple 713 numbers across different marketing campaigns?", a: "Yes, put a distinct number behind each campaign and compare the results directly to identify what's actually converting." },
+      { q: "What does the Callacy AI receptionist sound like to callers?", a: "It carries a confident, natural tone, more like a seasoned front-desk hire than an automated script." },
+      { q: "Does the AI receptionist handle appointment scheduling on my calendar?", a: "Yes, appointments get booked, shifted, or confirmed on your calendar in real time, right there during the call." },
+    ],
+  },
+
+  "214": {
+    region: "Dallas & Eastern DFW Metroplex",
+    timeZone: "Central Time (CT)",
+    majorCities: "Dallas, Garland, Mesquite",
+    overlayCode: "Overlay partners: 469, 972 & 945",
+    numberPool: "1,300+ numbers available",
+    established: "1947",
+    seoTitle: "Dallas 214 Number + AI Receptionist | Callacy",
+    seoDescription:
+      "214 numbers are in high demand across the metroplex. Reserve yours now, connect an AI receptionist, and never miss a customer call again.",
+    canonicalSlug: "area-code-214-dallas-tx",
+    heroTitle: "Get a Dallas, TX 214 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 214 covers Dallas and the eastern half of the Dallas-Fort Worth metroplex, reaching Garland, Mesquite, Richardson, and Irving. Put an AI receptionist on a local 214 line, and it answers every call, fills your calendar without gaps, and surfaces the leads that actually deserve a callback.",
+    trialCtaLabel: "Start 30-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "Dallas Deals Don't Wait for Business Hours. Neither Should Your Phone.",
+    finalCtaDescription:
+      "Businesses across the metroplex already trust AI to answer around the clock, catching the calls that would otherwise slip straight to voicemail.",
+    about: [
+      "Area code 214 holds the honor of being Texas's very first area code, one of the original 86 the Bell System assigned in 1947. At launch, it covered a huge stretch of northeastern Texas, far beyond just Dallas.",
+      "Three splits and overlays reshaped it since then. East Texas broke away as 903 in 1990, 972 followed in 1996 to relieve the growing Dallas suburbs, and regulators erased the 214/972 boundary in 1999 when 469 joined as a shared overlay. A fourth code, 945, arrived in 2021 to keep pace with the metroplex's relentless growth. Today, all four codes serve identical Dallas-area territory, but 214 still carries the deepest business pedigree, the number countless corporate headquarters have used since long before Dallas became one of the country's biggest commercial hubs.",
+    ],
+    coverage: [
+      { city: "Dallas", county: "Dallas", zips: "75201 - 75287", businesses: "~34,600" },
+      { city: "Garland", county: "Dallas", zips: "75040 - 75048", businesses: "~6,900" },
+      { city: "Mesquite", county: "Dallas", zips: "75149 - 75150", businesses: "~4,700" },
+      { city: "Richardson", county: "Dallas/Collin", zips: "75080 - 75082", businesses: "~5,300" },
+      { city: "Irving", county: "Dallas", zips: "75038 - 75063", businesses: "~8,100" },
+      { city: "Grand Prairie", county: "Dallas/Tarrant", zips: "75050 - 75052", businesses: "~4,400" },
+      { city: "DeSoto", county: "Dallas", zips: "75115", businesses: "~1,900" },
+      { city: "Duncanville", county: "Dallas", zips: "75116", businesses: "~1,700" },
+    ],
+    coverageIntro:
+      "A breakdown of the counties, zip codes, and estimated business density across the active 214 calling region.",
+    coverageNote:
+      "This list covers 214's densest population centers. Add in the overlay territory and the combined footprint stretches across Dallas, Collin, Denton, Ellis, Kaufman, and eastern Tarrant counties.",
+    spamIntro:
+      "This report scans active threat-filter data, STIR/SHAKEN registry checks, and spam complaints that carriers log across the DFW metroplex, and it refreshes continuously rather than relying on a stale snapshot.",
+    spamFix:
+      "214's status as Dallas's oldest, most recognized code makes it a popular target for spoofers, and that drags real Dallas businesses into the same automatic flagging carriers use on unverified traffic generally. Registering a 214 line properly separates it from that pool almost immediately, and business owners typically notice the shift in answer rates within a couple of weeks.",
+    spamStats: {
+      reports: "1,920 total",
+      flaggedPrefixes: "214-218, 214-462",
+      trend: "Cleaner than 4 out of 5 similar codes",
+    },
+    answerRates: [
+      { label: "Verified Local 214 Business Line", pct: 85 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 52 },
+      { label: "Out-of-State / Unverified Number", pct: 17 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 5 },
+    ],
+    sampleNumbers: ["(214) 218-6047", "(214) 462-8213", "(214) 351-9146", "(214) 807-5932"],
+    stepsIntro:
+      "You don't order hardware or wait on a technician for this one, the builder handles the entire setup on its own.",
+    steps: [
+      { label: "Grab Your Number", title: "Grab Your Number", desc: "Browse what's live in the 214 pool. Standard sequences move fast in a market this size, so check the distinctive options early if branding matters to you." },
+      { label: "Fill in the Details", title: "Fill in the Details", desc: "Give your AI receptionist a full rundown, your services, pricing, hours, and the handful of questions Dallas customers tend to ask before booking." },
+      { label: "Launch the Line", title: "Launch the Line", desc: "Confirm your setup, and the number starts taking calls immediately, no carrier wait, nothing to unwind from a previous provider." },
+      { label: "Watch Leads Build", title: "Watch Leads Build", desc: "The AI transcribes and scores every call as it wraps, then drops it into your calendar or CRM automatically, organized and ready when you check." },
+    ],
+    whyIntro:
+      "A 214 number tells a client you've operated in this market long enough to hold onto the original code, a signal that carries real weight in a business community built on corporate headquarters and long-standing reputation.",
+    whyAnswerRates: [
+      { label: "Local 214 Number", pct: 86 },
+      { label: "Toll-Free 214-Area Number", pct: 24 },
+      { label: "Out-of-State Number", pct: 15 },
+      { label: "Unknown / VoIP", pct: 5 },
+    ],
+    whyCards: [
+      { title: "Carries Dallas Weight", desc: "A 214 number signals established local roots the moment a client sees it, and that credibility earns more answered calls." },
+      { title: "Handles the Overnight Shift", desc: "Your AI receptionist keeps booking and screening calls long after the office towers go dark." },
+      { title: "Operational Fast", desc: "Grab your number, outline the business in a few lines, and calls start rolling in right away." },
+    ],
+    surrounding: [
+      { code: "713", region: "Houston, TX" },
+      { code: "312", region: "Chicago, IL" },
+      { code: "303", region: "Denver, CO" },
+      { code: "404", region: "Atlanta, GA" },
+    ],
+    faqs: [
+      { q: "Where is the 214 area code located geographically?", a: "Dallas and the eastern half of the Dallas-Fort Worth metroplex, covering Garland, Mesquite, Richardson, Irving, Grand Prairie, DeSoto, and Duncanville." },
+      { q: "What time zone is the 214 area code in?", a: "Central Time (CT), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 214 vanity number?", a: "Search the current listings and reserve a distinctive sequence if you find one open, inventory in a market this size moves quickly." },
+      { q: "Do I need a physical office in Dallas to use a 214 number?", a: "No, the entire system runs on cloud-based AI calling, which lets your team operate from anywhere while the number keeps reading as authentically Dallas." },
+      { q: "Can I have multiple 214 numbers for different marketing campaigns?", a: "Yes, dedicate a distinct number to each campaign and measure the results side by side to find what's actually converting." },
+      { q: "Does the AI receptionist sound robotic?", a: "It carries itself with the confidence of a seasoned front-desk professional, never a robotic script reading off a list." },
+      { q: "Does the receptionist sync with my calendar?", a: "Yes, it books, reschedules, or confirms appointments directly on your calendar while your caller stays on the line." },
+    ],
+  },
+
+  "202": {
+    region: "Washington, District of Columbia",
+    timeZone: "Eastern Time (ET)",
+    majorCities: "Capitol Hill, Georgetown, Downtown DC",
+    overlayCode: "Overlay partner: 771",
+    numberPool: "800+ numbers available",
+    established: "1947",
+    seoTitle: "Area Code 202 | Washington DC Business Phone Numbers",
+    seoDescription:
+      "Claim a local 202 number for your DC business. AI answers every call, books appointments, and qualifies leads, 24/7. No setup fees.",
+    canonicalSlug: "area-code-202-washington-dc",
+    heroTitle: "Get a Washington, DC 202 Area Code Number. Let AI Run Your Front Desk",
+    heroSubtitle:
+      "Area code 202 covers all of Washington, DC, Capitol Hill, Georgetown, Downtown, Dupont Circle, and Foggy Bottom included. Put an AI receptionist on a local 202 line and it answers every call, books your appointments, and pulls out the leads that actually matter, whether Congress is in session or the office has emptied out for the night.",
+    trialCtaLabel: "Start 30-Day Free Trial ->",
+    finalCtaLabel: "Book a 15-min call ->",
+    finalCtaTitle: "Washington Never Really Stops Working. Your Phone Shouldn't Either.",
+    finalCtaDescription:
+      "DC businesses already trust AI to answer their calls around the clock, and they're closing deals that a missed call would have cost them.",
+    about: [
+      "Area code 202 has covered the entire District of Columbia since 1947, one of the original 86 area codes the Bell System assigned that year. Unlike most of the codes in this library, 202 never had to share its territory with a neighboring state, it simply belongs to Washington, start to finish.",
+      "That single-code arrangement was held for 74 years. Then in April 2021, regulators added 771 as an overlay once 202's supply of fresh numbers ran thin, and mandatory 10-digit dialing arrived along with it. Even so, 202 kept every number it already had, and it still reads as the more established of the district's two codes. Lobbyists, journalists, contractors, and government offices reach for it specifically because it signals proximity to federal power in a way no other area code can claim.",
+    ],
+    coverage: [
+      { city: "Capitol Hill", county: "SE/NE", zips: "20003 - 20002", businesses: "~5,600" },
+      { city: "Georgetown", county: "NW", zips: "20007", businesses: "~3,900" },
+      { city: "Downtown / Penn Quarter", county: "NW", zips: "20004 - 20005", businesses: "~9,800" },
+      { city: "Dupont Circle", county: "NW", zips: "20009", businesses: "~4,200" },
+      { city: "Foggy Bottom", county: "NW", zips: "20037", businesses: "~3,100" },
+      { city: "Adams Morgan", county: "NW", zips: "20009", businesses: "~2,400" },
+      { city: "Navy Yard / Capitol Riverfront", county: "SE", zips: "20003", businesses: "~2,800" },
+    ],
+    coverageIntro:
+      "A breakdown of the neighborhoods, zip codes, and estimated business density across the active 202 calling region.",
+    coverageColumns: ["Neighborhood", "Quadrant", "Zip Codes", "Est. Businesses", "Number Service"],
+    coverageNote:
+      "This list covers 202's busiest commercial neighborhoods. The full territory takes in the entire District of Columbia, all four quadrants included.",
+    spamIntro:
+      "This report checks live threat-filter activity, STIR/SHAKEN registry data, and spam complaints that carriers log across the DC metro, and it updates continuously instead of sitting on old data.",
+    spamFix:
+      "Scammers spoof 202 constantly because it opens doors, a caller ID that suggests \"government\" gets picked up more often, and genuine DC businesses end up caught in the same filtering carriers use against unverified VoIP traffic in general. Registering a local 202 line properly clears most of that automatically, and callers respond fast, answer rates typically climb within the first week or two.",
+    spamStats: {
+      reports: "1,510 total",
+      flaggedPrefixes: "202-221, 202-457",
+      trend: "Top 15% of safe codes",
+    },
+    answerRates: [
+      { label: "Verified Local 202 Business Line", pct: 87 },
+      { label: "Toll-Free 1-800 / 888 Trunk", pct: 53 },
+      { label: "Out-of-State / Unverified Number", pct: 18 },
+      { label: "Unknown Caller ID / Shared VoIP", pct: 4 },
+    ],
+    sampleNumbers: ["(202) 221-6047", "(202) 457-8213", "(202) 356-9142", "(202) 819-5936"],
+    stepsIntro:
+      "There's no equipment to order and no technician to schedule. The entire process happens in a single self-serve builder.",
+    steps: [
+      { label: "Claim a Number", title: "Claim a Number", desc: "Search the current 202 pool for something that fits. DC inventory moves quickly, so act fast if a specific pattern matters to your branding." },
+      { label: "Teach the AI Your Business", title: "Teach the AI Your Business", desc: "Walk it through what a new staffer would need on day one, your services, pricing, hours, and the questions people ask before they commit." },
+      { label: "Turn the Line On", title: "Turn the Line On", desc: "Confirm your setup and the number starts answering immediately, no carrier delay, nothing to transfer from an old provider." },
+      { label: "Track Every Lead", title: "Track Every Lead", desc: "The AI transcribes and scores each call the moment it ends, then sends it straight into your calendar or CRM, sorted and ready whenever you check." },
+    ],
+    whyIntro:
+      "A 202 number opens doors that a suburban Maryland or Virginia code simply can't, government contacts, journalists, and federal clients treat it as proof you're actually in the district, not commuting in from somewhere outside the Beltway.",
+    whyAnswerRates: [
+      { label: "Local 202 Number", pct: 88 },
+      { label: "Toll-Free 202-Area Number", pct: 26 },
+      { label: "Out-of-State Number", pct: 17 },
+      { label: "Unknown / VoIP", pct: 4 },
+    ],
+    whyCards: [
+      { title: "Reads as Federal", desc: "A 202 caller ID signals Washington instantly, and that instant credibility earns more answered calls from government and policy contacts." },
+      { title: "Runs Through Recess", desc: "Your AI receptionist keeps working whether Congress is in session or the whole city's cleared out for August." },
+      { title: "Live in Minutes", desc: "Claim your number, describe the business briefly, and you're already fielding real calls." },
+    ],
+    surrounding: [
+      { code: "215", region: "Philadelphia, PA" },
+      { code: "212", region: "Manhattan, NY" },
+      { code: "216", region: "Cleveland, OH" },
+      { code: "404", region: "Atlanta, GA" },
+    ],
+    faqs: [
+      { q: "Where is the 202 area code located geographically?", a: "The entire District of Columbia, covering Capitol Hill, Georgetown, Downtown, Dupont Circle, Foggy Bottom, Adams Morgan, and Navy Yard." },
+      { q: "What time zone is the 202 area code in?", a: "Eastern Time (ET), including Daylight Saving Time adjustments." },
+      { q: "Can I get a specific, memorable 202 vanity number?", a: "Search the current pool and grab a distinctive sequence if you find one available during setup, inventory here moves fast." },
+      { q: "Do I need a physical office in DC to use a 202 number?", a: "No. Cloud-based AI calling handles everything, which frees your team to work from wherever makes sense, while the number itself still presents as genuinely DC to anyone calling in." },
+      { q: "Can I have multiple 202 numbers for different marketing campaigns?", a: "Yes, run each campaign on its own number and compare the results directly to see what's actually generating calls." },
+      { q: "How does the Callacy AI receptionist sound to callers?", a: "It handles calls with the same polish you'd expect from a seasoned front-desk professional, not a recorded menu." },
+      { q: "Can the AI receptionist schedule appointments on my calendar?", a: "Yes, it books, moves, and confirms appointments directly on your calendar while the caller stays on the line." },
+    ],
+  },
+
   "212": {
     region: "Manhattan, New York City",
     timeZone: "Eastern Time (ET)",
@@ -1725,11 +2205,15 @@ export function getAreaCode(code: string): AreaCodeData | null {
     numberPool: detail.numberPool ?? available.replace(/ available$/, " ready"),
     established: detail.established ?? "—",
     about: detail.about ?? genericAbout({ city, stateName, code }),
+    aboutHeading: detail.aboutHeading,
+    aboutTable: detail.aboutTable,
     coverage:
       detail.coverage ?? [
         { city, county: "—", zips: "—", businesses: "—" },
       ],
     coverageNote: detail.coverageNote,
+    coverageIntro: detail.coverageIntro,
+    coverageColumns: detail.coverageColumns,
     surrounding,
     faqs: detail.faqs ?? genericFaqs({ city, stateName, code, tz }),
     seoTitle: detail.seoTitle,
@@ -1745,6 +2229,7 @@ export function getAreaCode(code: string): AreaCodeData | null {
     answerRates: detail.answerRates,
     whyIntro: detail.whyIntro,
     whyAnswerRates: detail.whyAnswerRates,
+    whyCards: detail.whyCards,
     sampleNumbers: detail.sampleNumbers,
     stepsIntro: detail.stepsIntro,
     steps: detail.steps,

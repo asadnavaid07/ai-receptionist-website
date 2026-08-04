@@ -219,10 +219,32 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">
                 Area Code · Feature Answer
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-5">What is Area Code {data.code}?</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-5">{data.aboutHeading ?? `What is Area Code ${data.code}?`}</h2>
               <div className="rounded-lg border-l-4 border-red-500 bg-red-50 dark:bg-red-950/20 px-5 py-4 mb-5 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-200">
                 {data.about[0]}
               </div>
+              {data.aboutTable && (
+                <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] mb-5">
+                  <table className="w-full min-w-[520px] border-collapse">
+                    <thead className="bg-gray-50 dark:bg-white/5">
+                      <tr>
+                        {data.aboutTable.heads.map((h, i) => (
+                          <th key={i} className="text-left p-4 text-[12px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-white/10">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.aboutTable.rows.map((row, ri) => (
+                        <tr key={ri}>
+                          {row.map((cell, ci) => (
+                            <td key={ci} className={`p-4 align-top text-[14.5px] border-b border-gray-100 dark:border-white/5 ${ci === 0 ? "font-semibold text-black dark:text-white" : "text-gray-700 dark:text-gray-300"}`}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               {data.about.slice(1).map((para, i) => (
                 <p key={i} className="mb-4 text-[16px] leading-relaxed text-gray-600 dark:text-gray-400">{para}</p>
               ))}
@@ -254,7 +276,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-red-500">Regional Boundaries</span>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">{data.code} Area Code City &amp; Zip Code Coverage</h2>
-                <p className="mt-2 text-gray-600 dark:text-gray-400 max-w-2xl text-[15px]">Detailed local directory, counties, and estimated enterprise density across the active {data.code} calling truck.</p>
+                <p className="mt-2 text-gray-600 dark:text-gray-400 max-w-2xl text-[15px]">{data.coverageIntro ?? `Detailed local directory, counties, and estimated enterprise density across the active ${data.code} calling trunk.`}</p>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1 text-xs font-medium">
                 100% Coverage certified
@@ -265,7 +287,7 @@ export default function AreaCodeDetail({ code }: { code: string }) {
               <table className="w-full border-collapse">
                 <thead className="bg-gray-50 dark:bg-white/5">
                   <tr>
-                    {["City", "County", "Zip Codes", "Est. Businesses", "Number Service"].map((h) => (
+                    {(data.coverageColumns ?? ["City", "County", "Zip Codes", "Est. Businesses", "Number Service"]).map((h) => (
                       <th key={h} className="text-left p-4 text-[12px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-white/10">{h}</th>
                     ))}
                   </tr>
@@ -511,15 +533,19 @@ export default function AreaCodeDetail({ code }: { code: string }) {
             </div>
 
             <div className="mt-6 grid md:grid-cols-3 gap-4">
-              {WHY_FEATURES.map((f) => (
-                <div key={f.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-500 flex items-center justify-center text-white mb-3">
-                    <f.icon className="w-5 h-5" />
+              {WHY_FEATURES.map((f, i) => {
+                // Per-code copy can override the text; the icon stays positional.
+                const card = data.whyCards?.[i] ?? f;
+                return (
+                  <div key={card.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-500 flex items-center justify-center text-white mb-3">
+                      <f.icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-bold mb-1.5">{card.title}</h3>
+                    <p className="text-sm text-gray-400 leading-relaxed">{card.desc}</p>
                   </div>
-                  <h3 className="font-bold mb-1.5">{f.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{f.desc}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

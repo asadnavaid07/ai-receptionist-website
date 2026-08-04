@@ -45,6 +45,14 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/7-common-cro-mistakes-silently-killing-your-sales",
+    title: "7 Common CRO Mistakes That Are Silently Killing Your Sales",
+    excerpt: "Fix the silent CRO mistakes hurting your site's bottom line. Learn practical, high-impact fixes to stop losing customers and grow sales.",
+    icon: TrendingUp,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },{
     slug: "/blog/ai-answering-features-for-insurance-agencies",
     title: "7 Must-Have AI Answering Features for Insurance Agencies",
     excerpt: "Most guides list AI answering features. This one shows the hidden mistakes that break them. 7 must-have features for insurance agencies, done right.",
