@@ -6,6 +6,7 @@ import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import BlogHero from "@/components/blog/BlogHero";
+import { useTocAutoScroll } from "@/components/blog/useTocAutoScroll";
 
 const TOC_ITEMS = [
   { id: "key-takeaways", label: "Key Takeaways" },
@@ -21,6 +22,7 @@ const TOC_ITEMS = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useTocAutoScroll(activeId);
 
   useEffect(() => {
     const elements = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -44,9 +46,9 @@ function StickyTOC() {
     <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
     <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">Contents</div>
-      <ol className="max-h-[260px] overflow-y-auto overscroll-contain scroll-smooth flex flex-col gap-0.5 pr-1">
+      <ol ref={listRef} className="max-h-[260px] overflow-y-auto overscroll-contain scroll-smooth flex flex-col gap-0.5 pr-1">
         {TOC_ITEMS.map(({ id, label }, index) => (
-          <li key={id}>
+          <li key={id} data-toc-id={id}>
             <button onClick={() => scrollTo(id)} className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${activeId === id ? "bg-red-500/10" : ""}`}>
               <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>{String(index + 1).padStart(2, "0")}</span>
               <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>{label}</span>

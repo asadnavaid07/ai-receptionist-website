@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import BlogHero from "@/components/blog/BlogHero";
 import { Phone } from "lucide-react";
+import { useTocAutoScroll } from "@/components/blog/useTocAutoScroll";
 
 const TOC_ITEMS = [
   { id: "takeaways",       label: "Key Takeaways" },
@@ -42,6 +43,7 @@ const FAQ_ITEMS = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useTocAutoScroll(activeId);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -65,9 +67,9 @@ function StickyTOC() {
     <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
     <nav className="smb-toc-sidebar !block !w-full !static">
       <div className="smb-toc-heading">Table of Contents</div>
-      <ol className="smb-toc-list">
+      <ol ref={listRef} className="smb-toc-list">
         {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
+          <li key={id} data-toc-id={id} className={activeId === id ? "smb-toc-active" : ""}>
             <button onClick={() => scrollTo(id)}>
               <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
               <span className="smb-toc-label">{label}</span>

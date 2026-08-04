@@ -6,6 +6,7 @@ import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
 import BlogHero from "@/components/blog/BlogHero";
 import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
+import { useTocAutoScroll } from "@/components/blog/useTocAutoScroll";
 
 const TOC_ITEMS = [
   { id: "key-takeaways", label: "Key Takeaways" },
@@ -21,6 +22,7 @@ const TOC_ITEMS = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useTocAutoScroll(activeId);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -45,9 +47,9 @@ function StickyTOC() {
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
         Contents
       </div>
-      <ol className="max-h-[260px] overflow-y-auto overscroll-contain scroll-smooth flex flex-col gap-0.5 pr-1">
+      <ol ref={listRef} className="max-h-[260px] overflow-y-auto overscroll-contain scroll-smooth flex flex-col gap-0.5 pr-1">
         {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id}>
+          <li key={id} data-toc-id={id}>
             <button
               onClick={() => scrollTo(id)}
               className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${

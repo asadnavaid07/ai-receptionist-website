@@ -184,6 +184,7 @@ const TOC_ITEMS = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -198,6 +199,19 @@ function StickyTOC() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+    const listRect = list.getBoundingClientRect();
+    const itemRect = activeItem.getBoundingClientRect();
+    const itemTop = itemRect.top - listRect.top + list.scrollTop;
+    const itemBottom = itemTop + itemRect.height;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({ top: itemTop - (list.clientHeight - itemRect.height) / 2, behavior: "smooth" });
+    }
+  }, [activeId]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
@@ -207,9 +221,9 @@ function StickyTOC() {
     <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
     <nav className="smb-toc-sidebar !block !w-full !static">
       <div className="smb-toc-heading">Table of Contents</div>
-      <ol className="smb-toc-list">
+      <ol ref={listRef} className="smb-toc-list">
         {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
+          <li key={id} data-toc-id={id} className={activeId === id ? "smb-toc-active" : ""}>
             <button onClick={() => scrollTo(id)}>
               <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
               <span className="smb-toc-label">{label}</span>

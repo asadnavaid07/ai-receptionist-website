@@ -3,61 +3,61 @@
 
   <!-- Core Pages -->
   <url>
-    <loc>https://callacy.com.au/</loc>
+    <loc>https://callacy.com/au</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/pricing</loc>
+    <loc>https://callacy.com/au/pricing</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/about</loc>
+    <loc>https://callacy.com/au/about</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/contact</loc>
+    <loc>https://callacy.com/au/contact</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/docs</loc>
+    <loc>https://callacy.com/au/docs</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/privacy</loc>
+    <loc>https://callacy.com/au/privacy</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/terms</loc>
+    <loc>https://callacy.com/au/terms</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/security</loc>
+    <loc>https://callacy.com/au/security</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/gdpr</loc>
+    <loc>https://callacy.com/au/gdpr</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/cookies</loc>
+    <loc>https://callacy.com/au/cookies</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
@@ -65,7 +65,7 @@
 
   <!-- Blog Index -->
   <url>
-    <loc>https://callacy.com.au/blog</loc>
+    <loc>https://callacy.com/au/blog</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -73,61 +73,61 @@
 
   <!-- Solutions -->
   <url>
-    <loc>https://callacy.com.au/solutions/ai-phone-answering</loc>
+    <loc>https://callacy.com/au/solutions/ai-phone-answering</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-outbound-calling</loc>
+    <loc>https://callacy.com/au/solutions/ai-outbound-calling</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-appointment-booking</loc>
+    <loc>https://callacy.com/au/solutions/ai-appointment-booking</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-lead-qualification</loc>
+    <loc>https://callacy.com/au/solutions/ai-lead-qualification</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-customer-support</loc>
+    <loc>https://callacy.com/au/solutions/ai-customer-support</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-call-center</loc>
+    <loc>https://callacy.com/au/solutions/ai-call-center</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-custom-agents</loc>
+    <loc>https://callacy.com/au/solutions/ai-custom-agents</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-communication-platform</loc>
+    <loc>https://callacy.com/au/solutions/ai-communication-platform</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-crm-platform</loc>
+    <loc>https://callacy.com/au/solutions/ai-crm-platform</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-workflow-automation</loc>
+    <loc>https://callacy.com/au/solutions/ai-workflow-automation</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -137,73 +137,73 @@
 
   <!-- Industries -->
   <url>
-    <loc>https://callacy.com.au/industries</loc>
+    <loc>https://callacy.com/au/industries</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/healthcare</loc>
+    <loc>https://callacy.com/au/industries/healthcare</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/real-estate</loc>
+    <loc>https://callacy.com/au/industries/real-estate</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/automotive</loc>
+    <loc>https://callacy.com/au/industries/automotive</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/financial-services</loc>
+    <loc>https://callacy.com/au/industries/financial-services</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/legal</loc>
+    <loc>https://callacy.com/au/industries/legal</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/e-commerce</loc>
+    <loc>https://callacy.com/au/industries/e-commerce</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/hospital-travel</loc>
+    <loc>https://callacy.com/au/industries/hospital-travel</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/tradies</loc>
+    <loc>https://callacy.com/au/industries/tradies</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/government</loc>
+    <loc>https://callacy.com/au/industries/government</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/recruitment-hr</loc>
+    <loc>https://callacy.com/au/industries/recruitment-hr</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/security</loc>
+    <loc>https://callacy.com/au/industries/security</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -211,67 +211,67 @@
 
   <!-- Industry Pages -->
   <url>
-    <loc>https://callacy.com.au/industries/dental</loc>
+    <loc>https://callacy.com/au/industries/dental</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/vet</loc>
+    <loc>https://callacy.com/au/industries/vet</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/chiropractor</loc>
+    <loc>https://callacy.com/au/industries/chiropractor</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/podiatrist</loc>
+    <loc>https://callacy.com/au/industries/podiatrist</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/physiotherapist</loc>
+    <loc>https://callacy.com/au/industries/physiotherapist</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/medical-clinic</loc>
+    <loc>https://callacy.com/au/industries/medical-clinic</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/education</loc>
+    <loc>https://callacy.com/au/industries/education</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/tire-shop</loc>
+    <loc>https://callacy.com/au/industries/tire-shop</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/car-wash</loc>
+    <loc>https://callacy.com/au/industries/car-wash</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/mechanic-shop</loc>
+    <loc>https://callacy.com/au/industries/mechanic-shop</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/car-dealership</loc>
+    <loc>https://callacy.com/au/industries/car-dealership</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -279,233 +279,233 @@
 
   <!-- Blog Posts -->
   <url>
-    <loc>https://callacy.com.au/blog/the-anatomy-of-an-ai-phone-agent</loc>
+    <loc>https://callacy.com/au/blog/the-anatomy-of-an-ai-phone-agent</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-ai-phone-agents-handle-multiple-calls</loc>
+    <loc>https://callacy.com/au/blog/how-ai-phone-agents-handle-multiple-calls</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/stop-outbound-calls-spam-ai-phone-agents</loc>
+    <loc>https://callacy.com/au/blog/stop-outbound-calls-spam-ai-phone-agents</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/agentic-ai-handling-calls-without-human-help</loc>
+    <loc>https://callacy.com/au/blog/agentic-ai-handling-calls-without-human-help</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls</loc>
+    <loc>https://callacy.com/au/blog/ai-phone-agents-ultimate-guide-scaling-business-calls</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionists-vs-human-employees-business-growth</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionists-vs-human-employees-business-growth</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai</loc>
+    <loc>https://callacy.com/au/blog/healthcare-legal-real-estate-automate-appointments-callacy-ai</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/types-of-ai-agents-and-how-to-choose</loc>
+    <loc>https://callacy.com/au/blog/types-of-ai-agents-and-how-to-choose</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists</loc>
+    <loc>https://callacy.com/au/blog/how-voice-ai-powers-smarter-call-management-for-receptionists</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies</loc>
+    <loc>https://callacy.com/au/blog/50k-custom-build-or-97-white-label-the-real-ai-voice-agent-math-for-agencies</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-agents-in-modern-customer-support</loc>
+    <loc>https://callacy.com/au/blog/ai-agents-in-modern-customer-support</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-call-monitoring-quality-call-automation-platforms</loc>
+    <loc>https://callacy.com/au/blog/ai-call-monitoring-quality-call-automation-platforms</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/callacy-ai-intelligent-phone-workflows</loc>
+    <loc>https://callacy.com/au/blog/callacy-ai-intelligent-phone-workflows</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026</loc>
+    <loc>https://callacy.com/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook</loc>
+    <loc>https://callacy.com/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared</loc>
+    <loc>https://callacy.com/au/blog/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/traditional-systems-vs-callacy-ai-solutions</loc>
+    <loc>https://callacy.com/au/blog/traditional-systems-vs-callacy-ai-solutions</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-to-build-ai-receptionists</loc>
+    <loc>https://callacy.com/au/blog/how-to-build-ai-receptionists</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers</loc>
+    <loc>https://callacy.com/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-to-learn-ai-workflow-automation</loc>
+    <loc>https://callacy.com/au/blog/how-to-learn-ai-workflow-automation</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-receptionist-for-small-business</loc>
+    <loc>https://callacy.com/au/blog/best-ai-receptionist-for-small-business</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-phone-answering-service</loc>
+    <loc>https://callacy.com/au/blog/best-ai-phone-answering-service</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/what-is-an-ai-voice-agent</loc>
+    <loc>https://callacy.com/au/blog/what-is-an-ai-voice-agent</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-powered-scheduling-software</loc>
+    <loc>https://callacy.com/au/blog/ai-powered-scheduling-software</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-call-automation-in-australia</loc>
+    <loc>https://callacy.com/au/blog/ai-call-automation-in-australia</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-phone-agent-services-for-small-businesses</loc>
+    <loc>https://callacy.com/au/blog/best-ai-phone-agent-services-for-small-businesses</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-receptionist-services-in-melbourne</loc>
+    <loc>https://callacy.com/au/blog/best-ai-receptionist-services-in-melbourne</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/top-ai-receptionist-sydney</loc>
+    <loc>https://callacy.com/au/blog/top-ai-receptionist-sydney</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-ai-receptionists-work-australia</loc>
+    <loc>https://callacy.com/au/blog/how-ai-receptionists-work-australia</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://callacy.com.au/blog/ai-voice-agent-roofing-inbound-outbound-calls</loc>
+    <loc>https://callacy.com/au/blog/ai-voice-agent-roofing-inbound-outbound-calls</loc>
     <lastmod>2026-07-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://callacy.com.au/blog/why-ecommerce-customers-love-ai-receptionists</loc>
+    <loc>https://callacy.com/au/blog/why-ecommerce-customers-love-ai-receptionists</loc>
     <lastmod>2026-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://callacy.com.au/blog/automate-hvac-booking-emergency-calls</loc>
+    <loc>https://callacy.com/au/blog/automate-hvac-booking-emergency-calls</loc>
     <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://callacy.com.au/blog/ai-voice-agents-government-citizen-support</loc>
+    <loc>https://callacy.com/au/blog/ai-voice-agents-government-citizen-support</loc>
     <lastmod>2026-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/hvac-technicians-scheduling-ai-booking</loc>
+    <loc>https://callacy.com/au/blog/hvac-technicians-scheduling-ai-booking</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/inbound-vs-outbound-ai-calling-small-business-guide</loc>
+    <loc>https://callacy.com/au/blog/inbound-vs-outbound-ai-calling-small-business-guide</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/automating-outbound-ai-call-workflows-lead-follow-up</loc>
+    <loc>https://callacy.com/au/blog/automating-outbound-ai-call-workflows-lead-follow-up</loc>
     <lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-ai-voice-assistants-work-government-sector</loc>
+    <loc>https://callacy.com/au/blog/how-ai-voice-assistants-work-government-sector</loc>
     <lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-to-choose-best-ai-receptionist-for-hr</loc>
+    <loc>https://callacy.com/au/blog/how-to-choose-best-ai-receptionist-for-hr</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -513,91 +513,91 @@
 
   <!-- Solution Features (added) -->
   <url>
-    <loc>https://callacy.com.au/solutions</loc>
+    <loc>https://callacy.com/au/solutions</loc>
     <lastmod>2026-05-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-phone-receptionist</loc>
+    <loc>https://callacy.com/au/solutions/ai-phone-receptionist</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/ai-receptionist</loc>
+    <loc>https://callacy.com/au/solutions/ai-receptionist</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/analytics-dashboard</loc>
+    <loc>https://callacy.com/au/solutions/analytics-dashboard</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/api-integrations</loc>
+    <loc>https://callacy.com/au/solutions/api-integrations</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/automated-email</loc>
+    <loc>https://callacy.com/au/solutions/automated-email</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/automated-invoicing</loc>
+    <loc>https://callacy.com/au/solutions/automated-invoicing</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/automated-quoting</loc>
+    <loc>https://callacy.com/au/solutions/automated-quoting</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/call-transcript</loc>
+    <loc>https://callacy.com/au/solutions/call-transcript</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/customer-crm</loc>
+    <loc>https://callacy.com/au/solutions/customer-crm</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/jobs-manager</loc>
+    <loc>https://callacy.com/au/solutions/jobs-manager</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/live-call-transfer</loc>
+    <loc>https://callacy.com/au/solutions/live-call-transfer</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/multilingual-support</loc>
+    <loc>https://callacy.com/au/solutions/multilingual-support</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/smart-scheduling</loc>
+    <loc>https://callacy.com/au/solutions/smart-scheduling</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/solutions/train-your-agent</loc>
+    <loc>https://callacy.com/au/solutions/train-your-agent</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -605,49 +605,49 @@
 
   <!-- Industry Pages (added) -->
   <url>
-    <loc>https://callacy.com.au/industries/ac-technician</loc>
+    <loc>https://callacy.com/au/industries/ac-technician</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/electrician</loc>
+    <loc>https://callacy.com/au/industries/electrician</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/gas-fitter</loc>
+    <loc>https://callacy.com/au/industries/gas-fitter</loc>
     <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/hvac</loc>
+    <loc>https://callacy.com/au/industries/hvac</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/locksmith</loc>
+    <loc>https://callacy.com/au/industries/locksmith</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/plumbing</loc>
+    <loc>https://callacy.com/au/industries/plumbing</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/roofing</loc>
+    <loc>https://callacy.com/au/industries/roofing</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/industries/tire-shop-owner</loc>
+    <loc>https://callacy.com/au/industries/tire-shop-owner</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -655,19 +655,19 @@
 
   <!-- Core Pages (added) -->
   <url>
-    <loc>https://callacy.com.au/careers</loc>
+    <loc>https://callacy.com/au/careers</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/comparison</loc>
+    <loc>https://callacy.com/au/comparison</loc>
     <lastmod>2026-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/how-it-works</loc>
+    <loc>https://callacy.com/au/how-it-works</loc>
     <lastmod>2026-07-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -675,227 +675,233 @@
 
   <!-- Blog Posts (added) -->
   <url>
-    <loc>https://callacy.com.au/blog/ai-agents-customer-service</loc>
+    <loc>https://callacy.com/au/blog/ai-agents-customer-service</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-job-management-for-aussie-tradies</loc>
+    <loc>https://callacy.com/au/blog/ai-job-management-for-aussie-tradies</loc>
     <lastmod>2026-07-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-outbound-calling-home-service-businesses-australia</loc>
+    <loc>https://callacy.com/au/blog/ai-outbound-calling-home-service-businesses-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionist-australia-answers-every-call</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionist-australia-answers-every-call</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionist-financial-services</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionist-financial-services</loc>
     <lastmod>2026-07-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionist-for-restaurants-australia</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionist-for-restaurants-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionist-medical-clinics-australia</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionist-medical-clinics-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionist-medical-practice-sydney</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionist-medical-practice-sydney</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionists-work-in-australia</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionists-work-in-australia</loc>
     <lastmod>2026-07-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-receptionist-vs-virtual-assistant-australia</loc>
+    <loc>https://callacy.com/au/blog/ai-receptionist-vs-virtual-assistant-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/ai-voice-agents-small-business-never-miss-call-examples</loc>
+    <loc>https://callacy.com/au/blog/ai-voice-agents-small-business-never-miss-call-examples</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/answering-service-alternative-under-30-per-month</loc>
+    <loc>https://callacy.com/au/blog/answering-service-alternative-under-30-per-month</loc>
     <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia</loc>
+    <loc>https://callacy.com/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-answering-service-law-firms-australia</loc>
+    <loc>https://callacy.com/au/blog/best-ai-answering-service-law-firms-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-for-business-integration-australia</loc>
+    <loc>https://callacy.com/au/blog/best-ai-for-business-integration-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-practice-management-setup-solo-law-firm</loc>
+    <loc>https://callacy.com/au/blog/best-ai-practice-management-setup-solo-law-firm</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-receptionist-for-real-estate-agents</loc>
+    <loc>https://callacy.com/au/blog/best-ai-receptionist-for-real-estate-agents</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-receptionist-in-australia</loc>
+    <loc>https://callacy.com/au/blog/best-ai-receptionist-in-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-receptionists-australia</loc>
+    <loc>https://callacy.com/au/blog/best-ai-receptionists-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-solutions-for-hospitality</loc>
+    <loc>https://callacy.com/au/blog/best-ai-solutions-for-hospitality</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-ai-virtual-receptionist-hvac-australia</loc>
+    <loc>https://callacy.com/au/blog/best-ai-virtual-receptionist-hvac-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/best-virtual-answering-services-small-businesses</loc>
+    <loc>https://callacy.com/au/blog/best-virtual-answering-services-small-businesses</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/callacy-vs-nexwin-ai-receptionist-australia</loc>
+    <loc>https://callacy.com/au/blog/callacy-vs-nexwin-ai-receptionist-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/callacy-vs-vozi</loc>
+    <loc>https://callacy.com/au/blog/callacy-vs-vozi</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/cheapest-call-answering-service-small-business</loc>
+    <loc>https://callacy.com/au/blog/cheapest-call-answering-service-small-business</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/costly-mistakes-ai-call-handling-small-business-australia</loc>
+    <loc>https://callacy.com/au/blog/costly-mistakes-ai-call-handling-small-business-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-callacy-automates-front-desk-tradies-australia</loc>
+    <loc>https://callacy.com/au/blog/how-callacy-automates-front-desk-tradies-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-does-an-ai-receptionist-work</loc>
+    <loc>https://callacy.com/au/blog/how-does-an-ai-receptionist-work</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/how-to-customize-ai-receptionist-for-your-business</loc>
+    <loc>https://callacy.com/au/blog/how-to-customize-ai-receptionist-for-your-business</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/johnni-ai-alternatives-call-answering-service</loc>
+    <loc>https://callacy.com/au/blog/johnni-ai-alternatives-call-answering-service</loc>
     <lastmod>2026-07-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/quote-followups-ai-australian-tradies</loc>
+    <loc>https://callacy.com/au/blog/quote-followups-ai-australian-tradies</loc>
     <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/top-ai-receptionist-software-for-hr-departments</loc>
+    <loc>https://callacy.com/au/blog/top-ai-receptionist-software-for-hr-departments</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/top-ai-voice-solutions-for-customer-service-australia</loc>
+    <loc>https://callacy.com/au/blog/top-ai-voice-solutions-for-customer-service-australia</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/virtual-receptionist-cost</loc>
+    <loc>https://callacy.com/au/blog/virtual-receptionist-cost</loc>
     <lastmod>2026-07-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/what-is-ai-powered-scheduling-software</loc>
+    <loc>https://callacy.com/au/blog/what-is-ai-powered-scheduling-software</loc>
     <lastmod>2026-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://callacy.com.au/blog/why-businesses-switching-ai-receptionists-2026</loc>
+    <loc>https://callacy.com/au/blog/why-businesses-switching-ai-receptionists-2026</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://callacy.com.au/blog/why-outbound-calls-fail-inbound-ai-fixes-it</loc>
+    <loc>https://callacy.com/au/blog/why-outbound-calls-fail-inbound-ai-fixes-it</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://callacy.com/au/industries/automative</loc>
+    <lastmod>2026-08-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>
