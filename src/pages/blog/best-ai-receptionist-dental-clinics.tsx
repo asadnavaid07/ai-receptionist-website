@@ -1,7 +1,9 @@
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
 import { Link } from 'wouter';
+import { Phone } from "lucide-react";
+import BlogHero from "@/components/blog/BlogHero";
+import BlogArticleSidebar from "@/components/blog/BlogArticleSidebar";
 
 import { useSEO } from "@/lib/seo";
 const headings = [
@@ -36,16 +38,17 @@ export default function BestAIReceptionistDentalClinics() {
 
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white text-black dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed dark:text-white">
         <PublicHeader />
+        <BlogHero category="Dental AI Receptionist Guide" categoryIcon={<Phone className="w-3.5 h-3.5" />} title="Best AI Receptionist for Dental Clinics in 2026" deck="Compare the best AI receptionists for dental clinics in 2026, including pricing, Dentrix and Open Dental integration, ROI, and the right fit for your practice." datePublished="2026-06-08" image={{ src: "/BlogPictures/best-ai-receptionist-dental-clinics.webp", alt: "Best AI receptionist for dental clinics" }} />
 
-        <main className="relative pt-28 pb-20">
+        <main className="relative py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex gap-10 items-start">
 
               <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
 
-                <div className="not-prose mb-10">
+                <div className="hidden">
                   <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
                     ← Back to Blog
                   </Link>
@@ -65,7 +68,7 @@ export default function BestAIReceptionistDentalClinics() {
                   src="/BlogPictures/best-ai-receptionist-dental-clinics.webp"
                   alt="Best AI receptionist for dental clinics"
                   title="Best AI receptionist for dental clinics"
-                  className="w-full rounded-2xl shadow-xl"
+                  className="hidden"
                 />
 
                 <p>
@@ -570,11 +573,7 @@ export default function BestAIReceptionistDentalClinics() {
 
               </article>
 
-              <aside className="hidden lg:block w-64 flex-shrink-0">
-                <div className="sticky top-32">
-                  <TableOfContents  />
-                </div>
-              </aside>
+              <BlogArticleSidebar items={headings.map(({ id, title }) => ({ id, label: title }))} url="https://callacy.com/blog/best-ai-receptionist-dental-clinics" title="Best AI Receptionist for Dental Clinics in 2026" />
             </div>
           </div>
         </main>

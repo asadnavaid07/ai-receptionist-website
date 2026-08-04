@@ -4,6 +4,8 @@ import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 
 const TOC_ITEMS = [
   { id: "key-takeaways", label: "Key Takeaways" },
@@ -40,11 +42,11 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <aside className="blog-sidebar-scroll hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start  overflow-y-auto overscroll-contain pb-4"><nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
         Contents
       </div>
-      <ol className="flex flex-col gap-0.5">
+      <ol className="max-h-[260px] overflow-y-auto overscroll-contain scroll-smooth flex flex-col gap-0.5 pr-1">
         {TOC_ITEMS.map(({ id, label }, i) => (
           <li key={id}>
             <button
@@ -63,7 +65,7 @@ function StickyTOC() {
           </li>
         ))}
       </ol>
-    </nav>
+    </nav><BlogTrialCTA /><BlogShare url="https://callacy.com/blog/ai-voice-receptionist-for-hvac-in-2026" title="AI Voice Receptionist for HVAC in 2026" /></aside>
   );
 }
 
@@ -136,7 +138,8 @@ export default function AIVoiceReceptionistForHvacIn2026() {
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
-        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+        <BlogHero category="HVAC AI Receptionist Guide" categoryIcon={<Phone className="w-3.5 h-3.5" />} title="AI Voice Receptionist for HVAC in 2026" deck="Compare the best AI voice receptionists for HVAC companies in 2026, including Callacy, Smith.ai, Rosie, Ruby, PATLive, and AnswerConnect." datePublished="2026-05-19" image={{ src: "/BlogPictures/ai-voice-receptionist-for-hvac-in-2026.webp", alt: "AI voice receptionist for HVAC companies" }} />
+        <nav className="hidden" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
             <li><Link href="/" className="hover:text-red-600 transition-colors">Home</Link></li>
             <li className="text-gray-400 dark:text-gray-600">&gt;</li>
@@ -146,8 +149,8 @@ export default function AIVoiceReceptionistForHvacIn2026() {
           </ol>
         </nav>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
-          <article className="flex-1 min-w-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
+          <article className="flex-1 min-w-0 max-w-4xl"><div className="hidden">
             <Link href="/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
               &lt;- Back to Blog
             </Link>
@@ -178,6 +181,7 @@ export default function AIVoiceReceptionistForHvacIn2026() {
               <span>12 min read</span>
               <span>*</span>
               <span>United States</span>
+            </div>
             </div>
 
             <div className="rounded-xl border-l-4 border-rose-500 bg-rose-50 dark:bg-rose-950/20 px-6 py-5 mb-8 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-200">
