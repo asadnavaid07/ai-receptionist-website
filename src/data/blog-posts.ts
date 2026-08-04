@@ -252,7 +252,7 @@ export const blogPosts = [
     readTime: "12 min",
   },
   {
-    slug: "/blog/-ai-powered-chatbots-help-businesses",
+    slug: "/blog/ai-powered-chatbots-help-businesses",
     title: "AI-Powered Chatbots Help Businesses in 2026",
     excerpt: "Learn how AI chatbots cut response times, lower support costs, and improve customer data, plus where they fall short and when voice AI makes more sense.",
     icon: MessageSquare,
