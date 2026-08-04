@@ -256,6 +256,7 @@ const HvacTechniciansSchedulingAIBooking=lazy(()=>import("@/pages/blog/hvac-tech
 const InboundVsOutboundAICallingSmallBusinessGuide=lazy(()=>import("@/pages/blog/inbound-vs-outbound-ai-calling-small-business-guide"));
 const AutomatingOutboundAICallWorkflowsLeadFollowUp=lazy(()=>import("@/pages/blog/automating-outbound-ai-call-workflows-lead-follow-up"));
 const WhyOutboundCallsFailInboundAIFixesIt = lazy(() => import("@/pages/blog/why-outbound-calls-fail-inbound-ai-fixes-it"));
+const AIAutomationStopsBadOutboundLeads = lazy(() => import("@/pages/blog/ai-automation-stops-bad-outbound-leads"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -952,6 +953,7 @@ export default function App() {
           <Route path="/au/blog/inbound-vs-outbound-ai-calling-small-business-guide">{() => <InboundVsOutboundAICallingSmallBusinessGuide />}</Route>
           <Route path="/au/blog/automating-outbound-ai-call-workflows-lead-follow-up">{() => <AutomatingOutboundAICallWorkflowsLeadFollowUp />}</Route>
           <Route path="/au/blog/why-outbound-calls-fail-inbound-ai-fixes-it">{() => <WhyOutboundCallsFailInboundAIFixesIt />}</Route>
+          <Route path="/au/blog/ai-automation-stops-bad-outbound-leads">{() => <AIAutomationStopsBadOutboundLeads />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>

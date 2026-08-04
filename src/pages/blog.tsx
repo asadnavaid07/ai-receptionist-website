@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/ai-automation-stops-bad-outbound-leads",
+    title: "How AI Automation Stops Bad Outbound Leads",
+    excerpt: "See how AI outbound calling filters bad leads, automates follow-ups, and cuts admin work, so Australian sales teams spend less time chasing dead ends.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Outbound Calling",
+    readTime: "18 min",
+  },{
     slug: "/au/blog/why-outbound-calls-fail-inbound-ai-fixes-it",
     title: "Why 80% of Outbound Calls Fail (And What to Fix First)",
     excerpt: "Outbound calling has structural problems most businesses can't out-script. See why inbound AI is the higher-ROI fix, and how to actually set it up.",
