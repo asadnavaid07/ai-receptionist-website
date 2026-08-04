@@ -1,1 +1,4 @@
+# Slug fix: old URL had a stray leading hyphen. Preserve any indexed links.
+/blog/-ai-powered-chatbots-help-businesses  /blog/ai-powered-chatbots-help-businesses  301
+
 /* /index.html 200
