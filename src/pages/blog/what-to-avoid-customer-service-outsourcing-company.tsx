@@ -4,6 +4,8 @@ import { Link } from "wouter";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
+import BlogHero from "@/components/blog/BlogHero";
 
 const TOC_ITEMS = [
   { id: "key-takeaways", label: "Key Takeaways" },
@@ -39,9 +41,10 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+    <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">Contents</div>
-      <ol className="flex flex-col gap-0.5">
+      <ol className="max-h-[260px] overflow-y-auto overscroll-contain scroll-smooth flex flex-col gap-0.5 pr-1">
         {TOC_ITEMS.map(({ id, label }, index) => (
           <li key={id}>
             <button onClick={() => scrollTo(id)} className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${activeId === id ? "bg-red-500/10" : ""}`}>
@@ -52,6 +55,9 @@ function StickyTOC() {
         ))}
       </ol>
     </nav>
+    <BlogTrialCTA />
+    <BlogShare url="https://callacy.com/blog/mistakes-to-avoid-customer-service-outsourcing" title="5 Big Mistakes to Avoid Before Outsourcing Customer Service" />
+    </aside>
   );
 }
 
@@ -99,7 +105,8 @@ export default function WhatToAvoidCustomerServiceOutsourcingCompany() {
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp" />
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+        <BlogHero category="Outsourcing Mistakes" categoryIcon={<AlertTriangle className="w-3.5 h-3.5" />} title="5 Big Mistakes to Avoid Before Outsourcing Customer Service" deck="The costly vendor, compliance, coverage, and contract mistakes businesses should catch before outsourcing customer service." datePublished="2026-06-30" image={{ src: "/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp", alt: "Five mistakes to avoid before outsourcing customer service" }} />
+        <nav className="hidden" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
             <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li><li>›</li>
             <li><a href="/blog" className="hover:text-red-600 transition-colors">Blog</a></li><li>›</li>
@@ -108,12 +115,12 @@ export default function WhatToAvoidCustomerServiceOutsourcingCompany() {
         </nav>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
-          <article className="flex-1 min-w-0">
+          <article className="flex-1 min-w-0 max-w-4xl">
             <a href="/blog" className="flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
-            <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6"><AlertTriangle className="w-3.5 h-3.5" />Outsourcing Mistakes</div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">5 Big Mistakes to Avoid Before Outsourcing Customer Service</h1>
-            <img src="/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp" alt="Five mistakes to avoid before outsourcing customer service" className="rounded-md w-full my-4" />
-            <div className="flex flex-wrap items-center gap-3 text-[13px] text-gray-500 dark:text-gray-400 mb-8 pb-6 border-b border-gray-200 dark:border-white/10">
+            <div className="hidden"><AlertTriangle className="w-3.5 h-3.5" />Outsourcing Mistakes</div>
+            <h1 className="hidden">5 Big Mistakes to Avoid Before Outsourcing Customer Service</h1>
+            <img src="/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp" alt="Five mistakes to avoid before outsourcing customer service" className="hidden" />
+            <div className="hidden">
               <span className="flex items-center gap-2"><span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>By Callacy Team</span><span>•</span><span>Published on June 30, 2026</span><span>•</span><span>9 min read</span>
             </div>
 

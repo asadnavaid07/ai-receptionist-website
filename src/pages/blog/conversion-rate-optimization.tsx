@@ -2,6 +2,9 @@ import { useState, useEffect, useRef } from "react";
 import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import { useSEO } from "@/lib/seo";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
+import BlogHero from "@/components/blog/BlogHero";
+import { TrendingUp } from "lucide-react";
 
 const DEMO_SCRIPT = [
   { start: 0,   end: 6,   speaker: 'ai'     as const, text: "Thank you for calling Brightline Roofing. This is Ava, your AI receptionist. How can I help you today?" },
@@ -201,8 +204,9 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="smb-toc-sidebar">
-      <div className="smb-toc-heading">Contents</div>
+    <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+    <nav className="smb-toc-sidebar !block !w-full !static">
+      <div className="smb-toc-heading">Table of Contents</div>
       <ol className="smb-toc-list">
         {TOC_ITEMS.map(({ id, label }, i) => (
           <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
@@ -214,6 +218,9 @@ function StickyTOC() {
         ))}
       </ol>
     </nav>
+    <BlogTrialCTA />
+    <BlogShare url="https://callacy.com/blog/conversion-rate-optimization" title="Conversion Rate Optimization" />
+    </aside>
   );
 }
 
@@ -304,7 +311,7 @@ export default function ConversionRateOptimization() {
         }
         .smb-page * { box-sizing: border-box; margin: 0; padding: 0; }
         .smb-page {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+font-family: var(--font-sans);
           background: var(--bg-soft);
           color: var(--text);
           line-height: 1.7;
@@ -653,7 +660,8 @@ export default function ConversionRateOptimization() {
           padding-bottom: 12px;
           border-bottom: 1px solid var(--border);
         }
-        .smb-toc-list {
+.smb-toc-list {
+          max-height: 260px; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(169,50,38,0.42) transparent;
           list-style: none;
           padding: 0; margin: 0;
           display: flex; flex-direction: column; gap: 1px;
@@ -724,6 +732,8 @@ export default function ConversionRateOptimization() {
       `}</style>
 
       <PublicHeader />
+      <BlogHero category="Conversion Optimization" categoryIcon={<TrendingUp className="w-3.5 h-3.5" />} title="Conversion Rate Optimization" deck="A practical guide to improving conversion rates with clearer customer journeys, better testing, and faster lead response." datePublished="2026-07-02" image={{ src: "/BlogPictures/conversion-rate-optimization.webp", alt: "Conversion rate optimization guide" }} />
+      <style>{`.smb-container > .smb-breadcrumb, .smb-container > .smb-back-link, .smb-container > h1, .smb-container > img, .smb-container > .smb-post-meta { display: none; }`}</style>
       <div className="smb-page">
         <div className="smb-outer-wrap">
           <div className="smb-container">

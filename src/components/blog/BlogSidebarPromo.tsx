@@ -6,21 +6,29 @@ import { Link } from "wouter";
 // `href` lets locale pages point at their own home, e.g. "/au".
 export function BlogTrialCTA({ href = "/" }: { href?: string } = {}) {
   return (
-    <div className="mt-4 rounded-2xl bg-gradient-to-b from-red-600 to-red-800 p-5 text-center text-white shadow-lg shadow-red-900/20">
-      <img
-        src="/logo-64.webp"
-        alt="Callacy"
-        width={48}
-        height={48}
-        className="mx-auto mb-3 h-12 w-12 object-contain"
-      />
+    <div
+      className="relative isolate flex w-full flex-col items-center overflow-hidden rounded-2xl bg-gradient-to-b from-red-600 to-red-800 !p-5 text-center text-white shadow-lg shadow-red-900/20"
+      style={{ marginTop: 20 }}
+    >
+      <div className="mb-3 flex h-12 w-12 flex-none items-center justify-center self-center overflow-hidden rounded-xl bg-white/10">
+        <img
+          src="/logo-64.webp"
+          alt="Callacy"
+          width={48}
+          height={48}
+          className="!m-0 h-12 w-12 object-contain"
+        />
+      </div>
       <div className="text-[18px] font-bold leading-tight">Want to try Callacy?</div>
       <div className="mx-auto my-2.5 h-[3px] w-7 rounded-full bg-white/85" />
-      <p className="mb-4 text-[12.5px] text-white/90">
+      <p className="!mb-4 text-[12.5px] leading-relaxed !text-white/90">
         Enjoy a <strong className="font-bold">30-Day</strong> Free Trial
       </p>
 
-      <div className="mb-2.5 flex items-center gap-2 rounded-xl bg-white px-3 py-2.5">
+      <div
+        className="flex min-h-10 w-full items-center gap-2 rounded-xl bg-white px-3 py-2.5"
+        style={{ marginBottom: 10 }}
+      >
         <Mail className="h-[15px] w-[15px] flex-shrink-0 text-gray-400" aria-hidden="true" />
         <input
           type="email"
@@ -32,7 +40,7 @@ export function BlogTrialCTA({ href = "/" }: { href?: string } = {}) {
 
       <Link
         href={href}
-        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13px] font-bold text-red-700 shadow transition hover:-translate-y-px"
+        className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13px] font-bold text-red-700 shadow transition hover:-translate-y-px"
       >
         Get Started for Free
         <ArrowRight className="h-4 w-4" />
@@ -60,7 +68,7 @@ export function BlogShare({ url, title }: BlogShareProps) {
   ];
 
   return (
-    <div className="mt-5 border-t border-gray-200 pt-4 dark:border-white/10">
+    <div className="border-t border-gray-200 pt-4 dark:border-white/10" style={{ marginTop: 20, paddingBottom: 8 }}>
       <div className="mb-2.5 text-sm text-gray-500 dark:text-gray-400">Share this content</div>
       <div className="flex items-center gap-2">
         {networks.map(({ name, Icon, href }) => (

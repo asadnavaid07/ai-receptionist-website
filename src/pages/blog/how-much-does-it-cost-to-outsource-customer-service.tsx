@@ -4,6 +4,8 @@ import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
+import BlogHero from "@/components/blog/BlogHero";
 
 const TOC_ITEMS = [
   { id: "cost-breakdown", label: "Human Agents vs Callacy AI" },
@@ -42,11 +44,12 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+    <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
         Contents
       </div>
-      <ol className="flex flex-col gap-0.5">
+      <ol className="max-h-[260px] overflow-y-auto overscroll-contain scroll-smooth flex flex-col gap-0.5 pr-1">
         {TOC_ITEMS.map(({ id, label }, i) => (
           <li key={id}>
             <button
@@ -66,6 +69,9 @@ function StickyTOC() {
         ))}
       </ol>
     </nav>
+    <BlogTrialCTA />
+    <BlogShare url="https://callacy.com/blog/how-much-does-it-cost-to-outsource-customer-service" title="How Much Does It Cost to Outsource Customer Service in 2026?" />
+    </aside>
   );
 }
 
@@ -127,9 +133,10 @@ export default function HowMuchDoesItCostToOutsourceCustomerService() {
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+        <BlogHero category="Customer Service Costs" categoryIcon={<DollarSign className="w-3.5 h-3.5" />} title="How Much Does It Cost to Outsource Customer Service in 2026?" deck="Real 2026 pricing for outsourced customer service models, hidden costs, and how to calculate your actual budget before signing anything." datePublished="2026-06-29" image={{ src: "/BlogPictures/how-much-does-it-cost-to-outsource-customer-service.webp", alt: "Customer service outsourcing cost comparison" }} />
 
         {/* Breadcrumb */}
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
+        <nav className="hidden" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
             <li><a href="/" className="hover:text-red-600 transition-colors">Home</a></li>
             <li className="text-gray-400 dark:text-gray-600">›</li>
@@ -140,7 +147,8 @@ export default function HowMuchDoesItCostToOutsourceCustomerService() {
         </nav>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
-          <article className="flex-1 min-w-0">
+          <article className="flex-1 min-w-0 max-w-4xl">
+            <div className="hidden">
             <a href="/blog" className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
 
             <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-6">
@@ -167,6 +175,7 @@ export default function HowMuchDoesItCostToOutsourceCustomerService() {
               <span>Published on June 29, 2026</span>
               <span>•</span>
               <span>15 min read</span>
+            </div>
             </div>
 
             <div className="rounded-xl border-l-4 border-rose-500 bg-rose-50 dark:bg-rose-950/20 px-6 py-5 mb-8 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-200">

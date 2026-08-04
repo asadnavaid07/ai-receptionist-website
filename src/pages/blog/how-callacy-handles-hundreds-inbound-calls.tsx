@@ -3,6 +3,9 @@ import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
 import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
+import BlogHero from "@/components/blog/BlogHero";
+import { Phone } from "lucide-react";
 
 const TOC_ITEMS = [
   { id: "takeaways",       label: "Key Takeaways" },
@@ -59,8 +62,9 @@ function StickyTOC() {
   };
 
   return (
-    <nav className="smb-toc-sidebar">
-      <div className="smb-toc-heading">Contents</div>
+    <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+    <nav className="smb-toc-sidebar !block !w-full !static">
+      <div className="smb-toc-heading">Table of Contents</div>
       <ol className="smb-toc-list">
         {TOC_ITEMS.map(({ id, label }, i) => (
           <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
@@ -72,6 +76,9 @@ function StickyTOC() {
         ))}
       </ol>
     </nav>
+    <BlogTrialCTA />
+    <BlogShare url="https://callacy.com/blog/how-callacy-handles-hundreds-inbound-calls" title="How Callacy Handles Hundreds of Inbound Calls" />
+    </aside>
   );
 }
 
@@ -106,7 +113,7 @@ export default function HowCallacyHandlesHundredsInboundCalls() {
           --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
         }
         .smb-page * { box-sizing: border-box; margin: 0; padding: 0; }
-        .smb-page { font-family: 'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+        .smb-page { font-family: var(--font-sans); background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
         .smb-outer-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px; display: flex; gap: 48px; align-items: flex-start; }
         .smb-container { flex: 1; min-width: 0; background: var(--bg); padding: 48px 56px 80px; }
         .smb-breadcrumb { font-size: 13px; color: var(--text-light); margin-bottom: 24px; }
@@ -181,7 +188,7 @@ export default function HowCallacyHandlesHundredsInboundCalls() {
         .smb-faq-a p { margin: 0; font-size: 15px; color: var(--text-muted); line-height: 1.7; }
         .smb-toc-sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; margin-top: 48px; }
         .smb-toc-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-        .smb-toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1px; }
+        .smb-toc-list { list-style: none; padding: 0 6px 0 0; margin: 0; display: flex; flex-direction: column; gap: 1px; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(169,50,38,0.42) transparent; }
         .smb-toc-list li button { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 7px 8px; border-radius: 6px; transition: background 0.15s; font-family: inherit; }
         .smb-toc-list li button:hover { background: rgba(169,50,38,0.06); }
         .smb-toc-num { font-size: 10px; color: var(--text-light); flex-shrink: 0; margin-top: 2px; transition: color 0.15s; }
@@ -217,6 +224,8 @@ export default function HowCallacyHandlesHundredsInboundCalls() {
       `}</style>
 
       <PublicHeader />
+      <BlogHero category="Inbound Call Automation" categoryIcon={<Phone className="w-3.5 h-3.5" />} title="How Callacy Handles Hundreds of Inbound Calls" deck="See how Callacy answers every inbound call simultaneously, around the clock, without queues, voicemail, or lost lead details." datePublished="2026-07-02" image={{ src: "/BlogPictures/how-callacy-handles-hundreds-inbound-calls.webp", alt: "Callacy handling hundreds of inbound calls simultaneously" }} />
+      <style>{`.smb-container > .smb-breadcrumb, .smb-container > .smb-back-link, .smb-container > h1, .smb-container > img, .smb-container > .smb-post-meta { display: none; }`}</style>
       <div className="smb-page">
         <div className="smb-outer-wrap">
           <div className="smb-container">
