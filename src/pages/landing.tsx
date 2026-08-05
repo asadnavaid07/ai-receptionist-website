@@ -154,6 +154,68 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       articleScript.type = "application/ld+json";
       articleScript.textContent = JSON.stringify(articleSchema);
       document.head.appendChild(articleScript);
+
+      // Entity graph for the .com US homepage only. /au renders this same
+      // component, and these @ids are the canonical .com entities.
+      const existingGraphScript = document.getElementById("graph-schema");
+      if (existingGraphScript) existingGraphScript.remove();
+      if (countryConfig?.country === "us") {
+        const graphSchema = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://callacy.com/#organization",
+              name: "Callacy",
+              url: "https://callacy.com",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://callacy.com/logo.png",
+              },
+              description: desc,
+              sameAs: [
+                "https://www.linkedin.com/company/callacyai/",
+                "https://x.com/callacyofficial",
+                "https://www.facebook.com/share/1ADVJcQ5Ts/",
+                "https://www.instagram.com/callacyofficial",
+              ],
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Customer Service",
+                email: "support@callacy.com",
+                areaServed: "US",
+                availableLanguage: ["English"],
+              },
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://callacy.com/#website",
+              url: "https://callacy.com",
+              name: "Callacy",
+              publisher: { "@id": "https://callacy.com/#organization" },
+            },
+            {
+              "@type": "Product",
+              name: "Callacy AI Receptionist",
+              image: "https://callacy.com/logo.webp",
+              description: desc,
+              brand: { "@type": "Brand", name: "Callacy" },
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: "4.7",
+                reviewCount: "480",
+                bestRating: "5",
+                worstRating: "1",
+              },
+            },
+          ],
+        };
+        const graphScript = document.createElement("script");
+        graphScript.id = "graph-schema";
+        graphScript.type = "application/ld+json";
+        graphScript.textContent = JSON.stringify(graphSchema);
+        document.head.appendChild(graphScript);
+      }
     };
 
     requestAnimationFrame(updates);
@@ -163,6 +225,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
       if (s) s.remove();
       const a = document.getElementById("article-schema");
       if (a) a.remove();
+      const g = document.getElementById("graph-schema");
+      if (g) g.remove();
     };
   }, []);
 

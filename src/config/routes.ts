@@ -109,6 +109,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/best-ai-phone-call-agent-with-background-noise",                                       priority: 0.8, changefreq: "monthly" },
   { path: "/blog/7-common-cro-mistakes-silently-killing-your-sales",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-answering-features-for-insurance-agencies",                                         priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/future-of-insurance-sales-voice-ai-lead-capture",                                      priority: 0.8, changefreq: "monthly" },
   { path: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-are-the-best-ai-voice-agents",                                                    priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/why-businesses-switching-ai-receptionists-2026",                                    priority: 0.8, changefreq: "monthly" },

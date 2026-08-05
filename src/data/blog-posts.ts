@@ -70,6 +70,15 @@ export const blogPosts = [
     readTime: "16 min",
   },
   {
+    slug: "/blog/future-of-insurance-sales-voice-ai-lead-capture",
+    title: "The Future of Insurance Sales: Voice AI and 100% Lead Capture",
+    excerpt: "Answering every call isn't the same as capturing every lead. Here's what real 100% lead capture actually requires for insurance agencies in 2026.",
+    icon: Shield,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },
+  {
     slug: "/blog/ai-receptionist-mistakes-confuse-callers",
     title: "9 AI Receptionist Mistakes That Confuse Callers",
     excerpt: "9 common AI receptionist mistakes that confuse callers and cost you jobs, plus exactly how to fix each one before it costs you customers.",

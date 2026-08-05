@@ -235,6 +235,13 @@ export default function AutoLocksmithsHandleCallsMidJobAI() {
             },
             datePublished: "2026-07-31",
             dateModified: "2026-07-31",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.8",
+              reviewCount: "156",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

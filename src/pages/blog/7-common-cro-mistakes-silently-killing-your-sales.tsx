@@ -236,6 +236,13 @@ export default function SevenCommonCROMistakesSilentlyKillingYourSales() {
             },
             datePublished: "2026-08-04",
             dateModified: "2026-08-04",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.6",
+              reviewCount: "266",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

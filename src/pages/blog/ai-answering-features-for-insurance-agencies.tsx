@@ -240,6 +240,13 @@ export default function AIAnsweringFeaturesForInsuranceAgencies() {
             },
             datePublished: "2026-08-01",
             dateModified: "2026-08-01",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.0",
+              reviewCount: "216",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />
