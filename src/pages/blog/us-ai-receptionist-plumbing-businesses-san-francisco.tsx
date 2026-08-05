@@ -1,6 +1,9 @@
-﻿import PublicFooter from '@/components/layout/public-footer';
+﻿import { useEffect, useRef, useState } from "react";
+import { Wrench } from "lucide-react";
+import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -21,6 +24,97 @@ const headings = [
   { id: "final-thoughts", title: "Final Thoughts" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/ai-receptionist-plumbing-businesses-san-francisco"
+        title="AI Receptionist for Plumbing Businesses in San Francisco"
+      />
+    </div>
+  );
+}
+
 export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
   useSEO({ title: "AI Receptionist for Plumbing Businesses in San Francisco | Callacy", description: "Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company.", canonical: "https://callacy.com/blog/ai-receptionist-plumbing-businesses-san-francisco" });
 
@@ -34,39 +128,27 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Industry"
+          categoryIcon={<Wrench className="w-3.5 h-3.5" />}
+          title="AI Receptionist for Plumbing Businesses in San Francisco"
+          deck="Find the best AI receptionist for plumbing businesses in San Francisco. Capture more emergency calls, book jobs 24/7, integrate with ServiceTitan, and grow your Bay Area plumbing company."
+          datePublished="2026-06-10"
+          image={{
+            src: "/BlogPictures/ai-receptionist-plumbing-businesses-san-francisco.webp",
+            alt: "AI Receptionist for Plumbing Businesses in San Francisco",
+            title: "AI Receptionist for Plumbing Businesses in San Francisco",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-medium">
-                      Industry
-                    </span>
-                    <span className="text-sm text-muted-foreground">30 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    AI Receptionist for Plumbing Businesses in San Francisco
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 10, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/ai-receptionist-plumbing-businesses-san-francisco.webp"
-                  alt="AI Receptionist for Plumbing Businesses in San Francisco"
-                  title="AI Receptionist for Plumbing Businesses in San Francisco"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -115,12 +197,12 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
 
                 <h3>Rising Call Volumes Without Growing Office Teams</h3>
                 <p>
-                  The cost of adding a full-time SF receptionist now ranges from $47,000 to $62,000, fully loaded. Most growing Bay Area plumbing operations can't justify that hire on call volume alone, but they also can't keep up without help. AI fills the gap without requiring a payroll line. For a full breakdown of what AI answering costs versus traditional human reception, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone answering service for US businesses</Link>.
+                  The cost of adding a full-time SF receptionist now ranges from $47,000 to $62,000, fully loaded. Most growing Bay Area plumbing operations can't justify that hire on call volume alone, but they also can't keep up without help. AI fills the gap without requiring a payroll line. For a full breakdown of what AI answering costs versus traditional human reception, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering service for US businesses</Link>.
                 </p>
 
                 <h3>Increased Demand for After-Hours Support</h3>
                 <p>
-                  Burst pipes don't respect business hours. Atmospheric river storms hit the Bay Area at 2 a.m. as easily as 2 p.m. The plumber who captures the after-hours call wins the customer and often wins the next ten years of their plumbing work. Our breakdown of <Link href="/blog/2am-missed-calls-no-answer" className="text-violet-600 dark:text-violet-400 hover:underline">what happens when a 2 AM call goes unanswered</Link> makes the revenue case in full.
+                  Burst pipes don't respect business hours. Atmospheric river storms hit the Bay Area at 2 a.m. as easily as 2 p.m. The plumber who captures the after-hours call wins the customer and often wins the next ten years of their plumbing work. Our breakdown of <Link href="/blog/2am-missed-calls-no-answer" className="text-red-600 dark:text-red-400 hover:underline">what happens when a 2 AM call goes unanswered</Link> makes the revenue case in full.
                 </p>
 
                 <h3>Faster Lead Response Expectations</h3>
@@ -213,7 +295,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
 
                 <h3>The Technology Behind AI Call Answering</h3>
                 <p>
-                  Modern AI receptionists use real-time speech recognition (Deepgram, OpenAI Whisper, AssemblyAI), large language models for conversation handling (GPT-4o, Claude), and natural-sounding text-to-speech (ElevenLabs, Cartesia). End-to-end latency under 700 milliseconds is now standard, fast enough that most callers don't recognize they're talking to an AI. For a deep dive into the technology powering these systems, see our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-violet-600 dark:text-violet-400 hover:underline">how to build an AI voice agent</Link>.
+                  Modern AI receptionists use real-time speech recognition (Deepgram, OpenAI Whisper, AssemblyAI), large language models for conversation handling (GPT-4o, Claude), and natural-sounding text-to-speech (ElevenLabs, Cartesia). End-to-end latency under 700 milliseconds is now standard, fast enough that most callers don't recognize they're talking to an AI. For a deep dive into the technology powering these systems, see our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link>.
                 </p>
 
                 <h3>Natural Voice Conversations vs Traditional Phone Trees</h3>
@@ -248,7 +330,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                   <li><strong>Multi-location support</strong> for plumbing operations covering SF plus East Bay (Oakland, Berkeley), the Peninsula (San Mateo, Redwood City), South Bay (San Jose, Santa Clara), and the broader Bay Area.</li>
                 </ul>
                 <p>
-                  For a broader checklist of what separates good from great AI phone answering platforms, see our full guide to the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI answering service</Link> for US businesses.
+                  For a broader checklist of what separates good from great AI phone answering platforms, see our full guide to the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI answering service</Link> for US businesses.
                 </p>
 
                 {/* Section 7 */}
@@ -304,7 +386,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                   LeadTruffle (AI-first lead capture across Thumbtack, Angi, Yelp, Google LSA). My AI Front Desk (Zapier integration depth, 9,000+ app connections). MyBusinessFlow (combines local SEO with AI voice agent for small plumbing). Trillet (speed and simplicity focus). Air AI (long-form conversation depth). Dialpad AI (multi-team management for growing operations).
                 </p>
                 <p>
-                  For a comprehensive comparison of the top AI voice platforms across all US industries, see our guide to <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-violet-600 dark:text-violet-400 hover:underline">what are the best AI voice agents</Link> in 2026.
+                  For a comprehensive comparison of the top AI voice platforms across all US industries, see our guide to <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">what are the best AI voice agents</Link> in 2026.
                 </p>
 
                 {/* Section 8 */}
@@ -313,7 +395,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                 <div className="not-prose overflow-x-auto">
                   <table className="w-full text-sm border-collapse rounded-xl overflow-hidden shadow-md">
                     <thead>
-                      <tr className="bg-violet-600 text-white">
+                      <tr className="bg-red-600 text-white">
                         <th className="px-4 py-3 text-left font-semibold">Category</th>
                         <th className="px-4 py-3 text-left font-semibold">AI Receptionist</th>
                         <th className="px-4 py-3 text-left font-semibold">Traditional Reception Desk</th>
@@ -365,7 +447,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                 </div>
 
                 <p>
-                  The honest read: AI dominates plumbing in terms of availability, cost, and consistency. Human staff still win on emotional nuance and complex commercial bid handling. The strongest Bay Area plumbing operations now use both, with AI handling the routine 80% of inbound calls and humans focusing on the 20% that need genuine judgment. For a broader look at how AI compares to human employees across the full range of business communication tasks, see our analysis of <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-violet-600 dark:text-violet-400 hover:underline">the best AI receptionist for small businesses in 2026</Link>.
+                  The honest read: AI dominates plumbing in terms of availability, cost, and consistency. Human staff still win on emotional nuance and complex commercial bid handling. The strongest Bay Area plumbing operations now use both, with AI handling the routine 80% of inbound calls and humans focusing on the 20% that need genuine judgment. For a broader look at how AI compares to human employees across the full range of business communication tasks, see our analysis of <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">the best AI receptionist for small businesses in 2026</Link>.
                 </p>
 
                 {/* Section 9 */}
@@ -379,7 +461,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                   <li><strong>Multi-location service providers</strong> operating across SF, San Jose, Oakland, Sacramento, and Fresno who need a consistent customer experience without proportional staffing for reception.</li>
                 </ul>
                 <p>
-                  Home services businesses of all types are seeing strong AI adoption in 2026. If you're evaluating AI reception across a broader home services operation, our guide to <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-violet-600 dark:text-violet-400 hover:underline">how to choose the best AI receptionist for home services</Link> covers the full contractor context.
+                  Home services businesses of all types are seeing strong AI adoption in 2026. If you're evaluating AI reception across a broader home services operation, our guide to <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link> covers the full contractor context.
                 </p>
 
                 {/* Section 10 */}
@@ -421,7 +503,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                   <li><strong>Growth is outpacing administrative capacity.</strong> If you're hitting capacity ceilings that require hiring to grow further, AI lifts the ceiling without adding fixed cost.</li>
                 </ul>
                 <p>
-                  For a broader checklist of the warning signs that indicate your business needs AI reception now, see our guide to the <Link href="/blog/signs-your-business-needs-ai-receptionist" className="text-violet-600 dark:text-violet-400 hover:underline">top signs your business needs an AI receptionist right now</Link>.
+                  For a broader checklist of the warning signs that indicate your business needs AI reception now, see our guide to the <Link href="/blog/signs-your-business-needs-ai-receptionist" className="text-red-600 dark:text-red-400 hover:underline">top signs your business needs an AI receptionist right now</Link>.
                 </p>
 
                 {/* Section 12 */}
@@ -447,7 +529,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
 
                 <h3>Failing to Test Real Customer Scenarios</h3>
                 <p>
-                  Vendor demos are smooth, scripted conversations. Test with real Bay Area customer recordings including thick accents, background noise from active flooding, kids in the background, and emotional callers. If the AI breaks under realistic conditions, find that out before deployment. Our breakdown of the <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone call agent with background noise handling</Link> covers how different platforms perform under real-world conditions.
+                  Vendor demos are smooth, scripted conversations. Test with real Bay Area customer recordings including thick accents, background noise from active flooding, kids in the background, and emotional callers. If the AI breaks under realistic conditions, find that out before deployment. Our breakdown of the <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-red-600 dark:text-red-400 hover:underline">best AI phone call agent with background noise handling</Link> covers how different platforms perform under real-world conditions.
                 </p>
 
                 <h3>Overlooking After-Hours Workflows</h3>
@@ -473,7 +555,7 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                   AI-powered maintenance reminders automatically run annual water heater flush campaigns, recurring drain maintenance schedules, and seasonal weatherproofing reminders.
                 </p>
                 <p>
-                  Smarter customer communication across every touchpoint, with AI orchestrating SMS, email, phone, and review responses from a single coordinated voice. For those interested in how AI outbound calling fits into this picture, see our guide to <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-violet-600 dark:text-violet-400 hover:underline">top-rated AI outbound calling software for business</Link>.
+                  Smarter customer communication across every touchpoint, with AI orchestrating SMS, email, phone, and review responses from a single coordinated voice. For those interested in how AI outbound calling fits into this picture, see our guide to <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software for business</Link>.
                 </p>
 
                 {/* Section 14 */}
@@ -491,20 +573,20 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
                   The SF Bay Area plumbing market is uniquely demanding, but it also rewards operators who solve operational problems before competitors do. AI reception is becoming basic infrastructure for Bay Area plumbing, alongside good FSM software, GPS-tracked trucks, and Yelp reputation management. The operators treating it that way in 2026 are quietly capturing market share from competitors still arguing about whether it's worth the monthly fee. By 2027, that gap will be permanent.
                 </p>
                 <p>
-                  If you're also evaluating AI tools for other SF-based operations or startup teams, see our companion guide to the <Link href="/blog/best-ai-receptionist-tools-startups-in-san-francisco" className="text-violet-600 dark:text-violet-400 hover:underline">best AI receptionist tools for startups in San Francisco</Link>. And if you want to understand the broader limitations to plan around before deploying, see our breakdown of the <Link href="/blog/5-disadvantages-of-ai" className="text-violet-600 dark:text-violet-400 hover:underline">5 disadvantages of AI</Link> that service businesses should know.
+                  If you're also evaluating AI tools for other SF-based operations or startup teams, see our companion guide to the <Link href="/blog/best-ai-receptionist-tools-startups-in-san-francisco" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist tools for startups in San Francisco</Link>. And if you want to understand the broader limitations to plan around before deploying, see our breakdown of the <Link href="/blog/5-disadvantages-of-ai" className="text-red-600 dark:text-red-400 hover:underline">5 disadvantages of AI</Link> that service businesses should know.
                 </p>
 
                 {/* CTA */}
-                <div className="not-prose mt-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 p-8 text-white text-center">
+                <div className="not-prose mt-12 rounded-2xl border border-red-500/25 bg-red-600 p-8 text-white text-center shadow-lg shadow-red-900/10">
                   <h3 className="text-2xl font-bold mb-3">Stop Losing Plumbing Jobs to Missed Calls</h3>
-                  <p className="text-violet-100 mb-6 max-w-xl mx-auto">
+                  <p className="text-white/90 mb-6 max-w-xl mx-auto">
                     Join Bay Area plumbing businesses using Callacy's AI receptionist to capture every emergency call, book jobs 24/7, and dispatch faster — at a fraction of the cost of a full-time hire.
                   </p>
                   <a
                     href="https://app.callacy.com/signup"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block bg-white text-violet-600 font-semibold px-8 py-3 rounded-xl hover:bg-violet-50 transition-colors"
+                    className="inline-block bg-white text-red-700 font-semibold px-8 py-3 rounded-xl hover:bg-red-50 transition-colors"
                   >
                     Start Free Trial →
                   </a>
@@ -512,12 +594,8 @@ export default function USAIReceptionistPlumbingBusinessesSanFrancisco() {
 
               </article>
 
-              {/* Table of Contents */}
-              <aside className="hidden xl:block w-72 flex-shrink-0 sticky top-28 self-start">
-                <TableOfContents />
-              </aside>
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

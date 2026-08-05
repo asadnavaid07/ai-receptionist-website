@@ -1,6 +1,9 @@
-﻿import PublicFooter from '@/components/layout/public-footer';
+﻿import { useEffect, useRef, useState } from "react";
+import { BookOpen } from "lucide-react";
+import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -23,6 +26,97 @@ const headings = [
   { id: "final-thoughts", title: "Final Thoughts" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/how-to-choose-best-ai-voice-agent-business"
+        title="How to Choose the Best AI Voice Agent for Your Business"
+      />
+    </div>
+  );
+}
+
 export default function USHowToChooseBestAIVoiceAgentBusiness() {
   useSEO({ title: "How to Choose the Best AI Voice Agent for Your Business | Callacy", description: "The complete buyer", canonical: "https://callacy.com/blog/how-to-choose-best-ai-voice-agent-business" });
 
@@ -38,46 +132,34 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
       
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<BookOpen className="w-3.5 h-3.5" />}
+          title="How to Choose the Best AI Voice Agent for Your Business"
+          deck="A buyer's framework for the 2026 voice AI market: what to evaluate, what to ignore, which questions reveal real value, and how to make a decision that stands the test of a year."
+          datePublished="2026-07-02"
+          image={{
+            src: "/BlogPictures/how-to-choose-best-ai-voice-agent-business.webp",
+            alt: "How to Choose the Best AI Voice Agent for Your Business",
+            title: "How to Choose the Best AI Voice Agent for Your Business",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">28 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    How to Choose the Best AI Voice Agent for Your Business
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on July 2, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/how-to-choose-best-ai-voice-agent-business.webp"
-                  alt="How to Choose the Best AI Voice Agent for Your Business"
-                  title="How to Choose the Best AI Voice Agent for Your Business"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
                   Deciding whether you need voice AI in 2026 is no longer the challenge — the market has made that clear. The real difficulty is choosing among dozens of competing platforms, all offering polished demos, similar claims, and incomparable pricing. Pick the wrong one, and you risk wasting budget and ending up with an agent who confuses callers, mishandles transfers, and slowly erodes your brand. The market shifts faster than nearly any other enterprise software. CB Insights calls voice AI the fastest-growing area in generative AI, and Gartner sees conversational AI cutting roughly $80 billion in contact centre labour costs for 2026.
                 </p>
                 <p>
-                  This surge has brought a tide of new vendors, making it critical to separate production-ready platforms from the demo-only crowd. This guide gives buyers a clear framework: what to evaluate, what to ignore, which questions reveal real value, and how to ensure your decision stands the test of a year. For a broad comparison of the platforms leading the market right now, see our guide to <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-violet-600 dark:text-violet-400 hover:underline">what are the best AI voice agents</Link> in 2026.
+                  This surge has brought a tide of new vendors, making it critical to separate production-ready platforms from the demo-only crowd. This guide gives buyers a clear framework: what to evaluate, what to ignore, which questions reveal real value, and how to ensure your decision stands the test of a year. For a broad comparison of the platforms leading the market right now, see our guide to <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">what are the best AI voice agents</Link> in 2026.
                 </p>
 
                 {/* Section 1 */}
@@ -93,7 +175,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>The Demand for Around-the-Clock Phone Coverage</h3>
                 <p>
-                  Phone calls don't follow office hours. Many business inquiries arrive during evenings, weekends, and holidays, especially in industries like trades, healthcare, hospitality, and finance. The cost of 24/7 human coverage in cities like San Francisco, New York, and Austin is prohibitive for most businesses. Voice AI fills this gap at a fraction of the cost. Our breakdown of <Link href="/blog/2am-missed-calls-no-answer" className="text-violet-600 dark:text-violet-400 hover:underline">what happens when a 2 AM call goes unanswered</Link> quantifies exactly what this coverage gap costs in real revenue.
+                  Phone calls don't follow office hours. Many business inquiries arrive during evenings, weekends, and holidays, especially in industries like trades, healthcare, hospitality, and finance. The cost of 24/7 human coverage in cities like San Francisco, New York, and Austin is prohibitive for most businesses. Voice AI fills this gap at a fraction of the cost. Our breakdown of <Link href="/blog/2am-missed-calls-no-answer" className="text-red-600 dark:text-red-400 hover:underline">what happens when a 2 AM call goes unanswered</Link> quantifies exactly what this coverage gap costs in real revenue.
                 </p>
 
                 <h3>Rising Labour Costs and Operational Efficiency Goals</h3>
@@ -114,17 +196,17 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Lead Generation and Qualification</h3>
                 <p>
-                  If the goal is to convert more inbound interest into a qualified pipeline, focus on evaluating agents specifically designed for lead generation. These should capture the right details, score callers in real time, and route high-intent leads to your sales team immediately. Look for platforms with strong CRM integration and configurable qualification logic, which are especially important for lead-focused workflows. For a full breakdown of what small US businesses need from their AI receptionist to win more leads, see our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-violet-600 dark:text-violet-400 hover:underline">best AI receptionist for small businesses in 2026</Link>.
+                  If the goal is to convert more inbound interest into a qualified pipeline, focus on evaluating agents specifically designed for lead generation. These should capture the right details, score callers in real time, and route high-intent leads to your sales team immediately. Look for platforms with strong CRM integration and configurable qualification logic, which are especially important for lead-focused workflows. For a full breakdown of what small US businesses need from their AI receptionist to win more leads, see our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for small businesses in 2026</Link>.
                 </p>
 
                 <h3>Appointment Scheduling and Calendar Management</h3>
                 <p>
-                  For practices and clinics focused on appointments, prioritise platforms with native calendar integration and true booking capabilities. For service businesses that track service requests rather than appointments, select platforms that accurately record booking inquiries. This distinction impacts conversion rates. For healthcare-specific deployment guidance, see our analysis of the <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-violet-600 dark:text-violet-400 hover:underline">best AI appointment booking for healthcare</Link>.
+                  For practices and clinics focused on appointments, prioritise platforms with native calendar integration and true booking capabilities. For service businesses that track service requests rather than appointments, select platforms that accurately record booking inquiries. This distinction impacts conversion rates. For healthcare-specific deployment guidance, see our analysis of the <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">best AI appointment booking for healthcare</Link>.
                 </p>
 
                 <h3>Customer Support and FAQs</h3>
                 <p>
-                  If the objective is to reduce the support team's routine question workload, focus on platforms built for customer support and FAQs. Prioritise accurate knowledge retrieval, robust escalation logic, and the ability to handle multi-turn troubleshooting. Be sure the agent can identify when to escalate rather than loop callers on basic queries. For a detailed look at AI customer service platforms, see our guide to the <Link href="/blog/best-ai-agent-for-customer-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI agent for customer service</Link>.
+                  If the objective is to reduce the support team's routine question workload, focus on platforms built for customer support and FAQs. Prioritise accurate knowledge retrieval, robust escalation logic, and the ability to handle multi-turn troubleshooting. Be sure the agent can identify when to escalate rather than loop callers on basic queries. For a detailed look at AI customer service platforms, see our guide to the <Link href="/blog/best-ai-agent-for-customer-service" className="text-red-600 dark:text-red-400 hover:underline">best AI agent for customer service</Link>.
                 </p>
 
                 <h3>Call Routing and Internal Communication</h3>
@@ -134,7 +216,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Outbound Follow-Ups and Customer Engagement</h3>
                 <p>
-                  Outbound use cases — lead re-engagement, appointment reminders, payment follow-ups, and surveys — fall into a separate category from inbound use cases. Some platforms are optimised for one direction over the other, so verify outbound capability explicitly if that's your use case. For a side-by-side comparison of the leading outbound platforms, see our guide to <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-violet-600 dark:text-violet-400 hover:underline">top-rated AI outbound calling software for business</Link>.
+                  Outbound use cases — lead re-engagement, appointment reminders, payment follow-ups, and surveys — fall into a separate category from inbound use cases. Some platforms are optimised for one direction over the other, so verify outbound capability explicitly if that's your use case. For a side-by-side comparison of the leading outbound platforms, see our guide to <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software for business</Link>.
                 </p>
 
                 {/* Section 3 */}
@@ -175,7 +257,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Conversational Voice Agents for Customer Interactions</h3>
                 <p>
-                  This is the category most businesses actually buy. Purpose-built conversational systems combining model-based context handling, goal-based planning, and learning loops, packaged for inbound and outbound voice work. Every platform discussed below falls into this category, even when its underlying architecture draws on earlier types. For a deep technical explanation of how these systems are built, see our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-violet-600 dark:text-violet-400 hover:underline">how to build an AI voice agent</Link>.
+                  This is the category most businesses actually buy. Purpose-built conversational systems combining model-based context handling, goal-based planning, and learning loops, packaged for inbound and outbound voice work. Every platform discussed below falls into this category, even when its underlying architecture draws on earlier types. For a deep technical explanation of how these systems are built, see our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link>.
                 </p>
 
                 {/* Section 4 */}
@@ -206,7 +288,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Intelligent Call Transfers to Live Staff</h3>
                 <p>
-                  When the agent reaches its limit, the handoff becomes enormously important. The best platforms pass full conversation context to the human agent, so the caller never has to start over. The worst is to dump the call cold with no context, which is often worse than no AI at all. For a full breakdown of how AI receptionists compare to human employees on these dimensions, see our analysis of <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className="text-violet-600 dark:text-violet-400 hover:underline">the difference between an AI receptionist and a chatbot</Link>.
+                  When the agent reaches its limit, the handoff becomes enormously important. The best platforms pass full conversation context to the human agent, so the caller never has to start over. The worst is to dump the call cold with no context, which is often worse than no AI at all. For a full breakdown of how AI receptionists compare to human employees on these dimensions, see our analysis of <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className="text-red-600 dark:text-red-400 hover:underline">the difference between an AI receptionist and a chatbot</Link>.
                 </p>
 
                 {/* Section 5 */}
@@ -232,7 +314,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Managing Background Noise and Poor Call Connections</h3>
                 <p>
-                  Real calls happen from cars, kitchens, and noisy offices. Test how the agent handles a caller in a busy restaurant or driving on a freeway. Platforms that perform beautifully on studio-quality audio sometimes crumble on real-world calls. For a direct comparison of how the leading platforms perform under background noise conditions, see our breakdown of the <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone call agent with background noise handling</Link>.
+                  Real calls happen from cars, kitchens, and noisy offices. Test how the agent handles a caller in a busy restaurant or driving on a freeway. Platforms that perform beautifully on studio-quality audio sometimes crumble on real-world calls. For a direct comparison of how the leading platforms perform under background noise conditions, see our breakdown of the <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-red-600 dark:text-red-400 hover:underline">best AI phone call agent with background noise handling</Link>.
                 </p>
 
                 <h3>Testing Real-World Conversations Before Deployment</h3>
@@ -275,7 +357,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
                 {/* Section 7 */}
                 <h2 id="best-platforms">The Best AI Voice Agents Businesses Are Comparing Today</h2>
                 <p>
-                  The 2026 platform landscape sorts into clear tiers, each suited to different buyers. Naming the leaders by category is more useful than ranking them in a single list, because the right pick depends on what you need. For a full platform-by-platform comparison across all major categories, see our guide to <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-violet-600 dark:text-violet-400 hover:underline">what are the best AI voice agents</Link>.
+                  The 2026 platform landscape sorts into clear tiers, each suited to different buyers. Naming the leaders by category is more useful than ranking them in a single list, because the right pick depends on what you need. For a full platform-by-platform comparison across all major categories, see our guide to <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">what are the best AI voice agents</Link>.
                 </p>
 
                 <h3>Voice Agents Focused on Inbound Call Handling</h3>
@@ -303,7 +385,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
                   For non-technical teams and smaller call volumes, Synthflow offers no-code visual building; Lindy suits small operations that need voice alongside email and calendar automation; and ElevenLabs Conversational AI is the strongest pick when raw voice quality is the primary requirement. Per-minute pricing in the $0.05–$0.07 range makes these accessible to businesses that would never sign a six-figure enterprise contract.
                 </p>
                 <p>
-                  For most American mid-market buyers, the realistic shortlist comes down to two or three platforms from this group, narrowed by use case, integration requirements, and compliance needs. For a focused look at which platforms work best for smaller US operations, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI phone answering service for US businesses</Link>.
+                  For most American mid-market buyers, the realistic shortlist comes down to two or three platforms from this group, narrowed by use case, integration requirements, and compliance needs. For a focused look at which platforms work best for smaller US operations, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering service for US businesses</Link>.
                 </p>
 
                 {/* Section 8 */}
@@ -402,12 +484,12 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Managing After-Hours Inquiries</h3>
                 <p>
-                  The Friday-evening service call, the Sunday booking enquiry, the late-night question. AI captures these instead of routing them to a voicemail black hole that 80% of callers won't engage with. For a clear breakdown of what these missed calls actually cost, see our analysis of <Link href="/blog/2am-missed-calls-no-answer" className="text-violet-600 dark:text-violet-400 hover:underline">what happens when no one answers at 2 AM</Link>.
+                  The Friday-evening service call, the Sunday booking enquiry, the late-night question. AI captures these instead of routing them to a voicemail black hole that 80% of callers won't engage with. For a clear breakdown of what these missed calls actually cost, see our analysis of <Link href="/blog/2am-missed-calls-no-answer" className="text-red-600 dark:text-red-400 hover:underline">what happens when no one answers at 2 AM</Link>.
                 </p>
 
                 <h3>Handling Seasonal Call Spikes</h3>
                 <p>
-                  Holiday season for retail, tax-time for accounting, the back-to-school rush, the spring surge in home services. AI scales instantly to absorb these spikes without you scrambling to staff up and then back down. For a deeper look at how home services businesses benefit, see our guide to <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-violet-600 dark:text-violet-400 hover:underline">how to choose the best AI receptionist for home services</Link>.
+                  Holiday season for retail, tax-time for accounting, the back-to-school rush, the spring surge in home services. AI scales instantly to absorb these spikes without you scrambling to staff up and then back down. For a deeper look at how home services businesses benefit, see our guide to <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link>.
                 </p>
 
                 <h3>Supporting Multi-Location Businesses</h3>
@@ -422,7 +504,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Reducing Repetitive Administrative Tasks</h3>
                 <p>
-                  Status checks, appointment confirmations, account updates, password resets. The mundane work consumes a disproportionate share of human agent time. Moving it to AI frees humans for the work where their judgment actually matters. For a practical checklist of the signals that indicate your business is ready to make this move, see our guide to the <Link href="/blog/signs-your-business-needs-ai-receptionist" className="text-violet-600 dark:text-violet-400 hover:underline">top signs your business needs an AI receptionist right now</Link>.
+                  Status checks, appointment confirmations, account updates, password resets. The mundane work consumes a disproportionate share of human agent time. Moving it to AI frees humans for the work where their judgment actually matters. For a practical checklist of the signals that indicate your business is ready to make this move, see our guide to the <Link href="/blog/signs-your-business-needs-ai-receptionist" className="text-red-600 dark:text-red-400 hover:underline">top signs your business needs an AI receptionist right now</Link>.
                 </p>
 
                 {/* Section 12 */}
@@ -433,7 +515,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Selecting Based on Price Alone</h3>
                 <p>
-                  The cheapest platform usually ends up costing more due to overage charges, integration limitations, and quality issues that only surface at scale. Look at the total cost at a realistic volume. For a side-by-side cost comparison of the leading AI answering options, see our analysis of the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-violet-600 dark:text-violet-400 hover:underline">best AI answering service</Link> for U.S. businesses.
+                  The cheapest platform usually ends up costing more due to overage charges, integration limitations, and quality issues that only surface at scale. Look at the total cost at a realistic volume. For a side-by-side cost comparison of the leading AI answering options, see our analysis of the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI answering service</Link> for U.S. businesses.
                 </p>
 
                 <h3>Ignoring Scalability Requirements</h3>
@@ -453,7 +535,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Failing to Define Success Metrics</h3>
                 <p>
-                  Without clear targets — containment rate, customer satisfaction, conversion rate, and cost per resolution — you have no way to evaluate whether the system is working. Define the metrics before you go live. For a clear-eyed look at the limitations you should build into your expectations before launching, see our breakdown of the <Link href="/blog/5-disadvantages-of-ai" className="text-violet-600 dark:text-violet-400 hover:underline">5 disadvantages of AI</Link> that every business deploying voice AI should understand.
+                  Without clear targets — containment rate, customer satisfaction, conversion rate, and cost per resolution — you have no way to evaluate whether the system is working. Define the metrics before you go live. For a clear-eyed look at the limitations you should build into your expectations before launching, see our breakdown of the <Link href="/blog/5-disadvantages-of-ai" className="text-red-600 dark:text-red-400 hover:underline">5 disadvantages of AI</Link> that every business deploying voice AI should understand.
                 </p>
 
                 {/* Section 13 */}
@@ -541,20 +623,20 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
                   The smartest decision-makers approach the buying process the way they'd approach hiring a senior employee. They define the role precisely, test against real work, demand evidence over claims, and start with a focused pilot before committing to the full scope. Done that way, the right platform stops being a vendor and starts feeling like the most reliable, scalable, around-the-clock part of your operation — the one that catches every call, qualifies every lead, and frees your human team for the work that actually requires them.
                 </p>
                 <p>
-                  In a market this competitive, that combination has become one of the clearest sources of durable operational advantage available. For industry-specific deployment guidance, see our guides for <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-violet-600 dark:text-violet-400 hover:underline">law firms</Link>, <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-violet-600 dark:text-violet-400 hover:underline">healthcare practices</Link>, and <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-violet-600 dark:text-violet-400 hover:underline">home service businesses</Link> — each with platform recommendations tailored to the specific call types and integrations those industries actually need.
+                  In a market this competitive, that combination has become one of the clearest sources of durable operational advantage available. For industry-specific deployment guidance, see our guides for <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">law firms</Link>, <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">healthcare practices</Link>, and <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">home service businesses</Link> — each with platform recommendations tailored to the specific call types and integrations those industries actually need.
                 </p>
 
                 {/* CTA */}
-                <div className="not-prose mt-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 p-8 text-white text-center">
+                <div className="not-prose mt-12 rounded-2xl border border-red-500/25 bg-red-600 p-8 text-white text-center shadow-lg shadow-red-900/10">
                   <h3 className="text-2xl font-bold mb-3">Find the Right AI Voice Agent for Your Business</h3>
-                  <p className="text-violet-100 mb-6 max-w-xl mx-auto">
+                  <p className="text-white/90 mb-6 max-w-xl mx-auto">
                     Callacy's AI receptionist is built for US businesses that need production-ready voice AI — 24/7 call coverage, lead capture, and seamless integrations with the tools you already use.
                   </p>
                   <a
                     href="https://app.callacy.com/signup"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block bg-white text-violet-600 font-semibold px-8 py-3 rounded-xl hover:bg-violet-50 transition-colors"
+                    className="inline-block bg-white text-red-700 font-semibold px-8 py-3 rounded-xl hover:bg-red-50 transition-colors"
                   >
                     Start Free Trial →
                   </a>
@@ -562,12 +644,8 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
               </article>
 
-              {/* Table of Contents */}
-              <aside className="hidden xl:block w-72 flex-shrink-0 sticky top-28 self-start">
-                <TableOfContents />
-              </aside>
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

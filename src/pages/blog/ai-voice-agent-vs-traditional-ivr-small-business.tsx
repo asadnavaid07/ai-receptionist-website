@@ -1,6 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { GitCompareArrows } from "lucide-react";
 import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
 
@@ -19,6 +22,7 @@ const TOC_ITEMS = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -33,25 +37,49 @@ function StickyTOC() {
     return () => observer.disconnect();
   }, []);
 
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
   };
 
   return (
-    <nav className="smb-toc-sidebar">
-      <div className="smb-toc-heading">Contents</div>
-      <ol className="smb-toc-list">
-        {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
-            <button onClick={() => scrollTo(id)}>
-              <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="smb-toc-label">{label}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <div className="smb-toc-rail">
+      <nav className="smb-toc-sidebar">
+        <div className="smb-toc-heading">Table of Contents</div>
+        <ol ref={listRef} className="smb-toc-list blog-toc-scroll">
+          {TOC_ITEMS.map(({ id, label }, i) => (
+            <li key={id} data-toc-id={id} className={activeId === id ? "smb-toc-active" : ""}>
+              <button onClick={() => scrollTo(id)}>
+                <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="smb-toc-label">{label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/ai-voice-agent-vs-traditional-ivr-small-business"
+        title="AI Voice Agent vs Traditional IVR Systems"
+      />
+    </div>
   );
 }
 
@@ -110,7 +138,7 @@ export default function AIVoiceAgentVsTraditionalIVR() {
           --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
         }
         .smb-page * { box-sizing: border-box; margin: 0; padding: 0; }
-        .smb-page { font-family: 'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+        .smb-page {  background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
         .smb-outer-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px; display: flex; gap: 48px; align-items: flex-start; }
         .smb-container { flex: 1; min-width: 0; background: var(--bg); padding: 48px 56px 80px; }
         .smb-breadcrumb { font-size: 13px; color: var(--text-light); margin-bottom: 24px; }
@@ -147,13 +175,18 @@ export default function AIVoiceAgentVsTraditionalIVR() {
         .smb-table-wrap tr:last-child td { border-bottom: none; }
         .smb-table-wrap tr:nth-child(even) { background: var(--bg-soft); }
         .smb-table-wrap td:first-child { font-weight: 600; color: var(--text); }
-        .smb-cta-box { background: linear-gradient(135deg, #A93226 0%, #7B1D1D 100%); border-radius: var(--radius-lg); padding: 40px 32px; margin: 40px 0; text-align: center; color: white; position: relative; overflow: hidden; box-shadow: 0 12px 32px rgba(169,50,38,0.22); }
+        /* Inline links stay red; the CTA button is excluded so it keeps its white-on-red treatment. */
+        .smb-page a:not(.smb-cta-btn) { color: #DC2626; text-decoration: underline; text-underline-offset: 2px; }
+        .smb-page a:not(.smb-cta-btn):hover { color: #B91C1C; }
+        .dark .smb-page a:not(.smb-cta-btn) { color: #F87171; }
+        .dark .smb-page a:not(.smb-cta-btn):hover { color: #FCA5A5; }
+        .smb-cta-box { background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%); border-radius: var(--radius-lg); padding: 40px 32px; margin: 40px 0; text-align: center; color: white; position: relative; overflow: hidden; box-shadow: 0 12px 32px rgba(169,50,38,0.22); }
         .smb-cta-box::before { content: ''; position: absolute; top: -50%; right: -20%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%); }
         .smb-cta-box h3 { font-size: 24px; font-weight: 700; margin: 0 0 8px; color: white; position: relative; }
         .smb-cta-box p { font-size: 15px; opacity: 0.9; margin: 0 0 20px; color: white; position: relative; }
         .smb-cta-feats { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 0 0 24px; position: relative; }
         .smb-cta-feats span { font-size: 13px; font-weight: 600; color: white; }
-        .smb-cta-btn { display: inline-flex; align-items: center; gap: 8px; background: white; color: var(--brand-primary); padding: 14px 32px; border-radius: var(--radius); font-size: 15px; font-weight: 700; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+        .smb-cta-btn { display: inline-flex; align-items: center; gap: 8px; background: white; color: #B91C1C; padding: 14px 32px; border-radius: var(--radius); font-size: 15px; font-weight: 700; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
         .smb-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
         .smb-faq-item { border-bottom: 1px solid var(--border); }
         .smb-faq-item:first-child { border-top: 1px solid var(--border); }
@@ -164,9 +197,22 @@ export default function AIVoiceAgentVsTraditionalIVR() {
         .smb-faq-answer { padding: 0 0 20px; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
         .smb-bottom-line { background: var(--bg-soft); border-radius: var(--radius-lg); padding: 28px 32px; margin: 48px 0 32px; border-left: 4px solid var(--brand-primary); }
         .smb-bottom-line h2 { margin-top: 0; font-size: 22px; }
-        .smb-toc-sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; margin-top: 48px; }
+        .smb-toc-rail { width: 260px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; margin-top: 48px; }
+        .smb-toc-sidebar { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; }
         .smb-toc-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
         .smb-toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1px; }
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb { background: rgba(169,50,38,0.42); border-radius: 999px; }
         .smb-toc-list li button { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 7px 8px; border-radius: 6px; transition: background 0.15s; font-family: inherit; }
         .smb-toc-list li button:hover { background: rgba(169,50,38,0.06); }
         .smb-toc-num { font-size: 10px; color: var(--text-light); flex-shrink: 0; margin-top: 2px; transition: color 0.15s; }
@@ -176,7 +222,7 @@ export default function AIVoiceAgentVsTraditionalIVR() {
         .smb-toc-list li.smb-toc-active .smb-toc-label { color: var(--text); font-weight: 600; }
 
         /* Dark mode */
-        .dark { --brand-soft: #2D1515; --bg: #111111; --bg-soft: #1A1A1A; --bg-card: #1C1C1C;
+        .dark { --brand-soft: #2D1515; --bg: #000000; --bg-soft: #000000; --bg-card: #0B0B0B;
           --text: #F0F0F0; --text-muted: #9CA3AF; --text-light: #6B7280; --border: #2D2D2D;
           --success-bg: #052e16; --success: #34D399; --success-text: #A7F3D0;
           --danger-bg: #3B0A0A; --danger: #F87171; --info-bg: #2A1010; --info: #E57373; }
@@ -193,43 +239,28 @@ export default function AIVoiceAgentVsTraditionalIVR() {
         .dark .smb-faq-icon { background: #252525; }
         .dark .smb-bottom-line { background: #1A1A1A; }
 
-        @media (max-width: 960px) { .smb-toc-sidebar { display: none; } .smb-outer-wrap { display: block; padding: 0; } }
+        @media (max-width: 960px) { .smb-toc-rail { display: none; } .smb-outer-wrap { display: block; padding: 0; } }
         @media (max-width: 720px) { .smb-container { padding: 32px 20px 60px; } .smb-page h1 { font-size: 28px; } .smb-page h2 { font-size: 22px; } .smb-cta-box { padding: 28px 20px; } }
       `}</style>
 
       <PublicHeader />
+      {/* Hero sits outside .smb-page so the page's element-level h1/p rules don't override it. */}
+      <BlogHero
+        category="Comparison"
+        categoryIcon={<GitCompareArrows className="w-3.5 h-3.5" />}
+        title="AI Voice Agent vs Traditional IVR Systems: The Real Difference for Small Businesses in 2026"
+        deck="Traditional IVR routes calls. AI voice agents resolve them. Here's what that difference actually means for small businesses losing customers to outdated phone systems in 2026."
+        datePublished="2026-06-19"
+        image={{
+          src: "/BlogPictures/ai-voice-agent-vs-traditional-ivr-small-business.webp",
+          alt: "AI voice agent vs traditional IVR systems for small businesses",
+          title: "AI Voice Agent vs Traditional IVR Systems",
+        }}
+      />
+
       <div className="smb-page">
         <div className="smb-outer-wrap">
           <div className="smb-container">
-
-            <div className="smb-breadcrumb">
-              <a href="/">Home</a> &nbsp;›&nbsp; <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"}>Blog</a> &nbsp;›&nbsp; AI Voice Agent vs Traditional IVR
-            </div>
-
-            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="smb-back-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-              Back to Blog
-            </a>
-
-            <h1>AI Voice Agent vs Traditional IVR Systems: The Real Difference for Small Businesses in 2026</h1>
-            <img
-                  src="/BlogPictures/ai-voice-agent-vs-traditional-ivr-small-business.webp"
-                  alt="ai-voice-agent-vs-traditional-ivr-small-business"
-                  title="ai-voice-agent-vs-traditional-ivr-small-business"
-                  className="w-full rounded-2xl shadow-xl"
-                />
-            <div className="smb-post-meta">
-              <div className="smb-author">
-                <div className="smb-author-avatar">C</div>
-                <span>By Callacy Team</span>
-              </div>
-              <span>•</span>
-              <span>Published on June 19, 2026</span>
-              <span>•</span>
-              <span>10 min read</span>
-              <span>•</span>
-              <span>USA</span>
-            </div>
 
             <div className="smb-direct-answer">
               Traditional IVR routes calls. <Link href='/blog/how-to-build-ai-voice-agent' className='underline'>AI voice agents</Link> resolve them. That single distinction determines whether a caller becomes a customer or hangs up and dials the next business on Google. For small businesses still running "Press 1 for sales, Press 2 for support" menus, the gap between these two technologies is no longer a minor inconvenience; it's a direct revenue problem. This guide breaks down exactly how AI voice agents and traditional IVR systems differ, what that means for small businesses in 2026, and how to decide which approach actually fits your operation.

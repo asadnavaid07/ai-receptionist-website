@@ -1,6 +1,10 @@
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useRef } from "react";
+import { Scale } from "lucide-react";
 import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
 
@@ -20,6 +24,7 @@ const TOC_ITEMS = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -34,25 +39,49 @@ function StickyTOC() {
     return () => observer.disconnect();
   }, []);
 
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
   };
 
   return (
-    <nav className="smb-toc-sidebar">
-      <div className="smb-toc-heading">Contents</div>
-      <ol className="smb-toc-list">
-        {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
-            <button onClick={() => scrollTo(id)}>
-              <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="smb-toc-label">{label}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <div className="smb-toc-rail">
+      <nav className="smb-toc-sidebar">
+        <div className="smb-toc-heading">Table of Contents</div>
+        <ol ref={listRef} className="smb-toc-list blog-toc-scroll">
+          {TOC_ITEMS.map(({ id, label }, i) => (
+            <li key={id} data-toc-id={id} className={activeId === id ? "smb-toc-active" : ""}>
+              <button onClick={() => scrollTo(id)}>
+                <span className="smb-toc-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="smb-toc-label">{label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/callacy-vs-smith-ai"
+        title="Callacy vs Smith.ai: Compare Features, Pricing & ROI"
+      />
+    </div>
   );
 }
 
@@ -86,7 +115,7 @@ export default function CallacyVsSmithAi() {
           --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
         }
         .smb-page * { box-sizing: border-box; margin: 0; padding: 0; }
-        .smb-page { font-family: 'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+        .smb-page {  background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
         .smb-outer-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px; display: flex; gap: 48px; align-items: flex-start; }
         .smb-container { flex: 1; min-width: 0; background: var(--bg); padding: 48px 56px 80px; }
         .smb-breadcrumb { font-size: 13px; color: var(--text-light); margin-bottom: 24px; }
@@ -132,6 +161,10 @@ export default function CallacyVsSmithAi() {
         .smb-callout strong { font-weight: 700; }
         .smb-warning { background: #FFF7ED; border: 1px solid rgba(234,88,12,0.2); border-radius: var(--radius); padding: 18px 22px; margin: 20px 0 28px; }
         .smb-warning p { margin: 0; font-size: 14.5px; color: #7C2D12; line-height: 1.65; }
+        .smb-page a { color: #DC2626; text-decoration: underline; text-underline-offset: 2px; }
+        .smb-page a:hover { color: #B91C1C; }
+        .dark .smb-page a { color: #F87171; }
+        .dark .smb-page a:hover { color: #FCA5A5; }
         .smb-section-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--brand-primary); background: var(--brand-soft); border: 1px solid rgba(169,50,38,0.15); border-radius: 100px; padding: 4px 12px; margin-bottom: 12px; }
         .smb-pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 32px; }
         .smb-pricing-card { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 24px; }
@@ -152,9 +185,22 @@ export default function CallacyVsSmithAi() {
         .smb-verdict-card ul { list-style: none; padding: 0; margin: 0; }
         .smb-verdict-card li { font-size: 13.5px; color: var(--text-muted); padding: 4px 0 4px 18px; position: relative; line-height: 1.5; }
         .smb-verdict-card li::before { content: '•'; position: absolute; left: 4px; color: var(--brand-primary); }
-        .smb-toc-sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; margin-top: 48px; }
+        .smb-toc-rail { width: 260px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; margin-top: 48px; }
+        .smb-toc-sidebar { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; }
         .smb-toc-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
         .smb-toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1px; }
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb { background: rgba(169,50,38,0.42); border-radius: 999px; }
         .smb-toc-list li button { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 7px 8px; border-radius: 6px; transition: background 0.15s; font-family: inherit; }
         .smb-toc-list li button:hover { background: rgba(169,50,38,0.06); }
         .smb-toc-num { font-size: 10px; color: var(--text-light); flex-shrink: 0; margin-top: 2px; transition: color 0.15s; }
@@ -186,42 +232,28 @@ export default function CallacyVsSmithAi() {
         .dark .smb-verdict-card.callacy { border-color: var(--brand-primary); background: #2D1515; }
         .dark .smb-bottom-line { background: #1A1A1A; }
 
-        @media (max-width: 960px) { .smb-toc-sidebar { display: none; } .smb-outer-wrap { display: block; padding: 0; } }
+        @media (max-width: 960px) { .smb-toc-rail { display: none; } .smb-outer-wrap { display: block; padding: 0; } }
         @media (max-width: 720px) { .smb-container { padding: 32px 20px 60px; } .smb-page h1 { font-size: 28px; } .smb-page h2 { font-size: 22px; } .smb-pricing-grid, .smb-verdict { grid-template-columns: 1fr; } }
       `}</style>
 
       <PublicHeader />
+      {/* Hero sits outside .smb-page so the page's element-level h1/p rules don't override it. */}
+      <BlogHero
+        category="Comparison"
+        categoryIcon={<Scale className="w-3.5 h-3.5" />}
+        title="Callacy vs Smith.ai: Compare Features, Pricing & ROI"
+        deck="Comparing Callacy vs Smith.ai for your business? Read this unbiased breakdown of features, pricing, lead capture, and ROI before you decide. Written for USA businesses in 2026."
+        datePublished="2026-06-13"
+        image={{
+          src: "/BlogPictures/callacy-vs-smith-ai.webp",
+          alt: "Callacy vs Smith.ai AI receptionist comparison",
+          title: "Callacy vs Smith.ai",
+        }}
+      />
+
       <div className="smb-page">
         <div className="smb-outer-wrap">
           <div className="smb-container">
-
-            <div className="smb-breadcrumb">
-              <a href="/">Home</a> &nbsp;›&nbsp; <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"}>Blog</a> &nbsp;›&nbsp; Callacy vs Smith.ai
-            </div>
-
-            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="smb-back-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-              Back to Blog
-            </a>
-
-            <h1>Callacy vs Smith.ai: Compare Features, Pricing &amp; ROI</h1>
-            <img
-              src="/BlogPictures/callacy-vs-smith-ai.webp"
-              alt="Best AI Receptionist for Small Business in 2026"
-              className="w-[90%] rounded-lg mb-8 "
-            />
-            <div className="smb-post-meta mt-6">
-              <div className="smb-author">
-                <div className="smb-author-avatar">C</div>
-                <span>By Callacy Team</span>
-              </div>
-              <span>•</span>
-              <span>Published on June 13, 2026</span>
-              <span>•</span>
-              <span>18 min read</span>
-              <span>•</span>
-              <span>USA</span>
-            </div>
 
             <div className="smb-direct-answer">
               Your phone rings at 11:47 PM. A homeowner's pipe just burst. They're panicking, they need a plumber now, and they found your number on Google. But your office is closed. No one picks up.They call your competitor. You wake up to a missed call and a $900 job you lost.
