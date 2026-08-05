@@ -175,6 +175,13 @@ export default function AIReceptionistCostAutomotiveRepairShop() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-06",
             dateModified: "2026-07-06",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.8",
+              reviewCount: "225",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

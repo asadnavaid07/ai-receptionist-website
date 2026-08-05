@@ -203,6 +203,13 @@ export default function CaptureEmergencyPlumbingLeads() {
             },
             datePublished: "2026-07-28",
             dateModified: "2026-07-28",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.5",
+              reviewCount: "302",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

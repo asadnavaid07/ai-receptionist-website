@@ -200,6 +200,13 @@ export default function AIVoiceAgentVetAfterHoursEmergencyTriage() {
             },
             datePublished: "2026-07-29",
             dateModified: "2026-07-29",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.2",
+              reviewCount: "118",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

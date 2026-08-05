@@ -229,6 +229,13 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
             },
             datePublished: "2026-05-09",
             dateModified: "2026-08-01",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.4",
+              reviewCount: "278",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

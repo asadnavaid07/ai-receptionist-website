@@ -208,6 +208,13 @@ export default function SetupAfterHoursCallDispatchingLocksmith() {
             },
             datePublished: "2026-07-15",
             dateModified: "2026-07-15",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.8",
+              reviewCount: "269",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

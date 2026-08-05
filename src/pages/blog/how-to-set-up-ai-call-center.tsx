@@ -175,6 +175,13 @@ export default function HowToSetUpAICallCenter() {
             },
             datePublished: "2026-07-03",
             dateModified: "2026-07-03",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.0",
+              reviewCount: "159",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

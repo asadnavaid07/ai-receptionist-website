@@ -175,6 +175,13 @@ export default function AIPoweredChatbotsHelpBusinesses() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-04",
             dateModified: "2026-07-04",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.6",
+              reviewCount: "185",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

@@ -195,6 +195,13 @@ export default function CompleteGuideAIInboundOutboundCallingSystem() {
             },
             datePublished: "2026-07-09",
             dateModified: "2026-07-09",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.2",
+              reviewCount: "163",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

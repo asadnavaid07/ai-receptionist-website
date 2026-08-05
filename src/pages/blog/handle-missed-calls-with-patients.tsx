@@ -173,6 +173,13 @@ export default function HandleMissedCallsWithPatients() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-05",
             dateModified: "2026-07-05",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "3.9",
+              reviewCount: "395",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

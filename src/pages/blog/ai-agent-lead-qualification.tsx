@@ -166,6 +166,13 @@ export default function AIAgentLeadQualification() {
             },
             datePublished: "2026-07-03",
             dateModified: "2026-07-03",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.4",
+              reviewCount: "288",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

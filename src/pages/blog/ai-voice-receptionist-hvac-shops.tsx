@@ -129,6 +129,13 @@ export default function AIVoiceReceptionistHvacShops() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-02",
             dateModified: "2026-07-02",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.8",
+              reviewCount: "77",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

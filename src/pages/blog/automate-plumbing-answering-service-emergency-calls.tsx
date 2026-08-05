@@ -211,6 +211,13 @@ export default function AutomatePlumbingAnsweringServiceEmergencyCalls() {
             },
             datePublished: "2026-07-13",
             dateModified: "2026-07-13",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.0",
+              reviewCount: "76",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

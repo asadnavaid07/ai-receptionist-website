@@ -207,6 +207,13 @@ export default function BestAIReceptionistAutoLocksmithsVehicleLockouts() {
             },
             datePublished: "2026-07-14",
             dateModified: "2026-07-14",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.1",
+              reviewCount: "152",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

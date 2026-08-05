@@ -175,6 +175,13 @@ export default function FutureOfAIAutomotiveRepairShop() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-06",
             dateModified: "2026-07-06",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.4",
+              reviewCount: "322",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

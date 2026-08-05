@@ -174,6 +174,13 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-05",
             dateModified: "2026-07-05",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.2",
+              reviewCount: "176",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

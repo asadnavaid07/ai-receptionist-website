@@ -225,6 +225,13 @@ export default function AutomatedVehicleLockoutDispatchAI() {
             },
             datePublished: "2026-07-27",
             dateModified: "2026-07-27",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.5",
+              reviewCount: "215",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

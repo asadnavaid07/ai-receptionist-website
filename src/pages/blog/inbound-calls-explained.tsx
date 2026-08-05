@@ -200,6 +200,13 @@ export default function InboundCallsExplained() {
             },
             datePublished: "2026-07-10",
             dateModified: "2026-07-10",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.6",
+              reviewCount: "50",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

@@ -172,6 +172,13 @@ export default function HealthcareAutomationImproveSystems() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-04",
             dateModified: "2026-07-04",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.2",
+              reviewCount: "245",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

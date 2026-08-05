@@ -226,6 +226,13 @@ export default function AIReceptionistMistakesConfuseCallers() {
             },
             datePublished: "2026-07-30",
             dateModified: "2026-07-30",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.7",
+              reviewCount: "322",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

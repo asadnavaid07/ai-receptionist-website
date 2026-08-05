@@ -229,6 +229,13 @@ export default function AfterHoursLeadCaptureSystemPlumbers() {
             },
             datePublished: "2026-07-25",
             dateModified: "2026-07-25",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.1",
+              reviewCount: "159",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

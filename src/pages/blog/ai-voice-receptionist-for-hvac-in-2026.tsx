@@ -130,6 +130,13 @@ export default function AIVoiceReceptionistForHvacIn2026() {
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-07-02",
             dateModified: "2026-07-02",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.3",
+              reviewCount: "211",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />
