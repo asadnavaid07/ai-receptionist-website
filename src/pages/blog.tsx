@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/auto-filter-unqualified-outbound-leads-ai",
+    title: "How to Auto-Filter Unqualified Outbound Leads Using AI",
+    excerpt: "Stop wasting rep hours on dead-end calls. Learn 6 practical ways Australian businesses use AI to auto-filter unqualified outbound leads before they reach sales.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Outbound Calling",
+    readTime: "15 min",
+  },{
     slug: "/au/blog/ai-automation-stops-bad-outbound-leads",
     title: "How AI Automation Stops Bad Outbound Leads",
     excerpt: "See how AI outbound calling filters bad leads, automates follow-ups, and cuts admin work, so Australian sales teams spend less time chasing dead ends.",
