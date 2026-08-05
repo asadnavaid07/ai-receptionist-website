@@ -5,7 +5,8 @@
  * listing can share one source of truth without chaining their lazy chunks.
  */
 import { 
-  Phone, 
+  Phone,
+  Car,
   ArrowRight, 
   Headphones, 
   Shield,
@@ -45,6 +46,22 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/ai-phone-answering-car-wash-detailing-guide",
+    title: "AI Phone Answering for Car Washes & Detailing (2026 Guide)",
+    excerpt: "Missed calls cost car washes and detailing shops real membership revenue. See how a POS-connected AI receptionist books jobs, saves cancellations, and logs every call.",
+    icon: Car,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "19 min",
+  },{
+    slug: "/blog/future-of-insurance-sales-voice-ai-lead-capture",
+    title: "The Future of Insurance Sales: Voice AI and 100% Lead Capture",
+    excerpt: "Answering every call isn't the same as capturing every lead. Here's what real 100% lead capture actually requires for insurance agencies in 2026.",
+    icon: Shield,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },{
     slug: "/blog/7-common-cro-mistakes-silently-killing-your-sales",
     title: "7 Common CRO Mistakes That Are Silently Killing Your Sales",
     excerpt: "Fix the silent CRO mistakes hurting your site's bottom line. Learn practical, high-impact fixes to stop losing customers and grow sales.",
@@ -68,15 +85,6 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "16 min",
-  },
-  {
-    slug: "/blog/future-of-insurance-sales-voice-ai-lead-capture",
-    title: "The Future of Insurance Sales: Voice AI and 100% Lead Capture",
-    excerpt: "Answering every call isn't the same as capturing every lead. Here's what real 100% lead capture actually requires for insurance agencies in 2026.",
-    icon: Shield,
-    color: "from-rose-500 to-red-600",
-    category: "Blog",
-    readTime: "18 min",
   },
   {
     slug: "/blog/ai-receptionist-mistakes-confuse-callers",
