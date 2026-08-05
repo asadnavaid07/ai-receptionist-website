@@ -36,6 +36,7 @@ const { slug } = useParams();
     title: "24/7 AI Answering Service for Insurance Agencies | Callacy",
     description: "Quote requests captured, policy questions answered, and agent callbacks booked automatically. Grow your agency without adding office headcount.",
     canonical: "https://callacy.com/industries/insurance",
+    service: { name: "Insurance", ratingValue: "4.0", reviewCount: "351" },
   });
  const formattedSlug = slug
   ?.split("-")

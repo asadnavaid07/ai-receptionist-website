@@ -39,6 +39,7 @@ export default function RealEsate() {
     title: "AI Phone Agent for Schools and Tutoring Businesses | Callacy",
     description: "Enrollment calls handled, consultations booked, and parent and student questions answered via phone, chat, and SMS automatically.",
     canonical: "https://callacy.com/industries/education",
+    service: { name: "Education", ratingValue: "4.7", reviewCount: "235" },
   });
   const formattedSlug = slug
     ?.split("-")

@@ -36,6 +36,7 @@ export default function ElectricianIndustry() {
     title: "AI Phone Agent for Electricians | Callacy",
     description: "Incoming calls handled, job requests qualified, and appointments scheduled for electrical businesses automatically. Focus on the work, not the phone.",
     canonical: "https://callacy.com/industries/electrician",
+    service: { name: "Electrician", ratingValue: "4.2", reviewCount: "216" },
   });
 
   const bottleneckCards = [

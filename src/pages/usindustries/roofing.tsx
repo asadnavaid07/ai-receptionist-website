@@ -36,6 +36,7 @@ const { slug } = useParams();
     title: "AI Answering Service for Roofing Companies | Callacy",
     description: "Every roofing inquiry captured via phone and web chat, estimate appointments booked, and follow-ups sent by SMS. Win more jobs without extra staff.",
     canonical: "https://callacy.com/industries/roofing",
+    service: { name: "Roofing", ratingValue: "4.3", reviewCount: "129" },
   });
  const formattedSlug = slug
   ?.split("-")

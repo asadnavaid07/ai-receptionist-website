@@ -40,6 +40,7 @@ export default function RealEsate() {
     title: "24/7 AI Answering Service for Law Firms | Callacy",
     description: "New client intake handled, urgent matters routed to the right attorney, and web chat answered 24/7. Professional call handling around the clock.",
     canonical: "https://callacy.com/industries/law-firms",
+    service: { name: "Law Firm", ratingValue: "4.8", reviewCount: "314" },
   });
 
   const bottleneckCards = [

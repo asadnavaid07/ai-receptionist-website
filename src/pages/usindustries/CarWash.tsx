@@ -40,6 +40,7 @@ export default function AutomotiveIndustry() {
     title: "AI Receptionist for Car Wash Business | 24/7 Call Answering – Callacy",
     description: "Callacy is an AI receptionist built for car wash businesses. It answers every call, books washes, and quotes prices 24/7, so your team can stay on the cars.",
     canonical: "https://callacy.com/industries/car-wash",
+    service: { name: "Car Wash", ratingValue: "4.1", reviewCount: "344" },
   });
 
   const bottleneckCards = [

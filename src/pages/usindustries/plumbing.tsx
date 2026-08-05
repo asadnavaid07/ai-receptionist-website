@@ -37,6 +37,7 @@ export default function PlumbingPage() {
     description:
       "Every plumbing call answered 24/7, job details captured, and booking confirmations sent via SMS instantly. No missed calls, no lost customers.",
     canonical: "https://callacy.com/industries/plumbing",
+    service: { name: "Plumbing", ratingValue: "4.1", reviewCount: "395" },
   });
 
   const bottleneckCards = [

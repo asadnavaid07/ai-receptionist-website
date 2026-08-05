@@ -46,6 +46,7 @@ export default function MedicalClinicsPage() {
     description:
       "Patient inquiries handled, appointments booked and follow-ups sent 24/7. Built for Australian medical clinics that need a dependable front desk.",
     canonical: "https://callacy.com/industries/medical-clinics",
+    service: { name: "Medical Clinic", ratingValue: "4.5", reviewCount: "162" },
   });
 
   const painPoints = [

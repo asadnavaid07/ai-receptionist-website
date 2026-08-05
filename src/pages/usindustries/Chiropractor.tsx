@@ -40,6 +40,7 @@ export default function ChiropractorsPage() {
     description:
       "Fill your appointment book automatically. Handles calls, bookings and follow-ups for Australian chiropractic clinics around the clock.",
     canonical: "https://callacy.com/industries/chiropractors",
+    service: { name: "Chiropractor", ratingValue: "4.8", reviewCount: "291" },
   });
   
   const painPoints = [

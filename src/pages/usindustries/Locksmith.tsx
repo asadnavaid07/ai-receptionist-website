@@ -39,6 +39,7 @@ export default function RealEsate() {
     title: "24/7 AI Phone Agent for Locksmith Businesses | Callacy",
     description: "Every locksmith call answered day and night, job details collected, and SMS confirmations sent instantly. Never lose an urgent customer to a missed call.",
     canonical: "https://callacy.com/industries/locksmith",
+    service: { name: "Locksmith", ratingValue: "4.8", reviewCount: "286" },
   });
   const formattedSlug = slug
     ?.split("-")

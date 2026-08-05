@@ -40,6 +40,7 @@ export default function AutomotiveIndustry() {
     title: "AI Receptionist for Car Dealerships | 24/7 Call Answering & Test Drive Booking",
     description: "Callacy is the AI receptionist made for car dealerships. It answers every buyer call, books test drives, and never lets a hot lead slip to voicemail.",
     canonical: "https://callacy.com/industries/car-dealership",
+    service: { name: "Car Dealership", ratingValue: "4.2", reviewCount: "235" },
   });
 
   const bottleneckCards = [

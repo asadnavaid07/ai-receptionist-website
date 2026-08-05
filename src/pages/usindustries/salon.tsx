@@ -38,6 +38,7 @@ const { slug } = useParams();
     title: "AI Phone Agent for Salons and Spas | Callacy",
     description: "Appointments booked, client reminders sent, and questions answered via phone, chat, and SMS. Let your team focus on the client in the chair.",
     canonical: "https://callacy.com/industries/salon-spa",
+    service: { name: "Salon and Spa", ratingValue: "4.5", reviewCount: "359" },
   });
  const formattedSlug = slug
   ?.split("-")

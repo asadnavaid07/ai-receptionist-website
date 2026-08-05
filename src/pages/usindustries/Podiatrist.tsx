@@ -39,6 +39,7 @@ export default function PodiatristsPage() {
     description:
       "Patient calls answered, appointments booked, and urgent foot care calls routed automatically. Callacy keeps your podiatry practice reachable around the clock.",
     canonical: "https://callacy.com/industries/podiatrists",
+    service: { name: "Podiatrist", ratingValue: "4.4", reviewCount: "45" },
   });
   const integrations = [
     { name: "HubSpot", logo: "📊" },

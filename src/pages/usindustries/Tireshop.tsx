@@ -40,6 +40,7 @@ export default function AutomotiveIndustry() {
     title: "AI Receptionist for Tire Shops | 24/7 Call Answering & Booking",
     description: "Callacy is the AI receptionist made for tire shops. It answers every call, quotes tire sizes and prices, books fittings, and routes fleet inquiries, so the work in the bays never stops.",
     canonical: "https://callacy.com/industries/tire-shop-owner",
+    service: { name: "Tire Shop", ratingValue: "4.1", reviewCount: "262" },
   });
 
   const bottleneckCards = [{

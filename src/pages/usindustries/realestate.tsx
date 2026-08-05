@@ -37,6 +37,7 @@ export default function RealEstatePage() {
     description:
       "Buyer and seller leads qualified, property viewings booked, and follow-ups sent via call, chat, and SMS. Every lead captured, every opportunity answered.",
     canonical: "https://callacy.com/industries/real-estate",
+    service: { name: "Real Estate", ratingValue: "4.9", reviewCount: "326" },
   });
 
   const painPoints = [

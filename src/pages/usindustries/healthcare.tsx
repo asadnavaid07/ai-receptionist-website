@@ -36,6 +36,7 @@ export default function HealthcarePage() {
     description:
       "Patient calls handled, appointments booked, and web chat inquiries answered automatically. Free your staff to focus on patient care.",
     canonical: "https://callacy.com/industries/healthcare",
+    service: { name: "Healthcare", ratingValue: "4.8", reviewCount: "369" },
   });
 
   const painPoints = [

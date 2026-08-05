@@ -40,6 +40,7 @@ export default function AutomotiveIndustry() {
     title: "AI Receptionist for Mechanic Shops | 24/7 Call Answering & Booking",
     description: "Callacy is the AI receptionist made for mechanic shops. It answers every call, books services and repairs, quotes jobs, and flags urgent ones, so the work in the bays never stops.",
     canonical: "https://callacy.com/industries/mechanic-shop",
+    service: { name: "Mechanic Shop", ratingValue: "4.2", reviewCount: "65" },
   });
 
   const bottleneckCards = [

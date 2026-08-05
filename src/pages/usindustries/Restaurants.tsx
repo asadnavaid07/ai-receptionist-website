@@ -39,6 +39,7 @@ export default function RealEsate() {
     title: "24/7 AI Answering Service for Restaurants | Callacy",
     description: "Reservation calls handled, menu questions answered, and bookings confirmed via SMS automatically. Fill more tables without tying up your staff.",
     canonical: "https://callacy.com/industries/restaurants",
+    service: { name: "Restaurants", ratingValue: "4.0", reviewCount: "339" },
   });
   const formattedSlug = slug
     ?.split("-")

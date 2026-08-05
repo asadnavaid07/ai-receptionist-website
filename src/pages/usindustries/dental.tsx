@@ -38,6 +38,7 @@ export default function DentalPage() {
     title: "AI Phone Agent for Dental Clinics | Callacy",
     description: "Dental appointments booked, SMS reminders sent, and patient questions answered via phone and chat. Reduce no-shows and keep your schedule full.",
     canonical: "https://callacy.com/industries/dental",
+    service: { name: "Dental", ratingValue: "4.2", reviewCount: "172" },
   });
 
   const formattedSlug = slug

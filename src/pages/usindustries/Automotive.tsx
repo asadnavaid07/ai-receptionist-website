@@ -40,6 +40,7 @@ export default function AutomotiveIndustry() {
     title: "AI Phone Answering Service for Auto Repair Shops | Callacy",
     description: "Service calls answered, vehicle drop-offs booked, and appointment reminders sent via SMS. More bookings, less time on the phone.",
     canonical: "https://callacy.com/industries/automotive",
+    service: { name: "Automotive", ratingValue: "4.6", reviewCount: "203" },
   });
 
   const bottleneckCards = [

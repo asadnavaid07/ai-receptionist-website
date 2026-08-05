@@ -50,6 +50,7 @@ export default function VeterinariansPage() {
     description:
       "Every call answered, every appointment booked without interrupting care. Built for Australian vet clinics that are too busy to miss a single patient call.",
     canonical: "https://callacy.com/industries/veterinarians",
+    service: { name: "Vet", ratingValue: "4.5", reviewCount: "178" },
   });
 
   const painPoints = [

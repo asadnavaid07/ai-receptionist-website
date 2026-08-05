@@ -36,6 +36,7 @@ export default function Hvac() {
     title: "AI Phone Answering Service for HVAC Companies | Callacy",
     description: "Answer every HVAC service call 24/7, book jobs, and text customers updates automatically. Stop missing calls and start winning more work.",
     canonical: "https://callacy.com/industries/hvac",
+    service: { name: "HVAC", ratingValue: "4.0", reviewCount: "319" },
   });
 
   const bottleneckCards = [

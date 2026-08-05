@@ -43,6 +43,7 @@ export default function PhysiotherapistsPage() {
     description:
       "Keep your schedule full without interrupting sessions. Books appointments and answers patient calls for Australian physio clinics around the clock.",
     canonical: "https://callacy.com/industries/physiotherapists",
+    service: { name: "Physiotherapist", ratingValue: "4.1", reviewCount: "235" },
   });
   
   const painPoints = [
