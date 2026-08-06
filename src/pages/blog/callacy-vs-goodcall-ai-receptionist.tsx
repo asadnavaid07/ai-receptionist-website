@@ -1,6 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { Scale } from "lucide-react";
 import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
 
@@ -19,6 +22,7 @@ const TOC_ITEMS = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -33,15 +37,33 @@ function StickyTOC() {
     return () => observer.disconnect();
   }, []);
 
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
   };
 
   return (
-    <nav className="smb-toc-sidebar">
-      <div className="smb-toc-heading">Contents</div>
-      <ol className="smb-toc-list">
+    <div className="smb-toc-rail">
+      <nav className="smb-toc-sidebar">
+        <div className="smb-toc-heading">Table of Contents</div>
+        <ol ref={listRef} className="smb-toc-list blog-toc-scroll">
         {TOC_ITEMS.map(({ id, label }, i) => (
           <li key={id} className={activeId === id ? "smb-toc-active" : ""}>
             <button onClick={() => scrollTo(id)}>
@@ -50,8 +72,15 @@ function StickyTOC() {
             </button>
           </li>
         ))}
-      </ol>
-    </nav>
+        </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/callacy-vs-goodcall-ai-receptionist"
+        title="Callacy vs Goodcall"
+      />
+    </div>
   );
 }
 
@@ -161,9 +190,22 @@ export default function CallacyVsGoodcall() {
         .smb-faq-answer { padding: 0 0 20px; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
         .smb-bottom-line { background: var(--bg-soft); border-radius: var(--radius-lg); padding: 28px 32px; margin: 48px 0 32px; border-left: 4px solid var(--brand-primary); }
         .smb-bottom-line h2 { margin-top: 0; font-size: 22px; }
-        .smb-toc-sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; margin-top: 48px; }
+        .smb-toc-rail { width: 260px; flex-shrink: 0; position: sticky; top: 88px; align-self: flex-start; margin-top: 48px; }
+        .smb-toc-sidebar { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px 20px; }
         .smb-toc-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
         .smb-toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1px; }
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb { background: rgba(169,50,38,0.42); border-radius: 999px; }
         .smb-toc-list li button { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 7px 8px; border-radius: 6px; transition: background 0.15s; font-family: inherit; }
         .smb-toc-list li button:hover { background: rgba(169,50,38,0.06); }
         .smb-toc-num { font-size: 10px; color: var(--text-light); flex-shrink: 0; margin-top: 2px; transition: color 0.15s; }
@@ -188,42 +230,28 @@ export default function CallacyVsGoodcall() {
         .dark .smb-faq-icon { background: #252525; }
         .dark .smb-bottom-line { background: #1A1A1A; }
 
-        @media (max-width: 960px) { .smb-toc-sidebar { display: none; } .smb-outer-wrap { display: block; padding: 0; } }
+        @media (max-width: 960px) { .smb-toc-rail { display: none; } .smb-outer-wrap { display: block; padding: 0; } }
         @media (max-width: 720px) { .smb-container { padding: 32px 20px 60px; } .smb-page h1 { font-size: 28px; } .smb-page h2 { font-size: 22px; } .smb-cta-box { padding: 28px 20px; } }
       `}</style>
 
       <PublicHeader />
+      {/* Hero sits outside .smb-page so the page's element-level h1/p rules don't override it. */}
+      <BlogHero
+        category="Comparison"
+        categoryIcon={<Scale className="w-3.5 h-3.5" />}
+        title="Callacy vs Goodcall"
+        deck="Callacy and Goodcall both promise to handle your business calls with AI. Here's an honest side-by-side breakdown of voice quality, pricing, integrations, and real-world fit."
+        datePublished="2026-06-11"
+        image={{
+          src: "/BlogPictures/callacy-vs-goodcall-ai-receptionist.webp",
+          alt: "Callacy vs Goodcall AI receptionist comparison",
+          title: "Callacy vs Goodcall",
+        }}
+      />
+
       <div className="smb-page">
         <div className="smb-outer-wrap">
           <div className="smb-container">
-
-            <div className="smb-breadcrumb">
-              <a href="/">Home</a> &nbsp;›&nbsp; <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"}>Blog</a> &nbsp;›&nbsp; Callacy vs Goodcall
-            </div>
-
-            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="smb-back-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-              Back to Blog
-            </a>
-
-            <h1>Callacy vs Goodcall</h1>
-            <img
-              src="/BlogPictures/callacy-vs-goodcall-ai-receptionist.webp"
-              alt="Callacy vs Goodcall"
-              className="mb-[20px] w-[90%] rounded-lg"
-            />
-            <div className="smb-post-meta">
-              <div className="smb-author">
-                <div className="smb-author-avatar">C</div>
-                <span>By Callacy Team</span>
-              </div>
-              <span>•</span>
-              <span>Published on June 11, 2026</span>
-              <span>•</span>
-              <span>12 min read</span>
-              <span>•</span>
-              <span>USA</span>
-            </div>
 
             <div className="smb-direct-answer">
               Callacy and Goodcall are two of the more visible <Link href='/blog/best-ai-receptionist-small-business-in-2026' className='underline'>AI receptionist platforms for small businesses in 2026</Link>. Both answer calls 24/7, handle basic lead capture, and cost a fraction of what a human receptionist would. But they take fundamentally different approaches, and for a small business owner choosing between them, those differences directly affect caller experience, monthly cost, and how much the system can actually do without human backup.
