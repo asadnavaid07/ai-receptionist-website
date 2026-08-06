@@ -5,6 +5,7 @@ import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 
 const PromoPopupController = lazy(() => import("@/components/promo-popup").then(m => ({ default: m.PromoPopupController })));
 const CookieConsentBanner = lazy(() => import("@/components/cookie-consent").then(m => ({ default: m.CookieConsentBanner })));
+const ChatWidget = lazy(() => import("@/components/chat/chat-widget").then(m => ({ default: m.ChatWidget })));
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 const Landing = lazy(() => import("@/pages/landing"));
 const CaLanding = lazy(() => import("@/pages/calanding"));
@@ -1073,6 +1074,7 @@ export default function App() {
 
       <Suspense fallback={null}><PromoPopupController /></Suspense>
       <Suspense fallback={null}><CookieConsentBanner /></Suspense>
+      <Suspense fallback={null}><ChatWidget /></Suspense>
       <DeferredToaster />
     </>
   );

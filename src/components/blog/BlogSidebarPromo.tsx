@@ -25,8 +25,11 @@ export function BlogTrialCTA({ href = "/" }: { href?: string } = {}) {
         Enjoy a <strong className="font-bold">30-Day</strong> Free Trial
       </p>
 
+      {/* Padding and link colours are forced: article shells that ship their own
+          CSS reset (`.smb-page * { padding: 0 }`) and link colouring otherwise
+          collapse this row and recolour the button. */}
       <div
-        className="flex min-h-10 w-full items-center gap-2 rounded-xl bg-white px-3 py-2.5"
+        className="flex min-h-10 w-full items-center gap-2.5 rounded-xl bg-white !px-3.5 !py-2.5"
         style={{ marginBottom: 10 }}
       >
         <Mail className="h-[15px] w-[15px] flex-shrink-0 text-gray-400" aria-hidden="true" />
@@ -40,7 +43,7 @@ export function BlogTrialCTA({ href = "/" }: { href?: string } = {}) {
 
       <Link
         href={href}
-        className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13px] font-bold text-red-700 shadow transition hover:-translate-y-px"
+        className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white !px-3 !py-2.5 text-[13px] font-bold !text-red-700 !no-underline shadow transition hover:-translate-y-px"
       >
         Get Started for Free
         <ArrowRight className="h-4 w-4" />
@@ -79,9 +82,9 @@ export function BlogShare({ url, title }: BlogShareProps) {
             rel="noopener noreferrer"
             aria-label={`Share on ${name}`}
             title={`Share on ${name}`}
-            className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-red-600 text-white transition hover:-translate-y-px hover:bg-red-700"
+            className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-red-600 !text-white !no-underline transition hover:-translate-y-px hover:bg-red-700"
           >
-            <Icon className="h-[15px] w-[15px]" />
+            <Icon className="h-[15px] w-[15px]" aria-hidden="true" />
           </a>
         ))}
       </div>
