@@ -197,6 +197,7 @@ const AIVoiceAgentVetAfterHoursEmergencyTriage = lazy(() => import("@/pages/blog
 const AIReceptionistMistakesConfuseCallers = lazy(() => import("@/pages/blog/ai-receptionist-mistakes-confuse-callers"));
 const FutureOfInsuranceSalesVoiceAILeadCapture = lazy(() => import("@/pages/blog/future-of-insurance-sales-voice-ai-lead-capture"));
 const AIPhoneAnsweringCarWashDetailingGuide = lazy(() => import("@/pages/blog/ai-phone-answering-car-wash-detailing-guide"));
+const VoiceAIInsuranceSpeedToLead = lazy(() => import("@/pages/blog/voice-ai-insurance-speed-to-lead-response-time"));
 const BestAIPracticeManagementSoloLawFirm = lazy(() => import("@/pages/blog/best-ai-practice-management-setup-solo-law-firm"));
 const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/blog/ai-quotes-invoices-automatically-small-business"));
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
@@ -261,6 +262,7 @@ const AutomatingOutboundAICallWorkflowsLeadFollowUp=lazy(()=>import("@/pages/blo
 const WhyOutboundCallsFailInboundAIFixesIt = lazy(() => import("@/pages/blog/why-outbound-calls-fail-inbound-ai-fixes-it"));
 const AIAutomationStopsBadOutboundLeads = lazy(() => import("@/pages/blog/ai-automation-stops-bad-outbound-leads"));
 const AutoFilterUnqualifiedOutboundLeadsAI = lazy(() => import("@/pages/blog/auto-filter-unqualified-outbound-leads-ai"));
+const GasFittersVoiceAIAfterHoursCalls = lazy(() => import("@/pages/blog/gas-fitters-voice-ai-after-hours-calls"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -959,6 +961,7 @@ export default function App() {
           <Route path="/au/blog/why-outbound-calls-fail-inbound-ai-fixes-it">{() => <WhyOutboundCallsFailInboundAIFixesIt />}</Route>
           <Route path="/au/blog/ai-automation-stops-bad-outbound-leads">{() => <AIAutomationStopsBadOutboundLeads />}</Route>
           <Route path="/au/blog/auto-filter-unqualified-outbound-leads-ai">{() => <AutoFilterUnqualifiedOutboundLeadsAI />}</Route>
+          <Route path="/au/blog/gas-fitters-voice-ai-after-hours-calls">{() => <GasFittersVoiceAIAfterHoursCalls />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>
@@ -1018,6 +1021,7 @@ export default function App() {
           <Route path="/blog/ai-receptionist-mistakes-confuse-callers">{() => <AIReceptionistMistakesConfuseCallers />}</Route>
           <Route path="/blog/future-of-insurance-sales-voice-ai-lead-capture">{() => <FutureOfInsuranceSalesVoiceAILeadCapture />}</Route>
           <Route path="/blog/ai-phone-answering-car-wash-detailing-guide">{() => <AIPhoneAnsweringCarWashDetailingGuide />}</Route>
+          <Route path="/blog/voice-ai-insurance-speed-to-lead-response-time">{() => <VoiceAIInsuranceSpeedToLead />}</Route>
           <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia">{() => <TopAIVoiceSolutionsAustralia />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>

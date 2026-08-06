@@ -46,6 +46,14 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/voice-ai-insurance-speed-to-lead-response-time",
+    title: "Automating Speed-to-Lead: How Voice AI Cuts Response Time by 85%",
+    excerpt: "Discover how insurance agencies use 24/7 Voice AI to reduce response times by 85%, eliminate manual routing leaks, and convert bindable leads instantly.",
+    icon: Shield,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "20 min",
+  },{
     slug: "/blog/ai-phone-answering-car-wash-detailing-guide",
     title: "AI Phone Answering for Car Washes & Detailing (2026 Guide)",
     excerpt: "Missed calls cost car washes and detailing shops real membership revenue. See how a POS-connected AI receptionist books jobs, saves cancellations, and logs every call.",
