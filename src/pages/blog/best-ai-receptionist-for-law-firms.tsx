@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { Scale } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -20,6 +23,97 @@ const headings = [
   { id: "future", title: "Future of AI Receptionists in the Legal Sector" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/best-ai-receptionist-for-law-firms"
+        title="Best AI Receptionist for Law Firms in 2026 (USA Guide)"
+      />
+    </div>
+  );
+}
+
 export default function BestAIReceptionistForLawFirms() {
   useSEO({ title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)", description: "The firm that answers wins. Learn how an AI receptionist handles legal intake 24/7, books clients, and captures every US lead. See features & costs.", canonical: "https://callacy.com/blog/best-ai-receptionist-for-law-firms" });
 
@@ -33,38 +127,27 @@ export default function BestAIReceptionistForLawFirms() {
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<Scale className="w-3.5 h-3.5" />}
+          title="Best AI Receptionist for Law Firms in 2026 (USA Guide)"
+          deck="The firm that answers wins. Learn how an AI receptionist handles legal intake 24/7, books clients, and captures every US lead. See features & costs."
+          datePublished="2026-05-26"
+          image={{
+            src: "/BlogPictures/best-ai-receptionist-for-law-firms.webp",
+            alt: "Best AI receptionist for law firms",
+            title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">32 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    Best AI Receptionist for Law Firms in 2026 (USA Guide)
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 26, 2026</p>
-                </div>
-                  <img
-                  src="/BlogPictures/best-ai-receptionist-for-law-firms.webp"
-                  alt="best-ai-receptionist-for-law-firms"
-                  title="best-ai-receptionist-for-law-firms"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
                 {/* Introduction */}
                 <p>
                   A potential client was involved in a car accident in Houston. They're scared, they're in pain, and they're calling the first personal injury firm that pops up on Google. The phone rings four times, goes to voicemail, and they hang up. Three minutes later, they call the next firm on the list, and that firm picks up on the first ring. Guess who just signed a six-figure case?
@@ -73,7 +156,7 @@ export default function BestAIReceptionistForLawFirms() {
                   This happens hundreds of times a day across the United States. Law firms in competitive markets like New York, Chicago, Los Angeles, and Houston are losing high-value cases not because their attorneys aren't good, but because nobody answered the phone. The legal client of 2026 doesn't leave a polite voicemail and wait. They move on.
                 </p>
                 <p>
-                  That's exactly the gap an AI receptionist for law firms is built to close. These tools answer every call instantly, qualify leads, book consultations, and route urgent matters day or night, weekday or weekend. In this guide, we'll break down how they work, what features actually matter for legal practices, how they stack up against traditional receptionists and answering services, and how firms across states like California, Texas, Florida, and Illinois are using them to win more cases. Understanding <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">what the best AI voice agents can actually do</Link> is the natural first step before evaluating any specific platform.
+                  That's exactly the gap an AI receptionist for law firms is built to close. These tools answer every call instantly, qualify leads, book consultations, and route urgent matters day or night, weekday or weekend. In this guide, we'll break down how they work, what features actually matter for legal practices, how they stack up against traditional receptionists and answering services, and how firms across states like California, Texas, Florida, and Illinois are using them to win more cases. Understanding <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">what the best AI voice agents can actually do</Link> is the natural first step before evaluating any specific platform.
                 </p>
 
                 <h2 id="why-struggling">Why Law Firms Are Struggling With Client Communication</h2>
@@ -113,7 +196,7 @@ export default function BestAIReceptionistForLawFirms() {
 
                 <h3>Appointment Scheduling and Consultation Booking</h3>
                 <p>
-                  One of the most valuable things a virtual legal receptionist does is book consultations directly into your calendar in real time. Instead of "someone will call you back," the caller walks away with a confirmed appointment. That single capability dramatically cuts the friction between a first call and a signed client. Firms exploring <Link href="/blog/best-ai-scheduling-assistants" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI scheduling assistants</Link> will find that smart calendar integration is one of the most measurable ROI drivers in legal operations.
+                  One of the most valuable things a virtual legal receptionist does is book consultations directly into your calendar in real time. Instead of "someone will call you back," the caller walks away with a confirmed appointment. That single capability dramatically cuts the friction between a first call and a signed client. Firms exploring <Link href="/blog/best-ai-scheduling-assistants" className="text-red-600 dark:text-red-400 hover:underline">the best AI scheduling assistants</Link> will find that smart calendar integration is one of the most measurable ROI drivers in legal operations.
                 </p>
 
                 <h3>Call Routing for Different Practice Areas</h3>
@@ -153,7 +236,7 @@ export default function BestAIReceptionistForLawFirms() {
 
                 <h3>Integration With Legal CRMs and Calendars</h3>
                 <p>
-                  An AI receptionist is only as useful as the systems it connects to. Look for native integration with legal CRMs and calendars tools like Clio, Lawmatics, or your existing case management software so intake data and appointments flow automatically into the workflows your team already uses. Healthcare-adjacent sectors follow the same integration logic — our guide on <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-blue-600 dark:text-blue-400 hover:underline">AI appointment booking for healthcare</Link> covers best practices that apply directly to high-volume legal intake as well.
+                  An AI receptionist is only as useful as the systems it connects to. Look for native integration with legal CRMs and calendars tools like Clio, Lawmatics, or your existing case management software so intake data and appointments flow automatically into the workflows your team already uses. Healthcare-adjacent sectors follow the same integration logic — our guide on <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">AI appointment booking for healthcare</Link> covers best practices that apply directly to high-volume legal intake as well.
                 </p>
 
                 <h3>Voicemail Summaries and Case Intake Notes</h3>
@@ -301,7 +384,7 @@ export default function BestAIReceptionistForLawFirms() {
                   className="w-full rounded-2xl shadow-xl"
                 />
                 <p>
-                  Traditional legal answering services have existed for decades. So, how does AI compare to a human call centre? For a full cost breakdown, our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service</Link> compares pricing models, call quality, and ROI in a way that directly applies to US law firms of every size.
+                  Traditional legal answering services have existed for decades. So, how does AI compare to a human call centre? For a full cost breakdown, our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering service</Link> compares pricing models, call quality, and ROI in a way that directly applies to US law firms of every size.
                 </p>
 
                 <h3>Response Speed Differences</h3>
@@ -366,7 +449,7 @@ export default function BestAIReceptionistForLawFirms() {
 
                 <h3>Virtual Legal Intake Assistants</h3>
                 <p>
-                  Beyond phone calls, virtual intake assistants are handling web chat, form submissions, and follow-up, creating a seamless intake experience across every channel a client might use. Law firms that want to understand <Link href="/blog/best-ai-agent-for-customer-service" className="text-blue-600 dark:text-blue-400 hover:underline">what the best AI agents for customer service look like</Link> in practice will find direct parallels to how legal intake automation operates at the front line.
+                  Beyond phone calls, virtual intake assistants are handling web chat, form submissions, and follow-up, creating a seamless intake experience across every channel a client might use. Law firms that want to understand <Link href="/blog/best-ai-agent-for-customer-service" className="text-red-600 dark:text-red-400 hover:underline">what the best AI agents for customer service look like</Link> in practice will find direct parallels to how legal intake automation operates at the front line.
                 </p>
 
                 <h3>AI Scheduling and Document Automation</h3>
@@ -376,7 +459,7 @@ export default function BestAIReceptionistForLawFirms() {
 
                 <h3>Why More Mid-Sized Firms Are Adopting AI Operations</h3>
                 <p>
-                  Mid-sized firms are leading adoption because they have enough volume to feel the pain of inefficiency but not enough overhead to throw endless staff at it. AI gives them enterprise-level capacity at a fraction of the cost. Firms evaluating <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI receptionist for small businesses in 2026</Link> will find that many of the same features that work for small practices scale cleanly into mid-size operations.
+                  Mid-sized firms are leading adoption because they have enough volume to feel the pain of inefficiency but not enough overhead to throw endless staff at it. AI gives them enterprise-level capacity at a fraction of the cost. Firms evaluating <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">the best AI receptionist for small businesses in 2026</Link> will find that many of the same features that work for small practices scale cleanly into mid-size operations.
                 </p>
 
                 <h2 id="questions">Questions Law Firms Commonly Ask About AI</h2>
@@ -451,7 +534,7 @@ export default function BestAIReceptionistForLawFirms() {
 
                 <h3>Smarter Call Prioritization for Urgent Cases</h3>
                 <p>
-                  Future systems will get better at recognizing genuine emergencies and high-value cases in real time, routing them to the right person with smart prioritization. For firms wanting to understand how to build these capabilities from the ground up, our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-blue-600 dark:text-blue-400 hover:underline">how to build an AI voice agent</Link> provides a practical technical foundation.
+                  Future systems will get better at recognizing genuine emergencies and high-value cases in real time, routing them to the right person with smart prioritization. For firms wanting to understand how to build these capabilities from the ground up, our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link> provides a practical technical foundation.
                 </p>
 
                 <h3>Integration With End-to-End Legal Workflows</h3>
@@ -472,12 +555,8 @@ export default function BestAIReceptionistForLawFirms() {
 
               </article>
 
-              {/* Table of Contents - Right Sidebar */}
-              <aside className="hidden lg:block w-64 flex-shrink-0 sticky top-32">
-                <TableOfContents  />
-              </aside>
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

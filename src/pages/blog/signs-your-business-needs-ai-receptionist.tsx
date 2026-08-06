@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { AlertTriangle } from "lucide-react";
 import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -20,6 +23,97 @@ const headings = [
   { id: "final-thoughts", title: "Final Thoughts" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/signs-your-business-needs-ai-receptionist"
+        title="Top 7 Signs Your Business Needs an AI Receptionist Right Now"
+      />
+    </div>
+  );
+}
+
 export default function SignsYourBusinessNeedsAIReceptionist() {
   useSEO({ title: "Top 7 Signs Your Business Needs an AI Receptionist Right Now | Callacy", description: "Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it", canonical: "https://callacy.com/blog/signs-your-business-needs-ai-receptionist" });
 
@@ -35,37 +129,27 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
       
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<AlertTriangle className="w-3.5 h-3.5" />}
+          title="Top 7 Signs Your Business Needs an AI Receptionist Right Now"
+          deck="Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it's time for an AI receptionist."
+          datePublished="2026-06-02"
+          image={{
+            src: "/BlogPictures/signs-your-business-needs-ai-receptionist.webp",
+            alt: "Signs your business needs an AI receptionist",
+            title: "Top 7 Signs Your Business Needs an AI Receptionist Right Now",
+          }}
+        />
 
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">24 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    Top 7 Signs Your Business Needs an AI Receptionist Right Now
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 2, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/signs-your-business-needs-ai-receptionist.webp"
-                  alt="signs-your-business-needs-ai-receptionist"
-                  title="signs-your-business-needs-ai-receptionist"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              {/* Article */}
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -89,7 +173,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                   After-hours calls are not random noise. In many industries, they represent some of the highest-intent contacts a business receives. A potential client calling a personal injury attorney in Chicago at 10 PM just had an accident. A homeowner in Phoenix calls an HVAC company at midnight in July, reports a broken air conditioner, and is ready to book the first available technician. These callers are not browsing — they are buying. And if your phone rings out and sends them to voicemail, they are buying from your competitor.
                 </p>
                 <p>
-                  The problem is especially acute for home service businesses. If you've ever wondered what actually happens when you don't answer, our guide on <Link href="/blog/2am-missed-calls-no-answer" className="text-blue-600 dark:text-blue-400 hover:underline">2 AM missed calls and what happens when no one answers</Link> breaks down the real revenue impact hour by hour.
+                  The problem is especially acute for home service businesses. If you've ever wondered what actually happens when you don't answer, our guide on <Link href="/blog/2am-missed-calls-no-answer" className="text-red-600 dark:text-red-400 hover:underline">2 AM missed calls and what happens when no one answers</Link> breaks down the real revenue impact hour by hour.
                 </p>
 
                 <h3>Why voicemail is no longer effective for modern customers</h3>
@@ -122,7 +206,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>Why AI voice agents for small businesses reduce workload instantly</h3>
                 <p>
-                  AI voice agents for small businesses take on the entire burden of repetitive calls, without fatigue, frustration, or inconsistency. They handle the same question on the hundredth call with the same accuracy and warmth as the first. This frees human staff to focus on complex inquiries, relationship management, and the tasks that genuinely require human judgment — which are typically the tasks that drive the most business value. See how the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist options for small businesses in 2026</Link> compare on this specific capability.
+                  AI voice agents for small businesses take on the entire burden of repetitive calls, without fatigue, frustration, or inconsistency. They handle the same question on the hundredth call with the same accuracy and warmth as the first. This frees human staff to focus on complex inquiries, relationship management, and the tasks that genuinely require human judgment — which are typically the tasks that drive the most business value. See how the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist options for small businesses in 2026</Link> compare on this specific capability.
                 </p>
 
                 <h3>Freeing human staff for high-value tasks</h3>
@@ -168,7 +252,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>How the best AI receptionist software handles unlimited parallel calls</h3>
                 <p>
-                  The best AI receptionist software runs as many simultaneous conversations as needed without any degradation in quality or response time. While a human receptionist can handle one call at a time — leaving every other caller on hold or sending them to voicemail — an AI system answers call number one and call number forty simultaneously, with the same performance on both. For high-volume businesses, this capability alone justifies the investment. Compare the leading platforms in our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering services</Link> for US businesses.
+                  The best AI receptionist software runs as many simultaneous conversations as needed without any degradation in quality or response time. While a human receptionist can handle one call at a time — leaving every other caller on hold or sending them to voicemail — an AI system answers call number one and call number forty simultaneously, with the same performance on both. For high-volume businesses, this capability alone justifies the investment. Compare the leading platforms in our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering services</Link> for US businesses.
                 </p>
 
                 <h3>Eliminating busy tone frustration for customers</h3>
@@ -186,7 +270,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>Industries where after-hours calls are high-intent</h3>
                 <p>
-                  Emergency trades (plumbing, electrical, HVAC, locksmith), personal injury legal, urgent care, veterinary services, property management, and real estate are industries with the highest after-hours call intent. These are not casual enquiries — they are people with genuine urgency who will make a decision and book a service within the same phone interaction if answered professionally. For home service businesses specifically, our guide on <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-blue-600 dark:text-blue-400 hover:underline">how to choose the best AI receptionist for home services</Link> covers exactly what to look for when evaluating platforms for 24/7 coverage.
+                  Emergency trades (plumbing, electrical, HVAC, locksmith), personal injury legal, urgent care, veterinary services, property management, and real estate are industries with the highest after-hours call intent. These are not casual enquiries — they are people with genuine urgency who will make a decision and book a service within the same phone interaction if answered professionally. For home service businesses specifically, our guide on <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link> covers exactly what to look for when evaluating platforms for 24/7 coverage.
                 </p>
 
                 <h3>AI receptionist vs traditional staffing limitations</h3>
@@ -214,7 +298,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>How AI voice agents ensure uniform communication quality</h3>
                 <p>
-                  AI voice agents for small businesses deliver exactly the same response quality on call 500 as they do on call one. The greeting is the same. The accuracy of information is the same. The tone is calibrated and professional every time. There are no off days, no frustration leaking into the conversation, no missed details because the system was distracted. For a direct comparison of what this looks like in practice, see our breakdown of the <Link href="/blog/best-ai-agent-for-customer-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI agents for customer service</Link> and how they stack up on consistency metrics.
+                  AI voice agents for small businesses deliver exactly the same response quality on call 500 as they do on call one. The greeting is the same. The accuracy of information is the same. The tone is calibrated and professional every time. There are no off days, no frustration leaking into the conversation, no missed details because the system was distracted. For a direct comparison of what this looks like in practice, see our breakdown of the <Link href="/blog/best-ai-agent-for-customer-service" className="text-red-600 dark:text-red-400 hover:underline">best AI agents for customer service</Link> and how they stack up on consistency metrics.
                 </p>
 
                 <h3>Building trust through reliable interactions</h3>
@@ -237,7 +321,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>How an AI phone agent for business provides detailed insights</h3>
                 <p>
-                  An AI phone agent for business does not just answer calls — it documents them. Every interaction is logged with full context: what the caller asked, how the AI responded, the outcome, and whether a follow-up action was triggered. This creates a searchable, analysable record of your business's entire call history — enabling you to identify trends, improve your response scripts, and make data-driven decisions about staffing, marketing, and service delivery. Our comparison of <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI voice agents</Link> highlights which platforms lead on analytics depth and reporting quality.
+                  An AI phone agent for business does not just answer calls — it documents them. Every interaction is logged with full context: what the caller asked, how the AI responded, the outcome, and whether a follow-up action was triggered. This creates a searchable, analysable record of your business's entire call history — enabling you to identify trends, improve your response scripts, and make data-driven decisions about staffing, marketing, and service delivery. Our comparison of <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">the best AI voice agents</Link> highlights which platforms lead on analytics depth and reporting quality.
                 </p>
 
                 <h3>Turning lost calls into measurable opportunities</h3>
@@ -260,7 +344,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>The rise of hybrid AI + human front desk systems</h3>
                 <p>
-                  The most effective model emerging across US service businesses is not AI-only or human-only — it is hybrid. AI manages the high-volume, repeatable, and after-hours load. Human staff focus their time on the complex, relationship-driven interactions that require their unique capabilities. Businesses running this model report both cost reductions and improvements in customer satisfaction simultaneously. For a full breakdown of this comparison, see our analysis of <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className="text-blue-600 dark:text-blue-400 hover:underline">the difference between an AI receptionist and a chatbot</Link> and how each fits into a modern communication stack.
+                  The most effective model emerging across US service businesses is not AI-only or human-only — it is hybrid. AI manages the high-volume, repeatable, and after-hours load. Human staff focus their time on the complex, relationship-driven interactions that require their unique capabilities. Businesses running this model report both cost reductions and improvements in customer satisfaction simultaneously. For a full breakdown of this comparison, see our analysis of <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className="text-red-600 dark:text-red-400 hover:underline">the difference between an AI receptionist and a chatbot</Link> and how each fits into a modern communication stack.
                 </p>
 
                 <h3>How job roles are evolving instead of disappearing</h3>
@@ -278,7 +362,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>Appointment booking and scheduling requests</h3>
                 <p>
-                  Calendar integration is one of the most valuable capabilities of modern AI reception platforms. A caller who wants to book an appointment does not need to be transferred to a scheduling system or call back during business hours — the AI checks real-time availability, confirms a time, sends a calendar invite, and logs the booking in the CRM, all within a single conversation. Our guide to the <Link href="/blog/best-ai-scheduling-assistants" className="text-blue-600 dark:text-blue-400 hover:underline">best AI scheduling assistants</Link> covers the platforms that do this most effectively for US businesses.
+                  Calendar integration is one of the most valuable capabilities of modern AI reception platforms. A caller who wants to book an appointment does not need to be transferred to a scheduling system or call back during business hours — the AI checks real-time availability, confirms a time, sends a calendar invite, and logs the booking in the CRM, all within a single conversation. Our guide to the <Link href="/blog/best-ai-scheduling-assistants" className="text-red-600 dark:text-red-400 hover:underline">best AI scheduling assistants</Link> covers the platforms that do this most effectively for US businesses.
                 </p>
 
                 <h3>Pricing, service availability, and business information handling</h3>
@@ -296,12 +380,12 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>When automation delivers maximum ROI</h3>
                 <p>
-                  AI reception delivers the highest ROI for businesses with high inbound call volumes, significant after-hours call activity, limited admin staffing, markets where speed to response is a key conversion variable, or businesses that have been losing leads to competitors with faster response systems. If your business ticks two or more of these boxes, the case for AI reception is straightforward. Our comparison of the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI answering services</Link> walks through the ROI calculation for different business sizes and call volumes.
+                  AI reception delivers the highest ROI for businesses with high inbound call volumes, significant after-hours call activity, limited admin staffing, markets where speed to response is a key conversion variable, or businesses that have been losing leads to competitors with faster response systems. If your business ticks two or more of these boxes, the case for AI reception is straightforward. Our comparison of the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI answering services</Link> walks through the ROI calculation for different business sizes and call volumes.
                 </p>
 
                 <h3>Industries benefiting most from AI reception systems</h3>
                 <p>
-                  Home services (plumbing, HVAC, electrical, landscaping), legal (personal injury, immigration, family law), healthcare (primary care, dental, allied health), real estate, financial advisory, veterinary, hospitality, and e-commerce customer support are all seeing strong ROI from AI reception deployments across the United States in 2026. Law firms in particular are reporting significant intake efficiency gains — our guide to the <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for law firms</Link> covers how legal practices are implementing these systems.
+                  Home services (plumbing, HVAC, electrical, landscaping), legal (personal injury, immigration, family law), healthcare (primary care, dental, allied health), real estate, financial advisory, veterinary, hospitality, and e-commerce customer support are all seeing strong ROI from AI reception deployments across the United States in 2026. Law firms in particular are reporting significant intake efficiency gains — our guide to the <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for law firms</Link> covers how legal practices are implementing these systems.
                 </p>
 
                 <h3>Potential limitations and implementation considerations</h3>
@@ -319,7 +403,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>Defining business call flows and customer intents</h3>
                 <p>
-                  Start by mapping your most common call types. What do the majority of your inbound callers want? What are the five to ten questions they ask most frequently? What outcomes do you want each call type to produce — a booked appointment, a transferred call, an information delivery, or a callback request? This mapping process is the foundation of an effective AI reception implementation. For a full technical walkthrough, see our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-blue-600 dark:text-blue-400 hover:underline">how to build an AI voice agent</Link> from scratch.
+                  Start by mapping your most common call types. What do the majority of your inbound callers want? What are the five to ten questions they ask most frequently? What outcomes do you want each call type to produce — a booked appointment, a transferred call, an information delivery, or a callback request? This mapping process is the foundation of an effective AI reception implementation. For a full technical walkthrough, see our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link> from scratch.
                 </p>
 
                 <h3>Training AI with FAQs and scripts</h3>
@@ -352,7 +436,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>CRM and scheduling integration capabilities</h3>
                 <p>
-                  Integration depth varies significantly between platforms. Evaluate each option based on its compatibility with the specific tools your business already uses. A system that integrates beautifully with Salesforce but not with your industry-specific scheduling software may create more workflow friction than it resolves. Native integrations are preferred over API-only connections — they are more reliable and require less technical maintenance. For healthcare businesses, our guide to <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI appointment booking systems for healthcare</Link> covers HIPAA-compliant options with deep EHR integration.
+                  Integration depth varies significantly between platforms. Evaluate each option based on its compatibility with the specific tools your business already uses. A system that integrates beautifully with Salesforce but not with your industry-specific scheduling software may create more workflow friction than it resolves. Native integrations are preferred over API-only connections — they are more reliable and require less technical maintenance. For healthcare businesses, our guide to <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">the best AI appointment booking systems for healthcare</Link> covers HIPAA-compliant options with deep EHR integration.
                 </p>
 
                 <h3>Scalability for growing call volume demands</h3>
@@ -377,14 +461,13 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                   What separates the businesses winning on customer communication in 2026 from those still losing leads to voicemail is not budget. It is not technical complexity. It is simply the decision to stop accepting missed calls as a normal cost of doing business — and to deploy the tools that ensure no caller ever goes unanswered again.
                 </p>
                 <p>
-                  The seven signs are the map. AI call handling software and the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service</Link> available today are the vehicles. The only question is how much longer you are willing to let the after-hours calls ring out.
+                  The seven signs are the map. AI call handling software and the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering service</Link> available today are the vehicles. The only question is how much longer you are willing to let the after-hours calls ring out.
                 </p>
 
               </article>
 
-              <TableOfContents />
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

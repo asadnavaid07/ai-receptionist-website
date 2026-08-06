@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { PhoneMissed } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -20,6 +23,97 @@ const headings = [
   { id: "final-thoughts", title: "Final Thoughts: The 2 AM Call You Cannot Afford to Miss" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/2am-missed-calls-no-answer"
+        title="2 AM Missed Calls: What Happens When No One Answers?"
+      />
+    </div>
+  );
+}
+
 export default function TwoAMMissedCallsNoAnswer() {
   useSEO({ title: "2 AM Missed Calls: What Happens When No One Answers? | Callacy", description: "Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue.", canonical: "https://callacy.com/blog/2am-missed-calls-no-answer" });
 
@@ -33,39 +127,27 @@ export default function TwoAMMissedCallsNoAnswer() {
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<PhoneMissed className="w-3.5 h-3.5" />}
+          title="2 AM Missed Calls: What Happens When No One Answers?"
+          deck="Find out what really happens when a 2 AM call goes unanswered, why it matters for businesses, and how missed calls affect leads, trust, and revenue."
+          datePublished="2026-05-30"
+          image={{
+            src: "/BlogPictures/2am-missed-calls-no-answer.webp",
+            alt: "2 AM Missed Calls: What Happens When No One Answers?",
+            title: "2 AM Missed Calls: What Happens When No One Answers?",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">25 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    2 AM Missed Calls: What Happens When No One Answers?
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 30, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/2am-missed-calls-no-answer.webp"
-                  alt="2 AM Missed Calls: What Happens When No One Answers?"
-                  title="2 AM Missed Calls: What Happens When No One Answers?"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -81,7 +163,7 @@ export default function TwoAMMissedCallsNoAnswer() {
                   According to a 2024 study by Hiya, more than 35% of all business calls in the US go unanswered. Of those missed calls, research by Lead Response Management shows that businesses that fail to respond within five minutes lose up to 80% of the lead's conversion potential. At 2 AM, that window is not five minutes — it is eight hours. The lead is long gone.
                 </p>
                 <p>
-                  The rise of <strong>AI call handling software</strong> is no longer a luxury upgrade for enterprise businesses. It is the single most impactful change a small or medium-sized US business can make to stop bleeding revenue after hours. This article breaks down exactly what is happening when your phone rings at 2 AM, why those calls matter more than most business owners realise, and how AI is permanently changing the equation. If you want to understand what the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI answering service</Link> looks like for businesses facing this challenge, that guide is a strong starting point.
+                  The rise of <strong>AI call handling software</strong> is no longer a luxury upgrade for enterprise businesses. It is the single most impactful change a small or medium-sized US business can make to stop bleeding revenue after hours. This article breaks down exactly what is happening when your phone rings at 2 AM, why those calls matter more than most business owners realise, and how AI is permanently changing the equation. If you want to understand what the <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI answering service</Link> looks like for businesses facing this challenge, that guide is a strong starting point.
                 </p>
 
                 {/* Section 1 */}
@@ -117,7 +199,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>Lost Leads in High-Intent Industries</h3>
                 <p>
-                  Emergency trades, healthcare, legal services, and real estate operate in a world where call intent is extremely high. A person calling an HVAC company in Phoenix at 2 AM in July is not browsing — they are sweating through a broken AC unit and ready to book whoever picks up. A person calling a personal injury attorney in Los Angeles at midnight after an accident is not casually exploring options — they need help immediately. These are not cold leads. These are buyers. And missing them is an expensive mistake. Our guide on <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI receptionist for law firms</Link> covers exactly how legal practices are solving this.
+                  Emergency trades, healthcare, legal services, and real estate operate in a world where call intent is extremely high. A person calling an HVAC company in Phoenix at 2 AM in July is not browsing — they are sweating through a broken AC unit and ready to book whoever picks up. A person calling a personal injury attorney in Los Angeles at midnight after an accident is not casually exploring options — they need help immediately. These are not cold leads. These are buyers. And missing them is an expensive mistake. Our guide on <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">the best AI receptionist for law firms</Link> covers exactly how legal practices are solving this.
                 </p>
 
                 <h3>Competitors Capturing the Same Lead Within Seconds</h3>
@@ -214,7 +296,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>Why Modern Systems Have Replaced Manual Codes With AI Phone Systems</h3>
                 <p>
-                  Legacy call control codes like *82, *67, and *69 were useful when business telephony was entirely hardware-based. Today, cloud-based phone systems and <strong>AI phone agent for business</strong> platforms handle caller ID management, outbound routing, and number presentation dynamically through software — with far more sophistication and control than a dialling prefix ever could. Most businesses deploying AI phone infrastructure have eliminated the need for manual codes entirely. If you're curious how this infrastructure is built, our breakdown of <Link href="/blog/how-to-build-ai-voice-agent" className="text-blue-600 dark:text-blue-400 hover:underline">how to build an AI voice agent</Link> explains the architecture in plain terms.
+                  Legacy call control codes like *82, *67, and *69 were useful when business telephony was entirely hardware-based. Today, cloud-based phone systems and <strong>AI phone agent for business</strong> platforms handle caller ID management, outbound routing, and number presentation dynamically through software — with far more sophistication and control than a dialling prefix ever could. Most businesses deploying AI phone infrastructure have eliminated the need for manual codes entirely. If you're curious how this infrastructure is built, our breakdown of <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link> explains the architecture in plain terms.
                 </p>
 
                 <h3>Limitations of Legacy Call Control Features</h3>
@@ -237,7 +319,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>Emergency Service Industries Most Affected</h3>
                 <p>
-                  Plumbers, electricians, HVAC technicians, locksmiths, restoration companies, and emergency medical transport businesses are among the most severely impacted by after-hours missed calls. These industries see the highest conversion rates from after-hours calls because the urgency is genuine and the decision to book is immediate. Missing these calls is not just a revenue problem — for businesses built on emergency response, it is a brand-defining failure. See how <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-blue-600 dark:text-blue-400 hover:underline">AI receptionists for home services</Link> are solving exactly this problem.
+                  Plumbers, electricians, HVAC technicians, locksmiths, restoration companies, and emergency medical transport businesses are among the most severely impacted by after-hours missed calls. These industries see the highest conversion rates from after-hours calls because the urgency is genuine and the decision to book is immediate. Missing these calls is not just a revenue problem — for businesses built on emergency response, it is a brand-defining failure. See how <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">AI receptionists for home services</Link> are solving exactly this problem.
                 </p>
 
                 <h3>Why After-Hours Calls Often Convert the Highest</h3>
@@ -258,7 +340,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>24/7 Lead Capture and Smart Call Routing</h3>
                 <p>
-                  AI systems are configured to understand the nature of each incoming call and route it intelligently. An emergency repair call gets flagged, and an on-call technician is notified immediately. A new client enquiry gets captured with full contact details, and a follow-up task is created in the CRM. A routine appointment request gets booked directly into the calendar. All of this happens in real time, with no human involvement required. For a deeper look at the options available today, our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service</Link> compares the leading platforms.
+                  AI systems are configured to understand the nature of each incoming call and route it intelligently. An emergency repair call gets flagged, and an on-call technician is notified immediately. A new client enquiry gets captured with full contact details, and a follow-up task is created in the CRM. A routine appointment request gets booked directly into the calendar. All of this happens in real time, with no human involvement required. For a deeper look at the options available today, our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering service</Link> compares the leading platforms.
                 </p>
 
                 <h3>Integration With CRM and Booking Systems</h3>
@@ -286,7 +368,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>Why Businesses Are Switching From Human-Only Reception</h3>
                 <p>
-                  Human receptionists are excellent — but they sleep, take breaks, call in sick, quit, and have bad days. A receptionist in a Denver real estate office cannot take calls from California buyers at 11 PM. A front desk coordinator at a Nashville medical clinic cannot handle the Monday-morning call surge that overwhelms the system each week. AI phone agents solve both problems: they are always available, and they scale infinitely with demand. Explore the full breakdown of <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">what the best AI voice agents</Link> are doing for businesses across these sectors.
+                  Human receptionists are excellent — but they sleep, take breaks, call in sick, quit, and have bad days. A receptionist in a Denver real estate office cannot take calls from California buyers at 11 PM. A front desk coordinator at a Nashville medical clinic cannot handle the Monday-morning call surge that overwhelms the system each week. AI phone agents solve both problems: they are always available, and they scale infinitely with demand. Explore the full breakdown of <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">what the best AI voice agents</Link> are doing for businesses across these sectors.
                 </p>
 
                 <h3>Use Cases in Service-Based and High-Demand Industries</h3>
@@ -314,7 +396,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>Scalability for Growing Service Businesses</h3>
                 <p>
-                  A small landscaping company in suburban Dallas today may be a 15-truck operation in three years. A two-person legal intake team in Phoenix today may need to handle triple the call volume by next year. AI voice agents scale with the business without requiring a proportional increase in admin headcount. The infrastructure grows when the business grows — not before, and not at the cost of the operations budget. See how this plays out in practice in our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link>.
+                  A small landscaping company in suburban Dallas today may be a 15-truck operation in three years. A two-person legal intake team in Phoenix today may need to handle triple the call volume by next year. AI voice agents scale with the business without requiring a proportional increase in admin headcount. The infrastructure grows when the business grows — not before, and not at the cost of the operations budget. See how this plays out in practice in our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for small business in 2026</Link>.
                 </p>
 
                 {/* Section 11 */}
@@ -380,10 +462,8 @@ export default function TwoAMMissedCallsNoAnswer() {
 
               </article>
 
-              {/* Table of Contents Sidebar */}
-              <TableOfContents  />
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

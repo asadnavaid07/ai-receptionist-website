@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { MessageSquare } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -25,6 +28,97 @@ const headings = [
   { id: "conclusion", title: "Conclusion" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot"
+        title="What Is the Difference Between an AI Receptionist and a Chatbot?"
+      />
+    </div>
+  );
+}
+
 export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
   useSEO({ title: "Difference Between an AI Receptionist and a Chatbot | Callacy", description: "Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems.", canonical: "https://callacy.com/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" });
 
@@ -38,39 +132,27 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
 
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<MessageSquare className="w-3.5 h-3.5" />}
+          title="What Is the Difference Between an AI Receptionist and a Chatbot?"
+          deck="Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems."
+          datePublished="2026-06-03"
+          image={{
+            src: "/BlogPictures/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot.webp",
+            alt: "Difference between an AI receptionist and a chatbot",
+            title: "What Is the Difference Between an AI Receptionist and a Chatbot?",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">18 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    What Is the Difference Between an AI Receptionist and a Chatbot?
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 3, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot.webp"
-                  alt="Difference between an AI receptionist and a chatbot"
-                  title="Difference between an AI receptionist and a chatbot"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -122,7 +204,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   However, chatbots still have limitations. Customers often become frustrated when conversations become too complex. Text-only interactions can sometimes feel impersonal, especially when users need urgent assistance or emotional reassurance. In many cases, customers eventually prefer speaking with a real person or a voice-based AI system.
                 </p>
                 <p>
-                  This is one reason businesses are increasingly combining chatbot systems with <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">AI phone agents</Link> to deliver more natural conversational experiences.
+                  This is one reason businesses are increasingly combining chatbot systems with <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">AI phone agents</Link> to deliver more natural conversational experiences.
                 </p>
 
                 {/* Section 3 */}
@@ -143,7 +225,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   The same difference becomes even more noticeable with voice-based AI systems. Modern AI receptionists can interpret tone, pauses, interruptions, and conversational patterns in ways traditional chatbots cannot.
                 </p>
                 <p>
-                  This growing intelligence is one reason businesses are investing heavily in the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service</Link> rather than relying solely on older automated chat systems.
+                  This growing intelligence is one reason businesses are investing heavily in the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering service</Link> rather than relying solely on older automated chat systems.
                 </p>
 
                 {/* Section 4 */}
@@ -176,7 +258,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   One of the primary responsibilities of an AI receptionist is answering incoming calls immediately. Customers no longer need to wait on hold or navigate complicated phone menus. The system can greet callers naturally and understand why they are calling.
                 </p>
                 <p>
-                  AI receptionists also schedule appointments automatically. Salons, healthcare providers, consultants, and service businesses use AI systems to integrate directly with scheduling platforms, enabling appointments to be booked without human intervention. For a detailed comparison of the top tools built for this, see our guide on the <Link href="/blog/best-ai-scheduling-assistants" className="text-blue-600 dark:text-blue-400 hover:underline">best AI scheduling assistants</Link> for US businesses.
+                  AI receptionists also schedule appointments automatically. Salons, healthcare providers, consultants, and service businesses use AI systems to integrate directly with scheduling platforms, enabling appointments to be booked without human intervention. For a detailed comparison of the top tools built for this, see our guide on the <Link href="/blog/best-ai-scheduling-assistants" className="text-red-600 dark:text-red-400 hover:underline">best AI scheduling assistants</Link> for US businesses.
                 </p>
                 <p>
                   Call routing is another important feature. Instead of forcing callers through confusing extension menus, voice AI systems understand requests conversationally and transfer customers to the correct department.
@@ -230,7 +312,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   Voice AI systems also reduce friction during customer interactions. Instead of clicking through multiple prompts, callers can simply explain their needs naturally.
                 </p>
                 <p>
-                  Businesses across states like Colorado and Arizona are increasingly implementing AI phone agents to improve customer support, as customers expect quicker, more conversational support. For healthcare practices in particular, our guide to the <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-blue-600 dark:text-blue-400 hover:underline">best AI appointment booking systems for healthcare</Link> shows how voice-first AI outperforms text-only tools in clinical settings.
+                  Businesses across states like Colorado and Arizona are increasingly implementing AI phone agents to improve customer support, as customers expect quicker, more conversational support. For healthcare practices in particular, our guide to the <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">best AI appointment booking systems for healthcare</Link> shows how voice-first AI outperforms text-only tools in clinical settings.
                 </p>
 
                 {/* Section 8 */}
@@ -248,7 +330,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   For example, if a caller says they need to reschedule an appointment, the AI system can verify information, suggest available times, and complete the scheduling process conversationally.
                 </p>
                 <p>
-                  This level of interaction creates a more professional and customer-friendly experience. For a comprehensive look at how AI is reshaping this function across US companies, see our breakdown of <Link href="/blog/best-ai-agent-for-customer-service" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI agents for customer service</Link>.
+                  This level of interaction creates a more professional and customer-friendly experience. For a comprehensive look at how AI is reshaping this function across US companies, see our breakdown of <Link href="/blog/best-ai-agent-for-customer-service" className="text-red-600 dark:text-red-400 hover:underline">the best AI agents for customer service</Link>.
                 </p>
 
                 {/* Section 9 */}
@@ -272,7 +354,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   For example, a customer may begin an interaction via a website chatbot and later continue the conversation with an AI receptionist over the phone.
                 </p>
                 <p>
-                  Businesses are increasingly adopting full AI agent ecosystems because they create seamless customer experiences across communication platforms. Our guide on <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI voice agents</Link> covers the leading platforms and how to choose between reactive, goal-driven, and autonomous agent types.
+                  Businesses are increasingly adopting full AI agent ecosystems because they create seamless customer experiences across communication platforms. Our guide on <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">the best AI voice agents</Link> covers the leading platforms and how to choose between reactive, goal-driven, and autonomous agent types.
                 </p>
 
                 {/* Section 10 */}
@@ -287,13 +369,13 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   Voice AI systems solve many of these problems.
                 </p>
                 <p>
-                  With AI voice agents, small business owners can answer calls instantly, collect customer information, schedule appointments, and maintain professional communication even with limited staff. Our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small businesses in 2026</Link> covers the top platforms, pricing, and what to look for before committing.
+                  With AI voice agents, small business owners can answer calls instantly, collect customer information, schedule appointments, and maintain professional communication even with limited staff. Our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for small businesses in 2026</Link> covers the top platforms, pricing, and what to look for before committing.
                 </p>
                 <p>
                   Small business owners also appreciate the cost advantages. Hiring full-time reception staff can become expensive, especially for businesses operating extended hours. AI systems provide scalable support without the limitations of traditional staffing.
                 </p>
                 <p>
-                  The ability to stay available 24/7 has become especially important in highly competitive industries where customers often contact multiple businesses before making decisions. For startups and growth-stage companies in tech hubs, see our dedicated guide to <Link href="/blog/best-ai-receptionist-tools-startups-in-san-francisco" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI receptionist tools for startups in San Francisco</Link>.
+                  The ability to stay available 24/7 has become especially important in highly competitive industries where customers often contact multiple businesses before making decisions. For startups and growth-stage companies in tech hubs, see our dedicated guide to <Link href="/blog/best-ai-receptionist-tools-startups-in-san-francisco" className="text-red-600 dark:text-red-400 hover:underline">the best AI receptionist tools for startups in San Francisco</Link>.
                 </p>
 
                 {/* Section 11 */}
@@ -353,13 +435,13 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   Healthcare providers use AI systems for appointment scheduling, patient reminders, and after-hours call handling. Clinics in cities like Houston and San Diego increasingly rely on AI to reduce front desk workload.
                 </p>
                 <p>
-                  Legal firms use voice AI to capture consultation requests and qualify potential clients. Since missed calls can mean lost cases, fast response times are extremely important. Our in-depth guide on the <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for law firms</Link> covers how legal practices across the US are using AI intake systems to book more consultations without adding headcount.
+                  Legal firms use voice AI to capture consultation requests and qualify potential clients. Since missed calls can mean lost cases, fast response times are extremely important. Our in-depth guide on the <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for law firms</Link> covers how legal practices across the US are using AI intake systems to book more consultations without adding headcount.
                 </p>
                 <p>
                   Real estate agencies benefit from AI systems that instantly answer property inquiries and automatically schedule tours.
                 </p>
                 <p>
-                  Home service businesses, including plumbers, electricians, and HVAC companies, use AI phone agents to respond quickly during emergencies. If your business falls into this category, see our guide on <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-blue-600 dark:text-blue-400 hover:underline">how to choose the best AI receptionist for home services</Link> to understand which features matter most for trades and field service companies.
+                  Home service businesses, including plumbers, electricians, and HVAC companies, use AI phone agents to respond quickly during emergencies. If your business falls into this category, see our guide on <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link> to understand which features matter most for trades and field service companies.
                 </p>
                 <p>
                   Restaurants and hospitality companies use AI receptionists to manage reservations, answer customer questions, and handle high call volumes efficiently.
@@ -434,7 +516,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   Scalability is another important factor. As businesses grow, communication systems should adapt without requiring complete replacement.
                 </p>
                 <p>
-                  Companies exploring the best AI receptionist software should also consider analytics tools, multilingual support, and workflow customisation options. Our guide on <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">what is the best AI answering service</Link> walks through the key criteria US businesses use when evaluating platforms.
+                  Companies exploring the best AI receptionist software should also consider analytics tools, multilingual support, and workflow customisation options. Our guide on <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">what is the best AI answering service</Link> walks through the key criteria US businesses use when evaluating platforms.
                 </p>
                 <p>
                   Security and privacy compliance are equally important, especially in industries handling sensitive customer information.
@@ -455,7 +537,7 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   In the future, AI systems may proactively contact customers, anticipate service needs, and manage complex workflows with minimal human supervision.
                 </p>
                 <p>
-                  Businesses using AI voice agents for small businesses are already seeing how automation can improve efficiency while maintaining strong customer engagement. For those ready to go further, our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-blue-600 dark:text-blue-400 hover:underline">how to build an AI voice agent</Link> covers the tools, platforms, and steps needed to deploy a custom voice AI for your business.
+                  Businesses using AI voice agents for small businesses are already seeing how automation can improve efficiency while maintaining strong customer engagement. For those ready to go further, our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link> covers the tools, platforms, and steps needed to deploy a custom voice AI for your business.
                 </p>
                 <p>
                   As AI technology becomes more accessible, smaller companies will gain communication capabilities once available only to large enterprises.
@@ -488,15 +570,13 @@ export default function WhatIsTheDifferenceBetweenAIReceptionistAndChatbot() {
                   Choosing between a chatbot and an AI receptionist ultimately depends on how customers prefer interacting with a business. For companies handling large call volumes or requiring more conversational engagement, AI receptionists offer capabilities far beyond traditional text bots.
                 </p>
                 <p>
-                  As AI technology continues to evolve, businesses that understand these differences will be better positioned to build stronger customer relationships, improve operational efficiency, and adapt to the future of communication. Ready to find the right platform for your business? Compare the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering services</Link> available for US businesses today.
+                  As AI technology continues to evolve, businesses that understand these differences will be better positioned to build stronger customer relationships, improve operational efficiency, and adapt to the future of communication. Ready to find the right platform for your business? Compare the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering services</Link> available for US businesses today.
                 </p>
 
               </article>
 
-              {/* Table of Contents */}
-              <TableOfContents />
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

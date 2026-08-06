@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { Wrench } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -21,6 +24,97 @@ const headings = [
   { id: "future-trends", title: "Future Trends in AI Receptionists for Home Services" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/how-to-choose-the-best-ai-receptionist-for-home-services"
+        title="How to Choose the Best AI Receptionist for Home Services"
+      />
+    </div>
+  );
+}
+
 export default function HowToChooseBestAIReceptionistForHomeServices() {
   useSEO({ title: "Best AI Receptionist for Home Services", description: "Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times.", canonical: "https://callacy.com/blog/how-to-choose-the-best-ai-receptionist-for-home-services" });
 
@@ -34,38 +128,27 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<Wrench className="w-3.5 h-3.5" />}
+          title="How to Choose the Best AI Receptionist for Home Services"
+          deck="Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times."
+          datePublished="2026-05-27"
+          image={{
+            src: "/BlogPictures/how-to-choose-the-best-ai-receptionist-for-home-services.webp",
+            alt: "How to Choose the Best AI Receptionist for Home Services",
+            title: "How to Choose the Best AI Receptionist for Home Services",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">35 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    How to Choose the Best AI Receptionist for Home Services
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 27, 2026</p>
-                </div>
-                      <img
-                      src="/BlogPictures/how-to-choose-the-best-ai-receptionist-for-home-services.webp"
-                  alt="How to Choose the Best AI Receptionist for Home Services"
-                  title="How to Choose the Best AI Receptionist for Home Services"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
                 {/* Introduction */}
                 <p>
                   A homeowner in Phoenix realises their air conditioner has suddenly stopped working on a hot Friday evening. They immediately start calling HVAC companies, hoping someone can help quickly. The first call goes unanswered. The second reaches voicemail. But the third company answers instantly, books an appointment for the next morning, and sends a confirmation text within minutes. That company didn't win the customer. It offered the lowest price; it won because it responded first.
@@ -104,7 +187,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h2 id="what-is-ai-receptionist">What Is an AI Receptionist for Home Services?</h2>
                 <p>
-                  An AI receptionist for home services is a smart, voice-driven assistant that answers your business calls, talks to customers naturally, and actually gets things done by booking appointments, answering common questions, and routing calls. It goes far beyond a phone menu or voicemail; it holds a real conversation and completes the task. If you're new to the category, understanding <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">what the best AI voice agents are</Link> helps you evaluate platforms against concrete capability benchmarks.
+                  An AI receptionist for home services is a smart, voice-driven assistant that answers your business calls, talks to customers naturally, and actually gets things done by booking appointments, answering common questions, and routing calls. It goes far beyond a phone menu or voicemail; it holds a real conversation and completes the task. If you're new to the category, understanding <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">what the best AI voice agents are</Link> helps you evaluate platforms against concrete capability benchmarks.
                 </p>
 
                 <h3>How AI Handles Incoming Service Calls</h3>
@@ -204,7 +287,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h3>HVAC Companies Managing Seasonal Rushes</h3>
                 <p>
-                  HVAC businesses live and die by seasonal swings. When the first hot week or cold snap hits, call volume can triple overnight. AI absorbs that surge instantly, so no profitable call gets lost during peak demand. Our guide on <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">what the best AI answering service looks like</Link> covers exactly the high-volume handling that seasonal trades rely on most.
+                  HVAC businesses live and die by seasonal swings. When the first hot week or cold snap hits, call volume can triple overnight. AI absorbs that surge instantly, so no profitable call gets lost during peak demand. Our guide on <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">what the best AI answering service looks like</Link> covers exactly the high-volume handling that seasonal trades rely on most.
                 </p>
 
                 <h3>Plumbing Businesses Handling Emergency Calls</h3>
@@ -335,7 +418,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h3>Helping Dispatchers Prioritise Urgent Jobs</h3>
                 <p>
-                  With AI capturing and categorising incoming requests, dispatchers get a clearer picture of what's urgent and can route trucks more intelligently. Businesses exploring <Link href="/blog/best-ai-agent-for-customer-service" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI agents for customer service</Link> will find that intent detection and smart routing are the same capabilities that make AI receptionists so effective for home service dispatch.
+                  With AI capturing and categorising incoming requests, dispatchers get a clearer picture of what's urgent and can route trucks more intelligently. Businesses exploring <Link href="/blog/best-ai-agent-for-customer-service" className="text-red-600 dark:text-red-400 hover:underline">the best AI agents for customer service</Link> will find that intent detection and smart routing are the same capabilities that make AI receptionists so effective for home service dispatch.
                 </p>
 
                 <h3>Automating Routine Customer Questions</h3>
@@ -345,7 +428,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h3>Improving Technician Scheduling</h3>
                 <p>
-                  Cleaner, more consistent booking data means tighter schedules, fewer gaps, and fewer overlaps — which means more completed jobs per day. Our breakdown of <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-blue-600 dark:text-blue-400 hover:underline">AI appointment booking for high-volume service businesses</Link> covers the exact scheduling workflow improvements that home service companies experience.
+                  Cleaner, more consistent booking data means tighter schedules, fewer gaps, and fewer overlaps — which means more completed jobs per day. Our breakdown of <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">AI appointment booking for high-volume service businesses</Link> covers the exact scheduling workflow improvements that home service companies experience.
                 </p>
 
                 <h3>Keeping Customer Communication Consistent</h3>
@@ -440,7 +523,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h3>AI Becoming a Competitive Advantage</h3>
                 <p>
-                  Early adopters are pulling ahead. As AI tools mature, businesses that use them well are simply outpacing those still doing everything by hand. Understanding <Link href="/blog/how-to-build-ai-voice-agent" className="text-blue-600 dark:text-blue-400 hover:underline">how to build an AI voice agent</Link> gives forward-thinking operators insight into what's possible as these systems continue to mature.
+                  Early adopters are pulling ahead. As AI tools mature, businesses that use them well are simply outpacing those still doing everything by hand. Understanding <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link> gives forward-thinking operators insight into what's possible as these systems continue to mature.
                 </p>
 
                 <h2 id="best-situations">Best Situations Where AI Receptionists Deliver the Most Value</h2>
@@ -500,7 +583,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h3>Voice Automation Becoming Standard</h3>
                 <p>
-                  What feels cutting-edge today will soon be the baseline expectation. Voice automation is on track to become standard infrastructure for service businesses. Companies wanting to expand beyond inbound calls should also explore <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-blue-600 dark:text-blue-400 hover:underline">top-rated AI outbound calling software</Link> as a complementary tool for follow-ups, reminders, and re-engagement.
+                  What feels cutting-edge today will soon be the baseline expectation. Voice automation is on track to become standard infrastructure for service businesses. Companies wanting to expand beyond inbound calls should also explore <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software</Link> as a complementary tool for follow-ups, reminders, and re-engagement.
                 </p>
 
                 <h2>Conclusion</h2>
@@ -516,12 +599,8 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
               </article>
 
-              {/* Table of Contents - Right Sidebar */}
-              <aside className="hidden lg:block w-64 flex-shrink-0 sticky top-32">
-                <TableOfContents  />
-              </aside>
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

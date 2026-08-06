@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { Rocket } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -20,6 +23,97 @@ const headings = [
   { id: "conclusion", title: "Final Thoughts" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/best-ai-receptionist-tools-startups-in-san-francisco"
+        title="Best AI Receptionist Tools for Startups in San Francisco"
+      />
+    </div>
+  );
+}
+
 export default function BestAIReceptionistToolsStartupsSanFrancisco() {
   useSEO({ title: "Best AI Receptionist Tools for Startups in San Francisco | Callacy", description: "Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026.", canonical: "https://callacy.com/blog/best-ai-receptionist-tools-startups-in-san-francisco" });
 
@@ -33,39 +127,27 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<Rocket className="w-3.5 h-3.5" />}
+          title="Best AI Receptionist Tools for Startups in San Francisco"
+          deck="Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026."
+          datePublished="2026-05-29"
+          image={{
+            src: "/BlogPictures/best-ai-receptionist-tools-startups-in-san-francisco.webp",
+            alt: "Best AI Receptionist Tools for Startups in San Francisco",
+            title: "Best AI Receptionist Tools for Startups in San Francisco",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">20 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    Best AI Receptionist Tools for Startups in San Francisco
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 29, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/best-ai-receptionist-tools-startups-in-san-francisco.webp"
-                  alt="Best AI Receptionist Tools for Startups in San Francisco"
-                  title="Best AI Receptionist Tools for Startups in San Francisco"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -75,7 +157,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
                   That's exactly why AI receptionist tools have exploded across startup ecosystems in neighborhoods like Mission Bay, Palo Alto, and Austin's tech corridor. Founders are no longer rushing to hire a front-desk person at $45,000 a year just to catch calls. Instead, they're plugging in AI voice systems that answer instantly, book meetings, qualify leads, and route urgent calls, all without a salary, benefits, or sick days. This guide breaks down everything scaling teams, SaaS startups, agencies, healthcare clinics, and tech firms need to know before choosing the right AI receptionist in 2026.
                 </p>
                 <p>
-                  If you're still evaluating whether AI reception is right for your stage, our breakdown of the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business in 2026</Link> covers the ROI case from the ground up.
+                  If you're still evaluating whether AI reception is right for your stage, our breakdown of the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for small business in 2026</Link> covers the ROI case from the ground up.
                 </p>
 
                 {/* Section 1 */}
@@ -138,7 +220,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
                 {/* Section 3 */}
                 <h2 id="best-tools-right-now">Best AI Receptionist Tools Startups Are Using Right Now</h2>
                 <p>
-                  The market has matured fast. Here's a look at the categories of AI receptionist tools that startups across the USA are actually deploying in 2026. For a comprehensive comparison of platforms and pricing, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering service</Link> for US businesses.
+                  The market has matured fast. Here's a look at the categories of AI receptionist tools that startups across the USA are actually deploying in 2026. For a comprehensive comparison of platforms and pricing, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering service</Link> for US businesses.
                 </p>
 
                 <h3>AI Voice Assistants Built for SaaS Startups</h3>
@@ -200,7 +282,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
 
                 <h3>Modern Conversational AI Versus Old IVR</h3>
                 <p>
-                  Remember "Press 1 for sales, press 2 for support"? That era is dead. Today's conversational AI understands natural speech, holds context across a full conversation, and responds like an actual person rather than a phone tree. For a full technical breakdown, see our guide on <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">what are the best AI voice agents</Link>.
+                  Remember "Press 1 for sales, press 2 for support"? That era is dead. Today's conversational AI understands natural speech, holds context across a full conversation, and responds like an actual person rather than a phone tree. For a full technical breakdown, see our guide on <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">what are the best AI voice agents</Link>.
                 </p>
 
                 <h3>Natural Pauses, Emotion, and Intent Recognition</h3>
@@ -288,7 +370,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
 
                 <h3>Legal Startups Handling Consultations</h3>
                 <p>
-                  Law-focused startups use AI to intake new clients, screen cases, and book consultations, all while staying professional and discreet. See how leading practices are doing it in our guide to the <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for law firms</Link>.
+                  Law-focused startups use AI to intake new clients, screen cases, and book consultations, all while staying professional and discreet. See how leading practices are doing it in our guide to the <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for law firms</Link>.
                 </p>
 
                 <h3>Healthcare Clinics With Appointment Overflow</h3>
@@ -303,7 +385,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
 
                 <h3>Home Service Startups After Hours</h3>
                 <p>
-                  Plumbers, electricians, and home-service founders capture late-night emergency calls that would otherwise go to a competitor by morning. Our guide on <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-blue-600 dark:text-blue-400 hover:underline">how to choose the best AI receptionist for home services</Link> walks through the key considerations.
+                  Plumbers, electricians, and home-service founders capture late-night emergency calls that would otherwise go to a competitor by morning. Our guide on <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link> walks through the key considerations.
                 </p>
 
                 {/* Section 9 */}
@@ -324,7 +406,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
 
                 <h3>When to Upgrade From Voicemail to AI</h3>
                 <p>
-                  If you're still routing callers to voicemail, you're almost certainly leaking deals. The moment your call volume becomes too much to catch personally is the moment to upgrade. Our guide on <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">what is the best AI answering service</Link> helps you compare options before committing.
+                  If you're still routing callers to voicemail, you're almost certainly leaking deals. The moment your call volume becomes too much to catch personally is the moment to upgrade. Our guide on <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">what is the best AI answering service</Link> helps you compare options before committing.
                 </p>
 
                 <h3>ROI Examples From Growing Teams</h3>
@@ -371,7 +453,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
 
                 <h3>Voice AI Replacing Basic Answering Services</h3>
                 <p>
-                  The old-school answering service is fading fast as voice AI delivers more, for less, around the clock. For a look at what's replaced it, see our comparison of <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">the best AI phone answering services</Link> available right now.
+                  The old-school answering service is fading fast as voice AI delivers more, for less, around the clock. For a look at what's replaced it, see our comparison of <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">the best AI phone answering services</Link> available right now.
                 </p>
 
                 <h3>Hybrid Teams Relying on Automated Call Management</h3>
@@ -427,15 +509,13 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
                   That's the real promise here. The right AI receptionist doesn't just answer your phone; it gives you back your focus. And in the startup world, focus might be the most valuable resource of all.
                 </p>
                 <p>
-                  Ready to see how AI call agents work under the hood? Our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-blue-600 dark:text-blue-400 hover:underline">how to build an AI voice agent</Link> breaks down the full technical stack, or you can <Link href="https://app.callacy.com/signup" className="text-blue-600 dark:text-blue-400 hover:underline">start a free trial with Callacy</Link> and have it live before your next pitch.
+                  Ready to see how AI call agents work under the hood? Our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link> breaks down the full technical stack, or you can <Link href="https://app.callacy.com/signup" className="text-red-600 dark:text-red-400 hover:underline">start a free trial with Callacy</Link> and have it live before your next pitch.
                 </p>
 
               </article>
 
-              {/* Table of Contents */}
-              <TableOfContents  />
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

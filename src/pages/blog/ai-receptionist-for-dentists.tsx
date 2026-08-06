@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { Stethoscope } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -23,6 +26,97 @@ const headings = [
   { id: "conclusion", title: "Conclusion" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/ai-receptionist-for-dentists"
+        title="AI Receptionist for Dentists in 2026"
+      />
+    </div>
+  );
+}
+
 export default function AIReceptionistForDentists() {
   useSEO({ title: "AI Receptionist for Dentists in 2026 | Callacy", description: "Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations.", canonical: "https://callacy.com/blog/ai-receptionist-for-dentists" });
 
@@ -36,37 +130,27 @@ export default function AIReceptionistForDentists() {
 
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/What-Is-an-AI-Receptionist.png" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<Stethoscope className="w-3.5 h-3.5" />}
+          title="AI Receptionist for Dentists in 2026"
+          deck="Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations."
+          datePublished="2026-06-05"
+          image={{
+            src: "/BlogPictures/ai-receptionist-for-dentists.webp",
+            alt: "AI receptionist for dentists",
+            title: "AI Receptionist for Dentists in 2026",
+          }}
+        />
 
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">22 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    AI Receptionist for Dentists in 2026
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on June 5, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/ai-receptionist-for-dentists.webp"
-                  alt="AI receptionist for dentists"
-                  title="AI receptionist for dentists"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              {/* Article */}
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -115,7 +199,7 @@ export default function AIReceptionistForDentists() {
                   For example, if a patient calls to reschedule a cleaning appointment, the AI system can identify the request, access scheduling information, suggest alternative times, and conversationally complete the process. Modern dental AI systems also integrate directly with scheduling software, making the experience smoother for both staff and patients.
                 </p>
                 <p>
-                  Many businesses using AI phone agents are discovering that voice AI can significantly reduce front-desk pressure while maintaining a professional patient experience. For a broader comparison of the leading platforms, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering services</Link> for US businesses.
+                  Many businesses using AI phone agents are discovering that voice AI can significantly reduce front-desk pressure while maintaining a professional patient experience. For a broader comparison of the leading platforms, see our guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering services</Link> for US businesses.
                 </p>
 
                 {/* Section 3 */}
@@ -139,7 +223,7 @@ export default function AIReceptionistForDentists() {
                   Appointment reminders and confirmations help reduce no-show rates. Voice AI systems can automatically contact patients with reminders while allowing them to confirm or reschedule appointments instantly.
                 </p>
                 <p>
-                  After-hours support is another major advantage. Rather than relying solely on voicemail, clinics can maintain active communication even when the office is closed. This is one reason practices investing in the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist software</Link> are seeing improvements in scheduling efficiency and patient satisfaction.
+                  After-hours support is another major advantage. Rather than relying solely on voicemail, clinics can maintain active communication even when the office is closed. This is one reason practices investing in the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist software</Link> are seeing improvements in scheduling efficiency and patient satisfaction.
                 </p>
 
                 {/* Section 4 */}
@@ -150,7 +234,7 @@ export default function AIReceptionistForDentists() {
 
                 <h3>Faster Appointment Scheduling</h3>
                 <p>
-                  One of the biggest frustrations patients face is waiting on hold while trying to book appointments. AI receptionists reduce this issue by answering calls immediately and helping patients schedule visits in real time. Instead of leaving voicemails or waiting for callbacks, patients can complete the scheduling process during the first interaction. For busy clinics in California and Florida, this faster communication process helps reduce appointment abandonment while improving convenience. Our guide to the <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-blue-600 dark:text-blue-400 hover:underline">best AI appointment booking systems for healthcare</Link> covers HIPAA-compliant platforms that integrate directly with dental scheduling software.
+                  One of the biggest frustrations patients face is waiting on hold while trying to book appointments. AI receptionists reduce this issue by answering calls immediately and helping patients schedule visits in real time. Instead of leaving voicemails or waiting for callbacks, patients can complete the scheduling process during the first interaction. For busy clinics in California and Florida, this faster communication process helps reduce appointment abandonment while improving convenience. Our guide to the <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">best AI appointment booking systems for healthcare</Link> covers HIPAA-compliant platforms that integrate directly with dental scheduling software.
                 </p>
 
                 <h3>24/7 Availability</h3>
@@ -180,7 +264,7 @@ export default function AIReceptionistForDentists() {
                   This distinction matters because dental patients often prefer speaking directly during healthcare-related situations. Someone experiencing tooth pain or seeking emergency treatment is more likely to call than type lengthy messages into a website chatbox. Voice communication also creates a more personal experience. AI receptionists can better understand tone, urgency, and conversational flow than traditional text chat systems.
                 </p>
                 <p>
-                  Clinics using AI phone agents for business technology often create stronger patient engagement because conversations feel more natural and immediate. While chatbots still play a useful role for quick website inquiries, AI receptionists are better suited for handling complex scheduling requests, urgent patient needs, and detailed phone interactions. For a full breakdown of these distinctions, see our guide on <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className="text-blue-600 dark:text-blue-400 hover:underline">the difference between an AI receptionist and a chatbot</Link>.
+                  Clinics using AI phone agents for business technology often create stronger patient engagement because conversations feel more natural and immediate. While chatbots still play a useful role for quick website inquiries, AI receptionists are better suited for handling complex scheduling requests, urgent patient needs, and detailed phone interactions. For a full breakdown of these distinctions, see our guide on <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className="text-red-600 dark:text-red-400 hover:underline">the difference between an AI receptionist and a chatbot</Link>.
                 </p>
 
                 {/* Section 6 */}
@@ -207,7 +291,7 @@ export default function AIReceptionistForDentists() {
                   Emergency call handling has become especially important for larger practices. AI systems can quickly identify urgent situations and prioritise patient needs.
                 </p>
                 <p>
-                  Multi-location dental groups in states like Texas and Nevada also benefit from centralised AI communication systems. Instead of staffing separate phone teams for each office, AI systems can efficiently coordinate patient communication across multiple locations. Many small businesses are improving operational efficiency while maintaining high patient responsiveness through <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">AI voice agents</Link>.
+                  Multi-location dental groups in states like Texas and Nevada also benefit from centralised AI communication systems. Instead of staffing separate phone teams for each office, AI systems can efficiently coordinate patient communication across multiple locations. Many small businesses are improving operational efficiency while maintaining high patient responsiveness through <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">AI voice agents</Link>.
                 </p>
 
                 {/* Section 7 */}
@@ -240,7 +324,7 @@ export default function AIReceptionistForDentists() {
                   This is one reason smaller practices are investing heavily in AI voice agents for small businesses. AI systems enable clinics to maintain professional communication standards without significantly increasing payroll costs. They also help smaller practices compete with larger corporate dental groups that already operate extensive customer service systems.
                 </p>
                 <p>
-                  In highly competitive regions like Southern California and Arizona, faster communication can become a major business advantage. Our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small businesses in 2026</Link> covers the platforms that work best for independent practices on tighter budgets.
+                  In highly competitive regions like Southern California and Arizona, faster communication can become a major business advantage. Our guide to the <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for small businesses in 2026</Link> covers the platforms that work best for independent practices on tighter budgets.
                 </p>
 
                 {/* Section 9 */}
@@ -288,7 +372,7 @@ export default function AIReceptionistForDentists() {
                   Dental-specific AI platforms often perform better than generic voice assistants because they include integrations with healthcare scheduling systems, appointment workflows, and patient-focused communication tools.
                 </p>
                 <p>
-                  Practices evaluating the best AI receptionist software should prioritise conversational quality, customisation options, and compatibility with healthcare systems. Orthodontic offices may need workflows different from those of cosmetic dental clinics or oral surgery practices. Customisation is extremely important because every dental speciality operates differently. The most effective AI systems adapt to the clinic's existing communication style instead of forcing practices into rigid automation structures. See our full comparison of <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">what is the best AI answering service</Link> to understand the key criteria.
+                  Practices evaluating the best AI receptionist software should prioritise conversational quality, customisation options, and compatibility with healthcare systems. Orthodontic offices may need workflows different from those of cosmetic dental clinics or oral surgery practices. Customisation is extremely important because every dental speciality operates differently. The most effective AI systems adapt to the clinic's existing communication style instead of forcing practices into rigid automation structures. See our full comparison of <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">what is the best AI answering service</Link> to understand the key criteria.
                 </p>
 
                 {/* Section 11 */}
@@ -312,7 +396,7 @@ export default function AIReceptionistForDentists() {
                   AI receptionists help reduce this burden by automating repetitive communication tasks. Instead of constantly switching between phone calls and in-office responsibilities, staff members can focus more directly on patient care. Many dental offices using an AI phone agent for business systems report smoother workflows and improved staff morale.
                 </p>
                 <p>
-                  Importantly, most clinics are not replacing front-desk teams entirely. AI functions more effectively as a support system, improving efficiency while allowing human staff to focus on higher-value interactions. If you're wondering how to identify when your practice has crossed the threshold where AI is no longer optional, see our guide on the <Link href="/blog/signs-your-business-needs-ai-receptionist" className="text-blue-600 dark:text-blue-400 hover:underline">top signs your business needs an AI receptionist</Link>.
+                  Importantly, most clinics are not replacing front-desk teams entirely. AI functions more effectively as a support system, improving efficiency while allowing human staff to focus on higher-value interactions. If you're wondering how to identify when your practice has crossed the threshold where AI is no longer optional, see our guide on the <Link href="/blog/signs-your-business-needs-ai-receptionist" className="text-red-600 dark:text-red-400 hover:underline">top signs your business needs an AI receptionist</Link>.
                 </p>
 
                 {/* Section 13 */}
@@ -357,7 +441,7 @@ export default function AIReceptionistForDentists() {
                   The role of AI phone agents in healthcare is likely to expand significantly as patient expectations continue to evolve. Patients increasingly expect instant communication, faster scheduling, and more convenient service experiences. Dental practices that adopt AI early may gain stronger operational advantages while improving patient satisfaction.
                 </p>
                 <p>
-                  The future of dentistry is not about replacing human interaction entirely. Instead, it is about using intelligent technology to create faster, smoother, and more responsive patient experiences. For businesses building or deploying their own AI voice agent, our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-blue-600 dark:text-blue-400 hover:underline">how to build an AI voice agent</Link> walks through the full technical process.
+                  The future of dentistry is not about replacing human interaction entirely. Instead, it is about using intelligent technology to create faster, smoother, and more responsive patient experiences. For businesses building or deploying their own AI voice agent, our guide on <Link href="/blog/how-to-build-ai-voice-agent" className="text-red-600 dark:text-red-400 hover:underline">how to build an AI voice agent</Link> walks through the full technical process.
                 </p>
 
                 {/* Conclusion */}
@@ -372,14 +456,13 @@ export default function AIReceptionistForDentists() {
                   From independent clinics in Phoenix to multi-location dental groups in California and Florida, practices are discovering how AI can improve operational efficiency while creating stronger patient experiences. The growth of the best AI receptionist software and advanced AI voice agents for small businesses reflects a larger shift toward smarter healthcare communication.
                 </p>
                 <p>
-                  As patient expectations continue changing, AI receptionists are quickly becoming an essential part of modern dental office operations. Clinics that invest in conversational AI today are positioning themselves for a future where responsiveness, convenience, and communication quality will play a major role in long-term success. Compare your options with our full guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">best AI phone answering services</Link> for US healthcare and dental practices.
+                  As patient expectations continue changing, AI receptionists are quickly becoming an essential part of modern dental office operations. Clinics that invest in conversational AI today are positioning themselves for a future where responsiveness, convenience, and communication quality will play a major role in long-term success. Compare your options with our full guide to the <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">best AI phone answering services</Link> for US healthcare and dental practices.
                 </p>
 
               </article>
 
-              <TableOfContents />
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

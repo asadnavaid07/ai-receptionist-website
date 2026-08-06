@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { Headphones } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -17,6 +20,97 @@ const headings = [
   { id: "conclusion", title: "Conclusion: Making the Smart Choice" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/best-ai-agent-for-customer-service"
+        title="Best AI Agent for Customer Service: 2026 Guide for U.S."
+      />
+    </div>
+  );
+}
+
 export default function BestAIAgentForCustomerService() {
   useSEO({ title: "Best AI Agent for Customer Service: 2026 Guide for U.S.", description: "The best AI agent for customer service depends on your stack & volume. Compare Agentforce, Fin, Sierra & Decagon by resolution rate, pricing & fit for 2026.", canonical: "https://callacy.com/blog/best-ai-agent-for-customer-service" });
 
@@ -30,39 +124,27 @@ export default function BestAIAgentForCustomerService() {
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<Headphones className="w-3.5 h-3.5" />}
+          title="Best AI Agent for Customer Service: 2026 Guide for U.S."
+          deck="The best AI agent for customer service depends on your stack & volume. Compare Agentforce, Fin, Sierra & Decagon by resolution rate, pricing & fit for 2026."
+          datePublished="2026-05-25"
+          image={{
+            src: "/BlogPictures/best-ai-agent-for-customer-service.webp",
+            alt: "Best AI Agent for Customer Service 2026",
+            title: "Best AI Agent for Customer Service: 2026 Guide for U.S.",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">22 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    Best AI Agent for Customer Service: 2026 Guide for U.S.
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 25, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/best-ai-agent-for-customer-service.webp"
-                  alt="Best AI Agent for Customer Service 2026"
-                  title="Best AI Agent for Customer Service 2026"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -80,7 +162,7 @@ export default function BestAIAgentForCustomerService() {
                   What changed technically is that the modern AI agent stopped being a chatbot. Legacy bots pointed customers to FAQ pages. A true AI agent reads a support request, pulls real-time data from your CRM and order systems, reasons through the steps, and takes action — processing the refund, updating the account, rebooking the flight — then escalates to a human only when it genuinely cannot resolve the issue. That autonomy is why adoption is accelerating so aggressively. Gartner's 2026 survey found that only 17% of organisations have deployed AI agents to date, yet more than 60% expect to within two years, the steepest adoption curve of any emerging technology they measured. Customer service and e-commerce lead the curve because the ROI is the clearest.
                 </p>
                 <p>
-                  The reason businesses across California, Texas, Florida, and New York are moving fast is competitive survival. Roughly 91% of customer service leaders say they are under pressure to implement AI this year. When your competitor resolves 70% of tickets instantly at a tenth of your cost, "we'll get to it next quarter" becomes a market-share problem. Businesses that have already adopted a capable <Link href="/blog/what-is-the-best-ai-answering-service" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI answering service</Link> understand this dynamic firsthand — the speed advantage compounds quickly.
+                  The reason businesses across California, Texas, Florida, and New York are moving fast is competitive survival. Roughly 91% of customer service leaders say they are under pressure to implement AI this year. When your competitor resolves 70% of tickets instantly at a tenth of your cost, "we'll get to it next quarter" becomes a market-share problem. Businesses that have already adopted a capable <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">AI answering service</Link> understand this dynamic firsthand — the speed advantage compounds quickly.
                 </p>
 
                 <h2 id="what-is-best-ai-agent">What Is the Best AI Agent for Customer Service?</h2>
@@ -116,7 +198,7 @@ export default function BestAIAgentForCustomerService() {
 
                 <h3>Sierra</h3>
                 <p>
-                  Sierra, founded by former Salesforce co-CEO Bret Taylor, is the enterprise heavyweight — raising a $950 million Series E in May 2026 and pushing hard into voice AI and conversational depth, with a managed deployment model aimed at large consumer brands. Its expansion into voice agents directly targets the majority of customer service interactions that still happen by phone, which aligns with the broader push toward <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI voice agents</Link> across the U.S. market.
+                  Sierra, founded by former Salesforce co-CEO Bret Taylor, is the enterprise heavyweight — raising a $950 million Series E in May 2026 and pushing hard into voice AI and conversational depth, with a managed deployment model aimed at large consumer brands. Its expansion into voice agents directly targets the majority of customer service interactions that still happen by phone, which aligns with the broader push toward <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">AI voice agents</Link> across the U.S. market.
                 </p>
 
                 <h2 id="can-i-use-ai">Can I Use AI for Customer Service?</h2>
@@ -124,13 +206,13 @@ export default function BestAIAgentForCustomerService() {
                   Yes, and the more useful question is how — because the practical paths are well established in 2026. AI agents are deployed across SaaS, e-commerce, fintech, healthcare, and consumer brands, typically resolving 60% to 90% of inbound support volume depending on the vertical. They live inside the live-chat widget on your website, inside your email inbox to triage and route tickets, and increasingly on the phone line. Voice AI now handles about 19% of inbound contact-centre volume, up from 6% in 2024, with banking and telecom leading the surge.
                 </p>
                 <p>
-                  Real-world examples span every sector. An e-commerce brand in Los Angeles uses an agent to handle order tracking, returns, and "where is my package" questions — the highest-volume, lowest-complexity tickets — which deflect at rates above 70%. A fintech in Charlotte routes password resets and balance inquiries to AI while keeping fraud disputes with humans. A telecom in Dallas (the industry leads with roughly 95% AI adoption in support) automates plan changes and outage updates. Healthcare providers, moving cautiously under HIPAA, use agents for appointment scheduling and benefits questions while keeping clinical conversations human — a use case covered in depth in our guide to <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI appointment booking for healthcare</Link>.
+                  Real-world examples span every sector. An e-commerce brand in Los Angeles uses an agent to handle order tracking, returns, and "where is my package" questions — the highest-volume, lowest-complexity tickets — which deflect at rates above 70%. A fintech in Charlotte routes password resets and balance inquiries to AI while keeping fraud disputes with humans. A telecom in Dallas (the industry leads with roughly 95% AI adoption in support) automates plan changes and outage updates. Healthcare providers, moving cautiously under HIPAA, use agents for appointment scheduling and benefits questions while keeping clinical conversations human — a use case covered in depth in our guide to <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">AI appointment booking for healthcare</Link>.
                 </p>
                 <p>
                   Getting started is more disciplined than dramatic. A working deployment needs three things: a knowledge base the agent can retrieve from, a defined set of actions it can take in your connected systems, and a clear handoff rule for when it escalates to a human. Start by mapping your highest-volume ticket types, run a proof-of-concept on your real ticket data rather than a vendor's sandbox, and measure resolution against criteria you define — since vendors define "resolution" differently, and the differences show up on the invoice. Deployment timelines range from 48 hours for self-serve tools to several months for complex enterprise integrations.
                 </p>
                 <p>
-                  Small businesses often find that pairing a customer service AI agent with a dedicated <Link href="/blog/best-ai-phone-answering-service" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI phone answering service</Link> covers both digital and voice channels without needing to build a full contact-centre stack from scratch.
+                  Small businesses often find that pairing a customer service AI agent with a dedicated <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">AI phone answering service</Link> covers both digital and voice channels without needing to build a full contact-centre stack from scratch.
                 </p>
 
                 <h2 id="top-3-ai-agents">What Are the Top 3 AI Agents?</h2>
@@ -164,7 +246,7 @@ export default function BestAIAgentForCustomerService() {
                   The disruptors are changing the landscape primarily through pricing, honesty, and specialisation. Outcome-based pricing — where you pay only when the AI genuinely resolves an issue — is the model that aligns vendor incentives with buyer value, and challengers are using it as a wedge. HubSpot's Customer Agent moved to $0.50 per resolved conversation in April 2026, down from $1.00 per conversation, and specialists like Quickchat AI list rates as low as $0.50 to $0.60 per resolution.
                 </p>
                 <p>
-                  Voice-first players such as PolyAI and Replicant are carving out defensible niches in hospitality, retail, and contact-centre automation, leveraging years of production voice experience that newer text-first entrants cannot match overnight. For a broader look at the voice landscape, the guide to <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI phone call agents with background noise cancellation</Link> covers the call quality dimension that matters most in noisy real-world environments.
+                  Voice-first players such as PolyAI and Replicant are carving out defensible niches in hospitality, retail, and contact-centre automation, leveraging years of production voice experience that newer text-first entrants cannot match overnight. For a broader look at the voice landscape, the guide to <Link href="/blog/best-ai-phone-call-agent-with-background-noise" className="text-red-600 dark:text-red-400 hover:underline">AI phone call agents with background noise cancellation</Link> covers the call quality dimension that matters most in noisy real-world environments.
                 </p>
                 <p>
                   What drives this innovation is a structural truth the incumbents cannot easily escape: bolting AI onto a ticketing system caps resolution at 10% to 25%, while AI-native architecture reaches 55% to 70%. That gap is a permanent invitation for new entrants. With the rise of agentic certifications — Ada became the first platform to earn the AIUC-1 agentic AI certification — you get a market where governance and specialisation, not brand recognition, increasingly decide winners.
@@ -181,7 +263,7 @@ export default function BestAIAgentForCustomerService() {
                   The evolving role of the human agent is shifting from frontline responder to escalation specialist, exception handler, and quality supervisor. Tools like Decagon's Watchtower and Cresta's conversation intelligence monitor 100% of interactions, surfacing where AI struggles so humans can intervene and improve the system. Achieving the right balance means designing your handoff rules deliberately: define exactly which intents AI owns, which it escalates, and ensure the customer never has to repeat themselves at the handoff. Get that transition right, and you capture the cost savings of automation without sacrificing the trust that only a human can build in a difficult moment.
                 </p>
                 <p>
-                  For small businesses evaluating the same trade-off from a cost angle, the comparison between a <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-emerald-600 dark:text-emerald-400 hover:underline">AI receptionist for small business</Link> and a traditional human employee covers the staffing math in detail.
+                  For small businesses evaluating the same trade-off from a cost angle, the comparison between a <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">AI receptionist for small business</Link> and a traditional human employee covers the staffing math in detail.
                 </p>
 
                 <h2 id="choosing-right-agent">Choosing the Right AI Agent: Key Considerations</h2>
@@ -198,7 +280,7 @@ export default function BestAIAgentForCustomerService() {
                   Scalability, integration, and support form the second tier of evaluation. Confirm the agent integrates natively with your existing helpdesk, CRM, and order systems — because custom API development adds cost and delay. Scrutinise the pricing model carefully, since it shapes your cost curve more than the sticker price. Per-resolution pricing aligns vendor incentives with your outcomes. Per-conversation pricing charges you even when the AI fails: at a 60% resolution rate, a $2.00-per-conversation model effectively costs $3.33 per successful resolution. For high-volume operations, the math is brutal. At 100,000 monthly resolutions, the gap between a $0.99 and a $2.00 model exceeds $1.2 million annually. Always insist on a written definition of what counts as a billable "resolution."
                 </p>
                 <p>
-                  Future-proofing your investment means looking past today's feature list. Over 40% of agentic AI projects are at risk of cancellation by 2027 if governance, observability, and clear ROI are not established — so prioritise platforms with strong monitoring, audit trails, and a credible improvement roadmap. Run a proof-of-concept on your real data, measure against your own criteria, and treat the vendor's claimed resolution rate as a starting hypothesis, not a guarantee. The right choice is the one that still fits when your volume triples and the technology underneath it has evolved twice. For businesses also using AI for outbound engagement, pairing the right inbound agent with <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-emerald-600 dark:text-emerald-400 hover:underline">top-rated AI outbound calling software</Link> creates a complete customer communication stack.
+                  Future-proofing your investment means looking past today's feature list. Over 40% of agentic AI projects are at risk of cancellation by 2027 if governance, observability, and clear ROI are not established — so prioritise platforms with strong monitoring, audit trails, and a credible improvement roadmap. Run a proof-of-concept on your real data, measure against your own criteria, and treat the vendor's claimed resolution rate as a starting hypothesis, not a guarantee. The right choice is the one that still fits when your volume triples and the technology underneath it has evolved twice. For businesses also using AI for outbound engagement, pairing the right inbound agent with <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software</Link> creates a complete customer communication stack.
                 </p>
 
                 <h2 id="future">The Future of AI in Customer Service</h2>
@@ -225,10 +307,8 @@ export default function BestAIAgentForCustomerService() {
 
               </article>
 
-              {/* Table of Contents */}
-              <TableOfContents />
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 

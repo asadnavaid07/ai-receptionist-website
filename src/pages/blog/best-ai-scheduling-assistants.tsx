@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { CalendarCheck } from "lucide-react";
 ﻿import PublicFooter from '@/components/layout/public-footer';
 import PublicHeader from '@/components/layout/public-header';
-import TableOfContents from "@/components/blog/TableOfContents";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import { Link } from 'wouter';
 
 import { useSEO } from "@/lib/seo";
@@ -22,6 +25,97 @@ const headings = [
   { id: "conclusion", title: "Final Thoughts" },
 ];
 
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(headings[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = headings.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {headings.map(({ id, title }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {title}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA />
+      <BlogShare
+        url="https://callacy.com/blog/best-ai-scheduling-assistants"
+        title="Best AI Scheduling Assistants in 2026"
+      />
+    </div>
+  );
+}
+
 export default function BestAISchedulingAssistants() {
   useSEO({ title: "Best AI Scheduling Assistants in 2026", description: "Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow.", canonical: "https://callacy.com/blog/best-ai-scheduling-assistants" });
 
@@ -35,39 +129,27 @@ export default function BestAISchedulingAssistants() {
 
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <PublicHeader />
 
-        <main className="relative pt-28 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-10 items-start">
+        <BlogHero
+          category="Guide"
+          categoryIcon={<CalendarCheck className="w-3.5 h-3.5" />}
+          title="Best AI Scheduling Assistants in 2026"
+          deck="Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow."
+          datePublished="2026-05-23"
+          image={{
+            src: "/BlogPictures/best-ai-scheduling-assistants.webp",
+            alt: "Best AI Scheduling Assistants in 2026",
+            title: "Best AI Scheduling Assistants in 2026",
+          }}
+        />
+
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
 
               {/* Article */}
-              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-4xl">
-
-                {/* Header */}
-                <div className="not-prose mb-10">
-                  <Link href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-                    ← Back to Blog
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-medium">
-                      Guide
-                    </span>
-                    <span className="text-sm text-muted-foreground">25 min read</span>
-                  </div>
-                  <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
-                    Best AI Scheduling Assistants in 2026
-                  </h1>
-                  <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 23, 2026</p>
-                </div>
-
-                <img
-                  src="/BlogPictures/best-ai-scheduling-assistants.webp"
-                  alt="Best AI Scheduling Assistants in 2026"
-                  title="Best AI Scheduling Assistants in 2026"
-                  className="w-full rounded-2xl shadow-xl"
-                />
+              <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
 
                 {/* Introduction */}
                 <p>
@@ -88,7 +170,7 @@ export default function BestAISchedulingAssistants() {
                   Four technologies do the heavy lifting underneath. Natural language processing lets you tell the AI what you need in plain English ("schedule 90 minutes of writing time before lunch on the days I don't have client calls"). Predictive automation learns your patterns over time and proactively places work in the right slots. Conversational AI handles the email-thread negotiation that scheduling links can't ("Tuesday at 2 works for me, but I could push to Thursday if that's easier"). Workflow integrations connect the scheduling layer to the tools you actually use: Slack, Zoom, Microsoft Teams, Linear, Notion, and Salesforce.
                 </p>
                 <p>
-                  For businesses that need more than calendar scheduling — including automated call handling that runs alongside your scheduling stack — an <Link href="/blog/what-is-the-best-ai-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">AI answering service</Link> fills the gap between your calendar assistant and the phone calls that still arrive outside it.
+                  For businesses that need more than calendar scheduling — including automated call handling that runs alongside your scheduling stack — an <Link href="/blog/what-is-the-best-ai-answering-service" className="text-red-600 dark:text-red-400 hover:underline">AI answering service</Link> fills the gap between your calendar assistant and the phone calls that still arrive outside it.
                 </p>
 
                 <h2 id="why-growing-fast">Why AI Scheduling Assistants Are Growing Fast</h2>
@@ -133,12 +215,12 @@ export default function BestAISchedulingAssistants() {
 
                 <h3>Best AI Scheduling Tool for Sales Teams</h3>
                 <p>
-                  US sales teams need scheduling that lives inside email threads where the actual deal conversation is happening, not behind a booking link the prospect has to visit. Calendly remains the fastest way to book inbound ($6.75/user/month and up). Scheduler by Cirrus Insight is built for sales teams to schedule inside Salesforce. Carly ($20/month) handles scheduling email threads for sales conversations that don't fit the booking-link workflow. For sales teams that also need to automate outbound calls alongside scheduling, <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-blue-600 dark:text-blue-400 hover:underline">top-rated AI outbound calling software</Link> pairs well with any scheduling stack.
+                  US sales teams need scheduling that lives inside email threads where the actual deal conversation is happening, not behind a booking link the prospect has to visit. Calendly remains the fastest way to book inbound ($6.75/user/month and up). Scheduler by Cirrus Insight is built for sales teams to schedule inside Salesforce. Carly ($20/month) handles scheduling email threads for sales conversations that don't fit the booking-link workflow. For sales teams that also need to automate outbound calls alongside scheduling, <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software</Link> pairs well with any scheduling stack.
                 </p>
 
                 <h3>Best AI Scheduling Assistant for Healthcare and Service Businesses</h3>
                 <p>
-                  For US appointment-based businesses (medical, dental, beauty, and legal consultations), purpose-built platforms like NexHealth, Acuity Scheduling, and SimplePractice outperform general productivity tools. They handle EHR integration, HIPAA compliance, and service-specific intake that general AI calendar tools weren't designed for. For a deeper dive on this segment, see our guide to <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-blue-600 dark:text-blue-400 hover:underline">best AI appointment booking for healthcare</Link>.
+                  For US appointment-based businesses (medical, dental, beauty, and legal consultations), purpose-built platforms like NexHealth, Acuity Scheduling, and SimplePractice outperform general productivity tools. They handle EHR integration, HIPAA compliance, and service-specific intake that general AI calendar tools weren't designed for. For a deeper dive on this segment, see our guide to <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">best AI appointment booking for healthcare</Link>.
                 </p>
 
                 <h3>Best Enterprise AI Scheduling Platforms</h3>
@@ -218,7 +300,7 @@ export default function BestAISchedulingAssistants() {
 
                 <h3>Cross-Platform Calendar Management</h3>
                 <p>
-                  Most modern tools sync across Google Calendar and Outlook, with iCloud support varying. Motion, Sunsama, Akiflow, Calendly, and Cal.com support iCloud; Reclaim and Trevor AI do not. Check iCloud support specifically if Apple is your primary stack. For businesses that also handle inbound calls, pairing your calendar assistant with a capable <Link href="/blog/best-ai-phone-answering-service" className="text-blue-600 dark:text-blue-400 hover:underline">AI phone answering service</Link> keeps the scheduling loop closed even when calls arrive outside working hours.
+                  Most modern tools sync across Google Calendar and Outlook, with iCloud support varying. Motion, Sunsama, Akiflow, Calendly, and Cal.com support iCloud; Reclaim and Trevor AI do not. Check iCloud support specifically if Apple is your primary stack. For businesses that also handle inbound calls, pairing your calendar assistant with a capable <Link href="/blog/best-ai-phone-answering-service" className="text-red-600 dark:text-red-400 hover:underline">AI phone answering service</Link> keeps the scheduling loop closed even when calls arrive outside working hours.
                 </p>
 
                 <h2 id="how-to-use">How to Use AI as a Scheduler</h2>
@@ -269,7 +351,7 @@ export default function BestAISchedulingAssistants() {
 
                 <h3>Best AI Assistant for Business Operations</h3>
                 <p>
-                  Microsoft Copilot for organisations on Microsoft 365. Google Gemini for organisations on Google Workspace. Both handle scheduling alongside broader productivity tasks (drafting, summarisation, analysis). For small business operations that need AI across both scheduling and call handling, the guide to <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-blue-600 dark:text-blue-400 hover:underline">best AI receptionist for small business</Link> covers the overlap in detail.
+                  Microsoft Copilot for organisations on Microsoft 365. Google Gemini for organisations on Google Workspace. Both handle scheduling alongside broader productivity tasks (drafting, summarisation, analysis). For small business operations that need AI across both scheduling and call handling, the guide to <Link href="/blog/best-ai-receptionist-small-business-in-2026" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for small business</Link> covers the overlap in detail.
                 </p>
 
                 <h3>Best Conversational AI Assistant for Scheduling</h3>
@@ -436,7 +518,7 @@ export default function BestAISchedulingAssistants() {
                   Review AI recommendations weekly for the first month. Watch what it's doing, adjust rules, retrain preferences. The first 30 days determine whether you'll get long-term value.
                 </p>
                 <p>
-                  Integrate AI with existing workflows rather than building separate ones. The best AI scheduling assistant is the one that works inside the tools you already use. For voice-first businesses, the overlap between scheduling assistants and <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-blue-600 dark:text-blue-400 hover:underline">AI voice agents</Link> is increasingly meaningful — the two categories are converging toward unified AI operations stacks.
+                  Integrate AI with existing workflows rather than building separate ones. The best AI scheduling assistant is the one that works inside the tools you already use. For voice-first businesses, the overlap between scheduling assistants and <Link href="/blog/what-are-the-best-ai-voice-agents" className="text-red-600 dark:text-red-400 hover:underline">AI voice agents</Link> is increasingly meaningful — the two categories are converging toward unified AI operations stacks.
                 </p>
                 <p>
                   Continuously optimise productivity settings. Your calendar needs to change as your role changes. Revisit your preferences quarterly.
@@ -470,10 +552,8 @@ export default function BestAISchedulingAssistants() {
 
               </article>
 
-              {/* Table of Contents */}
-              <TableOfContents />
+              <StickyTOC />
 
-            </div>
           </div>
         </main>
 
