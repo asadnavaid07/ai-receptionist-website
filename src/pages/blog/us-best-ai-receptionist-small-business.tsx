@@ -1526,6 +1526,7 @@ export default function USBestAIReceptionistSmallBusiness() {
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $89/mo or $0.25/min</div></div>
                 <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Voice-first SMBs</div></div>
               </div>
+              <ToolVideo id="elOktgfNFNg" heading="Callacy Demo Video" title="Callacy AI receptionist walkthrough" />
               <p>Callacy focuses on voice quality. The AI handles natural pauses, interruptions, and accented speech in a way that feels close to a real conversation, which matters when callers are evaluating your business in the first thirty seconds. Beyond the voice, it covers the full front-desk workflow including 24/7 answering, lead qualification, calendar booking, call routing, and CRM sync, with a quick setup and a dashboard built for non-technical owners. Pricing starts at <strong>$89/month</strong> for the Starter plan (500 minutes, 3 AI agents, 2 concurrent calls, $0.12/min overage), with a flexible <strong>Pay As You Go</strong> option at $0.25/minute and one month free for businesses with unpredictable call volume.</p>
             </div>
 
