@@ -112,6 +112,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/future-of-insurance-sales-voice-ai-lead-capture",                                      priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-phone-answering-car-wash-detailing-guide",                                          priority: 0.8, changefreq: "monthly" },
   { path: "/blog/voice-ai-insurance-speed-to-lead-response-time",                                       priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/car-wash-missed-calls-ai-answering",                                                   priority: 0.8, changefreq: "monthly" },
   { path: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-are-the-best-ai-voice-agents",                                                    priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/why-businesses-switching-ai-receptionists-2026",                                    priority: 0.8, changefreq: "monthly" },

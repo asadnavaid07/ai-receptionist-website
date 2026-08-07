@@ -198,6 +198,7 @@ const AIReceptionistMistakesConfuseCallers = lazy(() => import("@/pages/blog/ai-
 const FutureOfInsuranceSalesVoiceAILeadCapture = lazy(() => import("@/pages/blog/future-of-insurance-sales-voice-ai-lead-capture"));
 const AIPhoneAnsweringCarWashDetailingGuide = lazy(() => import("@/pages/blog/ai-phone-answering-car-wash-detailing-guide"));
 const VoiceAIInsuranceSpeedToLead = lazy(() => import("@/pages/blog/voice-ai-insurance-speed-to-lead-response-time"));
+const CarWashMissedCallsAIAnswering = lazy(() => import("@/pages/blog/car-wash-missed-calls-ai-answering"));
 const BestAIPracticeManagementSoloLawFirm = lazy(() => import("@/pages/blog/best-ai-practice-management-setup-solo-law-firm"));
 const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/blog/ai-quotes-invoices-automatically-small-business"));
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
@@ -1022,6 +1023,7 @@ export default function App() {
           <Route path="/blog/future-of-insurance-sales-voice-ai-lead-capture">{() => <FutureOfInsuranceSalesVoiceAILeadCapture />}</Route>
           <Route path="/blog/ai-phone-answering-car-wash-detailing-guide">{() => <AIPhoneAnsweringCarWashDetailingGuide />}</Route>
           <Route path="/blog/voice-ai-insurance-speed-to-lead-response-time">{() => <VoiceAIInsuranceSpeedToLead />}</Route>
+          <Route path="/blog/car-wash-missed-calls-ai-answering">{() => <CarWashMissedCallsAIAnswering />}</Route>
           <Route path="/au/blog/top-ai-voice-solutions-for-customer-service-australia">{() => <TopAIVoiceSolutionsAustralia />}</Route>
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>

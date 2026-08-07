@@ -46,6 +46,14 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/car-wash-missed-calls-ai-answering",
+    title: "How Car Washes Lose $1,000s Every Saturday (And How AI Fixes It)",
+    excerpt: "Missed phone calls on busy Saturdays cost car washes thousands in lost revenue. Discover how 24/7 AI phone answering captures every lead and boosts your bottom line.",
+    icon: Car,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "18 min",
+  },{
     slug: "/blog/voice-ai-insurance-speed-to-lead-response-time",
     title: "Automating Speed-to-Lead: How Voice AI Cuts Response Time by 85%",
     excerpt: "Discover how insurance agencies use 24/7 Voice AI to reduce response times by 85%, eliminate manual routing leaks, and convert bindable leads instantly.",

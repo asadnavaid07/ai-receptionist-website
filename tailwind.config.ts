@@ -25,6 +25,16 @@ export default {
         input: "var(--input)",
         ring: "var(--ring)",
         brand: colors.red,
+        // Alpha-capable brand tokens for the animated call visuals, which lean
+        // heavily on translucent fills (bg-viz/10, ring-viz/20, …). The
+        // `primary` token above is a bare var() holding a full hsl() colour, so
+        // Tailwind drops any opacity modifier applied to it.
+        viz: "rgb(var(--viz-rgb) / <alpha-value>)",
+        deep: "rgb(var(--viz-deep-rgb) / <alpha-value>)",
+        ink: "rgb(var(--viz-ink-rgb) / <alpha-value>)",
+      },
+      boxShadow: {
+        glow: "0 14px 34px -10px rgb(var(--viz-rgb) / 0.4)",
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
