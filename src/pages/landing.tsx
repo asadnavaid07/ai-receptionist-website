@@ -10,6 +10,7 @@ import { FAQ_ITEMS, USFAQ_ITEMS } from "@/components/landing/faqData";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 const DemoSection = lazy(() => import("@/components/landing/DemoSection"));
+const ServiceShowcase = lazy(() => import("@/components/landing/ServiceShowcase"));
 const FeaturesSection = lazy(() => import("@/components/landing/FeaturesSection"));
 const NLWorkflowSection = lazy(() => import("@/components/landing/NLWorkflowSection"));
 const WorkflowsSection = lazy(() => import("@/components/landing/WorkflowsSection"));
@@ -273,6 +274,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   isUS={isUS}
                 />
                 {/* <Dashboard/> */}
+                <ServiceShowcase />
                 <FeaturesSection isUS={isUS} />
                 <NLWorkflowSection isUS={isUS} />
                 <WorkflowsSection isUS={isUS} />
