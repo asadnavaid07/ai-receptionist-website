@@ -266,6 +266,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           <>
             <Suspense fallback={null}>
               <main id="main-content">
+                <ServiceShowcase />
                 <DemoSection
                   countryConfig={countryConfig}
                   demoRef={demoRef}
@@ -274,7 +275,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   isUS={isUS}
                 />
                 {/* <Dashboard/> */}
-                <ServiceShowcase />
                 <FeaturesSection isUS={isUS} />
                 <NLWorkflowSection isUS={isUS} />
                 <WorkflowsSection isUS={isUS} />

@@ -1294,7 +1294,7 @@ export function InvoiceQuoteVisual() {
       {/* Confirmation pill, breaking the card edge. */}
       <div className="animate-reply-send absolute -bottom-1 right-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
         <BadgeCheck className="h-4 w-4 text-emerald-500" />
-        <span className="text-sm font-black text-ink dark:text-white">Quote accepted</span>
+        <span className="text-sm font-black text-ink dark:text-white">Invoice accepted</span>
       </div>
     </div>
   )
