@@ -131,7 +131,7 @@ export default function ServiceShowcase() {
         <m.div
           {...getAnimation(shouldReduce, fadeInUp)}
           viewport={{ once: true }}
-          className="mx-auto max-w-2xl text-center"
+          className="mx-auto max-w-5xl text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-gradient-to-r from-red-700/10 to-red-800/10 px-4 py-2 text-sm font-medium text-primary">
             <Sparkles className="h-4 w-4" />
