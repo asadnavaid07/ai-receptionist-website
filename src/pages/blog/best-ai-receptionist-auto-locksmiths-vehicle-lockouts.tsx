@@ -7,6 +7,60 @@ import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
 import { Link } from "wouter";
 
+// Click-to-load YouTube facade: the iframe is only mounted once the reader asks
+// for it, so nine tool sections don't each pull in a player on page load.
+function ToolVideo({ id, title, heading }: { id: string; title: string; heading: string }) {
+  const [playing, setPlaying] = useState(false);
+  const [hq, setHq] = useState(false);
+
+  // Not every video has a maxres thumbnail. When it is missing YouTube answers
+  // 404 with a 120x90 grey placeholder image, which browsers happily render, so
+  // onError never fires — fall back on the decoded width instead.
+  const thumb = `https://i.ytimg.com/vi/${id}/${hq ? "hqdefault" : "maxresdefault"}.jpg`;
+
+  return (
+    <figure className="not-prose my-8">
+      <div className="mb-3 text-[15px] font-bold text-black dark:text-white">{heading}</div>
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 dark:border-white/10 dark:bg-white/[0.03]">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`Play video: ${title}`}
+            className="group absolute inset-0 h-full w-full cursor-pointer"
+          >
+            <img
+              src={thumb}
+              alt={title}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03] group-hover:brightness-90"
+              onLoad={(e) => {
+                if (e.currentTarget.naturalWidth <= 120) setHq(true);
+              }}
+              onError={() => setHq(true)}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-red-600 shadow-lg shadow-black/25 transition group-hover:scale-110"
+            >
+              <span className="ml-1 border-y-[10px] border-l-[16px] border-y-transparent border-l-white" />
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-2.5 text-[14px] text-gray-500 dark:text-gray-400">{title}</figcaption>
+    </figure>
+  );
+}
+
 const TOC_ITEMS = [
   { id: "quick-answer", label: "Quick Answer" },
   { id: "comparison", label: "Comparison" },
@@ -374,15 +428,18 @@ export default function BestAIReceptionistAutoLocksmithsVehicleLockouts() {
               <h3 className={h3}>Workiz Genius Answering - Best Phone-First, Locksmith-Native Option</h3>
               <p className={p}>Workiz was built by former locksmiths, and it shows in how tightly the phone system integrates with dispatching. Genius Answering, the AI receptionist layer, sits on top of a built-in VoIP system and pairs with an AI Dispatcher that suggests which technician to send. For a shop that wants phone, call tracking, and dispatch all under one roof, this is the most integrated option on the list.</p>
               <p className={p}><strong className="text-black dark:text-white">Best for:</strong> Established, phone-heavy locksmith shops that want AI answering tied directly to a built-in phone system. <strong className="text-black dark:text-white">Watch for:</strong> Genius Answering runs as a meaningful add-on cost on top of the base plan, and per-user fees stack quickly for growing teams.</p>
+              <ToolVideo id="_aeMBFpSCAU" heading="Workiz Genius Answering Demo Video" title="Workiz Genius Answering walkthrough" />
               <h3 className={h3}>SchedulingKit - Best Free-Tier Option for Budget-Conscious Solo Techs</h3>
               <p className={p}>SchedulingKit offers a genuinely usable free tier, which matters for a newer or budget-limited locksmith who wants to test AI call answering before committing to a paid plan. It assesses urgency, provides ballpark pricing based on your rate card, and books directly into your calendar, with configurable escalation rules for true emergencies.</p>
               <p className={p}><strong className="text-black dark:text-white">Best for:</strong> Solo locksmiths testing AI call answering for the first time without upfront cost. <strong className="text-black dark:text-white">Watch for:</strong> It handles the booking and intake step only, so you'll still need a separate system for job tracking, invoicing, and dispatch once the appointment is on the calendar.</p>
+              <ToolVideo id="JZdOVytOlls" heading="SchedulingKit Demo Video" title="SchedulingKit AI call answering walkthrough" />
               <h3 className={h3}>QuoteIQ Virtual Call Team - Best If You Also Want AI Estimating Bundled In</h3>
               <p className={p}>QuoteIQ's Virtual Call Team answers calls and books jobs, but the bigger draw for a solo locksmith is that it's bundled into a plan starting at $29.99 a month alongside an AI estimator that can turn a quick description into a priced quote in seconds. For an operator who wants call answering and fast, on-the-spot quoting in one subscription, this combination is hard to match on price.</p>
               <p className={p}><strong className="text-black dark:text-white">Best for:</strong> Solo or small locksmith shops that want call answering and estimating in a single low-cost plan. <strong className="text-black dark:text-white">Watch for:</strong> It's part of a broader field-service platform rather than a locksmith-specific tool, so automotive-specific terminology handling may need some initial configuration.</p>
               <h3 className={h3}>Goodcall - Best Simple, Budget AI-Only Answering</h3>
               <p className={p}>Goodcall keeps things straightforward: an AI-only receptionist that answers FAQs, hours, and basic booking questions without any human backup layer. It's fast to set up and priced accessibly, which suits a locksmith who mainly needs to stop calls from going to voicemail without a lot of configuration overhead.</p>
               <p className={p}><strong className="text-black dark:text-white">Best for:</strong> Locksmiths who want the simplest possible fix for missed calls without extra complexity. <strong className="text-black dark:text-white">Watch for:</strong> Nuanced or unusual questions typically get a message taken rather than a resolved answer, so it works best for straightforward call types.</p>
+              <ToolVideo id="RJtLB-evAYM" heading="Goodcall Demo Video" title="Goodcall AI receptionist walkthrough" />
               <h3 className={h3}>Smith.ai - Best for Calls That Sometimes Need a Human Touch</h3>
               <p className={p}>Smith.ai blends AI-answered calls with a US-based human team that steps in when a situation calls for real judgment, an upset customer, an unusual request, a complicated multi-part question. For a locksmith who occasionally fields calls that a pure AI system would fumble, the human backup layer adds real reliability, at a higher price point than AI-only options.</p>
               <p className={p}><strong className="text-black dark:text-white">Best for:</strong> Locksmiths who want genuine human backup available for the calls that need it. <strong className="text-black dark:text-white">Watch for:</strong> The hybrid model costs more than AI-only tools, and like most traditional receptionist services, it routes and books rather than closing anything itself.</p>
@@ -392,6 +449,7 @@ export default function BestAIReceptionistAutoLocksmithsVehicleLockouts() {
               <h3 className={h3}>Jobber AI Receptionist - Best If You're Already Running Jobber</h3>
               <p className={p}>For a locksmith already using Jobber to manage scheduling and invoicing, the built-in AI Receptionist add-on answers calls and texts, matches caller ID, and books directly into the same calendar your team already works from. The appeal here is entirely about avoiding a second disconnected tool.</p>
               <p className={p}><strong className="text-black dark:text-white">Best for:</strong> Existing Jobber users who want AI call answering without adding a separate platform. <strong className="text-black dark:text-white">Watch for:</strong> The AI Receptionist is a paid add-on below Jobber's top tier, and it isn't locksmith-specialized in how it handles vehicle-specific intake.</p>
+              <ToolVideo id="DwZVIpQmLQ4" heading="Jobber AI Receptionist Demo Video" title="Jobber AI Receptionist walkthrough" />
               <h3 className={h3}>Bland AI / Synthflow - Best DIY Option for Technically Inclined Operators</h3>
               <p className={p}>For a locksmith comfortable building a custom call flow, or with access to someone who is, developer-first platforms like Bland AI or no-code builders like Synthflow let you design exactly the intake sequence you want, including automotive-specific questions and escalation logic tailored to your own rate card and service area. The tradeoff is that you're assembling the system yourself rather than buying something purpose-built.</p>
               <p className={p}><strong className="text-black dark:text-white">Best for:</strong> Locksmiths or small teams with the time or technical comfort to build a fully custom flow. <strong className="text-black dark:text-white">Watch for:</strong> Meaningful setup time is required before this performs as well as an out-of-the-box option, and ongoing tuning is on you.</p>
