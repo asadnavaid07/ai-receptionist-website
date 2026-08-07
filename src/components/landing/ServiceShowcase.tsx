@@ -225,16 +225,21 @@ export default function ServiceShowcase() {
                       which is positioned too and would otherwise paint over it
                       once it floats into the corner. */}
                   <span
-                    className={`relative z-10 flex items-center gap-1.5 self-center rounded-full bg-white/80 px-2.5 py-1 text-xs font-black shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10 ${
-                      leftIsBrand ? "text-viz" : "text-rose-500"
+                    className={`relative z-10 flex items-center gap-1.5 self-center overflow-hidden rounded-full bg-white/80 px-2.5 py-1 text-xs font-black shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10 ${
+                      leftIsBrand ? "text-viz _pill-glow-brand" : "text-rose-500 _pill-glow"
                     }`}
                   >
+                    {/* Same sweep the CTA buttons use, tinted by currentColor. */}
                     <span
-                      className={`call-dot h-1.5 w-1.5 rounded-full ${
+                      aria-hidden="true"
+                      className="_pill-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3"
+                    />
+                    <span
+                      className={`call-dot relative z-10 h-1.5 w-1.5 rounded-full ${
                         leftIsBrand ? "bg-viz" : "bg-rose-500"
                       }`}
                     />
-                    {current.leftLabel}
+                    <span className="relative z-10">{current.leftLabel}</span>
                   </span>
 
                   <div className="relative w-full min-w-0 max-w-2xl">
@@ -248,9 +253,14 @@ export default function ServiceShowcase() {
                   role="tabpanel"
                   aria-label={current.label}
                 >
-                  <span className="relative z-10 flex items-center gap-1.5 self-center rounded-full bg-white/80 px-2.5 py-1 text-xs font-black text-viz shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10">
-                    <span className="call-dot h-1.5 w-1.5 rounded-full bg-viz" />
-                    With Callacy
+                  <span className="_pill-glow-brand relative z-10 flex items-center gap-1.5 self-center overflow-hidden rounded-full bg-white/80 px-2.5 py-1 text-xs font-black text-viz shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10">
+                    {/* Same sweep the CTA buttons use, tinted by currentColor. */}
+                    <span
+                      aria-hidden="true"
+                      className="_pill-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3"
+                    />
+                    <span className="call-dot relative z-10 h-1.5 w-1.5 rounded-full bg-viz" />
+                    <span className="relative z-10">With Callacy</span>
                   </span>
 
                   <div className="relative w-full min-w-0 max-w-2xl">

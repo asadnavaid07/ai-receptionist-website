@@ -29,6 +29,9 @@
 @media (max-width: 768px) {
   .animate-float,
   ._btn-shimmer,
+  ._pill-shimmer,
+  ._pill-glow,
+  ._pill-glow-brand,
   ._anim-pulse-scale,
   ._anim-pulse-scale-2,
   ._anim-pulse-scale-3,
@@ -67,6 +70,35 @@
 }
 ._btn-shimmer { animation: _btn-shimmer 5.2s ease-in-out infinite; }
 @media (max-width: 768px) { ._btn-shimmer { animation: none; } }
+
+/* Same sweep as the buttons, retuned for a small pill: the sheen is painted in
+   currentColor so it picks up whichever tone the label is wearing (rose for the
+   "Without Callacy" panels, brand for the quoting one) and stays visible on both
+   the light and dark pill backgrounds, where a flat white would wash out. */
+@keyframes _pill-shimmer {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  65%  { transform: translateX(320%)  skewX(-20deg); }
+  100% { transform: translateX(320%)  skewX(-20deg); }
+}
+._pill-shimmer {
+  background: linear-gradient(90deg, transparent 0%, currentColor 50%, transparent 100%);
+  opacity: 0.22;
+  animation: _pill-shimmer 5.2s ease-in-out infinite;
+}
+
+/* Soft halo breathing under the pill, matching the buttons' red glow. */
+@keyframes _pill-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); }
+  50%      { box-shadow: 0 0 14px 1px rgba(244,63,94,0.45); }
+}
+._pill-glow { animation: _pill-glow 5.2s ease-in-out infinite; }
+
+/* Brand-toned panels glow in the accent colour instead of rose. */
+@keyframes _pill-glow-brand {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185,10,10,0); }
+  50%      { box-shadow: 0 0 14px 1px rgba(185,10,10,0.4); }
+}
+._pill-glow-brand { animation: _pill-glow-brand 5.2s ease-in-out infinite; }
 
 .cv-auto {
   content-visibility: auto;
