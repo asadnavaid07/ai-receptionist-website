@@ -181,7 +181,7 @@ export function HaloOrb({
         >
           <span className="halo-logo-wrap relative grid h-14 w-14 place-items-center rounded-full">
             <img
-              src="/logo.png"
+              src="/logo.webp"
               alt="Callacy"
               className="halo-logo h-14 w-14 rounded-full object-cover"
             />
