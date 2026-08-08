@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Wrench } from "lucide-react";
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import PublicFooter from "@/components/layout/public-footer";
 import PublicHeader from "@/components/layout/public-header";
 import { useSEO } from "@/lib/seo";
@@ -75,6 +77,7 @@ const faqItems = [
 
 function StickyTOC() {
   const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -89,19 +92,54 @@ function StickyTOC() {
     return () => observer.disconnect();
   }, []);
 
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
   };
 
   return (
-    <nav className="hidden lg:block w-56 flex-shrink-0 sticky top-24 self-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
       <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
-        Contents
+        Table of Contents
       </div>
-      <ol className="flex flex-col gap-0.5">
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
         {TOC_ITEMS.map(({ id, label }, i) => (
-          <li key={id}>
+          <li key={id} data-toc-id={id}>
             <button
               onClick={() => scrollTo(id)}
               className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
@@ -118,7 +156,14 @@ function StickyTOC() {
           </li>
         ))}
       </ol>
-    </nav>
+      </nav>
+
+      <BlogTrialCTA href="/au" />
+      <BlogShare
+        url="https://callacy.com/au/blog/ai-job-management-for-aussie-tradies"
+        title="The Future of AI Job Management for Aussie Tradies: How AI Is Changing the Game"
+      />
+    </div>
   );
 }
 
@@ -177,49 +222,23 @@ export default function AIJobManagementForAussieTradies() {
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
-            <li><Link href="/au" className="hover:text-red-600 transition-colors">Home</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li><Link href="/au/blog" className="hover:text-red-600 transition-colors">Blog</Link></li>
-            <li className="text-gray-400 dark:text-gray-600">&gt;</li>
-            <li className="text-black dark:text-white">AI Job Management</li>
-          </ol>
-        </nav>
+        <BlogHero
+          category="Tradies"
+          categoryIcon={<Wrench className="w-3.5 h-3.5" />}
+          title="The Future of AI Job Management for Aussie Tradies: How AI Is Changing the Game"
+          deck="See how AI job management actually helps tradies with quoting, scheduling, invoicing, and missed calls, plus what to check before trusting any platform with your business."
+          datePublished="2026-07-17"
+          homeHref="/au"
+          blogHref="/au/blog"
+          image={{
+            src: "/BlogPictures/ai-job-management-for-aussie-tradies.webp",
+            alt: "AI job management for Australian tradies",
+            title: "AI Job Management for Aussie Tradies",
+          }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex gap-12 items-start">
           <article className="flex-1 min-w-0">
-            <Link href="/au/blog" className="not-prose flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
-              &larr; Back to Blog
-            </Link>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-6">
-              <Wrench className="w-3.5 h-3.5" />
-              Tradies
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5 text-black dark:text-white">
-              The Future of AI Job Management for Aussie Tradies: How AI Is Changing the Game
-            </h1>
-
-            <img
-              src="/BlogPictures/ai-job-management-for-aussie-tradies.webp"
-              alt="AI job management for Australian tradies"
-              title="The Future of AI Job Management for Aussie Tradies"
-              className="rounded-md w-full my-4"
-            />
-
-            <div className="flex flex-wrap items-center gap-3 text-[13px] text-gray-500 dark:text-gray-400 mb-8 pb-6 border-b border-gray-200 dark:border-white/10">
-              <span className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-semibold">C</span>
-                By Callacy Team
-              </span>
-              <span>-</span>
-              <span>Published on July 17, 2026</span>
-              <span>-</span>
-              <span>16 min read</span>
-            </div>
-
             <section id="quick-answer">
               <p className={p}>Running a trade business was never just about the work itself. It is quotes written at night, calls missed on the tools, invoices chased for weeks, and a schedule that changes three times before lunch. AI job management is starting to take a real bite out of that admin load, but not every platform solves the same problem, and not every claim about AI holds up once you look closely.</p>
               <p className={p}><strong className="text-black dark:text-white">TL;DR :</strong> AI job management tools handle the admin sitting around your actual trade work, quoting, scheduling, invoicing, and answering calls you cannot get to. The bigger shift happening in 2026 is not just efficiency, generative AI adoption is projected to add roughly $115 billion to the Australian economy, largely through productivity gains like this. Before trusting any platform with your business, check three things specifically: whether you can try it without handing over a credit card, whether your data stays in Australia, and whether it actually integrates with the software you already run, rather than forcing you to replace it.</p>
