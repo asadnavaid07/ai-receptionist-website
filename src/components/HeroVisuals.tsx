@@ -729,7 +729,7 @@ export function MissedThreadVisual() {
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-black text-ink dark:text-white">Jess T.</p>
-            <p className="truncate text-xs font-semibold text-ink/45 dark:text-white/45">+61 4•• ••• 218</p>
+            {/* <p className="truncate text-xs font-semibold text-ink/45 dark:text-white/45">+61 4•• ••• 218</p> */}
           </div>
           <span className="ml-auto flex shrink-0 items-center gap-1.5 rounded-full bg-rose-500/10 px-2.5 py-1 text-xs font-black text-rose-500">
             <span className="call-dot h-1.5 w-1.5 rounded-full bg-rose-500" />
@@ -794,7 +794,7 @@ export function ThreadStreamVisual() {
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-black text-ink dark:text-white">Jess T.</p>
-            <p className="truncate text-xs font-semibold text-ink/45 dark:text-white/45">+61 4•• ••• 218</p>
+            {/* <p className="truncate text-xs font-semibold text-ink/45 dark:text-white/45">+61 4•• ••• 218</p> */}
           </div>
           <span className="ml-auto flex shrink-0 items-center gap-1.5 rounded-full bg-viz/10 px-2.5 py-1 text-xs font-black text-viz">
             <span className="call-dot h-1.5 w-1.5 rounded-full bg-viz" />

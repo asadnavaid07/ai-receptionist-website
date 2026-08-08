@@ -122,7 +122,7 @@ export default function ServiceShowcase() {
       ref={sectionRef}
       id="channels"
       aria-label="See Callacy working, channel by channel"
-      className="cv-auto relative overflow-hidden px-5 py-24 lg:px-8"
+      className="cv-auto relative overflow-hidden px-5 py-10 lg:px-8"
     >
       <div className="absolute -left-32 top-40 -z-10 h-[380px] w-[380px] rounded-full bg-viz/10 blur-[130px]" />
       <div className="absolute -right-28 bottom-0 -z-10 h-[320px] w-[320px] rounded-full bg-rose-500/10 blur-[120px]" />
@@ -153,12 +153,15 @@ export default function ServiceShowcase() {
             read as a single control rather than two stacked blocks. */}
         <div className="relative mt-10">
           <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_40px_90px_-45px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
-            {/* Below lg the five tabs cannot sit in one row, so they stack as a
-                grid — every option stays on screen instead of hiding half of
-                them behind a sideways scroll. At lg they fit, and become one
-                centred row of folder tabs joined to the body below. */}
+            {/* Below lg the five tabs cannot sit in one row, so they wrap three
+                to a row — every option stays on screen instead of hiding half
+                of them behind a sideways scroll. Wrapping flex rather than a
+                grid so the leftover pair on the second row centres under the
+                first three; a grid would pin them to the left columns. At lg
+                they fit, and become one centred row of folder tabs joined to
+                the body below. */}
             <div
-              className="grid grid-cols-2 gap-2 border-b border-slate-200 p-3 sm:grid-cols-3 sm:gap-3 sm:p-4 lg:flex lg:justify-center lg:gap-1 lg:p-0 lg:px-3 lg:pt-3 dark:border-white/10"
+              className="flex flex-wrap justify-center gap-2 border-b border-slate-200 p-3 sm:gap-3 sm:p-4 lg:flex-nowrap lg:gap-1 lg:p-0 lg:px-3 lg:pt-3 dark:border-white/10"
               role="tablist"
               aria-label="Explore what Callacy handles"
             >
@@ -172,7 +175,7 @@ export default function ServiceShowcase() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActive(id)}
-                    className={`group relative flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3.5 text-xs font-bold transition sm:flex-row sm:gap-2.5 sm:px-3 sm:py-3 sm:text-sm lg:-mb-px lg:rounded-b-none lg:border-b-0 lg:px-4 lg:py-3 ${
+                    className={`group relative flex min-w-0 shrink-0 grow-0 basis-[calc((100%-1rem)/3)] flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3.5 text-xs font-bold transition sm:basis-[calc((100%-1.5rem)/3)] sm:flex-row sm:gap-2.5 sm:px-3 sm:py-3 sm:text-sm lg:-mb-px lg:basis-auto lg:rounded-b-none lg:border-b-0 lg:px-4 lg:py-3 ${
                       isActive
                         ? "border-viz/40 bg-gradient-to-b from-viz/15 to-viz/5 text-ink shadow-[0_10px_24px_-14px_rgb(var(--viz-rgb))] lg:border-slate-200 lg:bg-white lg:bg-none lg:shadow-none dark:text-white lg:dark:border-white/10 lg:dark:bg-zinc-900"
                         : "border-slate-200 bg-white/50 text-ink/55 hover:-translate-y-0.5 hover:border-viz/25 hover:bg-viz/5 hover:text-ink lg:translate-y-0 lg:border-transparent lg:bg-transparent lg:hover:translate-y-0 lg:hover:border-transparent dark:border-white/10 dark:bg-white/[0.03] dark:text-white/55 dark:hover:bg-white/[0.07] dark:hover:text-white lg:dark:border-transparent lg:dark:bg-transparent"
