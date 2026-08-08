@@ -181,7 +181,7 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
             author: { "@type": "Organization", name: "Callacy", url: "https://callacy.com" },
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
             datePublished: "2026-08-07",
-            dateModified: "2026-08-07",
+            dateModified: "2026-08-08",
             aggregateRating: {
               "@type": "AggregateRating",
               ratingValue: "4.2",
@@ -204,7 +204,7 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
           categoryIcon={<DollarSign className="w-3.5 h-3.5" />}
           title="Best Automated Quoting Software for Small Businesses in 2026"
           deck="A practical, no-fluff guide to choosing quoting software for small businesses, by category, with real migration risks and where AI actually helps."
-          datePublished="2026-08-07"
+          datePublished="2026-08-08"
           image={{
             src: "/BlogPictures/best-automated-quoting-software-small-business.webp",
             alt: "Small business owner comparing automated quoting software options",
