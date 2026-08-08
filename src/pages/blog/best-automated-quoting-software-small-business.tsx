@@ -1,4 +1,5 @@
 ﻿import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { ChevronDown, DollarSign } from "lucide-react";
 import BlogHero from "@/components/blog/BlogHero";
 import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
@@ -123,7 +124,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What's the biggest mistake small businesses make when automating quotes?",
-    a: "Automating a messy or inconsistent pricing process instead of cleaning it up first. Automation makes an unclear process faster, not more accurate, unless the underlying data and pricing rules are organized beforehand.",
+    a: "Automating a messy or inconsistent pricing process instead of cleaning it up first. Automation makes an unclear process faster, not more accurate, unless the underlying data and pricing rules are organised beforehand.",
   },
   {
     q: "Can AI actually replace the need for a human to build a quote?",
@@ -131,18 +132,25 @@ const FAQ_ITEMS = [
   },
 ];
 
-const TAKEAWAYS = [
+const link = "text-primary hover:underline font-medium";
+
+// Mixed string/JSX: the last entry carries an inline link, so it is built as an
+// element. `link` must stay declared above this array — the JSX is evaluated
+// when the module loads, and a later const would still be in the temporal dead
+// zone at that point.
+const TAKEAWAYS: ReactNode[] = [
   "Most small businesses do not need a bundled CRM. Buying one because it comes with the quoting software you want usually adds cost and complexity without adding value.",
-  "The biggest risk for a small business is not choosing the wrong software. It is staying on outdated, custom-built software with no real support path until it breaks at the worst possible time.",
-  "Clean, consistent product and pricing data matters more than which software you pick. Automation makes a messy pricing process worse, not better, if the underlying data is not organized first.",
+  "The biggest risk for a small business is not choosing the wrong software. It is staying on outdated, custom built software with no real support path until it breaks at the worst possible time.",
+  "Clean, consistent product and pricing data matter more than which software you pick. Automation makes a messy pricing process worse, not better, if the underlying data is not organised first.",
   "AI adds real value in small-business quoting by pulling details from messy requests and catching errors, not by replacing pricing decisions themselves.",
-  "If your quotes start with a phone call, how that call is handled affects your quoting accuracy just as much as the software downstream of it.",
+  <>
+    If your <Link href="/blog/ai-automated-business-quotes" className={link}>quotes</Link> start with a phone call, how that call is handled affects your quoting accuracy just as much as the software downstream.
+  </>,
 ];
 
 const h2 = "text-2xl sm:text-3xl font-bold tracking-tight mt-12 mb-4 text-black dark:text-white";
 const h3 = "text-xl font-semibold mt-8 mb-3 text-black dark:text-white";
 const p = "mb-4 text-[16px] leading-relaxed text-gray-700 dark:text-gray-300";
-const link = "text-primary hover:underline font-medium";
 const th = "text-left p-4 text-[13px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-white/10";
 const td = "p-4 align-top text-[14.5px] text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-white/5";
 const tdFirst = "p-4 align-top text-[14.5px] font-semibold text-black dark:text-white border-b border-gray-100 dark:border-white/5";
@@ -172,8 +180,8 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
             image: "https://callacy.com/BlogPictures/best-automated-quoting-software-small-business.webp",
             author: { "@type": "Organization", name: "Callacy", url: "https://callacy.com" },
             publisher: { "@type": "Organization", name: "Callacy", logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" } },
-            datePublished: "2026-07-05",
-            dateModified: "2026-07-05",
+            datePublished: "2026-08-07",
+            dateModified: "2026-08-07",
             aggregateRating: {
               "@type": "AggregateRating",
               ratingValue: "4.2",
@@ -196,7 +204,7 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
           categoryIcon={<DollarSign className="w-3.5 h-3.5" />}
           title="Best Automated Quoting Software for Small Businesses in 2026"
           deck="A practical, no-fluff guide to choosing quoting software for small businesses, by category, with real migration risks and where AI actually helps."
-          datePublished="2026-07-05"
+          datePublished="2026-08-07"
           image={{
             src: "/BlogPictures/best-automated-quoting-software-small-business.webp",
             alt: "Small business owner comparing automated quoting software options",
@@ -208,13 +216,13 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
           <article className="flex-1 min-w-0">
 
             <div className="rounded-xl border-l-4 border-rose-500 bg-rose-50 dark:bg-rose-950/20 px-6 py-5 mb-8 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-200">
-              The <Link href="/solutions/automated-quoting" className={link}>best automated quoting software</Link> for most small businesses is the one that best matches your actual workflow, not the one with the longest feature list. A five-person company that just needs <Link href="/blog/ai-automated-business-quotes" className={link}>quotes</Link>, purchase orders, and invoices does not need the same software as a SaaS company managing usage-based billing and multi-year contracts. Zoho Invoice, QuickBooks, and QuoteWerks cover straightforward product and service quoting well. Jobber, Housecall Pro, and similar field-service tools are better suited to trade businesses. Full CPQ platforms only make sense once your pricing has real complexity.
+              The <Link href="/solutions/automated-quoting" className={link}>best automated quoting software</Link> for most small businesses is the one that best matches your actual workflow, not the one with the longest feature list. A five person company that just needs <Link href="/blog/ai-automated-business-quotes" className={link}>quotes</Link>, purchase orders, and invoices does not need the same software as a SaaS company managing usage based billing and multi-year contracts. Zoho Invoice, QuickBooks, and QuoteWerks cover straightforward product and service quoting well. Jobber, Housecall Pro, and similar field service tools are better suited to trade businesses. Full CPQ platforms only make sense once your pricing has real complexity.
             </div>
 
             <h2 id="takeaways" className={h2}>Key Takeaways</h2>
             <ul className="mb-6 grid gap-3">
-              {TAKEAWAYS.map((item) => (
-                <li key={item} className="flex gap-3 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-300">
+              {TAKEAWAYS.map((item, i) => (
+                <li key={i} className="flex gap-3 text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-300">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-600 flex-shrink-0" />
                   <span>{item}</span>
                 </li>
@@ -233,36 +241,36 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td className={tdFirst}>All-in-one accounting + quoting (QuickBooks, Zoho Invoice, FreshBooks)</td><td className={td}>Small businesses wanting quotes, invoices, and books in one place</td><td className={td}>Optional or minimal</td><td className={td}>$15â€“$90/mo</td></tr>
-                  <tr><td className={tdFirst}>Field-service quoting (Jobber, Housecall Pro, QuoteWerks)</td><td className={td}>Trades and service businesses with scheduling needs</td><td className={td}>Often built-in</td><td className={td}>$50â€“$300/mo</td></tr>
-                  <tr><td className={tdFirst}>Standalone quote generators</td><td className={td}>Lean teams that just need clean, fast quotes</td><td className={td}>No</td><td className={td}>Freeâ€“$50/mo</td></tr>
-                  <tr><td className={tdFirst}>Full CPQ platforms</td><td className={td}>Businesses with complex, configurable pricing</td><td className={td}>Yes, deeply integrated</td><td className={td}>$100+/user/mo</td></tr>
+                  <tr><td className={tdFirst}>All in one accounting + quoting (QuickBooks, Zoho Invoice, FreshBooks)</td><td className={td}>Small businesses wanting quotes, invoices, and books in one place</td><td className={td}>Optional or minimal</td><td className={td}>$15–$90/mo</td></tr>
+                  <tr><td className={tdFirst}>Field service quoting (Jobber, Housecall Pro, QuoteWerks)</td><td className={td}>Trades and service businesses with scheduling needs</td><td className={td}>Often built-in</td><td className={td}>$50–$300/mo</td></tr>
+                  <tr><td className={tdFirst}>Standalone quote generators</td><td className={td}>Lean teams that just need clean, fast quotes</td><td className={td}>No</td><td className={td}>Free–$50/mo</td></tr>
+                  <tr><td className={tdFirst}>AI receptionist with automated quoting (<Link href="/" className={link}>Callacy</Link>)</td><td className={td}>Service businesses that want quotes, invoices, and appointments generated automatically from the call itself, not typed in afterward</td><td className={td}>Not on Starter; CRM integrations included from Professional plan up</td><td className={td}>$89/mo Starter (500 min) · $249/mo Professional (1,800 min) · Custom Enterprise · Pay-as-you-go at $0.25/min · 1 month free (capped 90 min)</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h2 id="legacy" className={h2}>When Legacy Quoting Software Becomes a Liability</h2>
             <p className={p}>A surprising number of small businesses are still running quoting and invoicing software that one employee built years ago, sometimes decades ago, in a tool that has not been actively maintained since. It works until the person who understands it retires or moves on, and every fix becomes a temporary patch instead of a real solution.</p>
-            <p className={p}>This is a bigger risk than picking the wrong off-the-shelf software. A commercial tool has a support team, a public roadmap, and other customers hitting the same issues you are. A custom internal tool lacks that, and the business becomes entirely dependent on one person's availability and memory.</p>
+            <p className={p}>This is a bigger risk than picking the wrong off the shelf software. A commercial tool has a support team, a public roadmap, and other customers hitting the same issues you are. A custom internal tool lacks that, and the business becomes entirely dependent on one person's availability and memory.</p>
             <p className={p}>If your current setup fits this description, the honest first question is not "which software is best." It is "how much longer can we realistically depend on this before it breaks in a way nobody can quickly fix?"</p>
 
             <h2 id="crm-question" className={h2}>Do You Actually Need a Bundled CRM?</h2>
-            <p className={p}>A lot of quoting software gets sold as part of a larger <Link href="/solutions/ai-crm-platform" className={link}>CRM</Link> suite, and for many small businesses, that is more than they need. If your business already has a clear way to track customer relationships, or simply does not need one because your sales cycle is short and straightforward, paying for a CRM bundled into your quoting tool adds cost and onboarding complexity without delivering real value.</p>
+            <p className={p}>A lot of quoting software gets sold as part of a larger <Link href="/solutions/ai-crm-platform" className={link}>CRM</Link> suite, and for many small businesses, that is more than they need. If your business already has a clear way to track customer relationships, or simply does not need one because your sales cycle is short and simple, paying for a CRM bundled into your quoting tool adds cost and onboarding complexity without delivering real value.</p>
             <p className={p}>The businesses that benefit from CRM-integrated quoting are the ones with longer sales cycles, multiple touchpoints per deal, or a sales team large enough that pipeline visibility genuinely matters. A five-person company doing straightforward quotes, purchase orders, and invoices is often better served by a focused tool that does those three things well, rather than a platform trying to be everything at once.</p>
 
             <h2 id="by-category" className={h2}>Best Software by Category</h2>
 
             <h3 className={h3}>All-in-One Accounting and Quoting</h3>
-            <p className={p}>For small businesses that want quoting, invoicing, and basic bookkeeping in one place, this category covers the most ground without unnecessary complexity. QuickBooks remains a strong choice if your business is already anchored in the QuickBooks ecosystem, though businesses upgrading from very old versions should budget real time for data migration and testing before fully switching over. Zoho Invoice and FreshBooks are lighter, more modern alternatives that handle quotes and invoices cleanly without forcing a CRM on you, and both tend to be easier to onboard a small team onto quickly.</p>
+            <p className={p}>For small businesses that want quoting, invoicing, and basic bookkeeping in one place, this category covers the most ground without unnecessary complexity. QuickBooks remains a strong choice if your business is already anchored in the QuickBooks ecosystem, though businesses upgrading from very old versions should budget real time for data migration and testing before fully switching over. Zoho Invoice and FreshBooks are lighter, more modern alternatives that handle quotes and invoices cleanly without forcing a CRM on you, and both tend to be easier for a small team to onboard onto quickly.</p>
 
             <h3 className={h3}>Field-Service Quoting Software</h3>
-            <p className={p}>Trades and service businesses, <Link href="/industries/hvac" className={link}>HVAC</Link>, <Link href="/industries/plumbing" className={link}>plumbing</Link>, landscaping, general contracting, are better served by field-service-specific platforms than generic accounting software. Jobber and Housecall Pro both combine scheduling, quoting, and invoicing into a single system, which matters when a quote needs to convert directly into a booked job. QuoteWerks is worth a look for businesses that specifically want a dedicated quoting and document tool without a full field-service platform wrapped around it. Newer entrants in this space have also gained traction, particularly in pricing and support responsiveness, which is worth weighing alongside feature lists when comparing options.</p>
+            <p className={p}>Trades and service businesses, <Link href="/industries/hvac" className={link}>HVAC</Link>, <Link href="/industries/plumbing" className={link}>plumbing</Link>, landscaping, general contracting, are better served by field service specific platforms than generic accounting software. Jobber and Housecall Pro both combine scheduling, quoting, and invoicing into a single system, which matters when a quote needs to convert directly into a booked job. QuoteWerks is worth a look for businesses that specifically want a dedicated quoting and document tool without a full field-service platform wrapped around it. Newer entrants in this space have also gained traction, particularly in pricing and support responsiveness, which is worth weighing alongside feature lists when comparing options.</p>
 
             <h3 className={h3}>Standalone Quote Generators for Lean Teams</h3>
-            <p className={p}>For very small operations or solo owners who mainly need to produce clean, professional-looking quotes quickly, a lightweight standalone tool is often the fastest path. These tools typically skip invoicing, purchase orders, and CRM entirely, focusing on generating a quote, tracking whether it was viewed, and handling the accept-or-decline step. They are worth considering, especially when your business does not need the full weight of an accounting platform and just wants to remove friction from sending quotes.</p>
+            <p className={p}>For very small operations or solo owners who mainly need to produce clean, professional looking quotes quickly, a lightweight standalone tool is often the fastest path. These tools typically skip invoicing, purchase orders, and CRM entirely, focusing on generating a quote, tracking whether it was viewed, and handling the accept or decline step. They are worth considering, especially when your business does not need the full weight of an accounting platform and just wants to remove friction from sending quotes.</p>
 
             <h3 className={h3}>Full CPQ Platforms</h3>
-            <p className={p}>Configure, price, quote platforms built for larger or more complex businesses make sense once your pricing genuinely has interacting variables, tiered discounting, multi-year contracts, or usage-based components. This is overkill for most small businesses, but worth knowing about as a next step if your business scales into that complexity, since migrating from a simple tool to a full CPQ platform later is a real project, not a quick switch.</p>
+            <p className={p}>Configure, price, quote platforms built for larger or more complex businesses make sense once your pricing genuinely has interacting variables, tiered discounting, multi year contracts, or usage-based components. This is overkill for most small businesses, but worth knowing about as a next step if your business scales into that complexity, since migrating from a simple tool to a full CPQ platform later is a real project, not a quick switch.</p>
 
             <h2 id="discipline" className={h2}>Borrowing Enterprise Quote-to-Cash Discipline, Scaled Down</h2>
             <p className={p}>Large companies dealing with complex, negotiated contracts have developed a useful discipline around quoting that applies at a smaller scale as well, even when the tooling is much simpler.</p>
@@ -274,7 +282,7 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
             <p className={p}>Small businesses often carry pricing logic in one person's head rather than anywhere written down. Even a simple system, standard pricing that anyone can quote immediately, a flexible tier that allows some discretion, and an exception tier that requires a second sign-off, prevents pricing drift and keeps quotes consistent even as your team grows.</p>
 
             <h3 className={h3}>Treat the Quote as Data, Not Just a Document</h3>
-            <p className={p}>The most common mistake small businesses make when adopting <Link href="/solutions/automated-quoting" className={link}>quoting software</Link> is treating the output as just a nicer-looking PDF. The real value comes from the quote data flowing automatically into invoicing and bookkeeping once it is accepted, so nobody has to manually re-enter the same information into a separate system after the fact.</p>
+            <p className={p}>The most common mistake small businesses make when adopting <Link href="/solutions/automated-quoting" className={link}>quoting software</Link> is treating the output as just a nicer looking PDF. The real value comes from the quote data flowing automatically into invoicing and bookkeeping once it is accepted, so nobody has to manually re-enter the same information into a separate system after the fact.</p>
 
             <h2 id="ai-role" className={h2}>Where AI Actually Helps Small Business Quoting</h2>
             <p className={p}>AI's real value in this space is narrower than the marketing around it suggests, and it is worth being clear-eyed about that before choosing a tool based on AI features alone.</p>
@@ -297,7 +305,7 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
             <p className={p}><strong className="text-black dark:text-white">What happens to my historical data during migration?</strong> Get a specific answer, not a general assurance that "import is easy."</p>
             <p className={p}><strong className="text-black dark:text-white">Do I need the CRM that is bundled with it, or am I paying for something I won't use?</strong> Confirm you can buy or use just the quoting and invoicing functionality if that is genuinely all you need.</p>
             <p className={p}><strong className="text-black dark:text-white">How is pricing structured as my team grows?</strong> Some tools price per user in a way that gets expensive quickly, while others scale more gently.</p>
-            <p className={p}><strong className="text-black dark:text-white">Where does this tool fall short today, according to people who actually use it?</strong> Every platform has real limitations. If a vendor cannot name any, that is worth treating skeptically. If you are unsure whether your business is even ready for a dedicated tool or should fix your call handling first, this breakdown of common <Link href="/blog/phone-answering-mistakes-small-businesses" className={link}>phone-answering mistakes</Link> small businesses make is worth reading before you shop for software at all.</p>
+            <p className={p}><strong className="text-black dark:text-white">Where does this tool fall short today, according to people who actually use it?</strong> Every platform has real limitations. If a vendor cannot name any, that is worth treating sceptically. If you are unsure whether your business is even ready for a dedicated tool or should fix your call handling first, this breakdown of ordinary <Link href="/blog/phone-answering-mistakes-small-businesses" className={link}>phone answering mistakes</Link> small businesses make is worth reading before you shop for software at all.</p>
 
             <h2 id="faq" className={h2}>Frequently Asked Questions</h2>
             <div className="space-y-3 mb-10">
