@@ -208,8 +208,8 @@ export default function VoiceAIInsuranceSpeedToLeadResponseTime() {
               name: "Callacy",
               logo: { "@type": "ImageObject", url: "https://callacy.com/logo.png" },
             },
-            datePublished: "2026-08-06",
-            dateModified: "2026-08-06",
+            datePublished: "2026-08-07",
+            dateModified: "2026-08-07",
           }),
         }}
       />
@@ -260,7 +260,7 @@ export default function VoiceAIInsuranceSpeedToLeadResponseTime() {
           categoryIcon={<Gauge className="w-3.5 h-3.5" />}
           title="Automating Speed-to-Lead: How Voice AI Cuts Insurance Response Time by 85% vs. Manual Call Routing"
           deck="Discover how insurance agencies use 24/7 Voice AI to reduce response times by 85%, eliminate manual routing leaks, and convert bindable leads instantly."
-          datePublished="2026-08-06"
+          datePublished="2026-08-07"
           image={{
             src: "/BlogPictures/voice-ai-insurance-speed-to-lead-response-time.webp",
             alt: "Voice AI cutting insurance speed-to-lead response time",
