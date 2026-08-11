@@ -46,6 +46,14 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/call-transcription-crm-integration-guide",
+    title: "Call Transcription and CRM Integration: Complete Guide",
+    excerpt: "Most call transcription tools were built for Zoom meetings, not phone calls. Here's how to actually get transcripts turning into clean, automatic CRM updates.",
+    icon: FileText,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "19 min",
+  },{
     slug: "/blog/car-wash-missed-calls-ai-answering",
     title: "How Car Washes Lose $1,000s Every Saturday (And How AI Fixes It)",
     excerpt: "Missed phone calls on busy Saturdays cost car washes thousands in lost revenue. Discover how 24/7 AI phone answering captures every lead and boosts your bottom line.",

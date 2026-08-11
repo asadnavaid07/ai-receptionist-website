@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/ai-communication-platform-scales-inbound-outbound",
+    title: "AI Communication Platform Scales Inbound and Outbound Calls",
+    excerpt: "Growing call volume shouldn't mean growing headcount. See how one AI communication platform handles inbound and outbound conversations without fragmented tools.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Communication Platform",
+    readTime: "16 min",
+  },{
     slug: "/au/blog/gas-fitters-voice-ai-after-hours-calls",
     title: "How Gas Fitters Use Voice AI to Capture After-Hours Calls 24/7",
     excerpt: "Gas leaks and no-heat calls don't wait for business hours. See how AU gas fitters use voice AI to answer every after-hours call and lock in more jobs.",
