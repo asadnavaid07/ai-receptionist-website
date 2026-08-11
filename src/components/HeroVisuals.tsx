@@ -696,12 +696,12 @@ export function StalledInboxVisual() {
 /* --------------------------------------------------------- AI Text Messaging */
 
 const thread = [
-  { from: 'them', text: 'Hi, do you cover Northside?' },
-  { from: 'us', text: 'We do! What suburb are you in?' },
-  { from: 'them', text: 'Kedron. Can someone come Thursday?' },
-  { from: 'us', text: 'Thursday 9–11am is free — shall I lock it in?' },
-  { from: 'them', text: 'Yes please 👍' },
-  { from: 'us', text: 'Booked. You’ll get a reminder Wednesday night.' },
+  { from: 'them', text: 'Hi, need someone out to Kedron this week.' },
+  { from: 'us', text: 'Easy — I’ve got Thursday 9–11am or Friday 1–3pm open.' },
+  { from: 'them', text: 'Thursday works 👍' },
+  { from: 'us', text: 'Booked ✅ Thursday 9–11am, 42 Gordon St, Kedron.' },
+  { from: 'them', text: 'Perfect, thanks!' },
+  { from: 'us', text: 'Confirmation sent, job’s in the calendar. Reminder goes out Wednesday 6pm.' },
 ]
 
 /* The same enquiry, handled by a person with a job on. Each message lands on
