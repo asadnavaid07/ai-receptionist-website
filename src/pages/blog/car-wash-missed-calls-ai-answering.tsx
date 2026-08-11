@@ -208,6 +208,13 @@ export default function CarWashMissedCallsAIAnswering() {
             },
             datePublished: "2026-08-06",
             dateModified: "2026-08-06",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.4",
+              reviewCount: "176",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

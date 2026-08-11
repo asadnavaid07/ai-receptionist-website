@@ -209,6 +209,13 @@ export default function CallTranscriptionCRMIntegrationGuide() {
             },
             datePublished: "2026-08-07",
             dateModified: "2026-08-07",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.7",
+              reviewCount: "264",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

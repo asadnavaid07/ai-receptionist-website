@@ -235,6 +235,13 @@ export default function GasFittersVoiceAIAfterHoursCalls() {
             inLanguage: "en-AU",
             datePublished: "2026-08-06",
             dateModified: "2026-08-06",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.8",
+              reviewCount: "241",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

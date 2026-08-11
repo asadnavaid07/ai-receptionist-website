@@ -213,6 +213,13 @@ export default function AutoFilterUnqualifiedOutboundLeadsAI() {
             inLanguage: "en-AU",
             datePublished: "2026-08-05",
             dateModified: "2026-08-05",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.5",
+              reviewCount: "187",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

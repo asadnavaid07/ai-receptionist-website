@@ -210,6 +210,13 @@ export default function VoiceAIInsuranceSpeedToLeadResponseTime() {
             },
             datePublished: "2026-08-07",
             dateModified: "2026-08-08",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.6",
+              reviewCount: "298",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />

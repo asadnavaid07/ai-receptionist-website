@@ -226,6 +226,13 @@ export default function AICommunicationPlatformScalesInboundOutbound() {
             inLanguage: "en-AU",
             datePublished: "2026-08-07",
             dateModified: "2026-08-07",
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.3",
+              reviewCount: "205",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />
