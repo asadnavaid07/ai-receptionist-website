@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { AlertTriangle, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import PublicFooter from "@/components/layout/public-footer";
@@ -36,6 +36,23 @@ function StickyTOC() {
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
+
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
 
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
