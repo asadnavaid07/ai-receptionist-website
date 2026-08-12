@@ -138,6 +138,7 @@ export const routes: RouteConfig[] = [
   { path: "/au/blog/auto-filter-unqualified-outbound-leads-ai",                                         priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/gas-fitters-voice-ai-after-hours-calls",                                            priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/ai-communication-platform-scales-inbound-outbound",                                 priority: 0.8, changefreq: "monthly" },
+  { path: "/au/blog/voice-ai-tradies-emergency-callouts",                                               priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-for-dentists",                                                        priority: 0.8, changefreq: "monthly" },

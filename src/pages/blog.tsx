@@ -29,6 +29,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/voice-ai-tradies-emergency-callouts",
+    title: "How Voice AI Helps Tradies Respond to Emergency Call-Outs Fast",
+    excerpt: "Discover how local tradies use Voice AI to answer emergency call-outs in seconds, capture missed calls 24/7, and instantly book high-paying jobs.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Tradies",
+    readTime: "16 min",
+  },{
     slug: "/au/blog/ai-communication-platform-scales-inbound-outbound",
     title: "AI Communication Platform Scales Inbound and Outbound Calls",
     excerpt: "Growing call volume shouldn't mean growing headcount. See how one AI communication platform handles inbound and outbound conversations without fragmented tools.",

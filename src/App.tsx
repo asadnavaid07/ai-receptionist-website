@@ -267,6 +267,7 @@ const AIAutomationStopsBadOutboundLeads = lazy(() => import("@/pages/blog/ai-aut
 const AutoFilterUnqualifiedOutboundLeadsAI = lazy(() => import("@/pages/blog/auto-filter-unqualified-outbound-leads-ai"));
 const GasFittersVoiceAIAfterHoursCalls = lazy(() => import("@/pages/blog/gas-fitters-voice-ai-after-hours-calls"));
 const AICommunicationPlatformScalesInboundOutbound = lazy(() => import("@/pages/blog/ai-communication-platform-scales-inbound-outbound"));
+const VoiceAITradiesEmergencyCallouts = lazy(() => import("@/pages/blog/voice-ai-tradies-emergency-callouts"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -967,6 +968,7 @@ export default function App() {
           <Route path="/au/blog/auto-filter-unqualified-outbound-leads-ai">{() => <AutoFilterUnqualifiedOutboundLeadsAI />}</Route>
           <Route path="/au/blog/gas-fitters-voice-ai-after-hours-calls">{() => <GasFittersVoiceAIAfterHoursCalls />}</Route>
           <Route path="/au/blog/ai-communication-platform-scales-inbound-outbound">{() => <AICommunicationPlatformScalesInboundOutbound />}</Route>
+          <Route path="/au/blog/voice-ai-tradies-emergency-callouts">{() => <VoiceAITradiesEmergencyCallouts />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>
