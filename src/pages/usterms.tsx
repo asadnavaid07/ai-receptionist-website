@@ -336,7 +336,7 @@ const sections: TermSection[] = [
       },
       {
         heading: "Notices",
-        text: "Notices to Callacy AI under these Terms must be sent to legal@callacy.com or by post to Level 27, 1 O'Connell Street, Sydney NSW 2000, Australia. Notices to you will be sent to your registered email address. Notices are effective when received."
+        text: "Notices to Callacy AI under these Terms must be sent to legal@callacy.com or by post to 1209 Orange Street, Suite 200, Wilmington, DE 19801, United States. Notices to you will be sent to your registered email address. Notices are effective when received."
       },
       {
         heading: "No Partnership or Agency",
@@ -430,7 +430,7 @@ export default function Terms() {
                 </p>
                 <div className="text-sm space-y-1 text-muted-foreground">
                   <p><strong className="text-foreground">Email:</strong> <a href="mailto:legal@callacy.com" className="text-primary hover:underline">legal@callacy.com</a></p>
-                  <p><strong className="text-foreground">Postal:</strong> Legal Team, Callacy AI, Level 27, 1 O'Connell Street, Sydney NSW 2000, Australia</p>
+                  <p><strong className="text-foreground">Postal:</strong> Legal Team, Callacy AI, 1209 Orange Street, Suite 200, Wilmington, DE 19801, United States</p>
                 </div>
               </div>
             </div>
