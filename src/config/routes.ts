@@ -114,6 +114,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/voice-ai-insurance-speed-to-lead-response-time",                                       priority: 0.8, changefreq: "monthly" },
   { path: "/blog/car-wash-missed-calls-ai-answering",                                                   priority: 0.8, changefreq: "monthly" },
   { path: "/blog/call-transcription-crm-integration-guide",                                             priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/voice-ai-car-wash-pos-integration-guide",                                              priority: 0.8, changefreq: "monthly" },
   { path: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",                                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-are-the-best-ai-voice-agents",                                                    priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/why-businesses-switching-ai-receptionists-2026",                                    priority: 0.8, changefreq: "monthly" },

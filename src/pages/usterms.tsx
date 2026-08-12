@@ -17,7 +17,7 @@ const sections: TermSection[] = [
     content: [
       {
         heading: "Legally Binding Agreement",
-        text: "These Terms of Service ('Terms') constitute a legally binding contract between you ('Customer', 'you', or 'your') and Callacy AI ('Callacy AI', 'we', 'us', or 'our'), an Australian company headquartered at Level 27, 1 O'Connell Street, Sydney NSW 2000, Australia. By accessing or using the Callacy AI platform, website, APIs, or any related services (collectively, the 'Platform' or 'Services'), you confirm that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, you must not access or use the Services."
+        text: "These Terms of Service ('Terms') constitute a legally binding contract between you ('Customer', 'you', or 'your') and Callacy AI ('Callacy AI', 'we', 'us', or 'our'), headquartered at 535 Mission St, Floor 14, San Francisco, California 94105, United States. By accessing or using the Callacy AI platform, website, APIs, or any related services (collectively, the 'Platform' or 'Services'), you confirm that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, you must not access or use the Services."
       },
       {
         heading: "Authority to Bind",

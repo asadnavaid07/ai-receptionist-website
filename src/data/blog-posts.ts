@@ -46,6 +46,14 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/voice-ai-car-wash-pos-integration-guide",
+    title: "How to Connect Voice AI to Your Car Wash POS: A Complete Guide",
+    excerpt: "Learn how to integrate Voice AI with your car wash POS system. Follow this step-by-step guide to automate bookings, phone orders, and boost daily sales.",
+    icon: Car,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "20 min",
+  },{
     slug: "/blog/call-transcription-crm-integration-guide",
     title: "Call Transcription and CRM Integration: Complete Guide",
     excerpt: "Most call transcription tools were built for Zoom meetings, not phone calls. Here's how to actually get transcripts turning into clean, automatic CRM updates.",

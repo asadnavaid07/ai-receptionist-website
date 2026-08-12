@@ -177,8 +177,7 @@ export default function Contact() {
               <motion.div variants={fadeInUp} className="p-6 bg-white/60 dark:bg-white/5 rounded-2xl border border-slate-200/50 dark:border-white/10">
                 <h3 className="font-semibold mb-4 flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> Offices</h3>
                 <div className="space-y-3 text-sm text-muted-foreground">
-                  <p><strong className="text-foreground">Sydney (HQ)</strong><br />Level 27, 1 O'Connell Street, Sydney NSW 2000</p>
-                  <p><strong className="text-foreground">San Francisco</strong><br />535 Mission St, Floor 14, SF 94105</p>
+                  <p><strong className="text-foreground">San Francisco (HQ)</strong><br />535 Mission St, Floor 14, SF<br />San Francisco, California 94105<br />United States</p>
                   <p><strong className="text-foreground">London</strong><br />1 Canada Square, Canary Wharf, E14 5AB</p>
                 </div>
               </motion.div>
