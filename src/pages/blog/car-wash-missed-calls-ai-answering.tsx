@@ -191,11 +191,12 @@ export default function CarWashMissedCallsAIAnswering() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/car-wash-missed-calls-ai-answering",
             },
+            name: "How Car Washes Lose $1,000s Every Saturday (And How AI Phone Answering Fixes It)",
             headline: "How Car Washes Lose $1,000s Every Saturday (And How AI Phone Answering Fixes It)",
             description:
               "Missed phone calls on busy Saturdays cost car washes thousands in lost revenue. Discover how 24/7 AI phone answering captures every lead and boosts your bottom line.",

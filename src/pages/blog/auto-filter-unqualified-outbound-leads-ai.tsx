@@ -195,11 +195,12 @@ export default function AutoFilterUnqualifiedOutboundLeadsAI() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/au/blog/auto-filter-unqualified-outbound-leads-ai",
             },
+            name: "How to Auto-Filter Unqualified Outbound Leads Using AI: 6 Proven Strategies",
             headline: "How to Auto-Filter Unqualified Outbound Leads Using AI: 6 Proven Strategies",
             description:
               "Stop wasting rep hours on dead-end calls. Learn 6 practical ways Australian businesses use AI to auto-filter unqualified outbound leads before they reach sales.",

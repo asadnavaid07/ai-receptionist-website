@@ -218,11 +218,12 @@ export default function AIVoiceAgentVetAfterHoursEmergencyTriage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/ai-voice-agent-vet-after-hours-emergency-triage",
             },
+            name: "How AI Voice Agents Triage After-Hours Emergency Calls for Veterinary Clinics",
             headline: "How AI Voice Agents Triage After-Hours Emergency Calls for Veterinary Clinics",
             description:
               "How AI voice agents triage after-hours vet emergencies, prioritize true crises, and still earn client trust on every call.",

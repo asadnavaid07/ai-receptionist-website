@@ -163,8 +163,9 @@ export default function HandleMissedCallsWithPatients() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/handle-missed-calls-with-patients" },
+            name: "How Do You Handle Missed Calls When You're With Patients?",
             headline: "How Do You Handle Missed Calls When You're With Patients?",
             description:
               "Real ways clinics and small businesses handle missed calls, from voicemail to call centers to AI receptionists, plus what actually stops you losing bookings.",

@@ -183,11 +183,12 @@ export default function InboundCallsExplained() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/inbound-calls-explained",
             },
+            name: "Inbound Calls Explained: A Complete Business Guide",
             headline: "Inbound Calls Explained: A Complete Business Guide",
             description:
               "What inbound calls are, why they matter, and how to route, staff, and measure them so every call strengthens customer trust.",

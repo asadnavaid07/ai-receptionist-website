@@ -137,8 +137,9 @@ export default function AIVoiceReceptionistHvacShops() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-voice-receptionist-hvac-shops" },
+            name: "AI Voice Receptionist for HVAC Shops: Stop Losing Calls & Leads",
             headline: "AI Voice Receptionist for HVAC Shops: Stop Losing Calls & Leads",
             description: "HVAC shops lose real jobs to missed calls every week. See how an AI voice receptionist answers 24/7, books jobs automatically, and handles emergencies the right way.",
             image: "https://callacy.com/BlogPictures/hvac-companies-ai-receptionist-never-miss-call-2.webp",

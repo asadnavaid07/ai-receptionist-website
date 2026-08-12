@@ -164,8 +164,9 @@ export default function AIAutoShopReceptionist() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-auto-shop-receptionist" },
+            name: "What the Heck Is an AI Auto Shop Receptionist?",
             headline: "What the Heck Is an AI Auto Shop Receptionist?",
             description:
               "A clear breakdown of what an AI auto shop receptionist actually does, how it differs from AI estimating tools, real costs, and honest answers to common objections.",

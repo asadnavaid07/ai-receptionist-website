@@ -208,11 +208,12 @@ export default function AICommunicationPlatformScalesInboundOutbound() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/au/blog/ai-communication-platform-scales-inbound-outbound",
             },
+            name: "How an AI Communication Platform Scales Every Inbound and Outbound Conversation",
             headline: "How an AI Communication Platform Scales Every Inbound and Outbound Conversation",
             description:
               "Growing call volume shouldn't mean growing headcount. See how one AI communication platform handles inbound and outbound conversations without fragmented tools.",

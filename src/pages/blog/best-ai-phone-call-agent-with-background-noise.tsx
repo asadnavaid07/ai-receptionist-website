@@ -205,11 +205,12 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/best-ai-phone-call-agent-with-background-noise",
             },
+            name: "Best AI Phone Call Agent With Background Noise",
             headline: "Best AI Phone Call Agent With Background Noise",
             description:
               "Discover the best AI phone call agent with background noise cancellation. Compare Retell AI, Vapi, PolyAI, Krisp, and more for crystal-clear business calls.",

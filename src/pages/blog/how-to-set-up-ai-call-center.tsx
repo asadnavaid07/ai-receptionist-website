@@ -158,11 +158,12 @@ export default function HowToSetUpAICallCenter() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/how-to-set-up-ai-call-center",
             },
+            name: "How to Use AI Software to Set Up a Call Center Business",
             headline: "How to Use AI Software to Set Up a Call Center Business",
             description:
               "Set up an AI call center for your business with AI software. Real steps, tools, and pricing comparison, compliance basics, and how to avoid a robotic setup.",

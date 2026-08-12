@@ -165,8 +165,9 @@ export default function FutureOfAIAutomotiveRepairShop() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/future-of-ai-automotive-repair-shop" },
+            name: "Future of AI in the Automotive Repair Shop in 2026: Trends, Use Cases and Real Examples",
             headline: "Future of AI in the Automotive Repair Shop in 2026: Trends, Use Cases and Real Examples",
             description:
               "See where AI is actually heading in auto repair shops, from predictive maintenance to diagnostics, parts forecasting, and instant customer communication.",

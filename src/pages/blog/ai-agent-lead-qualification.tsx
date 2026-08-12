@@ -149,11 +149,12 @@ export default function AIAgentLeadQualification() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/ai-agent-lead-qualification",
             },
+            name: "How to Create an AI Agent for Lead Qualification & an Automated System",
             headline: "How to Create an AI Agent for Lead Qualification & an Automated System",
             description:
               "A step-by-step guide to building an AI agent that qualifies leads, scores them automatically, and syncs straight into your CRM, plus mistakes most teams make.",

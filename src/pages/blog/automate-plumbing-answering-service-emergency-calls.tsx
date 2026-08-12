@@ -194,11 +194,12 @@ export default function AutomatePlumbingAnsweringServiceEmergencyCalls() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/automate-plumbing-answering-service-emergency-calls",
             },
+            name: "How to Automate Your Plumbing Answering Service",
             headline: "How to Automate Your Plumbing Answering Service",
             description:
               "How to automate your plumbing answering service so every emergency call gets captured, booked, and dispatched, day or night.",

@@ -208,11 +208,12 @@ export default function AutomatedVehicleLockoutDispatchAI() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/automated-vehicle-lockout-dispatch-ai",
             },
+            name: "Automated Vehicle Lockout Dispatch: Capturing After-Hours Auto Locksmith Calls with AI",
             headline: "Automated Vehicle Lockout Dispatch: Capturing After-Hours Auto Locksmith Calls with AI",
             description:
               "How to build an automated after-hours dispatch system for vehicle lockout calls that captures details fast and fixes the trust problem.",

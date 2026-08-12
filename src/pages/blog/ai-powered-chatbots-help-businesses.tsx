@@ -165,8 +165,9 @@ export default function AIPoweredChatbotsHelpBusinesses() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-powered-chatbots-help-businesses" },
+            name: "AI-Powered Chatbots Help Businesses in 2026",
             headline: "AI-Powered Chatbots Help Businesses in 2026",
             description:
               "Learn how AI chatbots cut response times, lower support costs, and improve customer data, plus where they fall short and when your business needs voice AI instead.",

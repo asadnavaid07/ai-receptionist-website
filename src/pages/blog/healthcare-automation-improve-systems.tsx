@@ -162,8 +162,9 @@ export default function HealthcareAutomationImproveSystems() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/healthcare-automation-improve-systems" },
+            name: "How Is Automation in Healthcare Being Used to Improve Systems?",
             headline: "How Is Automation in Healthcare Being Used to Improve Systems?",
             description:
               "See how healthcare automation actually works across documentation, admin operations, and patient communication, backed by real data, not just AI hype.",

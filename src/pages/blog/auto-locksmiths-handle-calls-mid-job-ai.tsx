@@ -218,11 +218,12 @@ export default function AutoLocksmithsHandleCallsMidJobAI() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/auto-locksmiths-handle-calls-mid-job-ai",
             },
+            name: "How Auto Locksmiths Handle Incoming Calls Mid-Job Using AI Automation",
             headline: "How Auto Locksmiths Handle Incoming Calls Mid-Job Using AI Automation",
             description:
               "How auto locksmiths use AI to answer calls while their hands are on a job, including where it works well and where it still struggles.",

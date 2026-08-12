@@ -219,11 +219,12 @@ export default function SevenCommonCROMistakesSilentlyKillingYourSales() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/7-common-cro-mistakes-silently-killing-your-sales",
             },
+            name: "7 Common CRO Mistakes That Are Silently Killing Your Sales (And How to Fix Them)",
             headline: "7 Common CRO Mistakes That Are Silently Killing Your Sales (And How to Fix Them)",
             description:
               "Fix the silent CRO mistakes hurting your site's bottom line. Learn practical, high-impact fixes to stop losing customers and grow sales.",

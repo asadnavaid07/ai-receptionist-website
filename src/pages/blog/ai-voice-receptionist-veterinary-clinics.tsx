@@ -174,8 +174,9 @@ export default function AIVoiceReceptionistVeterinaryClinics() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-voice-receptionist-veterinary-clinics" },
+            name: "The Complete Guide to AI Voice Receptionists for Veterinary Clinics",
             headline: "The Complete Guide to AI Voice Receptionists for Veterinary Clinics",
             description:
               "The complete guide to AI voice receptionists for veterinary clinics: how they book, triage emergencies, handle grief calls, integrate with your PIMS, and cost.",

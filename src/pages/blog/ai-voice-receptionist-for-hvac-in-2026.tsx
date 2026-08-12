@@ -138,8 +138,9 @@ export default function AIVoiceReceptionistForHvacIn2026() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-voice-receptionist-for-hvac-in-2026" },
+            name: "AI Voice Receptionist for HVAC in 2026",
             headline: "AI Voice Receptionist for HVAC in 2026",
             description: "Compare the best AI voice receptionists for HVAC companies in 2026, including Callacy, Smith.ai, Rosie, Ruby, PATLive, and AnswerConnect.",
             image: "https://callacy.com/BlogPictures/hvac-companies-ai-receptionist-never-miss-call-2.webp",

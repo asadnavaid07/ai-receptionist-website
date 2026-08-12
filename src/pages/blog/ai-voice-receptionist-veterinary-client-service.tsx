@@ -174,8 +174,9 @@ export default function AIVoiceReceptionistVeterinaryClientService() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-voice-receptionist-veterinary-client-service" },
+            name: "How AI Voice Receptionists Help Veterinary Clinics Improve Client Service",
             headline: "How AI Voice Receptionists Help Veterinary Clinics Improve Client Service",
             description:
               "See how AI voice receptionists improve client service at veterinary clinics: no hold times, 24/7 answers, better retention, and where AI must hand off to a human.",

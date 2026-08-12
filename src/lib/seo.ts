@@ -17,7 +17,7 @@ export function useSEO({
   title: string;
   description: string;
   canonical: string;
-  /** When present, emits a Service JSON-LD block carrying an aggregateRating. */
+  /** When present, emits a product schema for the rated Callacy service. */
   service?: PageService;
 }) {
   useEffect(() => {
@@ -63,7 +63,7 @@ export function useSEO({
     script.type = "application/ld+json";
     script.textContent = JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Service",
+      "@type": "Product",
       name: service.name,
       description,
       image: "https://callacy.com/logo.webp",

@@ -180,11 +180,12 @@ export default function WhyOutboundCallingFails() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/why-outbound-calling-fails",
             },
+            name: "Why Outbound Calling Fails (And How AI Fixes It)",
             headline: "Why Outbound Calling Fails (And How AI Fixes It)",
             description:
               "Low answer rates, poor timing, and inconsistent follow-ups hurt outbound calling. Learn how AI voice agents solve these problems and improve campaign results.",

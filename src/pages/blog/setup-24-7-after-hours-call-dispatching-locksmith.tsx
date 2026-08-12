@@ -191,11 +191,12 @@ export default function SetupAfterHoursCallDispatchingLocksmith() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/setup-24-7-after-hours-call-dispatching-locksmith",
             },
+            name: "How to Set Up 24/7 After-Hours Call Dispatching for Your Locksmith Business",
             headline: "How to Set Up 24/7 After-Hours Call Dispatching for Your Locksmith Business",
             description:
               "A step-by-step guide to setting up 24/7 after-hours call dispatching for your locksmith business, so no emergency call goes unanswered.",

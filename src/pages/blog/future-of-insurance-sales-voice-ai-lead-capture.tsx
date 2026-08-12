@@ -196,11 +196,12 @@ export default function FutureOfInsuranceSalesVoiceAILeadCapture() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/future-of-insurance-sales-voice-ai-lead-capture",
             },
+            name: "The Future of Insurance Sales: How Voice AI Is Driving 100% Lead Capture",
             headline: "The Future of Insurance Sales: How Voice AI Is Driving 100% Lead Capture",
             description:
               "Answering every call isn't the same as capturing every lead. Here's what real 100% lead capture actually requires for insurance agencies in 2026.",

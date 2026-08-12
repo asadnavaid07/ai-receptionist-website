@@ -212,11 +212,12 @@ export default function AfterHoursLeadCaptureSystemPlumbers() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/after-hours-lead-capture-system-plumbers",
             },
+            name: "70% Evening Call Loss: Building an After-Hours Lead Capture System for Plumbers",
             headline: "70% Evening Call Loss: Building an After-Hours Lead Capture System for Plumbers",
             description:
               "Why plumbers lose most leads after 5 pm, and how to build an after-hours lead capture system that books the job before a competitor answers.",

@@ -223,11 +223,12 @@ export default function AIAnsweringFeaturesForInsuranceAgencies() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/ai-answering-features-for-insurance-agencies",
             },
+            name: "7 Must-Have AI Answering Features for Insurance Agencies (& How to Use Them)",
             headline: "7 Must-Have AI Answering Features for Insurance Agencies (& How to Use Them)",
             description:
               "Most guides list AI answering features. This one shows the hidden mistakes that break them. 7 must-have features for insurance agencies, done right.",

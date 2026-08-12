@@ -233,11 +233,12 @@ export default function AIPhoneAnsweringCarWashDetailingGuide() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/ai-phone-answering-car-wash-detailing-guide",
             },
+            name: "AI Phone Answering for Car Washes & Detailing: Convert Calls to Memberships & Bookings (2026 Guide)",
             headline: "AI Phone Answering for Car Washes & Detailing: Convert Calls to Memberships & Bookings (2026 Guide)",
             description:
               "Missed calls cost car washes and detailing shops real membership revenue. See how a POS-connected AI receptionist books jobs, saves cancellations, and logs every call.",

@@ -165,8 +165,9 @@ export default function AIReceptionistCostAutomotiveRepairShop() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-receptionist-cost-automotive-repair-shop" },
+            name: "How Much Does an AI Receptionist Cost for an Automotive Repair Shop?",
             headline: "How Much Does an AI Receptionist Cost for an Automotive Repair Shop?",
             description:
               "Real pricing for AI receptionists at auto repair shops, from flat-rate to per-minute plans, plus hidden costs and how to test if a tool actually qualifies leads.",

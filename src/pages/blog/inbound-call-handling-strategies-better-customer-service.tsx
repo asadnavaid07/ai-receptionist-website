@@ -184,11 +184,12 @@ export default function InboundCallHandlingStrategiesBetterCustomerService() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/inbound-call-handling-strategies-better-customer-service",
             },
+            name: "Inbound Call Handling Strategies for Better CX",
             headline: "Inbound Call Handling Strategies for Better CX",
             description:
               "13 proven inbound call handling strategies to cut wait times, reduce transfers, and turn support calls into loyal customers, fast.",

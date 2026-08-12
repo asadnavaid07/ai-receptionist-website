@@ -217,11 +217,12 @@ export default function GasFittersVoiceAIAfterHoursCalls() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/au/blog/gas-fitters-voice-ai-after-hours-calls",
             },
+            name: "How Gas Fitters Use Voice AI to Capture After-Hours Calls and Lock In Jobs 24/7",
             headline: "How Gas Fitters Use Voice AI to Capture After-Hours Calls and Lock In Jobs 24/7",
             description:
               "Gas leaks and no-heat calls don't wait for business hours. See how AU gas fitters use voice AI to answer every after-hours call and lock in more jobs.",

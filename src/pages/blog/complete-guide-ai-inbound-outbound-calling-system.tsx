@@ -178,11 +178,12 @@ export default function CompleteGuideAIInboundOutboundCallingSystem() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/complete-guide-ai-inbound-outbound-calling-system",
             },
+            name: "How to Build an AI Outbound & Inbound Calling System",
             headline: "How to Build an AI Outbound & Inbound Calling System",
             description:
               "Learn how to build an AI-powered inbound and outbound calling system step by step, including the tech stack, real costs, common mistakes, and whether to build it yourself or use a managed platform.",

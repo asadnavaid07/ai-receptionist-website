@@ -209,11 +209,12 @@ export default function AIReceptionistMistakesConfuseCallers() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/ai-receptionist-mistakes-confuse-callers",
             },
+            name: "9 AI Receptionist Mistakes That Confuse Callers (& How to Fix Them)",
             headline: "9 AI Receptionist Mistakes That Confuse Callers (& How to Fix Them)",
             description:
               "9 common AI receptionist mistakes that confuse callers and cost you jobs, plus exactly how to fix each one before it costs you customers.",

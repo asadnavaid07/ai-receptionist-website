@@ -151,11 +151,12 @@ export default function AIReceptionistRealEstateBusiness() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/ai-receptionist-real-estate-business",
             },
+            name: "How an AI Receptionist Helps Your Real Estate Business",
             headline: "How an AI Receptionist Helps Your Real Estate Business",
             description:
               "See how real estate agents use AI receptionists to catch after-hours leads, cut missed calls, and sync intake data straight into their CRM, no manual entry needed.",

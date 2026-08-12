@@ -165,8 +165,9 @@ export default function AIAutomatedBusinessQuotes() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/ai-automated-business-quotes" },
+            name: "How to Use AI Software to Set Up Business Automated Quotes",
             headline: "How to Use AI Software to Set Up Business Automated Quotes",
             description:
               "A practical guide to automating business quotes with AI, from simple flat-rate pricing to full CPQ systems, plus how phone-based intake fits into the process.",

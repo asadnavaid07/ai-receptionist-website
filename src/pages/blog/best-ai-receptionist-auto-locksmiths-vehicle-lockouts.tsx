@@ -244,11 +244,12 @@ export default function BestAIReceptionistAutoLocksmithsVehicleLockouts() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
             },
+            name: "10 Best AI Receptionist Services for Auto Locksmiths (Vehicle Lockouts + After-Hours)",
             headline: "10 Best AI Receptionist Services for Auto Locksmiths (Vehicle Lockouts + After-Hours)",
             description:
               "The 10 best AI receptionist services for auto locksmiths, ranked for vehicle lockouts, after-hours coverage, and instant call summaries.",

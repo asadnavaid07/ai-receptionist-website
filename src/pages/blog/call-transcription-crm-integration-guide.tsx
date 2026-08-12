@@ -192,11 +192,12 @@ export default function CallTranscriptionCRMIntegrationGuide() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/call-transcription-crm-integration-guide",
             },
+            name: "The Complete Guide to Call Transcription and CRM Integration for Automated Workflows",
             headline: "The Complete Guide to Call Transcription and CRM Integration for Automated Workflows",
             description:
               "Most call transcription tools were built for Zoom meetings, not phone calls. Here's how to actually get transcripts turning into clean, automatic CRM updates.",

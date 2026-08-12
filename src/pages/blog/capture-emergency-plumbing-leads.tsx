@@ -221,11 +221,12 @@ export default function CaptureEmergencyPlumbingLeads() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/capture-emergency-plumbing-leads",
             },
+            name: "How to Process 100 Percent of Midnight Emergency Plumbing Leads Automatically",
             headline: "How to Process 100 Percent of Midnight Emergency Plumbing Leads Automatically",
             description:
               "Learn how plumbing businesses can capture late-night and emergency calls, convert missed leads, and run a 24/7 lead generation strategy.",

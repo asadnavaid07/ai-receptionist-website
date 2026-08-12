@@ -104,8 +104,9 @@ export default function WhatToAvoidCustomerServiceOutsourcingCompany() {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": ["BlogPosting", "Product"],
     mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/mistakes-to-avoid-customer-service-outsourcing" },
+    name: "5 Big Mistakes to Avoid Before Outsourcing Customer Service",
     headline: "5 Big Mistakes to Avoid Before Outsourcing Customer Service",
     description: "Outsourcing customer service can backfire fast. Here are 5 costly mistakes businesses make before signing a contract, and how to avoid every one of them.",
     image: "https://callacy.com/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp",

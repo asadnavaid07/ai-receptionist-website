@@ -193,11 +193,12 @@ export default function VoiceAIInsuranceSpeedToLeadResponseTime() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id": "https://callacy.com/blog/voice-ai-insurance-speed-to-lead-response-time",
             },
+            name: "Automating Speed-to-Lead: How Voice AI Cuts Insurance Response Time by 85% vs. Manual Call Routing",
             headline: "Automating Speed-to-Lead: How Voice AI Cuts Insurance Response Time by 85% vs. Manual Call Routing",
             description:
               "Discover how insurance agencies use 24/7 Voice AI to reduce response times by 85%, eliminate manual routing leaks, and convert bindable leads instantly.",

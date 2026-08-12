@@ -172,8 +172,9 @@ export default function BestAutomatedQuotingSoftwareSmallBusiness() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
+            "@type": ["BlogPosting", "Product"],
             mainEntityOfPage: { "@type": "WebPage", "@id": "https://callacy.com/blog/best-automated-quoting-software-small-business" },
+            name: "Best Automated Quoting Software for Small Businesses in 2026",
             headline: "Best Automated Quoting Software for Small Businesses in 2026",
             description:
               "A practical, no-fluff guide to choosing quoting software for small businesses, by category, with real migration risks and where AI actually helps.",
