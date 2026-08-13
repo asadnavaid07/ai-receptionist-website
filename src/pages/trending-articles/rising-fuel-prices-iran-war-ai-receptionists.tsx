@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Clock, Flame } from "lucide-react";
 import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
+import VideoEmbed from "@/components/blog/VideoEmbed";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
@@ -178,9 +179,9 @@ function NumberedHeading({ n, id, children }: { n: number; id: string; children:
   );
 }
 
-const p = "mt-5 text-[17px] leading-[1.75] text-muted-foreground";
+const p = "mt-5 text-[17px] leading-[1.75] text-foreground/80";
 const ul = "mt-6 space-y-4";
-const li = "flex gap-3.5 text-[16px] leading-[1.7] text-muted-foreground";
+const li = "flex gap-3.5 text-[16px] leading-[1.7] text-foreground/80";
 const bullet = <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />;
 const strong = "font-bold text-foreground";
 const link = "font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary";
@@ -310,7 +311,17 @@ export default function RisingFuelPricesIranWarAIReceptionists() {
         {/* ── Body + sticky contents rail ──────────────────────────────────── */}
         <div className="mx-auto flex max-w-7xl items-start gap-12 px-4 pb-20 pt-16 sm:px-6 lg:px-8">
           <article className="min-w-0 flex-1">
-            <p className="text-xl leading-[1.65] text-foreground">
+            <VideoEmbed
+              videoId="XGwyFVCIOVs"
+              title="Rising fuel prices and small business staffing costs"
+              className="mb-12"
+            />
+
+            <h2 className="mt-2 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
+              Introduction
+            </h2>
+
+            <p className="mt-5 text-xl leading-[1.65] text-foreground">
               Gas station prices are the most visible sign of the Iran war's economic fallout, but for small
               business owners, the real damage is showing up somewhere less obvious: the payroll and
               operations budget. As fuel costs climb and every other line item gets squeezed along with
@@ -327,7 +338,7 @@ export default function RisingFuelPricesIranWarAIReceptionists() {
             {/* Quick answer callout */}
             <div className="mt-10 rounded-2xl border-l-4 border-primary bg-muted/50 p-6">
               <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Quick Answer</div>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-[16px] leading-relaxed text-foreground/80">
                 The US-Iran war and the closure of the Strait of Hormuz have pushed US gasoline prices up by
                 roughly a dollar a gallon and driven diesel and jet fuel surcharges across shipping and
                 logistics. Small businesses, which cannot pass these costs along as easily as large
@@ -382,7 +393,7 @@ export default function RisingFuelPricesIranWarAIReceptionists() {
               Most small businesses can't do any of that. A moving company in Tampa reported that fuel, which
               historically ate up 3 to 5 percent of revenue, has doubled to 6 to 10 percent since the war
               started, and the owner still doesn't feel he can raise prices without losing customers to
-              competitors. A healthcare clinic network described the same dynamic: fuel costs push up supply
+              competitors. A <Link href="/industries/healthcare" className={link}>healthcare clinic network</Link> described the same dynamic: fuel costs push up supply
               delivery fees and equipment servicing costs, and clinics absorb those costs before they ever
               reach the customer, because raising prices abruptly tends to push clients away faster than the
               cost increase itself hurts the business.

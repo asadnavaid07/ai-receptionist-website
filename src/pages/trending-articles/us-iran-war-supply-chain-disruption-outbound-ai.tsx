@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Clock, Flame } from "lucide-react";
 import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
+import VideoEmbed from "@/components/blog/VideoEmbed";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
@@ -177,11 +178,12 @@ function NumberedHeading({ n, id, children }: { n: number; id: string; children:
   );
 }
 
-const p = "mt-5 text-[17px] leading-[1.75] text-muted-foreground";
+const p = "mt-5 text-[17px] leading-[1.75] text-foreground/80";
 const ul = "mt-6 space-y-4";
-const li = "flex gap-3.5 text-[16px] leading-[1.7] text-muted-foreground";
+const li = "flex gap-3.5 text-[16px] leading-[1.7] text-foreground/80";
 const bullet = <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />;
 const strong = "font-bold text-foreground";
+const link = "font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary";
 
 export default function USIranWarSupplyChainDisruption() {
   useSEO({
@@ -319,7 +321,17 @@ export default function USIranWarSupplyChainDisruption() {
         {/* ── Body + sticky contents rail ──────────────────────────────────── */}
         <div className="mx-auto flex max-w-7xl items-start gap-12 px-4 pb-20 pt-16 sm:px-6 lg:px-8">
           <article className="min-w-0 flex-1">
-            <p className="text-xl leading-[1.65] text-foreground">
+            <VideoEmbed
+              videoId="tqqYUBQydqQ"
+              title="US-Iran war and global supply chain disruption"
+              className="mb-12"
+            />
+
+            <h2 className="mt-2 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
+              Introduction
+            </h2>
+
+            <p className={p}>
               The Strait of Hormuz has always been a strange kind of bottleneck. It's barely 21 miles wide
               at its narrowest point, yet roughly a fifth of the world's oil and a third of its seaborne LNG
               pass through it every single day. When the US-Iran war escalated in early 2026 and Iran moved
@@ -334,12 +346,26 @@ export default function USIranWarSupplyChainDisruption() {
               already touching your operations whether you've noticed it yet or not.
             </p>
 
+            {/* Quick answer callout */}
+            <div className="mt-10 rounded-2xl border-l-4 border-primary bg-muted/50 p-6">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Quick Answer</div>
+              <p className="mt-3 text-[16px] leading-relaxed text-foreground/80">
+                The US-Iran war has closed off much of the Strait of Hormuz, a chokepoint carrying roughly a
+                fifth of the world's oil and a third of its LNG. This has pushed up energy and freight costs,
+                strained the helium, sulfur, and gallium supplies needed for AI chip manufacturing, and
+                delayed pharmaceuticals, auto parts, and retail imports worldwide. To manage the fallout,
+                many businesses are turning to outbound AI: voice and messaging agents that proactively
+                notify customers about delays, answer questions at scale, and offer alternatives, helping
+                companies stay responsive and retain customer trust while the disruption continues.
+              </p>
+            </div>
+
             {/* ── 1 ───────────────────────────────────────────────────────── */}
             <NumberedHeading n={1} id="hormuz">Why the Strait of Hormuz Matters So Much</NumberedHeading>
             <p className={p}>
               Iran sits on one side of the strait, Oman on the other, and in between runs a shipping lane so
               critical that analysts sometimes call it the world's most important choke point. Long before
-              this war, roughly a quarter of global crude oil shipments moved through it daily, along with a
+              this war, roughly a quarter of <a href="https://www.eia.gov/outlooks/steo/report/global_oil.php" target="_blank" rel="noopener noreferrer" className={link}>global crude oil shipments</a> moved through it daily, along with a
               huge share of the world's liquefied natural gas.
             </p>
             <p className={p}>
@@ -382,7 +408,7 @@ export default function USIranWarSupplyChainDisruption() {
               <li className={li}>{bullet}<span><span className={strong}>Retail:</span> US container ports are already tracking lower import volumes for the first half of 2026 compared with the previous year, as retailers pull back and reassess sourcing amid the uncertainty. Freight rates, still elevated from the earlier Red Sea shipping crisis, aren't expected to fall as quickly as previously forecast.</span></li>
             </ul>
             <p className={p}>
-              According to research cited by supply chain advisory firm Gartner, roughly two-thirds of
+              According to research cited by <a href="https://www.gartner.com/reviews/market/supply-chain-strategy-planning-and-operations-consulting" target="_blank" rel="noopener noreferrer" className={link}>supply chain advisory firm Gartner</a>, roughly two-thirds of
               companies dealing with a disruption like this expect to lose revenue, and the average cost of
               serving customers tends to jump by around 40 percent once a crisis like this sets in. That's
               not a one-off cost. It's a sustained hit to margins that keeps compounding the longer shipping
@@ -440,10 +466,11 @@ export default function USIranWarSupplyChainDisruption() {
               becoming one of the more practical tools businesses have for managing a crisis like this one.
             </p>
             <p className={p}>
-              Outbound AI refers to
-              AI-driven voice and messaging agents that a business uses to proactively reach out to
+              <Link href="/blog/ai-outbound-calling-software-for-business" className={link}>Outbound AI</Link>{" "}
+              refers to AI-driven voice and messaging agents that a business uses to proactively reach out to
               customers, rather than waiting for customers to call in. Instead of a support team scrambling
-              to return hundreds of calls about delayed shipments, an AI agent can call, text, or email
+              to return hundreds of calls about delayed shipments, an{" "}
+              <Link href="/solutions/ai-custom-agents" className={link}>AI agent can call</Link>, text, or email
               every affected customer within hours, explain the situation in plain language, and offer real
               options: a revised delivery date, a discount, or an alternative product.
             </p>
@@ -453,7 +480,7 @@ export default function USIranWarSupplyChainDisruption() {
               <li className={li}>{bullet}<span><span className={strong}>Handling volume spikes without long hold times.</span> When a shortage hits and thousands of customers call in at once asking the same handful of questions, AI voice agents can answer immediately, in a natural, non-robotic tone, and escalate only the genuinely complex cases to a human. That keeps wait times manageable even during a surge that would otherwise overwhelm a support desk.</span></li>
               <li className={li}>{bullet}<span><span className={strong}>Multilingual, round-the-clock coverage.</span> A supply chain disruption doesn't respect time zones. Outbound AI tools can hold conversations in dozens of languages and operate continuously, which matters enormously for businesses with customers spread across different regions dealing with different local effects of the same crisis.</span></li>
               <li className={li}>{bullet}<span><span className={strong}>Personalized alternatives instead of generic apologies.</span> Good outbound AI systems pull from a business's own customer and inventory data, so instead of a blanket "we're experiencing delays" message, a customer might hear that a specific substitute product is in stock and ready to ship today. That kind of specificity is what actually keeps people from abandoning an order.</span></li>
-              <li className={li}>{bullet}<span><span className={strong}>Freeing up human teams for the hard problems.</span> AI handling routine updates and FAQs means the people on a support team can spend their time on the customers who need real judgment calls: refunds, complex logistics issues, or relationship management with major accounts.</span></li>
+              <li className={li}>{bullet}<span><span className={strong}>Freeing up human teams for the hard problems.</span> <Link href="/blog/inbound-call-handling-strategies-better-customer-service" className={link}>AI handling routine</Link> updates and FAQs means the people on a support team can spend their time on the customers who need real judgment calls: refunds, complex logistics issues, or relationship management with major accounts.</span></li>
             </ul>
             <p className={p}>
               None of this fixes the underlying problem. Outbound AI can't reopen the Strait of Hormuz or
