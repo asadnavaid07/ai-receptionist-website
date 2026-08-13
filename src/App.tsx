@@ -103,6 +103,8 @@ const UsEducation = lazy(() => import("@/pages/usindustries/education"));
 const UsBlog = lazy(() => import("@/pages/usblog"));
 const Guide = lazy(() => import("@/pages/guide"));
 const BlogIndex = lazy(() => import("@/pages/blog-index"));
+const TrendingPage = lazy(() => import("@/pages/trending"));
+const USIranWarSupplyChain = lazy(() => import("@/pages/trending-articles/us-iran-war-supply-chain-disruption-outbound-ai"));
 const IndustryGuidePage = lazy(() => import("@/pages/industry-guide"));
 const ForAiAgents = lazy(() => import("@/pages/for-ai-agents"));
 const IndustryGuideArticle = lazy(() => import("@/pages/industry-guide-article"));
@@ -895,6 +897,8 @@ export default function App() {
           {/* /blog is the full article index; /resources groups the same catalogue
               by industry and content type. Posts live at /blog/<slug>. */}
           <Route path="/blog">{() => <BlogIndex />}</Route>
+          <Route path="/trending">{() => <TrendingPage />}</Route>
+          <Route path="/us-iran-war-supply-chain-disruption-outbound-ai">{() => <USIranWarSupplyChain />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
           <Route path="/area-code/303-denver-co">{() => <AreaCodeDetail code="303" />}</Route>
           <Route path="/area-code/415-san-francisco-ca">{() => <AreaCodeDetail code="415" />}</Route>
