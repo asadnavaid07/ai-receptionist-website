@@ -45,7 +45,11 @@ const faqItems: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Is an AI answering service worth it for a small trades business?",
-    a: "For most contractors, yes. A single missed call that turns into a lost job usually costs more than a month of any tool on this list. The math tends to work in favor of coverage, especially for after-hours and emergency calls.",
+    a: (
+      <>
+        For most contractors, yes. A single <Link href="/blog/2am-missed-calls-no-answer" className={link}>missed call</Link> that turns into a lost job usually costs more than a month of any tool on this list. The math tends to work in favor of coverage, especially for after-hours and emergency calls.
+      </>
+    ),
   },
   {
     q: "What makes Callacy different from a typical AI receptionist?",
@@ -493,10 +497,10 @@ export default function BestAIAnsweringServiceForContractors() {
                 ))}
               </div>
 
-              <p className={`${p} mt-10`}>Ready to stop losing jobs to a <Link href="/blog/2am-missed-calls-no-answer" className={link}>missed call</Link>? Callacy answers every call, books the appointment, and keeps your records straight from the first ring.</p>
+              
 
               <CTABox buttonText="Start Your Free Trial with Callacy">
-                Start your free trial with Callacy today and see how many jobs your phone has been quietly costing you.
+                Ready to stop losing jobs to a missed call? Callacy answers every call, books the appointment, and keeps your records straight from the first ring.
               </CTABox>
             </section>
           </article>
