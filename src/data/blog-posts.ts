@@ -46,6 +46,14 @@ export const blogPosts = [
     category: "Compare",
     readTime: "5 min",
   },{
+    slug: "/blog/best-ai-answering-service-for-contractors",
+    title: "8 Best AI Answering Services for Contractors (2026)",
+    excerpt: "Compare the 8 best AI answering services for contractors in 2026, including pricing and features, and see why Callacy works as a full front desk, not just a receptionist.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "17 min",
+  },{
     slug: "/blog/voice-ai-car-wash-pos-integration-guide",
     title: "How to Connect Voice AI to Your Car Wash POS: A Complete Guide",
     excerpt: "Learn how to integrate Voice AI with your car wash POS system. Follow this step-by-step guide to automate bookings, phone orders, and boost daily sales.",
