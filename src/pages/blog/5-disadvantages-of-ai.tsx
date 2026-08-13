@@ -166,11 +166,11 @@ export default function FiveDisadvantagesOfAI() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/disadvantages-of-ai"},"name":"What Are the Disadvantages of AI","headline":"What Are the Disadvantages of AI","description":"The main disadvantages of AI explained simply: job loss, bias, privacy, wrong answers, and cost, plus practical ways to reduce each risk in 2026.","image":"https://callacy.com/logo.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.1","reviewCount":"118","bestRating":"5","worstRating":"1"}}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/disadvantages-of-ai"},"name":"What Are the Disadvantages of AI","headline":"What Are the Disadvantages of AI","description":"The main disadvantages of AI explained simply: job loss, bias, privacy, wrong answers, and cost, plus practical ways to reduce each risk in 2026.","image":"https://callacy.com/BlogPictures/disadvantages-of-ai.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.1","reviewCount":"118","bestRating":"5","worstRating":"1"}}) }} />
       <meta property="og:type" content="article" />
-      <meta property="og:image" content="https://callacy.com/logo.webp" />
+      <meta property="og:image" content="https://callacy.com/BlogPictures/disadvantages-of-ai.webp" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:image" content="https://callacy.com/logo.webp" />
+      <meta name="twitter:image" content="https://callacy.com/BlogPictures/disadvantages-of-ai.webp" />
 
       <PublicHeader />
       <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
