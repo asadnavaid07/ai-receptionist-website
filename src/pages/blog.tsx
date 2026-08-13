@@ -22,6 +22,7 @@ import {
   Wind,
   Search,
   Wrench,
+  Siren,
   ShoppingCart
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
@@ -29,6 +30,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/qualify-emergency-leads-without-answering",
+    title: "Qualify Emergency Call-Outs 24/7 Automatically",
+    excerpt: "Missing emergency call-outs or wasting time on bad leads? Discover how smart automation filters and qualifies urgent jobs 24/7 without picking up the phone.",
+    icon: Siren,
+    color: "from-rose-500 to-red-600",
+    category: "Tradies",
+    readTime: "19 min",
+  },{
     slug: "/au/blog/voice-ai-tradies-emergency-callouts",
     title: "How Voice AI Helps Tradies Respond to Emergency Call-Outs Fast",
     excerpt: "Discover how local tradies use Voice AI to answer emergency call-outs in seconds, capture missed calls 24/7, and instantly book high-paying jobs.",

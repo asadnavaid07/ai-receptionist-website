@@ -249,7 +249,7 @@ export default function USIranWarSupplyChainDisruption() {
             className="pointer-events-none absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-orange-500/10 blur-3xl"
           />
 
-          <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-28 sm:px-6 lg:px-8">
+          <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -303,21 +303,18 @@ export default function USIranWarSupplyChainDisruption() {
                 </span>
               </div>
             </motion.div>
+
+            {/* Key figures sit wholly inside the dark band — no overlap past its edge. */}
+            <div className="relative mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 shadow-2xl shadow-black/30 sm:grid-cols-3">
+              {KEY_STATS.map((stat) => (
+                <div key={stat.label} className="bg-neutral-900 px-6 py-6">
+                  <div className="text-3xl font-black tracking-tight text-primary sm:text-4xl">{stat.value}</div>
+                  <div className="mt-1.5 text-[13px] leading-snug text-white/50">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
-
-        {/* Key figures float over the band's bottom edge. Kept outside the hero
-            section so its overflow-hidden (for the glows) can't clip them. */}
-        <div className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-2xl shadow-black/25 sm:grid-cols-3">
-            {KEY_STATS.map((stat) => (
-              <div key={stat.label} className="bg-card px-6 py-6">
-                <div className="text-3xl font-black tracking-tight text-primary sm:text-4xl">{stat.value}</div>
-                <div className="mt-1.5 text-[13px] leading-snug text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* ── Body + sticky contents rail ──────────────────────────────────── */}
         <div className="mx-auto flex max-w-7xl items-start gap-12 px-4 pb-20 pt-16 sm:px-6 lg:px-8">
@@ -425,13 +422,15 @@ export default function USIranWarSupplyChainDisruption() {
                 updates, 24/7 multilingual support, and personalized alternatives, all without overloading
                 your team. Try Callacy free for 30 days, no credit card required.
               </p>
-              <Link
-                href="/"
-                className="relative mt-6 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold text-primary transition hover:bg-white/90"
-              >
-                Start Your Free Trial
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              <div className="relative mt-6 flex justify-center">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold text-primary transition hover:bg-white/90"
+                >
+                  Start Your Free Trial
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
 
             {/* ── 5 ───────────────────────────────────────────────────────── */}

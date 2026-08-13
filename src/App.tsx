@@ -105,6 +105,7 @@ const Guide = lazy(() => import("@/pages/guide"));
 const BlogIndex = lazy(() => import("@/pages/blog-index"));
 const TrendingPage = lazy(() => import("@/pages/trending"));
 const USIranWarSupplyChain = lazy(() => import("@/pages/trending-articles/us-iran-war-supply-chain-disruption-outbound-ai"));
+const RisingFuelPricesIranWar = lazy(() => import("@/pages/trending-articles/rising-fuel-prices-iran-war-ai-receptionists"));
 const IndustryGuidePage = lazy(() => import("@/pages/industry-guide"));
 const ForAiAgents = lazy(() => import("@/pages/for-ai-agents"));
 const IndustryGuideArticle = lazy(() => import("@/pages/industry-guide-article"));
@@ -271,6 +272,7 @@ const AutoFilterUnqualifiedOutboundLeadsAI = lazy(() => import("@/pages/blog/aut
 const GasFittersVoiceAIAfterHoursCalls = lazy(() => import("@/pages/blog/gas-fitters-voice-ai-after-hours-calls"));
 const AICommunicationPlatformScalesInboundOutbound = lazy(() => import("@/pages/blog/ai-communication-platform-scales-inbound-outbound"));
 const VoiceAITradiesEmergencyCallouts = lazy(() => import("@/pages/blog/voice-ai-tradies-emergency-callouts"));
+const QualifyEmergencyLeadsWithoutAnswering = lazy(() => import("@/pages/blog/qualify-emergency-leads-without-answering"));
 const AIOutboundCallingHomeServiceAU=lazy(()=>import("@/pages/blog/ai-outbound-calling-home-service-businesses-australia"));
 const AIVoiceAgentsSmallBusinessExamplesAU=lazy(()=>import("@/pages/blog/ai-voice-agents-small-business-never-miss-call-examples"));
 const BestAIReceptionistsAustralia=lazy(()=>import("@/pages/blog/best-ai-receptionists-australia"));
@@ -899,6 +901,7 @@ export default function App() {
           <Route path="/blog">{() => <BlogIndex />}</Route>
           <Route path="/trending">{() => <TrendingPage />}</Route>
           <Route path="/us-iran-war-supply-chain-disruption-outbound-ai">{() => <USIranWarSupplyChain />}</Route>
+          <Route path="/rising-fuel-prices-iran-war-ai-receptionists">{() => <RisingFuelPricesIranWar />}</Route>
           <Route path="/area-code">{() => <AreaCodePage />}</Route>
           <Route path="/area-code/303-denver-co">{() => <AreaCodeDetail code="303" />}</Route>
           <Route path="/area-code/415-san-francisco-ca">{() => <AreaCodeDetail code="415" />}</Route>
@@ -974,6 +977,7 @@ export default function App() {
           <Route path="/au/blog/gas-fitters-voice-ai-after-hours-calls">{() => <GasFittersVoiceAIAfterHoursCalls />}</Route>
           <Route path="/au/blog/ai-communication-platform-scales-inbound-outbound">{() => <AICommunicationPlatformScalesInboundOutbound />}</Route>
           <Route path="/au/blog/voice-ai-tradies-emergency-callouts">{() => <VoiceAITradiesEmergencyCallouts />}</Route>
+          <Route path="/au/blog/qualify-emergency-leads-without-answering">{() => <QualifyEmergencyLeadsWithoutAnswering />}</Route>
           <Route path="/au/blog/best-ai-phone-answering-service">{() => <BestAIPhoneAnsweringService />}</Route>
           <Route path="/au/blog/what-is-an-ai-voice-agent">{() => <WhatIsAnAIVoiceAgent />}</Route>
           <Route path="/blog/best-ai-phone-call-agent-with-background-noise">{() => <BestAIPhoneCallAgentWithBackgroundNoise />}</Route>

@@ -47,11 +47,13 @@ const TRENDING_ARTICLES: TrendingArticle[] = [
     href: "/us-iran-war-supply-chain-disruption-outbound-ai",
   },
   {
-    title: "Second Trending Article Headline",
-    excerpt: "Short supporting line that previews what the article covers.",
-    category: "Category",
+    title: "Rising Fuel Prices from the Iran War: How AI Receptionists Reduce Staffing Overhead",
+    excerpt:
+      "Fuel costs are squeezing small business budgets. Here's how AI receptionists cut staffing overhead while keeping every call answered.",
+    category: "Costs",
     readTime: "9 min",
-    date: "August 12, 2026",
+    date: "August 13, 2026",
+    href: "/rising-fuel-prices-iran-war-ai-receptionists",
   },
   {
     title: "Third Trending Article Headline",
