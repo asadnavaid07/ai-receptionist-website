@@ -296,6 +296,8 @@ const TOC_ITEMS = [
   { id: "how-tested",      label: "How We Tested" },
   { id: "best-8",          label: "8 Best AI Receptionists" },
   { id: "how-choose",      label: "How to Choose the Right One" },
+  { id: "compare",         label: "Compare Callacy vs Alternatives" },
+  { id: "switching",       label: "Switching From Another Provider" },
   { id: "faq",             label: "Frequently Asked Questions" },
   { id: "bottom-line",     label: "The Bottom Line" },
 ];
@@ -465,7 +467,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/best-ai-receptionist-small-business-in-2026"},"name":"8 Best AI Receptionist for Small Business in 2026","headline":"8 Best AI Receptionist for Small Business in 2026","description":"Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business.","image":"https://callacy.com/BlogPictures/AI-receptionist-for-small-business.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"209","bestRating":"5","worstRating":"1"}}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/best-ai-receptionist-small-business-in-2026"},"name":"8 Best AI Receptionist for Small Business in 2026","headline":"8 Best AI Receptionist for Small Business in 2026","description":"Compare the 8 best AI receptionists for small business in 2026. Honest reviews of Smith.ai, Dialzara, Goodcall, Callacy and more. Features, pricing, and which fits your business.","image":"https://callacy.com/BlogPictures/AI-receptionist-for-small-business.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-08-15","dateModified":"2026-08-15","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"209","bestRating":"5","worstRating":"1"}}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/AI-receptionist-for-small-business.webp" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -656,12 +658,13 @@ export default function USBestAIReceptionistSmallBusiness() {
         /* Styled lists */
         .smb-ul { margin: 16px 0 24px; padding-left: 0; list-style: none; }
         .smb-ul li {
-          padding: 10px 0 10px 32px;
+          /* padding-left keeps the text clear of the tick once it is indented */
+          padding: 10px 0 10px 44px;
           position: relative; font-size: 15.5px; line-height: 1.65;
         }
         .smb-ul li::before {
           content: '';
-          position: absolute; left: 4px; top: 16px;
+          position: absolute; left: 16px; top: 16px;
           width: 18px; height: 18px;
           background: var(--brand-primary); border-radius: 50%;
           background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'><path d='M6.5 10.5L4 8l-1 1 3.5 3.5L13 6l-1-1-5.5 5.5z'/></svg>");
@@ -1204,7 +1207,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
               <div className="smb-hero-meta">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-                <span>Updated on July 2, 2026</span>
+                <span>Updated on August 15, 2026</span>
                 <span className="smb-dot">•</span>
                 <span>9 min read</span>
               </div>
@@ -1591,6 +1594,35 @@ export default function USBestAIReceptionistSmallBusiness() {
             {/* How to choose */}
             <h3 id="how-choose">How Do You Choose the Right AI Receptionist?</h3>
             <p>The right tool depends on three things: your call volume, your industry, and how much you want to customize. If you handle a few calls a day and just need them answered, Rosie or Dialzara will do the job affordably. If you're in legal or finance, Smith.ai's human backup is worth the higher price. If you want fine-tuned call flows, Goodcall is the most flexible. If voice quality is your top concern, Callacy is worth a demo. And if you're already on RingCentral, the bundled option saves you from juggling another vendor. There is no single winner. Match the tool to your actual workflow.</p>
+
+            {/* Head-to-head comparisons */}
+            <h2 id="compare">Compare Callacy Against Every Major Alternative</h2>
+            <p>If you've already narrowed your shortlist down to Callacy and one or two other tools, these head-to-head guides go deeper than the table above pricing, including minutes, overage, voice quality, and base-plan features, side by side.</p>
+            <ul className="smb-ul">
+              <li><a href="/comparison/callacy-vs-dialzara" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Dialzara</a> — best if you're deciding between voice quality and the lowest entry price.</li>
+              <li><a href="/comparison/callacy-vs-rosie-ai" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Rosie AI</a> — best if you're a solo operator weighing a simpler tool against a full front-desk workflow.</li>
+              <li><a href="/comparison/callacy-vs-goodcall" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Goodcall</a> — best if custom call-flow logic matters as much as voice quality.</li>
+              <li><a href="/comparison/callacy-vs-my-ai-front-desk" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs My AI Front Desk</a> — best if you want phone, SMS, and chat handled by one platform.</li>
+              <li><a href="/comparison/callacy-vs-synthflow-ai" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Synthflow AI</a> — best if you're comparing AI-native voice infrastructure directly.</li>
+              <li><a href="/comparison/callacy-vs-avoca" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Avoca</a> — best for a direct feature-and-pricing side-by-side.</li>
+              <li><a href="/comparison/callacy-vs-callbird-ai" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Callbird AI</a> — best if you're weighing newer entrants against an established platform.</li>
+              <li><a href="/comparison/callacy-vs-nexa" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Nexa</a> — best if you're deciding between AI-first and a human-backed managed service.</li>
+              <li><a href="/comparison/callacy-vs-ringcentral-ai-receptionist" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs RingCentral AI Receptionist</a> — best if you're already inside the RingCentral ecosystem and weighing the bundled option against a dedicated AI receptionist.</li>
+            </ul>
+
+            {/* Switching from another provider */}
+            <h2 id="switching">Switching From Another Provider? Start Here</h2>
+            <p>If you're already paying for a receptionist service, AI or human, and shopping for a replacement, the right next step is different from picking a first tool. You already know what's frustrating you: a rising bill, a robotic voice, or a plan that nickel-and-dimes you for features that should be standard. The guides below are built around that starting point, what people typically outgrow with each provider, and what changes when they move to Callacy.</p>
+            <ul className="smb-ul">
+              <li><a href="/alternative/smith-ai" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Smith.ai Alternative</a> — for teams outgrowing Smith.ai's per-call pricing and want flat, predictable minutes instead.</li>
+              <li><a href="/alternative/ruby" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Ruby Alternative</a> — for businesses moving off a fully human, higher-cost answering service.</li>
+              <li><a href="/alternative/nexa" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Nexa Alternative</a> — for businesses tired of quote-gated pricing and want to see real numbers upfront.</li>
+              <li><a href="/alternative/answerforce" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs AnswerForce Alternative</a> — for teams that want AI-first speed without losing the call-handling reliability they're used to.</li>
+              <li><a href="/alternative/answerconnect" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs AnswerConnect Alternative</a> — for businesses comparing a traditional live-answering model against a modern AI voice platform.</li>
+              <li><a href="/alternative/avoca" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs Avoca Alternative</a> — for a direct look at how the two platforms differ on setup and voice quality.</li>
+              <li><a href="/alternative/my-ai-front-desk" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>Callacy vs My AI Front Desk Alternative</a> — for businesses that want phone handling to feel less generic and more tailored to their industry.</li>
+            </ul>
+            <p>For the full breakdown of what each provider charges once overage and add-ons are factored in, see the <a href="/comparison" style={{color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500}}>pricing comparison</a>.</p>
 
             {/* FAQ */}
             <h2 id="faq">Frequently Asked Questions</h2>
