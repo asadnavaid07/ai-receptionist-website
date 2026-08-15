@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import {
   FileText, AlertCircle, CreditCard, Ban, Scale, Mail,
-  Shield, Phone, Cpu, Building2, Globe, Zap, Users, Lock, RefreshCw
+  Shield, Phone, Cpu, Globe, Zap, Users, Lock, RefreshCw,
+  Handshake, XCircle, Gavel
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
 
@@ -11,336 +12,344 @@ const stagger = { animate: { transition: { staggerChildren: 0.1 } } };
 type TermItem = { heading: string; text: string };
 type TermSection = { icon: React.ElementType; title: string; color: string; content: TermItem[] };
 
+/** Anchor id for a section, derived from its title so the two stay in sync. */
+const slugify = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 const sections: TermSection[] = [
   {
-    icon: FileText, title: "Agreement to Terms & Definitions", color: "from-slate-500 to-slate-600",
+    icon: FileText, title: "Introduction & Definitions", color: "from-slate-500 to-slate-600",
     content: [
       {
-        heading: "Legally Binding Agreement",
-        text: "These Terms of Service ('Terms') constitute a legally binding contract between you ('Customer', 'you', or 'your') and Callacy AI ('Callacy AI', 'we', 'us', or 'our'), headquartered at 535 Mission St, Floor 14, San Francisco, California 94105, United States. By accessing or using the Callacy AI platform, website, APIs, or any related services (collectively, the 'Platform' or 'Services'), you confirm that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, you must not access or use the Services."
+        heading: "Binding Contract",
+        text: "These Terms of Service (the “Terms”) form a contract between you (the “Customer,” “you,” or “your”) and Callacy AI, Inc. (“Callacy AI,” “we,” “us,” or “our”), with its principal office at 535 Mission Street, 14th Floor, San Francisco, California 94105. Using the Callacy AI website, application, APIs, or any connected service (together, the “Platform”) means you accept everything in these Terms along with our Privacy Policy. If any part of this is unacceptable to you, please don’t use the Platform."
       },
       {
-        heading: "Authority to Bind",
-        text: "If you are accepting these Terms on behalf of a company or other legal entity, you represent and warrant that you have the legal authority to bind that entity to these Terms. In that case, 'you' and 'your' will refer to that entity. You must be at least 18 years of age to use the Services."
+        heading: "Signing on Behalf of a Company",
+        text: "If you’re accepting these Terms for a company or other organization, you’re confirming you have the authority to commit that organization to this agreement, and every reference to “you” applies to that organization. Anyone using the Platform must be 18 or older."
       },
       {
-        heading: "Key Definitions",
-        text: "In these Terms: 'Business Customer' means any organisation or individual who subscribes to or uses the Platform to deploy AI voice agents; 'End User' or 'Caller' means an individual who interacts with an AI voice agent deployed by a Business Customer; 'Agency' means a Business Customer that manages multiple client sub-accounts under a white-label arrangement; 'Content' means all data, text, audio, transcripts, and information uploaded to or processed by the Platform; 'AI Agent' means an artificial-intelligence-powered voice agent configured and deployed through the Platform; 'Subscription' means the recurring plan you select to access the Platform; 'Metered Services' means features billed on a usage basis (e.g., call minutes, AI workflow compiles); and 'Australian Consumer Law' or 'ACL' means Schedule 2 to the Competition and Consumer Act 2010 (Cth)."
+        heading: "Defined Terms",
+        text: "Throughout this agreement: “Business Customer” refers to any organization or individual that subscribes to the Platform to run AI voice agents; “Caller” or “End User” means anyone who speaks with an AI voice agent that a Business Customer has deployed; “Reseller” refers to a Business Customer approved to manage multiple client sub-accounts under our white-label program; “Content” covers any data, audio, text, transcripts, or other material submitted to or generated through the Platform; “AI Agent” means a voice agent built and launched using our AI tools; “Plan” means the subscription tier you select; and “Usage-Based Services” refers to any feature billed according to consumption, such as call minutes or workflow builds."
       },
       {
-        heading: "Modifications to Terms",
-        text: "We may update these Terms from time to time to reflect changes in law, technology, or our services. We will provide at least fourteen (14) days' written notice of material changes by email to your registered address and by in-platform notice before they take effect. Your continued use of the Platform after the effective date of the updated Terms constitutes acceptance of those changes. If you do not agree to the updated Terms, you must stop using the Platform and may cancel your Subscription before the changes take effect."
+        heading: "Changing These Terms",
+        text: "We may revise these Terms periodically to reflect new laws, new functionality, or changes to how we run the business. When a change is material, we’ll notify you at least 14 days beforehand, by email and through an in-app notice. Continuing to use the Platform after a revision takes effect means you’ve accepted it. If you’d rather not accept the new version, you should stop using the Platform and may cancel your Plan before the change takes effect."
       },
     ]
   },
   {
-    icon: Cpu, title: "Description of Services & AI Limitations", color: "from-blue-500 to-indigo-500",
+    icon: Cpu, title: "What Callacy AI Provides & Limits of the AI Technology", color: "from-blue-500 to-indigo-500",
     content: [
       {
-        heading: "What We Provide",
-        text: "Callacy AI is a multi-tenant SaaS platform that enables Business Customers to deploy AI-powered voice agents for inbound and outbound telephone call management. Services include: AI voice agent configuration and deployment; inbound call answering, qualification, and routing; outbound call campaigns; appointment booking and CRM integrations; natural language workflow automation; real-time call transcription and summarisation; call analytics and reporting; and API access for custom integrations."
+        heading: "Overview of the Service",
+        text: "Callacy AI operates a cloud-based platform that lets Business Customers build and run AI voice agents for phone-based interactions. Capabilities include: configuring and launching AI voice agents; handling inbound calls, including qualification and routing; running outbound calling campaigns; booking appointments and syncing with CRM systems; building automated call workflows using natural-language tools; producing live transcripts and call summaries; generating analytics and reports; and connecting to the Platform through our API."
       },
       {
-        heading: "AI Technology — Important Limitations",
-        text: "The Platform uses artificial intelligence and machine learning technologies. You acknowledge and agree that: (a) AI responses may occasionally be inaccurate, incomplete, inappropriate, or unsuitable for your specific use case ('AI Errors'); (b) the Platform is not a substitute for professional judgement, legal advice, medical advice, financial advice, or any other regulated professional service; (c) AI voice agents may misunderstand caller intent or fail to handle complex or novel situations; (d) Callacy AI does not guarantee that AI Agents will perform to any specific standard of accuracy or completeness; and (e) you are solely responsible for monitoring, reviewing, and correcting AI-generated outputs and for any consequences arising from reliance on those outputs."
+        heading: "Understanding the AI’s Limits",
+        text: "Because the Platform relies on artificial intelligence, you understand and accept the following: our AI may sometimes give answers that are wrong, incomplete, awkward, or a poor fit for your situation (“AI Errors”); nothing on the Platform substitutes for advice from a lawyer, doctor, financial professional, or other licensed expert; an AI voice agent can misread what a caller wants or struggle with unusual situations; we can’t promise any particular level of accuracy from an AI Agent; and it’s on you to review, supervise, and fix AI output, as well as to handle whatever results from relying on it."
       },
       {
-        heading: "Service Availability",
-        text: "Callacy AI targets a platform uptime of 99.9% measured on a rolling monthly basis, excluding scheduled maintenance windows (announced at least 48 hours in advance) and downtime caused by factors outside our reasonable control. Where we offer a formal Service Level Agreement ('SLA') under your Subscription plan, the terms of that SLA govern your remedies for uptime failures. Uptime commitments do not apply to Metered Services, third-party integrations, or services offered during a free trial."
+        heading: "Keeping the Platform Running",
+        text: "We aim for 99.9% uptime, calculated monthly, not counting planned maintenance (which we’ll announce at least 48 hours ahead) or outages caused by things outside our control. If your Plan includes a separate Service Level Agreement, that document, not this uptime target, controls your remedies for downtime. This target doesn’t extend to Usage-Based Services, third-party integrations, or trial accounts."
       },
       {
-        heading: "Platform Changes",
-        text: "We reserve the right to modify, update, or discontinue any feature of the Platform at any time, provided that we will not materially reduce the core functionality of your active Subscription plan without providing at least thirty (30) days' notice. We may add features, change functionality, or introduce new pricing tiers at any time."
+        heading: "Updates to the Platform",
+        text: "We’re free to add, change, or remove Platform features at any time. If a change would meaningfully cut back the core functionality included in your active Plan, we’ll give you 30 days’ notice first. New features, pricing tiers, and functionality changes can otherwise be introduced without advance notice."
       },
     ]
   },
   {
-    icon: Lock, title: "Account Registration & Security", color: "from-cyan-500 to-blue-500",
+    icon: Lock, title: "Setting Up and Protecting Your Account", color: "from-cyan-500 to-blue-500",
     content: [
       {
-        heading: "Account Requirements",
-        text: "To access the Platform, you must register for an account by providing accurate, current, and complete information, including a valid business email address, business name, and billing details. You agree to maintain and promptly update your account information. Providing false or misleading information is grounds for immediate account termination."
+        heading: "Registering",
+        text: "You’ll need to register with accurate, current details, a working business email, your business name, and billing information, to use the Platform. Keep this information up to date. Submitting false details can lead to immediate termination."
       },
       {
-        heading: "Account Security",
-        text: "You are solely responsible for maintaining the confidentiality and security of your account credentials, including passwords and API keys. You are responsible for all activity that occurs under your account, whether or not authorised by you. You must notify us immediately at security@callacy.com if you become aware of any unauthorised access to or use of your account. We will not be liable for any loss or damage arising from your failure to maintain the security of your credentials."
+        heading: "Protecting Your Credentials",
+        text: "You’re responsible for keeping your login credentials and API keys secure, and for everything that happens under your account, whether or not you personally authorized it. If you suspect unauthorized access, tell us right away at security@callacy.com. We aren’t liable for losses that result from you failing to secure your account."
       },
       {
-        heading: "One Account Per Entity",
-        text: "Each organisation may maintain one primary account unless separately agreed in writing (e.g., Agency accounts with multi-client access). Creating multiple accounts to circumvent usage limits, free trial restrictions, or pricing is prohibited and may result in termination of all associated accounts."
+        heading: "One Account Per Organization",
+        text: "Each organization gets one primary account unless we’ve agreed otherwise in writing, for instance, for Reseller programs with multiple client sub-accounts. Setting up extra accounts to dodge usage caps, trial limits, or pricing is not allowed and can lead to every associated account being shut down."
       },
     ]
   },
   {
-    icon: CreditCard, title: "Subscriptions, Billing & Payment", color: "from-emerald-500 to-teal-500",
+    icon: CreditCard, title: "Plans, Billing & Payment", color: "from-emerald-500 to-teal-500",
     content: [
       {
-        heading: "Subscription Plans",
-        text: "The Platform is offered on subscription plans billed monthly or annually, as described on the pricing page at callacy.com/pricing. All prices are quoted in Australian Dollars (AUD) inclusive of GST unless otherwise stated. Annual plans are billed in advance and are subject to the refund terms set out below."
+        heading: "Choosing a Plan",
+        text: "Plans are billed monthly or annually and are described at callacy.com/pricing. Prices are listed in US Dollars (USD) unless we say otherwise. Annual Plans are paid upfront and follow the refund rules described below."
       },
       {
-        heading: "Free Trial",
-        text: "We may offer a free trial period for new Business Customers. During the trial, certain features or usage caps may apply. We reserve the right to require a valid payment method before the trial commences. Unless you cancel before the end of the trial period, your Subscription will automatically commence and your payment method will be charged. Trial periods are available once per organisation; creating multiple accounts to exploit trial periods is prohibited."
+        heading: "Free Trials",
+        text: "We may offer new Business Customers a free trial with certain limits on features or usage. We can require a payment method on file before your trial starts. If you don’t cancel before the trial ends, your Plan begins automatically and we’ll charge your saved payment method. Each organization gets one trial; opening multiple accounts to get extra trials isn’t permitted."
       },
       {
-        heading: "Automatic Renewal",
-        text: "Subscriptions automatically renew at the end of each billing period (monthly or annual) at the then-current plan price unless you cancel before the renewal date via your account dashboard or by contacting support@callacy.com. You authorise Callacy AI to charge your payment method on file for each renewal period."
+        heading: "Renewal",
+        text: "Plans renew automatically at the end of each billing cycle at the price in effect at that time, unless you cancel beforehand through your dashboard or by emailing support@callacy.com. You’re authorizing us to charge your saved payment method for each renewal."
       },
       {
-        heading: "Metered & Usage-Based Billing",
-        text: "Certain features are billed on a metered basis in addition to your base Subscription, including: call minutes beyond your plan's included allowance; AI natural language workflow compiles beyond your free or pack balance; and additional phone number provisioning. Metered charges are calculated at the rates published on the pricing page and deducted from your Callacy Wallet balance or charged to your payment method at the end of each billing cycle."
+        heading: "Usage-Based Charges",
+        text: "Some features are billed by usage on top of your base Plan, for example, call minutes beyond your included allotment, workflow builds beyond your free balance, and extra phone numbers. These charges follow the rates on our pricing page and are either drawn from your Callacy Wallet or billed to your payment method at the end of the cycle."
       },
       {
-        heading: "Callacy Wallet & Credits",
-        text: "The Platform may include a prepaid wallet ('Callacy Wallet') for funding metered usage. Credits purchased for the Wallet are non-refundable and are not transferable between accounts. Credits have no cash value and may not be exchanged for currency. Unused credits expire upon account termination."
+        heading: "Callacy Wallet",
+        text: "You can preload a Callacy Wallet to cover usage-based charges. Wallet funds are non-refundable, can’t be moved between accounts, have no cash value, and can’t be redeemed for money. Any remaining balance is forfeited if your account is terminated."
       },
       {
-        heading: "Payment Processing",
-        text: "All payments are processed by Stripe. By providing your payment details, you agree to Stripe's terms of service available at stripe.com. Callacy AI does not store raw credit card or bank account details. In the event of a failed payment, we will attempt to re-process the payment and will notify you by email. If a payment remains outstanding for more than seven (7) days, we may suspend your access to the Platform."
+        heading: "How Payments Work",
+        text: "Stripe processes all payments for us. Giving us your payment details means you also accept Stripe’s terms (see stripe.com). We never store your raw card or bank information. If a charge fails, we’ll try again and let you know by email; if payment is still missing after seven days, we may suspend your access."
       },
       {
-        heading: "Price Changes",
-        text: "We may change Subscription prices or Metered Service rates with at least thirty (30) days' written notice. Price changes take effect at the start of your next billing cycle following the notice period. Your continued use of the Platform after a price change constitutes acceptance of the new pricing."
+        heading: "Price Adjustments",
+        text: "We can adjust Plan prices or usage rates with at least 30 days’ written notice, effective at your next billing cycle. Staying on the Platform after a price change means you’ve accepted the new rate."
       },
       {
-        heading: "Refunds & Cancellations",
-        text: "Monthly Subscriptions are non-refundable. Annual Subscriptions may be eligible for a pro-rated refund of unused months if cancelled within fourteen (14) days of purchase, provided that no material usage of the Platform has occurred during that period (determined at our reasonable discretion). Metered charges, wallet credits, and one-time purchases (including AI workflow packs and phone numbers) are non-refundable. Nothing in this clause limits any rights you may have under the Australian Consumer Law."
+        heading: "Cancellations & Refunds",
+        text: "Monthly Plans aren’t refundable. Annual Plans can get a prorated refund for unused months if you cancel within 14 days of purchase and haven’t made significant use of the Platform in that window (we’ll determine “significant use” reasonably). Usage charges, Wallet funds, and one-time purchases like workflow packs or phone numbers aren’t refundable. This section doesn’t limit any protections you’re entitled to under applicable consumer protection law."
       },
       {
-        heading: "Taxes & GST",
-        text: "All prices are quoted inclusive of Australian GST where applicable. If you are located outside Australia, prices may be displayed exclusive of applicable local taxes, which may be added at checkout. You are responsible for all applicable taxes in your jurisdiction except for taxes levied on Callacy AI's income."
+        heading: "Taxes",
+        text: "Listed prices include any US sales tax that applies to your purchase, where relevant. If you’re outside the US, we may show prices before local taxes, which get added at checkout. You cover taxes tied to your purchase; we cover taxes on our own income."
       },
     ]
   },
   {
-    icon: AlertCircle, title: "Acceptable Use Policy", color: "from-orange-500 to-amber-500",
+    icon: AlertCircle, title: "Acceptable Use Rules", color: "from-orange-500 to-amber-500",
     content: [
       {
-        heading: "Permitted Use",
-        text: "You may use the Platform solely for legitimate business purposes in accordance with these Terms and all applicable laws. Permitted uses include: automating inbound customer enquiries; outbound appointment reminders and follow-ups; lead qualification; customer support; internal business process automation; and related voice workflow use cases."
+        heading: "What’s Allowed",
+        text: "Use the Platform for genuine business needs consistent with these Terms and the law, handling inbound questions, sending appointment reminders, qualifying leads, running support, automating internal workflows, and similar voice-related tasks."
       },
       {
-        heading: "Prohibited Activities",
-        text: "You must not use the Platform to: (a) make unsolicited commercial calls to individuals who have not consented ('spam calls'); (b) engage in deceptive, misleading, or fraudulent conduct; (c) harass, threaten, intimidate, or abuse any person; (d) collect personal information from callers without their knowledge or consent; (e) impersonate any person, business, or government authority deceptively; (f) conduct illegal telemarketing or violate any applicable telemarketing law; (g) transmit viruses, malware, or malicious code; (h) attempt to circumvent or disable any security feature of the Platform; (i) reverse engineer, decompile, or disassemble any component of the Platform; (j) resell or sublicense access to the Platform except as permitted under an Agency agreement; (k) exceed fair use limits or abuse metered allocations; or (l) use the Platform in any way that violates applicable law."
+        heading: "What’s Not Allowed",
+        text: "Don’t use the Platform to: place unsolicited commercial calls to people who haven’t agreed to receive them; act deceptively, misleadingly, or fraudulently; harass, threaten, or abuse anyone; gather personal details from callers without their awareness or consent; falsely pose as another person, company, or government body; run illegal telemarketing or break telemarketing law; send viruses, malware, or harmful code; try to bypass or disable Platform security; reverse-engineer or decompile any part of the Platform; resell or sublicense Platform access outside an approved Reseller arrangement; abuse fair-use limits or usage allowances; or otherwise break the law through your use of the Platform."
       },
       {
-        heading: "AI Agent Conduct",
-        text: "You are solely responsible for all AI Agent configurations, scripts, knowledge base content, and workflow automations you create on the Platform. You must ensure that your AI Agents: disclose to callers that they are interacting with an AI voice agent where required by law or where reasonably expected by the caller; do not make false, misleading, or deceptive representations; do not collect sensitive personal information (health, financial, government identifiers) without appropriate legal authority; and comply with all laws applicable to your industry and jurisdiction."
+        heading: "Responsibility for Your AI Agents",
+        text: "You’re accountable for every AI Agent configuration, script, knowledge base entry, and workflow you build. Your AI Agents must: tell callers they’re speaking with an AI when the law requires it or a caller would reasonably expect to know; avoid false, misleading, or deceptive statements; steer clear of collecting sensitive data (health records, financial details, government ID numbers) without proper legal grounds; and follow every law that applies to your industry and location."
       },
       {
         heading: "Enforcement",
-        text: "Violation of this Acceptable Use Policy may result in immediate suspension or termination of your account without refund, and may be reported to the Australian Communications and Media Authority (ACMA), the Australian Competition and Consumer Commission (ACCC), or other relevant law enforcement authorities. We reserve the right to investigate suspected violations and cooperate fully with any such authority."
+        text: "Breaking this policy can get your account suspended or terminated immediately, without a refund, and we may report serious violations to the Federal Trade Commission, Federal Communications Commission, state attorneys general, or other relevant authorities, and we’ll cooperate with any resulting investigation."
       },
     ]
   },
   {
-    icon: Phone, title: "Call Recording, Telemarketing & Legal Compliance", color: "from-red-600 to-rose-600",
+    icon: Phone, title: "Recording, Outbound Campaigns & Legal Compliance", color: "from-red-500 to-rose-500",
     content: [
       {
-        heading: "Your Legal Responsibility",
-        text: "You are solely and exclusively responsible for ensuring that your use of the Platform — including all AI Agent calls, outbound campaigns, call recordings, SMS messages, and automated communications — complies with all applicable laws in every jurisdiction in which you operate or where your callers are located. This includes, without limitation: the Telecommunications (Interception and Access) Act 1979 (Cth); the Surveillance Devices Act 2004 (Cth) and equivalent state/territory legislation; the Do Not Call Register Act 2006 (Cth) and the Telecommunications (Telemarketing and Research Calls) Industry Standard; the Spam Act 2003 (Cth); the Privacy Act 1988 (Cth) and Australian Privacy Principles; the US Telephone Consumer Protection Act (TCPA); the EU/UK General Data Protection Regulation (GDPR) where applicable; and all other applicable consumer protection, privacy, and communications laws."
+        heading: "Your Compliance Obligations",
+        text: "You alone are responsible for making sure that everything you do through the Platform, AI Agent calls, outbound campaigns, recordings, texts, and other automated communication, follows every law that applies, in every place you operate or where your callers are located. That includes, among others: the Telephone Consumer Protection Act (TCPA); the Telemarketing Sales Rule and National Do Not Call Registry requirements enforced by the FTC; federal and state wiretapping and call-recording statutes, including the many US states that require every party’s consent before a call can be recorded; the CAN-SPAM Act and applicable state text-messaging laws; the California Consumer Privacy Act (CCPA) and other state privacy statutes; and any other consumer-protection, privacy, or telecommunications law that applies to you."
       },
       {
-        heading: "Call Recording — Consent Obligation",
-        text: "Where you enable call recording features, you are solely responsible for obtaining all legally required consents from all parties to each recorded call before or at the commencement of recording. This includes providing any legally required disclosures. Callacy AI processes call audio exclusively as a data processor acting on your instructions. Callacy AI has no responsibility or liability for your failure to obtain proper recording consent, and you agree to indemnify and hold Callacy AI harmless from any claim, penalty, or liability arising from your failure to comply with recording laws."
+        heading: "Recording Calls",
+        text: "If you turn on call recording, getting the legally required consent from everyone on the call, before or as recording starts, is your job, including any disclosures the law requires. We only process call audio as a processor acting under your direction. We’re not responsible if you fail to get proper consent, and you agree to cover us for any claim, fine, or liability that results from that failure."
       },
       {
-        heading: "Outbound Calling Compliance",
-        text: "If you use the Platform to make outbound calls or run campaigns, you must: maintain and respect a current Do Not Call list; honour any consumer opt-out or revocation of consent immediately; comply with permitted calling hours in all relevant jurisdictions; not use automated or pre-recorded messages to residential numbers without lawful prior express written consent; and ensure all campaign content is truthful, not misleading, and compliant with applicable advertising standards."
+        heading: "Running Outbound Campaigns",
+        text: "If you make outbound calls or run campaigns through the Platform, you must: keep and honor a current internal do-not-call list; act on any opt-out or consent withdrawal right away; only call within legally permitted hours wherever your callers are; avoid using pre-recorded or autodialed messages to residential or wireless numbers without the consent the law requires; and keep your campaign messaging honest and compliant with advertising rules."
       },
       {
-        heading: "SMS & Electronic Messaging",
-        text: "If you use the Platform to send SMS or other electronic messages, you must comply with the Spam Act 2003 (Cth), the TCPA (for US recipients), and all applicable electronic messaging laws. You must have obtained the recipient's express or inferred consent (as applicable under law), include a functional opt-out mechanism in all commercial messages, and honour opt-out requests promptly."
+        heading: "Texting & Electronic Messages",
+        text: "Sending SMS or other electronic messages through the Platform means following the CAN-SPAM Act, the TCPA, and any applicable state messaging law. You need the recipient’s consent as the law requires, a working opt-out method in every commercial message, and you must act promptly on opt-out requests."
       },
       {
-        heading: "Indemnity for Compliance Failures",
-        text: "You agree to indemnify, defend, and hold harmless Callacy AI and its officers, directors, employees, agents, and sub-contractors from and against any claim, demand, proceeding, penalty, fine, liability, loss, damage, or expense (including reasonable legal fees) arising from or relating to: your failure to comply with any applicable law; your use of call recording, outbound calling, or messaging features; any AI Agent content you configure; or any third-party claim arising from your use of the Platform."
+        heading: "Compliance Indemnity",
+        text: "You agree to cover, defend, and hold harmless Callacy AI and our officers, directors, staff, agents, and contractors against any claim, demand, proceeding, fine, penalty, liability, loss, damage, or cost (including reasonable legal fees) tied to: your failure to follow applicable law; your use of recording, outbound calling, or messaging tools; anything you configure in an AI Agent; or any third-party claim arising from your use of the Platform."
       },
     ]
   },
   {
-    icon: Shield, title: "Intellectual Property", color: "from-violet-500 to-purple-600",
+    icon: Shield, title: "Intellectual Property Rights", color: "from-violet-500 to-purple-500",
     content: [
       {
-        heading: "Our Intellectual Property",
-        text: "The Platform, including all software, source code, algorithms, AI models, user interfaces, designs, documentation, trademarks, and all related intellectual property rights, are and remain the exclusive property of Callacy AI and its licensors. These Terms do not transfer any ownership rights to you. All rights not expressly granted herein are reserved."
+        heading: "Our IP",
+        text: "Everything that makes up the Platform, software, source code, algorithms, AI models, interface design, documentation, trademarks, and related rights, belongs to Callacy AI and our licensors. Nothing here transfers ownership to you, and we keep every right not specifically granted."
       },
       {
-        heading: "Licence to You",
-        text: "Subject to your compliance with these Terms and payment of applicable fees, Callacy AI grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable licence to access and use the Platform solely for your internal business purposes during your active Subscription. This licence does not permit you to copy, modify, distribute, sell, create derivative works of, or otherwise exploit any part of the Platform."
+        heading: "What We’re Giving You",
+        text: "As long as you follow these Terms and stay current on fees, we grant you a limited, non-exclusive, non-transferable license to use the Platform for your own internal business purposes while your Plan is active. This license doesn’t let you copy, alter, distribute, sell, or build on any part of the Platform."
       },
       {
         heading: "Your Content",
-        text: "You retain ownership of all Content you upload to or create on the Platform (including AI Agent configurations, knowledge base content, scripts, and call data). By submitting Content to the Platform, you grant Callacy AI a limited, non-exclusive, worldwide, royalty-free licence to store, process, and use your Content solely to deliver and improve the Services as described in these Terms and our Privacy Policy."
+        text: "You keep ownership of everything you upload or create on the Platform, AI Agent setups, knowledge base material, scripts, call data, and so on. By putting Content on the Platform, you’re giving us a limited, non-exclusive, worldwide, royalty-free license to store, process, and use it to run and improve the Services, consistent with these Terms and our Privacy Policy."
       },
       {
-        heading: "Feedback",
-        text: "If you provide Callacy AI with suggestions, feedback, or ideas regarding the Platform ('Feedback'), you grant Callacy AI an irrevocable, perpetual, royalty-free, worldwide licence to use that Feedback without restriction or obligation to you. Feedback does not constitute confidential information unless separately agreed in writing."
+        heading: "Feedback You Give Us",
+        text: "Send us suggestions or ideas about the Platform, and you’re giving us an irrevocable, perpetual, royalty-free, worldwide license to use them freely, with no obligation back to you. We won’t treat Feedback as confidential unless we’ve agreed to that separately in writing."
       },
       {
-        heading: "No AI Model Training on Your Data",
-        text: "Callacy AI does not use your Content, call audio, transcripts, or caller data to train general-purpose or third-party AI models without your explicit consent. Aggregated, anonymised, and de-identified usage statistics may be used for internal product improvement purposes."
-      },
-    ]
-  },
-  {
-    icon: Building2, title: "Agency & White-Label Terms", color: "from-teal-500 to-cyan-500",
-    content: [
-      {
-        heading: "Agency Accounts",
-        text: "Callacy AI may permit approved Business Customers ('Agencies') to create and manage multiple client sub-accounts under a white-label arrangement. By operating as an Agency, you accept full responsibility for: ensuring each client sub-account complies with these Terms and all applicable laws; providing appropriate privacy disclosures and obtaining necessary consents from your clients and their callers; managing billing and payment obligations for all sub-accounts; and any breach of these Terms by any client sub-account you manage."
-      },
-      {
-        heading: "White-Label Restrictions",
-        text: "Agencies may brand the Platform under their own name but must not: represent to clients that the underlying technology is proprietary technology developed by the Agency, where doing so would be misleading; remove or obscure any mandatory legal notices required by Callacy AI; or configure client sub-accounts in violation of these Terms."
-      },
-      {
-        heading: "Agency Liability",
-        text: "Agencies are jointly and severally liable with their client sub-accounts for any breach of these Terms, any applicable law, or any obligation owed to Callacy AI. Callacy AI may terminate Agency access and all associated client sub-accounts where any material breach by the Agency or any client account is not remedied within seven (7) days of written notice."
+        heading: "We Don’t Train on Your Data",
+        text: "We don’t use your Content, call recordings, transcripts, or caller information to train general-purpose or third-party AI models without your clear consent. We may use aggregated, anonymized usage data to improve our own product."
       },
     ]
   },
   {
-    icon: Globe, title: "Third-Party Services & Integrations", color: "from-amber-500 to-yellow-500",
+    icon: Users, title: "Reseller and White-Label Program", color: "from-indigo-500 to-blue-500",
     content: [
       {
-        heading: "Third-Party Services",
-        text: "The Platform may integrate with or link to third-party services, including telephony providers, CRM platforms, calendar systems, payment processors, and AI service providers ('Third-Party Services'). Your use of Third-Party Services is governed by the terms of service and privacy policies of those third parties. Callacy AI is not responsible for the availability, accuracy, content, or legality of any Third-Party Service."
+        heading: "Reseller Accounts",
+        text: "Approved Business Customers (“Resellers”) can create and manage multiple client sub-accounts under our white-label program. Taking on this role means you’re responsible for: making sure every client sub-account follows these Terms and applicable law; giving your clients and their callers the privacy disclosures and consent processes they need; handling billing across all sub-accounts; and any Terms violation committed by a sub-account you manage."
       },
       {
-        heading: "No Endorsement",
-        text: "Reference to any Third-Party Service does not constitute an endorsement, sponsorship, or recommendation by Callacy AI. You access and use Third-Party Services at your own risk."
+        heading: "White-Label Limits",
+        text: "Resellers can put their own branding on the Platform, but can’t: tell clients the underlying technology was built by the Reseller when that would be misleading; strip out or hide any legal notice Callacy AI requires; or set up a client sub-account in a way that breaks these Terms."
       },
       {
-        heading: "Telephony Providers",
-        text: "Telephone calls made through the Platform are routed via third-party telephony providers. Call quality, routing, and availability may be affected by factors outside Callacy AI's control, including telecommunications network conditions. Callacy AI is not liable for any failure, degradation, or interruption in telephony services caused by third-party providers."
+        heading: "Shared Liability",
+        text: "Resellers and their client sub-accounts are jointly liable for breaches of these Terms, applicable law, or obligations owed to us. We can shut down a Reseller’s access and every connected sub-account if a material breach by the Reseller or any sub-account isn’t fixed within seven days of written notice."
       },
     ]
   },
   {
-    icon: Zap, title: "Disclaimers & No Warranties", color: "from-yellow-500 to-orange-500",
+    icon: Globe, title: "Outside Services & Integrations", color: "from-sky-500 to-cyan-500",
     content: [
       {
-        heading: "Services Provided 'As Is'",
-        text: "To the maximum extent permitted by law, the Platform is provided on an 'AS IS' and 'AS AVAILABLE' basis without any representation or warranty of any kind, whether express, implied, or statutory. Callacy AI expressly disclaims all implied warranties, including implied warranties of merchantability, fitness for a particular purpose, accuracy, completeness, non-infringement, and any warranties arising from course of dealing or usage of trade."
+        heading: "Third-Party Tools",
+        text: "The Platform can connect with outside services, telephony carriers, CRM tools, calendar apps, payment processors, and other AI providers (“Outside Services”). Using an Outside Service means you’re bound by that provider’s own terms and privacy policy. We aren’t responsible for whether an Outside Service is available, accurate, lawful, or otherwise fit for your purposes."
       },
       {
-        heading: "AI Accuracy Disclaimer",
-        text: "Callacy AI does not warrant that AI Agent responses will be accurate, complete, appropriate, or free from error. AI technology is probabilistic in nature and may produce unexpected outputs. You assume all risk associated with reliance on AI-generated content, transcripts, summaries, and recommendations produced by the Platform."
+        heading: "No Endorsement Implied",
+        text: "Mentioning an Outside Service doesn’t mean we endorse or recommend it. You use Outside Services at your own risk."
       },
       {
-        heading: "Australian Consumer Law",
-        text: "Nothing in these Terms excludes, restricts, or modifies any right or remedy, or any guarantee, warranty, or other term or condition, implied or imposed by the Australian Consumer Law that cannot lawfully be excluded or limited ('Non-Excludable Guarantees'). Where Callacy AI is in breach of a Non-Excludable Guarantee and the relevant law permits Callacy AI to limit its liability, Callacy AI's liability is limited — at Callacy AI's election — to: (a) supplying the Services again; or (b) paying the cost of having the Services supplied again."
+        heading: "Telephony Carriers",
+        text: "Calls placed through the Platform travel over third-party telephone networks. Call quality, routing, and uptime can be affected by network conditions and other factors we don’t control, and we’re not liable for problems caused by our telephony partners."
       },
     ]
   },
   {
-    icon: Scale, title: "Limitation of Liability", color: "from-purple-500 to-violet-600",
+    icon: Ban, title: "Disclaimers", color: "from-amber-500 to-orange-500",
     content: [
       {
-        heading: "Exclusion of Consequential Loss",
-        text: "To the maximum extent permitted by law, Callacy AI, its affiliates, officers, directors, employees, agents, and licensors shall not be liable to you for any indirect, incidental, special, consequential, punitive, or exemplary loss or damage of any kind, including: loss of revenue or profits; loss of data or business information; loss of business opportunity; loss of goodwill or reputation; business interruption; or any other economic or intangible loss, even if Callacy AI has been advised of the possibility of such damages."
+        heading: "Provided As-Is",
+        text: "To the fullest extent the law allows, the Platform is offered “as is” and “as available,” with no promises of any kind, spoken or implied. We disclaim every implied warranty, including merchantability, fitness for a particular purpose, accuracy, completeness, and non-infringement."
       },
       {
-        heading: "Aggregate Liability Cap",
-        text: "Subject to the Non-Excludable Guarantees, Callacy AI's total aggregate liability to you under or in connection with these Terms (whether in contract, tort including negligence, statute, or otherwise) shall not exceed the greater of: (a) the total fees paid by you to Callacy AI in the twelve (12) months immediately preceding the event giving rise to the claim; or (b) AUD $500."
+        heading: "AI Output Isn’t Guaranteed",
+        text: "We don’t promise that anything an AI Agent says or produces will be accurate, complete, or appropriate. AI systems work probabilistically and can behave unexpectedly. You take on the risk of relying on any AI-generated content, transcript, summary, or recommendation from the Platform."
       },
       {
-        heading: "Essential Basis",
-        text: "You acknowledge that the limitations of liability in these Terms are an essential element of the basis on which Callacy AI makes the Platform available to you. Callacy AI would not be able to offer the Platform on the terms set out in these Terms without these limitations."
-      },
-      {
-        heading: "Exclusions from Liability Cap",
-        text: "The aggregate liability cap does not apply to: (a) death or personal injury caused by Callacy AI's negligence; (b) fraud or fraudulent misrepresentation by Callacy AI; (c) any liability that cannot be excluded or limited under Australian law; or (d) your obligation to pay fees due under these Terms."
+        heading: "Statutory Protections",
+        text: "Nothing here removes any right, guarantee, or protection that applicable consumer protection law gives you and that can’t lawfully be waived. Where such a non-waivable protection applies and the law lets us limit our liability, our liability is capped, at our choice, to either supplying the Service again or covering the cost of having it supplied again."
       },
     ]
   },
   {
-    icon: Users, title: "Indemnification", color: "from-rose-500 to-pink-600",
+    icon: Scale, title: "Limits on Our Liability", color: "from-rose-500 to-pink-500",
     content: [
       {
-        heading: "Your Indemnity",
-        text: "You agree to indemnify, defend (at Callacy AI's option), and hold harmless Callacy AI and its affiliates, officers, directors, employees, agents, and licensors from and against any and all claims, demands, proceedings, liabilities, losses, damages, penalties, fines, costs, and expenses (including reasonable legal fees) arising out of or relating to: (a) your breach of these Terms or any applicable law; (b) your Content or any AI Agent configuration you create; (c) your failure to obtain required consents for call recording or electronic messaging; (d) any claim by a third party (including a Caller or client) arising from your use of the Platform; (e) infringement of any intellectual property or other right of any person by you; or (f) any wilful misconduct or fraud by you or your personnel."
+        heading: "No Indirect Damages",
+        text: "To the extent the law allows, Callacy AI and our affiliates, officers, directors, staff, agents, and licensors won’t be liable to you for indirect, incidental, special, consequential, or punitive damages, including lost revenue, lost data, lost business opportunities, harm to reputation, or business interruption, even if we were told these losses were possible."
       },
       {
-        heading: "Indemnity Process",
-        text: "Callacy AI will notify you promptly of any claim for which indemnification is sought and will provide reasonable cooperation in the defence of that claim (at your cost). You may not settle any claim that imposes any obligation or liability on Callacy AI without Callacy AI's prior written consent, not to be unreasonably withheld."
+        heading: "Overall Cap",
+        text: "Except where the law says otherwise, our total liability to you under this agreement, whatever the legal theory, won’t go beyond the greater of: the fees you paid us in the twelve months before the claim arose, or $500."
+      },
+      {
+        heading: "Why This Matters",
+        text: "These liability limits are a core part of how we’re able to offer the Platform on these terms. Without them, we couldn’t provide the Service at this price or under these conditions."
+      },
+      {
+        heading: "Exceptions to the Cap",
+        text: "The liability cap above doesn’t apply to: death or physical injury we caused through negligence; fraud on our part; any liability the law won’t let us limit; or your obligation to pay amounts you owe us."
       },
     ]
   },
   {
-    icon: RefreshCw, title: "Suspension & Termination", color: "from-slate-500 to-zinc-600",
+    icon: Handshake, title: "Indemnification", color: "from-teal-500 to-emerald-500",
     content: [
       {
-        heading: "Termination by You",
-        text: "You may cancel your Subscription at any time via your account dashboard. Cancellation takes effect at the end of your current billing period. You will retain access to the Platform until the end of that period. Except as provided in the Refunds section, no refunds are payable for unused portions of a billing period."
+        heading: "You Cover Us",
+        text: "You agree to defend, indemnify, and hold harmless Callacy AI and our affiliates, officers, directors, staff, agents, and licensors from any claim, demand, proceeding, liability, loss, damage, penalty, fine, cost, or expense (including reasonable legal fees) tied to: your breach of these Terms or the law; your Content or any AI Agent setup you create; failing to get consent needed for recording or messaging; a third-party claim (including from a Caller or client) arising from your Platform use; your infringement of someone else’s rights; or willful misconduct or fraud by you or your team."
       },
       {
-        heading: "Suspension or Termination by Callacy AI",
-        text: "Callacy AI may suspend or terminate your access to the Platform immediately and without notice if: (a) you materially breach these Terms (including the Acceptable Use Policy) and, where the breach is capable of remedy, fail to remedy it within seven (7) days of written notice; (b) you fail to pay any amount due for more than fourteen (14) days after the due date; (c) you become insolvent, enter administration, liquidation, or any form of insolvency administration; (d) your use of the Platform creates a security risk or legal liability for Callacy AI; or (e) we are required to do so by law or court order. Callacy AI may also terminate your Subscription for any other reason by giving thirty (30) days' written notice."
-      },
-      {
-        heading: "Effect of Termination",
-        text: "Upon termination: (a) all licences granted under these Terms immediately cease; (b) you must cease all use of the Platform; (c) any outstanding fees become immediately due and payable; (d) Callacy AI will retain your data for thirty (30) days following termination (or such longer period as required by law), after which it will be permanently deleted; and (e) where termination is caused by your breach, you forfeit any right to a refund. Sections of these Terms that by their nature should survive termination will survive, including Intellectual Property, Limitation of Liability, Indemnification, and Governing Law."
+        heading: "How Claims Are Handled",
+        text: "We’ll let you know promptly about any claim covered by this section and expect reasonable cooperation from you in defending it, at your expense. You can’t settle a claim in a way that creates any obligation for us without our prior written sign-off, which we won’t withhold unreasonably."
       },
     ]
   },
   {
-    icon: AlertCircle, title: "Force Majeure", color: "from-gray-500 to-slate-600",
+    icon: XCircle, title: "Suspending or Ending Your Access", color: "from-slate-500 to-gray-600",
     content: [
       {
-        heading: "Force Majeure Events",
-        text: "Callacy AI will not be in breach of these Terms and will not be liable for any failure or delay in performing its obligations where such failure or delay is caused by circumstances beyond Callacy AI's reasonable control, including: acts of God; natural disasters; pandemic or epidemic; war; terrorism; government action or regulation; industrial action; failure of telecommunications or internet infrastructure; or failure of third-party service providers ('Force Majeure Event'). Callacy AI will use reasonable endeavours to minimise the impact of a Force Majeure Event and to resume performance as soon as practicable."
+        heading: "If You Want to Leave",
+        text: "Cancel anytime from your dashboard. Cancellation kicks in at the end of your current billing period, and you keep access until then. Outside the refund rules above, we don’t refund unused time in a billing period."
+      },
+      {
+        heading: "If We Need to Act",
+        text: "We can suspend or end your access right away, without notice, if: you materially breach these Terms (including the Acceptable Use rules) and don’t fix a fixable breach within seven days of written notice; you’re more than 14 days late on a payment; you become insolvent or enter bankruptcy or similar proceedings; your Platform use creates a security or legal risk for us; or the law or a court order requires it. We can also end your Plan for any other reason with 30 days’ written notice."
+      },
+      {
+        heading: "What Happens After Termination",
+        text: "Once your access ends: every license we’ve granted you stops immediately; you must stop using the Platform; any unpaid fees become due right away; we’ll hold your data for 30 days (or longer if the law requires) before permanently deleting it; and if we terminated you for breach, you don’t get a refund. Sections meant to survive termination, Intellectual Property, Limits on Liability, Indemnification, and Governing Law, continue to apply."
       },
     ]
   },
   {
-    icon: Globe, title: "Governing Law & Dispute Resolution", color: "from-indigo-500 to-blue-600",
+    icon: Zap, title: "Events Beyond Our Control", color: "from-yellow-500 to-amber-500",
     content: [
       {
-        heading: "Governing Law",
-        text: "These Terms and any dispute arising from or in connection with them (including non-contractual disputes) are governed by the laws of New South Wales, Australia, without regard to its conflict of law principles."
-      },
-      {
-        heading: "Dispute Resolution Process",
-        text: "If a dispute arises in connection with these Terms, the parties must: (a) within ten (10) business days of a party notifying the other of a dispute in writing, attempt in good faith to resolve the dispute through direct negotiations between senior representatives of each party; (b) if the dispute is not resolved within twenty (20) business days of the initial notice (or such longer period as the parties agree), either party may refer the dispute to mediation administered by the Resolution Institute (or a mediator agreed between the parties); and (c) if the dispute is not resolved through mediation within forty-five (45) days of appointment of the mediator, either party may commence legal proceedings."
-      },
-      {
-        heading: "Jurisdiction",
-        text: "Subject to the dispute resolution process above, each party irrevocably submits to the exclusive jurisdiction of the courts of New South Wales, Australia. Nothing prevents Callacy AI from seeking urgent injunctive or equitable relief in any court of competent jurisdiction."
-      },
-      {
-        heading: "International Users",
-        text: "If you access the Platform from outside Australia, you do so at your own initiative and are responsible for compliance with local laws. These Terms do not limit any rights that cannot be excluded under the laws of your jurisdiction."
+        heading: "When Things Go Wrong Outside Our Control",
+        text: "We won’t be in breach of these Terms, and won’t be liable, for delays or failures caused by things reasonably outside our control, natural disasters, pandemics, war, terrorism, government action, labor disputes, internet or telecom outages, or failures by our own third-party providers. We’ll make reasonable efforts to limit the impact and get back to normal as soon as we can."
       },
     ]
   },
   {
-    icon: FileText, title: "General Provisions", color: "from-slate-400 to-slate-500",
+    icon: Gavel, title: "Governing Law & Resolving Disputes", color: "from-blue-600 to-indigo-600",
     content: [
       {
-        heading: "Entire Agreement",
-        text: "These Terms, together with the Privacy Policy and any additional terms applicable to specific features or plans (including any executed order forms or Service Level Agreements), constitute the entire agreement between you and Callacy AI in relation to the Platform and supersede all prior agreements, representations, and understandings."
+        heading: "Which Law Applies",
+        text: "These Terms, and any dispute connected to them, are governed by the laws of the State of Delaware, without regard to its conflict-of-law rules."
       },
       {
-        heading: "Severability",
-        text: "If any provision of these Terms is found to be invalid, illegal, or unenforceable by a court of competent jurisdiction, that provision will be modified to the minimum extent necessary to make it enforceable, or severed if modification is not possible, without affecting the remaining provisions."
+        heading: "Working It Out",
+        text: "If a dispute comes up, both sides agree to: try to resolve it through good-faith direct talks between senior people at each company within ten business days of one side raising it in writing; if that doesn’t work within 20 business days, either side can bring in a mediator (through an organization like the American Arbitration Association or one both sides agree on); and if mediation doesn’t resolve things within 45 days of the mediator being appointed, either side can go to court."
       },
       {
-        heading: "Waiver",
-        text: "Failure by Callacy AI to enforce any provision of these Terms on any occasion does not constitute a waiver of Callacy AI's right to enforce that provision on any other occasion or any other provision at any time."
+        heading: "Where Disputes Are Heard",
+        text: "Subject to the process above, each side agrees to the exclusive jurisdiction of the state and federal courts located in Delaware. This doesn’t stop us from seeking urgent injunctive relief in any court with proper jurisdiction."
       },
       {
-        heading: "Assignment",
-        text: "You may not assign, novate, or otherwise transfer your rights or obligations under these Terms without Callacy AI's prior written consent. Callacy AI may assign its rights and obligations under these Terms to an affiliate or in connection with a merger, acquisition, or sale of assets, with written notice to you. These Terms bind and benefit the parties' respective successors and permitted assigns."
+        heading: "Using the Platform From Elsewhere",
+        text: "If you access the Platform from outside the United States, that’s your choice, and you’re responsible for following your local laws. Nothing here limits rights that can’t be waived under your jurisdiction’s laws."
+      },
+    ]
+  },
+  {
+    icon: RefreshCw, title: "Additional Terms", color: "from-gray-500 to-slate-600",
+    content: [
+      {
+        heading: "The Whole Agreement",
+        text: "These Terms, our Privacy Policy, and any extra terms tied to specific features, plans, signed order forms, or Service Level Agreements make up the complete agreement between you and us about the Platform, replacing any earlier agreements or understandings."
       },
       {
-        heading: "Notices",
-        text: "Notices to Callacy AI under these Terms must be sent to legal@callacy.com or by post to 1209 Orange Street, Suite 200, Wilmington, DE 19801, United States. Notices to you will be sent to your registered email address. Notices are effective when received."
+        heading: "If Part of This Doesn’t Hold Up",
+        text: "If a court finds part of these Terms unenforceable, that part gets narrowed just enough to make it work, or removed if that’s not possible, without affecting the rest."
       },
       {
-        heading: "No Partnership or Agency",
-        text: "Nothing in these Terms creates or implies any partnership, joint venture, agency, employment, or franchise relationship between you and Callacy AI."
+        heading: "Not Enforcing Doesn’t Mean Waiving",
+        text: "If we don’t enforce something in these Terms one time, that doesn’t stop us from enforcing it later."
+      },
+      {
+        heading: "Transferring Rights",
+        text: "You can’t transfer your rights or duties under these Terms without our written okay. We can transfer ours to an affiliate or as part of a merger, acquisition, or sale, and we’ll let you know if we do. These Terms apply to both sides’ successors and permitted assigns."
+      },
+      {
+        heading: "Getting in Touch",
+        text: "Send legal notices to us at legal@callacy.com or by mail to 1209 Orange Street, Suite 200, Wilmington, Delaware 19801. We’ll send notices to you at the email on your account. Notices count as received once delivered."
+      },
+      {
+        heading: "No Partnership Implied",
+        text: "Nothing here makes you our partner, joint venturer, agent, employee, or franchisee, or vice versa."
       },
     ]
   },
@@ -349,8 +358,8 @@ const sections: TermSection[] = [
 export default function Terms() {
   return (
     <PublicPageLayout
-      title="Terms of Service – Callacy AI | Governed by NSW Law"
-      description="Callacy AI Terms of Service — the legally binding agreement governing your use of the Callacy AI platform. Governed by the laws of New South Wales, Australia. Last updated April 2026."
+      title="Terms of Service – Callacy AI, Inc. | Governed by Delaware Law"
+      description="Callacy AI Terms of Service — the binding agreement governing your use of the Callacy AI platform. Governed by the laws of the State of Delaware. Last updated August 2026."
     >
       {/* ── Hero ── */}
       <section aria-label="Terms of Service" className="relative py-24 px-4">
@@ -358,21 +367,32 @@ export default function Terms() {
           <motion.div initial="initial" animate="animate" variants={stagger}>
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
               <FileText className="w-4 h-4" />
-              Last updated: 13 April 2026
+              Last updated: 15 August 2026
             </motion.div>
             <motion.h1 variants={fadeInUp} className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
               Terms of{" "}
               <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">Service</span>
             </motion.h1>
+            <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto mb-2">
+              Callacy AI, Inc.
+            </motion.p>
             <motion.p variants={fadeInUp} className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-              These Terms constitute a legally binding agreement between you and Callacy AI. Please read them carefully before using the Platform.
+              Please read these Terms of Service closely before you use any part of the Callacy AI platform. They form a binding contract between you and us.
             </motion.p>
             <motion.p variants={fadeInUp} className="text-sm text-muted-foreground max-w-2xl mx-auto">
-              Governed by the laws of New South Wales, Australia. By using the Platform, you agree to these Terms.
+              Governing law: State of Delaware, United States. By using the Platform, you accept these Terms.
             </motion.p>
           </motion.div>
         </div>
       </section>
+
+      {/* Scoped to this page rather than global, so other pages keep their
+          existing jump behaviour. Respects reduced-motion preferences. */}
+      <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          html { scroll-behavior: smooth; }
+        }
+      `}</style>
 
       {/* ── Table of Contents ── */}
       <section className="pb-8 px-4">
@@ -387,7 +407,12 @@ export default function Terms() {
               {sections.map((s, i) => (
                 <li key={s.title} className="flex items-start gap-2">
                   <span className="text-primary font-medium shrink-0">{i + 1}.</span>
-                  <span>{s.title}</span>
+                  <a
+                    href={`#${slugify(s.title)}`}
+                    className="rounded-sm hover:text-primary hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  >
+                    {s.title}
+                  </a>
                 </li>
               ))}
             </ol>
@@ -398,9 +423,10 @@ export default function Terms() {
       {/* ── Sections ── */}
       <section className="py-4 px-4 pb-24">
         <div className="max-w-4xl mx-auto space-y-6">
+          {/* scroll-mt on each card clears the fixed header when jumped to from the contents list. */}
           {sections.map((section, i) => (
-            <motion.div key={section.title} initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger}
-              className="bg-white/60 dark:bg-white/5 rounded-2xl border border-slate-200/50 dark:border-white/10 overflow-hidden">
+            <motion.div key={section.title} id={slugify(section.title)} initial="initial" whileInView="animate" viewport={{ once: true }} variants={stagger}
+              className="scroll-mt-24 bg-white/60 dark:bg-white/5 rounded-2xl border border-slate-200/50 dark:border-white/10 overflow-hidden">
               <div className="flex items-center gap-4 p-6 border-b border-slate-200/50 dark:border-white/10">
                 <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${section.color} flex items-center justify-center shrink-0 shadow-md`}>
                   <section.icon className="w-5 h-5 text-white" aria-hidden="true" />
@@ -424,13 +450,13 @@ export default function Terms() {
             <div className="flex gap-4">
               <Mail className="w-6 h-6 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <h3 className="font-semibold mb-1">Legal Questions?</h3>
+                <h3 className="font-semibold mb-1">Questions About These Terms?</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   For legal enquiries regarding these Terms, contact our legal team:
                 </p>
                 <div className="text-sm space-y-1 text-muted-foreground">
                   <p><strong className="text-foreground">Email:</strong> <a href="mailto:legal@callacy.com" className="text-primary hover:underline">legal@callacy.com</a></p>
-                  <p><strong className="text-foreground">Postal:</strong> Legal Team, Callacy AI, 1209 Orange Street, Suite 200, Wilmington, DE 19801, United States</p>
+                  <p><strong className="text-foreground">Mail:</strong> Legal Team, Callacy AI, Inc., 1209 Orange Street, Suite 200, Wilmington, Delaware 19801</p>
                 </div>
               </div>
             </div>
@@ -440,7 +466,7 @@ export default function Terms() {
           <motion.div initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}
             className="text-center py-4">
             <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              These Terms of Service are governed by the laws of New South Wales, Australia. Last updated 13 April 2026. These Terms supersede all prior versions. If you have any questions, contact <a href="mailto:legal@callacy.com" className="text-primary hover:underline">legal@callacy.com</a>.
+              These Terms of Service are governed by the laws of the State of Delaware. Last updated August 15, 2026. This version replaces all earlier versions. If you have any questions, contact <a href="mailto:legal@callacy.com" className="text-primary hover:underline">legal@callacy.com</a>.
             </p>
           </motion.div>
         </div>
