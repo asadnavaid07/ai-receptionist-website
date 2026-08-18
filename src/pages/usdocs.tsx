@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -59,7 +59,10 @@ import {
   PhoneCall,
   Download,
   Filter,
-  Activity
+  Activity,
+  Search,
+  Menu,
+  X
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PublicHeader from "@/components/layout/public-header";
@@ -242,6 +245,15 @@ const navigation: NavItem[] = [
   },
 ];
 
+const LANGUAGE_LABELS: Record<string, string> = {
+  javascript: "JavaScript",
+  python: "Python",
+  curl: "cURL",
+  bash: "Shell",
+  json: "JSON",
+  "response-json": "Response",
+};
+
 function CodeBlock({ code, language, section }: { code: string; language: string; section?: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -254,42 +266,38 @@ function CodeBlock({ code, language, section }: { code: string; language: string
   const testId = section ? `button-copy-${section}-${language}` : `button-copy-${language}`;
 
   return (
-    <div className="relative group">
-      <pre className="bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm font-mono border border-gray-800">
-        <code>{code}</code>
-      </pre>
-      <Button
-        size="sm"
-        variant="ghost"
-        className="absolute top-2 right-2 h-8 w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gray-800 hover:bg-gray-700 text-gray-300"
-        onClick={copyToClipboard}
-        data-testid={testId}
-      >
-        {copied ? <Check className="h-4 w-4 text-green-400" /> : <Copy className="h-4 w-4" />}
-      </Button>
+    <div className="docs-code">
+      <div className="docs-code-head">
+        <span className="docs-code-lang">{LANGUAGE_LABELS[language] ?? language}</span>
+        <button
+          type="button"
+          className="docs-code-copy"
+          onClick={copyToClipboard}
+          data-testid={testId}
+          aria-label={copied ? "Code copied" : "Copy code"}
+        >
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <pre className="docs-code-body"><code>{code}</code></pre>
     </div>
   );
 }
 
 function MethodBadge({ method }: { method: string }) {
-  const colors: Record<string, string> = {
-    GET: "bg-green-500/20 text-green-400 border-green-500/30",
-    POST: "bg-red-500/20 text-red-400 border-red-500/30",
-    PATCH: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
-    DELETE: "bg-red-500/20 text-red-400 border-red-500/30",
-  };
   return (
-    <Badge className={cn("font-mono font-semibold", colors[method] || "bg-gray-500/20 text-gray-400")}>
+    <span className="docs-method" data-method={method}>
       {method}
-    </Badge>
+    </span>
   );
 }
 
-function EndpointCard({ 
-  method, 
-  path, 
-  description, 
-  requestBody, 
+function EndpointCard({
+  method,
+  path,
+  description,
+  requestBody,
   responseBody,
   jsCode,
   pythonCode,
@@ -310,44 +318,39 @@ function EndpointCard({
   const section = sectionId || path.replace(/[/:]/g, '-').replace(/^-/, '');
 
   return (
-    <Card className="bg-gray-900 border-gray-800 mb-6">
+    <div className="docs-endpoint" data-open={isOpen ? "true" : undefined}>
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CollapsibleTrigger asChild>
-          <CardHeader 
-            className="cursor-pointer hover:bg-gray-800/50 transition-colors"
-            data-testid={`trigger-${section}`}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <MethodBadge method={method} />
-                <code className="text-sm font-mono text-gray-300">{path}</code>
-              </div>
-              {isOpen ? <ChevronDown className="h-5 w-5 text-gray-400" /> : <ChevronRight className="h-5 w-5 text-gray-400" />}
-            </div>
-            <p className="text-sm text-gray-400 mt-2">{description}</p>
-          </CardHeader>
+          <button type="button" className="docs-endpoint-head" data-testid={`trigger-${section}`}>
+            <span className="flex w-full items-center gap-3">
+              <MethodBadge method={method} />
+              <code className="docs-endpoint-path">{path}</code>
+              <ChevronDown className={cn("docs-endpoint-caret", !isOpen && "-rotate-90")} />
+            </span>
+            <span className="docs-endpoint-desc">{description}</span>
+          </button>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <CardContent className="pt-0">
+          <div className="docs-endpoint-body">
             {requestBody && (
               <div className="mb-6">
-                <h4 className="text-sm font-semibold text-gray-300 mb-2">Request Body</h4>
+                <h4 className="docs-field-label">Request Body</h4>
                 <CodeBlock code={requestBody} language="json" section={section} />
               </div>
             )}
 
             <div className="mb-6">
-              <h4 className="text-sm font-semibold text-gray-300 mb-2">Response</h4>
+              <h4 className="docs-field-label">Response</h4>
               <CodeBlock code={responseBody} language="response-json" section={section} />
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold text-gray-300 mb-2">Code Examples</h4>
+              <h4 className="docs-field-label">Code Examples</h4>
               <Tabs defaultValue="javascript" className="w-full">
-                <TabsList className="bg-gray-800 border-gray-700">
-                  <TabsTrigger value="javascript" className="data-[state=active]:bg-gray-700" data-testid={`tab-${section}-javascript`}>JavaScript</TabsTrigger>
-                  <TabsTrigger value="python" className="data-[state=active]:bg-gray-700" data-testid={`tab-${section}-python`}>Python</TabsTrigger>
-                  <TabsTrigger value="curl" className="data-[state=active]:bg-gray-700" data-testid={`tab-${section}-curl`}>cURL</TabsTrigger>
+                <TabsList className="docs-tabs">
+                  <TabsTrigger value="javascript" className="docs-tab" data-testid={`tab-${section}-javascript`}>JavaScript</TabsTrigger>
+                  <TabsTrigger value="python" className="docs-tab" data-testid={`tab-${section}-python`}>Python</TabsTrigger>
+                  <TabsTrigger value="curl" className="docs-tab" data-testid={`tab-${section}-curl`}>cURL</TabsTrigger>
                 </TabsList>
                 <TabsContent value="javascript" className="mt-3">
                   <CodeBlock code={jsCode} language="javascript" section={section} />
@@ -360,14 +363,247 @@ function EndpointCard({
                 </TabsContent>
               </Tabs>
             </div>
-          </CardContent>
+          </div>
         </CollapsibleContent>
       </Collapsible>
-    </Card>
+    </div>
   );
 }
 
-function DocsSidebar({ activeSection, onSectionChange }: { activeSection: string; onSectionChange: (id: string) => void }) {
+/* ---------- Documentation shell: top bar, sidebar, on-this-page rail ---------- */
+
+const sectionIndex: Record<string, { group: string; label: string }> = (() => {
+  const map: Record<string, { group: string; label: string }> = {};
+  const walk = (items: NavItem[], group: string) => {
+    items.forEach((item) => {
+      if (item.type === "group-header" && item.groupItems) {
+        walk(item.groupItems, item.label);
+        return;
+      }
+      map[item.id] = { group, label: item.label };
+      item.children?.forEach((child) => {
+        map[child.id] = { group: item.label, label: child.label };
+      });
+    });
+  };
+  walk(navigation, "Documentation");
+  return map;
+})();
+
+function matchesQuery(item: NavItem, query: string): boolean {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  if (item.label.toLowerCase().includes(q)) return true;
+  if (item.children?.some((c) => c.label.toLowerCase().includes(q))) return true;
+  if (item.groupItems?.some((gi) => matchesQuery(gi, query))) return true;
+  return false;
+}
+
+/** The public header is content-sized, so every docs offset is measured from it. */
+function useHeaderHeight() {
+  const [height, setHeight] = useState(72);
+
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>("nav.fixed.top-0");
+    if (!header) return;
+    const measure = () => setHeight(Math.round(header.getBoundingClientRect().height) || 72);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  return height;
+}
+
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return <div className="docs-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />;
+}
+
+function DocsTopBar({
+  query,
+  onQueryChange,
+  navOpen,
+  onToggleNav,
+}: {
+  query: string;
+  onQueryChange: (v: string) => void;
+  navOpen: boolean;
+  onToggleNav: () => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing = !!target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+      if (e.key === "/" && !typing) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+      if (e.key === "Escape" && document.activeElement === inputRef.current) {
+        onQueryChange("");
+        inputRef.current?.blur();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onQueryChange]);
+
+  return (
+    <div className="docs-topbar" data-testid="docs-topbar">
+      <div className="mx-auto flex h-full max-w-[1600px] items-center gap-3 px-4 md:px-6">
+        <button
+          onClick={onToggleNav}
+          className="docs-icon-btn lg:hidden"
+          aria-label={navOpen ? "Close documentation navigation" : "Open documentation navigation"}
+          aria-expanded={navOpen}
+          data-testid="button-toggle-docs-nav"
+        >
+          {navOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
+
+        <div className="flex shrink-0 items-center gap-2.5">
+          <span className="docs-brand-chip">
+            <Book className="h-[15px] w-[15px]" />
+          </span>
+          <span className="docs-brand-name">Callacy Documentation</span>
+          <span className="docs-badge hidden sm:inline">v7.3</span>
+        </div>
+
+        <div className="relative mx-auto hidden w-full max-w-lg md:block">
+          <Search className="docs-search-icon" />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value)}
+            placeholder="Search documentation..."
+            aria-label="Search documentation navigation"
+            data-testid="input-docs-search"
+            className="docs-search"
+          />
+          <kbd className="docs-kbd hidden lg:block">/</kbd>
+        </div>
+
+        <div className="ml-auto shrink-0 md:ml-0">
+          <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
+            <Button size="sm" className="docs-cta" data-testid="button-get-started">
+              <span className="hidden sm:inline">Get API Key</span>
+              <span className="sm:hidden">API Key</span>
+              <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+            </Button>
+          </a>
+        </div>
+      </div>
+      <ScrollProgress />
+    </div>
+  );
+}
+
+function OnThisPage({ sectionKey }: { sectionKey: string }) {
+  const [headings, setHeadings] = useState<{ id: string; text: string; level: number }[]>([]);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const root = document.getElementById("main-content");
+    if (!root) return;
+    const found = Array.from(root.querySelectorAll<HTMLElement>("h2, h3"))
+      .filter((el) => (el.textContent || "").trim().length > 1)
+      .map((el, i) => {
+        const text = (el.textContent || "").trim();
+        if (!el.id) {
+          const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+          el.id = `toc-${i}-${slug || "section"}`;
+        }
+        return { id: el.id, text, level: el.tagName === "H3" ? 3 : 2 };
+      });
+    setHeadings(found);
+    setActive(found[0]?.id ?? "");
+  }, [sectionKey]);
+
+  useEffect(() => {
+    if (headings.length === 0) return;
+    const onScroll = () => {
+      let current = headings[0].id;
+      for (const h of headings) {
+        const el = document.getElementById(h.id);
+        if (el && el.getBoundingClientRect().top <= 180) current = h.id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [headings]);
+
+  if (headings.length === 0) return null;
+
+  return (
+    <aside className="docs-toc docs-scroll" aria-label="On this page" data-testid="docs-on-this-page">
+      <p className="docs-rail-label">
+        <span className="docs-rail-dash" aria-hidden="true" />
+        On this page
+      </p>
+      <ul className="docs-toc-list">
+        {headings.map((h) => (
+          <li key={h.id}>
+            <a
+              href={`#${h.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(h.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="docs-toc-link"
+              data-level={h.level}
+              data-active={active === h.id ? "true" : undefined}
+            >
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="docs-toc-top">
+        <ChevronUp className="h-3.5 w-3.5" />
+        Back to top
+      </button>
+    </aside>
+  );
+}
+
+function DocsSidebar({
+  activeSection,
+  onSectionChange,
+  query,
+  navOpen,
+  onClose,
+}: {
+  activeSection: string;
+  onSectionChange: (id: string) => void;
+  query: string;
+  navOpen: boolean;
+  onClose: () => void;
+}) {
   const [expandedSections, setExpandedSections] = useState<string[]>([
     "api-reference-group", "agents", "calls",
     "quotes", "invoices", "pricing-engine", "automation-engine", "ai-receptionist"
@@ -379,119 +615,105 @@ function DocsSidebar({ activeSection, onSectionChange }: { activeSection: string
     );
   };
 
-  const renderNavItem = (item: NavItem, indent = false) => (
-    <div key={item.id}>
-      <button
-        onClick={() => {
-          if (!item.children && !item.groupItems) onSectionChange(item.id);
-          if (item.children || item.groupItems) toggleSection(item.id);
-        }}
-        className={cn(
-          "w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors",
-          indent ? "pl-4" : "",
-          activeSection === item.id
-            ? "bg-primary text-white"
-            : "text-gray-300 hover:bg-gray-800 hover:text-white"
+  const isSearching = query.trim().length > 0;
+  const q = query.trim().toLowerCase();
+
+  const renderNavItem = (item: NavItem) => {
+    const hasChildren = Boolean(item.children?.length);
+    const isOpen = isSearching || expandedSections.includes(item.id);
+    const childActive = item.children?.some(c => c.id === activeSection);
+    const isActive = activeSection === item.id;
+    const visibleChildren = isSearching
+      ? (item.children ?? []).filter(c =>
+          item.label.toLowerCase().includes(q) || c.label.toLowerCase().includes(q))
+      : item.children ?? [];
+
+    return (
+      <div key={item.id}>
+        <button
+          onClick={() => {
+            if (!hasChildren) onSectionChange(item.id);
+            else toggleSection(item.id);
+          }}
+          className="docs-nav-item"
+          data-active={isActive ? "true" : undefined}
+          data-branch={childActive ? "true" : undefined}
+          data-testid={`link-${item.id}`}
+          aria-label={item.label}
+          aria-current={isActive ? "page" : undefined}
+          aria-expanded={hasChildren ? isOpen : undefined}
+        >
+          <item.icon className="docs-nav-icon" />
+          <span className="truncate text-left">{item.label}</span>
+          {hasChildren && (
+            <ChevronRight className={cn("docs-nav-caret", isOpen && "rotate-90")} />
+          )}
+        </button>
+        {hasChildren && isOpen && visibleChildren.length > 0 && (
+          <div className="docs-nav-rail">
+            {visibleChildren.map((child) => (
+              <button
+                key={child.id}
+                onClick={() => onSectionChange(child.id)}
+                className="docs-nav-child"
+                data-active={activeSection === child.id ? "true" : undefined}
+                data-testid={`link-${child.id}`}
+                aria-label={child.label}
+                aria-current={activeSection === child.id ? "page" : undefined}
+              >
+                {child.method && (
+                  <span className="docs-nav-method" data-method={child.method}>
+                    {child.method}
+                  </span>
+                )}
+                <span className="truncate text-left">{child.label}</span>
+              </button>
+            ))}
+          </div>
         )}
-        data-testid={`link-${item.id}`}
-        aria-label={item.label}
-        aria-current={activeSection === item.id ? "page" : undefined}
-      >
-        <div className="flex items-center gap-2">
-          <item.icon className="h-4 w-4" />
-          {item.label}
-        </div>
-        {(item.children || item.groupItems) && (
-          expandedSections.includes(item.id)
-            ? <ChevronDown className="h-4 w-4" />
-            : <ChevronRight className="h-4 w-4" />
-        )}
-      </button>
-      {item.children && expandedSections.includes(item.id) && (
-        <div className={cn("mt-1 space-y-1", indent ? "ml-10" : "ml-6")}>
-          {item.children.map((child) => (
-            <button
-              key={child.id}
-              onClick={() => onSectionChange(child.id)}
-              className={cn(
-                "w-full flex items-center gap-2 px-3 py-1.5 rounded text-sm transition-colors",
-                activeSection === child.id
-                  ? "bg-gray-800 text-white"
-                  : "text-gray-400 hover:bg-gray-800/50 hover:text-gray-200"
-              )}
-              data-testid={`link-${child.id}`}
-              aria-label={child.label}
-              aria-current={activeSection === child.id ? "page" : undefined}
-            >
-              {child.method && (
-                <span className={cn(
-                  "text-xs font-mono",
-                  child.method === "GET" && "text-green-400",
-                  child.method === "POST" && "text-red-400",
-                  child.method === "PATCH" && "text-yellow-400",
-                  child.method === "DELETE" && "text-red-400",
-                )}>
-                  {child.method}
-                </span>
-              )}
-              {child.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+      </div>
+    );
+  };
+
+  const groups: { label: string; items: NavItem[] }[] = [];
+  navigation.forEach((item) => {
+    if (item.type === "group-header" && item.groupItems) {
+      groups.push({ label: item.label, items: [...item.groupItems] });
+      return;
+    }
+    const platform = groups.find(g => g.label === "Platform");
+    if (platform) platform.items.push(item);
+    else groups.push({ label: "Platform", items: [item] });
+  });
+
+  const filteredGroups = groups
+    .map(g => ({ label: g.label, items: g.items.filter(i => matchesQuery(i, query)) }))
+    .filter(g => g.items.length > 0);
 
   return (
-    <aside
-      className="hidden md:flex w-64 bg-gray-900 border-r border-gray-800 fixed left-0 top-16 bottom-0 overflow-hidden flex-col z-40"
-      data-testid="docs-sidebar"
-      role="complementary"
-      aria-label="Documentation sidebar"
-    >
-      <div className="p-4 border-b border-gray-800">
-        <h2 className="text-lg font-bold text-white">Callacy Documentation</h2>
-        <p className="text-sm text-gray-500 mt-1">v7.3</p>
-      </div>
-      <ScrollArea className="flex-1">
-        <nav className="p-4 space-y-1" aria-label="Documentation navigation" role="navigation">
-          {navigation.map((item) => {
-            if (item.type === "group-header" && item.groupItems) {
-              const isOpen = expandedSections.includes(item.id);
-              return (
-                <div key={item.id} className="mb-1">
-                  <button
-                    onClick={() => toggleSection(item.id)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-gray-200 hover:bg-gray-800 transition-colors"
-                    data-testid={`link-${item.id}`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <item.icon className="h-4 w-4 text-primary" />
-                      {item.label}
-                    </div>
-                    {isOpen ? <ChevronDown className="h-4 w-4 text-gray-400" /> : <ChevronRight className="h-4 w-4 text-gray-400" />}
-                  </button>
-                  {isOpen && (
-                    <div className="mt-1 ml-2 pl-2 border-l border-gray-700 space-y-1">
-                      {item.groupItems.map(gi => renderNavItem(gi, true))}
-                    </div>
-                  )}
+    <>
+      {navOpen && <div className="docs-backdrop lg:hidden" onClick={onClose} aria-hidden="true" />}
+      <aside
+        className={cn("docs-sidebar", navOpen ? "translate-x-0" : "invisible -translate-x-full lg:visible lg:translate-x-0")}
+        data-testid="docs-sidebar"
+        role="complementary"
+        aria-label="Documentation sidebar"
+      >
+        <ScrollArea className="flex-1">
+          <nav className="px-3 pb-10 pt-6" aria-label="Documentation navigation" role="navigation">
+            {filteredGroups.map((group) => (
+              <div key={group.label} className="mb-6">
+                <p className="docs-nav-group">{group.label}</p>
+                <div className="space-y-0.5">
+                  {group.items.map(item => renderNavItem(item))}
                 </div>
-              );
-            }
-            return renderNavItem(item);
-          })}
-        </nav>
-      </ScrollArea>
-      <div className="p-4 border-t border-gray-800">
-        <a href="https://app.callacy.com/signup" target="_blank" rel="noopener noreferrer">
-          <Button className="w-full bg-gradient-to-r from-primary to-rose-600 hover:opacity-90" data-testid="button-get-started">
-            Get API Key
-            <ExternalLink className="w-4 h-4 ml-2" />
-          </Button>
-        </a>
-      </div>
-    </aside>
+              </div>
+            ))}
+            {filteredGroups.length === 0 && <p className="docs-nav-empty">No matching pages.</p>}
+          </nav>
+        </ScrollArea>
+      </aside>
+    </>
   );
 }
 
@@ -928,11 +1150,22 @@ function useSectionSEO(activeSection: string) {
 
 export default function DocsPage() {
   const [activeSection, setActiveSection] = useState("getting-started");
+  const [navQuery, setNavQuery] = useState("");
+  const [navOpen, setNavOpen] = useState(false);
   const baseUrl = typeof window !== 'undefined' ? window.location.origin : "https://app.callacy.com";
   useSectionSEO(activeSection);
 
+  const headerHeight = useHeaderHeight();
+  const shellVars = { "--docs-header-h": `${headerHeight}px` } as CSSProperties;
+
+  const handleSectionChange = (id: string) => {
+    setActiveSection(id);
+    setNavOpen(false);
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <div className="min-h-screen bg-gray-950">
+    <div className="docs-shell min-h-screen" style={shellVars}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
@@ -940,10 +1173,32 @@ export default function DocsPage() {
         Skip to main content
       </a>
       <PublicHeader />
-      <DocsSidebar activeSection={activeSection} onSectionChange={setActiveSection} />
-      
-      <div className="md:ml-64 pt-16 min-h-screen flex flex-col">
-        <main className="flex-1 p-4 md:p-8 max-w-5xl" role="main" aria-label="Documentation content" id="main-content">
+      <DocsTopBar
+        query={navQuery}
+        onQueryChange={setNavQuery}
+        navOpen={navOpen}
+        onToggleNav={() => setNavOpen(o => !o)}
+      />
+      <DocsSidebar
+        activeSection={activeSection}
+        onSectionChange={handleSectionChange}
+        query={navQuery}
+        navOpen={navOpen}
+        onClose={() => setNavOpen(false)}
+      />
+
+      <div className="docs-body flex min-h-screen flex-col lg:ml-[17rem]">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-1 gap-14 px-5 md:px-10">
+          <main
+            className="docs-prose min-w-0 flex-1 py-12 xl:max-w-3xl"
+            role="main"
+            aria-label="Documentation content"
+            id="main-content"
+          >
+            <p className="docs-eyebrow">
+              <span className="docs-rail-dash" aria-hidden="true" />
+              {sectionIndex[activeSection]?.group ?? "Documentation"}
+            </p>
           <motion.div
             key={activeSection}
             initial={{ opacity: 0, y: 20 }}
@@ -8976,15 +9231,18 @@ Use this to calculate relative dates (tomorrow, next week, etc.).`}
             )}
 
           </motion.div>
-        </main>
-        
-        <footer className="border-t border-gray-800 bg-gray-900 px-8 py-6 mt-auto">
-          <div className="flex items-center justify-between text-sm text-gray-500">
+          </main>
+
+          <OnThisPage sectionKey={activeSection} />
+        </div>
+
+        <footer className="docs-footer">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-3 text-[13px] sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {new Date().getFullYear()} Callacy AI. All rights reserved.</p>
             <div className="flex items-center gap-6">
-              <Link href="/" className="hover:text-gray-300 transition-colors">Home</Link>
-              <Link href="/pricing" className="hover:text-gray-300 transition-colors">Pricing</Link>
-              <a href="mailto:support@callacy.com" className="hover:text-gray-300 transition-colors">Support</a>
+              <Link href="/" className="transition-colors hover:text-gray-300">Home</Link>
+              <Link href="/pricing" className="transition-colors hover:text-gray-300">Pricing</Link>
+              <a href="mailto:support@callacy.com" className="transition-colors hover:text-gray-300">Support</a>
             </div>
           </div>
         </footer>

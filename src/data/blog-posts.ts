@@ -588,9 +588,9 @@ export const blogPosts = [
     
   },
   {
-    slug: "/blog/ai-outbound-calling-software-for-business",
-    title: "Top-Rated AI Outbound Calling Software for Business (2026 Guide)",
-    excerpt: "Find the best AI outbound calling tools for automating sales conversations and boosting productivity. Compare Retell AI, Bland AI, Synthflow, and more.",
+    slug: "/blog/ai-outbound-calling-software-agent-software",
+    title: "Top-Rated AI Outbound Calling Software Agent for Business (2026 Guide)",
+    excerpt: "Compare the best AI outbound calling agents of 2026. Automate sales calls, scheduling, and CRM sync to scale your outreach.",
     icon: Phone,
     color: "from-blue-500 to-cyan-500",
     category: "Phone Resources",

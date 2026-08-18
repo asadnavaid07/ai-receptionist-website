@@ -216,7 +216,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Outbound Follow-Ups and Customer Engagement</h3>
                 <p>
-                  Outbound use cases — lead re-engagement, appointment reminders, payment follow-ups, and surveys — fall into a separate category from inbound use cases. Some platforms are optimised for one direction over the other, so verify outbound capability explicitly if that's your use case. For a side-by-side comparison of the leading outbound platforms, see our guide to <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software for business</Link>.
+                  Outbound use cases — lead re-engagement, appointment reminders, payment follow-ups, and surveys — fall into a separate category from inbound use cases. Some platforms are optimised for one direction over the other, so verify outbound capability explicitly if that's your use case. For a side-by-side comparison of the leading outbound platforms, see our guide to <Link href="/blog/ai-outbound-calling-software-agent-software" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software for business</Link>.
                 </p>
 
                 {/* Section 3 */}

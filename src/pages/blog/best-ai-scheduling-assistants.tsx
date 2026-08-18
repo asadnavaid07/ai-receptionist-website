@@ -215,7 +215,7 @@ export default function BestAISchedulingAssistants() {
 
                 <h3>Best AI Scheduling Tool for Sales Teams</h3>
                 <p>
-                  US sales teams need scheduling that lives inside email threads where the actual deal conversation is happening, not behind a booking link the prospect has to visit. Calendly remains the fastest way to book inbound ($6.75/user/month and up). Scheduler by Cirrus Insight is built for sales teams to schedule inside Salesforce. Carly ($20/month) handles scheduling email threads for sales conversations that don't fit the booking-link workflow. For sales teams that also need to automate outbound calls alongside scheduling, <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software</Link> pairs well with any scheduling stack.
+                  US sales teams need scheduling that lives inside email threads where the actual deal conversation is happening, not behind a booking link the prospect has to visit. Calendly remains the fastest way to book inbound ($6.75/user/month and up). Scheduler by Cirrus Insight is built for sales teams to schedule inside Salesforce. Carly ($20/month) handles scheduling email threads for sales conversations that don't fit the booking-link workflow. For sales teams that also need to automate outbound calls alongside scheduling, <Link href="/blog/ai-outbound-calling-software-agent-software" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software</Link> pairs well with any scheduling stack.
                 </p>
 
                 <h3>Best AI Scheduling Assistant for Healthcare and Service Businesses</h3>

@@ -69,7 +69,7 @@ const WhatIsAnAIVoiceAgent = lazy(() => import("@/pages/blog/what-is-an-ai-voice
 const BestAIPhoneCallAgentWithBackgroundNoise = lazy(() => import("@/pages/blog/best-ai-phone-call-agent-with-background-noise"))
 const WhatIsAIPoweredSchedulingSoftware = lazy(() => import("@/pages/blog/what-is-ai-powered-scheduling-software"))
 const FiveDisadvantagesOfAI = lazy(() => import("@/pages/blog/5-disadvantages-of-ai"))
-const TopRatedAIOutboundCallingSoftware = lazy(() => import("@/pages/blog/top-rated-ai-outbound-calling-software-for-business"))
+const AIOutboundCallingSoftwareAgent = lazy(() => import("@/pages/blog/ai-outbound-calling-software-agent-software"))
 const AICallAutomationInAustralia = lazy(() => import("@/pages/blog/ai-call-automation-in-australia"))
 const BestAIPhoneAgentServicesForSmallBusinesses = lazy(() => import("@/pages/blog/best-ai-phone-agent-services-for-small-businesses"))
 const BestAIReceptionistServicesInMelbourne = lazy(() => import("@/pages/blog/best-ai-receptionist-services-in-melbourne"))
@@ -985,8 +985,7 @@ export default function App() {
           {/* <Route path="/au/blog/what-is-ai-powered-scheduling-software">{() => <WhatIsAIPoweredSchedulingSoftware />}</Route> */}
           <Route path="/blog/disadvantages-of-ai">{() => <FiveDisadvantagesOfAI />}</Route>
           <Route path="/blog/5-disadvantages-of-ai">{() => <FiveDisadvantagesOfAI />}</Route>
-          {/* <Route path="/blog/top-rated-ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route> */}
-          <Route path="/blog/ai-outbound-calling-software-for-business">{() => <TopRatedAIOutboundCallingSoftware />}</Route>
+          <Route path="/blog/ai-outbound-calling-software-agent-software">{() => <AIOutboundCallingSoftwareAgent />}</Route>
           <Route path="/au/blog/ai-call-automation-in-australia">{() => <AICallAutomationInAustralia />}</Route>
           <Route path="/au/blog/best-ai-phone-agent-services-for-small-businesses">{() => <BestAIPhoneAgentServicesForSmallBusinesses />}</Route>
           <Route path="/au/blog/best-ai-receptionist-services-in-melbourne">{() => <BestAIReceptionistServicesInMelbourne />}</Route>

@@ -466,7 +466,7 @@ export default function USIranWarSupplyChainDisruption() {
               becoming one of the more practical tools businesses have for managing a crisis like this one.
             </p>
             <p className={p}>
-              <Link href="/blog/ai-outbound-calling-software-for-business" className={link}>Outbound AI</Link>{" "}
+              <Link href="/blog/ai-outbound-calling-software-agent-software" className={link}>Outbound AI</Link>{" "}
               refers to AI-driven voice and messaging agents that a business uses to proactively reach out to
               customers, rather than waiting for customers to call in. Instead of a support team scrambling
               to return hundreds of calls about delayed shipments, an{" "}

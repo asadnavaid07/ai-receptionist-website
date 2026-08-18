@@ -1270,3 +1270,812 @@
     width: var(--line-w, 100%);
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Documentation shell (/docs, /au/docs)
+
+   Three jobs:
+
+   1. Layout. The public header is content-sized, so the docs bar, sidebar and
+      content column hang off `--docs-header-h`, which the page measures at
+      runtime. Nothing here assumes a fixed header height.
+
+   2. Theming. Light is the default; `.dark` (the class written to <html> by the
+      theme toggle in the public header) swaps the token block. Every docs
+      surface reads from these tokens, so both themes are first-class.
+
+   3. Re-skinning. The docs bodies are thousands of lines of hand-written
+      `bg-gray-900` / `text-white` / `border-gray-800` markup — written for a
+      permanently dark page — plus ~112 `bg-primary/20`-style classes Tailwind
+      never emits (`--primary` is a whole hsl() colour, so opacity modifiers on
+      it drop out; see the note by --viz-rgb above). Rather than rewrite every
+      element across two 9k-line files, those class names are remapped onto the
+      tokens below via attribute selectors, which flip with the theme.
+
+   All of it is scoped to `.docs-shell`; the rest of the site is untouched.
+   ───────────────────────────────────────────────────────────────────────────── */
+.docs-shell {
+  --docs-header-h: 72px;
+  --docs-bar-h: 56px;
+  --docs-top: calc(var(--docs-header-h) + var(--docs-bar-h));
+
+  /* Light theme */
+  --docs-bg: #ffffff;
+  --docs-chrome: rgba(255, 255, 255, 0.82);
+  --docs-rail: #fbfbfc;
+  --docs-surface: #fcfcfd;
+  --docs-surface-2: #f4f4f5;
+  --docs-surface-3: #e9e9ec;
+  --docs-code-bg: #f7f7f9;
+  --docs-border: #e6e6e9;
+  --docs-border-strong: #d6d6da;
+  --docs-hover: rgba(9, 9, 11, 0.045);
+
+  --docs-fg: #09090b;
+  --docs-fg-2: #27272a;
+  --docs-fg-3: #52525b;
+  --docs-fg-4: #7c7c86;
+
+  --docs-green: #15803d;
+  --docs-blue: #1d4ed8;
+  --docs-amber: #a16207;
+  --docs-red: #b91c1c;
+  --docs-purple: #6d28d9;
+  --docs-indigo: #4338ca;
+  --docs-orange: #c2410c;
+  --docs-emerald: #047857;
+  --docs-rose: #be123c;
+
+  --docs-glow: rgb(var(--viz-rgb) / 0.06);
+  --docs-dot: rgba(9, 9, 11, 0.075);
+  --docs-inner-hl: rgba(255, 255, 255, 0.9);
+  --docs-shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 12px 32px -24px rgba(9, 9, 11, 0.35);
+  --docs-shadow-lift: 0 1px 2px rgba(9, 9, 11, 0.05), 0 20px 44px -28px rgba(9, 9, 11, 0.45);
+  --docs-code-fg: #27272a;
+  --docs-code-head: #f0f0f3;
+  --docs-cta-bg: #09090b;
+  --docs-cta-bg-hover: #27272a;
+  --docs-cta-fg: #ffffff;
+
+  background-color: var(--docs-bg);
+  color-scheme: light;
+}
+
+.dark .docs-shell {
+  --docs-bg: #08080a;
+  --docs-chrome: rgba(9, 9, 11, 0.72);
+  --docs-rail: #09090b;
+  --docs-surface: rgba(255, 255, 255, 0.022);
+  --docs-surface-2: rgba(255, 255, 255, 0.05);
+  --docs-surface-3: rgba(255, 255, 255, 0.08);
+  --docs-code-bg: #050507;
+  --docs-border: rgba(255, 255, 255, 0.075);
+  --docs-border-strong: rgba(255, 255, 255, 0.14);
+  --docs-hover: rgba(255, 255, 255, 0.05);
+
+  --docs-fg: #fafafa;
+  --docs-fg-2: #d4d4d8;
+  --docs-fg-3: #a1a1aa;
+  --docs-fg-4: #71717a;
+
+  --docs-green: #4ade80;
+  --docs-blue: #60a5fa;
+  --docs-amber: #fbbf24;
+  --docs-red: #f87171;
+  --docs-purple: #c084fc;
+  --docs-indigo: #818cf8;
+  --docs-orange: #fb923c;
+  --docs-emerald: #34d399;
+  --docs-rose: #fb7185;
+
+  --docs-glow: rgb(var(--viz-rgb) / 0.08);
+  --docs-dot: rgba(255, 255, 255, 0.05);
+  --docs-inner-hl: rgba(255, 255, 255, 0.05);
+  --docs-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -28px rgba(0, 0, 0, 0.9);
+  --docs-shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 48px -30px rgba(0, 0, 0, 1);
+  --docs-code-fg: #e4e4e7;
+  --docs-code-head: rgba(255, 255, 255, 0.035);
+  --docs-cta-bg: #fafafa;
+  --docs-cta-bg-hover: #ffffff;
+  --docs-cta-fg: #09090b;
+
+  color-scheme: dark;
+}
+
+/* A single soft brand wash behind the top of the reading column. */
+.docs-shell::before {
+  content: "";
+  position: fixed;
+  top: var(--docs-top);
+  left: 0;
+  right: 0;
+  height: 380px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(75% 100% at 50% 0%, var(--docs-glow), transparent 72%);
+}
+
+/* Fine dot grid over the wash, faded out before the content gets busy. */
+.docs-shell::after {
+  content: "";
+  position: fixed;
+  top: var(--docs-top);
+  left: 0;
+  right: 0;
+  height: 460px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle at 1px 1px, var(--docs-dot) 1px, transparent 0);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000, transparent 78%);
+}
+
+/* Only the content column is lifted over the wash: a blanket rule on every
+   child would also hit the fixed public header and unstick it. */
+.docs-body {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--docs-top);
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────────── */
+.docs-topbar {
+  position: fixed;
+  top: var(--docs-header-h);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--docs-bar-h);
+  border-bottom: 1px solid var(--docs-border);
+  background: var(--docs-chrome);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+.docs-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgb(var(--viz-rgb) / 0.35), rgb(var(--viz-rgb)));
+  transition: transform 0.12s linear;
+}
+
+.docs-brand-chip {
+  display: flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: rgb(var(--viz-rgb) / 0.12);
+  color: rgb(var(--viz-rgb));
+  box-shadow: inset 0 0 0 1px rgb(var(--viz-rgb) / 0.22);
+}
+
+.docs-brand-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--docs-fg);
+}
+
+.docs-badge {
+  border-radius: 0.375rem;
+  border: 1px solid var(--docs-border);
+  background: var(--docs-surface-2);
+  padding: 0.125rem 0.375rem;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--docs-fg-4);
+}
+
+.docs-icon-btn {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--docs-border);
+  color: var(--docs-fg-3);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.docs-icon-btn:hover {
+  background: var(--docs-hover);
+  border-color: var(--docs-border-strong);
+  color: var(--docs-fg);
+}
+
+/* Ink CTA rather than brand red: the header two rows up already ends in a red
+   Get Started, and two red buttons stacked read as one control repeated. Black
+   on light, inverted to white on dark, so it stays the strongest thing in the
+   bar without competing with the brand. */
+.docs-cta {
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  padding-inline: 1rem;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--docs-cta-bg);
+  color: var(--docs-cta-fg);
+  box-shadow: var(--docs-shadow);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.docs-cta:hover {
+  background: var(--docs-cta-bg-hover);
+  box-shadow: var(--docs-shadow-lift);
+  transform: translateY(-1px);
+}
+
+.docs-search {
+  height: 2.25rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--docs-border);
+  background: var(--docs-surface-2);
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  font-size: 13.5px;
+  color: var(--docs-fg-2);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.docs-search::placeholder { color: var(--docs-fg-4); }
+.docs-search:hover { border-color: var(--docs-border-strong); }
+.docs-search:focus {
+  border-color: rgb(var(--viz-rgb) / 0.45);
+  box-shadow: 0 0 0 4px rgb(var(--viz-rgb) / 0.1);
+}
+
+.docs-search-icon {
+  pointer-events: none;
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  height: 1rem;
+  width: 1rem;
+  transform: translateY(-50%);
+  color: var(--docs-fg-4);
+}
+
+.docs-kbd {
+  pointer-events: none;
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0.25rem;
+  border: 1px solid var(--docs-border);
+  background: var(--docs-surface-3);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--docs-fg-4);
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+.docs-sidebar {
+  position: fixed;
+  top: var(--docs-top);
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  width: 17rem;
+  flex-direction: column;
+  border-right: 1px solid var(--docs-border);
+  background: var(--docs-rail);
+  transition: transform 0.22s ease, visibility 0.22s;
+}
+
+.docs-backdrop {
+  position: fixed;
+  inset: var(--docs-top) 0 0 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.docs-nav-group {
+  margin-bottom: 0.5rem;
+  padding-inline: 0.75rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--docs-fg-4);
+}
+
+.docs-nav-empty {
+  padding: 1.5rem 0.75rem;
+  font-size: 13px;
+  color: var(--docs-fg-4);
+}
+
+.docs-nav-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 0.5rem;
+  padding: 7px 0.75rem;
+  font-size: 13.5px;
+  color: var(--docs-fg-3);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.docs-nav-item:hover { background: var(--docs-hover); color: var(--docs-fg); }
+.docs-nav-item[data-branch] { color: var(--docs-fg); }
+.docs-nav-item[data-active] {
+  background: rgb(var(--viz-rgb) / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(var(--viz-rgb) / 0.25);
+  color: var(--docs-fg);
+  font-weight: 500;
+}
+.docs-nav-item[data-active]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1rem;
+  width: 2.5px;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: rgb(var(--viz-rgb));
+}
+
+.docs-nav-icon {
+  height: 15px;
+  width: 15px;
+  flex-shrink: 0;
+  color: var(--docs-fg-4);
+  transition: color 0.15s ease;
+}
+.docs-nav-item:hover .docs-nav-icon { color: var(--docs-fg-3); }
+.docs-nav-item[data-active] .docs-nav-icon { color: rgb(var(--viz-rgb)); }
+
+.docs-nav-caret {
+  margin-left: auto;
+  height: 0.875rem;
+  width: 0.875rem;
+  flex-shrink: 0;
+  color: var(--docs-fg-4);
+  transition: transform 0.2s ease;
+}
+
+.docs-nav-rail {
+  margin-block: 0.125rem;
+  margin-left: 26px;
+  border-left: 1px solid var(--docs-border);
+  padding-left: 0.5rem;
+}
+
+.docs-nav-child {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  padding: 5px 0.625rem;
+  font-size: 12.5px;
+  color: var(--docs-fg-4);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.docs-nav-child:hover { background: var(--docs-hover); color: var(--docs-fg-2); }
+.docs-nav-child[data-active] {
+  background: var(--docs-surface-3);
+  color: var(--docs-fg);
+  font-weight: 500;
+}
+
+.docs-nav-method {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.docs-nav-method[data-method="GET"] { color: var(--docs-emerald); }
+.docs-nav-method[data-method="POST"] { color: rgb(var(--viz-rgb)); }
+.docs-nav-method[data-method="PATCH"] { color: var(--docs-amber); }
+.docs-nav-method[data-method="DELETE"] { color: var(--docs-rose); }
+
+/* ── On this page ───────────────────────────────────────────────────────── */
+.docs-toc {
+  position: sticky;
+  top: calc(var(--docs-top) + 3rem);
+  display: none;
+  width: 15rem;
+  flex-shrink: 0;
+  max-height: calc(100vh - var(--docs-top) - 5rem);
+  overflow-y: auto;
+  padding-bottom: 2rem;
+}
+@media (min-width: 1280px) { .docs-toc { display: block; } }
+
+.docs-rail-label,
+.docs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.docs-rail-label { margin-bottom: 0.875rem; color: var(--docs-fg-4); }
+.docs-eyebrow { margin-bottom: 1rem; letter-spacing: 0.2em; color: rgb(var(--viz-rgb)); }
+
+.docs-rail-dash {
+  height: 1px;
+  width: 1.25rem;
+  background: rgb(var(--viz-rgb) / 0.6);
+}
+
+.docs-toc-list { border-left: 1px solid var(--docs-border); }
+
+.docs-toc-link {
+  display: block;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  padding: 0.375rem 0.5rem 0.375rem 1rem;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--docs-fg-4);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.docs-toc-link[data-level="3"] { padding-left: 1.5rem; }
+.docs-toc-link:hover { color: var(--docs-fg-2); border-left-color: var(--docs-border-strong); }
+.docs-toc-link[data-active] {
+  border-left-color: rgb(var(--viz-rgb));
+  color: var(--docs-fg);
+  font-weight: 500;
+}
+
+.docs-toc-top {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  font-size: 12px;
+  color: var(--docs-fg-4);
+  transition: color 0.15s ease;
+}
+.docs-toc-top:hover { color: var(--docs-fg-2); }
+
+.docs-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--docs-border);
+  padding: 2rem 1.25rem;
+  color: var(--docs-fg-4);
+}
+@media (min-width: 768px) { .docs-footer { padding-inline: 2.5rem; } }
+.docs-footer a:hover { color: var(--docs-fg-2); }
+
+/* ── Body re-skin: surfaces ─────────────────────────────────────────────── */
+.docs-shell [class~="bg-gray-900"] { background-color: var(--docs-surface) !important; }
+.docs-shell [class~="bg-gray-800"] { background-color: var(--docs-surface-2) !important; }
+.docs-shell [class~="bg-gray-700"] { background-color: var(--docs-surface-3) !important; }
+.docs-shell [class~="bg-gray-950"] { background-color: var(--docs-code-bg) !important; }
+.docs-shell [class~="border-gray-800"],
+.docs-shell [class~="border-gray-700"],
+.docs-shell [class~="border-gray-600"] { border-color: var(--docs-border) !important; }
+
+/* Brand-tinted callouts, badges and step markers — Tailwind emits nothing for
+   these class names, so the values are supplied here. */
+.docs-shell [class~="bg-primary/20"] { background-color: rgb(var(--viz-rgb) / 0.16); }
+.docs-shell [class~="bg-primary/10"] { background-color: rgb(var(--viz-rgb) / 0.09); }
+.docs-shell [class~="bg-primary/90"] { background-color: rgb(var(--viz-rgb) / 0.9); }
+.docs-shell [class~="border-primary/50"] { border-color: rgb(var(--viz-rgb) / 0.5); }
+.docs-shell [class~="border-primary/30"] { border-color: rgb(var(--viz-rgb) / 0.32); }
+.docs-shell [class~="border-primary/20"] { border-color: rgb(var(--viz-rgb) / 0.22); }
+.docs-shell [class~="text-primary/90"] { color: rgb(var(--viz-rgb) / 0.9); }
+
+/* ── Body re-skin: text ─────────────────────────────────────────────────── */
+.docs-shell [class~="text-white"]:not([class~="bg-primary"]):not([class~="bg-viz"]),
+.docs-shell [class~="text-gray-100"] { color: var(--docs-fg); }
+.docs-shell [class~="text-gray-200"],
+.docs-shell [class~="text-gray-300"] { color: var(--docs-fg-2); }
+.docs-shell [class~="text-gray-400"] { color: var(--docs-fg-3); }
+.docs-shell [class~="text-gray-500"],
+.docs-shell [class~="text-gray-600"] { color: var(--docs-fg-4); }
+
+.docs-shell [class~="hover:text-white"]:hover { color: var(--docs-fg); }
+.docs-shell [class~="hover:text-gray-200"]:hover,
+.docs-shell [class~="hover:text-gray-300"]:hover { color: var(--docs-fg-2); }
+
+/* Accent text was picked for a dark page; light needs the darker end of each
+   ramp to stay readable. Both values live on the tokens above. */
+.docs-shell [class~="text-green-300"],
+.docs-shell [class~="text-green-400"] { color: var(--docs-green); }
+.docs-shell [class~="text-emerald-400"] { color: var(--docs-emerald); }
+.docs-shell [class~="text-blue-300"],
+.docs-shell [class~="text-blue-400"] { color: var(--docs-blue); }
+.docs-shell [class~="text-yellow-300"],
+.docs-shell [class~="text-yellow-400"],
+.docs-shell [class~="text-amber-300"],
+.docs-shell [class~="text-amber-400"] { color: var(--docs-amber); }
+.docs-shell [class~="text-red-300"],
+.docs-shell [class~="text-red-400"] { color: var(--docs-red); }
+.docs-shell [class~="text-rose-400"] { color: var(--docs-rose); }
+.docs-shell [class~="text-purple-300"],
+.docs-shell [class~="text-purple-400"],
+.docs-shell [class~="text-violet-300"],
+.docs-shell [class~="text-violet-400"] { color: var(--docs-purple); }
+.docs-shell [class~="text-indigo-300"],
+.docs-shell [class~="text-indigo-400"] { color: var(--docs-indigo); }
+.docs-shell [class~="text-orange-300"],
+.docs-shell [class~="text-orange-400"] { color: var(--docs-orange); }
+
+/* ── Body re-skin: shape ────────────────────────────────────────────────── */
+.docs-shell [class~="bg-gray-900"][class~="rounded-lg"] {
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 0 var(--docs-inner-hl), var(--docs-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.docs-shell [class~="bg-gray-900"][class~="rounded-lg"]:hover {
+  border-color: var(--docs-border-strong) !important;
+  box-shadow: inset 0 1px 0 var(--docs-inner-hl), var(--docs-shadow-lift);
+}
+.docs-shell [class~="bg-gray-800"][class~="rounded-lg"] { border-radius: 0.75rem; }
+
+/* Stat tiles (the `bg-gray-800 … text-center` blocks) read as one set. */
+.docs-shell [class~="bg-gray-800"][class~="rounded-lg"][class~="text-center"] {
+  border: 1px solid var(--docs-border);
+  background: linear-gradient(180deg, var(--docs-surface-2), transparent) !important;
+}
+
+/* CodeBlock brings its own shell; this catches any stray <pre>. */
+.docs-shell pre:not(.docs-code-body) {
+  border-radius: 0.85rem;
+  line-height: 1.65;
+  font-size: 12.75px;
+}
+
+/* ── Reading column ─────────────────────────────────────────────────────── */
+/* The page title fades toward its own colour rather than sitting flat — the
+   gradient is the only place the shell overrides the body's text colour. */
+.docs-prose h1 {
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  background-image: linear-gradient(
+    170deg,
+    var(--docs-fg) 22%,
+    color-mix(in srgb, var(--docs-fg) 66%, transparent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.docs-prose h2 { letter-spacing: -0.016em; }
+.docs-prose h3,
+.docs-prose h4 { letter-spacing: -0.01em; }
+.docs-prose p { line-height: 1.72; }
+.docs-prose code { font-size: 0.875em; }
+
+/* Anchor jumps and TOC clicks must clear the header + docs bar. */
+.docs-prose h2,
+.docs-prose h3 { scroll-margin-top: calc(var(--docs-top) + 1.5rem); }
+
+/* ── Code blocks ────────────────────────────────────────────────────────── */
+.docs-code {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid var(--docs-border);
+  background: var(--docs-code-bg);
+  box-shadow: var(--docs-shadow);
+}
+
+.docs-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--docs-border);
+  background: var(--docs-code-head);
+  padding: 0.4rem 0.6rem 0.4rem 0.9rem;
+}
+
+.docs-code-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--docs-fg-4);
+}
+.docs-code-lang::before {
+  content: "";
+  height: 6px;
+  width: 6px;
+  border-radius: 9999px;
+  background: rgb(var(--viz-rgb) / 0.85);
+}
+
+.docs-code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  padding: 0.2rem 0.5rem;
+  font-size: 11.5px;
+  color: var(--docs-fg-4);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.docs-code-copy:hover {
+  background: var(--docs-hover);
+  border-color: var(--docs-border);
+  color: var(--docs-fg-2);
+}
+
+.docs-code-body {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 12.75px;
+  line-height: 1.65;
+  color: var(--docs-code-fg);
+}
+
+/* ── Endpoints ──────────────────────────────────────────────────────────── */
+.docs-method {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+.docs-method::before {
+  content: "";
+  height: 5px;
+  width: 5px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.docs-method[data-method="GET"] {
+  color: var(--docs-emerald);
+  background: color-mix(in srgb, var(--docs-emerald) 12%, transparent);
+  border-color: color-mix(in srgb, var(--docs-emerald) 30%, transparent);
+}
+.docs-method[data-method="POST"] {
+  color: rgb(var(--viz-rgb));
+  background: rgb(var(--viz-rgb) / 0.12);
+  border-color: rgb(var(--viz-rgb) / 0.3);
+}
+.docs-method[data-method="PATCH"] {
+  color: var(--docs-amber);
+  background: color-mix(in srgb, var(--docs-amber) 12%, transparent);
+  border-color: color-mix(in srgb, var(--docs-amber) 30%, transparent);
+}
+.docs-method[data-method="DELETE"] {
+  color: var(--docs-rose);
+  background: color-mix(in srgb, var(--docs-rose) 12%, transparent);
+  border-color: color-mix(in srgb, var(--docs-rose) 30%, transparent);
+}
+
+.docs-endpoint {
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 1rem;
+  background: var(--docs-surface);
+  box-shadow: var(--docs-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.docs-endpoint:hover {
+  border-color: var(--docs-border-strong);
+  box-shadow: var(--docs-shadow-lift);
+}
+
+.docs-endpoint-head {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.15rem;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+.docs-endpoint-head:hover { background: var(--docs-hover); }
+.docs-endpoint-head:focus-visible {
+  outline: 2px solid rgb(var(--viz-rgb) / 0.6);
+  outline-offset: -2px;
+}
+
+.docs-endpoint-path {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--docs-fg-2);
+}
+
+.docs-endpoint-caret {
+  margin-left: auto;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  color: var(--docs-fg-4);
+  transition: transform 0.2s ease;
+}
+
+.docs-endpoint-desc {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--docs-fg-3);
+}
+
+.docs-endpoint-body { padding: 0 1.15rem 1.25rem; }
+
+.docs-field-label {
+  margin-bottom: 0.6rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--docs-fg-4);
+}
+
+.docs-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--docs-border);
+  background: var(--docs-surface-2);
+  padding: 0.2rem;
+}
+
+.docs-tab {
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 12.5px;
+  color: var(--docs-fg-4);
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.docs-tab:hover { color: var(--docs-fg-2); }
+.docs-tab[data-state="active"] {
+  background: var(--docs-bg);
+  color: var(--docs-fg);
+  font-weight: 500;
+  box-shadow: var(--docs-shadow);
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────── */
+.docs-shell [data-radix-scroll-area-viewport],
+.docs-shell .docs-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--docs-border-strong) transparent;
+}
+.docs-shell .docs-scroll::-webkit-scrollbar { width: 6px; }
+.docs-shell .docs-scroll::-webkit-scrollbar-track { background: transparent; }
+.docs-shell .docs-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--docs-border-strong);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-sidebar,
+  .docs-progress { transition: none; }
+}

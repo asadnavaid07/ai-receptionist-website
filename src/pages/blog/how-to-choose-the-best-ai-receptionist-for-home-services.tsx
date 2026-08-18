@@ -583,7 +583,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h3>Voice Automation Becoming Standard</h3>
                 <p>
-                  What feels cutting-edge today will soon be the baseline expectation. Voice automation is on track to become standard infrastructure for service businesses. Companies wanting to expand beyond inbound calls should also explore <Link href="/blog/top-rated-ai-outbound-calling-software-for-business" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software</Link> as a complementary tool for follow-ups, reminders, and re-engagement.
+                  What feels cutting-edge today will soon be the baseline expectation. Voice automation is on track to become standard infrastructure for service businesses. Companies wanting to expand beyond inbound calls should also explore <Link href="/blog/ai-outbound-calling-software-agent-software" className="text-red-600 dark:text-red-400 hover:underline">top-rated AI outbound calling software</Link> as a complementary tool for follow-ups, reminders, and re-engagement.
                 </p>
 
                 <h2>Conclusion</h2>
