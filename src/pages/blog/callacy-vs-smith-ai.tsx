@@ -362,7 +362,7 @@ export default function CallacyVsSmithAi() {
             </ul>
 
             <div className="smb-callout">
-              <p><strong>Customer convenience is the underlying metric here.</strong> Dental practices have reported that <Link href='/blog/best-ai-scheduling-assistants' className='underline'>AI-driven appointment scheduling has helped</Link> them reduce no-shows by 25% to 57% — largely because automated reminders and easy rescheduling options keep appointments from falling through the cracks.</p>
+              <p><strong>Customer convenience is the underlying metric here.</strong> Dental practices have reported that <Link href='/blog/best-ai-scheduling-assistant-software' className='underline'>AI-driven appointment scheduling has helped</Link> them reduce no-shows by 25% to 57% — largely because automated reminders and easy rescheduling options keep appointments from falling through the cracks.</p>
             </div>
 
             {/* Section 7 */}

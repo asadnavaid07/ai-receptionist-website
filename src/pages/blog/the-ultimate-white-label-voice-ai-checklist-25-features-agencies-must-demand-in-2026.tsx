@@ -1,5 +1,8 @@
-﻿import PublicFooter from '@/components/layout/public-footer';
-import TableOfContents from "@/components/blog/TableOfContents";
+﻿import { useEffect, useRef, useState } from "react";
+import { Briefcase } from "lucide-react";
+import PublicFooter from '@/components/layout/public-footer';
+import BlogHero from "@/components/blog/BlogHero";
+import { BlogShare, BlogTrialCTA } from "@/components/blog/BlogSidebarPromo";
 import PublicHeader from '@/components/layout/public-header';
 import { Link } from 'wouter';
 
@@ -17,6 +20,108 @@ const articleSchema = {
   "image": "https://callacy.com/logo.webp"
 };
 
+const TOC_ITEMS = [
+  { id: "why-it-matters", label: "Why the Checklist Matters" },
+  { id: "voice-quality", label: "1. Voice Quality & Design" },
+  { id: "telephony", label: "2. Telephony & Infrastructure" },
+  { id: "intelligence", label: "3. Intelligence & Automation" },
+  { id: "agency-controls", label: "4. White Label & Agency Controls" },
+  { id: "security", label: "5. Security, Compliance & Trust" },
+  { id: "how-to-use", label: "How to Use the Checklist" },
+  { id: "faq", label: "FAQ" },
+];
+
+function StickyTOC() {
+  const [activeId, setActiveId] = useState(TOC_ITEMS[0].id);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const els = TOC_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the highlighted entry inside the scroll window as the reader moves.
+  useEffect(() => {
+    const list = listRef.current;
+    const activeItem = list?.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!list || !activeItem) return;
+
+    const itemTop = activeItem.offsetTop;
+    const itemBottom = itemTop + activeItem.offsetHeight;
+    if (itemTop < list.scrollTop || itemBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({
+        top: itemTop - (list.clientHeight - activeItem.offsetHeight) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
+  };
+
+  return (
+    <div className="hidden lg:block w-72 flex-shrink-0 sticky top-24 self-start">
+      <style>{`
+        .blog-toc-scroll {
+          max-height: 260px;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(169,50,38,0.42) transparent;
+          padding-right: 6px;
+        }
+        .blog-toc-scroll::-webkit-scrollbar { width: 5px; }
+        .blog-toc-scroll::-webkit-scrollbar-track { background: transparent; }
+        .blog-toc-scroll::-webkit-scrollbar-thumb {
+          background: rgba(169,50,38,0.42);
+          border-radius: 999px;
+        }
+      `}</style>
+      <nav className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
+        Table of Contents
+      </div>
+      <ol ref={listRef} className="blog-toc-scroll flex flex-col gap-0.5">
+        {TOC_ITEMS.map(({ id, label }, i) => (
+          <li key={id} data-toc-id={id}>
+            <button
+              onClick={() => scrollTo(id)}
+              className={`flex items-start gap-2 w-full text-left px-2 py-1.5 rounded-md transition-colors hover:bg-red-500/5 ${
+                activeId === id ? "bg-red-500/10" : ""
+              }`}
+            >
+              <span className={`text-[10px] mt-0.5 tabular-nums ${activeId === id ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-600"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`text-[12.5px] leading-snug ${activeId === id ? "font-semibold text-black dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>
+                {label}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </nav>
+
+      <BlogTrialCTA href="/au" />
+      <BlogShare
+        url="https://callacy.com/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026"
+        title="The Ultimate White Label Voice AI Checklist: 25 Features Agencies Must Demand in 2026"
+      />
+    </div>
+  );
+}
+
 export default function BlogPost() {
   useSEO({ title: "The Ultimate White Label Voice AI Checklist for 2026 Guide!", description: "Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools.", canonical: "https://callacy.com/au/blog/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026" });
 
@@ -32,32 +137,26 @@ export default function BlogPost() {
       
       <PublicHeader />
       
-      <main className="min-h-screen mt-6 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-1/4 w-96 h-96 bg-green-500/5 rounded-full blur-3xl" />
-          <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl" />
-        </div>
+      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+        <BlogHero
+          category="Agencies"
+          categoryIcon={<Briefcase className="w-3.5 h-3.5" />}
+          title="The Ultimate White Label Voice AI Checklist: 25 Features Agencies Must Demand in 2026"
+          deck="Discover 25 must-have features in a white label voice AI solution for 2026. A complete checklist for agencies to choose scalable, smart, and profitable AI tools."
+          datePublished="2026-05-08"
+          homeHref="/au"
+          blogHref="/au/blog"
+          image={{
+            src: "/BlogPictures/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026.webp",
+            alt: "White label voice AI checklist for agencies in 2026",
+            title: "The Ultimate White Label Voice AI Checklist",
+          }}
+        />
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <article className="prose prose-lg max-w-none dark:prose-invert">
-            <a href={window.location.pathname.startsWith("/au") ? "/au/blog" : "/blog"} className="not-prose inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">← Back to Blog</a>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight mb-6 bg-gradient-to-r from-green-600 via-emerald-600 to-blue-600 bg-clip-text text-transparent">
-              The Ultimate White Label Voice AI Checklist: 25 Features Agencies Must Demand in 2026
-            </h1>
-            <p data-blog-date className="text-sm text-muted-foreground mt-2 mb-6">Published on May 20, 2026</p>
-            
-            <div className="flex flex-wrap items-center gap-6 mb-12 pb-8 border-b border-slate-200 dark:border-slate-700">
-              <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-                <time dateTime="2026-01-01">January 1, 2026</time>
-              </div>
-              <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-                <span>25 min read</span>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-200 dark:border-green-800">
-                <span className="text-sm font-medium text-green-600 dark:text-green-400">Business</span>
-              </div>
-            </div>
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex gap-12 items-start">
+            <article className="flex-1 min-w-0 prose prose-lg max-w-none dark:prose-invert">
+
             
             <img 
               src="/BlogPictures/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026.webp" 
@@ -71,7 +170,7 @@ export default function BlogPost() {
             
             <p>This is the checklist I wish someone had handed me when I started evaluating these tools. Twenty-five features, grouped by what actually matters when you stop being impressed by the demo and start running real client calls at scale. For the foundational knowledge of how these systems are built, start with <Link href="/au/blog/the-anatomy-of-an-ai-phone-agent" className="text-primary hover:underline font-medium">the anatomy of an AI phone agent</Link>.</p>
             
-            <h2>Why a White Label Voice AI Checklist Matters in 2026</h2>
+            <h2 id="why-it-matters">Why a White Label Voice AI Checklist Matters in 2026</h2>
             
             <p>Most agencies pick a <strong>white label voice AI platform</strong> the wrong way. They sit through a polished demo, hear a friendly synthetic voice book a fake dental appointment, and sign up. Then they sell it to a real estate client who needs after-hours lead capture, a clinic that needs HIPAA-grade handling, and a wealth advisor who needs strict compliance language, and the cracks show up in week two.</p>
             
@@ -79,7 +178,7 @@ export default function BlogPost() {
             
             <p>Treat the 25 features below as the minimum bar. If a platform misses more than three or four of these, keep shopping.</p>
             
-            <h2>Category 1: Voice Quality and Conversation Design</h2>
+            <h2 id="voice-quality">Category 1: Voice Quality and Conversation Design</h2>
             
             <p>This is where buyers form their first impression. If the voice sounds robotic or the conversation breaks under pressure, nothing else on the checklist saves you.</p>
             
@@ -98,10 +197,10 @@ export default function BlogPost() {
             <h3>5. Emotional Tone Detection</h3>
             <p>The next layer of voice quality is emotional awareness. A frustrated caller should not get the same chirpy script as a curious one. Look for platforms that adjust pacing and tone based on detected sentiment, and that can escalate to a human when frustration crosses a threshold.</p>
             
-            <h2>Category 2: Telephony and Infrastructure</h2>
+            <h2 id="telephony">Category 2: Telephony and Infrastructure</h2>
             <p>The voice is the front end. Telephony is the plumbing. Get this wrong and nothing else matters.</p>
             
-            <h2>Category 3: Intelligence and Workflow Automation</h2>
+            <h2 id="intelligence">Category 3: Intelligence and Workflow Automation</h2>
             <p>This is where voice <strong>AI</strong> stops being a novelty and starts being a profit center for your clients.</p>
             
             <h3>15. Voice Workflow Automation Across Channels</h3>
@@ -110,13 +209,13 @@ export default function BlogPost() {
             <h3>Callacy AI Intelligent Phone Workflows</h3>
             <p>Look for platforms with powerful <Link href="/au/blog/callacy-ai-intelligent-phone-workflows" className="text-primary hover:underline">intelligent phone workflows</Link>.</p>
             
-            <h2>Category 4: White Label and Agency Controls</h2>
+            <h2 id="agency-controls">Category 4: White Label and Agency Controls</h2>
             <p>This is the section most vendors gloss over. It is also where your margins live or die.</p>
             
-            <h2>Category 5: Security, Compliance, and Trust</h2>
+            <h2 id="security">Category 5: Security, Compliance, and Trust</h2>
             <p>Skipping this category is how agencies get sued.</p>
             
-            <h2>How to Use This White Label Voice AI Checklist</h2>
+            <h2 id="how-to-use">How to Use This White Label Voice AI Checklist</h2>
             <img 
               src="/BlogPictures/the-ultimate-white-label-voice-ai-checklist-25-features-agencies-must-demand-in-2026-2.webp" 
               alt="The Ultimate White Label Voice AI Checklist"
@@ -134,7 +233,7 @@ export default function BlogPost() {
             <h2>How to Sell AI Voice Agents to Local Businesses – A Complete 2026 Playbook</h2>
             <p>For practical sales strategies, read our complete guide: <Link href="/au/blog/how-to-sell-ai-voice-agents-to-local-businesses-a-complete-2026-playbook" className="text-primary hover:underline">How to Sell AI Voice Agents to Local Businesses – A Complete 2026 Playbook</Link>.</p>
             
-            <h2>FAQ</h2>
+            <h2 id="faq">FAQ</h2>
             
             <p><strong>What exactly is a white label voice AI platform?</strong> It is a voice <strong>AI</strong> calling system that an agency rebrands as its own. The end client sees only the agency's brand, while the underlying technology is licensed from a third-party vendor.</p>
             
@@ -147,11 +246,14 @@ export default function BlogPost() {
             <p><strong>What is the most common reason agencies switch white label voice AI vendors?</strong> Support quality and integration depth, far more often than voice quality. Agencies usually outgrow their first vendor when client demands shift toward CRM automation, multilingual support, or stricter compliance.</p>
             
             <p><strong>Should an AI phone agent always disclose that it is AI?</strong> In some regions disclosure is legally required when asked, and in all regions transparent disclosure tends to build long-term trust. The platform should make configurable disclosure simple without breaking conversation flow.</p>
-          </article>
-        </div>
-        <TableOfContents />
-        <PublicFooter/>
-      </main>
+            </article>
+
+            <StickyTOC />
+          </div>
+        </main>
+      </div>
+
+      <PublicFooter />
     </>
   );
 }

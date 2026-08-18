@@ -461,9 +461,9 @@ export const blogPosts = [
     readTime: "10 min",
   },
   {
-    slug: "/blog/hvac-companies-ai-receptionist-never-miss-call",
-    title: "How HVAC Companies Use AI to Never Miss a Call or Job in 2026",
-    excerpt: "HVAC companies lose jobs every day to missed calls. Here's how AI receptionists are changing that by answering every call, automatically booking jobs, and handling emergencies 24/7.",
+    slug: "/blog/hvac-ai-scheduling-systems-2026",
+    title: "How HVAC Companies Use AI Scheduling Systems to Never Miss a Call or Job in 2026",
+    excerpt: "Discover how HVAC contractors use 24/7 AI scheduling systems to capture emergency calls, book jobs instantly, and integrate directly with ServiceTitan in 2026.",
     icon: Wrench,
     color: "from-orange-500 to-amber-600",
     category: "Phone Resources",
@@ -627,7 +627,7 @@ export const blogPosts = [
 
   },
   {
-    slug: "/blog/best-ai-scheduling-assistants",
+    slug: "/blog/best-ai-scheduling-assistant-software",
     title: "Best AI Scheduling Assistants in 2026",
     excerpt: "Discover the best AI scheduling assistants for 2026. Compare Motion, Reclaim, Calendly, and Clockwise, including pricing and the right tool for your workflow.",
     icon: Calendar,

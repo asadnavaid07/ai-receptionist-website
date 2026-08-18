@@ -36,7 +36,7 @@ const RESOURCE_CATALOGS: {
   { name: "Pricing Inquiry Scripts", description: "Handle price-shoppers without losing the booking", icon: Tag, group: "Scripts & Voice", href: "/resources#phone-resources" },
   { name: "Complaint Handling Scripts", description: "De-escalate and resolve unhappy callers", icon: MessageSquare, group: "Scripts & Voice", href: "/resources#phone-resources" },
   { name: "Communication Checklists", description: "Step-by-step customer communication guides", icon: ClipboardCheck, group: "Operations", href: "/resources#phone-resources" },
-  { name: "Scheduling Tips", description: "Smart appointment scheduling strategies", icon: Calendar, group: "Operations", href: "/blog/best-ai-scheduling-assistants" },
+  { name: "Scheduling Tips", description: "Smart appointment scheduling strategies", icon: Calendar, group: "Operations", href: "/blog/best-ai-scheduling-assistant-software" },
   { name: "After-Hours Guide", description: "Handle calls outside business hours effectively", icon: Moon, group: "Operations", href: "/blog/2am-missed-calls-no-answer" },
   { name: "Phone Setup Guide", description: "Configure your business phone system right", icon: Phone, group: "Operations", href: "/blog/how-to-set-up-ai-call-center" },
   { name: "Seasonal Call Guide", description: "Prepare for seasonal call volume spikes", icon: TrendingUp, group: "Operations", href: "/resources#phone-resources" },
@@ -48,7 +48,7 @@ const RESOURCE_CATALOGS: {
   { name: "Missed Call Cost Analysis", description: "See what unanswered calls really cost you", icon: DollarSign, group: "Growth", href: "/blog/2am-missed-calls-no-answer" },
   { name: "Client Retention Scripts", description: "Keep customers coming back call after call", icon: Users, group: "Growth", href: "/resources#phone-resources" },
   { name: "Review & Referral Scripts", description: "Ask for reviews and referrals at the right moment", icon: Star, group: "Growth", href: "/resources#phone-resources" },
-  { name: "No-Show Follow-Up Templates", description: "Win back missed appointments automatically", icon: CalendarClock, group: "Growth", href: "/blog/best-ai-scheduling-assistants" },
+  { name: "No-Show Follow-Up Templates", description: "Win back missed appointments automatically", icon: CalendarClock, group: "Growth", href: "/blog/best-ai-scheduling-assistant-software" },
   { name: "Upselling & Cross-Selling Guide", description: "Grow ticket size on every inbound call", icon: ArrowUpRight, group: "Growth", href: "/solutions/ai-lead-qualification" },
 ];
 
@@ -72,7 +72,7 @@ const INDUSTRY_POST_GROUPS: { name: string; slugs: string[] }[] = [
       "/blog/after-hours-lead-capture-system-plumbers",
       "/blog/ai-voice-receptionist-for-hvac-in-2026",
       "/blog/ai-voice-receptionist-hvac-shops",
-      "/blog/hvac-companies-ai-receptionist-never-miss-call",
+      "/blog/hvac-ai-scheduling-systems-2026",
       "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
       "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
       "/blog/automated-vehicle-lockout-dispatch-ai",

@@ -196,7 +196,7 @@ export default function BestAIReceptionistForLawFirms() {
 
                 <h3>Appointment Scheduling and Consultation Booking</h3>
                 <p>
-                  One of the most valuable things a virtual legal receptionist does is book consultations directly into your calendar in real time. Instead of "someone will call you back," the caller walks away with a confirmed appointment. That single capability dramatically cuts the friction between a first call and a signed client. Firms exploring <Link href="/blog/best-ai-scheduling-assistants" className="text-red-600 dark:text-red-400 hover:underline">the best AI scheduling assistants</Link> will find that smart calendar integration is one of the most measurable ROI drivers in legal operations.
+                  One of the most valuable things a virtual legal receptionist does is book consultations directly into your calendar in real time. Instead of "someone will call you back," the caller walks away with a confirmed appointment. That single capability dramatically cuts the friction between a first call and a signed client. Firms exploring <Link href="/blog/best-ai-scheduling-assistant-software" className="text-red-600 dark:text-red-400 hover:underline">the best AI scheduling assistants</Link> will find that smart calendar integration is one of the most measurable ROI drivers in legal operations.
                 </p>
 
                 <h3>Call Routing for Different Practice Areas</h3>

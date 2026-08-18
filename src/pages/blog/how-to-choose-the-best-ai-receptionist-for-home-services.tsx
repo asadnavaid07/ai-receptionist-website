@@ -443,7 +443,7 @@ export default function HowToChooseBestAIReceptionistForHomeServices() {
 
                 <h3>AI Scheduling Assistants</h3>
                 <p>
-                  These tools automatically optimise the calendar, fitting jobs together efficiently and reducing wasted windows. Learn more about <Link href="/blog/best-ai-scheduling-assistants">the best AI scheduling assistants</Link> available.
+                  These tools automatically optimise the calendar, fitting jobs together efficiently and reducing wasted windows. Learn more about <Link href="/blog/best-ai-scheduling-assistant-software">the best AI scheduling assistants</Link> available.
                 </p>
 
                 <h3>Voice AI for Incoming Calls</h3>

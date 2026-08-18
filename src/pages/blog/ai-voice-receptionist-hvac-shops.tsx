@@ -251,7 +251,7 @@ export default function AIVoiceReceptionistHvacShops() {
             <h2 id="why-missed-calls" className={h2}>Why HVAC Shops Lose So Much to Missed Calls</h2>
             <p className={p}>HVAC call volume is not steady. It spikes hard the moment the weather turns, right when your crew is already stretched thin and out on jobs. Physical work pulls people away from the phone, and sudden demand spikes make this industry lose more calls than almost any other trade.</p>
             <p className={p}>Once a call is missed, voicemail rarely saves it. Someone whose AC died at midnight is not going to leave a message and patiently wait for a callback. They call the next company on Google, and that job is gone before you knew it existed.</p>
-            <p className={p}>That pattern is why <Link href="/blog/hvac-companies-ai-receptionist-never-miss-call" className={link}>HVAC companies that stop missing calls</Link> often see fast returns from AI reception. Job values are high enough, and the miss rate is bad enough, that recovering a handful of extra calls can cover the cost several times over.</p>
+            <p className={p}>That pattern is why <Link href="/blog/hvac-ai-scheduling-systems-2026" className={link}>HVAC companies that stop missing calls</Link> often see fast returns from AI reception. Job values are high enough, and the miss rate is bad enough, that recovering a handful of extra calls can cover the cost several times over.</p>
 
             <h2 id="what-to-look-for" className={h2}>What to Actually Look For Before You Buy</h2>
             <h3 className={h3}>Emergency detection, not just call answering</h3>

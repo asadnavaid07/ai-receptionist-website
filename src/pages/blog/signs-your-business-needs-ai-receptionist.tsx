@@ -362,7 +362,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>Appointment booking and scheduling requests</h3>
                 <p>
-                  Calendar integration is one of the most valuable capabilities of modern AI reception platforms. A caller who wants to book an appointment does not need to be transferred to a scheduling system or call back during business hours — the AI checks real-time availability, confirms a time, sends a calendar invite, and logs the booking in the CRM, all within a single conversation. Our guide to the <Link href="/blog/best-ai-scheduling-assistants" className="text-red-600 dark:text-red-400 hover:underline">best AI scheduling assistants</Link> covers the platforms that do this most effectively for US businesses.
+                  Calendar integration is one of the most valuable capabilities of modern AI reception platforms. A caller who wants to book an appointment does not need to be transferred to a scheduling system or call back during business hours — the AI checks real-time availability, confirms a time, sends a calendar invite, and logs the booking in the CRM, all within a single conversation. Our guide to the <Link href="/blog/best-ai-scheduling-assistant-software" className="text-red-600 dark:text-red-400 hover:underline">best AI scheduling assistants</Link> covers the platforms that do this most effectively for US businesses.
                 </p>
 
                 <h3>Pricing, service availability, and business information handling</h3>
