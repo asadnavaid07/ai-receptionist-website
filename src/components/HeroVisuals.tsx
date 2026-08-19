@@ -42,6 +42,7 @@ import {
   PhoneMissed,
   PhoneOff,
   ReceiptText,
+  Reply,
   Send,
   Share2,
   Sparkles,
@@ -1315,8 +1316,11 @@ export function InvoiceQuoteVisual() {
 
    Both are keyed off the same asset on purpose — the argument is not "make
    more content", it is "the content you already filmed never made it out". */
-/* The accounts side of the same job: every channel wired into Callacy, each
-   one coming online in turn, and the replies it is already handling on them.
+/* The accounts side of the same job, told as two screens.
+
+   Screen one wires the channels in. Screen two is what that buys you: Callacy
+   answering on Facebook by itself. Screen one leaves completely rather than
+   staying behind the second — the point is that the setup is over.
 
    Runs on the same `socialscene-*` storyline as the publisher beside it, so
    the two desktops move together rather than competing for attention. */
@@ -1341,17 +1345,108 @@ export function SocialConnectedVisual() {
     { Icon: FaLinkedinIn, name: 'LinkedIn', x: 270, delay: '0.8s', hex: '#0A66C2', tone: 'text-[#0A66C2]', chip: 'bg-[#0A66C2]/10 ring-[#0A66C2]/25' },
   ]
 
-  /* What the connection carries, once it exists. Each row is a link, not a
-     message — the panel is arguing that the channels are wired in, and a
-     transcript of replies argues something else. */
-  const links: { Icon: IconType; name: string; flow: string; tone: string; chip: string; delay: string }[] = [
-    { Icon: FaInstagram, name: 'Instagram', flow: 'DMs, comments & posts', tone: 'text-[#E4405F]', chip: 'bg-[#E4405F]/10', delay: '0s' },
-    { Icon: FaWhatsapp, name: 'WhatsApp', flow: 'Business number linked', tone: 'text-[#25D366]', chip: 'bg-[#25D366]/10', delay: '0.4s' },
+  /* Screen two: every connected inbox working on its own. Theirs on the left,
+     Callacy's on the right in that channel's own colour, then the actions it
+     took. `at` is the box's base beat in seconds, and `roll` is how long its
+     thread takes to travel — both differ per box so the four cascade in and
+     then drift at their own pace rather than moving in lockstep. */
+  const inboxes: {
+    Icon: IconType
+    name: string
+    tone: string
+    chip: string
+    bubble: string
+    messages: { from: 'them' | 'ai'; text: string }[]
+    actions: { Icon: LucideIcon; label: string }[]
+    at: number
+    roll: string
+  }[] = [
+    {
+      Icon: FaFacebookF,
+      name: 'Facebook',
+      tone: 'text-[#1877F2]',
+      chip: 'bg-[#1877F2]/10',
+      bubble: '#1877F2',
+      messages: [
+        { from: 'them', text: 'Do you open Saturdays?' },
+        { from: 'ai', text: '9am–2pm. Want a slot?' },
+        { from: 'them', text: 'Yes please, around 10.' },
+        { from: 'ai', text: 'Booked for 10am Saturday.' },
+      ],
+      actions: [
+        { Icon: Reply, label: 'Replied' },
+        { Icon: MessageSquareText, label: 'Commented' },
+        { Icon: Heart, label: 'Liked' },
+      ],
+      at: 0,
+      roll: '15s',
+    },
+    {
+      Icon: FaInstagram,
+      name: 'Instagram',
+      tone: 'text-[#E4405F]',
+      chip: 'bg-[#E4405F]/10',
+      bubble: '#E4405F',
+      messages: [
+        { from: 'them', text: 'Do you cover Northside?' },
+        { from: 'ai', text: 'We do — booking you in.' },
+        { from: 'them', text: 'How soon can someone come?' },
+        { from: 'ai', text: 'Tomorrow 8am is free.' },
+      ],
+      actions: [
+        { Icon: Reply, label: 'Replied' },
+        { Icon: MessageSquareText, label: 'Commented' },
+        { Icon: Heart, label: 'Liked' },
+      ],
+      at: 0.5,
+      roll: '17s',
+    },
+    {
+      Icon: FaWhatsapp,
+      name: 'WhatsApp',
+      tone: 'text-[#25D366]',
+      chip: 'bg-[#25D366]/10',
+      bubble: '#25D366',
+      messages: [
+        { from: 'them', text: 'Burst pipe, need someone now' },
+        { from: 'ai', text: 'Tech on the way, 25 min.' },
+        { from: 'them', text: 'Thank you!' },
+        { from: 'ai', text: 'Tracking link just sent.' },
+      ],
+      /* No likes on WhatsApp, so the third beat is the thing that actually
+         happens there: the job lands on the calendar. */
+      actions: [
+        { Icon: Reply, label: 'Replied' },
+        { Icon: CalendarCheck, label: 'Booked' },
+        { Icon: CheckCircle2, label: 'Confirmed' },
+      ],
+      at: 1,
+      roll: '16s',
+    },
+    {
+      Icon: FaLinkedinIn,
+      name: 'LinkedIn',
+      tone: 'text-[#0A66C2]',
+      chip: 'bg-[#0A66C2]/10',
+      bubble: '#0A66C2',
+      messages: [
+        { from: 'them', text: 'Do you take commercial work?' },
+        { from: 'ai', text: 'We do — sending details.' },
+        { from: 'them', text: 'Who do I speak to?' },
+        { from: 'ai', text: 'Our ops lead will call today.' },
+      ],
+      actions: [
+        { Icon: Reply, label: 'Replied' },
+        { Icon: MessageSquareText, label: 'Commented' },
+        { Icon: Heart, label: 'Reacted' },
+      ],
+      at: 1.5,
+      roll: '18s',
+    },
   ]
 
   return (
     <div className="relative mx-auto w-full max-w-md">
-
       <div className="relative overflow-hidden rounded-[1.75rem] border border-zinc-100 bg-white shadow-[0_36px_80px_-40px_rgba(15,23,42,0.55)] dark:border-white/10 dark:bg-zinc-950">
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-viz/60 to-transparent" />
 
@@ -1370,9 +1465,8 @@ export function SocialConnectedVisual() {
         </div>
 
         <div className="socialscene-grid relative h-[19rem] px-4 py-3.5">
-          <div className="relative">
-            {/* The hub everything below is wired into — the real logo, since
-                this is meant to read as the product, not a generic icon. */}
+          {/* ── Screen one: wiring the channels in ─────────────────────── */}
+          <div className="animate-socialscene-unlink absolute inset-x-4 top-3.5">
             <div className="animate-socialscene-clip mx-auto flex w-fit items-center gap-2.5 rounded-xl bg-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.6)] ring-1 ring-viz/25 dark:bg-zinc-900">
               <span className="relative grid h-8 w-8 shrink-0 place-items-center">
                 <span className="animate-launcher-ping absolute inset-0 rounded-full bg-viz/30" />
@@ -1388,7 +1482,7 @@ export function SocialConnectedVisual() {
                 <p className="truncate text-[0.6875rem] font-black tracking-tight text-ink dark:text-white">
                   Callacy · Social hub
                 </p>
-                <p className="truncate text-[0.5rem] font-bold text-viz">Syncing every channel</p>
+                <p className="truncate text-[0.5rem] font-bold text-viz">Connecting your channels</p>
               </div>
               <span className="ml-1 flex shrink-0 items-center gap-1.5 rounded-full bg-viz/10 px-2 py-0.5 text-[0.5rem] font-black text-viz ring-1 ring-inset ring-viz/20">
                 <span className="call-dot h-1.5 w-1.5 rounded-full bg-viz" />
@@ -1397,9 +1491,8 @@ export function SocialConnectedVisual() {
             </div>
 
             {/* Connectors drawing out of the hub, one per account, each in its
-                platform's colour. The track carries pathLength="1" so a single
-                keyframe fits every curve; the pulse on top runs in real units,
-                which is what lets one dot travel the whole length. */}
+                platform's colour. pathLength=1 normalises every curve so they
+                share a single keyframe. */}
             <svg viewBox="0 0 300 44" preserveAspectRatio="none" className="mt-1 h-10 w-full" aria-hidden="true">
               {accounts.map(({ name, x, delay, hex }) => {
                 const d = `M150 0 C150 23, ${x} 21, ${x} 44`
@@ -1460,45 +1553,80 @@ export function SocialConnectedVisual() {
                 </li>
               ))}
             </ul>
+          </div>
 
-            <p className="mt-2.5 flex items-center gap-1.5 text-[0.5rem] font-black uppercase tracking-[0.14em] text-ink/55 dark:text-white/55">
-              Two-way sync
-              <span className="rounded-full bg-viz/15 px-1.5 py-0.5 text-viz">live</span>
+          {/* ── Screen two: all four inboxes, working on their own ────── */}
+          <div className="animate-socialscene-stage2 absolute inset-x-4 bottom-3.5 top-3.5 flex flex-col">
+            <p className="flex items-center gap-1.5 text-[0.5rem] font-black uppercase tracking-[0.14em] text-ink/55 dark:text-white/55">
+              Working automatically
+              <span className="rounded-full bg-viz/15 px-1.5 py-0.5 text-viz">no staff</span>
             </p>
 
-            <ul className="mt-1 space-y-1">
-              {links.map(({ Icon, name, flow, tone, chip, delay }) => (
-                <li
+            {/* One box per channel. The thread inside each keeps travelling —
+                the conversation does not stop at one answer — and the strip
+                underneath shows what it did besides replying. */}
+            <div className="mt-1.5 grid min-h-0 flex-1 grid-cols-2 gap-1.5">
+              {inboxes.map(({ Icon, name, tone, chip, bubble, messages, actions, at, roll }) => (
+                <div
                   key={name}
-                  className="animate-socialscene-feed flex items-center gap-1.5 rounded-lg border border-zinc-100 bg-white px-2 py-1.5 dark:border-white/10 dark:bg-white/[0.04]"
-                  style={{ '--row-delay': delay } as CSSProperties}
+                  className="animate-socialscene-auto flex min-h-0 flex-col overflow-hidden rounded-xl border border-zinc-100 bg-white dark:border-white/10 dark:bg-white/[0.04]"
+                  style={{ '--row-delay': `${at}s` } as CSSProperties}
                 >
-                  {/* The link, drawn: the network, the wire, and Callacy. */}
-                  <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${chip} ${tone}`}>
-                    <Icon className="h-2 w-2" aria-hidden="true" />
-                  </span>
-                  <ArrowLeftRight className="h-2.5 w-2.5 shrink-0 text-viz" />
-                  <span className="grid h-4 w-4 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-viz/25 dark:bg-zinc-900">
-                    <img src="/logo-64.webp" alt="" width="11" height="11" className="h-[11px] w-[11px]" />
-                  </span>
+                  <div className="flex items-center gap-1 border-b border-zinc-100 px-1.5 py-1 dark:border-white/10">
+                    <span className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full ${chip} ${tone}`}>
+                      <Icon className="h-1.5 w-1.5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-[0.5rem] font-black text-ink dark:text-white">
+                      {name}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-0.5 text-[0.4375rem] font-black uppercase tracking-wider text-viz">
+                      <span className="call-dot h-1 w-1 rounded-full bg-viz" />
+                      Auto
+                    </span>
+                  </div>
 
-                  <span className="min-w-0 flex-1 truncate pl-0.5 text-[0.5625rem] font-bold text-ink/85 dark:text-white/85">
-                    <span className="font-black text-ink dark:text-white">{name}</span>
-                    <span className="text-ink/55 dark:text-white/55"> · {flow}</span>
-                  </span>
+                  {/* The column is rendered twice and travels exactly half its
+                      height, so it loops without a seam and the conversation
+                      never visibly ends. */}
+                  <div className="socialscene-thread relative min-h-0 flex-1 overflow-hidden px-1.5">
+                    <div className="animate-socialscene-roll space-y-1 py-1" style={{ '--roll': roll } as CSSProperties}>
+                      {[0, 1].map((copy) => (
+                        <div key={copy} className="space-y-1" aria-hidden={copy === 1}>
+                          {messages.map(({ from, text }) => (
+                            <span
+                              key={text}
+                              className={
+                                from === 'them'
+                                  ? 'block w-fit max-w-[92%] rounded-lg rounded-bl-sm bg-zinc-100 px-1.5 py-0.5 text-[0.5rem] font-semibold leading-snug text-ink dark:bg-white/10 dark:text-white'
+                                  : 'ml-auto flex w-fit max-w-[94%] items-end gap-0.5 rounded-lg rounded-br-sm px-1.5 py-0.5 text-[0.5rem] font-semibold leading-snug text-white'
+                              }
+                              style={from === 'ai' ? ({ backgroundColor: bubble } as CSSProperties) : undefined}
+                            >
+                              {text}
+                              {from === 'ai' && <CheckCheck className="mb-px h-1.5 w-1.5 shrink-0 text-white/70" />}
+                            </span>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
 
-                  <span className="flex shrink-0 items-center gap-1 text-[0.5rem] font-black uppercase tracking-wider text-viz">
-                    <span className="call-dot h-1 w-1 rounded-full bg-viz" />
-                    Synced
-                  </span>
-                </li>
+                  {/* What it did besides answering — one beat each, so you
+                      watch it reply, then comment, then like. */}
+                  <div className="flex items-center gap-1 border-t border-zinc-100 px-1.5 py-1 dark:border-white/10">
+                    {actions.map(({ Icon: ActionIcon, label }, i) => (
+                      <span
+                        key={label}
+                        className="animate-socialscene-auto flex items-center gap-0.5 rounded-full bg-viz/10 px-1 py-0.5 text-[0.4375rem] font-black text-viz"
+                        style={{ '--row-delay': `${at + 0.5 + i * 0.18}s` } as CSSProperties}
+                      >
+                        <ActionIcon className="h-1.5 w-1.5" />
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
-            </ul>
-
-            <div className="animate-socialscene-done mt-2 flex items-center gap-2 rounded-xl bg-gradient-to-r from-viz/[0.12] to-viz/[0.04] px-2.5 py-2 ring-1 ring-inset ring-viz/15">
-              <BadgeCheck className="h-3 w-3 shrink-0 text-viz" />
-              <span className="text-[0.5625rem] font-black text-viz">One place for every channel</span>
-              <span className="ml-auto text-[0.5rem] font-bold text-ink/55 dark:text-white/55">24/7</span>
             </div>
           </div>
         </div>
@@ -1506,7 +1634,7 @@ export function SocialConnectedVisual() {
 
       <div className="animate-socialscene-badge absolute -bottom-3 -left-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
         <Share2 className="h-4 w-4 text-viz" />
-        <span className="text-sm font-black text-ink dark:text-white">5 accounts connected</span>
+        <span className="text-sm font-black text-ink dark:text-white">Answers on its own</span>
       </div>
     </div>
   )

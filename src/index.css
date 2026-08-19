@@ -1355,10 +1355,62 @@
   animation: socialscene-feed 7s cubic-bezier(.2,.8,.25,1) 1 both;
   animation-delay: var(--row-delay, 0s);
 }
+/* Stage two of the accounts panel: once every channel is on, the wiring has
+   served its purpose and clears, and the automation it enables takes over. */
+@keyframes socialscene-unlink {
+  0%, 54% { opacity: 1 }
+  64%, 100% { opacity: 0 }
+}
+.animate-socialscene-unlink {
+  animation: socialscene-unlink 7s ease-in-out 1 both;
+}
+/* Screen two arriving as screen one clears. The two overlap for a beat so the
+   card never shows an empty frame between them. */
+@keyframes socialscene-stage2 {
+  0%, 58% { opacity: 0; transform: translateY(14px) scale(0.97) }
+  72%, 100% { opacity: 1; transform: translateY(0) scale(1) }
+}
+.animate-socialscene-stage2 {
+  opacity: 0;
+  animation: socialscene-stage2 7s cubic-bezier(.2,.8,.25,1) 1 both;
+}
+/* Ambient. The thread inside an inbox, travelling forever. The column is
+   rendered twice and moves exactly half its height, so the loop has no seam.
+   Reuses viz-thread-scroll; only the duration differs, per box. */
+.animate-socialscene-roll {
+  animation: viz-thread-scroll var(--roll, 16s) linear infinite;
+}
+
+/* Softens both ends of the travel so messages fade rather than clip. */
+.socialscene-thread {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+
+
+
+/* Each automation line arriving under the tiles. */
+@keyframes socialscene-auto {
+  0%, 64% { opacity: 0; transform: translateX(-10px) }
+  76%, 100% { opacity: 1; transform: translateX(0) }
+}
+.animate-socialscene-auto {
+  opacity: 0;
+  animation: socialscene-auto 7s cubic-bezier(.2,.8,.25,1) 1 both;
+  animation-delay: var(--row-delay, 0s);
+}
+
 
 
 
 @media (prefers-reduced-motion: reduce) {
+  /* Both are motion in their own right rather than a reveal: the stroke
+     settles fully drawn, and the thread simply stops where it is instead
+     of vanishing with the messages it carries. */
+  .animate-socialscene-draw { animation: none !important; stroke-dashoffset: 0 }
+  .animate-socialscene-roll { animation: none !important }
+
   .animate-halo,
   .animate-orb-breathe,
   .animate-drift,
@@ -1411,6 +1463,8 @@
   .animate-socialscene-tile,
   .animate-socialscene-reply,
   .animate-socialscene-feed,
+  .animate-socialscene-auto,
+  .animate-socialscene-stage2,
   .animate-bubble-pop,
   .animate-thread-scroll,
   .animate-mailscene-row-1,
@@ -1460,6 +1514,7 @@
   .animate-mailscene-status-2,
   .animate-mailscene-press,
   .animate-mailscene-plane,
+  .animate-socialscene-unlink,
   .animate-socialscene-fly,
   .animate-socialscene-burst,
   .animate-socialscene-typing,
