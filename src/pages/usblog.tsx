@@ -76,7 +76,7 @@ const INDUSTRY_POST_GROUPS: { name: string; slugs: string[] }[] = [
       "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
       "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
       "/blog/automated-vehicle-lockout-dispatch-ai",
-      "/blog/how-to-choose-the-best-ai-receptionist-for-home-services",
+      "/blog/best-ai-answering-for-home-service",
     ],
   },
   {

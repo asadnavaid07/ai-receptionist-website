@@ -270,7 +270,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
 
                 <h3>Industries where after-hours calls are high-intent</h3>
                 <p>
-                  Emergency trades (plumbing, electrical, HVAC, locksmith), personal injury legal, urgent care, veterinary services, property management, and real estate are industries with the highest after-hours call intent. These are not casual enquiries — they are people with genuine urgency who will make a decision and book a service within the same phone interaction if answered professionally. For home service businesses specifically, our guide on <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link> covers exactly what to look for when evaluating platforms for 24/7 coverage.
+                  Emergency trades (plumbing, electrical, HVAC, locksmith), personal injury legal, urgent care, veterinary services, property management, and real estate are industries with the highest after-hours call intent. These are not casual enquiries — they are people with genuine urgency who will make a decision and book a service within the same phone interaction if answered professionally. For home service businesses specifically, our guide on <Link href="/blog/best-ai-answering-for-home-service" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link> covers exactly what to look for when evaluating platforms for 24/7 coverage.
                 </p>
 
                 <h3>AI receptionist vs traditional staffing limitations</h3>

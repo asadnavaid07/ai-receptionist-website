@@ -217,7 +217,7 @@ export default function AIVoiceReceptionistForHvacIn2026() {
 
             <h2 id="key-takeaways" className={h2}>Key Takeaways</h2>
             <ul className={ul}>
-              <li className={li}>{bullet}<span><Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className={link}>Home services businesses</Link> miss a large share of inbound calls, and industry research from Invoca puts it as high as 74% for contractors.</span></li>
+              <li className={li}>{bullet}<span><Link href="/blog/best-ai-answering-for-home-service" className={link}>Home services businesses</Link> miss a large share of inbound calls, and industry research from Invoca puts it as high as 74% for contractors.</span></li>
               <li className={li}>{bullet}<span>The value is not just that an AI <Link href="/blog/2am-missed-calls-no-answer" className={link}>answers at 2 AM</Link>. It is knowing when not to pretend, and passing a real emergency to a human fast.</span></li>
               <li className={li}>{bullet}<span>Flat monthly pricing protects you from the peak-season cost spikes that per-minute and per-call plans create. Check <Link href="/pricing" className={link}>Pricing</Link> before you compare tools.</span></li>
               <li className={li}>{bullet}<span>Customers forgive AI on routine calls and resent it on emergencies, so a one-word path to a human is a buying requirement.</span></li>

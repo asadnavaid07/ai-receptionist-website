@@ -376,7 +376,7 @@ export default function AIVoiceAgentVsTraditionalIVR() {
             <p>IVR is not obsolete in every context. There are specific scenarios where it remains the practical choice:</p>
             <p>A business fielding fewer than 20 calls per week with highly predictable, identical inquiries a parking garage with one question type, or a utility company with a single automated payment line may find IVR sufficient at a lower cost.</p>
             <p>Businesses with existing IVR infrastructure and no capacity to migrate immediately can use a hybrid approach: keep the IVR for simple routing and layer an AI voice agent on top to handle after-hours coverage and overflow.</p>
-            <p>But for any small business where calls are the primary lead-capture channel, clinics, <Link href='/industries/salon-and-spa' className='underline'>salons</Link>,<Link href='/industries/law-firm' className='underline'>law firms</Link>, <Link href='/blog/how-to-choose-the-best-ai-receptionist-for-home-services/' className='underline'>home service companies</Link>, <Link href='/industries/real-estate' className='underline'>real estate operations</Link>, IVR resolution failures are a direct cost.</p>
+            <p>But for any small business where calls are the primary lead-capture channel, clinics, <Link href='/industries/salon-and-spa' className='underline'>salons</Link>,<Link href='/industries/law-firm' className='underline'>law firms</Link>, <Link href='/blog/best-ai-answering-for-home-service/' className='underline'>home service companies</Link>, <Link href='/industries/real-estate' className='underline'>real estate operations</Link>, IVR resolution failures are a direct cost.</p>
 
             {/* FAQ */}
             <h2 id="faq">FAQs</h2>

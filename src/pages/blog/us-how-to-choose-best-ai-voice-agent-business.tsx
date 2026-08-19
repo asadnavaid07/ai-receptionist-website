@@ -489,7 +489,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Handling Seasonal Call Spikes</h3>
                 <p>
-                  Holiday season for retail, tax-time for accounting, the back-to-school rush, the spring surge in home services. AI scales instantly to absorb these spikes without you scrambling to staff up and then back down. For a deeper look at how home services businesses benefit, see our guide to <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link>.
+                  Holiday season for retail, tax-time for accounting, the back-to-school rush, the spring surge in home services. AI scales instantly to absorb these spikes without you scrambling to staff up and then back down. For a deeper look at how home services businesses benefit, see our guide to <Link href="/blog/best-ai-answering-for-home-service" className="text-red-600 dark:text-red-400 hover:underline">how to choose the best AI receptionist for home services</Link>.
                 </p>
 
                 <h3>Supporting Multi-Location Businesses</h3>
@@ -623,7 +623,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
                   The smartest decision-makers approach the buying process the way they'd approach hiring a senior employee. They define the role precisely, test against real work, demand evidence over claims, and start with a focused pilot before committing to the full scope. Done that way, the right platform stops being a vendor and starts feeling like the most reliable, scalable, around-the-clock part of your operation — the one that catches every call, qualifies every lead, and frees your human team for the work that actually requires them.
                 </p>
                 <p>
-                  In a market this competitive, that combination has become one of the clearest sources of durable operational advantage available. For industry-specific deployment guidance, see our guides for <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">law firms</Link>, <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">healthcare practices</Link>, and <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">home service businesses</Link> — each with platform recommendations tailored to the specific call types and integrations those industries actually need.
+                  In a market this competitive, that combination has become one of the clearest sources of durable operational advantage available. For industry-specific deployment guidance, see our guides for <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">law firms</Link>, <Link href="/blog/best-ai-appointment-booking-healthcare" className="text-red-600 dark:text-red-400 hover:underline">healthcare practices</Link>, and <Link href="/blog/best-ai-answering-for-home-service" className="text-red-600 dark:text-red-400 hover:underline">home service businesses</Link> — each with platform recommendations tailored to the specific call types and integrations those industries actually need.
                 </p>
 
                 {/* CTA */}

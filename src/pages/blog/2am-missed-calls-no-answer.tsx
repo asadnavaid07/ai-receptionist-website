@@ -319,7 +319,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>Emergency Service Industries Most Affected</h3>
                 <p>
-                  Plumbers, electricians, HVAC technicians, locksmiths, restoration companies, and emergency medical transport businesses are among the most severely impacted by after-hours missed calls. These industries see the highest conversion rates from after-hours calls because the urgency is genuine and the decision to book is immediate. Missing these calls is not just a revenue problem — for businesses built on emergency response, it is a brand-defining failure. See how <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className="text-red-600 dark:text-red-400 hover:underline">AI receptionists for home services</Link> are solving exactly this problem.
+                  Plumbers, electricians, HVAC technicians, locksmiths, restoration companies, and emergency medical transport businesses are among the most severely impacted by after-hours missed calls. These industries see the highest conversion rates from after-hours calls because the urgency is genuine and the decision to book is immediate. Missing these calls is not just a revenue problem — for businesses built on emergency response, it is a brand-defining failure. See how <Link href="/blog/best-ai-answering-for-home-service" className="text-red-600 dark:text-red-400 hover:underline">AI receptionists for home services</Link> are solving exactly this problem.
                 </p>
 
                 <h3>Why After-Hours Calls Often Convert the Highest</h3>

@@ -64,7 +64,7 @@ const Legal = lazy(() => import("@/pages/industries/legal"));
 const HowtoLearnAIWorkflowAutomation = lazy(() => import("@/pages/blog/how-to-learn-ai-workflow-automation.tsx"))
 const BestAIReceptionistForSmallBusiness = lazy(() => import("@/pages/blog/best-ai-receptionist-for-small-business"))
 const BestAIReceptionistForLawFirms = lazy(() => import("@/pages/blog/best-ai-receptionist-for-law-firms"))
-const HowToChooseBestAIReceptionistForHomeServices = lazy(() => import("@/pages/blog/how-to-choose-the-best-ai-receptionist-for-home-services"))
+const BestAIAnsweringForHomeService = lazy(() => import("@/pages/blog/best-ai-answering-for-home-service"))
 const TopAIReceptionistSoftwareForHRDepartments = lazy(() => import("@/pages/blog/top-ai-receptionist-software-for-hr-departments"))
 const BestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/best-ai-phone-answering-service"))
 const WhatIsAnAIVoiceAgent = lazy(() => import("@/pages/blog/what-is-an-ai-voice-agent"))
@@ -1020,7 +1020,7 @@ export default function App() {
           <Route path="/blog/ai-answering-features-for-insurance-agencies">{() => <AIAnsweringFeaturesForInsuranceAgencies />}</Route>
           <Route path="/blog/best-ai-agent-for-customer-service">{() => <BestAIAgentForCustomerService />}</Route>
           <Route path="/blog/best-ai-receptionist-for-law-firms">{() => <BestAIReceptionistForLawFirms />}</Route>
-          <Route path="/blog/how-to-choose-the-best-ai-receptionist-for-home-services">{() => <HowToChooseBestAIReceptionistForHomeServices />}</Route>
+          <Route path="/blog/best-ai-answering-for-home-service">{() => <BestAIAnsweringForHomeService />}</Route>
           <Route path="/au/blog/top-ai-receptionist-software-for-hr-departments">{() => <TopAIReceptionistSoftwareForHRDepartments />}</Route>
           <Route path="/au/blog/how-to-choose-best-ai-receptionist-for-hr">{() => <HowToChooseBestAIReceptionistForHR />}</Route>
           <Route path="/au/blog/best-ai-practice-management-setup-solo-law-firm">{() => <BestAIPracticeManagementSoloLawFirm />}</Route>

@@ -166,7 +166,7 @@ export default function HVACAISchedulingSystems() {
             <h2 className={h2}>Key Takeaways</h2>
             <ul className={ul}>
               <li className={li}>{bullet}<span>Answering every call stops the most visible leak, but scheduling mistakes and cold follow-ups cost HVAC companies just as much revenue, often more, over a full year.</span></li>
-              <li className={li}>{bullet}<span>Industry data consistently shows <Link href="/blog/how-to-choose-the-best-ai-receptionist-for-home-services" className={link}>home services businesses</Link> miss between a quarter and nearly three-quarters of inbound calls, depending on season and staffing.</span></li>
+              <li className={li}>{bullet}<span>Industry data consistently shows <Link href="/blog/best-ai-answering-for-home-service" className={link}>home services businesses</Link> miss between a quarter and nearly three-quarters of inbound calls, depending on season and staffing.</span></li>
               <li className={li}>{bullet}<span>A real AI scheduling system checks actual technician availability and job duration before booking, not just a generic open time slot.</span></li>
               <li className={li}>{bullet}<span>Roughly one in four callers who don't get an immediate answer specifically ask for a callback, and most of those callbacks never happen fast enough to win the job.</span></li>
               <li className={li}>{bullet}<span>Mobile access matters more for HVAC than almost any other trade, since the people who need to adjust a schedule are usually on a roof or under a unit, not at a desk.</span></li>

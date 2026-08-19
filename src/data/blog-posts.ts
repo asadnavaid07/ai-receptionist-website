@@ -654,9 +654,9 @@ export const blogPosts = [
     readTime: "32 min",
   },
   {
-    slug: "/blog/how-to-choose-the-best-ai-receptionist-for-home-services",
-    title: "How to Choose the Best AI Receptionist for Home Services",
-    excerpt: "Looking for an AI receptionist for home services? Learn how AI call answering helps contractors book more jobs, capture leads 24/7, and improve customer response times.",
+    slug: "/blog/best-ai-answering-for-home-service",
+    title: "How to Choose the Best AI Answering for Home Service Businesses",
+    excerpt: "Answering the phone was never the real problem. Here's the decision framework for picking an AI answering service that actually captures the job, not just the call.",
     icon: Wrench,
     color: "from-orange-500 to-red-500",
     category: "Phone Resources",
