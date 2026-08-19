@@ -1201,23 +1201,12 @@
   opacity: 0;
   animation-duration: 12s;
   animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+  animation-iteration-count: 1;
   animation-fill-mode: both;
 }
 .animate-socialscene-clip { animation-name: socialscene-clip; animation-timing-function: cubic-bezier(.2,.8,.25,1) }
 
-/* The publisher's elements all hold their finished state to 100%, so at the
-   loop boundary they would jump back to hidden together. This fades the card
-   out just before the restart and back in after it, on the same clock, so the
-   seam reads as the scene starting over rather than a glitch. */
-@keyframes socialscene-cycle {
-  0%, 2% { opacity: 0 }
-  7%, 90% { opacity: 1 }
-  96%, 100% { opacity: 0 }
-}
-.socialscene-cycle {
-  animation: socialscene-cycle 12s ease-in-out infinite both;
-}
+
 .animate-socialscene-caption { animation-name: socialscene-caption }
 .animate-socialscene-row { animation-name: socialscene-row; animation-delay: var(--row-delay, 0s) }
 .animate-socialscene-bar { animation-name: socialscene-bar; animation-delay: var(--row-delay, 0s) }
@@ -1286,7 +1275,7 @@
   opacity: 0;
   animation-duration: 12s;
   animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+  animation-iteration-count: 1;
   animation-fill-mode: both;
 }
 .animate-socialscene-progress { opacity: 1; animation-name: socialscene-progress; animation-timing-function: cubic-bezier(.35,.1,.3,1) }
@@ -1332,7 +1321,7 @@
 }
 .animate-socialscene-pending {
   opacity: 0;
-  animation: socialscene-pending 12s ease-in-out infinite both;
+  animation: socialscene-pending 12s ease-in-out 1 both;
   animation-delay: var(--row-delay, 0s);
 }
 /* Ambient. A faint grid inside the window body, so the panels read as a
@@ -1473,8 +1462,6 @@
      settles fully drawn, and the thread simply stops where it is instead
      of vanishing with the messages it carries. */
   .animate-socialscene-roll { animation: none !important }
-  /* The loop seam has nothing to cover when nothing loops. */
-  .socialscene-cycle { animation: none !important; opacity: 1 }
   /* The loop stops on screen two, which is the panel's conclusion. */
   .acct-hub,
   .acct-draw,

@@ -1698,7 +1698,7 @@ export function SocialAutopostVisual() {
           </span>
         </div>
 
-        <div className="socialscene-grid socialscene-cycle relative h-[19rem] px-4 py-3.5">
+        <div className="socialscene-grid relative h-[19rem] px-4 py-3.5">
           <div className="relative flex items-center gap-2">
             <span className="grid h-6 w-6 place-items-center overflow-hidden rounded-lg bg-white ring-1 ring-viz/20 dark:bg-zinc-900">
               <img src="/logo-64.webp" alt="" width="16" height="16" className="h-4 w-4" />
