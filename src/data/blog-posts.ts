@@ -471,7 +471,7 @@ export const blogPosts = [
   }, {
     slug: "/blog/best-ai-receptionist-dental-clinics",
     title: "Best AI Receptionist for Dental Clinics in 2026",
-    excerpt: "Find the best AI receptionist for dental clinics in 2026. Compare top platforms, pricing, Dentrix and Open Dental integration, ROI, and the right pick for your US practice.",
+    excerpt: "Compare the best AI receptionists for dental clinics in 2026, including pricing, Dentrix and Open Dental integration, ROI, and the right fit for your practice.",
     icon: Phone,
     color: "from-blue-500 to-indigo-500",
     category: "Compare",
