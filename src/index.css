@@ -1153,6 +1153,211 @@
 /* With motion reduced these classes would be left parked at their 0% frame,
    which is opacity: 0 for most of them, and the panels would come out blank.
    Show each scene's finished state instead of nothing. */
+/* --- AI social posting: one clip publishing itself ------------------------ */
+
+/* One 7s storyline, same length as the call scene it sits beside: the clip
+   lands (4–14%), Callacy's caption appears behind it (18–28%), then each
+   channel row slides in, fills its bar and ticks over.
+
+   The four rows share one set of keyframes and stagger on `--row-delay`
+   instead of getting four copies each. That works here — unlike the pile
+   scenes — because every row is meant to finish in the posted state, so
+   letting the delay push each one's finish later is exactly the effect. */
+@keyframes socialscene-clip {
+  0%, 4% { opacity: 0; transform: translateY(10px) scale(0.96) }
+  14%, 100% { opacity: 1; transform: translateY(0) scale(1) }
+}
+@keyframes socialscene-caption {
+  0%, 18% { opacity: 0; transform: translateY(6px) }
+  28%, 100% { opacity: 1; transform: translateY(0) }
+}
+@keyframes socialscene-row {
+  0%, 10% { opacity: 0; transform: translateX(-12px) }
+  22%, 100% { opacity: 1; transform: translateX(0) }
+}
+@keyframes socialscene-bar {
+  0%, 14% { opacity: 0; width: 0 }
+  22% { opacity: 1; width: 15% }
+  52%, 100% { opacity: 1; width: 100% }
+}
+@keyframes socialscene-tick {
+  0%, 48% { opacity: 0; transform: scale(0.6) }
+  56% { opacity: 1; transform: scale(1.18) }
+  62%, 100% { opacity: 1; transform: scale(1) }
+}
+@keyframes socialscene-done {
+  0%, 74% { opacity: 0; transform: translateY(8px) scale(0.94) }
+  84%, 100% { opacity: 1; transform: translateY(0) scale(1) }
+}
+@keyframes socialscene-badge {
+  0%, 84% { opacity: 0; transform: translateY(8px) scale(0.9) }
+  92%, 100% { opacity: 1; transform: translateY(0) scale(1) }
+}
+
+.animate-socialscene-clip,
+.animate-socialscene-caption,
+.animate-socialscene-row,
+.animate-socialscene-bar,
+.animate-socialscene-tick,
+.animate-socialscene-done,
+.animate-socialscene-badge {
+  opacity: 0;
+  animation-duration: 7s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.animate-socialscene-clip { animation-name: socialscene-clip; animation-timing-function: cubic-bezier(.2,.8,.25,1) }
+.animate-socialscene-caption { animation-name: socialscene-caption }
+.animate-socialscene-row { animation-name: socialscene-row; animation-delay: var(--row-delay, 0s) }
+.animate-socialscene-bar { animation-name: socialscene-bar; animation-delay: var(--row-delay, 0s) }
+.animate-socialscene-tick { animation-name: socialscene-tick; animation-delay: var(--row-delay, 0s) }
+.animate-socialscene-done { animation-name: socialscene-done; animation-timing-function: cubic-bezier(.2,.8,.25,1) }
+.animate-socialscene-badge { animation-name: socialscene-badge; animation-timing-function: cubic-bezier(.2,.8,.25,1) }
+
+/* The clip's own scrubber, so the upload reads as a video rather than a file. */
+@keyframes socialscene-progress {
+  0%, 8% { width: 0 }
+  48%, 100% { width: 100% }
+}
+
+/* Ambient. A highlight running the length of a fill bar while it works. */
+@keyframes socialscene-shimmer {
+  0% { transform: translateX(-140%) }
+  100% { transform: translateX(360%) }
+}
+
+/* The copy of the clip thrown from the player into a channel row. The lift in
+   the middle keyframes is what makes it an arc rather than a straight slide;
+   each card is aimed by --fly-x / --fly-y and staggered on --row-delay. */
+@keyframes socialscene-fly {
+  0%, 14% { opacity: 0; transform: translate(0, 0) scale(0.45) rotate(-8deg) }
+  20% { opacity: 1; transform: translate(calc(var(--fly-x) * 0.2), calc(var(--fly-y) * 0.2 - 16px)) scale(0.9) rotate(-4deg) }
+  36% { opacity: 1; transform: translate(calc(var(--fly-x) * 0.62), calc(var(--fly-y) * 0.62 - 13px)) scale(0.72) rotate(3deg) }
+  50% { opacity: 0; transform: translate(var(--fly-x), var(--fly-y)) scale(0.34) rotate(8deg) }
+  100% { opacity: 0; transform: translate(var(--fly-x), var(--fly-y)) scale(0.34) rotate(8deg) }
+}
+
+/* The ring thrown off behind a tick as it lands. */
+@keyframes socialscene-burst {
+  0%, 48% { opacity: 0; transform: scale(0.35) }
+  57% { opacity: 0.5; transform: scale(1) }
+  72%, 100% { opacity: 0; transform: scale(1.9) }
+}
+
+/* Connectors drawing from the hub down to each account. Paths carry
+   pathLength="1", so one keyframe fits every curve regardless of its length. */
+@keyframes socialscene-draw {
+  0%, 12% { stroke-dashoffset: 1 }
+  46%, 100% { stroke-dashoffset: 0 }
+}
+
+/* Account tiles snapping in once their connector arrives. */
+@keyframes socialscene-tile {
+  0%, 30% { opacity: 0; transform: translateY(10px) scale(0.8) }
+  44% { opacity: 1; transform: translateY(-2px) scale(1.06) }
+  52%, 100% { opacity: 1; transform: translateY(0) scale(1) }
+}
+
+/* Typing dots hand over to the reply, so the answer is seen being written. */
+@keyframes socialscene-typing {
+  0%, 52% { opacity: 0 }
+  58%, 70% { opacity: 1 }
+  76%, 100% { opacity: 0 }
+}
+@keyframes socialscene-reply {
+  0%, 74% { opacity: 0; transform: translateY(6px) }
+  84%, 100% { opacity: 1; transform: translateY(0) }
+}
+
+.animate-socialscene-progress,
+.animate-socialscene-fly,
+.animate-socialscene-burst,
+.animate-socialscene-tile,
+.animate-socialscene-typing,
+.animate-socialscene-reply {
+  opacity: 0;
+  animation-duration: 7s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.animate-socialscene-progress { opacity: 1; animation-name: socialscene-progress; animation-timing-function: cubic-bezier(.35,.1,.3,1) }
+.animate-socialscene-fly { animation-name: socialscene-fly; animation-delay: var(--row-delay, 0s); animation-timing-function: cubic-bezier(.3,.7,.4,1) }
+.animate-socialscene-burst { animation-name: socialscene-burst; animation-delay: var(--row-delay, 0s) }
+.animate-socialscene-tile { animation-name: socialscene-tile; animation-delay: var(--row-delay, 0s); animation-timing-function: cubic-bezier(.2,.9,.3,1.4) }
+.animate-socialscene-typing { animation-name: socialscene-typing }
+.animate-socialscene-reply { animation-name: socialscene-reply; animation-timing-function: cubic-bezier(.2,.8,.25,1) }
+
+/* Kept out of the group above: an SVG stroke that has to stay visible while it
+   draws, so it must not start at opacity 0. */
+.animate-socialscene-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: socialscene-draw 7s ease-in-out 1 both;
+  animation-delay: var(--row-delay, 0s);
+}
+
+.animate-socialscene-shimmer {
+  animation: socialscene-shimmer 1.6s ease-in-out infinite;
+  animation-delay: var(--row-delay, 0s);
+}
+/* Ambient. A slow push on the footage so the player is never a still frame. */
+@keyframes socialscene-kenburns {
+  0% { transform: scale(1.06) translate(2%, 1%) }
+  50% { transform: scale(1.14) translate(-2%, -2%) }
+  100% { transform: scale(1.06) translate(2%, 1%) }
+}
+.animate-socialscene-kenburns { animation: socialscene-kenburns 14s ease-in-out infinite }
+
+/* Ambient. Levels under the clip, each bar on its own delay. */
+@keyframes socialscene-level {
+  0%, 100% { transform: scaleY(0.25) }
+  50% { transform: scaleY(1) }
+}
+.animate-socialscene-level {
+  transform-origin: bottom;
+  animation: socialscene-level 1.1s ease-in-out infinite;
+  animation-delay: var(--level-delay, 0s);
+}
+
+/* A row's working state, handing over to the posted state at the same beat the
+   tick lands — so the row narrates itself rather than just filling. */
+@keyframes socialscene-pending {
+  0%, 12% { opacity: 0 }
+  20%, 44% { opacity: 1 }
+  52%, 100% { opacity: 0 }
+}
+.animate-socialscene-pending {
+  opacity: 0;
+  animation: socialscene-pending 7s ease-in-out 1 both;
+  animation-delay: var(--row-delay, 0s);
+}
+/* Ambient. A faint grid inside the window body, so the panels read as a
+   product surface rather than a plain card. */
+/* No mask here: a mask applies to the whole element, children included, so
+   fading the grid that way faded out the content sitting on top of it. The
+   lines are simply drawn faint instead. */
+.socialscene-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--viz-rgb) / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--viz-rgb) / 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* The activity rows arriving one after another, after the accounts connect. */
+@keyframes socialscene-feed {
+  0%, 56% { opacity: 0; transform: translateX(-10px) }
+  68%, 100% { opacity: 1; transform: translateX(0) }
+}
+.animate-socialscene-feed {
+  opacity: 0;
+  animation: socialscene-feed 7s cubic-bezier(.2,.8,.25,1) 1 both;
+  animation-delay: var(--row-delay, 0s);
+}
+
+
+
 @media (prefers-reduced-motion: reduce) {
   .animate-halo,
   .animate-orb-breathe,
@@ -1197,6 +1402,15 @@
   .animate-pile-3,
   .animate-pile-4,
   .animate-pile-badge,
+  .animate-socialscene-clip,
+  .animate-socialscene-caption,
+  .animate-socialscene-row,
+  .animate-socialscene-tick,
+  .animate-socialscene-done,
+  .animate-socialscene-badge,
+  .animate-socialscene-tile,
+  .animate-socialscene-reply,
+  .animate-socialscene-feed,
   .animate-bubble-pop,
   .animate-thread-scroll,
   .animate-mailscene-row-1,
@@ -1246,6 +1460,13 @@
   .animate-mailscene-status-2,
   .animate-mailscene-press,
   .animate-mailscene-plane,
+  .animate-socialscene-fly,
+  .animate-socialscene-burst,
+  .animate-socialscene-typing,
+  .animate-socialscene-shimmer,
+  .animate-socialscene-kenburns,
+  .animate-socialscene-level,
+  .animate-socialscene-pending,
   .animate-scene-typing,
   .animate-scene-cursor,
   .animate-scene-ripple,
@@ -1262,6 +1483,8 @@
   }
 
   /* Written by width, so they need their finished width rather than none. */
+  .animate-socialscene-progress,
+  .animate-socialscene-bar,
   .animate-mailscene-line-1,
   .animate-mailscene-line-2,
   .animate-mailscene-line-3 {

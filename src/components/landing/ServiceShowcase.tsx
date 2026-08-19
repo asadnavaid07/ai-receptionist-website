@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
-import { Bot, Mail, MessageSquareText, PhoneCall, ReceiptText, Sparkles } from "lucide-react";
+import { Bot, Mail, MessageSquareText, PhoneCall, ReceiptText, Share2, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
   AbandonedChatVisual,
@@ -11,6 +11,8 @@ import {
   QuoteBuilderVisual,
   ReplyDeskVisual,
   SiteWidgetVisual,
+  SocialAutopostVisual,
+  SocialConnectedVisual,
   StalledInboxVisual,
   ThreadStreamVisual,
 } from "@/components/HeroVisuals";
@@ -82,6 +84,18 @@ const serviceTabs: ServiceTab[] = [
     // quote then invoice — so it takes the brand palette and its own label.
     LeftVisual: QuoteBuilderVisual,
     leftLabel: "Quote on site",
+    leftTone: "brand",
+  },
+  {
+    id: "social",
+    label: "AI Social Posting",
+    short: "Social",
+    icon: Share2,
+    // Like Invoicing, this tab is not a contrast — it is two halves of one
+    // job. The clip publishing itself, and the accounts it publishes into.
+    Visual: SocialConnectedVisual,
+    LeftVisual: SocialAutopostVisual,
+    leftLabel: "Publishes for you",
     leftTone: "brand",
   },
 ];
