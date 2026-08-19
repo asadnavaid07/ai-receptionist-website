@@ -180,7 +180,6 @@
 }
 
 
-
 .dark {
 
   --background: hsl(0 0% 0%);
@@ -234,7 +233,6 @@
 }
 
 
-
 @layer base {
 
   * { @apply border-border; }
@@ -248,7 +246,6 @@
   }
 
 }
-
 
 
 @layer utilities {
@@ -1202,12 +1199,25 @@
 .animate-socialscene-done,
 .animate-socialscene-badge {
   opacity: 0;
-  animation-duration: 7s;
+  animation-duration: 12s;
   animation-timing-function: ease-in-out;
-  animation-iteration-count: 1;
+  animation-iteration-count: infinite;
   animation-fill-mode: both;
 }
 .animate-socialscene-clip { animation-name: socialscene-clip; animation-timing-function: cubic-bezier(.2,.8,.25,1) }
+
+/* The publisher's elements all hold their finished state to 100%, so at the
+   loop boundary they would jump back to hidden together. This fades the card
+   out just before the restart and back in after it, on the same clock, so the
+   seam reads as the scene starting over rather than a glitch. */
+@keyframes socialscene-cycle {
+  0%, 2% { opacity: 0 }
+  7%, 90% { opacity: 1 }
+  96%, 100% { opacity: 0 }
+}
+.socialscene-cycle {
+  animation: socialscene-cycle 12s ease-in-out infinite both;
+}
 .animate-socialscene-caption { animation-name: socialscene-caption }
 .animate-socialscene-row { animation-name: socialscene-row; animation-delay: var(--row-delay, 0s) }
 .animate-socialscene-bar { animation-name: socialscene-bar; animation-delay: var(--row-delay, 0s) }
@@ -1247,10 +1257,7 @@
 
 /* Connectors drawing from the hub down to each account. Paths carry
    pathLength="1", so one keyframe fits every curve regardless of its length. */
-@keyframes socialscene-draw {
-  0%, 12% { stroke-dashoffset: 1 }
-  46%, 100% { stroke-dashoffset: 0 }
-}
+
 
 /* Account tiles snapping in once their connector arrives. */
 @keyframes socialscene-tile {
@@ -1277,9 +1284,9 @@
 .animate-socialscene-typing,
 .animate-socialscene-reply {
   opacity: 0;
-  animation-duration: 7s;
+  animation-duration: 12s;
   animation-timing-function: ease-in-out;
-  animation-iteration-count: 1;
+  animation-iteration-count: infinite;
   animation-fill-mode: both;
 }
 .animate-socialscene-progress { opacity: 1; animation-name: socialscene-progress; animation-timing-function: cubic-bezier(.35,.1,.3,1) }
@@ -1291,12 +1298,7 @@
 
 /* Kept out of the group above: an SVG stroke that has to stay visible while it
    draws, so it must not start at opacity 0. */
-.animate-socialscene-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: socialscene-draw 7s ease-in-out 1 both;
-  animation-delay: var(--row-delay, 0s);
-}
+
 
 .animate-socialscene-shimmer {
   animation: socialscene-shimmer 1.6s ease-in-out infinite;
@@ -1330,7 +1332,7 @@
 }
 .animate-socialscene-pending {
   opacity: 0;
-  animation: socialscene-pending 7s ease-in-out 1 both;
+  animation: socialscene-pending 12s ease-in-out infinite both;
   animation-delay: var(--row-delay, 0s);
 }
 /* Ambient. A faint grid inside the window body, so the panels read as a
@@ -1346,37 +1348,112 @@
 }
 
 /* The activity rows arriving one after another, after the accounts connect. */
-@keyframes socialscene-feed {
-  0%, 56% { opacity: 0; transform: translateX(-10px) }
-  68%, 100% { opacity: 1; transform: translateX(0) }
-}
-.animate-socialscene-feed {
-  opacity: 0;
-  animation: socialscene-feed 7s cubic-bezier(.2,.8,.25,1) 1 both;
-  animation-delay: var(--row-delay, 0s);
-}
+
+
 /* Stage two of the accounts panel: once every channel is on, the wiring has
    served its purpose and clears, and the automation it enables takes over. */
-@keyframes socialscene-unlink {
-  0%, 54% { opacity: 1 }
-  64%, 100% { opacity: 0 }
-}
-.animate-socialscene-unlink {
-  animation: socialscene-unlink 7s ease-in-out 1 both;
-}
+
+
 /* Screen two arriving as screen one clears. The two overlap for a beat so the
    card never shows an empty frame between them. */
-@keyframes socialscene-stage2 {
-  0%, 58% { opacity: 0; transform: translateY(14px) scale(0.97) }
-  72%, 100% { opacity: 1; transform: translateY(0) scale(1) }
-}
-.animate-socialscene-stage2 {
-  opacity: 0;
-  animation: socialscene-stage2 7s cubic-bezier(.2,.8,.25,1) 1 both;
-}
+
+
 /* Ambient. The thread inside an inbox, travelling forever. The column is
    rendered twice and moves exactly half its height, so the loop has no seam.
    Reuses viz-thread-scroll; only the duration differs, per box. */
+/* ── AI social: the accounts panel's own clock ────────────────────────────
+   This panel is the one two-screen story on the page, and it loops. It cannot
+   share the 7s one-shot timeline the other scenes use: on that clock the
+   connectors were still drawing when the handover began, so screen one never
+   finished. Its own 16s cycle gives screen one room to complete, holds it,
+   then hands over — and repeats.
+
+   Percentages below are of that 16s cycle. Screen one owns 0–56%, screen two
+   58–100%, with a short overlap so the card is never blank between them. */
+@keyframes acct-hub {
+  0%, 1% { opacity: 0; transform: translateY(8px) }
+  6%, 48% { opacity: 1; transform: translateY(0) }
+}
+
+/* pathLength="1" on every curve, so one keyframe fits them all. */
+@keyframes acct-draw {
+  0%, 5% { stroke-dashoffset: 1 }
+  27%, 100% { stroke-dashoffset: 0 }
+}
+
+@keyframes acct-tile {
+  0%, 18% { opacity: 0; transform: translateY(10px) scale(0.85) }
+  27% { opacity: 1; transform: translateY(-2px) scale(1.05) }
+  32%, 100% { opacity: 1; transform: translateY(0) scale(1) }
+}
+
+@keyframes acct-tick {
+  0%, 33% { opacity: 0; transform: scale(0.6) }
+  39% { opacity: 1; transform: scale(1.18) }
+  44%, 100% { opacity: 1; transform: scale(1) }
+}
+
+@keyframes acct-burst {
+  0%, 33% { opacity: 0; transform: scale(0.4) }
+  39% { opacity: 0.5; transform: scale(1) }
+  47%, 100% { opacity: 0; transform: scale(1.9) }
+}
+
+/* The two screens. One holds until 50% — every connector drawn and every tile
+   ticked over — before it leaves. */
+@keyframes acct-screen1 {
+  /* Holds off until screen two has fully cleared, so the restart never
+     cross-dissolves back into the connect screen. */
+  0%, 2% { opacity: 0 }
+  7%, 50% { opacity: 1 }
+  57%, 100% { opacity: 0 }
+}
+
+@keyframes acct-screen2 {
+  0%, 53% { opacity: 0; transform: translateY(14px) scale(0.97) }
+  61%, 90% { opacity: 1; transform: translateY(0) scale(1) }
+  /* Gone by 96%, leaving a beat of empty card before the cycle restarts. */
+  96%, 100% { opacity: 0; transform: translateY(-8px) scale(0.98) }
+}
+
+/* Screen-two contents. They stay up once shown and let the screen fade take
+   them out — an exit of their own would wrap past the end of the cycle once
+   the per-box delay is added. */
+@keyframes acct-item {
+  0%, 53% { opacity: 0; transform: translateY(8px) }
+  63%, 100% { opacity: 1; transform: translateY(0) }
+}
+
+.acct-hub,
+.acct-tile,
+.acct-tick,
+.acct-burst,
+.acct-screen1,
+.acct-screen2,
+.acct-item {
+  opacity: 0;
+  animation-duration: 12s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.acct-hub { animation-name: acct-hub }
+.acct-tile { animation-name: acct-tile; animation-delay: var(--row-delay, 0s); animation-timing-function: cubic-bezier(.2,.9,.3,1.3) }
+.acct-tick { animation-name: acct-tick; animation-delay: var(--row-delay, 0s) }
+.acct-burst { animation-name: acct-burst; animation-delay: var(--row-delay, 0s) }
+.acct-screen1 { animation-name: acct-screen1 }
+.acct-screen2 { animation-name: acct-screen2; animation-timing-function: cubic-bezier(.2,.8,.25,1) }
+.acct-item { animation-name: acct-item; animation-delay: var(--row-delay, 0s); animation-timing-function: cubic-bezier(.2,.8,.25,1) }
+
+/* Kept out of the group above: an SVG stroke has to stay visible while it
+   draws, so it must not start at opacity 0. */
+.acct-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: acct-draw 12s ease-in-out infinite both;
+  animation-delay: var(--row-delay, 0s);
+}
+
 .animate-socialscene-roll {
   animation: viz-thread-scroll var(--roll, 16s) linear infinite;
 }
@@ -1388,28 +1465,25 @@
 }
 
 
-
-
 /* Each automation line arriving under the tiles. */
-@keyframes socialscene-auto {
-  0%, 64% { opacity: 0; transform: translateX(-10px) }
-  76%, 100% { opacity: 1; transform: translateX(0) }
-}
-.animate-socialscene-auto {
-  opacity: 0;
-  animation: socialscene-auto 7s cubic-bezier(.2,.8,.25,1) 1 both;
-  animation-delay: var(--row-delay, 0s);
-}
-
-
 
 
 @media (prefers-reduced-motion: reduce) {
   /* Both are motion in their own right rather than a reveal: the stroke
      settles fully drawn, and the thread simply stops where it is instead
      of vanishing with the messages it carries. */
-  .animate-socialscene-draw { animation: none !important; stroke-dashoffset: 0 }
   .animate-socialscene-roll { animation: none !important }
+  /* The loop seam has nothing to cover when nothing loops. */
+  .socialscene-cycle { animation: none !important; opacity: 1 }
+  /* The loop stops on screen two, which is the panel's conclusion. */
+  .acct-hub,
+  .acct-draw,
+  .acct-tile,
+  .acct-burst,
+  .acct-screen1 { animation: none !important; opacity: 0 }
+  .acct-tick,
+  .acct-screen2,
+  .acct-item { animation: none !important; opacity: 1; transform: none }
 
   .animate-halo,
   .animate-orb-breathe,
@@ -1462,9 +1536,6 @@
   .animate-socialscene-badge,
   .animate-socialscene-tile,
   .animate-socialscene-reply,
-  .animate-socialscene-feed,
-  .animate-socialscene-auto,
-  .animate-socialscene-stage2,
   .animate-bubble-pop,
   .animate-thread-scroll,
   .animate-mailscene-row-1,
@@ -1514,7 +1585,6 @@
   .animate-mailscene-status-2,
   .animate-mailscene-press,
   .animate-mailscene-plane,
-  .animate-socialscene-unlink,
   .animate-socialscene-fly,
   .animate-socialscene-burst,
   .animate-socialscene-typing,

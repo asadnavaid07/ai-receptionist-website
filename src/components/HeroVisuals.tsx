@@ -1466,8 +1466,8 @@ export function SocialConnectedVisual() {
 
         <div className="socialscene-grid relative h-[19rem] px-4 py-3.5">
           {/* ── Screen one: wiring the channels in ─────────────────────── */}
-          <div className="animate-socialscene-unlink absolute inset-x-4 top-3.5">
-            <div className="animate-socialscene-clip mx-auto flex w-fit items-center gap-2.5 rounded-xl bg-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.6)] ring-1 ring-viz/25 dark:bg-zinc-900">
+          <div className="acct-screen1 absolute inset-x-4 top-3.5">
+            <div className="acct-hub mx-auto flex w-fit items-center gap-2.5 rounded-xl bg-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.6)] ring-1 ring-viz/25 dark:bg-zinc-900">
               <span className="relative grid h-8 w-8 shrink-0 place-items-center">
                 <span className="animate-launcher-ping absolute inset-0 rounded-full bg-viz/30" />
                 <span
@@ -1506,7 +1506,7 @@ export function SocialConnectedVisual() {
                       strokeOpacity={0.4}
                       strokeWidth={1.5}
                       strokeLinecap="round"
-                      className="animate-socialscene-draw"
+                      className="acct-draw"
                       style={{ '--row-delay': delay } as CSSProperties}
                     />
                     <path
@@ -1527,13 +1527,13 @@ export function SocialConnectedVisual() {
               {accounts.map(({ Icon, name, delay, tone, chip }) => (
                 <li
                   key={name}
-                  className="animate-socialscene-tile flex flex-col items-center gap-1 rounded-xl border border-zinc-100 bg-white px-1 py-1.5 dark:border-white/10 dark:bg-white/[0.04]"
+                  className="acct-tile flex flex-col items-center gap-1 rounded-xl border border-zinc-100 bg-white px-1 py-1.5 dark:border-white/10 dark:bg-white/[0.04]"
                   style={{ '--row-delay': delay } as CSSProperties}
                 >
                   <span className="relative grid h-6 w-6 place-items-center">
                     <span
                       aria-hidden="true"
-                      className="animate-socialscene-burst absolute inset-0 rounded-full bg-viz/40"
+                      className="acct-burst absolute inset-0 rounded-full bg-viz/40"
                       style={{ '--row-delay': delay } as CSSProperties}
                     />
                     <span className={`relative grid h-6 w-6 place-items-center rounded-full ring-1 ${chip} ${tone}`}>
@@ -1544,7 +1544,7 @@ export function SocialConnectedVisual() {
                     {name}
                   </span>
                   <span
-                    className="animate-socialscene-tick flex items-center gap-0.5 text-[0.4375rem] font-black uppercase tracking-wider text-viz"
+                    className="acct-tick flex items-center gap-0.5 text-[0.4375rem] font-black uppercase tracking-wider text-viz"
                     style={{ '--row-delay': delay } as CSSProperties}
                   >
                     <CheckCircle2 className="h-2 w-2" />
@@ -1556,7 +1556,7 @@ export function SocialConnectedVisual() {
           </div>
 
           {/* ── Screen two: all four inboxes, working on their own ────── */}
-          <div className="animate-socialscene-stage2 absolute inset-x-4 bottom-3.5 top-3.5 flex flex-col">
+          <div className="acct-screen2 absolute inset-x-4 bottom-3.5 top-3.5 flex flex-col">
             <p className="flex items-center gap-1.5 text-[0.5rem] font-black uppercase tracking-[0.14em] text-ink/55 dark:text-white/55">
               Working automatically
               <span className="rounded-full bg-viz/15 px-1.5 py-0.5 text-viz">no staff</span>
@@ -1569,7 +1569,7 @@ export function SocialConnectedVisual() {
               {inboxes.map(({ Icon, name, tone, chip, bubble, messages, actions, at, roll }) => (
                 <div
                   key={name}
-                  className="animate-socialscene-auto flex min-h-0 flex-col overflow-hidden rounded-xl border border-zinc-100 bg-white dark:border-white/10 dark:bg-white/[0.04]"
+                  className="acct-item flex min-h-0 flex-col overflow-hidden rounded-xl border border-zinc-100 bg-white dark:border-white/10 dark:bg-white/[0.04]"
                   style={{ '--row-delay': `${at}s` } as CSSProperties}
                 >
                   <div className="flex items-center gap-1 border-b border-zinc-100 px-1.5 py-1 dark:border-white/10">
@@ -1617,7 +1617,7 @@ export function SocialConnectedVisual() {
                     {actions.map(({ Icon: ActionIcon, label }, i) => (
                       <span
                         key={label}
-                        className="animate-socialscene-auto flex items-center gap-0.5 rounded-full bg-viz/10 px-1 py-0.5 text-[0.4375rem] font-black text-viz"
+                        className="acct-item flex items-center gap-0.5 rounded-full bg-viz/10 px-1 py-0.5 text-[0.4375rem] font-black text-viz"
                         style={{ '--row-delay': `${at + 0.5 + i * 0.18}s` } as CSSProperties}
                       >
                         <ActionIcon className="h-1.5 w-1.5" />
@@ -1698,7 +1698,7 @@ export function SocialAutopostVisual() {
           </span>
         </div>
 
-        <div className="socialscene-grid relative h-[19rem] px-4 py-3.5">
+        <div className="socialscene-grid socialscene-cycle relative h-[19rem] px-4 py-3.5">
           <div className="relative flex items-center gap-2">
             <span className="grid h-6 w-6 place-items-center overflow-hidden rounded-lg bg-white ring-1 ring-viz/20 dark:bg-zinc-900">
               <img src="/logo-64.webp" alt="" width="16" height="16" className="h-4 w-4" />
