@@ -3,69 +3,53 @@ import {
   ArrowLeft,
   ArrowRight,
   BarChart3,
-  BellRing,
   CalendarCheck,
   Check,
-  Database,
   PhoneCall,
   Quote,
-  Scale,
-  UserCheck,
+  Sparkles,
+  Car,
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
 import { APP_SIGNUP } from "@/lib/api";
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   PLACEHOLDER CASE STUDY.
-
-   The firm, the person, the quotes and every figure below are illustrative —
-   this is the page template, not a real customer record. Before this page is
-   published or linked from anywhere public, replace it with a real customer's
-   verified numbers and their written sign-off on the quote and attribution.
-   Presenting invented results as a genuine customer outcome is a legal
-   exposure (FTC endorsement rules), not just an editorial one.
-   ───────────────────────────────────────────────────────────────────────────── */
-
 const STATS = [
-  { value: "340%", label: "Increase in client intake" },
-  { value: "24/7", label: "Lead capture availability" },
-  { value: "45 sec", label: "Average response time" },
+  { value: "$8,000", label: "Revenue increase in 3 months" },
+  { value: "24/7", label: "Front desk availability" },
+  { value: "30 sec", label: "Average response time" },
 ];
 
-/* What the firm actually switched on. */
 const FEATURES = [
   { Icon: PhoneCall, label: "24/7 call answering" },
-  { Icon: UserCheck, label: "Lead qualification" },
-  { Icon: CalendarCheck, label: "Consultation scheduling" },
-  { Icon: BellRing, label: "Urgent case alerts" },
-  { Icon: Database, label: "CRM integration" },
+  { Icon: Sparkles, label: "Service and pricing information" },
+  { Icon: CalendarCheck, label: "Appointment and membership booking" },
   { Icon: BarChart3, label: "Call analytics" },
 ];
 
 const RESULTS = [
   {
-    lead: "340% increase in qualified leads",
-    rest: "from after-hours calls that were previously missed",
+    lead: "$8,000 increase in revenue",
+    rest: "directly tied to calls that were previously missed",
   },
   {
-    lead: "45-second average response time",
-    rest: "compared to 4+ hours previously",
-  },
-  {
-    lead: "$2.1M additional revenue",
-    rest: "in the first year from captured cases",
+    lead: "30-second average response time",
+    rest: "on every incoming call",
   },
   {
     lead: "Zero missed calls",
-    rest: "during nights, weekends, and holidays",
+    rest: "during peak hours and after closing",
+  },
+  {
+    lead: "Noticeable rise in new membership sign-ups",
+    rest: "from callers who previously would have gone elsewhere",
   },
 ];
 
-export default function WilsonLawGroupCaseStudy() {
+export default function BrownBearCarWashCaseStudy() {
   return (
     <PublicPageLayout
-      title="Wilson Law Group Case Study"
-      description="How a personal injury firm grew client intake 340% by answering every after-hours call with Callacy AI."
+      title="Brown Bear Car Wash: $8K Revenue Boost in 3 Months"
+      description="See how Brown Bear Car Wash stopped missing calls and added $8,000 in revenue in just 3 months with a 24/7 AI front desk receptionist."
     >
       <div className="min-h-screen bg-white text-gray-900 dark:bg-black dark:text-white">
         {/* ── Hero ────────────────────────────────────────────────────────── */}
@@ -94,24 +78,26 @@ export default function WilsonLawGroupCaseStudy() {
 
             <div className="mt-8">
               <span className="inline-flex items-center gap-2 rounded-full border border-red-500/25 bg-red-500/10 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.14em] text-red-400">
-                <Scale className="h-3.5 w-3.5 shrink-0" />
-                Legal case study
+                <Car className="h-3.5 w-3.5 shrink-0" />
+                Automotive case study
               </span>
             </div>
 
             <h1 className="mt-6 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-              How Wilson Law Group increased client intake by{" "}
-              <span className="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text text-transparent">340%</span>
+              How Brown Bear Car Wash boosted revenue by{" "}
+              <span className="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text text-transparent">$8,000</span>{" "}
+              in just three months
             </h1>
 
             <figure className="mt-8 border-l-[3px] border-red-500 pl-5">
               <blockquote className="text-[15.5px] italic leading-8 text-gray-300 sm:text-lg">
-                “We were losing cases we should have won simply because we couldn't answer the phone.
-                Now every call gets answered, day or night.”
+                “Before Callacy, half our calls went unanswered during busy hours. Customers would
+                just hang up and go somewhere else. Now every call gets picked up, and we're not
+                losing business anymore.”
               </blockquote>
               <figcaption className="mt-3 text-[13.5px] font-bold text-white">
-                Michael Wilson
-                <span className="font-medium text-gray-400"> · Managing Partner, Wilson Law Group · Chicago, IL</span>
+                Victor Odermat
+                <span className="font-medium text-gray-400"> · Owner, Brown Bear Car Wash</span>
               </figcaption>
             </figure>
           </div>
@@ -135,45 +121,47 @@ export default function WilsonLawGroupCaseStudy() {
         <article className="mx-auto max-w-3xl px-4 py-16 sm:py-20">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">The challenge</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            Wilson Law Group, a personal injury firm in Chicago, was losing potential clients to
-            competitors who responded faster. With calls coming in at all hours — especially after
-            accidents — they were missing critical opportunities whenever the office was closed.
+            Brown Bear Car Wash was a busy local car wash getting steady walk-in traffic, but phone
+            calls were falling through the cracks. Staff were often occupied washing cars or handling
+            customers on-site, so incoming calls about pricing, membership plans, and appointment
+            slots frequently went to voicemail. Many callers simply hung up and called a competitor
+            instead.
           </p>
-        
 
           <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The solution</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            The firm deployed Callacy as its 24/7 intake line. The AI receptionist was trained on
-            their specific practice areas, qualification criteria, and intake procedures.
+            Brown Bear Car Wash brought in Callacy as their AI front desk receptionist. The system
+            was set up to handle common customer questions, explain service packages and pricing, and
+            book appointments automatically, all without a single call going unanswered.
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            Now when a potential client calls, day or night, Callacy answers within seconds, gathers
-            the essential case information, qualifies the lead, and schedules a consultation. Urgent
-            cases trigger an immediate alert to the on-call attorney.
+            Now, whether it's a quick question about a wash package or someone wanting to sign up for
+            a monthly membership, Callacy answers immediately, gives accurate information, and books
+            the customer in on the spot.
           </p>
 
           {/* Pull quote */}
           <figure className="mt-14 rounded-3xl border border-gray-200 bg-gray-50 p-7 dark:border-white/10 dark:bg-white/[0.03] sm:p-9">
             <Quote className="h-6 w-6 text-red-700/30 dark:text-red-400/30" />
             <blockquote className="mt-3 text-[17px] italic leading-9 text-gray-800 dark:text-gray-200">
-              “Callacy transformed our practice. We're now capturing leads we never knew we were
-              missing. Our intake is up 340%, and the ROI has been incredible. It's like having a
-              tireless intake specialist who never sleeps.”
+              “Callacy has been a game changer for us. We used to worry about missing calls during
+              our busiest hours. Now we don't even think about it. Every customer gets answered right
+              away, and we're seeing real numbers to prove it's working.”
             </blockquote>
             <figcaption className="mt-5 flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-red-700/10 text-[13px] font-black text-red-700 dark:text-red-400">
-                MW
+                VO
               </span>
               <span>
-                <span className="block text-[14px] font-bold text-gray-900 dark:text-white">Michael Wilson</span>
-                <span className="block text-[13px] text-gray-500 dark:text-gray-400">Managing Partner</span>
+                <span className="block text-[14px] font-bold text-gray-900 dark:text-white">Victor Odermat</span>
+                <span className="block text-[13px] text-gray-500 dark:text-gray-400">Owner</span>
               </span>
             </figcaption>
           </figure>
 
           <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The results</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            Within 90 days of going live, Wilson Law Group saw measurable results:
+            Within three months of going live, Brown Bear Car Wash saw clear, measurable growth:
           </p>
           <ul className="mt-6 space-y-3.5">
             {RESULTS.map(({ lead, rest }) => (
@@ -188,8 +176,8 @@ export default function WilsonLawGroupCaseStudy() {
             ))}
           </ul>
           <p className="mt-7 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            The firm has since grown from three attorneys to seven, attributing that growth directly
-            to the increased case volume.
+            The team now spends less time juggling the phone and more time focused on delivering
+            quality service to customers already on-site.
           </p>
 
           <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Features used</h2>
@@ -208,12 +196,12 @@ export default function WilsonLawGroupCaseStudy() {
           </ul>
 
           <section className="mt-14 rounded-3xl border border-gray-200 bg-gray-50 p-7 dark:border-white/10 dark:bg-white/[0.03] sm:p-8">
-            <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">About Wilson Law Group</h2>
+            <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">About Brown Bear Car Wash</h2>
             <p className="mt-4 text-[15.5px] leading-8 text-gray-700 dark:text-gray-300">
-              Wilson Law Group is a personal injury firm serving the greater Chicago area since 2018.
-              They specialise in auto accidents, slip and fall cases, and workplace injuries. With a
-              team of seven attorneys and a commitment to client advocacy, they've recovered over $50
-              million for their clients.
+              Brown Bear Car Wash is a locally owned car wash known for quality service and quick
+              turnaround times. Under the ownership of Victor Odermat, the business has built a loyal
+              customer base through consistent, reliable service and a focus on customer
+              satisfaction.
             </p>
           </section>
         </article>
@@ -226,11 +214,11 @@ export default function WilsonLawGroupCaseStudy() {
           />
           <div className="relative mx-auto max-w-3xl text-center">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
-              Every missed call is a case going somewhere else
+              Every missed call is a customer going somewhere else
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-8 text-gray-300">
               Try Callacy free for one month, capped at 90 minutes, before connecting it to your
-              firm's line.
+              business line.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a

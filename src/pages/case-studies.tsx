@@ -33,20 +33,20 @@ type Study = {
 
 const STUDIES: Study[] = [
   {
-    industry: "Legal",
-    title: "Personal injury firm answers the 2am call it used to miss",
+    industry: "Car Wash",
+    title: "Brown Bear Car Wash adds $8,000 in revenue in three months",
     summary:
-      "Accident calls arrive at every hour, and the first firm to answer usually keeps the case. Callacy now runs intake around the clock, qualifies the matter, and alerts the on-call attorney when it is urgent.",
+      "Staff were on the wash line, not the phone, so pricing and membership calls went to voicemail and callers rang a competitor instead. Callacy now answers every one, quotes the packages, and books the customer on the spot.",
     results: [
-      { value: "340%", label: "Increase in client intake" },
-      { value: "45 sec", label: "Average response time" },
-      { value: "0", label: "Missed after-hours calls" },
+      { value: "$8,000", label: "Revenue increase in 3 months" },
+      { value: "30 sec", label: "Average response time" },
+      { value: "0", label: "Missed calls at peak" },
     ],
     quote:
-      "We were losing cases we should have won simply because we couldn't answer the phone.",
-    attribution: "Managing partner · personal injury firm, Chicago",
+      "Before Callacy, half our calls went unanswered during busy hours. Customers would just hang up and go somewhere else.",
+    attribution: "Victor Odermat · Owner, Brown Bear Car Wash",
     featured: true,
-    story: "/case-studies/wilson-law-group",
+    story: "/case-studies/brown-bear-car-wash",
   },
   {
     industry: "HVAC",
