@@ -618,8 +618,8 @@ export const blogPosts = [
   },
    {
     slug: "/blog/best-ai-appointment-booking-healthcare",
-    title: "Best AI Appointment Booking for Healthcare",
-    excerpt: "Discover the best AI appointment booking for healthcare in 2026. Compare HIPAA-compliant platforms, EHR integrations, no-show reduction, and ROI for US medical practices.",
+    title: "Best AI Appointment Booking for Healthcare Business",
+    excerpt: "Compare the best AI appointment booking for healthcare in 2026. Top HIPAA-compliant platforms, EHR integrations, real pricing, and the no-show ROI math.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
     category: "Compare",
