@@ -1,4 +1,19 @@
 # Slug fix: old URL had a stray leading hyphen. Preserve any indexed links.
 /blog/-ai-powered-chatbots-help-businesses  /blog/ai-powered-chatbots-help-businesses  301
 
+# The outsourcing article is linked by its filename-style slug in places; the
+# page itself is routed and canonicalised at /blog/mistakes-to-avoid-...
+/blog/what-to-avoid-customer-service-outsourcing-company  /blog/mistakes-to-avoid-customer-service-outsourcing  301
+
+# Outbound calling guide moved to a keyword-aligned slug. Both old paths were
+# live at some point, so preserve any indexed links and inbound backlinks.
+/blog/ai-outbound-calling-software-for-business  /blog/ai-outbound-calling-software-agent-software  301
+/blog/top-rated-ai-outbound-calling-software-for-business  /blog/ai-outbound-calling-software-agent-software  301
+
+# Scheduling guide rewritten and moved to a keyword-aligned slug.
+/blog/best-ai-scheduling-assistants  /blog/best-ai-scheduling-assistant-software  301
+
+# HVAC guide rewritten around scheduling and moved to a matching slug.
+/blog/hvac-companies-ai-receptionist-never-miss-call  /blog/hvac-ai-scheduling-systems-2026  301
+
 /* /index.html 200
