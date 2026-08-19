@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import {
   ArrowRight,
   Award,
-  CalendarCheck,
   Quote,
   Sparkles,
 } from "lucide-react";
@@ -22,20 +21,35 @@ import { APP_SIGNUP } from "@/lib/api";
 
 type Study = {
   industry: string;
-  /* Industry page to link the tag at, where one exists. */
-  href?: string;
   title: string;
   summary: string;
   results: { value: string; label: string }[];
   quote: string;
   attribution: string;
   featured?: boolean;
+  /* Full write-up, where one has been published. */
+  story?: string;
 };
 
 const STUDIES: Study[] = [
   {
+    industry: "Legal",
+    title: "Personal injury firm answers the 2am call it used to miss",
+    summary:
+      "Accident calls arrive at every hour, and the first firm to answer usually keeps the case. Callacy now runs intake around the clock, qualifies the matter, and alerts the on-call attorney when it is urgent.",
+    results: [
+      { value: "340%", label: "Increase in client intake" },
+      { value: "45 sec", label: "Average response time" },
+      { value: "0", label: "Missed after-hours calls" },
+    ],
+    quote:
+      "We were losing cases we should have won simply because we couldn't answer the phone.",
+    attribution: "Managing partner · personal injury firm, Chicago",
+    featured: true,
+    story: "/case-studies/wilson-law-group",
+  },
+  {
     industry: "HVAC",
-    href: "/industries/hvac",
     title: "Five-truck HVAC company stops losing peak-season calls",
     summary:
       "A July heatwave tripled inbound volume. Callacy answered every call, triaged the genuine emergencies to the on-call tech, and booked the rest straight into the dispatch calendar.",
@@ -51,7 +65,6 @@ const STUDIES: Study[] = [
   },
   {
     industry: "Plumbing",
-    href: "/industries/plumbing",
     title: "Emergency plumber converts the 2am calls it used to miss",
     summary:
       "Out-of-hours calls previously hit voicemail and the caller moved on. Callacy now qualifies the job, confirms the callout fee, and wakes the on-call plumber only when it is a real emergency.",
@@ -67,7 +80,6 @@ const STUDIES: Study[] = [
   },
   {
     industry: "Dental",
-    href: "/industries/medical-clinic",
     title: "Dental practice cuts no-shows with automated reminders",
     summary:
       "Reminder calls went out consistently for the first time, with a one-touch reschedule instead of a voicemail nobody returned.",
@@ -81,7 +93,6 @@ const STUDIES: Study[] = [
   },
   {
     industry: "Salon & Spa",
-    href: "/industries/salon-and-spa",
     title: "Salon doubles bookings taken outside opening hours",
     summary:
       "Stylists no longer break mid-appointment to answer the phone. Evening and Sunday enquiries convert instead of going cold.",
@@ -95,7 +106,6 @@ const STUDIES: Study[] = [
   },
   {
     industry: "Auto Repair",
-    href: "/industries/automotive",
     title: "Workshop books more jobs without adding front-desk staff",
     summary:
       "Every enquiry gets a quote range and a slot while the caller is still interested, rather than a callback promise that arrives after they booked elsewhere.",
@@ -109,7 +119,6 @@ const STUDIES: Study[] = [
   },
   {
     industry: "Real Estate",
-    href: "/industries/real-estate",
     title: "Agency responds to every portal enquiry within a minute",
     summary:
       "Speed-to-lead was the whole problem. Callacy calls new enquiries immediately, qualifies budget and timing, and books the inspection.",
@@ -123,7 +132,6 @@ const STUDIES: Study[] = [
   },
   {
     industry: "Electrical",
-    href: "/industries/electrician",
     title: "Electrical contractor recovers quotes that used to go cold",
     summary:
       "Automated follow-up touches every quote over the following fortnight, so nothing depends on someone remembering to chase it.",
@@ -137,7 +145,6 @@ const STUDIES: Study[] = [
   },
   {
     industry: "Roofing",
-    href: "/industries/roofing",
     title: "Roofer keeps storm-season enquiries from overflowing",
     summary:
       "Storm weeks bring a month of calls in three days. Every one gets answered, qualified, and queued for inspection in order of urgency.",
@@ -158,19 +165,20 @@ const HERO_STATS = [
   { value: "1 day", label: "Typical time to go live" },
 ];
 
+/* Each chip routes to its industry page — all twelve exist. */
 const INDUSTRIES = [
-  "Legal",
-  "Dental",
-  "HVAC",
-  "Salon & Spa",
-  "Plumbing",
-  "Real Estate",
-  "Electrical",
-  "Roofing",
-  "Auto Repair",
-  "Medical",
-  "Locksmith",
-  "Veterinary",
+  { name: "Legal", href: "/industries/law-firm" },
+  { name: "Dental", href: "/industries/dental" },
+  { name: "HVAC", href: "/industries/hvac" },
+  { name: "Salon & Spa", href: "/industries/salon-and-spa" },
+  { name: "Plumbing", href: "/industries/plumbing" },
+  { name: "Real Estate", href: "/industries/real-estate" },
+  { name: "Electrical", href: "/industries/electrician" },
+  { name: "Roofing", href: "/industries/roofing" },
+  { name: "Auto Repair", href: "/industries/automotive" },
+  { name: "Medical", href: "/industries/medical-clinic" },
+  { name: "Locksmith", href: "/industries/locksmith" },
+  { name: "Veterinary", href: "/industries/vet" },
 ];
 
 function SectionLabel({ index, children }: { index: string; children: string }) {
@@ -295,17 +303,11 @@ export default function CaseStudiesPage() {
                 {featured.map((study) => (
                   <article
                     key={study.title}
-                    className="group flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:border-red-700/30 hover:shadow-[0_30px_60px_-35px_rgba(185,28,28,0.45)] dark:border-white/10 dark:bg-white/[0.02]"
+                    className="group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:border-red-700/30 hover:shadow-[0_30px_60px_-35px_rgba(185,28,28,0.45)] dark:border-white/10 dark:bg-white/[0.02]"
                   >
                     <div className="border-b border-gray-100 px-6 py-6 dark:border-white/10">
                       <div className="flex items-center gap-2 text-[12px] font-bold">
-                        {study.href ? (
-                          <Link href={study.href} className="text-red-700 hover:underline dark:text-red-400">
-                            {study.industry}
-                          </Link>
-                        ) : (
-                          <span className="text-red-700 dark:text-red-400">{study.industry}</span>
-                        )}
+                        <span className="text-red-700 dark:text-red-400">{study.industry}</span>
                         <span className="text-gray-300 dark:text-gray-600">•</span>
                         <span className="text-gray-500 dark:text-gray-400">Case study</span>
                       </div>
@@ -346,6 +348,21 @@ export default function CaseStudiesPage() {
                           — {study.attribution}
                         </figcaption>
                       </figure>
+
+                      {study.story && (
+                        <>
+                          <span className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-red-700 transition-transform group-hover:translate-x-0.5 dark:text-red-400">
+                            Read full story <ArrowRight className="h-4 w-4" />
+                          </span>
+                          {/* Covers the card, so the whole thing is the target. */}
+                          <Link
+                            href={study.story}
+                            className="absolute inset-0 z-10 rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                          >
+                            <span className="sr-only">Read the full story: {study.title}</span>
+                          </Link>
+                        </>
+                      )}
                     </div>
                   </article>
                 ))}
@@ -374,16 +391,10 @@ export default function CaseStudiesPage() {
                 {rest.map((study) => (
                   <article
                     key={study.title}
-                    className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-red-700/30 hover:shadow-xl dark:border-white/10 dark:bg-black"
+                    className="group relative flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-red-700/30 hover:shadow-xl dark:border-white/10 dark:bg-black"
                   >
                     <div className="flex items-center gap-2 text-[12px] font-bold">
-                      {study.href ? (
-                        <Link href={study.href} className="text-red-700 hover:underline dark:text-red-400">
-                          {study.industry}
-                        </Link>
-                      ) : (
-                        <span className="text-red-700 dark:text-red-400">{study.industry}</span>
-                      )}
+                      <span className="text-red-700 dark:text-red-400">{study.industry}</span>
                     </div>
                     <h3 className="mt-2 text-lg font-extrabold leading-snug tracking-tight text-gray-900 dark:text-white">
                       {study.title}
@@ -406,6 +417,20 @@ export default function CaseStudiesPage() {
                     <p className="mt-2 text-[12px] font-semibold text-gray-500 dark:text-gray-500">
                       — {study.attribution}
                     </p>
+
+                    {study.story && (
+                      <>
+                        <span className="mt-4 inline-flex items-center gap-2 text-[13px] font-bold text-red-700 transition-transform group-hover:translate-x-0.5 dark:text-red-400">
+                          Read full story <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                        <Link
+                          href={study.story}
+                          className="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                        >
+                          <span className="sr-only">Read the full story: {study.title}</span>
+                        </Link>
+                      </>
+                    )}
                   </article>
                 ))}
               </div>
@@ -424,13 +449,14 @@ export default function CaseStudiesPage() {
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-2">
-              {INDUSTRIES.map((name) => (
-                <span
+              {INDUSTRIES.map(({ name, href }) => (
+                <Link
                   key={name}
-                  className="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-semibold text-gray-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300"
+                  href={href}
+                  className="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-semibold text-gray-700 transition-all hover:-translate-y-0.5 hover:border-red-700/30 hover:text-red-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300 dark:hover:text-red-400"
                 >
                   {name}
-                </span>
+                </Link>
               ))}
             </div>
 
@@ -440,6 +466,7 @@ export default function CaseStudiesPage() {
             >
               View all industries <ArrowRight className="h-4 w-4" />
             </Link>
+
           </div>
         </section>
 
@@ -471,13 +498,6 @@ export default function CaseStudiesPage() {
               >
                 Get started <ArrowRight className="h-4 w-4" />
               </a>
-              <Link
-                href="/contact-us"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-8 py-4 text-[15px] font-bold text-white transition hover:bg-white/10"
-              >
-                <CalendarCheck className="h-4 w-4" />
-                Book a demo
-              </Link>
             </div>
           </div>
         </section>

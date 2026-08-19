@@ -120,6 +120,8 @@ export default function PublicFooter() {
                 <li><Link href={contactHref} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
                 <li><Link href={p("/careers")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-careers">Careers</Link></li>
                  <li><Link href={p("/testimonials")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-testimonials">Testimonials</Link></li>
+                {/* Like /trending, a single global page — intentionally unprefixed. */}
+                <li><Link href="/case-studies" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-case-studies">Case Studies</Link></li>
               </ul>
             </nav>
 

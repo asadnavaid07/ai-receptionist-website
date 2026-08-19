@@ -17,6 +17,7 @@ const AboutPage                 = lazy(() => import("@/pages/about"));
 const CareersPage               = lazy(() => import("@/pages/careers"));
 const ContactPage               = lazy(() => import("@/pages/contact"));
 const CaseStudiesPage           = lazy(() => import("@/pages/case-studies"));
+const WilsonLawGroupCaseStudy   = lazy(() => import("@/pages/case-studies/wilson-law-group"));
 const PrivacyPage               = lazy(() => import("@/pages/privacy"));
 const TermsPage                 = lazy(() => import("@/pages/terms"));
 const USTermsPage               = lazy(() => import("@/pages/usterms"));
@@ -691,6 +692,7 @@ export default function App() {
           <Route path="/uk/about">{() => <UkAboutus />}</Route>
           <Route path="/uk/contact">{() => <UkContactus />}</Route>
           <Route path="/contact-us">{() => <UsContactus />}</Route>
+          <Route path="/case-studies/wilson-law-group">{() => <WilsonLawGroupCaseStudy />}</Route>
           <Route path="/case-studies">{() => <CaseStudiesPage />}</Route>
           <Route path="/careers">{() => <CareersPage />}</Route>
           <Route path="/au/careers">{() => <CareersPage />}</Route>
