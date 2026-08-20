@@ -241,7 +241,7 @@ export default function BestAIAppointmentBookingHealthcare() {
 
                 <h3>Best for Small Clinics (1–5 Providers)</h3>
                 <p>
-                  For solo practitioners and small groups, the priority is fast setup, HIPAA compliance with a signed BAA, affordable monthly pricing, and clean integration with your existing EHR. Many small practices start by comparing a general <Link href="/blog/ai-receptionist-for-dentists" className={link}>answering service for medical practice</Link> against a purpose-built AI booking platform before deciding which fits their volume. NexHealth (typically $400 to $900 monthly), Cal.com for healthcare, and Acuity Scheduling cover this segment well.
+                  For solo practitioners and small groups, the priority is fast setup, HIPAA compliance with a signed BAA, affordable monthly pricing, and clean integration with your existing EHR. Many small practices start by comparing a general <Link href="/blog/best-virtual-receptionists-dental-offices" className={link}>answering service for medical practice</Link> against a purpose-built AI booking platform before deciding which fits their volume. NexHealth (typically $400 to $900 monthly), Cal.com for healthcare, and Acuity Scheduling cover this segment well.
                 </p>
 
                 <h3>Best for Multi-Location Practices</h3>

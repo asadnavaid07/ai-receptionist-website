@@ -134,7 +134,7 @@ export default function BestAIReceptionistDentalClinics() {
 
                 <h2 id="what-is">What Is an AI Receptionist for a Dental Clinic?</h2>
                 <p>
-                  An <Link href="/industries/dental" className={link}>AI receptionist for a dental clinic</Link> answers every inbound call, holds a real conversation, and either <Link href="/solutions/ai-appointment-booking" className={link}>books the appointment</Link>, triages an emergency, or answers a routine question, without a human touching the phone. It's different from a basic <Link href="/solutions/ai-phone-answering" className={link}>answering service</Link>. A real <Link href="/blog/ai-receptionist-for-dentists" className={link}>dental AI receptionist</Link> reads live PMS availability, understands the difference between a cleaning and a crown prep, and writes the outcome directly into Dentrix, Open Dental, or Eaglesoft before the caller hangs up. The distinction that matters most is depth of integration. A one-way notification still requires your front desk to re-enter data by hand. A true two-way sync updates the schedule instantly, which is what actually separates a working solution from an impressive demo.
+                  An <Link href="/industries/dental" className={link}>AI receptionist for a dental clinic</Link> answers every inbound call, holds a real conversation, and either <Link href="/solutions/ai-appointment-booking" className={link}>books the appointment</Link>, triages an emergency, or answers a routine question, without a human touching the phone. It's different from a basic <Link href="/solutions/ai-phone-answering" className={link}>answering service</Link>. A real <Link href="/blog/best-virtual-receptionists-dental-offices" className={link}>dental AI receptionist</Link> reads live PMS availability, understands the difference between a cleaning and a crown prep, and writes the outcome directly into Dentrix, Open Dental, or Eaglesoft before the caller hangs up. The distinction that matters most is depth of integration. A one-way notification still requires your front desk to re-enter data by hand. A true two-way sync updates the schedule instantly, which is what actually separates a working solution from an impressive demo.
                 </p>
 
                 <h2 id="crisis">Why Dental Clinics Are Facing a Front Desk Crisis</h2>
@@ -172,7 +172,7 @@ export default function BestAIReceptionistDentalClinics() {
 
                 <h3>Real-Time Conversations Instead of Message Taking</h3>
                 <p>
-                  Traditional answering services take messages. A real <Link href="/blog/ai-receptionist-for-dentists" className={link}>virtual receptionist for a dental office</Link> handles the full conversation — greets the patient, determines if it's a new or existing patient, asks the right intake questions, and books or reschedules directly.
+                  Traditional answering services take messages. A real <Link href="/blog/best-virtual-receptionists-dental-offices" className={link}>virtual receptionist for a dental office</Link> handles the full conversation — greets the patient, determines if it's a new or existing patient, asks the right intake questions, and books or reschedules directly.
                 </p>
 
                 <h3>Appointment Scheduling Without Human Intervention</h3>

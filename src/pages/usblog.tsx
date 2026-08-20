@@ -90,7 +90,7 @@ const INDUSTRY_POST_GROUPS: { name: string; slugs: string[] }[] = [
   {
     name: "Medical & Wellness",
     slugs: [
-      "/blog/ai-receptionist-for-dentists",
+      "/blog/best-virtual-receptionists-dental-offices",
       "/blog/best-ai-receptionist-dental-clinics",
       "/blog/ai-voice-receptionist-veterinary-client-service",
       "/blog/ai-voice-receptionist-veterinary-clinics",

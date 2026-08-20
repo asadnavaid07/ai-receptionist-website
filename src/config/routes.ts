@@ -148,7 +148,7 @@ export const routes: RouteConfig[] = [
   { path: "/au/blog/qualify-emergency-leads-without-answering",                                         priority: 0.8, changefreq: "monthly" },
   { path: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },
-  { path: "/blog/ai-receptionist-for-dentists",                                                        priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/best-virtual-receptionists-dental-offices",                                                        priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-plumbing-businesses-san-francisco",                                   priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/best-virtual-answering-services-small-businesses",                                  priority: 0.8, changefreq: "monthly" },
   { path: "/blog/how-to-choose-best-ai-voice-agent-business",                                          priority: 0.8, changefreq: "monthly" },
