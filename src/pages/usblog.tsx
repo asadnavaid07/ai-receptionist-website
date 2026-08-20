@@ -285,12 +285,71 @@ export default function Blog() {
           {/* ── Industry facet ─────────────────────────────────────────────── */}
           {/* The Resources menu's single "Industry Guides" entry lands here,
               at the head of the industry groups. */}
-         
+          <section id="industry-guides" className="mt-20 scroll-mt-28">
+            <h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">Industry Guides</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Written for how calls actually arrive in your line of work.
+            </p>
 
-          {/* ── Category sections ──────────────────────────────────────────── */}
-         
+            {industryGroups.map((group) => (
+              <div key={group.name} className="mt-10">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">{group.name}</h3>
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.posts.map((post, i) => (
+                    <DirectoryCard
+                      key={post.slug}
+                      href={post.slug}
+                      icon={post.icon}
+                      title={post.title}
+                      description={post.excerpt}
+                      meta={`${post.readTime} read`}
+                      tint={CARD_TINTS[i % CARD_TINTS.length]}
+                      headingClass="text-sm font-semibold leading-snug tracking-tight line-clamp-2"
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
 
-          {/* ── Area codes: a directory link-out, not a post category ───────── */}
+{/* ── Category sections ──────────────────────────────────────────── */}
+          {sections.map((section) => (
+            <section
+              key={section.name}
+              id={section.name.toLowerCase().replace(/\s+/g, "-")}
+              className="mt-20 scroll-mt-28"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <section.icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">{section.name}</h2>
+                  <p className="text-sm text-muted-foreground">{section.description}</p>
+                </div>
+                <span className="ml-auto shrink-0 text-xs text-muted-foreground">
+                  {section.posts.length} articles
+                </span>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {section.posts.map((post, i) => (
+                  <DirectoryCard
+                    key={post.slug}
+                    href={post.slug}
+                    icon={post.icon}
+                    title={post.title}
+                    description={post.excerpt}
+                    meta={`${post.readTime} read`}
+                    tint={CARD_TINTS[i % CARD_TINTS.length]}
+                    headingClass="text-sm font-semibold leading-snug tracking-tight line-clamp-2"
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+
+{/* ── Area codes: a directory link-out, not a post category ───────── */}
          
 
           {/* ── CTA ────────────────────────────────────────────────────────── */}

@@ -1067,7 +1067,7 @@ export default function App() {
           <Route path="/blog/legal-answering-service-cost">{() => <LegalAnsweringServiceCost />}</Route>
           <Route path="/blog/callacy-vs-traditional-receptionist-front-office-comparison">{() => <CallacyVsTraditionalReceptionist />}</Route>
           <Route path="/blog/can-ai-send-quotes-invoices-automatically-small-business">{() => <CanAISendQuotesInvoicesAutomatically />}</Route>
-          <Route path="/blog/ai-quotes-invoices-automatically-small-business">{() => <AIQuotesInvoicesAutomaticallySmallBusiness />}</Route>
+          {/* <Route path="/blog/ai-quotes-invoices-automatically-small-business">{() => <AIQuotesInvoicesAutomaticallySmallBusiness />}</Route> */}
           <Route path="/au/blog/why-businesses-switching-ai-receptionists-2026">{() => <WhyBusinessesSwitchingAIReceptionists2026 />}</Route>
           <Route path="/blog/ai-receptionist-vs-chatbot-differences">{() => <AIReceptionistVsChatbotDifferences />}</Route>
           <Route path="/blog/signs-your-business-needs-ai-receptionist">{() => <SignsYourBusinessNeedsAIReceptionist />}</Route>
