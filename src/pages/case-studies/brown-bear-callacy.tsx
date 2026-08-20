@@ -469,7 +469,7 @@ export default function BrownBearCallacyCaseStudy() {
           </p>
 
           <h3 className="mt-8 text-xl font-extrabold tracking-tight">Booking confirmation was automated</h3>
-          <figure className="mx-auto my-10 max-w-xs">
+          <figure className="mx-auto my-10 max-w-sm">
             <img
               src="/casepictures/brown-bear-callacy-2.webp"
               alt="Automated booking confirmation text sent to a Brown Bear customer"

@@ -30,6 +30,14 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
 const blogPosts = [{
+    slug: "/au/blog/best-ai-for-business-integration-australia",
+    title: "Best AI for Business Integration in Australia",
+    excerpt: "Learn how Australian businesses are using AI integration tools to improve operations, automate tasks, and boost business efficiency in 2026.",
+    icon: Sparkles,
+    color: "from-violet-500 to-indigo-500",
+    category: "Technology",
+    readTime: "14 min",
+  },{
     slug: "/au/blog/qualify-emergency-leads-without-answering",
     title: "Qualify Emergency Call-Outs 24/7 Automatically",
     excerpt: "Missing emergency call-outs or wasting time on bad leads? Discover how smart automation filters and qualifies urgent jobs 24/7 without picking up the phone.",
@@ -464,7 +472,7 @@ const blogPosts = [{
     
   },
   {
-    slug: "/au/blog/ai-agents-in-modern-customer-support",
+    slug: "/au/blog/ai-agents-customer-service",
     title: "The Role of AI Agents in Modern Customer Support",
     excerpt: "Discover how AI agents are reshaping modern customer support, from voice automation to 24/7 service. Learn benefits, use cases, mistakes to avoid, and what to do next.",
     icon: Headphones,

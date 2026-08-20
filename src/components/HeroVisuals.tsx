@@ -1698,32 +1698,32 @@ export function SocialAutopostVisual() {
     chip: string
     solid: string
     bar: string
-    /* What happened on that network after the clip went up. */
-    acts: string[]
+    /* The one thing it did on that network after the clip went up. */
+    act: string
   }[] = [
     {
       Icon: FaInstagram, name: 'Instagram', kind: 'Reel', delay: '0s', fly: '-6px',
       tone: 'text-[#E4405F]', chip: 'bg-[#E4405F]/10', solid: 'bg-[#E4405F]',
       bar: 'bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]',
-      acts: ['Posted', 'DMs answered'],
+      act: 'DMs answered',
     },
     {
       Icon: FaFacebookF, name: 'Facebook', kind: 'Page video', delay: '0.35s', fly: '22px',
       tone: 'text-[#1877F2]', chip: 'bg-[#1877F2]/10', solid: 'bg-[#1877F2]',
       bar: 'bg-[#1877F2]',
-      acts: ['Posted', 'Commented', 'Liked'],
+      act: 'Commented',
     },
     {
       Icon: FaXTwitter, name: 'X (Twitter)', kind: 'Native video', delay: '0.7s', fly: '50px',
       tone: 'text-ink dark:text-white', chip: 'bg-ink/10 dark:bg-white/10', solid: 'bg-ink dark:bg-white dark:text-ink',
       bar: 'bg-ink dark:bg-white',
-      acts: ['Posted', 'Replied'],
+      act: 'Replied',
     },
     {
       Icon: FaLinkedinIn, name: 'LinkedIn', kind: 'Company post', delay: '1.05s', fly: '78px',
       tone: 'text-[#0A66C2]', chip: 'bg-[#0A66C2]/10', solid: 'bg-[#0A66C2]',
       bar: 'bg-[#0A66C2]',
-      acts: ['Posted', 'Reacted'],
+      act: 'Reacted',
     },
   ]
 
@@ -1888,7 +1888,7 @@ export function SocialAutopostVisual() {
             {/* Where it is going — each row in its platform's colour, and each
                 saying what it is doing before it says it is done. */}
             <ul className="space-y-[7px]">
-              {channels.map(({ Icon, name, kind, delay, tone, chip, bar, acts }) => (
+              {channels.map(({ Icon, name, kind, delay, tone, chip, bar, act }) => (
                 <li
                   key={name}
                   className="animate-socialscene-row rounded-lg border border-zinc-100 px-1.5 py-1.5 dark:border-white/10"
@@ -1898,8 +1898,16 @@ export function SocialAutopostVisual() {
                     <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${chip} ${tone}`}>
                       <Icon className="h-2 w-2" aria-hidden="true" />
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[0.5625rem] font-black text-ink dark:text-white">
+                    <span className="shrink-0 text-[0.5625rem] font-black text-ink dark:text-white">
                       {name}
+                    </span>
+
+                    {/* What it did on that network, next to whose network it is. */}
+                    <span
+                      className="animate-socialscene-reply min-w-0 flex-1 truncate text-[0.4375rem] font-black uppercase tracking-wider text-viz"
+                      style={{ '--row-delay': delay } as CSSProperties}
+                    >
+                      {act}
                     </span>
 
                     {/* The two states share a slot, so the row never reflows. */}
@@ -1939,18 +1947,6 @@ export function SocialAutopostVisual() {
                     />
                   </span>
 
-                  {/* What it did on that network, after it says Posted. */}
-                  <span
-                    className="animate-socialscene-reply mt-1 flex items-center gap-1 text-[0.4375rem] font-black uppercase tracking-wider text-viz"
-                    style={{ '--row-delay': delay } as CSSProperties}
-                  >
-                    {acts.map((act, i) => (
-                      <span key={act} className="flex items-center gap-1">
-                        {i > 0 && <span className="text-viz/40">·</span>}
-                        {act}
-                      </span>
-                    ))}
-                  </span>
                   <span className="sr-only">{kind}</span>
                 </li>
               ))}
