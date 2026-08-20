@@ -15,6 +15,8 @@ const staticRoutes = [
   "/pricing",
   "/industries",
   "/blog",
+  "/case-studies",
+  "/case-studies/brown-bear-callacy",
   "/privacy-policy",
   "/terms",
   "/cookies",

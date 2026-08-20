@@ -46,7 +46,7 @@ const STUDIES: Study[] = [
       "Before Callacy, half our calls went unanswered during busy hours. Customers would just hang up and go somewhere else.",
     attribution: "Victor Odermat · Owner, Brown Bear Car Wash",
     featured: true,
-    story: "/case-studies/brown-bear-car-wash",
+    story: "/case-studies/brown-bear-callacy",
   },
   {
     industry: "HVAC",

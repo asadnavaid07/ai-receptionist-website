@@ -20,6 +20,8 @@ export const routes: RouteConfig[] = [
   { path: "/blog",                       priority: 0.9, changefreq: "daily"   },
   {path: "/about",                     priority: 0.8, changefreq: "daily"  },
   {path: "/pricing",                     priority: 0.8, changefreq: "daily"  },
+  { path: "/case-studies",               priority: 0.8, changefreq: "weekly" },
+  { path: "/case-studies/brown-bear-callacy", priority: 0.7, changefreq: "monthly" },
   // Solutions
   { path: "/solutions",                         priority: 0.9, changefreq: "weekly" },
   { path: "/solutions/ai-phone-answering",      priority: 0.9, changefreq: "weekly" },
