@@ -25,4 +25,7 @@
 # Brown Bear case study rewritten around the real trial and moved to a matching slug.
 /case-studies/brown-bear-car-wash  /case-studies/brown-bear-callacy  301
 
+# Chatbot comparison rewritten and moved to a matching slug.
+/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot  /blog/ai-receptionist-vs-chatbot-differences  301
+
 /* /index.html 200

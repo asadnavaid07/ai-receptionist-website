@@ -214,7 +214,7 @@ const AIQuotesInvoicesAutomaticallySmallBusiness = lazy(() => import("@/pages/bl
 const CallacyVsTraditionalReceptionist = lazy(() => import("@/pages/blog/callacy-vs-traditional-receptionist-front-office-comparison"));
 const CanAISendQuotesInvoicesAutomatically = lazy(() => import("@/pages/blog/can-ai-send-quotes-invoices-automatically-small-business"));
 const WhyBusinessesSwitchingAIReceptionists2026 = lazy(() => import("@/pages/blog/why-businesses-switching-ai-receptionists-2026"));
-const WhatIsTheDifferenceBetweenAIReceptionistAndChatbot = lazy(() => import("@/pages/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot"));
+const AIReceptionistVsChatbotDifferences = lazy(() => import("@/pages/blog/ai-receptionist-vs-chatbot-differences"));
 const SignsYourBusinessNeedsAIReceptionist = lazy(() => import("@/pages/blog/signs-your-business-needs-ai-receptionist"));
 const BestVirtualReceptionistsDentalOffices = lazy(() => import("@/pages/blog/best-virtual-receptionists-dental-offices"));
 const BestAIReceptionistDentalClinics = lazy(() => import("@/pages/blog/best-ai-receptionist-dental-clinics"));
@@ -1069,7 +1069,7 @@ export default function App() {
           <Route path="/blog/can-ai-send-quotes-invoices-automatically-small-business">{() => <CanAISendQuotesInvoicesAutomatically />}</Route>
           {/* <Route path="/blog/ai-quotes-invoices-automatically-small-business">{() => <AIQuotesInvoicesAutomaticallySmallBusiness />}</Route> */}
           <Route path="/au/blog/why-businesses-switching-ai-receptionists-2026">{() => <WhyBusinessesSwitchingAIReceptionists2026 />}</Route>
-          <Route path="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot">{() => <WhatIsTheDifferenceBetweenAIReceptionistAndChatbot />}</Route>
+          <Route path="/blog/ai-receptionist-vs-chatbot-differences">{() => <AIReceptionistVsChatbotDifferences />}</Route>
           <Route path="/blog/signs-your-business-needs-ai-receptionist">{() => <SignsYourBusinessNeedsAIReceptionist />}</Route>
           <Route path="/blog/best-virtual-receptionists-dental-offices">{() => <BestVirtualReceptionistsDentalOffices />}</Route>
           <Route path="/blog/best-ai-receptionist-dental-clinics">{() => <BestAIReceptionistDentalClinics />}</Route>

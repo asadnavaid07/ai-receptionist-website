@@ -294,7 +294,7 @@ export default function AIVoiceReceptionistVeterinaryClientService() {
 
             <h2 id="disclosure" className={h2}>Disclosure and an Easy Path to a Human</h2>
             <p className={p}>Clients do not resent AI for existing. They resent being trapped with it. Tell the caller they are speaking with a virtual assistant, and let them reach a person in one step whenever they want. Do that, and most of the discomfort disappears, because the client feels in control rather than cornered.</p>
-            <p className={p}>Skip it, hide the AI, or bury the human option, and you convert a convenience into a complaint. If the line between AI and a live person still feels unclear, see the <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className={link}>AI vs chatbot</Link> breakdown.</p>
+            <p className={p}>Skip it, hide the AI, or bury the human option, and you convert a convenience into a complaint. If the line between AI and a live person still feels unclear, see the <Link href="/blog/ai-receptionist-vs-chatbot-differences" className={link}>AI vs chatbot</Link> breakdown.</p>
 
             <h2 id="follow-through" className={h2}>Consistency and Follow-Through Clients Notice</h2>
             <p className={p}>Human front desks have good days and bad days. An AI receptionist gives every caller the same calm, accurate greeting, whether it is the first call of the morning or the fortieth.</p>

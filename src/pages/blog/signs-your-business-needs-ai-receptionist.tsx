@@ -365,7 +365,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                   Complex complaint resolution, emotionally sensitive conversations, and relationship-based sales still benefit from a human. AI is built for volume and consistency, not to replace the judgment that makes great staff genuinely irreplaceable in the moments that matter.
                 </p>
                 <p>
-                  The model showing up across US service businesses isn't AI-only or human-only; it's hybrid. AI absorbs the high-volume and after-hours load, and staff focus on the calls that need real judgment. See our breakdown of <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className={link}>an AI receptionist versus a chatbot</Link> for how the two roles actually differ.
+                  The model showing up across US service businesses isn't AI-only or human-only; it's hybrid. AI absorbs the high-volume and after-hours load, and staff focus on the calls that need real judgment. See our breakdown of <Link href="/blog/ai-receptionist-vs-chatbot-differences" className={link}>an AI receptionist versus a chatbot</Link> for how the two roles actually differ.
                 </p>
 
                 <h2 id="how-to-set-up">How to Set This Up Without Disrupting Your Team</h2>

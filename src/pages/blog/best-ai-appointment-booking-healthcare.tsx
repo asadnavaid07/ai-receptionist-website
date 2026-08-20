@@ -351,7 +351,7 @@ export default function BestAIAppointmentBookingHealthcare() {
 
                 <h3>AI Chatbots for Patient FAQs</h3>
                 <p>
-                  For digital channels — website chat, SMS, and patient portal messaging — look for platforms with strong knowledge base integration, multilingual support (Spanish is non-negotiable across most US markets), and clean handoff to human staff when needed. It's worth understanding the actual difference <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className={link}>between an AI receptionist and a chatbot</Link> before assuming either one covers both channels equally well.
+                  For digital channels — website chat, SMS, and patient portal messaging — look for platforms with strong knowledge base integration, multilingual support (Spanish is non-negotiable across most US markets), and clean handoff to human staff when needed. It's worth understanding the actual difference <Link href="/blog/ai-receptionist-vs-chatbot-differences" className={link}>between an AI receptionist and a chatbot</Link> before assuming either one covers both channels equally well.
                 </p>
 
                 <h3>Voice AI for Patient Support</h3>

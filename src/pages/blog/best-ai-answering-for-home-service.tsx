@@ -369,7 +369,7 @@ export default function BestAIAnsweringForHomeService() {
                   <li><strong>Cost per call in your single busiest month</strong>, not your average month, since that's the number that actually determines whether your pricing model was the right choice.</li>
                 </ul>
                 <p>
-                  Reviewing these monthly, alongside a quick read of a handful of transcripts, is usually enough to catch anything drifting before it becomes a real pattern. Understanding the actual difference between an <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className={link}>AI receptionist and a chatbot</Link> also helps clarify what "working correctly" should even look like before you start measuring.
+                  Reviewing these monthly, alongside a quick read of a handful of transcripts, is usually enough to catch anything drifting before it becomes a real pattern. Understanding the actual difference between an <Link href="/blog/ai-receptionist-vs-chatbot-differences" className={link}>AI receptionist and a chatbot</Link> also helps clarify what "working correctly" should even look like before you start measuring.
                 </p>
 
                 <h2 id="mistakes">Common Mistakes Businesses Make When Choosing</h2>

@@ -478,7 +478,7 @@ export default function VoiceAICarWashPOSIntegrationGuide() {
                   </tbody>
                 </table>
               </div>
-              <p className={p}>If you're weighing this decision, it's also worth reading about what actually separates an <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className={link}>AI receptionist from a basic chatbot</Link>, since integration depth is usually where that difference becomes obvious fastest.</p>
+              <p className={p}>If you're weighing this decision, it's also worth reading about what actually separates an <Link href="/blog/ai-receptionist-vs-chatbot-differences" className={link}>AI receptionist from a basic chatbot</Link>, since integration depth is usually where that difference becomes obvious fastest.</p>
 
               <h2 id="faq" className={h2}>FAQs</h2>
               <div className="not-prose space-y-3">

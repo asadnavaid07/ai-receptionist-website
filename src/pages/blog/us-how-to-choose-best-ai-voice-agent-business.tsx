@@ -288,7 +288,7 @@ export default function USHowToChooseBestAIVoiceAgentBusiness() {
 
                 <h3>Intelligent Call Transfers to Live Staff</h3>
                 <p>
-                  When the agent reaches its limit, the handoff becomes enormously important. The best platforms pass full conversation context to the human agent, so the caller never has to start over. The worst is to dump the call cold with no context, which is often worse than no AI at all. For a full breakdown of how AI receptionists compare to human employees on these dimensions, see our analysis of <Link href="/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot" className="text-red-600 dark:text-red-400 hover:underline">the difference between an AI receptionist and a chatbot</Link>.
+                  When the agent reaches its limit, the handoff becomes enormously important. The best platforms pass full conversation context to the human agent, so the caller never has to start over. The worst is to dump the call cold with no context, which is often worse than no AI at all. For a full breakdown of how AI receptionists compare to human employees on these dimensions, see our analysis of <Link href="/blog/ai-receptionist-vs-chatbot-differences" className="text-red-600 dark:text-red-400 hover:underline">the difference between an AI receptionist and a chatbot</Link>.
                 </p>
 
                 {/* Section 5 */}
