@@ -45,6 +45,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Compare",
     readTime: "5 min",
+    date: "2026-08-20",
   },{
     slug: "/blog/best-ai-answering-service-for-contractors",
     title: "8 Best AI Answering Services for Contractors (2026)",
@@ -53,6 +54,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "17 min",
+    date: "2026-08-13",
   },{
     slug: "/blog/voice-ai-car-wash-pos-integration-guide",
     title: "How to Connect Voice AI to Your Car Wash POS: A Complete Guide",
@@ -61,6 +63,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "20 min",
+    date: "2026-08-12",
   },{
     slug: "/blog/call-transcription-crm-integration-guide",
     title: "Call Transcription and CRM Integration: Complete Guide",
@@ -69,6 +72,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "19 min",
+    date: "2026-08-07",
   },{
     slug: "/blog/car-wash-missed-calls-ai-answering",
     title: "How Car Washes Lose $1,000s Every Saturday (And How AI Fixes It)",
@@ -77,6 +81,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-08-06",
   },{
     slug: "/blog/voice-ai-insurance-speed-to-lead-response-time",
     title: "Automating Speed-to-Lead: How Voice AI Cuts Response Time by 85%",
@@ -85,6 +90,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "20 min",
+    date: "2026-08-08",
   },{
     slug: "/blog/ai-phone-answering-car-wash-detailing-guide",
     title: "AI Phone Answering for Car Washes & Detailing (2026 Guide)",
@@ -93,6 +99,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "19 min",
+    date: "2026-08-05",
   },{
     slug: "/blog/future-of-insurance-sales-voice-ai-lead-capture",
     title: "The Future of Insurance Sales: Voice AI and 100% Lead Capture",
@@ -101,6 +108,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-08-05",
   },{
     slug: "/blog/7-common-cro-mistakes-silently-killing-your-sales",
     title: "7 Common CRO Mistakes That Are Silently Killing Your Sales",
@@ -109,6 +117,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-08-04",
   },{
     slug: "/blog/ai-answering-features-for-insurance-agencies",
     title: "7 Must-Have AI Answering Features for Insurance Agencies",
@@ -117,6 +126,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Insurance",
     readTime: "17 min",
+    date: "2026-08-03",
   },{
     slug: "/blog/auto-locksmiths-handle-calls-mid-job-ai",
     title: "Auto Locksmiths Handle Calls Mid-Job with AI",
@@ -125,6 +135,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "16 min",
+    date: "2026-07-31",
   },
   {
     slug: "/blog/ai-receptionist-mistakes-confuse-callers",
@@ -134,6 +145,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "16 min",
+    date: "2026-07-30",
   },
   {
     slug: "/blog/ai-voice-agent-vet-after-hours-emergency-triage",
@@ -143,6 +155,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-29",
   },
   {
     slug: "/blog/capture-emergency-plumbing-leads",
@@ -152,6 +165,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-28",
   },
   {
     slug: "/blog/after-hours-lead-capture-system-plumbers",
@@ -161,6 +175,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-25",
   },
   
   {
@@ -171,6 +186,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-27",
   },
   {
     slug: "/blog/setup-24-7-after-hours-call-dispatching-locksmith",
@@ -180,6 +196,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-15",
   },
   {
     slug: "/blog/best-ai-receptionist-auto-locksmiths-vehicle-lockouts",
@@ -189,6 +206,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "17 min",
+    date: "2026-07-14",
   },
   {
     slug: "/blog/automate-plumbing-answering-service-emergency-calls",
@@ -198,6 +216,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-13",
   },
   {
     slug: "/blog/inbound-calls-explained",
@@ -207,6 +226,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "16 min",
+    date: "2026-07-10",
   },
   {
     slug: "/blog/inbound-call-handling-strategies-better-customer-service",
@@ -216,6 +236,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-10",
   },
   {
     slug: "/blog/why-outbound-calling-fails",
@@ -225,6 +246,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "16 min",
+    date: "2026-07-09",
   },
   {
     slug: "/blog/complete-guide-ai-inbound-outbound-calling-system",
@@ -234,6 +256,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "18 min",
+    date: "2026-07-09",
   },
   {
     slug: "/blog/ai-voice-receptionist-veterinary-client-service",
@@ -243,6 +266,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "10 min",
+    date: "2026-07-06",
   },
   {
     slug: "/blog/ai-voice-receptionist-veterinary-clinics",
@@ -252,6 +276,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "12 min",
+    date: "2026-07-06",
   },
   {
     slug: "/blog/ai-receptionist-cost-automotive-repair-shop",
@@ -261,6 +286,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "11 min",
+    date: "2026-07-06",
   },
   {
     slug: "/blog/future-of-ai-automotive-repair-shop",
@@ -270,6 +296,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Industry Guides",
     readTime: "13 min",
+    date: "2026-07-06",
   },
   {
     slug: "/blog/best-automated-quoting-software-small-business",
@@ -279,6 +306,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Compare",
     readTime: "13 min",
+    date: "2026-08-15",
   },
   {
     slug: "/blog/ai-automated-business-quotes",
@@ -288,6 +316,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "13 min",
+    date: "2026-07-05",
   },
   {
     slug: "/blog/ai-auto-shop-receptionist",
@@ -297,6 +326,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Industry Guides",
     readTime: "12 min",
+    date: "2026-07-05",
   },
   {
     slug: "/blog/handle-missed-calls-with-patients",
@@ -306,6 +336,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "11 min",
+    date: "2026-07-05",
   },
   {
     slug: "/blog/healthcare-automation-improve-systems",
@@ -315,6 +346,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "12 min",
+    date: "2026-07-04",
   },
   {
     slug: "/blog/ai-powered-chatbots-help-businesses",
@@ -324,6 +356,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "11 min",
+    date: "2026-07-04",
   },
   {
     slug: "/blog/ai-agent-lead-qualification",
@@ -333,6 +366,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "12 min",
+    date: "2026-07-03",
   },
   {
     slug: "/blog/how-to-set-up-ai-call-center",
@@ -342,6 +376,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "13 min",
+    date: "2026-07-03",
   },
   {
     slug: "/blog/ai-receptionist-real-estate-business",
@@ -351,6 +386,7 @@ export const blogPosts = [
     color: "from-orange-500 to-amber-600",
     category: "Industry Guides",
     readTime: "12 min",
+    date: "2026-07-03",
   },
   {
     slug: "/blog/conversion-rate-optimization",
@@ -360,6 +396,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "14 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/best-ai-chatbot-shopify-customer-support",
@@ -369,6 +406,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Compare",
     readTime: "16 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/mistakes-to-avoid-customer-service-outsourcing",
@@ -378,6 +416,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "14 min",
+    date: "2026-06-30",
   },
   {
     slug: "/blog/how-much-does-it-cost-to-outsource-customer-service",
@@ -387,6 +426,7 @@ export const blogPosts = [
     color: "from-emerald-500 to-teal-600",
     category: "Blog",
     readTime: "15 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/legal-answering-service-cost",
@@ -396,6 +436,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Blog",
     readTime: "14 min",
+    date: "2026-07-03",
   },
   {
     slug: "/blog/top-ai-powered-crm-small-businesses-2026",
@@ -405,6 +446,7 @@ export const blogPosts = [
     color: "from-blue-500 to-indigo-600",
     category: "Compare",
     readTime: "16 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/how-callacy-handles-hundreds-inbound-calls",
@@ -414,6 +456,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Phone Resources",
     readTime: "12 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/can-ai-send-quotes-invoices-automatically-small-business",
@@ -423,6 +466,7 @@ export const blogPosts = [
     color: "from-emerald-500 to-teal-600",
     category: "Phone Resources",
     readTime: "13 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/callacy-vs-traditional-receptionist-front-office-comparison",
@@ -432,6 +476,7 @@ export const blogPosts = [
     color: "from-rose-500 to-red-600",
     category: "Compare",
     readTime: "12 min",
+    date: "2026-07-02",
   },
   // {
   //   slug: "/blog/ai-quotes-invoices-automatically-small-business",
@@ -450,6 +495,7 @@ export const blogPosts = [
     color: "from-orange-500 to-amber-600",
     category: "Phone Resources",
     readTime: "12 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/ai-voice-receptionist-hvac-shops",
@@ -459,6 +505,7 @@ export const blogPosts = [
     color: "from-orange-500 to-amber-600",
     category: "Phone Resources",
     readTime: "10 min",
+    date: "2026-06-14",
   },
   {
     slug: "/blog/hvac-ai-scheduling-systems-2026",
@@ -468,6 +515,7 @@ export const blogPosts = [
     color: "from-orange-500 to-amber-600",
     category: "Phone Resources",
     readTime: "7 min",
+    date: "2026-08-18",
   },
   {
     slug: "/blog/ai-answering-service-cost-per-month",
@@ -477,6 +525,7 @@ export const blogPosts = [
     color: "from-emerald-500 to-teal-500",
     category: "Compare",
     readTime: "14 min",
+    date: "2026-08-20",
   },
   {
     slug: "/blog/low-cost-virtual-receptionist",
@@ -486,6 +535,7 @@ export const blogPosts = [
     color: "from-emerald-500 to-teal-500",
     category: "Compare",
     readTime: "12 min",
+    date: "2026-08-20",
   },
   {
     slug: "/blog/best-ai-receptionist-dental-clinics",
@@ -495,6 +545,7 @@ export const blogPosts = [
     color: "from-blue-500 to-indigo-500",
     category: "Compare",
     readTime: "35 min",
+    date: "2026-08-19",
   },
   {
     slug: "/blog/ai-receptionist-plumbing-businesses-san-francisco",
@@ -504,6 +555,7 @@ export const blogPosts = [
     color: "from-blue-500 to-cyan-500",
     category: "Industry Guides",
     readTime: "30 min",
+    date: "2026-08-19",
   },
   {
     slug: "/blog/how-to-choose-best-ai-voice-agent-business",
@@ -513,6 +565,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Phone Resources",
     readTime: "28 min",
+    date: "2026-07-02",
   },
    {
     slug: "/blog/callacy-vs-smith-ai",
@@ -522,6 +575,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Phone Resources",
     readTime: "28 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/best-ai-voice-agents-small-business",
@@ -531,6 +585,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Phone Resources",
     readTime: "26 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/how-to-build-ai-voice-agent",
@@ -540,6 +595,7 @@ export const blogPosts = [
     color: "from-blue-500 to-indigo-500",
     category: "Blog",
     readTime: "28 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/ai-voice-agent-vs-traditional-ivr-small-business",
@@ -549,6 +605,7 @@ export const blogPosts = [
     color: "from-blue-500 to-indigo-500",
     category: "Compare",
     readTime: "10 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/callacy-vs-avoca",
@@ -558,6 +615,7 @@ export const blogPosts = [
     color: "from-red-500 to-rose-500",
     category: "Compare",
     readTime: "10 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/callacy-vs-goodcall-ai-receptionist",
@@ -567,6 +625,7 @@ export const blogPosts = [
     color: "from-red-500 to-rose-500",
     category: "Compare",
     readTime: "12 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/phone-answering-mistakes-small-businesses",
@@ -576,6 +635,7 @@ export const blogPosts = [
     color: "from-red-500 to-rose-500",
     category: "Phone Resources",
     readTime: "8 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/best-ai-receptionist-small-business-in-2026",
@@ -585,6 +645,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Best AI Receptionists",
     readTime: "24 min",
+    date: "2026-08-15",
   },
   {
     slug: "/blog/best-ai-phone-answering-service",
@@ -594,6 +655,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Phone Resources",
     readTime: "22 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/what-is-the-best-ai-answering-service",
@@ -604,6 +666,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Phone Resources",
     readTime: "22 min",
+    date: "2026-07-02",
     
   },
   {
@@ -614,6 +677,7 @@ export const blogPosts = [
     color: "from-blue-500 to-cyan-500",
     category: "Phone Resources",
     readTime: "20 min",
+    date: "2026-08-18",
   },
   {
     slug: "/blog/disadvantages-of-ai",
@@ -623,6 +687,7 @@ export const blogPosts = [
     color: "from-orange-500 to-red-500",
     category: "Phone Resources",
     readTime: "18 min",
+    date: "2026-07-02",
     featured: true,
   },
   {
@@ -633,6 +698,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Compare",
     readTime: "18 min",
+    date: "2026-08-15",
     
   },
    {
@@ -643,6 +709,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Compare",
     readTime: "18 min",
+    date: "2026-08-19",
 
   },
   {
@@ -653,6 +720,7 @@ export const blogPosts = [
     color: "from-blue-500 to-indigo-500",
     category: "Phone Resources",
     readTime: "25 min",
+    date: "2026-08-18",
   },
   {
     slug: "/blog/best-ai-agent-for-customer-service",
@@ -662,6 +730,7 @@ export const blogPosts = [
     color: "from-emerald-500 to-teal-500",
     category: "Phone Resources",
     readTime: "22 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/best-ai-receptionist-for-law-firms",
@@ -671,6 +740,7 @@ export const blogPosts = [
     color: "from-indigo-500 to-blue-500",
     category: "Phone Resources",
     readTime: "32 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/best-ai-answering-for-home-service",
@@ -680,6 +750,7 @@ export const blogPosts = [
     color: "from-orange-500 to-red-500",
     category: "Phone Resources",
     readTime: "35 min",
+    date: "2026-08-19",
   },
   {
     slug: "/blog/best-ai-receptionist-tools-startups-in-san-francisco",
@@ -689,6 +760,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Phone Resources",
     readTime: "20 min",
+    date: "2026-07-02",
   },
   {
     slug: "/blog/2am-missed-calls-no-answer",
@@ -698,33 +770,37 @@ export const blogPosts = [
     color: "from-sky-500 to-blue-500",
     category: "Phone Resources",
     readTime: "25 min",
+    date: "2026-07-02",
   },
   {
-    slug: "/blog/what-is-the-difference-between-an-ai-receptionist-and-a-chatbot",
-    title: "What Is the Difference Between an AI Receptionist and a Chatbot?",
-    excerpt: "Discover the real difference between AI receptionists and chatbots, how businesses use them, and why modern companies are investing in AI call handling software and advanced voice AI systems.",
+    slug: "/blog/ai-receptionist-vs-chatbot-differences",
+    title: "Difference Between AI Receptionists and Chatbots Explained",
+    excerpt: "Wondering how AI receptionists differ from standard chatbots? Compare voice vs. text automation, key features, and find out which fits your business best.",
     icon: Mic,
     color: "from-violet-500 to-indigo-500",
     category: "Phone Resources",
     readTime: "18 min",
+    date: "2026-08-20",
   },
   {
     slug: "/blog/signs-your-business-needs-ai-receptionist",
     title: "Top 7 Signs Your Business Needs an AI Receptionist Right Now",
-    excerpt: "Still missing calls, losing leads, and running your front desk on voicemail? These 7 signs tell you it's time to switch to an AI receptionist and why US businesses are making the move right now.",
+    excerpt: "Missing after-hours calls or struggling with front-desk overload? Discover 7 critical signs your business needs an AI receptionist to capture leads and boost bookings 24/7.",
     icon: Phone,
     color: "from-red-500 to-rose-600",
     category: "Phone Resources",
     readTime: "24 min",
+    date: "2026-08-20",
   },
   {
-    slug: "/blog/ai-receptionist-for-dentists",
-    title: "AI Receptionist for Dentists in 2026",
-    excerpt: "Discover how dental clinics are using AI call handling software and AI receptionists to improve scheduling, reduce missed calls, enhance patient experience, and streamline front-desk operations.",
+    slug: "/blog/best-virtual-receptionists-dental-offices",
+    title: "Best Virtual Receptionists for Dental Offices That Convert Emergency Calls",
+    excerpt: "Discover the top virtual receptionist services for dental practices. Learn how 24/7 emergency call handling boosts booking rates and fills your schedule.",
     icon: Phone,
     color: "from-teal-500 to-emerald-600",
     category: "Industry Guides",
     readTime: "22 min",
+    date: "2026-08-20",
   },
  
 ];
