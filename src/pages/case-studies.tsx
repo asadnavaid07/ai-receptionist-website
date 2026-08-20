@@ -34,16 +34,16 @@ type Study = {
 const STUDIES: Study[] = [
   {
     industry: "Car Wash",
-    title: "Brown Bear Car Wash adds $8,000 in revenue in three months",
+    title: "Brown Bear solves 90% of its call-handling problem with Callacy",
     summary:
-      "Staff were on the wash line, not the phone, so pricing and membership calls went to voicemail and callers rang a competitor instead. Callacy now answers every one, quotes the packages, and books the customer on the spot.",
+      "The team was too busy working to answer every call, so pricing questions and bookings went unanswered. After a one-month free trial, Brown Bear reported that roughly 90% of its call-handling problem was solved, and the business grew from around 4 people to about 15.",
     results: [
-      { value: "$8,000", label: "Revenue increase in 3 months" },
-      { value: "30 sec", label: "Average response time" },
-      { value: "0", label: "Missed calls at peak" },
+      { value: "90%", label: "Of the call-handling problem solved" },
+      { value: "4 → 15", label: "Approximate team growth" },
+      { value: "~6 months", label: "Continued customer usage" },
     ],
     quote:
-      "Before Callacy, half our calls went unanswered during busy hours. Customers would just hang up and go somewhere else.",
+      "The team focuses on the work. Callacy Agent makes sure the phone keeps working for the business.",
     attribution: "Victor Odermat · Owner, Brown Bear Car Wash",
     featured: true,
     story: "/case-studies/brown-bear-callacy",

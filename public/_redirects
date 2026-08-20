@@ -22,4 +22,7 @@
 # Dentist guide rewritten around emergency-call conversion and moved to a matching slug.
 /blog/ai-receptionist-for-dentists  /blog/best-virtual-receptionists-dental-offices  301
 
+# Brown Bear case study rewritten around the real trial and moved to a matching slug.
+/case-studies/brown-bear-car-wash  /case-studies/brown-bear-callacy  301
+
 /* /index.html 200

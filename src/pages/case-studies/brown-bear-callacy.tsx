@@ -7,9 +7,9 @@ const CANONICAL = "https://callacy.com/case-studies/brown-bear-callacy";
 const link = "font-semibold text-red-700 hover:underline dark:text-red-400";
 
 const STATS = [
-  { value: "$8,000", label: "Revenue increase in 3 months" },
-  { value: "24/7", label: "Front desk availability" },
-  { value: "30 sec", label: "Average response time" },
+  { value: "90%", label: "Of the call-handling problem solved" },
+  { value: "4 → 15", label: "Approximate team growth" },
+  { value: "~6 months", label: "Continued customer usage" },
 ];
 
 const RESULTS = [
@@ -121,9 +121,9 @@ export default function BrownBearCallacyCaseStudy() {
             </div>
 
             <h1 className="mt-6 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-              How Brown Bear Car Wash boosted revenue by{" "}
-              <span className="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text text-transparent">$8,000</span>{" "}
-              in just three months
+              How Brown Bear solved{" "}
+              <span className="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text text-transparent">90%</span> of
+              its call-handling problem with Callacy
             </h1>
 
             <figure className="mx-auto mt-8 max-w-3xl">
@@ -212,11 +212,16 @@ export default function BrownBearCallacyCaseStudy() {
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             On February 2, 2026, Victor Odermat, owner of Brown Bear, reached out to Callacy to discuss a problem his
-            team was experiencing. Brown Bear is a busy{" "}
+            team was experiencing.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            Brown Bear is a busy{" "}
             <Link href="/blog/car-wash-missed-calls-ai-answering" className={link}>car wash business</Link>, and the team
             was often focused on serving customers and handling day-to-day work. Because of this, they couldn't always
-            stop to answer incoming customer calls. When everyone was occupied, a customer could call and find that
-            nobody was available to answer.
+            stop to answer incoming customer calls.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            When everyone was occupied, a customer could call and find that nobody was available to answer.
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             For a busy <Link href="/industries/automotive" className={link}>automotive business</Link>, that creates a
@@ -229,9 +234,14 @@ export default function BrownBearCallacyCaseStudy() {
             because the team couldn't always respond to customers at the right time.
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            The problem wasn't a lack of demand. The problem was being available to handle that demand. Brown Bear
-            needed a way to remain available to customers without constantly interrupting the work its team was already
-            doing.
+            The problem wasn't a lack of demand.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The problem was being available to handle that demand.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            Brown Bear needed a way to remain available to customers without constantly interrupting the work its team
+            was already doing.
           </p>
 
           <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The solution</h2>
@@ -328,18 +338,27 @@ export default function BrownBearCallacyCaseStudy() {
 
           <h3 className="mt-8 text-xl font-extrabold tracking-tight">Customer questions were handled naturally</h3>
           <p className="mt-4 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            Callacy Agent could communicate directly with customers and handle common questions. The goal wasn't simply
-            to provide automated answers. It was to have a natural conversation with the customer, understand what they
-            were asking, and respond appropriately. This became one of the most important parts of Brown Bear's
-            experience. During and after the trial, customers interacted directly with Callacy Agent without needing to
-            know that the conversation was being handled by AI.
+            Callacy Agent could communicate directly with customers and handle common questions.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The goal wasn't simply to provide automated answers. It was to have a natural conversation with the
+            customer, understand what they were asking, and respond appropriately.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            This became one of the most important parts of Brown Bear's experience.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            During and after the trial, customers interacted directly with Callacy Agent without needing to know that
+            the conversation was being handled by AI.
           </p>
 
           <h3 className="mt-8 text-xl font-extrabold tracking-tight">Pricing questions could be addressed</h3>
           <p className="mt-4 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            Customers could ask about pricing during their conversations with Callacy Agent. The AI could handle
-            relevant pricing discussions and provide customers with the information they needed without requiring a team
-            member to stop working.
+            Customers could ask about pricing during their conversations with Callacy Agent.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The AI could handle relevant pricing discussions and provide customers with the information they needed
+            without requiring a team member to stop working.
           </p>
 
           <h3 className="mt-8 text-xl font-extrabold tracking-tight">Customers could make bookings</h3>
@@ -356,6 +375,20 @@ export default function BrownBearCallacyCaseStudy() {
           </p>
 
           <h3 className="mt-8 text-xl font-extrabold tracking-tight">Booking confirmation was automated</h3>
+          <figure className="my-10">
+            <img
+              src="/casepictures/brown-bear-callacy-2.webp"
+              alt="Automated booking confirmation text sent to a Brown Bear customer"
+              loading="lazy"
+              className="w-full rounded-2xl border border-gray-200 object-cover dark:border-white/10"
+            />
+            <figcaption className="mt-3 text-center text-[13px] text-gray-500 dark:text-gray-400">
+              <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>{" "}
+              <a href="https://brownbear.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                brownbear.com
+              </a>
+            </figcaption>
+          </figure>
           <p className="mt-4 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             The customer experience didn't stop once a booking was made.
           </p>
@@ -375,16 +408,29 @@ export default function BrownBearCallacyCaseStudy() {
           <h3 className="mt-8 text-xl font-extrabold tracking-tight">Appointment follow-up</h3>
           <p className="mt-4 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             Brown Bear could review upcoming bookings through its CRM when the team had time to step away from their
-            work. Callacy could also follow up with customers around their scheduled appointment date and remind them
-            that their booking was coming up. This created another customer touchpoint without requiring the Brown Bear
-            team to manually remember and contact every customer.
+            work.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            Callacy could also follow up with customers around their scheduled appointment date and remind them that
+            their booking was coming up.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            This created another customer touchpoint without requiring the Brown Bear team to manually remember and
+            contact every customer.
           </p>
 
           <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The one-month trial</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            Brown Bear used Callacy Agent throughout the one-month free trial. On March 3, 2026, Victor and the Brown
-            Bear team returned to discuss their experience. The feedback was clear. Brown Bear reported that
-            approximately 90% of its call-related problems had been solved.
+            Brown Bear used Callacy Agent throughout the one-month free trial.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            On March 3, 2026, Victor and the Brown Bear team returned to discuss their experience.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The feedback was clear.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            Brown Bear reported that approximately <strong className="font-bold text-gray-900 dark:text-white">90% of its call-related problems had been solved.</strong>
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             The problem they originally came to Callacy to address — missing customer calls while the team was busy —
@@ -402,6 +448,21 @@ export default function BrownBearCallacyCaseStudy() {
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             The response was particularly encouraging.
           </p>
+
+          <figure className="my-10">
+            <img
+              src="/casepictures/brown-bear-callacy-3.webp"
+              alt="A Brown Bear team member talking with a customer on site"
+              loading="lazy"
+              className="w-full rounded-2xl border border-gray-200 object-cover dark:border-white/10"
+            />
+            <figcaption className="mt-3 text-center text-[13px] text-gray-500 dark:text-gray-400">
+              <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>{" "}
+              <a href="https://brownbear.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                brownbear.com
+              </a>
+            </figcaption>
+          </figure>
 
           <h3 className="mt-12 text-xl font-extrabold tracking-tight sm:text-2xl">
             Customers didn't feel like they were talking to AI
@@ -435,6 +496,14 @@ export default function BrownBearCallacyCaseStudy() {
           <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">
             From solving missed calls to growing the business
           </h2>
+          <figure className="my-10">
+            <img
+              src="/casepictures/brown-bear-callacy-4.webp"
+              alt="Brown Bear grew from around 4 employees to about 15 after solving its missed-call problem"
+              loading="lazy"
+              className="w-full rounded-2xl border border-gray-200 object-cover dark:border-white/10"
+            />
+          </figure>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             The impact of Callacy didn't stop at better call handling.
           </p>
@@ -476,6 +545,7 @@ export default function BrownBearCallacyCaseStudy() {
               "More bookings and opportunities",
               "More work coming into the business",
               "Greater operational capacity",
+              "4-person team → approximately 15-person team",
             ].map((step, i, all) => (
               <li key={step} className="flex items-center gap-3">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-red-700/10 text-[11px] font-black text-red-700 dark:text-red-400">
@@ -493,6 +563,59 @@ export default function BrownBearCallacyCaseStudy() {
               </li>
             ))}
           </ol>
+
+          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">From free trial to paid customer</h2>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The combination of operational results, customer feedback, and business growth gave Brown Bear the
+            confidence to continue.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            On March 3, 2026, after completing the free trial, Brown Bear subscribed to the{" "}
+            <Link href="/pricing" className={link}>$89/month</Link> Callacy plan.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The decision was based on their own experience. They had tested Callacy Agent with real customer
+            interactions, gathered feedback from customers, seen the impact on their workflow, and experienced the
+            difference in the number of opportunities they could handle.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The result was strong enough for Brown Bear to make Callacy part of its ongoing customer communication
+            process.
+          </p>
+
+          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Nearly six months of continued use</h2>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            Brown Bear's story didn't end when the free trial ended. The company continued using Callacy Agent as part
+            of its day-to-day operations.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            As of August 2026, Brown Bear is approaching six months of continued use, with no significant problems
+            reported.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            That makes this more than a successful trial.
+          </p>
+          <p className="mt-5 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">
+            It's a long-term customer relationship built around solving a real operational problem.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 rounded-2xl border border-gray-200 bg-gray-50 px-5 py-4 text-[13.5px] font-bold text-gray-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-gray-300">
+            {[
+              "Real problem",
+              "Free trial",
+              "90% improvement",
+              "Customer validation",
+              "More opportunities",
+              "Team growth",
+              "Paid customer",
+              "Long-term use",
+            ].map((stage, i, all) => (
+              <span key={stage} className="flex items-center gap-2">
+                <span className={i === all.length - 1 ? "text-red-700 dark:text-red-400" : undefined}>{stage}</span>
+                {i < all.length - 1 && <span aria-hidden="true" className="text-gray-400 dark:text-gray-600">→</span>}
+              </span>
+            ))}
+          </div>
 
           <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Why Brown Bear continued with Callacy</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
@@ -550,14 +673,26 @@ export default function BrownBearCallacyCaseStudy() {
 
           <h3 className="mt-12 text-xl font-extrabold tracking-tight sm:text-2xl">The business impact</h3>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
-            The biggest improvement wasn't simply that Callacy Agent answered the phone. It was that Brown Bear's team
-            no longer had to constantly choose between doing their work and answering customer calls. The team could
-            remain focused on their customers and operations while Callacy handled incoming conversations.
+            The biggest improvement wasn't simply that Callacy Agent answered the phone.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            It was that Brown Bear's team no longer had to constantly choose between doing their work and answering
+            customer calls.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The team could remain focused on their customers and operations while Callacy handled incoming
+            conversations.
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             At the same time, more calls were being answered, more customers were being engaged, and more opportunities
-            could move forward. That increased demand gave Brown Bear the ability to expand its team from around 4
-            people to approximately 15. The phone stopped being a bottleneck and became part of the growth engine.
+            could move forward.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            That increased demand gave Brown Bear the ability to expand its team from around 4 people to approximately
+            15.
+          </p>
+          <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
+            The phone stopped being a bottleneck and became part of the growth engine.
           </p>
 
           {/* ── Timeline ────────────────────────────────────────────────── */}
