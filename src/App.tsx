@@ -65,6 +65,8 @@ const HowtoLearnAIWorkflowAutomation = lazy(() => import("@/pages/blog/how-to-le
 const BestAIReceptionistForSmallBusiness = lazy(() => import("@/pages/blog/best-ai-receptionist-for-small-business"))
 const BestAIReceptionistForLawFirms = lazy(() => import("@/pages/blog/best-ai-receptionist-for-law-firms"))
 const BestAIAnsweringForHomeService = lazy(() => import("@/pages/blog/best-ai-answering-for-home-service"))
+const LowCostVirtualReceptionist = lazy(() => import("@/pages/blog/low-cost-virtual-receptionist"))
+const AIAnsweringServiceCostPerMonth = lazy(() => import("@/pages/blog/ai-answering-service-cost-per-month"))
 const TopAIReceptionistSoftwareForHRDepartments = lazy(() => import("@/pages/blog/top-ai-receptionist-software-for-hr-departments"))
 const BestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/best-ai-phone-answering-service"))
 const WhatIsAnAIVoiceAgent = lazy(() => import("@/pages/blog/what-is-an-ai-voice-agent"))
@@ -1021,6 +1023,8 @@ export default function App() {
           <Route path="/blog/best-ai-agent-for-customer-service">{() => <BestAIAgentForCustomerService />}</Route>
           <Route path="/blog/best-ai-receptionist-for-law-firms">{() => <BestAIReceptionistForLawFirms />}</Route>
           <Route path="/blog/best-ai-answering-for-home-service">{() => <BestAIAnsweringForHomeService />}</Route>
+          <Route path="/blog/low-cost-virtual-receptionist">{() => <LowCostVirtualReceptionist />}</Route>
+          <Route path="/blog/ai-answering-service-cost-per-month">{() => <AIAnsweringServiceCostPerMonth />}</Route>
           <Route path="/au/blog/top-ai-receptionist-software-for-hr-departments">{() => <TopAIReceptionistSoftwareForHRDepartments />}</Route>
           <Route path="/au/blog/how-to-choose-best-ai-receptionist-for-hr">{() => <HowToChooseBestAIReceptionistForHR />}</Route>
           <Route path="/au/blog/best-ai-practice-management-setup-solo-law-firm">{() => <BestAIPracticeManagementSoloLawFirm />}</Route>

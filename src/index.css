@@ -1392,16 +1392,18 @@
    ticked over — before it leaves. */
 @keyframes acct-screen1 {
   /* Holds off until screen two has fully cleared, so the restart never
-     cross-dissolves back into the connect screen. */
+     cross-dissolves back into the connect screen. Holds to 56% so every tile
+     has ticked over and the handled rows underneath have landed. */
   0%, 2% { opacity: 0 }
-  7%, 50% { opacity: 1 }
-  57%, 100% { opacity: 0 }
+  7%, 56% { opacity: 1 }
+  62%, 100% { opacity: 0 }
 }
 
 @keyframes acct-screen2 {
-  0%, 53% { opacity: 0; transform: translateY(14px) scale(0.97) }
-  61%, 90% { opacity: 1; transform: translateY(0) scale(1) }
-  /* Gone by 96%, leaving a beat of empty card before the cycle restarts. */
+  /* Starts only once screen one is fully gone at 62%, so the two never sit on
+     top of each other mid-transition. */
+  0%, 62% { opacity: 0; transform: translateY(14px) scale(0.97) }
+  70%, 90% { opacity: 1; transform: translateY(0) scale(1) }
   96%, 100% { opacity: 0; transform: translateY(-8px) scale(0.98) }
 }
 
@@ -1421,7 +1423,7 @@
 .acct-screen2,
 .acct-item {
   opacity: 0;
-  animation-duration: 12s;
+  animation-duration: 14s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
@@ -1436,10 +1438,22 @@
 
 /* Kept out of the group above: an SVG stroke has to stay visible while it
    draws, so it must not start at opacity 0. */
+/* The handled rows under the tiles: after every account has ticked over, and
+   still on screen one, since that is what they are reporting on. */
+@keyframes acct-handled {
+  0%, 46% { opacity: 0; transform: translateY(8px) }
+  54%, 100% { opacity: 1; transform: translateY(0) }
+}
+.acct-handled {
+  opacity: 0;
+  animation: acct-handled 14s cubic-bezier(.2,.8,.25,1) infinite both;
+  animation-delay: var(--row-delay, 0s);
+}
+
 .acct-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: acct-draw 12s ease-in-out infinite both;
+  animation: acct-draw 14s ease-in-out infinite both;
   animation-delay: var(--row-delay, 0s);
 }
 
@@ -1470,7 +1484,8 @@
   .acct-screen1 { animation: none !important; opacity: 0 }
   .acct-tick,
   .acct-screen2,
-  .acct-item { animation: none !important; opacity: 1; transform: none }
+  .acct-item,
+  .acct-handled { animation: none !important; opacity: 1; transform: none }
 
   .animate-halo,
   .animate-orb-breathe,

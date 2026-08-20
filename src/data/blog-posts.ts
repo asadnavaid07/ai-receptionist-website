@@ -468,7 +468,26 @@ export const blogPosts = [
     color: "from-orange-500 to-amber-600",
     category: "Phone Resources",
     readTime: "7 min",
-  }, {
+  },
+  {
+    slug: "/blog/ai-answering-service-cost-per-month",
+    title: "How Much Does an AI Answering Service Cost Per Month?",
+    excerpt: "A full breakdown of what a budget AI answering service actually costs per month in 2026, including hidden fees most providers do not mention.",
+    icon: Phone,
+    color: "from-emerald-500 to-teal-500",
+    category: "Compare",
+    readTime: "14 min",
+  },
+  {
+    slug: "/blog/low-cost-virtual-receptionist",
+    title: "Low-Cost Virtual Receptionist for Small Business",
+    excerpt: "A real look at affordable virtual receptionists for small business: true pricing, hidden overage fees, and how to pick a plan that won't surprise you later.",
+    icon: Phone,
+    color: "from-emerald-500 to-teal-500",
+    category: "Compare",
+    readTime: "12 min",
+  },
+  {
     slug: "/blog/best-ai-receptionist-dental-clinics",
     title: "Best AI Receptionist for Dental Clinics in 2026",
     excerpt: "Compare the best AI receptionists for dental clinics in 2026, including pricing, Dentrix and Open Dental integration, ROI, and the right fit for your practice.",
