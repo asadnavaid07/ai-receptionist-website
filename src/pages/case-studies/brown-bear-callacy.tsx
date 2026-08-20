@@ -133,7 +133,14 @@ export default function BrownBearCallacyCaseStudy() {
                 losing business anymore.”
               </blockquote>
               <figcaption className="mt-3 text-[13.5px] font-bold text-white">
-                Victor Odermat
+                <a
+                  href="https://www.linkedin.com/in/victor-odermat-5544511b/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  Victor Odermat
+                </a>
                 <span className="font-medium text-gray-400"> · Owner, Brown Bear Car Wash</span>
               </figcaption>
             </figure>
@@ -167,7 +174,7 @@ export default function BrownBearCallacyCaseStudy() {
             </p>
             <p>But the results went beyond simply answering missed calls.</p>
             <p>
-              After the trial, Brown Bear's owner, <strong className="font-bold text-gray-900 dark:text-white">Victor Odermat</strong>, also gathered feedback
+              After the trial, Brown Bear's owner, <a href="https://www.linkedin.com/in/victor-odermat-5544511b/" target="_blank" rel="noopener noreferrer" className={link}>Victor Odermat</a>, also gathered feedback
               from customers who had interacted with Callacy Agent. The response was particularly
               encouraging: customers said the conversation felt natural and <strong className="font-bold text-gray-900 dark:text-white">didn't feel like they were speaking with an AI.</strong>
             </p>
