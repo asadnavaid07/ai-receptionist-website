@@ -1,10 +1,27 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { ArrowLeft, ArrowRight, Car, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
 import { APP_SIGNUP } from "@/lib/api";
 
 const CANONICAL = "https://callacy.com/case-studies/brown-bear-callacy";
 const link = "font-semibold text-red-700 hover:underline dark:text-red-400";
+
+const SECTIONS = [
+  { id: "overview", label: "From missed calls to more reliable customer communication" },
+  { id: "challenge", label: "The challenge: the team was busy, the phone didn't stop" },
+  { id: "solution", label: "The solution: Callacy Agent as first point of contact" },
+  { id: "workflow", label: "How Callacy fit into Brown Bear's workflow" },
+  { id: "trial", label: "The one-month trial" },
+  { id: "growth", label: "From solving missed calls to growing the business" },
+  { id: "paid-customer", label: "From free trial to paid customer" },
+  { id: "six-months", label: "Nearly six months of continued use" },
+  { id: "why-continued", label: "Why Brown Bear continued with Callacy" },
+  { id: "results", label: "The results" },
+  { id: "journey", label: "The customer journey" },
+  { id: "key-results", label: "Key results" },
+  { id: "takeaway", label: "The takeaway" },
+];
 
 const STATS = [
   { value: "90%", label: "Of the call-handling problem solved" },
@@ -84,70 +101,137 @@ const TIMELINE = [
   },
 ];
 
+/* Sidebar index that tracks the reader's position through the story. */
+function TableOfContents() {
+  const [activeId, setActiveId] = useState(SECTIONS[0].id);
+
+  useEffect(() => {
+    const els = SECTIONS.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-100px 0px -65% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "smooth" });
+  };
+
+  return (
+    <aside className="sticky top-24 hidden w-72 shrink-0 self-start lg:block">
+      <nav className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]">
+        <p className="border-b border-gray-200 pb-3 text-[15px] font-bold text-gray-900 dark:border-white/10 dark:text-white">
+          Table of contents
+        </p>
+        <ol className="mt-3 flex flex-col gap-0.5">
+          {SECTIONS.map(({ id, label }) => (
+            <li key={id}>
+              <button
+                onClick={() => scrollTo(id)}
+                className={`w-full rounded-md px-2 py-1.5 text-left text-[13px] leading-snug transition-colors hover:bg-red-500/5 ${
+                  activeId === id
+                    ? "font-bold text-red-700 dark:text-red-400"
+                    : "text-gray-600 dark:text-gray-400"
+                }`}
+              >
+                {label}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+  );
+}
+
+/* One step in a "a to b to c" flow. The highlight flag marks the Callacy path. */
+function FlowRow({ steps, highlight }: { steps: React.ReactNode[]; highlight?: boolean }) {
+  return (
+    <div
+      className={`flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border px-4 py-3 ${
+        highlight
+          ? "border-red-600/30 bg-red-50/70 dark:border-red-500/30 dark:bg-red-950/20"
+          : "border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"
+      }`}
+    >
+      {steps.map((step, i) => (
+        <span key={i} className="flex items-center gap-2">
+          <span
+            className={`text-[14.5px] font-bold ${
+              highlight ? "text-red-700 dark:text-red-400" : "text-gray-900 dark:text-white"
+            }`}
+          >
+            {step}
+          </span>
+          {i < steps.length - 1 && (
+            <span aria-hidden="true" className="text-gray-400 dark:text-gray-600">
+              →
+            </span>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function BrownBearCallacyCaseStudy() {
   return (
     <PublicPageLayout
       title="Brown Bear Case Study: 90% Fewer Call Problems"
       description="See how Brown Bear used Callacy Agent to solve 90% of its call-handling problems, automate bookings, and stay responsive while the team stayed busy."
     >
-      <div className="min-h-screen bg-white text-gray-900 dark:bg-black dark:text-white">
+      <div className="min-h-screen bg-[#f6f6fb] text-gray-900 dark:bg-black dark:text-white">
         {/* ── Hero ────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-zinc-950 px-4 pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(70%_100%_at_50%_0%,rgba(220,38,38,0.22),transparent_70%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:56px_56px]"
-          />
-
-          <div className="relative mx-auto max-w-4xl">
-            <div>
-              <Link
-                href="/case-studies"
-                className="inline-flex items-center gap-2 text-[13px] font-semibold text-gray-400 transition-colors hover:text-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                All case studies
+        <section className="px-4 pt-10 sm:pt-14">
+          <div className="mx-auto max-w-6xl">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px]">
+              <Link href="/case-studies" className="font-semibold text-red-700 underline hover:no-underline dark:text-red-400">
+                AI Case Studies
               </Link>
-            </div>
+              <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 text-gray-400" />
+              <span className="font-semibold text-gray-900 dark:text-white">Brown Bear AI Call Handling Case Study</span>
+            </nav>
 
-            <div className="mt-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-red-500/25 bg-red-500/10 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.14em] text-red-400">
-                <Car className="h-3.5 w-3.5 shrink-0" />
-                Automotive case study
-              </span>
-            </div>
-
-            <h1 className="mt-6 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+            <h1 className="mt-7 max-w-4xl text-3xl font-extrabold leading-[1.1] tracking-tight text-gray-900 sm:text-5xl dark:text-white">
               How Brown Bear solved{" "}
               <span className="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text text-transparent">90%</span> of
               its call-handling problem with Callacy
             </h1>
 
-            <figure className="mx-auto mt-8 max-w-3xl">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-medium text-gray-500 dark:text-gray-400">
+              <span>Case Study</span>
+              <span>Automotive</span>
+              <span>August 20, 2026</span>
+            </div>
+
+            <figure className="mt-8 max-w-4xl">
               <img
                 src="/casepictures/brown-bear-callacy.webp"
                 alt="Brown Bear Car Wash location"
                 loading="eager"
-                className="aspect-[4/3] w-full rounded-2xl border border-white/20 object-cover shadow-2xl shadow-black/35"
+                className="aspect-[16/9] w-full rounded-2xl border border-gray-200 object-cover shadow-xl shadow-gray-900/10 dark:border-white/10 dark:shadow-black/35"
               />
-              <figcaption className="mt-3 text-center text-[13px] text-gray-400">
-                <strong className="font-bold text-white">Source image:</strong>{" "}
-                <a href="https://brownbear.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+              <figcaption className="mt-3 text-[13px] text-gray-500 dark:text-gray-400">
+                <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>{" "}
+                <a href="https://brownbear.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
                   brownbear.com
                 </a>
               </figcaption>
             </figure>
 
-            <figure className="mt-8 border-l-[3px] border-red-500 pl-5">
-              <blockquote className="text-[15.5px] italic leading-8 text-gray-300 sm:text-lg">
+            <figure className="mt-8 max-w-4xl rounded-r-xl border-l-4 border-red-600 bg-red-50/70 px-6 py-5 dark:border-red-500 dark:bg-red-950/20">
+              <blockquote className="text-[15.5px] italic leading-8 text-gray-800 sm:text-lg dark:text-gray-200">
                 “Before Callacy, half our calls went unanswered during busy hours. Customers would
                 just hang up and go somewhere else. Now every call gets picked up, and we're not
                 losing business anymore.”
               </blockquote>
-              <figcaption className="mt-3 text-[13.5px] font-bold text-white">
+              <figcaption className="mt-4 text-[13.5px] font-bold text-gray-900 dark:text-white">
                 <a
                   href="https://www.linkedin.com/in/victor-odermat-5544511b/"
                   target="_blank"
@@ -156,17 +240,17 @@ export default function BrownBearCallacyCaseStudy() {
                 >
                   Victor Odermat
                 </a>
-                <span className="font-medium text-gray-400"> · Owner, Brown Bear Car Wash</span>
+                <span className="font-medium text-gray-500 dark:text-gray-400"> · Owner, Brown Bear Car Wash</span>
               </figcaption>
             </figure>
           </div>
         </section>
 
         {/* ── Stats ───────────────────────────────────────────────────────── */}
-        <section className="border-b border-gray-200 bg-gray-50 px-4 py-10 dark:border-white/10 dark:bg-white/[0.02]">
-          <dl className="mx-auto grid max-w-4xl grid-cols-1 gap-6 text-center sm:grid-cols-3">
+        <section className="px-4 pt-10">
+          <dl className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-3">
             {STATS.map(({ value, label }) => (
-              <div key={label}>
+              <div key={label} className="rounded-2xl border border-gray-200 bg-white px-6 py-5 dark:border-white/10 dark:bg-white/[0.03]">
                 <dt className="text-3xl font-extrabold tracking-tight text-red-700 sm:text-4xl dark:text-red-400">
                   {value}
                 </dt>
@@ -177,8 +261,12 @@ export default function BrownBearCallacyCaseStudy() {
         </section>
 
         {/* ── Body ────────────────────────────────────────────────────────── */}
-        <section className="mx-auto max-w-3xl px-4 pt-16 sm:pt-20">
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+        <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:pb-20 sm:pt-16">
+          <div className="flex items-start gap-10">
+            <div className="min-w-0 flex-1">
+
+        <section className="max-w-3xl">
+          <h2 id="overview" className="border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">
             From Missed Calls to More Reliable Customer Communication
           </h2>
           <div className="mt-5 space-y-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
@@ -205,8 +293,8 @@ export default function BrownBearCallacyCaseStudy() {
           </div>
         </section>
 
-        <article className="mx-auto max-w-3xl px-4 pb-16 pt-14 sm:pb-20 sm:pt-16">
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">The challenge</h2>
+        <article className="max-w-3xl pt-12">
+          <h2 id="challenge" className="border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">The challenge</h2>
           <p className="mt-2 text-[15px] font-semibold text-red-700 dark:text-red-400">
             The team was busy. The phone didn't stop ringing.
           </p>
@@ -244,7 +332,7 @@ export default function BrownBearCallacyCaseStudy() {
             was already doing.
           </p>
 
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The solution</h2>
+          <h2 id="solution" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">The solution</h2>
           <p className="mt-2 text-[15px] font-semibold text-red-700 dark:text-red-400">
             Callacy Agent became the first point of contact
           </p>
@@ -259,7 +347,7 @@ export default function BrownBearCallacyCaseStudy() {
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             The approach was simple:
           </p>
-          <p className="mt-5 pl-8 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">
+          <p className="mt-5 rounded-xl border border-gray-200 bg-white px-5 py-4 text-[16.5px] font-bold leading-8 text-gray-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-white">
             Try Callacy for a month, see how much of the problem it solves, and then decide whether it's right for your business.
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
@@ -300,12 +388,18 @@ export default function BrownBearCallacyCaseStudy() {
           </p>
 
           <p className="mt-6 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">The decision became simple:</p>
-          <p className="mt-3 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">
-            Hire another person → additional cost and management
-          </p>
-          <p className="mt-3 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">
-            Use Callacy → <Link href="/pricing" className={link}>$89/month</Link> and no additional hire
-          </p>
+          <div className="mt-3 space-y-2.5">
+            <FlowRow steps={["Hire another person", "additional cost and management"]} />
+            <FlowRow
+              highlight
+              steps={[
+                "Use Callacy",
+                <>
+                  <Link href="/pricing" className={link}>$89/month</Link> and no additional hire
+                </>,
+              ]}
+            />
+          </div>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             For Brown Bear, Callacy wasn't just solving the missed-call problem.
           </p>
@@ -313,7 +407,7 @@ export default function BrownBearCallacyCaseStudy() {
             It was also a more affordable way to add phone coverage without immediately increasing headcount.
           </p>
 
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <h2 id="workflow" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">
             How Callacy fit into Brown Bear's workflow
           </h2>
 
@@ -325,13 +419,13 @@ export default function BrownBearCallacyCaseStudy() {
             Customers could still reach the business without requiring someone from the team to stop what they were doing.
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">The workflow changed from:</p>
-          <p className="mt-3 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">
-            Team busy → Call missed → Potential customer lost
-          </p>
+          <div className="mt-3">
+            <FlowRow steps={["Team busy", "Call missed", "Potential customer lost"]} />
+          </div>
           <p className="mt-3 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">to:</p>
-          <p className="mt-3 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">
-            Team busy → Callacy Agent answers → Customer gets assistance
-          </p>
+          <div className="mt-3">
+            <FlowRow highlight steps={["Team busy", "Callacy Agent answers", "Customer gets assistance"]} />
+          </div>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             This allowed the team to stay focused on their work while customers still had someone available to speak with.
           </p>
@@ -375,7 +469,7 @@ export default function BrownBearCallacyCaseStudy() {
           </p>
 
           <h3 className="mt-8 text-xl font-extrabold tracking-tight">Booking confirmation was automated</h3>
-          <figure className="my-10">
+          <figure className="mx-auto my-10 max-w-xs">
             <img
               src="/casepictures/brown-bear-callacy-2.webp"
               alt="Automated booking confirmation text sent to a Brown Bear customer"
@@ -398,9 +492,18 @@ export default function BrownBearCallacyCaseStudy() {
             booking, giving the customer confirmation that their appointment had been received and recorded.
           </p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">The process became:</p>
-          <p className="mt-3 text-[16.5px] font-bold leading-8 text-gray-900 dark:text-white">
-            Customer calls → Callacy Agent answers → Questions handled → Booking made → Confirmation text sent
-          </p>
+          <div className="mt-3">
+            <FlowRow
+              highlight
+              steps={[
+                "Customer calls",
+                "Callacy Agent answers",
+                "Questions handled",
+                "Booking made",
+                "Confirmation text sent",
+              ]}
+            />
+          </div>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             For Brown Bear, this removed another manual task from the team's workload while giving customers additional reassurance.
           </p>
@@ -419,7 +522,7 @@ export default function BrownBearCallacyCaseStudy() {
             contact every customer.
           </p>
 
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The one-month trial</h2>
+          <h2 id="trial" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">The one-month trial</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             Brown Bear used Callacy Agent throughout the one-month free trial.
           </p>
@@ -493,7 +596,7 @@ export default function BrownBearCallacyCaseStudy() {
             And based on the feedback Brown Bear received, Callacy was able to do exactly that.
           </p>
 
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <h2 id="growth" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">
             From solving missed calls to growing the business
           </h2>
           <figure className="my-10">
@@ -564,7 +667,7 @@ export default function BrownBearCallacyCaseStudy() {
             ))}
           </ol>
 
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">From free trial to paid customer</h2>
+          <h2 id="paid-customer" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">From free trial to paid customer</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             The combination of operational results, customer feedback, and business growth gave Brown Bear the
             confidence to continue.
@@ -583,7 +686,7 @@ export default function BrownBearCallacyCaseStudy() {
             process.
           </p>
 
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Nearly six months of continued use</h2>
+          <h2 id="six-months" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">Nearly six months of continued use</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             Brown Bear's story didn't end when the free trial ended. The company continued using Callacy Agent as part
             of its day-to-day operations.
@@ -617,7 +720,7 @@ export default function BrownBearCallacyCaseStudy() {
             ))}
           </div>
 
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Why Brown Bear continued with Callacy</h2>
+          <h2 id="why-continued" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">Why Brown Bear continued with Callacy</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             <a href="https://brownbear.com/" target="_blank" rel="noopener noreferrer" className={link}>Brown Bear</a> came to Callacy with a very specific problem.
           </p>
@@ -637,7 +740,7 @@ export default function BrownBearCallacyCaseStudy() {
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">Nearly six months later, they continue using Callacy Agent.</p>
 
           {/* ── Results ─────────────────────────────────────────────────── */}
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The results</h2>
+          <h2 id="results" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">The results</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             According to Brown Bear's feedback, Callacy addressed approximately 90% of the call-related problems they
             were experiencing.
@@ -696,7 +799,7 @@ export default function BrownBearCallacyCaseStudy() {
           </p>
 
           {/* ── Timeline ────────────────────────────────────────────────── */}
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The customer journey</h2>
+          <h2 id="journey" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">The customer journey</h2>
           <ol className="mt-8 space-y-0 border-l border-gray-200 dark:border-white/10">
             {TIMELINE.map(({ date, title, body }) => (
               <li key={title} className="relative pb-8 pl-7 last:pb-0">
@@ -709,21 +812,32 @@ export default function BrownBearCallacyCaseStudy() {
           </ol>
 
           {/* ── Key results ─────────────────────────────────────────────── */}
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">Key results</h2>
-          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {RESULTS.map(({ value, label }) => (
-              <div
-                key={label}
-                className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]"
-              >
-                <dt className="text-2xl font-extrabold tracking-tight text-red-700 dark:text-red-400">{value}</dt>
-                <dd className="mt-1.5 text-[13px] leading-5 text-gray-500 dark:text-gray-400">{label}</dd>
-              </div>
-            ))}
-          </dl>
+          <h2 id="key-results" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">Key results</h2>
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10">
+            <table className="w-full border-collapse bg-white dark:bg-white/[0.03]">
+              <thead className="bg-zinc-900 dark:bg-zinc-800">
+                <tr>
+                  <th className="p-4 text-left text-[13px] font-bold uppercase tracking-wide text-white">Outcome</th>
+                  <th className="p-4 text-left text-[13px] font-bold uppercase tracking-wide text-white">Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RESULTS.map(({ value, label }) => (
+                  <tr key={label}>
+                    <td className="w-1/3 border-b border-gray-100 p-4 align-top text-[15px] font-bold text-gray-900 dark:border-white/5 dark:text-white">
+                      {value}
+                    </td>
+                    <td className="border-b border-gray-100 p-4 align-top text-[14.5px] leading-6 text-gray-700 dark:border-white/5 dark:text-gray-300">
+                      {label}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           {/* ── Takeaway ────────────────────────────────────────────────── */}
-          <h2 className="mt-14 text-2xl font-extrabold tracking-tight sm:text-3xl">The takeaway</h2>
+          <h2 id="takeaway" className="mt-14 border-b-2 border-red-600 pb-3 text-2xl font-extrabold tracking-tight sm:text-3xl dark:border-red-500">The takeaway</h2>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">
             Brown Bear's problem started with something simple:
           </p>
@@ -742,8 +856,13 @@ export default function BrownBearCallacyCaseStudy() {
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">Victor then went a step further and asked customers about their experience with the AI. The feedback showed that customers felt the conversations were natural and <strong className="font-bold text-gray-900 dark:text-white">didn't feel like they were talking to an AI.</strong></p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">As more calls were handled, Brown Bear was able to capture more opportunities and expand its team from approximately <strong className="font-bold text-gray-900 dark:text-white">4 people to around 15.</strong></p>
           <p className="mt-5 text-[16.5px] leading-8 text-gray-700 dark:text-gray-300">Brown Bear then chose the <strong className="font-bold text-gray-900 dark:text-white">$89/month plan</strong> and has continued using Callacy for nearly six months.</p>
-          <h3 className="mt-10 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">The team focuses on the work. Callacy Agent makes sure the phone keeps working for the business.</h3>
+          <p className="mt-10 rounded-r-xl border-l-4 border-red-600 bg-red-50/70 px-6 py-5 text-xl font-extrabold leading-tight tracking-tight dark:border-red-500 dark:bg-red-950/20 sm:text-2xl">The team focuses on the work. Callacy Agent makes sure the phone keeps working for the business.</p>
         </article>
+
+            </div>
+            <TableOfContents />
+          </div>
+        </div>
 
         {/* ── CTA ─────────────────────────────────────────────────────────── */}
         <section className="relative overflow-hidden bg-zinc-950 px-4 py-16 text-white sm:py-20">
