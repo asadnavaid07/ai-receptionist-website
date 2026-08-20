@@ -126,6 +126,21 @@ export default function BrownBearCallacyCaseStudy() {
               in just three months
             </h1>
 
+            <figure className="mx-auto mt-8 max-w-3xl">
+              <img
+                src="/casepictures/brown-bear-callacy.webp"
+                alt="Brown Bear Car Wash location"
+                loading="eager"
+                className="aspect-[4/3] w-full rounded-2xl border border-white/20 object-cover shadow-2xl shadow-black/35"
+              />
+              <figcaption className="mt-3 text-center text-[13px] text-gray-400">
+                <strong className="font-bold text-white">Source image:</strong>{" "}
+                <a href="https://brownbear.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                  brownbear.com
+                </a>
+              </figcaption>
+            </figure>
+
             <figure className="mt-8 border-l-[3px] border-red-500 pl-5">
               <blockquote className="text-[15.5px] italic leading-8 text-gray-300 sm:text-lg">
                 “Before Callacy, half our calls went unanswered during busy hours. Customers would
