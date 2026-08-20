@@ -33,7 +33,8 @@ export default function BlogIndex() {
   const categoryCount = CATEGORIES.length - 1; // exclude "All"
 
   const q = query.trim().toLowerCase();
-  const filteredPosts = blogPosts.filter((p) => {
+  // Newest first, using the publish date each post's page declares.
+  const filteredPosts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).filter((p) => {
     const catOk = category === "All" || p.category === category;
     const queryOk =
       q === "" ||

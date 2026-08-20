@@ -133,15 +133,19 @@ export default function Blog() {
   // "Area Codes" links out rather than tagging posts. "Industry Guides" is
   // superseded by the industry facet above. Categories with no posts yet
   // (Glossary, Partner Program, For AI Agents) drop out here.
+  // Newest first everywhere, using the publish date each post's page declares.
+  const byNewest = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
+  const postsByDate = [...blogPosts].sort(byNewest);
+
   const sections = categories
     .filter((cat) => !["All", "Area Codes", "Industry Guides"].includes(cat.name))
-    .map((cat) => ({ ...cat, posts: blogPosts.filter((p) => p.category === cat.name) }))
+    .map((cat) => ({ ...cat, posts: postsByDate.filter((p) => p.category === cat.name) }))
     .filter((section) => section.posts.length > 0);
 
   const postsBySlug = new Map(blogPosts.map((p) => [p.slug, p]));
   const industryGroups = INDUSTRY_POST_GROUPS.map((group) => ({
     name: group.name,
-    posts: group.slugs.flatMap((slug) => postsBySlug.get(slug) ?? []),
+    posts: group.slugs.flatMap((slug) => postsBySlug.get(slug) ?? []).sort(byNewest),
   })).filter((group) => group.posts.length > 0);
 
   const q = query.trim().toLowerCase();
