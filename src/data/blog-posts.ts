@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/lawyer-virtual-receptionist-tro-triage-conflict-checks",
+    title: "How a Lawyer Virtual Receptionist Handles TRO Triage & Conflict Checks",
+    excerpt: "Discover how a virtual receptionist handles legal TRO triage, automated conflict checks, and urgent emergency intake to secure high-priority law firm leads.",
+    icon: Scale,
+    color: "from-indigo-500 to-violet-600",
+    category: "Industry Guides",
+    readTime: "15 min",
+    date: "2026-08-21",
+  },
+  {
     slug: "/blog/automated-answering-service-for-small-business",
     title: "Automated Answering Service for Small Business",
     excerpt: "Discover how an automated answering service for small businesses captures leads, books appointments 24/7, and eliminates missed calls at a fraction of the cost.",
