@@ -660,7 +660,8 @@ const solutionsList = isUK ? ukSolutions : isAU ? solutions : usSolutions;
  * are placeholders and will 404 until those routes exist.
  */
 const resourcesList: NavItem[] = [
-  { name: "Industry Guides", href: "/guide", icon: BookOpen, description: "Tailored for your profession" },
+  // Industry Guides retired — routes disabled in App.tsx.
+  // { name: "Industry Guides", href: "/guide", icon: BookOpen, description: "Tailored for your profession" },
   { name: "Blog", href: "/blog", icon: Newspaper, description: "Tips and updates" },
   { name: "Best AI Receptionists", href: "/blog/best-ai-receptionist-small-business-in-2026", icon: Trophy, description: "10 services tested and compared" },
   { name: "Compare", href: "/comparison", icon: Scale, description: "vs. alternatives" },
@@ -685,10 +686,13 @@ const navLinks: NavLink[] = [
   { name: "About Us", href: `${regionPrefix}/about` },
   { name: "Pricing", href: `${regionPrefix}/pricing` },
   // Docs lives in the footer ("API Docs") rather than the header.
-  // US listing moved to /resources; other regions keep /blog.
-  isUS
-    ? { name: "Resources", isDropdown: true, items: resourcesList }
-    : { name: "Blog", href: `${regionPrefix}/blog` },
+  // US listing moved to /resources; AU keeps /blog. UK has no blog section,
+  // so it gets no entry at all rather than a link to a route that doesn't exist.
+  ...(isUS
+    ? [{ name: "Resources", isDropdown: true, items: resourcesList } as NavLink]
+    : isUK
+      ? []
+      : [{ name: "Blog", href: `${regionPrefix}/blog` } as NavLink]),
 ];
   const handleAnchorClick = (href: string) => {
     if (!href) return;
