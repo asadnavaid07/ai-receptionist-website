@@ -103,7 +103,7 @@ const INDUSTRY_POST_GROUPS: { name: string; slugs: string[] }[] = [
     name: "Professional Services",
     slugs: [
       "/blog/ai-receptionist-real-estate-business",
-      "/blog/best-ai-receptionist-for-law-firms",
+      "/blog/best-ai-receptionist-law-firms",
       "/blog/legal-answering-service-cost",
     ],
   },

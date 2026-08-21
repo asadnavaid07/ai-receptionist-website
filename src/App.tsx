@@ -63,7 +63,7 @@ const Automotive = lazy(() => import("@/pages/industries/automotive"));
 const Legal = lazy(() => import("@/pages/industries/legal"));
 const HowtoLearnAIWorkflowAutomation = lazy(() => import("@/pages/blog/how-to-learn-ai-workflow-automation.tsx"))
 const BestAIReceptionistForSmallBusiness = lazy(() => import("@/pages/blog/best-ai-receptionist-for-small-business"))
-const BestAIReceptionistForLawFirms = lazy(() => import("@/pages/blog/best-ai-receptionist-for-law-firms"))
+const BestAIReceptionistLawFirms = lazy(() => import("@/pages/blog/best-ai-receptionist-law-firms"))
 const BestAIAnsweringForHomeService = lazy(() => import("@/pages/blog/best-ai-answering-for-home-service"))
 const LowCostVirtualReceptionist = lazy(() => import("@/pages/blog/low-cost-virtual-receptionist"))
 const AIAnsweringServiceCostPerMonth = lazy(() => import("@/pages/blog/ai-answering-service-cost-per-month"))
@@ -1025,7 +1025,7 @@ export default function App() {
           <Route path="/blog/best-ai-scheduling-assistant-software">{() => <BestAISchedulingAssistantSoftware />}</Route>
           <Route path="/blog/ai-answering-features-for-insurance-agencies">{() => <AIAnsweringFeaturesForInsuranceAgencies />}</Route>
           <Route path="/blog/best-ai-agent-for-customer-service">{() => <BestAIAgentForCustomerService />}</Route>
-          <Route path="/blog/best-ai-receptionist-for-law-firms">{() => <BestAIReceptionistForLawFirms />}</Route>
+          <Route path="/blog/best-ai-receptionist-law-firms">{() => <BestAIReceptionistLawFirms />}</Route>
           <Route path="/blog/best-ai-answering-for-home-service">{() => <BestAIAnsweringForHomeService />}</Route>
           <Route path="/blog/low-cost-virtual-receptionist">{() => <LowCostVirtualReceptionist />}</Route>
           <Route path="/blog/ai-answering-service-cost-per-month">{() => <AIAnsweringServiceCostPerMonth />}</Route>

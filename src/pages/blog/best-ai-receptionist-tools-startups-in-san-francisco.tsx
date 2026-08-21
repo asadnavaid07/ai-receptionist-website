@@ -370,7 +370,7 @@ export default function BestAIReceptionistToolsStartupsSanFrancisco() {
 
                 <h3>Legal Startups Handling Consultations</h3>
                 <p>
-                  Law-focused startups use AI to intake new clients, screen cases, and book consultations, all while staying professional and discreet. See how leading practices are doing it in our guide to the <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for law firms</Link>.
+                  Law-focused startups use AI to intake new clients, screen cases, and book consultations, all while staying professional and discreet. See how leading practices are doing it in our guide to the <Link href="/blog/best-ai-receptionist-law-firms" className="text-red-600 dark:text-red-400 hover:underline">best AI receptionist for law firms</Link>.
                 </p>
 
                 <h3>Healthcare Clinics With Appointment Overflow</h3>

@@ -153,7 +153,7 @@ export default function LawyerVirtualReceptionistTroTriageConflictChecks() {
 
                 <h2 id="what-is">What Is a Lawyer Virtual Receptionist, Specifically?</h2>
                 <p>
-                  A <Link href="/blog/best-ai-receptionist-for-law-firms" className={link}>lawyer virtual receptionist</Link> is a system built to answer a <Link href="/industries/law-firm" className={link}>law firm's</Link> phone, hold a real conversation with the caller, and follow a legal-appropriate intake process, not a generic customer-service script borrowed from a different industry entirely.
+                  A <Link href="/blog/best-ai-receptionist-law-firms" className={link}>lawyer virtual receptionist</Link> is a system built to answer a <Link href="/industries/law-firm" className={link}>law firm's</Link> phone, hold a real conversation with the caller, and follow a legal-appropriate intake process, not a generic customer-service script borrowed from a different industry entirely.
                 </p>
                 <p>
                   The distinction that matters most is workflow logic. A general <Link href="/solutions/ai-phone-answering" className={link}>AI answering tool</Link> asks "how can I help you" and moves toward booking or messaging. A legal-specific one is trained to recognize emergency language first, run a preliminary conflict screen before deeper conversation continues, and capture the specific facts an attorney actually needs, jurisdiction, timeline, parties involved, urgency, in a structured format.

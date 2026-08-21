@@ -416,7 +416,7 @@ export default function SignsYourBusinessNeedsAIReceptionist() {
                   <strong>Never reviewing the transcripts afterward.</strong> The first few weeks of real calls almost always reveal a gap in the knowledge base that a demo never surfaced.
                 </p>
                 <p>
-                  <strong>Assuming a generic platform fits every industry the same way.</strong> A system built around trade vocabulary and emergency triage isn't automatically the right fit for a law firm's intake calls, and vice versa. <Link href="/blog/best-ai-receptionist-for-law-firms" className={link}>Comparing platforms built for your specific industry</Link> is worth doing before assuming a generalist tool covers your call types well.
+                  <strong>Assuming a generic platform fits every industry the same way.</strong> A system built around trade vocabulary and emergency triage isn't automatically the right fit for a law firm's intake calls, and vice versa. <Link href="/blog/best-ai-receptionist-law-firms" className={link}>Comparing platforms built for your specific industry</Link> is worth doing before assuming a generalist tool covers your call types well.
                 </p>
 
                 <h2 id="faq">Frequently Asked Questions</h2>

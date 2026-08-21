@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/best-ai-receptionist-law-firms",
+    title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)",
+    excerpt: "Paying a lot for a legal answering service but still getting bad intake notes? Here's a real comparison of the AI receptionists actually built for law firms in 2026.",
+    icon: Scale,
+    color: "from-indigo-500 to-blue-500",
+    category: "Phone Resources",
+    readTime: "18 min",
+    date: "2026-08-21",
+  },
+  {
     slug: "/blog/lawyer-virtual-receptionist-tro-triage-conflict-checks",
     title: "How a Lawyer Virtual Receptionist Handles TRO Triage & Conflict Checks",
     excerpt: "Discover how a virtual receptionist handles legal TRO triage, automated conflict checks, and urgent emergency intake to secure high-priority law firm leads.",
@@ -750,16 +760,6 @@ export const blogPosts = [
     color: "from-emerald-500 to-teal-500",
     category: "Phone Resources",
     readTime: "22 min",
-    date: "2026-07-02",
-  },
-  {
-    slug: "/blog/best-ai-receptionist-for-law-firms",
-    title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)",
-    excerpt: "AI receptionists answer every call 24/7, qualify leads, book consultations, and capture missed cases. See how law firms across the US win with instant intake.",
-    icon: Scale,
-    color: "from-indigo-500 to-blue-500",
-    category: "Phone Resources",
-    readTime: "32 min",
     date: "2026-07-02",
   },
   {

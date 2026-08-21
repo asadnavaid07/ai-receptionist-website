@@ -401,7 +401,7 @@ export default function WhyOutboundCallingFails() {
 
             <h2 id="industries" className={h2}>Where This Applies by Industry</h2>
             <p className={p}>Real estate: Following up on aged leads and confirming showings, where speed to contact directly affects conversion. See our guide for <Link href="/blog/ai-receptionist-real-estate-business" className={link}>real estate businesses</Link>.</p>
-            <p className={p}>Law firms: Intake follow-up and appointment confirmation, with human backup for anything case-sensitive. Covered in our <Link href="/blog/best-ai-receptionist-for-law-firms" className={link}>law firm guide</Link>.</p>
+            <p className={p}>Law firms: Intake follow-up and appointment confirmation, with human backup for anything case-sensitive. Covered in our <Link href="/blog/best-ai-receptionist-law-firms" className={link}>law firm guide</Link>.</p>
             <p className={p}>Home services and HVAC: Quote follow-ups and appointment reminders that keep a full schedule from slipping. See our guide for <Link href="/blog/hvac-ai-scheduling-systems-2026" className={link}>HVAC companies</Link>.</p>
             <p className={p}>Healthcare and dental: Appointment reminders and rescheduling, reducing no-show rates without adding front desk hours. See our guide for <Link href="/blog/best-ai-receptionist-dental-clinics" className={link}>dental clinics</Link>.</p>
             <p className={p}>For a broader look at whether your business is a fit for this at all, see our checklist on <Link href="/blog/signs-your-business-needs-ai-receptionist" className={link}>signs your business</Link> needs an <Link href="/solutions/ai-receptionist" className={link}>AI receptionist</Link>.</p>

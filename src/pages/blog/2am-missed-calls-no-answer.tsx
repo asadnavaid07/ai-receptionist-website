@@ -199,7 +199,7 @@ export default function TwoAMMissedCallsNoAnswer() {
 
                 <h3>Lost Leads in High-Intent Industries</h3>
                 <p>
-                  Emergency trades, healthcare, legal services, and real estate operate in a world where call intent is extremely high. A person calling an HVAC company in Phoenix at 2 AM in July is not browsing — they are sweating through a broken AC unit and ready to book whoever picks up. A person calling a personal injury attorney in Los Angeles at midnight after an accident is not casually exploring options — they need help immediately. These are not cold leads. These are buyers. And missing them is an expensive mistake. Our guide on <Link href="/blog/best-ai-receptionist-for-law-firms" className="text-red-600 dark:text-red-400 hover:underline">the best AI receptionist for law firms</Link> covers exactly how legal practices are solving this.
+                  Emergency trades, healthcare, legal services, and real estate operate in a world where call intent is extremely high. A person calling an HVAC company in Phoenix at 2 AM in July is not browsing — they are sweating through a broken AC unit and ready to book whoever picks up. A person calling a personal injury attorney in Los Angeles at midnight after an accident is not casually exploring options — they need help immediately. These are not cold leads. These are buyers. And missing them is an expensive mistake. Our guide on <Link href="/blog/best-ai-receptionist-law-firms" className="text-red-600 dark:text-red-400 hover:underline">the best AI receptionist for law firms</Link> covers exactly how legal practices are solving this.
                 </p>
 
                 <h3>Competitors Capturing the Same Lead Within Seconds</h3>
