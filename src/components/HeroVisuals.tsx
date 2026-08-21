@@ -21,6 +21,7 @@ import {
   ArrowLeftRight,
   AtSign,
   BadgeCheck,
+  Bell,
   Bot,
   CalendarCheck,
   Clapperboard,
@@ -1700,30 +1701,32 @@ export function SocialAutopostVisual() {
     bar: string
     /* The one thing it did on that network after the clip went up. */
     act: string
+    /* How many notifications it handled there. */
+    notes: number
   }[] = [
     {
       Icon: FaInstagram, name: 'Instagram', kind: 'Reel', delay: '0s', fly: '-6px',
       tone: 'text-[#E4405F]', chip: 'bg-[#E4405F]/10', solid: 'bg-[#E4405F]',
       bar: 'bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]',
-      act: 'DMs answered',
+      act: 'DMs answered', notes: 3,
     },
     {
       Icon: FaFacebookF, name: 'Facebook', kind: 'Page video', delay: '0.35s', fly: '22px',
       tone: 'text-[#1877F2]', chip: 'bg-[#1877F2]/10', solid: 'bg-[#1877F2]',
       bar: 'bg-[#1877F2]',
-      act: 'Commented',
+      act: 'Commented', notes: 2,
     },
     {
       Icon: FaXTwitter, name: 'X (Twitter)', kind: 'Native video', delay: '0.7s', fly: '50px',
       tone: 'text-ink dark:text-white', chip: 'bg-ink/10 dark:bg-white/10', solid: 'bg-ink dark:bg-white dark:text-ink',
       bar: 'bg-ink dark:bg-white',
-      act: 'Replied',
+      act: 'Replied', notes: 2,
     },
     {
       Icon: FaLinkedinIn, name: 'LinkedIn', kind: 'Company post', delay: '1.05s', fly: '78px',
       tone: 'text-[#0A66C2]', chip: 'bg-[#0A66C2]/10', solid: 'bg-[#0A66C2]',
       bar: 'bg-[#0A66C2]',
-      act: 'Reacted',
+      act: 'Reacted', notes: 3,
     },
   ]
 
@@ -1888,7 +1891,7 @@ export function SocialAutopostVisual() {
             {/* Where it is going — each row in its platform's colour, and each
                 saying what it is doing before it says it is done. */}
             <ul className="space-y-[7px]">
-              {channels.map(({ Icon, name, kind, delay, tone, chip, bar, act }) => (
+              {channels.map(({ Icon, name, kind, delay, tone, chip, bar, act, notes }) => (
                 <li
                   key={name}
                   className="animate-socialscene-row rounded-lg border border-zinc-100 px-1.5 py-1.5 dark:border-white/10"
@@ -1911,7 +1914,7 @@ export function SocialAutopostVisual() {
                     </span>
 
                     {/* The two states share a slot, so the row never reflows. */}
-                    <span className="relative grid h-3 w-[3.1rem] shrink-0 place-items-center">
+                    <span className="relative grid h-3 w-[4.35rem] shrink-0 place-items-center">
                       <span
                         className="animate-socialscene-pending absolute inset-0 grid place-items-center text-[0.4375rem] font-black uppercase tracking-wider text-ink/35 dark:text-white/35"
                         style={{ '--row-delay': delay } as CSSProperties}
@@ -1919,18 +1922,18 @@ export function SocialAutopostVisual() {
                         Uploading
                       </span>
                       <span
-                        className="animate-socialscene-tick absolute inset-0 flex items-center justify-end gap-1 text-[0.4375rem] font-black uppercase tracking-wider text-viz"
+                        className="animate-socialscene-tick absolute inset-0 flex items-center justify-end gap-1 whitespace-nowrap text-[0.4375rem] font-black text-viz"
                         style={{ '--row-delay': delay } as CSSProperties}
                       >
-                        Posted
                         <span className="relative grid h-2.5 w-2.5 place-items-center">
                           <span
                             aria-hidden="true"
                             className="animate-socialscene-burst absolute inset-0 rounded-full bg-viz/50"
                             style={{ '--row-delay': delay } as CSSProperties}
                           />
-                          <CheckCircle2 className="relative h-2.5 w-2.5" />
+                          <Bell className="relative h-2 w-2" />
                         </span>
+                        {notes} notifications
                       </span>
                     </span>
                   </div>
