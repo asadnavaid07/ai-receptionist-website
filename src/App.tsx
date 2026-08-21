@@ -900,9 +900,11 @@ export default function App() {
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
           <Route path="/resources">{() => <UsBlog />}</Route>
-          <Route path="/guide">{() => <Guide />}</Route>
-          <Route path="/guides/:industry">{(params) => <IndustryGuidePage slug={params.industry} />}</Route>
-          <Route path="/guides/:industry/:blog">{(params) => <IndustryGuideArticle industry={params.industry} blog={params.blog} />}</Route>
+          {/* Industry Guides retired — pages kept in src/pages/ for later revival.
+              <Route path="/guide">{() => <Guide />}</Route>
+              <Route path="/guides/:industry">{(params) => <IndustryGuidePage slug={params.industry} />}</Route>
+              <Route path="/guides/:industry/:blog">{(params) => <IndustryGuideArticle industry={params.industry} blog={params.blog} />}</Route>
+          */}
           <Route path="/for-agents">{() => <ForAiAgents />}</Route>
           {/* /blog is the full article index; /resources groups the same catalogue
               by industry and content type. Posts live at /blog/<slug>. */}

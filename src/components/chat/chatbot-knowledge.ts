@@ -1214,7 +1214,8 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "There's a lot written up already:\n\n- **Blog** — AI receptionists, voice AI, and call automation\n- **Industry guides** — per-profession playbooks\n- **Resources** — comparisons and phone-resource catalogs\n- **Docs** — full API and platform reference",
     links: [
       { label: "Blog", href: "/blog" },
-      { label: "Industry guides", href: "/guide" },
+      // Industry Guides retired — routes disabled in App.tsx.
+      // { label: "Industry guides", href: "/guide" },
       { label: "Docs", href: "/docs" },
     ],
     followUps: ["comparison", "api", "industries"],
