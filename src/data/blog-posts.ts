@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/automated-answering-service-for-small-business",
+    title: "Automated Answering Service for Small Business",
+    excerpt: "Discover how an automated answering service for small businesses captures leads, books appointments 24/7, and eliminates missed calls at a fraction of the cost.",
+    icon: Phone,
+    color: "from-emerald-500 to-teal-500",
+    category: "Compare",
+    readTime: "16 min",
+    date: "2026-08-21",
+  },
+  {
     slug: "/comparison",
     title: "Callacy vs Competitors: See All Comparisons",
     excerpt: "Every comparison in one place. Callacy priced against Smith.ai, Ruby, Goodcall, Rosie, Avoca, AnswerForce and 10 more — with pricing verified from each provider's own page.",
