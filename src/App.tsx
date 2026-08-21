@@ -175,7 +175,7 @@ const TopAIVoiceSolutionsAustralia = lazy(() => import("@/pages/blog/top-ai-voic
 const BestAIReceptionistForRealEstateAgents = lazy(() => import("@/pages/blog/best-ai-receptionist-for-real-estate-agents"));
 const BestAISolutionsForHospitality = lazy(() => import("@/pages/blog/best-ai-solutions-for-hospitality"));
 const AIReceptionistForRestaurantsAustralia = lazy(() => import("@/pages/blog/ai-receptionist-for-restaurants-australia"));
-const BestAIReceptionistToolsStartupsSanFrancisco = lazy(() => import("@/pages/blog/best-ai-receptionist-tools-startups-in-san-francisco"));
+const StartupsAIReceptionistPhoneSupport = lazy(() => import("@/pages/blog/startups-ai-receptionist-phone-support"));
 const HowDoesAnAIReceptionistWork = lazy(() => import("@/pages/blog/how-does-an-ai-receptionist-work"));
 const BestAIReceptionistInAustralia = lazy(() => import("@/pages/blog/best-ai-receptionist-in-australia"));
 const BestAIAnsweringServiceLawFirmsAustralia = lazy(() => import("@/pages/blog/best-ai-answering-service-law-firms-australia"))
@@ -1057,7 +1057,7 @@ export default function App() {
           <Route path="/au/blog/best-ai-receptionist-for-real-estate-agents">{() => <BestAIReceptionistForRealEstateAgents />}</Route>
           <Route path="/au/blog/best-ai-solutions-for-hospitality">{() => <BestAISolutionsForHospitality />}</Route>
           <Route path="/au/blog/ai-receptionist-for-restaurants-australia">{() => <AIReceptionistForRestaurantsAustralia />}</Route>
-          <Route path="/blog/best-ai-receptionist-tools-startups-in-san-francisco">{() => <BestAIReceptionistToolsStartupsSanFrancisco />}</Route>
+          <Route path="/blog/startups-ai-receptionist-phone-support">{() => <StartupsAIReceptionistPhoneSupport />}</Route>
           <Route path="/au/blog/how-does-an-ai-receptionist-work">{() => <HowDoesAnAIReceptionistWork />}</Route>
           <Route path="/au/blog/best-ai-receptionist-in-australia">{() => <BestAIReceptionistInAustralia />}</Route>
           <Route path="/au/blog/best-ai-answering-service-law-firms-australia">{() => <BestAIAnsweringServiceLawFirmsAustralia />}</Route>

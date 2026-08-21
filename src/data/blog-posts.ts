@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/startups-ai-receptionist-phone-support",
+    title: "How Startups Use AI Receptionist Tools to Scale Phone Support 24/7",
+    excerpt: "Discover how modern startups leverage AI receptionist tools to automate call routing, handle high call volumes, and deliver seamless 24/7 customer support.",
+    icon: Phone,
+    color: "from-violet-500 to-purple-500",
+    category: "Phone Resources",
+    readTime: "17 min",
+    date: "2026-08-21",
+  },
+  {
     slug: "/blog/best-ai-receptionist-law-firms",
     title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)",
     excerpt: "Paying a lot for a legal answering service but still getting bad intake notes? Here's a real comparison of the AI receptionists actually built for law firms in 2026.",
@@ -771,16 +781,6 @@ export const blogPosts = [
     category: "Phone Resources",
     readTime: "35 min",
     date: "2026-08-19",
-  },
-  {
-    slug: "/blog/best-ai-receptionist-tools-startups-in-san-francisco",
-    title: "Best AI Receptionist Tools for Startups in San Francisco",
-    excerpt: "Stop losing leads to missed calls. Compare the best AI receptionist tools for startups in San Francisco, features, pricing, and integrations that help you scale faster in 2026.",
-    icon: Phone,
-    color: "from-violet-500 to-purple-500",
-    category: "Phone Resources",
-    readTime: "20 min",
-    date: "2026-07-02",
   },
   {
     slug: "/blog/2am-missed-calls-no-answer",

@@ -31,4 +31,7 @@
 # Law firm receptionist guide rewritten and moved to a shorter slug.
 /blog/best-ai-receptionist-for-law-firms  /blog/best-ai-receptionist-law-firms  301
 
+# Startup phone-support guide rewritten and moved off the city-specific slug.
+/blog/best-ai-receptionist-tools-startups-in-san-francisco  /blog/startups-ai-receptionist-phone-support  301
+
 /* /index.html 200
