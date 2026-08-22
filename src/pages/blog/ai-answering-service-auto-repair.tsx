@@ -222,10 +222,8 @@ export default function AIAnsweringServiceAutoRepair() {
                   <li>A dedicated call-answering tool picks up the phone and hands you a transcript, but someone still has to read it and build the repair order by hand.</li>
                   <li>A separate texting tool sends confirmations, but nobody told it what the caller actually needed, so the message ends up generic.</li>
                   <li>A standalone CRM gets an emailed summary, but nobody updates it consistently, so customer records go stale within a few months.</li>
+                  <li>Every one of these tools works fine on its own and fails quietly the moment you need them to talk to each other.</li>
                 </ul>
-                <p>
-                  Every one of these tools works fine on its own and fails quietly the moment you need them to talk to each other.
-                </p>
                 <p>
                   Fewer moving parts aren't just tidier. It's the difference between trusting the system enough to stop double-checking it, and running a manual process in parallel just in case the automation missed something.
                 </p>
