@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/ai-answering-service-auto-repair",
+    title: "AI Answering Services for Auto Repair Shops",
+    excerpt: "Stop losing repair orders to missed calls. See the 5 best AI answering services for auto repair shops in 2026, real pricing, and what to avoid.",
+    icon: Wrench,
+    color: "from-amber-500 to-orange-600",
+    category: "Industry Guides",
+    readTime: "16 min",
+    date: "2026-08-22",
+  },
+  {
     slug: "/blog/startups-ai-receptionist-phone-support",
     title: "How Startups Use AI Receptionist Tools to Scale Phone Support 24/7",
     excerpt: "Discover how modern startups leverage AI receptionist tools to automate call routing, handle high call volumes, and deliver seamless 24/7 customer support.",
@@ -45,7 +55,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Phone Resources",
     readTime: "17 min",
-    date: "2026-08-21",
+    date: "2026-08-22",
   },
   {
     slug: "/blog/best-ai-receptionist-law-firms",
@@ -55,7 +65,7 @@ export const blogPosts = [
     color: "from-indigo-500 to-blue-500",
     category: "Phone Resources",
     readTime: "18 min",
-    date: "2026-08-21",
+    date: "2026-08-22",
   },
   {
     slug: "/blog/lawyer-virtual-receptionist-tro-triage-conflict-checks",
@@ -65,7 +75,7 @@ export const blogPosts = [
     color: "from-indigo-500 to-violet-600",
     category: "Industry Guides",
     readTime: "15 min",
-    date: "2026-08-21",
+    date: "2026-08-22",
   },
   {
     slug: "/blog/automated-answering-service-for-small-business",
@@ -75,7 +85,7 @@ export const blogPosts = [
     color: "from-emerald-500 to-teal-500",
     category: "Compare",
     readTime: "16 min",
-    date: "2026-08-21",
+    date: "2026-08-22",
   },
   {
     slug: "/comparison",

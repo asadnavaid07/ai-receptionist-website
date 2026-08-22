@@ -150,6 +150,7 @@ export const routes: RouteConfig[] = [
   { path: "/au/blog/voice-ai-tradies-emergency-callouts",                                               priority: 0.8, changefreq: "monthly" },
   { path: "/au/blog/qualify-emergency-leads-without-answering",                                         priority: 0.8, changefreq: "monthly" },
   { path: "/blog/lawyer-virtual-receptionist-tro-triage-conflict-checks",     priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/ai-answering-service-auto-repair",                                   priority: 0.8, changefreq: "monthly" },
   { path: "/blog/automated-answering-service-for-small-business",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-vs-chatbot-differences",                     priority: 0.8, changefreq: "monthly" },
   { path: "/blog/signs-your-business-needs-ai-receptionist",                                           priority: 0.8, changefreq: "monthly" },

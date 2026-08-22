@@ -135,7 +135,7 @@ export default function MoserMotorsCaseStudy() {
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-medium text-gray-500 dark:text-gray-400">
               <span>Case Study</span>
               <span>Auto Repair</span>
-              <span>August 21, 2026</span>
+              <span>August 22, 2026</span>
             </div>
 
             <figure className="mx-auto mt-8 max-w-3xl">

@@ -99,7 +99,7 @@ export default function AutomatedAnsweringServiceForSmallBusiness() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":CANONICAL},"name":TITLE,"headline":TITLE,"description":META_DESCRIPTION,"image":OG_IMAGE,"author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-08-21","dateModified":"2026-08-21","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"124","bestRating":"5","worstRating":"1"}}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":CANONICAL},"name":TITLE,"headline":TITLE,"description":META_DESCRIPTION,"image":OG_IMAGE,"author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-08-22","dateModified":"2026-08-22","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"124","bestRating":"5","worstRating":"1"}}) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FAQ_ITEMS.map((item) => ({"@type":"Question","name":item.q,"acceptedAnswer":{"@type":"Answer","text":item.a}}))}) }} />
 
       <meta property="og:type" content="article" />
@@ -114,7 +114,7 @@ export default function AutomatedAnsweringServiceForSmallBusiness() {
           categoryIcon={<Phone className="w-3.5 h-3.5" />}
           title={H1}
           deck={META_DESCRIPTION}
-          datePublished="2026-08-21"
+          datePublished="2026-08-22"
           image={{ src: HERO_IMAGE, alt: "Automated answering service for small business" }}
         />
 

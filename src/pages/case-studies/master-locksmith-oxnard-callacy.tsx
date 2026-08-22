@@ -155,7 +155,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-medium text-gray-500 dark:text-gray-400">
               <span>Case Study</span>
               <span>Locksmith</span>
-              <span>August 21, 2026</span>
+              <span>August 22, 2026</span>
             </div>
 
             {/* The hero art is a square logo, so it sits contained on a card
