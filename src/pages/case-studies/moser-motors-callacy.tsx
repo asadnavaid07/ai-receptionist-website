@@ -27,12 +27,6 @@ const STATS = [
   { value: "4 → 1", label: "Add-on charges replaced by one package" },
 ];
 
-const ADD_ONS = [
-  { item: "CRM", cost: "+$50" },
-  { item: "Automated email", cost: "+$40" },
-  { item: "Text messaging", cost: "+$30" },
-];
-
 const WHY = [
   {
     title: "Less cost",
@@ -218,33 +212,6 @@ export default function MoserMotorsCaseStudy() {
                   <p>"The CRM was another $50. Automated email was another $40, and text messaging was another $30."</p>
                   <p>"Once you add everything together, it gets expensive."</p>
                 </Quote>
-
-                {/* The add-on stack, as Jim described it. */}
-                <div className="mt-6 overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10">
-                  <table className="w-full border-collapse bg-white dark:bg-white/[0.03]">
-                    <caption className="sr-only">Add-on charges on Jim's previous setup</caption>
-                    <tbody>
-                      {ADD_ONS.map(({ item, cost }) => (
-                        <tr key={item}>
-                          <td className="border-b border-gray-100 p-4 text-[15px] text-gray-700 dark:border-white/5 dark:text-gray-300">
-                            {item}
-                          </td>
-                          <td className="border-b border-gray-100 p-4 text-right text-[15px] font-bold text-gray-900 dark:border-white/5 dark:text-white">
-                            {cost}
-                          </td>
-                        </tr>
-                      ))}
-                      <tr>
-                        <td className="p-4 text-[15px] font-bold text-red-700 dark:text-red-400">
-                          With Callacy, all included
-                        </td>
-                        <td className="p-4 text-right text-[15px] font-bold text-red-700 dark:text-red-400">
-                          $89/mo
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
 
                 <p className={P}>Jim wasn't looking for fewer features.</p>
                 <p className={PB}>He wanted more of them without paying separately for each one.</p>
