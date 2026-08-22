@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/ai-voice-agent-for-property-management",
+    title: "Best AI Voice Agent for Property Management",
+    excerpt: "Missed calls mean missed leases and late-night emergencies nobody caught. Compare the top AI voice agents for property managers in 2026.",
+    icon: Building2,
+    color: "from-sky-500 to-blue-600",
+    category: "Industry Guides",
+    readTime: "15 min",
+    date: "2026-08-22",
+  },
+  {
     slug: "/blog/ai-answering-service-auto-repair",
     title: "AI Answering Services for Auto Repair Shops",
     excerpt: "Stop losing repair orders to missed calls. See the 5 best AI answering services for auto repair shops in 2026, real pricing, and what to avoid.",
