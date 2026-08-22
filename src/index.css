@@ -2429,3 +2429,40 @@
   .docs-sidebar,
   .docs-progress { transition: none; }
 }
+
+/* ── Testimonials: rotating story deck ──────────────────────────────────────
+   Three cards share one slot on /testimonials. Each holds the front of the
+   stack for a third of the cycle, then slides away as the next rises into
+   place, so the section shows the real stories cycling rather than one static
+   screenshot. `--card-delay` offsets each card within the shared 15s clock. */
+@keyframes story-card {
+  0%              { opacity: 0; transform: translateY(14px) scale(0.96); }
+  4%, 30%         { opacity: 1; transform: translateY(0)    scale(1);    }
+  34%, 100%       { opacity: 0; transform: translateY(-14px) scale(0.96); }
+}
+
+.animate-story-card {
+  opacity: 0;
+  animation: story-card 15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--card-delay, 0s);
+}
+
+/* The pips under the deck track which card is currently forward. */
+@keyframes story-pip {
+  0%, 3%          { background-color: rgb(255 255 255 / 0.18); }
+  5%, 30%         { background-color: rgb(220 38 38 / 0.95);   }
+  33%, 100%       { background-color: rgb(255 255 255 / 0.18); }
+}
+
+.animate-story-pip {
+  animation: story-pip 15s linear infinite;
+  animation-delay: var(--card-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Resting state: show the first card, hide the rest, stop the pips. */
+  .animate-story-card { animation: none; opacity: 0; }
+  .animate-story-card:first-of-type { opacity: 1; transform: none; }
+  .animate-story-pip { animation: none; }
+  .animate-story-pip:first-of-type { background-color: rgb(220 38 38 / 0.95); }
+}

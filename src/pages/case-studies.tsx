@@ -33,6 +33,22 @@ type Study = {
 
 const STUDIES: Study[] = [
   {
+    industry: "Locksmith",
+    title: "Master Locksmith Oxnard stops missing calls and grows from 3 to 9",
+    summary:
+      "Daniel had a receptionist for five morning hours, but nights went uncovered and his technicians were out on jobs all day. Callacy answered the calls nobody else could take, and the team grew from three people to nine.",
+    results: [
+      { value: "3 → 9", label: "Team growth" },
+      { value: "$200 → $89", label: "Receptionist cost to Callacy plan" },
+      { value: "2 months", label: "Continued use, no major issues" },
+    ],
+    quote:
+      "My receptionist handles the morning. My team handles the locksmith jobs. Callacy handles the calls when nobody else is available.",
+    attribution: "Daniel · Owner, Master Locksmith Oxnard",
+    featured: true,
+    story: "/case-studies/master-locksmith-oxnard-callacy",
+  },
+  {
     industry: "Car Wash",
     title: "Brown Bear solves 90% of its call-handling problem with Callacy",
     summary:
