@@ -31,9 +31,9 @@ export const STUDIES: Study[] = [
     summary:
       "Jim was already running an AI receptionist, but CRM, email and text messaging were each a separate add-on charge. Callacy replaced the stack with one $89 plan, and the business grew 230% in about two months.",
     results: [
-      { value: "230%", label: "Business growth in ~2 months" },
-      { value: "$89/mo", label: "One plan, CRM included" },
-      { value: "4 → 1", label: "Add-on charges replaced by one package" },
+      { value: "230%", label: "Business growth" },
+      { value: "$89", label: "Callacy plan" },
+      { value: "1 Month", label: "Free trial before switching" },
     ],
     quote:
       "I'm getting the CRM, emails, texts, bookings and the AI Front Desk together. I'm not constantly adding another charge every time I need something.",

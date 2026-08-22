@@ -22,9 +22,9 @@ const SECTIONS = [
 ];
 
 const STATS = [
-  { value: "230%", label: "Business growth in ~2 months" },
-  { value: "$89/mo", label: "One plan, CRM included" },
-  { value: "4 → 1", label: "Add-on charges replaced by one package" },
+  { value: "230%", label: "Business growth" },
+  { value: "$89", label: "Callacy plan" },
+  { value: "1 Month", label: "Free trial before switching" },
 ];
 
 const WHY = [
