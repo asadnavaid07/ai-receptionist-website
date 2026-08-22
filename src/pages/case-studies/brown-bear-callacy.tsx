@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
+import RelatedCaseStudies from "@/components/case-studies/RelatedCaseStudies";
 import { APP_SIGNUP } from "@/lib/api";
 
 const CANONICAL = "https://callacy.com/case-studies/brown-bear-callacy";
@@ -210,7 +211,7 @@ export default function BrownBearCallacyCaseStudy() {
               <span>August 20, 2026</span>
             </div>
 
-            <figure className="mt-8 max-w-4xl">
+            <figure className="mx-auto mt-8 max-w-4xl">
               <img
                 src="/casepictures/brown-bear-callacy.webp"
                 alt="Brown Bear Car Wash location"
@@ -864,38 +865,7 @@ export default function BrownBearCallacyCaseStudy() {
           </div>
         </div>
 
-        {/* ── CTA ─────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-zinc-950 px-4 py-16 text-white sm:py-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] bg-[radial-gradient(60%_100%_at_50%_100%,rgba(220,38,38,0.22),transparent_70%)]"
-          />
-          <div className="relative mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
-              Your team focuses on the work. Callacy handles the phone.
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-8 text-gray-300">
-              Try Callacy free for one month, capped at 90 minutes, before connecting it to your business line — the
-              same way Brown Bear did.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <a
-                href={APP_SIGNUP}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-700 px-8 py-4 text-[15px] font-bold text-white shadow-lg shadow-red-700/25 transition hover:bg-red-800"
-              >
-                Start free trial <ArrowRight className="h-4 w-4" />
-              </a>
-              <Link
-                href="/case-studies"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-8 py-4 text-[15px] font-bold text-white transition hover:bg-white/10"
-              >
-                Read more stories
-              </Link>
-            </div>
-          </div>
-        </section>
+        <RelatedCaseStudies currentSlug="/case-studies/brown-bear-callacy" />
       </div>
     </PublicPageLayout>
   );

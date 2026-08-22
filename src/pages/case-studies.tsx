@@ -8,171 +8,7 @@ import {
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
 import { APP_SIGNUP } from "@/lib/api";
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   PLACEHOLDER CONTENT.
-
-   Every figure, quote and attribution below is illustrative. Nothing here is a
-   real customer record. Replace each entry with a verifiable case study — and
-   with the customer's written permission for their name and numbers — before
-   this page is linked from anywhere public. Publishing invented results as
-   genuine customer outcomes is a legal exposure, not just an editorial one.
-   ───────────────────────────────────────────────────────────────────────────── */
-
-type Study = {
-  industry: string;
-  title: string;
-  summary: string;
-  results: { value: string; label: string }[];
-  quote: string;
-  attribution: string;
-  featured?: boolean;
-  /* Full write-up, where one has been published. */
-  story?: string;
-};
-
-const STUDIES: Study[] = [
-  {
-    industry: "Locksmith",
-    title: "Master Locksmith Oxnard stops missing calls and grows from 3 to 9",
-    summary:
-      "Daniel had a receptionist for five morning hours, but nights went uncovered and his technicians were out on jobs all day. Callacy answered the calls nobody else could take, and the team grew from three people to nine.",
-    results: [
-      { value: "3 → 9", label: "Team growth" },
-      { value: "$200 → $89", label: "Receptionist cost to Callacy plan" },
-      { value: "2 months", label: "Continued use, no major issues" },
-    ],
-    quote:
-      "My receptionist handles the morning. My team handles the locksmith jobs. Callacy handles the calls when nobody else is available.",
-    attribution: "Daniel · Owner, Master Locksmith Oxnard",
-    featured: true,
-    story: "/case-studies/master-locksmith-oxnard-callacy",
-  },
-  {
-    industry: "Car Wash",
-    title: "Brown Bear solves 90% of its call-handling problem with Callacy",
-    summary:
-      "The team was too busy working to answer every call, so pricing questions and bookings went unanswered. After a one-month free trial, Brown Bear reported that roughly 90% of its call-handling problem was solved, and the business grew from around 4 people to about 15.",
-    results: [
-      { value: "90%", label: "Of the call-handling problem solved" },
-      { value: "4 → 15", label: "Approximate team growth" },
-      { value: "~6 months", label: "Continued customer usage" },
-    ],
-    quote:
-      "The team focuses on the work. Callacy Agent makes sure the phone keeps working for the business.",
-    attribution: "Victor Odermat · Owner, Brown Bear Car Wash",
-    featured: true,
-    story: "/case-studies/brown-bear-callacy",
-  },
-  {
-    industry: "HVAC",
-    title: "Five-truck HVAC company stops losing peak-season calls",
-    summary:
-      "A July heatwave tripled inbound volume. Callacy answered every call, triaged the genuine emergencies to the on-call tech, and booked the rest straight into the dispatch calendar.",
-    results: [
-      { value: "3x", label: "Peak call volume absorbed" },
-      { value: "0", label: "Calls to voicemail" },
-      { value: "24/7", label: "Emergency routing" },
-    ],
-    quote:
-      "The phones stopped being the bottleneck. Nobody in the office spends the morning rebuilding the run sheet any more.",
-    attribution: "Operations manager · 5-truck HVAC company, Arizona",
-    featured: true,
-  },
-  {
-    industry: "Plumbing",
-    title: "Emergency plumber converts the 2am calls it used to miss",
-    summary:
-      "Out-of-hours calls previously hit voicemail and the caller moved on. Callacy now qualifies the job, confirms the callout fee, and wakes the on-call plumber only when it is a real emergency.",
-    results: [
-      { value: "100%", label: "After-hours answered" },
-      { value: "< 1s", label: "Time to answer" },
-      { value: "1 in 4", label: "Night calls booked" },
-    ],
-    quote:
-      "We were paying for an answering service that took messages. This one books the job while the customer is still on the phone.",
-    attribution: "Owner · emergency plumbing business",
-    featured: true,
-  },
-  {
-    industry: "Dental",
-    title: "Dental practice cuts no-shows with automated reminders",
-    summary:
-      "Reminder calls went out consistently for the first time, with a one-touch reschedule instead of a voicemail nobody returned.",
-    results: [
-      { value: "-38%", label: "No-show rate" },
-      { value: "6 hrs", label: "Front-desk time saved weekly" },
-      { value: "2 min", label: "Average rebooking time" },
-    ],
-    quote: "Reception stopped choosing between the person at the desk and the phone ringing.",
-    attribution: "Practice manager · multi-chair dental clinic",
-  },
-  {
-    industry: "Salon & Spa",
-    title: "Salon doubles bookings taken outside opening hours",
-    summary:
-      "Stylists no longer break mid-appointment to answer the phone. Evening and Sunday enquiries convert instead of going cold.",
-    results: [
-      { value: "2x", label: "Out-of-hours bookings" },
-      { value: "0 min", label: "Caller wait time" },
-      { value: "15 hrs", label: "Staff time saved weekly" },
-    ],
-    quote: "My stylists focus on the client in the chair, not the phone on the counter.",
-    attribution: "Owner · two-location salon",
-  },
-  {
-    industry: "Auto Repair",
-    title: "Workshop books more jobs without adding front-desk staff",
-    summary:
-      "Every enquiry gets a quote range and a slot while the caller is still interested, rather than a callback promise that arrives after they booked elsewhere.",
-    results: [
-      { value: "+27%", label: "Quote-to-booking rate" },
-      { value: "100%", label: "Calls answered in bay hours" },
-      { value: "$0", label: "Added headcount" },
-    ],
-    quote: "The techs stopped wiping their hands to answer a phone that was usually a price question.",
-    attribution: "Service manager · independent workshop",
-  },
-  {
-    industry: "Real Estate",
-    title: "Agency responds to every portal enquiry within a minute",
-    summary:
-      "Speed-to-lead was the whole problem. Callacy calls new enquiries immediately, qualifies budget and timing, and books the inspection.",
-    results: [
-      { value: "< 60s", label: "Speed to first contact" },
-      { value: "3x", label: "Inspections booked" },
-      { value: "24/7", label: "Enquiry coverage" },
-    ],
-    quote: "Whoever calls first wins. We are now always first.",
-    attribution: "Principal · residential sales agency",
-  },
-  {
-    industry: "Electrical",
-    title: "Electrical contractor recovers quotes that used to go cold",
-    summary:
-      "Automated follow-up touches every quote over the following fortnight, so nothing depends on someone remembering to chase it.",
-    results: [
-      { value: "+31%", label: "Quotes followed up" },
-      { value: "3", label: "Touches per quote" },
-      { value: "0", label: "Manual chasing" },
-    ],
-    quote: "We were not losing work on price. We were losing it on silence.",
-    attribution: "Director · commercial electrical contractor",
-  },
-  {
-    industry: "Roofing",
-    title: "Roofer keeps storm-season enquiries from overflowing",
-    summary:
-      "Storm weeks bring a month of calls in three days. Every one gets answered, qualified, and queued for inspection in order of urgency.",
-    results: [
-      { value: "5x", label: "Storm-week volume handled" },
-      { value: "100%", label: "Enquiries captured" },
-      { value: "1 day", label: "Setup time" },
-    ],
-    quote: "The busiest week of the year used to be the one where we lost the most work.",
-    attribution: "Owner · residential roofing company",
-  },
-];
+import { STUDIES } from "@/data/case-studies";
 
 const HERO_STATS = [
   { value: "24/7", label: "Answering, every day of the year" },
@@ -387,7 +223,9 @@ export default function CaseStudiesPage() {
           </div>
         </section>
 
-        {/* ── 03 More stories ─────────────────────────────────────────────── */}
+        {/* ── 03 More stories ───────────────────────────────────────────────
+            Only rendered when a study isn't already in the featured grid. */}
+        {rest.length > 0 && (
         <section className="bg-gray-50 px-4 py-20 sm:py-24 dark:bg-white/[0.02]">
           <div className="mx-auto max-w-6xl">
             <div className="text-center">
@@ -398,12 +236,7 @@ export default function CaseStudiesPage() {
               </p>
             </div>
 
-            {rest.length === 0 ? (
-              <p className="mt-12 text-center text-sm text-gray-500">
-                Nothing else in this industry yet — try another filter.
-              </p>
-            ) : (
-              <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
                 {rest.map((study) => (
                   <article
                     key={study.title}
@@ -449,10 +282,10 @@ export default function CaseStudiesPage() {
                     )}
                   </article>
                 ))}
-              </div>
-            )}
+            </div>
           </div>
         </section>
+        )}
 
         {/* ── 04 Industries ───────────────────────────────────────────────── */}
         <section className="px-4 py-20 sm:py-24">

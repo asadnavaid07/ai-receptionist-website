@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
-import { APP_SIGNUP } from "@/lib/api";
+import RelatedCaseStudies from "@/components/case-studies/RelatedCaseStudies";
 
 const CANONICAL = "https://callacy.com/case-studies/master-locksmith-oxnard-callacy";
-const link = "font-semibold text-red-700 hover:underline dark:text-red-400";
 
 const SECTIONS = [
   { id: "meet-daniel", label: "Meet Daniel, owner of Master Locksmith Oxnard" },
@@ -161,7 +160,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
 
             {/* The hero art is a square logo, so it sits contained on a card
                 rather than being cropped to a 16:9 photo band. */}
-            <figure className="mt-8 max-w-xl">
+            <figure className="mx-auto mt-8 max-w-xl">
               <img
                 src="/casepictures/master-locksmith-oxnard-callacy.webp"
                 alt="Master Locksmith Oxnard"
@@ -171,8 +170,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
                 className="mx-auto h-auto w-full  rounded-2xl border border-gray-200 bg-white object-contain p-6 shadow-xl shadow-gray-900/10 dark:border-white/10 dark:shadow-black/35"
               />
               <figcaption className="mt-3 text-[13px] text-gray-500 dark:text-gray-400">
-                <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>{" "}
-                <a href="https://masterlocksmithusa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>  <a href="https://masterlocksmithusa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
                   masterlocksmithusa.com
                 </a>
               </figcaption>
@@ -205,8 +203,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
                 </p>
                 <p className={PB}>Someone needed to answer the phone.</p>
                 <p className={P}>
-                  Daniel already had a human receptionist who worked around five hours each morning for about $200. But after her shift ended, nobody was available to consistently answer calls at night. During the day, Daniel and his{" "}
-                  <Link href="/industries/locksmith" className={link}>locksmith</Link> team were often out on jobs, which made answering every call even harder.
+                  Daniel already had a human receptionist who worked around five hours each morning for about $200. But after her shift ended, nobody was available to consistently answer calls at night. During the day, Daniel and his locksmith team were often out on jobs, which made answering every call even harder.
                 </p>
                 <p className={P}>On March 15, Daniel decided to try Callacy.</p>
                 <p className={P}>By April 10, he already knew he had found the coverage his business was missing.</p>
@@ -237,8 +234,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
                     className="w-full rounded-2xl border border-gray-200 object-cover dark:border-white/10"
                   />
                   <figcaption className="mt-3 text-center text-[13px] text-gray-500 dark:text-gray-400">
-                    <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>{" "}
-                    <a href="https://masterlocksmithusa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>  <a href="https://masterlocksmithusa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
                       masterlocksmithusa.com
                     </a>
                   </figcaption>
@@ -294,8 +290,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
                 </Quote>
 
                 <p className={P}>
-                  The Callacy team suggested that Daniel try the{" "}
-                  <a href={APP_SIGNUP} target="_blank" rel="noopener noreferrer" className={link}>free trial</a>.
+                  The Callacy team suggested that Daniel try the free trial.
                 </p>
 
                 <Quote who="Callacy">
@@ -342,9 +337,8 @@ export default function MasterLocksmithOxnardCaseStudy() {
 
                 <p className={P}>Customers could explain what they needed and continue the conversation.</p>
                 <p className={P}>
-                  For Daniel, that made Callacy feel less like a{" "}
-                  <Link href="/blog/ai-voice-agent-vs-traditional-ivr-small-business" className={link}>traditional automated phone system</Link>{" "}
-                  and more like another layer of support for the business.
+                  For Daniel, that made Callacy feel less like a traditional automated phone system and
+                  more like another layer of support for the business.
                 </p>
 
                 <h2 id="april-10" className={H2}>April 10: Daniel had his answer</h2>
@@ -384,7 +378,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
                 <h2 id="why-89" className={H2}>Why the $89 plan made sense</h2>
                 <p className={P}>Daniel was already spending around $200 on his receptionist.</p>
                 <p className={P}>
-                  Callacy cost him <Link href="/pricing" className={link}>$89</Link>.
+                  Callacy cost him $89.
                 </p>
 
                 <Quote who="Daniel">
@@ -407,7 +401,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
                 </Quote>
 
                 <p className={P}>
-                  Callacy provided its <Link href="/solutions/ai-crm-platform" className={link}>CRM</Link> without an additional charge.
+                  Callacy provided its CRM without an additional charge.
                 </p>
 
                 <Quote who="Daniel">
@@ -523,8 +517,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
                     className="w-full rounded-2xl border border-gray-200 object-cover dark:border-white/10"
                   />
                   <figcaption className="mt-3 text-center text-[13px] text-gray-500 dark:text-gray-400">
-                    <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>{" "}
-                    <a href="https://masterlocksmithusa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>  <a href="https://masterlocksmithusa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">
                       masterlocksmithusa.com
                     </a>
                   </figcaption>
@@ -584,38 +577,7 @@ export default function MasterLocksmithOxnardCaseStudy() {
           </div>
         </div>
 
-        {/* ── CTA ─────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-zinc-950 px-4 py-16 text-white sm:py-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] bg-[radial-gradient(60%_100%_at_50%_100%,rgba(220,38,38,0.22),transparent_70%)]"
-          />
-          <div className="relative mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
-              Your team stays on the job. Callacy covers the phone.
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-8 text-gray-300">
-              Try Callacy free for one month, capped at 90 minutes, before connecting it to your business line — the
-              same way Daniel did.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <a
-                href={APP_SIGNUP}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-700 px-8 py-4 text-[15px] font-bold text-white shadow-lg shadow-red-700/25 transition hover:bg-red-800"
-              >
-                Start free trial <ArrowRight className="h-4 w-4" />
-              </a>
-              <Link
-                href="/case-studies"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-8 py-4 text-[15px] font-bold text-white transition hover:bg-white/10"
-              >
-                Read more stories
-              </Link>
-            </div>
-          </div>
-        </section>
+        <RelatedCaseStudies currentSlug="/case-studies/master-locksmith-oxnard-callacy" />
       </div>
     </PublicPageLayout>
   );
