@@ -21,6 +21,7 @@ const TestimonialsPage          = lazy(() => import("@/pages/testimonials"));
 const BrownBearCallacyCaseStudy = lazy(() => import("@/pages/case-studies/brown-bear-callacy"));
 const MasterLocksmithOxnardCaseStudy   = lazy(() => import("@/pages/case-studies/master-locksmith-oxnard-callacy"));
 const MoserMotorsCaseStudy             = lazy(() => import("@/pages/case-studies/moser-motors-callacy"));
+const DamianEalesCaseStudy             = lazy(() => import("@/pages/case-studies/damian-eales-callacy"));
 const PrivacyPage               = lazy(() => import("@/pages/privacy"));
 const TermsPage                 = lazy(() => import("@/pages/terms"));
 const USTermsPage               = lazy(() => import("@/pages/usterms"));
@@ -704,6 +705,7 @@ export default function App() {
           <Route path="/case-studies/brown-bear-callacy">{() => <BrownBearCallacyCaseStudy />}</Route>
           <Route path="/case-studies/master-locksmith-oxnard-callacy">{() => <MasterLocksmithOxnardCaseStudy />}</Route>
           <Route path="/case-studies/moser-motors-callacy">{() => <MoserMotorsCaseStudy />}</Route>
+          <Route path="/case-studies/damian-eales-callacy">{() => <DamianEalesCaseStudy />}</Route>
           <Route path="/testimonials">{() => <TestimonialsPage />}</Route>
           <Route path="/case-studies">{() => <CaseStudiesPage />}</Route>
           <Route path="/careers">{() => <CareersPage />}</Route>

@@ -26,6 +26,22 @@ export type Study = {
 
 export const STUDIES: Study[] = [
   {
+    industry: "Real Estate",
+    title: "Damian Eales tried Rosie AI, then found Callacy",
+    summary:
+      "Customers could tell Rosie was a bot and hung up. Damian tested Callacy on real calls, generated 15 leads through outbound, and asked customers afterwards whether they knew they had spoken with AI.",
+    results: [
+      { value: "15", label: "Leads generated through outbound calls" },
+      { value: "Mar 18 → Apr 5", label: "Testing period before feedback" },
+      { value: "1 Month", label: "Free trial" },
+    ],
+    quote:
+      "Your software is really good. The conversation is very smooth.",
+    attribution: "Damian Eales · CEO, Realtor.com",
+    featured: true,
+    story: "/case-studies/damian-eales-callacy",
+  },
+  {
     industry: "Auto Repair",
     title: "Moser's Motors cuts the cost of its AI front desk",
     summary:
