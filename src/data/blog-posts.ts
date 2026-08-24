@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/ai-medical-receptionist-2026",
+    title: "7 Best AI Medical Receptionist Tools in 2026",
+    excerpt: "Compare the 7 best AI medical receptionists for 2026, HIPAA compliance, EHR sync, and real patient trust data, so you pick the right one the first time.",
+    icon: Stethoscope,
+    color: "from-teal-500 to-emerald-600",
+    category: "Industry Guides",
+    readTime: "14 min",
+    date: "2026-08-24",
+  },
+  {
     slug: "/blog/ai-voice-agent-for-property-management",
     title: "Best AI Voice Agent for Property Management",
     excerpt: "Missed calls mean missed leases and late-night emergencies nobody caught. Compare the top AI voice agents for property managers in 2026.",
