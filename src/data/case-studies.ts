@@ -26,6 +26,22 @@ export type Study = {
 
 export const STUDIES: Study[] = [
   {
+    industry: "Insurance",
+    title: "Ironpeak moves thousands of insurance calls to Callacy",
+    summary:
+      "Two receptionists could not keep up with thousands of insurance calls, so leads went unanswered. Laurie Branch tested Callacy himself, gave his receptionists days off to see how it coped, and watched it split spam from verified leads.",
+    results: [
+      { value: "130%", label: "Increase in revenue" },
+      { value: "Jun 2 → Jul 2", label: "Testing period before deciding" },
+      { value: "$89/mo", label: "Plan replacing two receptionists" },
+    ],
+    quote:
+      "It works very smoothly. It separated the spam list from the verified list and gave us proper data.",
+    attribution: "Laurie Branch · CEO, Ironpeak",
+    featured: true,
+    story: "/case-studies/laurie-branch-callacy",
+  },
+  {
     industry: "Real Estate",
     title: "Damian Eales tried Rosie AI, then found Callacy",
     summary:
