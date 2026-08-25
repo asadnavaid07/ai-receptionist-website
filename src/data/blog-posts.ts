@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/ai-receptionist-for-med-spas",
+    title: "Best AI Receptionist for Med Spas in 2026",
+    excerpt: "Compare the top AI receptionists for med spas, what they actually need to handle, and 5 tools worth shortlisting before you buy in 2026.",
+    icon: Sparkles,
+    color: "from-pink-500 to-rose-600",
+    category: "Industry Guides",
+    readTime: "13 min",
+    date: "2026-08-25",
+  },
+  {
     slug: "/blog/ai-medical-receptionist-2026",
     title: "7 Best AI Medical Receptionist Tools in 2026",
     excerpt: "Compare the 7 best AI medical receptionists for 2026, HIPAA compliance, EHR sync, and real patient trust data, so you pick the right one the first time.",
