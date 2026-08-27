@@ -5,12 +5,16 @@ import { STUDIES } from "@/data/case-studies";
 /**
  * "Related case studies" — the foot of every published write-up.
  *
- * Lists the other studies, so a reader who finished one story lands on the next
+ * Lists two other studies, so a reader who finished one story lands on the next
  * rather than on a repeated signup pitch. `currentSlug` drops the page's own
- * entry; if only one study exists the section renders nothing at all.
+ * entry; if only one study exists the section renders nothing at all. Capped at
+ * two so the section stays a nudge onward rather than a second index — the
+ * "View all case studies" link covers the rest.
  */
+const RELATED_LIMIT = 2;
+
 export default function RelatedCaseStudies({ currentSlug }: { currentSlug: string }) {
-  const related = STUDIES.filter((s) => s.story && s.story !== currentSlug);
+  const related = STUDIES.filter((s) => s.story && s.story !== currentSlug).slice(0, RELATED_LIMIT);
   if (related.length === 0) return null;
 
   return (

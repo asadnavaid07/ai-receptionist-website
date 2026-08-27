@@ -26,6 +26,22 @@ export type Study = {
 
 export const STUDIES: Study[] = [
   {
+    industry: "Electrical Services",
+    title: "Daven Electric switches its AI receptionist to Callacy",
+    summary:
+      "Slow answers were costing Daven Electric callers, so David Lavender went looking for an alternative. He spent a full month testing Callacy before committing, and found the CRM he had been paying for separately was already included.",
+    results: [
+      { value: "$89/mo", label: "Basic plan, CRM included" },
+      { value: "1 Month", label: "Free trial before deciding" },
+      { value: "8+ Months", label: "Running since January 2026" },
+    ],
+    quote:
+      "I've been using it since January, and it's still working really well for me.",
+    attribution: "David Lavender · CEO, Daven Electric",
+    featured: true,
+    story: "/case-studies/david-lavender-callacy",
+  },
+  {
     industry: "Insurance",
     title: "Ironpeak moves thousands of insurance calls to Callacy",
     summary:

@@ -136,7 +136,7 @@ export default function LaurieBranchCaseStudy() {
                     src="/casepictures/laurie-branch-callacy-2.webp"
                     alt="Ironpeak"
                     loading="lazy"
-                    className="w-full rounded-2xl border border-gray-200 object-cover dark:border-white/10"
+                    className="mx-auto max-h-64 w-auto rounded-2xl border border-gray-200 object-contain dark:border-white/10"
                   />
                   <figcaption className="mt-3 text-center text-[13px] text-gray-500 dark:text-gray-400">
                     <strong className="font-bold text-gray-900 dark:text-white">Source image:</strong>{" "}

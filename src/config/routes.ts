@@ -27,6 +27,7 @@ export const routes: RouteConfig[] = [
   { path: "/case-studies/moser-motors-callacy", priority: 0.7, changefreq: "monthly" },
   { path: "/case-studies/damian-eales-callacy", priority: 0.7, changefreq: "monthly" },
   { path: "/case-studies/laurie-branch-callacy", priority: 0.7, changefreq: "monthly" },
+  { path: "/case-studies/david-lavender-callacy", priority: 0.7, changefreq: "monthly" },
   // Solutions
   { path: "/solutions",                         priority: 0.9, changefreq: "weekly" },
   { path: "/solutions/ai-phone-answering",      priority: 0.9, changefreq: "weekly" },
