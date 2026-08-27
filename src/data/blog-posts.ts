@@ -38,6 +38,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/virtual-assistant-for-insurance-agencies",
+    title: "5 Best Virtual Assistants for Insurance Agencies (2026)",
+    excerpt: "Compare the top 5 virtual assistants for insurance agencies in 2026, human VAs vs AI voice agents, real costs, and how to pick the right one for your agency.",
+    icon: Shield,
+    color: "from-indigo-500 to-blue-600",
+    category: "Industry Guides",
+    readTime: "12 min",
+    date: "2026-08-27",
+  },
+  {
     slug: "/blog/ai-receptionist-for-med-spas",
     title: "Best AI Receptionist for Med Spas in 2026",
     excerpt: "Compare the top AI receptionists for med spas, what they actually need to handle, and 5 tools worth shortlisting before you buy in 2026.",

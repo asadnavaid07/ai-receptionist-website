@@ -7,7 +7,7 @@ import PublicFooter from "@/components/layout/public-footer";
 import { ArrowRight, Search } from "lucide-react";
 import { useSEO } from "@/lib/seo";
 import { blogPosts } from "@/data/blog-posts";
-import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
+import BlogPostCard from "@/components/blog/BlogPostCard";
 
 /** Category chips, "All" first then each real category in post order. */
 const CATEGORIES = ["All", ...Array.from(new Set(blogPosts.map((p) => p.category)))];
@@ -167,17 +167,18 @@ export default function BlogIndex() {
               <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {filteredPosts.map((post, i) => (
-                <DirectoryCard
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredPosts.map((post) => (
+                <BlogPostCard
                   key={post.slug}
-                  href={post.slug}
-                  icon={post.icon}
+                  slug={post.slug}
                   title={post.title}
-                  description={post.excerpt}
-                  meta={`${post.readTime} read`}
-                  tint={CARD_TINTS[i % CARD_TINTS.length]}
-                  headingClass="text-sm font-semibold leading-snug tracking-tight line-clamp-2"
+                  excerpt={post.excerpt}
+                  category={post.category}
+                  date={post.date}
+                  readTime={post.readTime}
+                  icon={post.icon}
+                  color={post.color}
                 />
               ))}
             </div>

@@ -28,7 +28,8 @@ import {
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
-import { CARD_TINTS, DirectoryCard } from "@/components/resources/directory-card";
+import { CARD_TINTS } from "@/components/resources/directory-card";
+import BlogPostCard from "@/components/blog/BlogPostCard";
 const blogPosts = [{
     slug: "/au/blog/best-ai-for-business-integration-australia",
     title: "Best AI for Business Integration in Australia",
@@ -777,7 +778,7 @@ export default function Blog() {
   const isBrowsing = activeCategory === "All" && q === "";
   const featuredPost = isBrowsing ? blogPosts.find((post) => post.featured) : undefined;
   const regularPosts = filteredPosts.filter((post) => !post.featured);
-  const featTint = CARD_TINTS[3]; // rose — matches the DirectoryCard grid accent
+  const featTint = CARD_TINTS[3]; // rose — the brand accent, for the featured card
   useSEO({ title: "Blog | AI Phone Agent Insights & Resources | Callacy", description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.", canonical: "https://callacy.com/au/blog" });
 
   return (
@@ -923,7 +924,7 @@ export default function Blog() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-start"
+              className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
             >
               {regularPosts.map((post, i) => (
                 <motion.div
@@ -932,14 +933,14 @@ export default function Blog() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <DirectoryCard
-                    href={post.slug}
-                    icon={post.icon}
+                  <BlogPostCard
+                    slug={post.slug}
                     title={post.title}
-                    description={post.excerpt}
-                    meta={`${post.readTime} read`}
-                    tint={CARD_TINTS[i % CARD_TINTS.length]}
-                    headingClass="text-sm font-semibold leading-snug tracking-tight line-clamp-2"
+                    excerpt={post.excerpt}
+                    category={post.category}
+                    readTime={post.readTime}
+                    icon={post.icon}
+                    color={post.color}
                   />
                 </motion.div>
               ))}
