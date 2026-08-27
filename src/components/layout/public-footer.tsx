@@ -27,7 +27,7 @@ export default function PublicFooter() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <img src="/logo-64.webp" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="w-9 h-9 rounded-xl object-cover" />
-                <span className="text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
+                <span className="font-display text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
                   Callacy AI
                 </span>
               </div>

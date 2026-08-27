@@ -48,6 +48,7 @@ import {
   Mail,
   Clock,
   
+  ArrowRight,
   ArrowRightLeft,
   Briefcase,
   FileText,
@@ -884,7 +885,7 @@ const navLinks: NavLink[] = [
             <Link href={regionPrefix || "/"}>
               <div className="flex items-center gap-2 cursor-pointer">
                 <img src="/logo-64.webp" className="w-8 h-8" width="32" height="32" />
-                <span className="text-xl font-semibold">
+                <span className="font-display text-xl font-semibold">
                   Callacy AI
                 </span>
               </div>
@@ -1302,13 +1303,20 @@ const navLinks: NavLink[] = [
               <span className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Sign In</span>
             </a>
             <a href={`${APP_BASE}/signup`}>
-              <button className="relative overflow-hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
+              <button className="group relative inline-flex h-10 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-red-500 to-red-700 px-5 text-sm font-semibold text-white ring-1 ring-inset ring-white/15 shadow-[0_4px_14px_-2px_rgba(220,38,38,0.55),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-300 hover:from-red-400 hover:to-red-600 hover:shadow-[0_8px_22px_-3px_rgba(220,38,38,0.7),inset_0_1px_0_rgba(255,255,255,0.6)] active:translate-y-px">
+                {/* Gloss: a highlight across the top half, so the pill reads as
+                    a lit surface rather than a flat fill. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent"
+                />
                 <span
                   aria-hidden="true"
                   className="_btn-shimmer pointer-events-none absolute top-0 left-0 h-full w-14"
                   style={{ background: 'rgba(255,255,255,0.35)', clipPath: 'polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)' }}
                 />
                 <span className="relative z-10">Get Started</span>
+                <ArrowRight aria-hidden="true" className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </button>
             </a>
           </div>
@@ -1364,7 +1372,7 @@ const navLinks: NavLink[] = [
           <Link href={regionPrefix || "/"} onClick={() => setMobileMenuOpen(false)}>
             <div className="flex items-center gap-2">
               <img src="/logo-64.webp" className="w-7 h-7" width="28" height="28" />
-              <span className="text-lg font-semibold">Callacy AI</span>
+              <span className="font-display text-lg font-semibold">Callacy AI</span>
             </div>
           </Link>
           <button
@@ -1499,13 +1507,18 @@ const navLinks: NavLink[] = [
             <span className="inline-flex h-10 w-full items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Sign In</span>
           </a>
           <a href={`${APP_BASE}/signup`} className="w-full">
-            <button className="relative w-full overflow-hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
+            <button className="group relative inline-flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-red-500 to-red-700 px-5 text-sm font-semibold text-white ring-1 ring-inset ring-white/15 shadow-[0_4px_14px_-2px_rgba(220,38,38,0.55),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-300 hover:from-red-400 hover:to-red-600 hover:shadow-[0_8px_22px_-3px_rgba(220,38,38,0.7),inset_0_1px_0_rgba(255,255,255,0.6)] active:translate-y-px">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent"
+              />
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 left-0 h-full w-14"
                 style={{ background: 'rgba(255,255,255,0.35)', clipPath: 'polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)' }}
               />
               <span className="relative z-10">Get Started</span>
+              <ArrowRight aria-hidden="true" className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
           </a>
         </div>
