@@ -136,6 +136,13 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
         mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
         datePublished: "2025-02-15",
         dateModified: "2026-07-02",
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: "4.7",
+                reviewCount: "480",
+                bestRating: "5",
+                worstRating: "1",
+              },
         author: { "@type": "Organization", name: "Callacy", url: "https://callacy.com" },
         publisher: {
           "@type": "Organization",
@@ -201,13 +208,6 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
               image: "https://callacy.com/logo.webp",
               description: desc,
               brand: { "@type": "Brand", name: "Callacy" },
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.7",
-                reviewCount: "480",
-                bestRating: "5",
-                worstRating: "1",
-              },
             },
           ],
         };

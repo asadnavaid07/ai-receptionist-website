@@ -68,7 +68,7 @@ body {
   padding: 0 calc(var(--layout-unit) * 20);
   background: #0000006c;
   color: #0000006c;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   box-shadow: 0 1px 0 rgb(165, 0, 0);
 }
 
@@ -273,7 +273,7 @@ body {
     0 0 22px rgba(255, 0, 0, 0.22),
     0 16px 36px rgba(0, 0, 0, 0.44);
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   pointer-events: none;
   transform: translate(-50%, -50%);
   animation: ai-badge-float 2.8s ease-in-out infinite alternate;
@@ -366,7 +366,7 @@ body {
   z-index: 45;
   width: var(--copy-width);
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   text-align: left;
   transform: translateY(-50%);
 }
@@ -539,7 +539,7 @@ body {
   outline: 0;
   background: transparent;
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   font-size: calc(var(--layout-width) * 0.013);
   font-weight: 400;
 }
@@ -568,7 +568,7 @@ body {
   border-radius: calc(var(--layout-width) * 0.011);
   background: linear-gradient(180deg, #c70011 0%, #680009 100%);
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   font-size: calc(var(--layout-width) * 0.0135);
   font-weight: 800;
   line-height: 1;

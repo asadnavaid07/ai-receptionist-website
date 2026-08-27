@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 
 @tailwind components;
@@ -154,11 +156,14 @@
 
   --ring: hsl(0 72% 51%);
 
-  --font-sans: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
 
-  --font-serif: 'Host Grotesk', Georgia, serif;
+  /* Headings and figures. Mapped to Tailwind's `font-display`. */
+  --font-display: 'Space Grotesk', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --font-mono: 'Host Grotesk', Menlo, monospace;
+  --font-serif: 'Manrope', Georgia, serif;
+
+  --font-mono: 'Space Grotesk', Menlo, monospace;
 
   --radius: 1.3rem;
 
@@ -243,6 +248,15 @@
 
     font-family: var(--font-sans);
 
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display) !important;
   }
 
 }

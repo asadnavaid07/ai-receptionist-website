@@ -139,7 +139,7 @@ export default function CallacyVsGoodcall() {
           --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
         }
         .smb-page * { box-sizing: border-box; margin: 0; padding: 0; }
-        .smb-page { font-family: 'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+        .smb-page { font-family: var(--font-sans); background: var(--bg-soft); color: var(--text); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
         .smb-outer-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px; display: flex; gap: 48px; align-items: flex-start; }
         .smb-container { flex: 1; min-width: 0; background: var(--bg); padding: 48px 56px 80px; }
         .smb-breadcrumb { font-size: 13px; color: var(--text-light); margin-bottom: 24px; }
