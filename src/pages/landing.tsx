@@ -11,6 +11,7 @@ import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 const DemoSection = lazy(() => import("@/components/landing/DemoSection"));
 const ServiceShowcase = lazy(() => import("@/components/landing/ServiceShowcase"));
+const VoicePickerSection = lazy(() => import("@/components/landing/VoicePickerSection"));
 const FeaturesSection = lazy(() => import("@/components/landing/FeaturesSection"));
 const NLWorkflowSection = lazy(() => import("@/components/landing/NLWorkflowSection"));
 const WorkflowsSection = lazy(() => import("@/components/landing/WorkflowsSection"));
@@ -267,13 +268,17 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
             <Suspense fallback={null}>
               <main id="main-content">
                 <ServiceShowcase />
-                <DemoSection
+                <VoicePickerSection
+                  isUS={isUS}
+                  onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
+                />
+                {/* <DemoSection
                   countryConfig={countryConfig}
                   demoRef={demoRef}
                   customAgent={customAgent}
                   vibeBuilderRef={vibeBuilderRef}
                   isUS={isUS}
-                />
+                /> */}
                 {/* <Dashboard/> */}
                 <FeaturesSection isUS={isUS} />
                 <NLWorkflowSection isUS={isUS} />
