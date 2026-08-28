@@ -127,6 +127,15 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
+/* The photos ship in two widths. The centre card shows one at roughly 630 CSS
+   px and a flanking card at 245, so a single 1400px file was being downloaded
+   for a slot needing a fifth of it. `srcset` hands the browser both and lets
+   it pick per slot and per pixel ratio. */
+function srcSetFor(image: string) {
+  const small = image.replace(/\.webp$/, "-640.webp");
+  return `${small} 640w, ${image} 1400w`;
+}
+
 function formatTime(seconds: number) {
   const mins = Math.floor(Math.max(0, seconds) / 60);
   const secs = Math.floor(Math.max(0, seconds) % 60);
@@ -174,7 +183,10 @@ function VoiceMedia({ voice, active = false }: { voice: Voice; active?: boolean 
       <video
         ref={videoRef}
         src={voice.video}
-        poster={voice.image}
+        /* No poster on purpose: it is a second download of a frame the clip
+           itself paints a moment later. The tinted background below covers
+           that moment, and the photo still backs the img branch below for the
+           cases where the clip cannot play at all. */
         autoPlay
         muted
         loop
@@ -187,7 +199,7 @@ function VoiceMedia({ voice, active = false }: { voice: Voice; active?: boolean 
         aria-label={`${voice.name} AI voice`}
         onError={() => setVideoFailed(true)}
         style={{ objectPosition: voice.focal ?? "center" }}
-        className="h-full w-full object-cover"
+        className="h-full w-full bg-gradient-to-br from-red-50 to-rose-100 object-cover dark:from-zinc-800 dark:to-zinc-900"
       />
     );
   }
@@ -196,6 +208,10 @@ function VoiceMedia({ voice, active = false }: { voice: Voice; active?: boolean 
     return (
       <img
         src={voice.image}
+        srcSet={srcSetFor(voice.image)}
+        /* The centre card is the wide one; the flanking cards are a quarter of
+           it, and full-bleed only once the deck collapses to one column. */
+        sizes={active ? "(min-width: 640px) 640px, 100vw" : "245px"}
         alt={`${voice.name} AI voice`}
         loading="lazy"
         decoding="async"
