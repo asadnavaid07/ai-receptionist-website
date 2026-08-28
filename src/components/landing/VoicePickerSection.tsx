@@ -106,11 +106,11 @@ const DEFAULT_INDEX = Math.max(0, VOICES.findIndex((v) => v.id === "receptionist
    a hole punched in a light card, so the fill is lighter and graded, with a
    sheen laid over the top to take the flatness off. Defined once so the
    buttons cannot drift apart. */
-const BRAND_FILL = "bg-gradient-to-br from-rose-400 via-red-400 to-red-500";
-const BRAND_FILL_X = "bg-gradient-to-r from-rose-400 via-red-400 to-red-500";
+const BRAND_FILL = "bg-gradient-to-br from-red-400 via-red-500 to-rose-500";
+const BRAND_FILL_X = "bg-gradient-to-r from-red-400 via-red-500 to-rose-500";
 /* Soft highlight across the top third, the way a physical button catches light. */
 const BRAND_SHEEN =
-  "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/30 before:to-transparent before:content-['']";
+  "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/20 before:to-transparent before:content-['']";
 
 /* Same ceiling the Try It Now section puts on a demo call. */
 const CALL_LIMIT = 2 * 60;
@@ -258,7 +258,7 @@ function SideCard({ voice, onSelect, onCall }: { voice: Voice; onSelect: () => v
         type="button"
         onClick={onCall}
         aria-label={`Talk to the ${voice.name} agent`}
-        className={`absolute bottom-4 right-4 grid h-9 w-9 place-items-center overflow-hidden rounded-full text-white shadow-[0_10px_20px_-8px_rgba(244,63,94,0.5)] transition hover:brightness-105 ${BRAND_FILL} ${BRAND_SHEEN}`}
+        className={`absolute bottom-4 right-4 grid h-9 w-9 place-items-center overflow-hidden rounded-full text-white shadow-[0_10px_20px_-8px_rgba(244,63,94,0.6)] transition hover:brightness-105 ${BRAND_FILL} ${BRAND_SHEEN}`}
       >
         <Mic className="relative h-4 w-4" />
       </button>
@@ -617,7 +617,7 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                             disabled={connecting}
                             data-testid="button-voice-call"
                             aria-label={`End the call with the ${current.name} agent`}
-                            className={`relative grid h-20 w-20 place-items-center rounded-full text-white shadow-[0_16px_34px_-14px_rgba(244,63,94,0.55)] transition ${
+                            className={`relative grid h-20 w-20 place-items-center rounded-full text-white shadow-[0_16px_34px_-14px_rgba(244,63,94,0.62)] transition ${
                               connecting ? `cursor-wait opacity-70 ${BRAND_FILL}` : `${BRAND_FILL} hover:brightness-105`
                             }`}
                           >
@@ -724,7 +724,7 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                               />
 
                               <span
-                                className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full text-white ring-2 ring-white shadow-[0_8px_18px_-8px_rgba(244,63,94,0.55)] dark:ring-zinc-800 ${BRAND_SHEEN} ${
+                                className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full text-white ring-2 ring-white shadow-[0_8px_18px_-8px_rgba(244,63,94,0.62)] dark:ring-zinc-800 ${BRAND_SHEEN} ${
                                   state === "error" ? "bg-gradient-to-br from-rose-400 to-red-500" : BRAND_FILL
                                 }`}
                               >
@@ -852,7 +852,7 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                 disabled={!customUrl.trim() || !onBuildWebsite}
                 data-testid="button-build-agent"
                 style={{ touchAction: "manipulation" }}
-                className={`relative flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(244,63,94,0.55)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40 ${BRAND_FILL_X} ${BRAND_SHEEN}`}
+                className={`relative flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(244,63,94,0.62)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40 ${BRAND_FILL_X} ${BRAND_SHEEN}`}
               >
                 <Sparkles className="h-4 w-4" />
                 Build My Agent
