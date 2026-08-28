@@ -12,10 +12,10 @@ import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 const DemoSection = lazy(() => import("@/components/landing/DemoSection"));
 const ServiceShowcase = lazy(() => import("@/components/landing/ServiceShowcase"));
 const VoicePickerSection = lazy(() => import("@/components/landing/VoicePickerSection"));
-const FeaturesSection = lazy(() => import("@/components/landing/FeaturesSection"));
-const NLWorkflowSection = lazy(() => import("@/components/landing/NLWorkflowSection"));
-const WorkflowsSection = lazy(() => import("@/components/landing/WorkflowsSection"));
-const HowItWorksSection = lazy(() => import("@/components/landing/HowItWorksSection"));
+// const FeaturesSection = lazy(() => import("@/components/landing/FeaturesSection"));
+// const NLWorkflowSection = lazy(() => import("@/components/landing/NLWorkflowSection"));
+// const WorkflowsSection = lazy(() => import("@/components/landing/WorkflowsSection"));
+// const HowItWorksSection = lazy(() => import("@/components/landing/HowItWorksSection"));
 const IndustriesSection = lazy(() => import("@/components/landing/IndustriesSection"));
 const PricingSection = lazy(() => import("@/components/landing/PricingSection"));
 const TestimonialsSection = lazy(() => import("@/components/landing/TestimonialsSection"));
@@ -280,10 +280,10 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                   isUS={isUS}
                 /> */}
                 {/* <Dashboard/> */}
-                <FeaturesSection isUS={isUS} />
+                {/* <FeaturesSection isUS={isUS} />
                 <NLWorkflowSection isUS={isUS} />
                 <WorkflowsSection isUS={isUS} />
-                <HowItWorksSection isUS={isUS} />
+                <HowItWorksSection isUS={isUS} /> */}
                 <IndustriesSection isUS={isUS} />
                 <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
                 <TestimonialsSection isUS={isUS} />

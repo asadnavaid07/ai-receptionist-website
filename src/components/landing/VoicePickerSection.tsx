@@ -41,6 +41,10 @@ type Voice = {
      here. Until one exists (or if the path is wrong) the card falls back to a
      branded icon tile, so a voice can be listed before its photo is shot. */
   image?: string;
+  /* Clip to run in place of the photo. `image` stays the poster, so the card
+     paints instantly and still has something to show where the clip cannot
+     play — a failed load, or motion turned down at the OS. */
+  video?: string;
   /* object-position for the photo. The panel is far taller than the photos are,
      so a subject sitting off-centre needs nudging back into frame instead of
      being cropped out. Defaults to the centre. */
@@ -58,6 +62,7 @@ const VOICES: Voice[] = [
     icon: Stethoscope,
     scenario: "dentist",
     image: "/demo/demosection4.webp",
+    video: "/demo/demov4.mp4",
   },
   {
     id: "receptionist",
@@ -67,6 +72,7 @@ const VOICES: Voice[] = [
     icon: Headset,
     scenario: "callacy",
     image: "/demo/demosection1.webp",
+    video: "/demo/demov1.mp4",
     /* She sits right of centre in a 16:9 frame. Holding the crop there keeps
        her on the sharp half of the card, clear of the wash over the copy, and
        still in frame once narrow screens crop the sides away. */
@@ -80,6 +86,7 @@ const VOICES: Voice[] = [
     icon: Wrench,
     scenario: "plumbing",
     image: "/demo/demosection2.webp",
+    video: "/demo/demov2.mp4",
   },
   {
     id: "mechanic",
@@ -89,10 +96,21 @@ const VOICES: Voice[] = [
     icon: Car,
     scenario: "car_dealership",
     image: "/demo/demosection3.webp",
+    video: "/demo/demov3.mp4",
   },
 ];
 
 const DEFAULT_INDEX = Math.max(0, VOICES.findIndex((v) => v.id === "receptionist"));
+
+/* Every filled button in the section wears this. A solid red-600 disc reads as
+   a hole punched in a light card, so the fill is lighter and graded, with a
+   sheen laid over the top to take the flatness off. Defined once so the
+   buttons cannot drift apart. */
+const BRAND_FILL = "bg-gradient-to-br from-rose-400 via-red-400 to-red-500";
+const BRAND_FILL_X = "bg-gradient-to-r from-rose-400 via-red-400 to-red-500";
+/* Soft highlight across the top third, the way a physical button catches light. */
+const BRAND_SHEEN =
+  "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/30 before:to-transparent before:content-['']";
 
 /* Same ceiling the Try It Now section puts on a demo call. */
 const CALL_LIMIT = 2 * 60;
@@ -117,10 +135,62 @@ function formatTime(seconds: number) {
 
 /* Photo when one exists and loads, branded icon tile otherwise. The error
    fallback matters because the photos land after the section does. */
-function VoiceMedia({ voice }: { voice: Voice }) {
+function VoiceMedia({ voice, active = false }: { voice: Voice; active?: boolean }) {
+  const shouldReduce = useShouldReduceAnimations();
   const [failed, setFailed] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => setFailed(false), [voice.image]);
+  useEffect(() => setVideoFailed(false), [voice.video]);
+
+  /* Start the clip by hand rather than trusting the autoplay attribute. The
+     element is mounted fresh each time a voice reaches the centre, and an
+     `autoplay` that arrives before the source has been fetched is simply
+     dropped by some browsers — which leaves the card stuck on its poster. */
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    el.muted = true;
+    const start = () => {
+      /* Rejections here are autoplay policy or a play() cut short by the next
+         load; neither is a broken file, so the poster stays put and we retry
+         on the next mount rather than giving up on the clip. */
+      void el.play().catch(() => {});
+    };
+
+    if (el.readyState >= 2) start();
+    else el.addEventListener("canplay", start, { once: true });
+
+    return () => el.removeEventListener("canplay", start);
+  }, [voice.video, active]);
+
+  /* Only the centre card runs its clip — a flanking card showing the same
+     voice holds the poster frame instead, so nothing plays off to the side.
+     Muted + playsInline is what lets it autoplay at all on iOS. */
+  if (active && voice.video && !videoFailed && !shouldReduce) {
+    return (
+      <video
+        ref={videoRef}
+        src={voice.video}
+        poster={voice.image}
+        autoPlay
+        muted
+        loop
+        playsInline
+        /* Only the centre card mounts a clip, so this fetches exactly one file
+           at a time — and it has to be fetched eagerly for playback to start
+           without waiting on a user gesture. */
+        preload="auto"
+        disablePictureInPicture
+        aria-label={`${voice.name} AI voice`}
+        onError={() => setVideoFailed(true)}
+        style={{ objectPosition: voice.focal ?? "center" }}
+        className="h-full w-full object-cover"
+      />
+    );
+  }
 
   if (voice.image && !failed) {
     return (
@@ -167,7 +237,7 @@ function SideCard({ voice, onSelect, onCall }: { voice: Voice; onSelect: () => v
   return (
     <div
       key={voice.id}
-      className="animate-panel-swap relative overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white shadow-[0_24px_60px_-40px_rgba(15,23,42,0.55)] transition hover:-translate-y-1 hover:shadow-[0_30px_70px_-40px_rgba(220,38,38,0.5)] dark:border-white/10 dark:bg-zinc-900"
+      className="animate-panel-swap relative overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white shadow-[0_24px_60px_-40px_rgba(15,23,42,0.55)] transition hover:-translate-y-1 hover:shadow-[0_30px_70px_-40px_rgba(244,63,94,0.45)] dark:border-white/10 dark:bg-zinc-900"
     >
       <button
         type="button"
@@ -188,9 +258,9 @@ function SideCard({ voice, onSelect, onCall }: { voice: Voice; onSelect: () => v
         type="button"
         onClick={onCall}
         aria-label={`Talk to the ${voice.name} agent`}
-        className="absolute bottom-4 right-4 grid h-9 w-9 place-items-center rounded-full bg-red-600 text-white shadow-[0_10px_22px_-8px_rgba(220,38,38,0.9)] transition hover:bg-red-700"
+        className={`absolute bottom-4 right-4 grid h-9 w-9 place-items-center overflow-hidden rounded-full text-white shadow-[0_10px_20px_-8px_rgba(244,63,94,0.5)] transition hover:brightness-105 ${BRAND_FILL} ${BRAND_SHEEN}`}
       >
-        <Mic className="h-4 w-4" />
+        <Mic className="relative h-4 w-4" />
       </button>
     </div>
   );
@@ -472,7 +542,7 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                   onClick={() => selectTab(id)}
                   className={`group relative flex items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-xl px-3.5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition sm:px-5 sm:text-[11px] ${
                     selected
-                      ? "bg-gradient-to-r from-red-600 to-red-700 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18),0_10px_24px_-12px_rgba(220,38,38,0.95)]"
+                      ? `${BRAND_FILL_X} text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3),0_8px_20px_-12px_rgba(244,63,94,0.6)]`
                       : "text-slate-400 hover:bg-white hover:text-slate-600 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200"
                   }`}
                 >
@@ -531,14 +601,14 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                     foot; once dialling, the photo and copy give way to the call
                     itself — hang-up button, status, clock, nothing else. */}
                 <div>
-                  <div className="relative min-h-[17rem] overflow-hidden rounded-[2rem] border border-red-100 bg-white shadow-[0_36px_90px_-36px_rgba(220,38,38,0.55)] sm:min-h-[20rem] dark:border-white/10 dark:bg-zinc-900">
+                  <div className="relative min-h-[17rem] overflow-hidden rounded-[2rem] border border-rose-100 bg-white shadow-[0_36px_90px_-36px_rgba(244,63,94,0.45)] sm:min-h-[20rem] dark:border-white/10 dark:bg-zinc-900">
                     {callActive ? (
                       <div className="relative flex min-h-[17rem] flex-col items-center justify-center gap-5 bg-gradient-to-br from-red-50 via-white to-rose-50 px-6 py-10 sm:min-h-[20rem] dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900">
                         <div className="relative">
                           {isConnected && (
                             <span
                               aria-hidden="true"
-                              className="absolute -inset-2 animate-ping rounded-full bg-red-600/25"
+                              className="absolute -inset-2 animate-ping rounded-full bg-rose-400/30"
                             />
                           )}
                           <button
@@ -547,8 +617,8 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                             disabled={connecting}
                             data-testid="button-voice-call"
                             aria-label={`End the call with the ${current.name} agent`}
-                            className={`relative grid h-20 w-20 place-items-center rounded-full text-white shadow-[0_18px_40px_-14px_rgba(220,38,38,0.95)] transition ${
-                              connecting ? "cursor-wait bg-red-600/70" : "bg-red-600 hover:bg-red-700"
+                            className={`relative grid h-20 w-20 place-items-center rounded-full text-white shadow-[0_16px_34px_-14px_rgba(244,63,94,0.55)] transition ${
+                              connecting ? `cursor-wait opacity-70 ${BRAND_FILL}` : `${BRAND_FILL} hover:brightness-105`
                             }`}
                           >
                             {connecting ? (
@@ -574,7 +644,7 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                     ) : (
                       <>
                         <div key={current.id} className="animate-panel-swap absolute inset-0">
-                          <VoiceMedia voice={current} />
+                          <VoiceMedia voice={current} active />
                         </div>
 
                         {/* Two layers do the wash: a gradient for contrast under the
@@ -626,30 +696,56 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                             {current.description}
                           </p>
 
-                          {/* The resting call bar: the button to dial and what
-                              tapping it does. Sits with the copy rather than
-                              against the bottom edge, and only as wide as the two
-                              of them need, so the photo keeps the rest of the card. */}
-                          <div className="mt-5 flex w-fit max-w-full items-center gap-2.5 rounded-2xl bg-white/95 p-2 pr-4 sm:gap-3 sm:p-2.5 sm:pr-5 shadow-[0_20px_45px_-20px_rgba(15,23,42,0.55)] dark:bg-zinc-800/95">
+                          {/* The resting call bar: the button stacked over
+                              what it dials, sized to the pair so the photo
+                              keeps the rest of the card. Two rings pulse out
+                              of the button so the card reads as something to
+                              press rather than a picture. */}
+                          <div className="mt-4 flex w-fit max-w-full flex-col items-center gap-1.5 rounded-xl border border-rose-100 bg-gradient-to-b from-white to-rose-50/80 px-3.5 py-2.5 shadow-[0_12px_28px_-20px_rgba(244,63,94,0.6)] dark:border-white/10 dark:from-zinc-800/95 dark:to-zinc-900/95">
                             <button
                               type="button"
                               onPointerDown={preWarmAudio}
                               onClick={toggleCall}
                               data-testid="button-voice-call"
                               aria-label={`Call the ${current.name} agent`}
-                              className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-white shadow-[0_12px_26px_-10px_rgba(220,38,38,0.95)] transition sm:h-11 sm:w-11 ${
-                                state === "error" ? "bg-red-700 hover:bg-red-800" : "bg-red-600 hover:bg-red-700"
-                              }`}
+                              className="group relative grid h-10 w-10 shrink-0 place-items-center rounded-full transition hover:scale-105"
                             >
-                              {state === "error" ? <AlertCircle className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+                              {/* Radar rings. Transform and opacity only, so
+                                  they ride on the compositor; the global
+                                  reduced-motion rule stops them after one pass. */}
+                              <span
+                                aria-hidden="true"
+                                className="absolute inset-0 animate-ping rounded-full bg-rose-400/40"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="absolute inset-0 animate-ping rounded-full bg-rose-400/25"
+                                style={{ animationDelay: "0.9s" }}
+                              />
+
+                              <span
+                                className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full text-white ring-2 ring-white shadow-[0_8px_18px_-8px_rgba(244,63,94,0.55)] dark:ring-zinc-800 ${BRAND_SHEEN} ${
+                                  state === "error" ? "bg-gradient-to-br from-rose-400 to-red-500" : BRAND_FILL
+                                }`}
+                              >
+                                <span className="relative">
+                                  {state === "error" ? <AlertCircle className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                                </span>
+                              </span>
                             </button>
 
                             <span
-                              className={`min-w-0 truncate text-xs font-semibold ${
+                              className={`max-w-full truncate text-center text-[11px] font-semibold ${
                                 state === "error" ? "text-red-600" : "text-slate-500 dark:text-slate-400"
                               }`}
                             >
-                              {statusText()}
+                              {state === "idle" ? (
+                                <>
+                                  Tap to talk to <span className="text-red-600">{current.name}</span>
+                                </>
+                              ) : (
+                                statusText()
+                              )}
                             </span>
                           </div>
                         </div>
@@ -700,7 +796,7 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                     aria-label={`Show the ${voice.name} voice`}
                     aria-current={i === active}
                     className={`h-1.5 rounded-full transition-all ${
-                      i === active ? "w-6 bg-red-600" : "w-1.5 bg-slate-300 dark:bg-white/20"
+                      i === active ? "w-6 bg-gradient-to-r from-red-400 to-rose-500" : "w-1.5 bg-slate-300 dark:bg-white/20"
                     }`}
                   />
                 ))}
@@ -756,7 +852,7 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                 disabled={!customUrl.trim() || !onBuildWebsite}
                 data-testid="button-build-agent"
                 style={{ touchAction: "manipulation" }}
-                className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_-12px_rgba(220,38,38,0.95)] transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className={`relative flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_12px_26px_-12px_rgba(244,63,94,0.55)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40 ${BRAND_FILL_X} ${BRAND_SHEEN}`}
               >
                 <Sparkles className="h-4 w-4" />
                 Build My Agent
