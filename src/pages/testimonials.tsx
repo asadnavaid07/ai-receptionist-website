@@ -531,6 +531,11 @@ export const SpotlightTestimonial: React.FC<SpotlightProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
+          <span className="flex items-center gap-0.5 text-amber-500" aria-label="Five star review">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star key={star} aria-hidden="true" className="h-3.5 w-3.5 fill-current" />
+            ))}
+          </span>
           <ShieldCheck className="h-3.5 w-3.5 text-red-600" />
           <span>Published customer case study</span>
         </div>
@@ -685,6 +690,11 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
           <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-red-600">
             <ShieldCheck className="h-3.5 w-3.5" /> Verified
           </span>
+          <span className="flex items-center gap-0.5 text-amber-500" aria-label="Five star review">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star key={star} aria-hidden="true" className="h-3 w-3 fill-current" />
+            ))}
+          </span>
           <button
             onClick={() => onSelect(testimonial)}
             className="text-xs font-medium text-red-600 hover:text-red-700 underline underline-offset-4 cursor-pointer"
@@ -719,7 +729,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
       </div>
 
       {/* Author and Action Row */}
-      <div className="flex items-center gap-3 mt-auto pt-4 border-t border-red-100">
+      <div className="flex items-center justify-between gap-3 mt-auto pt-4 border-t border-red-100">
         {/* Author Bio */}
         <div
           onClick={() => onSelect(testimonial)}
@@ -751,6 +761,12 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
               {testimonial.role}, {testimonial.company}
             </p>
           </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-0.5 text-amber-500" aria-label="Five star review">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <Star key={star} aria-hidden="true" className="h-4 w-4 fill-current" />
+          ))}
         </div>
 
       </div>
@@ -1352,6 +1368,11 @@ export const TestimonialDetailModal: React.FC<DetailModalProps> = ({
         </div>
 
         <div className="mb-5 flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
+          <span className="flex items-center gap-0.5 text-amber-500" aria-label="Five star review">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star key={star} aria-hidden="true" className="h-3.5 w-3.5 fill-current" />
+            ))}
+          </span>
           <ShieldCheck className="h-3.5 w-3.5 text-red-600" />
           <span>Feedback published in a full Callacy case study</span>
         </div>
