@@ -19,7 +19,7 @@ import { APP_BASE } from "@/lib/api";
 import { DemoSignupModal } from "@/components/demo-signup-modal";
 import { useLiveVoiceConversation } from "@/hooks/use-live-voice";
 import { fadeInUp, getAnimation } from "./animations";
-import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
+import { useReducedMotion, useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 /* Hear-before-you-buy. Three columns: the selected voice holds the wide centre
    card — one full-bleed photo, its copy on a blurred wash — with its two
@@ -145,7 +145,12 @@ function formatTime(seconds: number) {
 /* Photo when one exists and loads, branded icon tile otherwise. The error
    fallback matters because the photos land after the section does. */
 function VoiceMedia({ voice, active = false }: { voice: Voice; active?: boolean }) {
-  const shouldReduce = useShouldReduceAnimations();
+  /* The accessibility preference on its own — deliberately NOT
+     useShouldReduceAnimations, which also returns true for any viewport under
+     768px. A muted looping clip is decoded on the GPU and is the content here,
+     not decoration, so suppressing it on every phone left the whole of mobile
+     looking at a still. */
+  const prefersReducedMotion = useReducedMotion();
   const [failed, setFailed] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -178,7 +183,7 @@ function VoiceMedia({ voice, active = false }: { voice: Voice; active?: boolean 
   /* Only the centre card runs its clip — a flanking card showing the same
      voice holds the poster frame instead, so nothing plays off to the side.
      Muted + playsInline is what lets it autoplay at all on iOS. */
-  if (active && voice.video && !videoFailed && !shouldReduce) {
+  if (active && voice.video && !videoFailed && !prefersReducedMotion) {
     return (
       <video
         ref={videoRef}
