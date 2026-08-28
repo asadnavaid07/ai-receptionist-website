@@ -104,7 +104,11 @@
 
 .cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: 0 700px;
+  /* `auto` makes the browser remember each section's real height once it has
+     been rendered once, and use that instead of the 700px guess. Without it a
+     section taller than 700px resizes the moment it enters the viewport and
+     shoves everything below it, which reads as the scroll jumping. */
+  contain-intrinsic-size: auto 700px;
 }
 
 @media (max-width: 768px) {
