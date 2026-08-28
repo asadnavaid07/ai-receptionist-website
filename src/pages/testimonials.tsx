@@ -681,7 +681,9 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
                 {testimonial.name}
               </h3>
               {testimonial.verified && (
-                <ShieldCheck className="w-3.5 h-3.5 text-red-600 shrink-0" title="Verified Customer" />
+                <span title="Verified Customer" aria-label="Verified Customer">
+                  <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                </span>
               )}
             </div>
             <p className="text-xs text-neutral-400 uppercase tracking-wide">
@@ -760,7 +762,9 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
                 {testimonial.name}
               </h3>
               {testimonial.verified && (
-                <ShieldCheck className="w-3.5 h-3.5 text-red-600 shrink-0" title="Verified Customer" />
+                <span title="Verified Customer" aria-label="Verified Customer">
+                  <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                </span>
               )}
             </div>
             <p className="text-xs text-neutral-400 uppercase tracking-wide truncate">
