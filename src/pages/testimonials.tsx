@@ -2,8 +2,6 @@ import React, { useState, useMemo } from 'react';
 import {
   Star,
   ShieldCheck,
-  ThumbsUp,
-  Copy,
   Check,
   Search,
   MessageSquarePlus,
@@ -518,7 +516,7 @@ export const SpotlightTestimonial: React.FC<SpotlightProps> = ({
   const isCopied = copiedId === testimonial.id;
 
   return (
-    <article className="relative bg-white p-8 sm:p-10 border border-red-200/90 shadow-minimal transition-all">
+    <article className="relative rounded-2xl border border-red-200/90 bg-white p-8 shadow-sm transition-all dark:border-red-500/25 dark:bg-gradient-to-br dark:from-zinc-900 dark:via-zinc-950 dark:to-red-950/20 dark:shadow-[0_20px_60px_rgba(127,29,29,0.12)] sm:p-10">
       {/* Top indicator bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-red-100">
         <div className="flex items-center gap-3">
@@ -553,7 +551,7 @@ export const SpotlightTestimonial: React.FC<SpotlightProps> = ({
         </div>
 
         {/* Right side Key Impact Metric & Author */}
-        <div className="lg:col-span-4 bg-red-50/40 p-6 border border-red-100 flex flex-col justify-between h-full">
+        <div className="flex h-full flex-col justify-between rounded-xl border border-red-100 bg-gradient-to-br from-red-50 to-rose-50/60 p-6 dark:border-red-500/20 dark:from-red-950/55 dark:to-zinc-900 lg:col-span-4">
           {testimonial.metrics && (
             <div className="mb-6">
               <div className="text-[11px] font-bold uppercase tracking-widest text-red-600 mb-1">
@@ -603,24 +601,6 @@ export const SpotlightTestimonial: React.FC<SpotlightProps> = ({
 
         <div className="flex items-center gap-2.5">
           <button
-            onClick={() => onCopyQuote(testimonial.quote)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-neutral-600 hover:text-red-600 transition-colors cursor-pointer"
-            title="Copy testimonial quote"
-          >
-            {isCopied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-red-600" />
-                <span className="text-red-600 font-semibold">Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5" />
-                <span>Copy Quote</span>
-              </>
-            )}
-          </button>
-
-          <button
             onClick={() => onSelect(testimonial)}
             className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:text-red-700 underline underline-offset-4 cursor-pointer transition-colors"
           >
@@ -659,7 +639,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
 
   if (layoutMode === 'compact') {
     return (
-      <article className="bg-white p-4 border border-red-100/90 hover:border-red-300 transition-all shadow-minimal flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <article className="flex flex-col items-start justify-between gap-4 rounded-xl border border-red-100/90 bg-white p-4 shadow-sm transition-all hover:border-red-300 dark:border-white/10 dark:bg-gradient-to-r dark:from-zinc-900 dark:to-red-950/15 dark:hover:border-red-500/35 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3.5 min-w-[220px]">
           {testimonial.avatarInitials ? (
             <div className="w-10 h-10 rounded-full bg-red-100 text-red-700 border border-red-200 flex items-center justify-center text-xs font-bold shrink-0">
@@ -717,7 +697,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
   }
 
   return (
-    <article className="bg-white p-6 sm:p-8 flex flex-col justify-between border border-red-100/90 hover:border-red-300 transition-all shadow-minimal hover:shadow-xs h-full">
+    <article className="flex h-full flex-col justify-between rounded-2xl border border-red-100/90 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-red-300 hover:shadow-xl dark:border-white/10 dark:bg-gradient-to-br dark:from-zinc-900 dark:via-zinc-950 dark:to-red-950/20 dark:shadow-black/30 dark:hover:border-red-500/40 dark:hover:shadow-red-950/20 sm:p-8">
       {/* Top row: Category & Rating */}
       <div>
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-red-100">
@@ -739,7 +719,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
       </div>
 
       {/* Author and Action Row */}
-      <div className="flex items-center justify-between gap-3 mt-auto pt-4 border-t border-red-100">
+      <div className="flex items-center gap-3 mt-auto pt-4 border-t border-red-100">
         {/* Author Bio */}
         <div
           onClick={() => onSelect(testimonial)}
@@ -773,33 +753,6 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            onClick={(e) => onUpvote(testimonial.id, e)}
-            title={hasUpvoted ? 'Upvoted' : 'Helpful'}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs transition-colors cursor-pointer rounded-xs ${
-              hasUpvoted
-                ? 'bg-red-600 text-white font-medium shadow-xs shadow-red-600/20'
-                : 'bg-white hover:bg-red-50 text-neutral-700 hover:text-red-700 border border-red-200'
-            }`}
-          >
-            <ThumbsUp className={`w-3 h-3 ${hasUpvoted ? 'fill-white' : ''}`} />
-            <span>{testimonial.upvotes}</span>
-          </button>
-
-          <button
-            onClick={() => onCopyQuote(testimonial.quote, testimonial.id)}
-            title="Copy quote"
-            className="p-1.5 bg-white hover:bg-red-50 text-neutral-500 hover:text-red-600 border border-red-200 transition-colors cursor-pointer rounded-xs"
-          >
-            {isCopied ? (
-              <Check className="w-3.5 h-3.5 text-red-600" />
-            ) : (
-              <Copy className="w-3.5 h-3.5" />
-            )}
-          </button>
-        </div>
       </div>
     </article>
   );
@@ -860,7 +813,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 className={`px-3.5 py-1.5 rounded-md text-xs tracking-wide transition-all cursor-pointer ${
                   isActive
                     ? 'bg-red-600 text-white font-medium shadow-xs shadow-red-600/20'
-                    : 'text-neutral-600 hover:text-red-600 hover:bg-red-50/60 border border-neutral-200/80'
+                    : 'text-neutral-600 hover:text-red-600 hover:bg-red-50/60 border border-neutral-200/80 dark:border-white/15 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:border-red-500/40 dark:hover:bg-red-950/35 dark:hover:text-red-300'
                 }`}
               >
                 {cat === 'All' ? 'All Stories' : cat}
@@ -910,7 +863,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             >
               <option value="featured">Featured First</option>
               <option value="recent">Most Recent</option>
-              <option value="most_upvoted">Most Helpful</option>
               <option value="highest_rated">Highest Rated</option>
             </select>
           </div>
@@ -1468,22 +1420,6 @@ export const TestimonialDetailModal: React.FC<DetailModalProps> = ({
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             )}
-            <button
-              onClick={() => onCopyQuote(testimonial.quote, testimonial.id)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-neutral-600 hover:text-red-600 border border-red-200 hover:border-red-300 transition-colors cursor-pointer"
-            >
-              {isCopied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-red-600" />
-                  <span className="text-red-600 font-semibold">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Copy Quote</span>
-                </>
-              )}
-            </button>
             <button
               onClick={onClose}
               className="px-4 py-1.5 text-xs font-medium bg-red-600 hover:bg-red-700 text-white shadow-xs shadow-red-600/20 transition-colors cursor-pointer rounded-xs"
