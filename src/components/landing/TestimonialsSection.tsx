@@ -8,7 +8,14 @@ import { fadeInUp, getStaggerAnimation } from "./animations";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 interface Props {
+  /* `isUS` is the content variant, not the country: it is true for every
+     market except AU. The region flags below narrow it further where the
+     wording differs - same shape the other landing sections use, and the
+     regional pages (uk/ca/nz) pass them positionally. */
   isUS: boolean;
+  isUK?: boolean;
+  isCA?: boolean;
+  isNZ?: boolean;
 }
 
 /* Only our own customer photos are shown. The stock faces that ship with the
@@ -138,7 +145,7 @@ function MarqueeRow({
   );
 }
 
-export default function TestimonialsSection({ isUS }: Props) {
+export default function TestimonialsSection({ isUS, isUK }: Props) {
   const shouldReduce = useShouldReduceAnimations();
 
   /* Case studies first - they are the named, verifiable ones - then the rest,
@@ -210,9 +217,11 @@ export default function TestimonialsSection({ isUS }: Props) {
             variants={fadeInUp}
             className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            {isUS
-              ? "Owners, operators and front desks who handed the calls over and got their day back."
-              : "Tradies, clinics and agencies who handed the calls over and got their day back."}
+            {!isUS
+              ? "Tradies, clinics and agencies who handed the calls over and got their day back."
+              : isUK
+                ? "Trades, clinics and agencies who handed the calls over and got their day back."
+                : "Owners, operators and front desks who handed the calls over and got their day back."}
           </m.p>
 
           {/* Replaces the bare accent rule that used to sit here. Same job -
