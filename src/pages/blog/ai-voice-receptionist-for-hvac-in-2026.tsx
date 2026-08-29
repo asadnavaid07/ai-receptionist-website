@@ -164,7 +164,7 @@ export default function AIVoiceReceptionistForHvacIn2026() {
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/hvac-companies-ai-receptionist-never-miss-call-2.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <BlogHero category="HVAC AI Receptionist Guide" categoryIcon={<Phone className="w-3.5 h-3.5" />} title="AI Voice Receptionist for HVAC in 2026" deck="Compare the best AI voice receptionists for HVAC companies in 2026, including Callacy, Smith.ai, Rosie, Ruby, PATLive, and AnswerConnect." datePublished="2026-05-19" image={{ src: "/BlogPictures/ai-voice-receptionist-for-hvac-in-2026.webp", alt: "AI voice receptionist for HVAC companies" }} />
         <nav className="hidden" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">

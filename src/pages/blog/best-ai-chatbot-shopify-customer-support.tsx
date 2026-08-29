@@ -257,7 +257,7 @@ export default function BestAIChatbotShopifyCustomerSupport() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <BlogHero category="Comparison" categoryIcon={<MessageSquare className="w-3.5 h-3.5" />} title="5 Best AI Chatbot for Shopify Customer Support in 2026 (Tested & Ranked)" deck="A practical comparison of Shopify support chatbots, including automation limits, real pricing, and the tools that can take action inside your store." datePublished="2026-07-02" image={{ src: "/BlogPictures/ai-powered-chatbots-help-businesses.webp", alt: "Best AI chatbots for Shopify customer support" }} />
 
         {/* Breadcrumb */}

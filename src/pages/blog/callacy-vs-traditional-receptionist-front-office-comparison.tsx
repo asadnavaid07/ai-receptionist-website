@@ -142,7 +142,7 @@ export default function CallacyVsTraditionalReceptionist() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <BlogHero category="Receptionist Comparison" categoryIcon={<Phone className="w-3.5 h-3.5" />} title="Callacy vs Traditional Receptionist: Full Front Office Comparison" deck="A full front-office comparison of Callacy and a traditional receptionist across cost, availability, call handling, booking, and performance." datePublished="2026-06-23" image={{ src: "/BlogPictures/callacy-vs-traditional-receptionist-front-office-comparison.webp", alt: "Callacy versus a traditional receptionist" }} />
 
         {/* Breadcrumb */}

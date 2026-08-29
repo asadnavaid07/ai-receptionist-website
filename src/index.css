@@ -195,15 +195,15 @@
 
 .dark {
 
-  --background: hsl(0 0% 0%);
+  --background: hsl(0 0% 7%);
 
   --foreground: hsl(0 0% 95%);
 
-  --card: hsl(0 0% 4%);
+  --card: hsl(0 0% 10%);
 
   --card-foreground: hsl(0 0% 95%);
 
-  --popover: hsl(0 0% 0%);
+  --popover: hsl(0 0% 8%);
 
   --popover-foreground: hsl(0 0% 95%);
 
@@ -211,15 +211,15 @@
 
   --primary-foreground: hsl(0 0% 100%);
 
-  --secondary: hsl(0 0% 10%);
+  --secondary: hsl(0 0% 15%);
 
   --secondary-foreground: hsl(0 0% 95%);
 
-  --muted: hsl(0 0% 10%);
+  --muted: hsl(0 0% 15%);
 
   --muted-foreground: hsl(0 0% 55%);
 
-  --accent: hsl(0 0% 12%);
+  --accent: hsl(0 0% 17%);
 
   --accent-foreground: hsl(0 0% 90%);
 
@@ -227,13 +227,13 @@
 
   --destructive-foreground: hsl(0 0% 100%);
 
-  --border: hsl(0 0% 14%);
+  --border: hsl(0 0% 20%);
 
-  --input: hsl(0 0% 8%);
+  --input: hsl(0 0% 13%);
 
   --ring: hsl(0 72% 51%);
 
-  --glass-bg: hsla(0, 0%, 4%, 0.85);
+  --glass-bg: hsla(0, 0%, 11%, 0.85);
 
   --glass-border: hsla(0, 0%, 100%, 0.08);
 

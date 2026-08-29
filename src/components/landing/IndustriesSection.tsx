@@ -337,7 +337,7 @@ export default function IndustriesSection({ isUS }: Props) {
       {/* Base wash. Light mode used to be a flat `bg-background`, which left
           the photo cards floating on nothing; it now gets the same top-centre
           bloom the dark theme has, just in a much lower key. */}
-      <div className="absolute inset-0 dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
+      <div className="absolute inset-0 dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
       <div className="absolute inset-0  dark:hidden" />
 
       {/* Dot grid, faded out at the edges so it never fights the cards. */}

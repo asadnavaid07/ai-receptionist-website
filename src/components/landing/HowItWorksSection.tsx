@@ -10,7 +10,7 @@ interface Props {
 export default function HowItWorksSection({ isUS }: Props) {
   const shouldReduce = useShouldReduceAnimations();
   return (
-    <section id="how-it-works" className="py-24 cv-auto dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed overflow-hidden">
+    <section id="how-it-works" className="py-24 cv-auto dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <m.div
           initial="initial"

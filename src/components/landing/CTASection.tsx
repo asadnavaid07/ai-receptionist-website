@@ -18,7 +18,7 @@ export default function CTASection({ isUS, isCA = false, email, setEmail }: Prop
     <section
       id="cta"
       aria-label="Get started with Callacy AI for free"
-      className="py-24 cv-auto dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed relative overflow-hidden"
+      className="py-24 cv-auto dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed relative overflow-hidden"
     >
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <m.div

@@ -62,7 +62,7 @@ export default function NLWorkflowSection({
       aria-label="Natural Language Workflow Automation"
       className="relative overflow-hidden py-32 cv-auto"
     >
-      <div className="absolute inset-0 bg-background dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
+      <div className="absolute inset-0 bg-background dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
       <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-red-700/25 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-700/15 to-transparent" />
 

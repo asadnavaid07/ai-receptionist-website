@@ -193,7 +193,7 @@ export default function VirtualReceptionistCost() {
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/answering-service-cost-vs-ai-phone-agents-2026-pricing-compared.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-black dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
         <BlogHero
           category="Pricing Guide"
           categoryIcon={<DollarSign className="w-3.5 h-3.5" />}

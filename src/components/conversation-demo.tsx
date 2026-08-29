@@ -597,7 +597,7 @@ const handleMicClick = useCallback(async () => {
   const waveformBars = Array.from({ length: 40 }, (_, i) => i);
 
 return (
-  <div id="demo" className="w-full  py-16 dark:bg-black dark:bg-[radial-gradient(ellipse_120%_70%_at_50%_0%,rgba(185,10,10,0.35),transparent_70%)] dark:bg-fixed">
+  <div id="demo" className="w-full  py-16 dark:bg-background dark:bg-[radial-gradient(ellipse_120%_70%_at_50%_0%,rgba(185,10,10,0.35),transparent_70%)] dark:bg-fixed">
     <Card className="relative mx-auto grid w-full   max-w-6xl  grid-cols-[1.04fr_1fr] overflow-hidden  border-[0.25px]  dark:border-[#ff1414] bg-gradient-to-br from-[#0a0f1a]/95 via-[#0f172a]/95 to-[#1a1040]/95 dark:bg-none dark:bg-black backdrop-blur-xl border-white/10 shadow-2xl shadow-violet-900/30 md:grid-cols-[1.04fr_1fr] max-md:min-h-0 max-md:grid-cols-1 max-md:rounded-[25px]">
       <div className="pointer-events-none absolute inset-0 rounded-[inherit] " />
 
