@@ -487,6 +487,18 @@ export default function PublicHeader({
 }){
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  /* The bar is transparent over the hero and condenses into a floating pill
+     once the page moves. Read once on mount too - a reload partway down the
+     page would otherwise start in the tall state and snap on the first
+     scroll event. */
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [regionOpen, setRegionOpen] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
   const anthemRef = useRef<HTMLAudioElement>(null);
@@ -707,7 +719,13 @@ const navLinks: NavLink[] = [
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background  border-b border-border/50">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        scrolled
+          ? "border-b border-transparent bg-transparent"
+          : "border-b border-border/25 bg-background/45 backdrop-blur-md backdrop-saturate-150 supports-[backdrop-filter]:bg-background/40"
+      }`}
+    >
       <audio
         ref={anthemRef}
         preload="none"
@@ -877,15 +895,42 @@ const navLinks: NavLink[] = [
     </div>
   </div>
 )}
-      <div className="max-w-[1350px] mx-auto px-4 sm:px-6 lg:px-5 2xl:px-0">
-        <div className="flex items-center justify-between h-20">
+      {/* At rest this is a full-width transparent strip; scrolled it becomes
+          the floating pill - narrower, rounded, frosted, and lifted off the
+          top edge. */}
+      <div
+        className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          scrolled
+            ? "mt-3 max-w-6xl rounded-full border border-border/60 bg-background/80 px-4 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-6"
+            : "mt-0 max-w-[1350px] rounded-none border border-transparent bg-transparent px-4 shadow-none sm:px-6 lg:px-5 2xl:px-0"
+        }`}
+      >
+        <div
+          className={`flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            scrolled ? "h-14" : "h-20"
+          }`}
+        >
 
           {/* LOGO */}
           <div className="flex items-center gap-2">
             <Link href={regionPrefix || "/"}>
               <div className="flex items-center gap-2 cursor-pointer">
-                <img src="/logo-64.webp" className="w-8 h-8" width="32" height="32" />
-                <span className="font-display text-xl font-semibold">
+                <img
+                  src="/logo-64.webp"
+                  className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    scrolled ? "h-7 w-7" : "h-8 w-8"
+                  }`}
+                  width="32"
+                  height="32"
+                  alt="Callacy AI"
+                />
+                {/* Collapsed by max-width rather than unmounted, so the mark
+                    slides out from behind the icon instead of popping. */}
+                <span
+                  className={`overflow-hidden whitespace-nowrap font-display font-semibold transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    scrolled ? "max-w-0 text-lg opacity-0" : "max-w-[160px] text-xl opacity-100"
+                  }`}
+                >
                   Callacy AI
                 </span>
               </div>
@@ -896,7 +941,13 @@ const navLinks: NavLink[] = [
           </div>
 
           {/* DESKTOP MENU */}
-          <div className="hidden md:flex items-center gap-8">
+          <div
+            className={`hidden items-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:flex ${
+              scrolled ? "gap-6 text-[13.5px]" : "gap-8 text-[15px]"
+            } ${
+              scrolled ? "font-semibold text-foreground/95" : "font-semibold text-foreground"
+            }`}
+          >
 
             {navLinks.map((link) => {
               if (link.isDropdown) {
@@ -1295,15 +1346,15 @@ const navLinks: NavLink[] = [
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="w-9 h-9 flex items-center justify-center rounded-md border border-border/60 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+              className={`flex items-center justify-center rounded-md border border-border/60 text-muted-foreground transition-all duration-500 hover:bg-accent hover:text-foreground ${scrolled ? "h-8 w-8" : "h-9 w-9"}`}
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <a href={`${APP_BASE}/login`}>
-              <span className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Sign In</span>
+              <span className={`inline-flex items-center justify-center rounded-md border border-input bg-background font-medium transition-all duration-500 hover:bg-accent hover:text-accent-foreground ${scrolled ? "h-9 px-3.5 text-[13px]" : "h-10 px-4 text-sm"}`}>Sign In</span>
             </a>
             <a href={`${APP_BASE}/signup`}>
-              <button className="group relative inline-flex h-10 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-red-500 to-red-700 px-5 text-sm font-semibold text-white ring-1 ring-inset ring-white/15 shadow-[0_4px_14px_-2px_rgba(220,38,38,0.55),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-300 hover:from-red-400 hover:to-red-600 hover:shadow-[0_8px_22px_-3px_rgba(220,38,38,0.7),inset_0_1px_0_rgba(255,255,255,0.6)] active:translate-y-px">
+              <button className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-red-500 to-red-700 font-semibold text-white ring-1 ring-inset ring-white/15 shadow-[0_4px_14px_-2px_rgba(220,38,38,0.55),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-500 hover:from-red-400 hover:to-red-600 hover:shadow-[0_8px_22px_-3px_rgba(220,38,38,0.7),inset_0_1px_0_rgba(255,255,255,0.6)] active:translate-y-px ${scrolled ? "h-9 px-4 text-[13px]" : "h-10 px-5 text-sm"}`}>
                 {/* Gloss: a highlight across the top half, so the pill reads as
                     a lit surface rather than a flat fill. */}
                 <span
