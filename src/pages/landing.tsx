@@ -285,8 +285,8 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
                 <WorkflowsSection isUS={isUS} />
                 <HowItWorksSection isUS={isUS} /> */}
                 <IndustriesSection isUS={isUS} />
-                <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
                 <TestimonialsSection isUS={isUS} />
+                <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
                 <FAQSection
                   isUS={isUS}
                   activeFaqCategory={activeFaqCategory}

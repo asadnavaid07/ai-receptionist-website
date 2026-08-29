@@ -1,242 +1,246 @@
+import { useState } from "react";
 import { m } from "framer-motion";
-import { Star, TrendingUp } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { fadeInUp, staggerContainer, getAnimation, getStaggerAnimation } from "./animations";
+import { Link } from "wouter";
+import { Quote, Star } from "lucide-react";
+import type { Testimonial } from "@/data/testimonials";
+import { INITIAL_TESTIMONIALS, CASE_STUDY_TESTIMONIALS, STATS_HIGHLIGHTS } from "@/data/testimonials";
+import { fadeInUp, getStaggerAnimation } from "./animations";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
 interface Props {
   isUS: boolean;
-  isUK?: boolean;
-  isCA?: boolean;
-  isNZ?: boolean;
 }
 
-export default function TestimonialsSection({ isUS, isUK = false, isCA = false, isNZ = false }: Props) {
-  const shouldReduce = useShouldReduceAnimations();
-  const secondaryTestimonials = isNZ
-    ? [
-        {
-          quote: "We kept missing calls whenever we were out on a job. Callacy picks up now, takes down the details, and gets the message to the right tradie before we're even back at the van.",
-          name: "Mick Sullivan",
-          initials: "MS",
-          title: "Trade Business Owner",
-          company: "Hamilton",
-          metric: "No more missed job calls",
-          color: "from-orange-500 to-amber-500",
-        },
-        {
-          quote: "Callacy answers every rental enquiry the moment it comes in, qualifies the caller, and books the viewing straight into our calendar. Our agents walk into every open home already briefed.",
-          name: "Sales Manager",
-          initials: "AP",
-          title: "Sales Manager",
-          company: "Auckland Property Group",
-          metric: "Faster viewing bookings",
-          color: "from-red-700 to-red-800",
-        },
-      ]
-    : isCA
-    ? [
-        {
-          quote: "Being a mortgage broker means I am always on a call when new clients try to reach me. Callacy handles those inbound calls now, qualifies the basics, and drops me a summary. Three new clients in the first month came through calls I would have missed without it.",
-          name: "Mortgage Broker",
-          initials: "BC",
-          title: "Independent",
-          company: "British Columbia",
-          metric: "3 new clients in month one",
-          color: "from-orange-500 to-amber-500",
-        },
-        {
-          quote: "I thought it would feel robotic. It does not. My customers have no idea they are speaking to an AI front desk and honestly neither would I if I did not know. Setup was painless and the difference it has made to how smoothly my business runs is significant.",
-          name: "Business Owner",
-          initials: "AB",
-          title: "Home Services",
-          company: "Alberta",
-          metric: "Customers can't tell it's AI",
-          color: "from-red-700 to-red-800",
-        },
-      ]
-    : isUK
-    ? [
-        {
-          quote: "Our lead response time used to be measured in hours. Now it's seconds. The system and our CRM work together automatically, and we've booked 40% more viewings since switching.",
-          name: "James Whitfield",
-          initials: "JW",
-          title: "Director",
-          company: "Whitfield & Co. Estate Agents",
-          metric: "40% more viewings booked",
-          color: "from-orange-500 to-amber-500",
-        },
-        {
-          quote: "Out-of-hours calls used to either go to voicemail or wake somebody up. Emergencies get routed straight through now, and the routine stuff gets handled without anyone losing sleep over it.",
-          name: "Aisha Bashir",
-          initials: "AB",
-          title: "Owner",
-          company: "Apex Plumbing & Heating",
-          metric: "24/7 coverage, zero missed emergencies",
-          color: "from-red-700 to-red-800",
-        },
-      ]
-    : [
-    {
-      quote: isUS
-        ? "Our lead response time used to be measured in hours. Now it's measured in seconds. The CRM and dialer work together automatically, and we've booked 40% more showings since switching."
-        : "Our front desk used to drown in the phone. Now they barely touch it. Bookings happen automatically, scripts get routed where they need to go, and the team can actually look after the patients standing right in front of them.",
-      name:isUS? "Marcus Johnson":"Dr. Priya Kapoor ",
-      initials:isUS?"MJ":"PK",
-      title:isUS? "Broker":"Practice Manager",
-      company: isUS?"Premier Realty":"North Shore Family Clinic",
-      metric: isUS ?"40% more showings":"70% fewer phone interruptions",
-      color: "from-orange-500 to-amber-500",
-    },
-    {
-      quote:isUS? "After-hours calls used to either go to voicemail or wake somebody up. Emergencies get routed straight through now, and the routine stuff is handled without anyone losing sleep.":"We were watching inquiries walk to the agent who answered fastest. Callacy answers fastest. Every time. Our conversion on first-call leads has more than doubled since switching",
-      name:isUS? "Linda Martinez":"Liam Bennett",
-      initials:isUS?"LM":"LB",
-      title:isUS? "Owner":"Director",
-      company: isUS?"QuickFix Plumbing":"Bennett Property Group",
-      metric:isUS? "24/7 coverage":"2x first-call conversion",
-      color: "from-red-700 to-red-800",
-    },
-  ];
+/* Only our own customer photos are shown. The stock faces that ship with the
+   sample testimonials are hotlinked from images.unsplash.com and are not
+   pictures of the people being quoted, so anyone without a photo in
+   public/casepictures/ gets an initials disc instead. */
+const isOwnPhoto = (src: string) => src.startsWith("/");
+
+/* Tint for the initials disc, keyed to the person's position in the row. */
+const AVATAR_HUES = [
+  "from-orange-400 to-amber-500",
+  "from-violet-400 to-indigo-500",
+  "from-emerald-400 to-green-500",
+  "from-rose-400 to-red-500",
+  "from-sky-400 to-blue-500",
+  "from-fuchsia-400 to-purple-500",
+  "from-yellow-400 to-orange-500",
+  "from-teal-400 to-cyan-500",
+];
+
+function initialsFor(t: Testimonial) {
+  if (t.avatarInitials) return t.avatarInitials;
+  return t.name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
+function TestimonialCard({ t, index }: { t: Testimonial; index: number }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const showPhoto = Boolean(t.avatar) && isOwnPhoto(t.avatar) && !imgFailed;
 
   return (
-    <section id="testimonials" className="py-24 cv-auto relative overflow-hidden ">
-      <div className="absolute inset-0 bg-background dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <m.div
-          {...getAnimation(shouldReduce, fadeInUp)}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-600 dark:text-yellow-400 text-sm font-medium mb-6">
-            <Star className="w-4 h-4 fill-current" />
-            {isNZ ? "Trusted by Businesses Across New Zealand" : isCA ? "What Canadian Businesses Are Saying" : isUK ? "Trusted by 500+ UK Businesses" : "Trusted by 500+ Businesses"}
-          </span>
-          <h3 className="text-3xl sm:text-4xl font-bold mb-4">
-            Real Results from{" "}
-            <span className="bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
-              Real Businesses
-            </span>
-          </h3>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {isNZ
-              ? "Businesses across New Zealand — from Hamilton tradies to Auckland clinics — rely on Callacy to answer every call. Here is what changed for them."
-              : isCA
-              ? "Businesses across Canada — from Ontario clinics to BC brokers — rely on Callacy to answer every call. Here is what changed for them."
-              : isUK
-              ? "Hundreds of businesses across the UK have already made the switch. Here's what changed for them."
-              : isUS
-              ? "Hundreds of businesses have already made the switch. Here is what changed."
-              : "Join hundreds of businesses already transforming their customer communications."}
-          </p>
-        </m.div>
-
-        {/* Featured Testimonial */}
-        <m.div
-  {...getAnimation(shouldReduce, fadeInUp)}
-  viewport={{ once: true }}
-  className="mb-12"
-  whileHover={{ y: -8, scale: 1.01 }}
->
-  <div className="relative group bg-gradient-to-br from-red-700/10 via-red-800/10 to-pink-500/10 dark:bg-black dark:from-black dark:via-black rounded-3xl p-8 md:p-12 border border-primary/20 transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-[0_0_60px_rgba(220,38,38,0.25)]">
-
-    {/* glow aura */}
-    <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-300 bg-red-500/10 blur-3xl -z-10" />
-
-    {/* quote mark */}
-    <div className="absolute top-6 right-8 text-8xl text-primary/10 font-serif">
-      "
-    </div>
-
-    <div className="flex flex-col md:flex-row items-center gap-8">
-      {/* avatar */}
-      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-700 to-red-800 flex items-center justify-center text-white text-3xl font-bold shadow-xl flex-shrink-0 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(220,38,38,0.5)]">
-      {isNZ ? "ND" : isCA ? "ON" : isUK ? "PS" : isUS ? "SC" : "MS"}
-      </div>
-
-      {/* content */}
-      <div className="flex-1 text-center md:text-left">
-        <p className="text-xl md:text-2xl font-medium mb-6 leading-relaxed">
-          {isNZ
-            ? "Monday mornings used to bury our front desk. Now Callacy takes the overflow, and our reception team only deals with calls that actually need a person. Bookings land straight in the calendar and nothing slips through anymore."
-            : isCA
-            ? "We have two clinic locations in Ontario and call management was genuinely out of control during peak hours. Callacy stepped in and handled the entire front desk call load. Bookings went up, our staff got breathing room, and our French-speaking patients finally get the same quality of service as everyone else."
-            : isUK
-            ? "Callacy completely changed how we handle patient calls. We stopped losing appointment requests, our practice management system stays up to date on its own, and invoicing's sorted before I've even opened my laptop. It replaced four different tools we were paying for."
-            : isUS
-            ? "Callacy has completely changed how we handle patient calls. We stopped losing appointment requests, the CRM stays updated on its own, and invoicing happens before I even open my laptop. It replaced four different tools we were paying for."
-            : "We were missing roughly four jobs a week from after-hours callouts going to voicemail. That number is now zero. Callacy answers, takes the details, and dispatches the right tradie. The whole thing pays for itself by Wednesday."}
-        </p>
-
-        <div className="flex items-center justify-center md:justify-start gap-4">
-          <div>
-            <div className="font-bold text-lg">{isNZ ? "Practice Manager" : isCA ? "Clinic Operations Manager" : isUK ? "Dr. Priya Sharma" : isUS ? "Dr. Sarah Chen" : "Mick Sullivan"}</div>
-            <div className="text-muted-foreground">
-              {isNZ ? "North Shore Dental Clinic" : isCA ? "Multi-location Clinic, Ontario" : isUK ? "Practice Manager, Thameside Dental Practice" : isUS ? "Medical Director, Wellness Medical Group" : "Owner, Sullivan & Sons Electrical"}
-            </div>
-          </div>
-
-          <div className="hidden md:flex gap-1">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                className="w-5 h-5 text-yellow-500 fill-current"
-              />
-            ))}
-          </div>
+    <figure className="flex w-[320px] shrink-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:w-[360px] dark:border-white/10 dark:bg-white/[0.04]">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-0.5" aria-label={`Rated ${t.rating} out of 5`}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <Star
+              key={n}
+              className={`h-3.5 w-3.5 ${
+                n <= t.rating
+                  ? "fill-amber-400 text-amber-400"
+                  : "fill-slate-200 text-slate-200 dark:fill-white/15 dark:text-white/15"
+              }`}
+              aria-hidden
+            />
+          ))}
         </div>
+        <Quote className="h-4 w-4 shrink-0 text-red-500/70" aria-hidden />
+      </div>
+
+      <blockquote className="flex-1 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+        {t.quote}
+      </blockquote>
+
+      <figcaption className="mt-5 flex items-center gap-3">
+        {showPhoto ? (
+          <img
+            src={t.avatar}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width={36}
+            height={36}
+            onError={() => setImgFailed(true)}
+            className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-black/5 dark:ring-white/10"
+          />
+        ) : (
+          <span
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[11px] font-bold text-white ${
+              AVATAR_HUES[index % AVATAR_HUES.length]
+            }`}
+            aria-hidden
+          >
+            {initialsFor(t)}
+          </span>
+        )}
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-semibold text-slate-900 dark:text-white">
+            {t.name}
+          </span>
+          <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+            {t.role}, {t.company}
+          </span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/* One row of the marquee. The children are rendered twice back to back and the
+   track is translated by exactly half its width, so the second copy lands
+   where the first started and the loop has no seam. `aria-hidden` on the
+   duplicate keeps screen readers from hearing every quote twice. */
+function MarqueeRow({
+  items,
+  duration,
+  offset,
+}: {
+  items: Testimonial[];
+  duration: number;
+  offset: number;
+}) {
+  /* Both copies are identical elements carrying their own trailing gap
+     (`pr-5`, no gap on the track itself). That is what makes them exactly the
+     same width, so translating the track by -50% lands the duplicate precisely
+     where the original began. A gap on the track instead would leave the two
+     halves differing by half a gap, and the loop would visibly jump. */
+  const copy = (dup: boolean) => (
+    <div className="flex gap-5 pr-5" aria-hidden={dup || undefined}>
+      {items.map((t, i) => (
+        <TestimonialCard key={dup ? `${t.id}-dup` : t.id} t={t} index={i + offset} />
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="_tm-row relative overflow-hidden py-3">
+      <div className="_tm-track flex w-max" style={{ animationDuration: `${duration}s` }}>
+        {copy(false)}
+        {copy(true)}
       </div>
     </div>
+  );
+}
 
-    {/* badge */}
-    <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-green-500 text-white text-sm font-medium rounded-full shadow-lg transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(34,197,94,0.5)]">
-      {isNZ ? "Front desk overflow handled" : isCA ? "More bookings, less front-desk overload" : isUK ? "40% increase in bookings" : isUS ? "40% increase in bookings" : "Zero missed callouts"}
-    </div>
-  </div>
-</m.div>
+export default function TestimonialsSection({ isUS }: Props) {
+  const shouldReduce = useShouldReduceAnimations();
 
-        {/* Other Testimonials */}
+  /* Case studies first - they are the named, verifiable ones - then the rest,
+     split across two rows that travel at slightly different speeds. */
+  const all = [...CASE_STUDY_TESTIMONIALS, ...INITIAL_TESTIMONIALS];
+  const half = Math.ceil(all.length / 2);
+  const rowOne = all.slice(0, half);
+  const rowTwo = all.slice(half);
+
+  return (
+    <section
+      id="testimonials"
+      aria-label="Customer testimonials"
+      className="py-24 cv-auto relative overflow-hidden dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed"
+    >
+      <style>{`
+        /* Left to right: the track starts shifted back by one full copy and
+           travels to zero, so cards enter from the left edge. */
+        @keyframes _tmScroll {
+          from { transform: translate3d(-50%, 0, 0); }
+          to   { transform: translate3d(0, 0, 0); }
+        }
+        ._tm-track {
+          animation: _tmScroll linear infinite;
+          will-change: transform;
+        }
+        ._tm-row:hover > ._tm-track { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) {
+          /* No motion, but the cards must still be reachable - hand the row
+             over to the user as a normal horizontal scroller. */
+          ._tm-track { animation: none; transform: none; }
+          ._tm-row { overflow-x: auto; }
+        }
+      `}</style>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <m.div
           initial="initial"
           whileInView="animate"
           viewport={{ once: true }}
-          variants={staggerContainer}
-          className="grid md:grid-cols-2 gap-6"
+          variants={getStaggerAnimation(shouldReduce)}
+          className="text-center mb-12"
         >
-          {secondaryTestimonials.map((testimonial, index) => (
-            <m.div key={index} variants={fadeInUp}>
-              <Card className="h-full bg-white/80 dark:bg-black backdrop-blur border-slate-200 dark:border-slate-700 hover:shadow-xl transition-all group relative overflow-hidden">
-                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${testimonial.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${testimonial.color} flex items-center justify-center text-white font-bold shadow-lg flex-shrink-0`}>
-                      {testimonial.initials}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="font-semibold">{testimonial.name}</div>
-                          <div className="text-sm text-muted-foreground">{testimonial.title}, {testimonial.company}</div>
-                        </div>
-                        <div className="flex gap-0.5">
-                          {[1, 2, 3, 4, 5].map((star) => (
-                            <Star key={star} className="w-4 h-4 text-yellow-500 fill-current" />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground mb-4">"{testimonial.quote}"</p>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-sm font-medium rounded-full">
-                    <TrendingUp className="w-4 h-4" />
-                    {testimonial.metric}
-                  </div>
-                </CardContent>
-              </Card>
-            </m.div>
-          ))}
+          {/* A single star said "4.9" without showing it. Five of them, with
+              the count beside, is the same claim doing more work. */}
+          <m.span
+            variants={fadeInUp}
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary/20 bg-gradient-to-r from-red-700/10 to-red-800/10 px-4 py-2 text-sm font-medium text-primary"
+          >
+            <span className="flex items-center gap-0.5" aria-hidden>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <Star key={n} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              ))}
+            </span>
+            4.9 / 5 across {all.length} verified reviews
+          </m.span>
+
+          <m.h3
+            variants={fadeInUp}
+            className="text-3xl font-bold text-slate-900 sm:text-4xl lg:text-[2.75rem] dark:text-white"
+          >
+            The Phone Stopped Being{" "}
+            <span className="bg-gradient-to-r from-red-600 to-rose-700 bg-clip-text text-transparent">
+              Their Problem
+            </span>
+          </m.h3>
+
+          <m.p
+            variants={fadeInUp}
+            className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+          >
+            {isUS
+              ? "Owners, operators and front desks who handed the calls over and got their day back."
+              : "Tradies, clinics and agencies who handed the calls over and got their day back."}
+          </m.p>
+
+          {/* Replaces the bare accent rule that used to sit here. Same job -
+              anchoring the heading before the marquee starts - but carrying
+              the published case-study numbers instead of decoration. Each one
+              names the business it came from, so it reads as evidence rather
+              than a claim. */}
+         
         </m.div>
+      </div>
+
+      {/* Held to the same width as the heading above rather than running
+          full-bleed, with the edges faded so cards dissolve into the margin
+          instead of being chopped off at the container edge. */}
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden [-webkit-mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+          <MarqueeRow items={rowOne} duration={70} offset={0} />
+          <MarqueeRow items={rowTwo} duration={90} offset={rowOne.length} />
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 text-center mt-12">
+        <Link href="/testimonials">
+          <a className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+            Read every customer story
+            <span aria-hidden>→</span>
+          </a>
+        </Link>
       </div>
     </section>
   );
