@@ -21,17 +21,31 @@ export default function PublicFooter() {
   const contactHref = isAU ? "/au/contact" : isUK ? "/uk/contact" : "/contact-us";
 
     return (
-     <footer role="contentinfo" aria-label="Callacy AI site footer" className="py-16 bg-background border-t border-border/50">
-        <div className="max-w-[1350px] mx-auto  px-4 sm:px-6 lg:px-6 2xl:px-0">
-          <div className={`grid gap-8 mb-12 ${isUS ? "md:grid-cols-2 lg:grid-cols-7" : "md:grid-cols-6"}`}>
+     <footer
+      role="contentinfo"
+      aria-label="Callacy AI site footer"
+      className="relative overflow-hidden border-t border-slate-200 bg-background pt-16 pb-8 dark:border-white/10"
+    >
+      {/* Lit top edge + a low red bloom, matching the section hairlines used
+          up the page. Decorative only. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/40 to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(220,38,38,0.07),transparent_70%)] dark:bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(220,38,38,0.16),transparent_70%)]"
+      />
+        <div className="relative z-10 mx-auto max-w-[1350px] px-4 sm:px-6 lg:px-6 2xl:px-0">
+          <div className="mb-12 grid gap-10 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:gap-14">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <img src="/logo-64.webp" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="w-9 h-9 rounded-xl object-cover" />
-                <span className="font-display text-xl font-bold bg-gradient-to-r from-red-700 to-red-800 bg-clip-text text-transparent">
+              <div className="mb-4 flex items-center gap-2.5">
+                <img src="/logo-64.webp" alt="Callacy AI logo" title="Callacy AI logo" width="36" height="36" loading="lazy" decoding="async" className="h-10 w-10 rounded-xl object-cover ring-1 ring-black/5 dark:ring-white/10" />
+                <span className="bg-gradient-to-r from-red-600 to-rose-700 bg-clip-text font-display text-xl font-bold text-transparent">
                   Callacy AI
                 </span>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="mb-5 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 The AI receptionist that turns your phone line into a working part of your business — not a place where leads go to die.
               </p>
               <ExploreAISummary
@@ -39,13 +53,13 @@ export default function PublicFooter() {
                 url={`https://callacy.com${location}`}
                 title={typeof document !== "undefined" ? document.title : "Callacy AI"}
               />
-             <div className="flex gap-4">
+             <div className="mt-5 flex flex-wrap gap-2.5">
   <a
     href="https://www.facebook.com/share/1ADVJcQ5Ts/?mibextid=wwXIfr"
     aria-label="Callacy AI on Facebook"
     rel="noopener noreferrer"
     target="_blank"
-    className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-600 dark:border-white/12 dark:text-slate-400 dark:hover:text-red-300"
     data-testid="link-facebook"
   >
     <IconFacebook />
@@ -57,7 +71,7 @@ export default function PublicFooter() {
     aria-label="Callacy AI on Instagram"
     rel="noopener noreferrer"
     target="_blank"
-    className="text-muted-foreground hover:text-foreground  cursor-pointer transition-colors"
+    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-600 dark:border-white/12 dark:text-slate-400 dark:hover:text-red-300"
     data-testid="link-instagram"
   >
     <IconInstagram />
@@ -68,7 +82,7 @@ export default function PublicFooter() {
     aria-label="Callacy AI on Twitter"
     rel="noopener noreferrer"
     target="_blank"
-    className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-600 dark:border-white/12 dark:text-slate-400 dark:hover:text-red-300"
     data-testid="link-twitter"
   >
     <IconTwitter />
@@ -79,7 +93,7 @@ export default function PublicFooter() {
     aria-label="Callacy AI on LinkedIn"
     rel="noopener noreferrer"
     target="_blank"
-    className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-600 dark:border-white/12 dark:text-slate-400 dark:hover:text-red-300"
     data-testid="link-linkedin"
   >
     <IconLinkedin />
@@ -90,7 +104,7 @@ export default function PublicFooter() {
     aria-label="Callacy AI on TikTok"
     rel="noopener noreferrer"
     target="_blank"
-    className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-600 dark:border-white/12 dark:text-slate-400 dark:hover:text-red-300"
     data-testid="link-tiktok"
   >
     <IconTiktok />
@@ -99,53 +113,58 @@ export default function PublicFooter() {
  
 </div>
             </div>
-            
+
+            {/* Columns flow into whatever space they need, so a region with
+                five nav blocks and one with seven both stay even. The old grid
+                hardcoded 6 or 7 columns per region and left a ragged row
+                whenever the count did not match. */}
+            <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 xl:grid-cols-6">
             <nav aria-label="Product navigation">
-              <h4 className="font-semibold mb-4">Product</h4>
+              <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Product</h4>
               <ul className="space-y-2" role="list">
-                <li><Link href={p("/pricing")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-pricing">Pricing</Link></li>
-                <li><Link href={p("/how-it-works")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-how-it-works">How It Works</Link></li>
-                <li><Link href={p("/docs")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-api">API Docs</Link></li>
+                <li><Link href={p("/pricing")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-pricing">Pricing</Link></li>
+                <li><Link href={p("/how-it-works")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-how-it-works">How It Works</Link></li>
+                <li><Link href={p("/docs")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-api">API Docs</Link></li>
               </ul>
             </nav>
 
             <nav aria-label="Company navigation">
-              <h4 className="font-semibold mb-4">Company</h4>
+              <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Company</h4>
               <ul className="space-y-2" role="list">
-                <li><Link href={p("/about")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-about">About</Link></li>
+                <li><Link href={p("/about")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-about">About</Link></li>
                 {/* UK has no blog section, so the link is omitted there rather than pointing at a missing route. */}
-                {!isUK && <li><Link href={p("/blog")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-blog">Blog</Link></li>}
+                {!isUK && <li><Link href={p("/blog")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-blog">Blog</Link></li>}
                 {/* /trending is a single global page, so it is intentionally unprefixed. */}
-                <li><Link href="/trending" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-trending">Trending News</Link></li>
-                <li><Link href={contactHref} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">Contact</Link></li>
-                <li><Link href={p("/careers")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-careers">Careers</Link></li>
-                 <li><Link href={p("/testimonials")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-testimonials">Testimonials</Link></li>
+                <li><Link href="/trending" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-trending">Trending News</Link></li>
+                <li><Link href={contactHref} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-contact">Contact</Link></li>
+                <li><Link href={p("/careers")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-careers">Careers</Link></li>
+                 <li><Link href={p("/testimonials")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-testimonials">Testimonials</Link></li>
                 {/* Like /trending, a single global page — intentionally unprefixed. */}
-                <li><Link href="/case-studies" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-case-studies">Case Studies</Link></li>
+                <li><Link href="/case-studies" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-case-studies">Case Studies</Link></li>
               </ul>
             </nav>
 
             <nav aria-label="Legal navigation">
-              <h4 className="font-semibold mb-4">Legal</h4>
+              <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Legal</h4>
               <ul className="space-y-2" role="list">
-                <li><Link href={p("/privacy")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-privacy">Privacy Policy</Link></li>
-                <li><Link href={p("/terms")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-terms">Terms of Service</Link></li>
-                <li><Link href={p("/security")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-security">Security</Link></li>
-                <li><Link href={p("/gdpr")} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">GDPR</Link></li>
+                <li><Link href={p("/privacy")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-privacy">Privacy Policy</Link></li>
+                <li><Link href={p("/terms")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-terms">Terms of Service</Link></li>
+                <li><Link href={p("/security")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-security">Security</Link></li>
+                <li><Link href={p("/gdpr")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr">GDPR</Link></li>
               </ul>
             </nav>
             {isAU && (
 
               <nav aria-label="Industries">
-              <h4 className="font-semibold mb-4">Industries</h4>
+              <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Industries</h4>
               <ul className="space-y-2" role="list">
-              <li><Link href="/au/industries/healthcare" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-privacy"> Healthcare   </Link></li>
-              <li><Link href="/au/industries/financial-services" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-terms">Financial Services</Link></li>
-              <li><Link href="/au/industries/legal" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-security">Legal</Link></li>
-              <li><Link href="/au/industries/real-estate" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">Real Estate</Link></li>
+              <li><Link href="/au/industries/healthcare" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-privacy"> Healthcare   </Link></li>
+              <li><Link href="/au/industries/financial-services" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-terms">Financial Services</Link></li>
+              <li><Link href="/au/industries/legal" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-security">Legal</Link></li>
+              <li><Link href="/au/industries/real-estate" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr">Real Estate</Link></li>
               
-               <li><Link href="/au/industries/tradies" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">Tradies</Link></li>
-                <li><Link href="/au/industries/recruitment-hr" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">Recruitment & HR</Link></li>
+               <li><Link href="/au/industries/tradies" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr">Tradies</Link></li>
+                <li><Link href="/au/industries/recruitment-hr" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr">Recruitment & HR</Link></li>
                </ul>
               </nav>
     )
@@ -153,50 +172,50 @@ export default function PublicFooter() {
             {isAU && (
 
               <nav aria-label="Industries">
-              <h4 className="font-semibold mb-4"> Solutions</h4>
+              <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white"> Solutions</h4>
               <ul className="space-y-2" role="list">
-              <li><Link href="/au/solutions/ai-phone-answering" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-privacy"> AI Phone Answering </Link></li>
-              <li><Link href="/au/solutions/ai-appointment-booking" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-terms">AI Appointment Booking</Link></li>
-              <li><Link href="/au/solutions/ai-lead-qualification" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-security">AI Lead Qualification</Link></li>
-              <li><Link href="/au/solutions/ai-outbound-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr"> AI Outbound Calling</Link></li>
+              <li><Link href="/au/solutions/ai-phone-answering" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-privacy"> AI Phone Answering </Link></li>
+              <li><Link href="/au/solutions/ai-appointment-booking" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-terms">AI Appointment Booking</Link></li>
+              <li><Link href="/au/solutions/ai-lead-qualification" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-security">AI Lead Qualification</Link></li>
+              <li><Link href="/au/solutions/ai-outbound-calling" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr"> AI Outbound Calling</Link></li>
               
-               <li><Link href="/au/solutions/ai-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">AI Workflow Automation</Link></li>
-                <li><Link href="/au/solutions/ai-customer-support" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-gdpr">AI Customer Support</Link></li>
+               <li><Link href="/au/solutions/ai-workflow-automation" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr">AI Workflow Automation</Link></li>
+                <li><Link href="/au/solutions/ai-customer-support" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr">AI Customer Support</Link></li>
                </ul>
               </nav>
     )
             }
             {isUK && (
   <nav aria-label="Industries">
-    <h4 className="font-semibold mb-4">Industries</h4>
+    <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Industries</h4>
     <ul className="space-y-2" role="list">
       <li>
-        <Link href="/uk/industries/healthcare" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/industries/healthcare" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Healthcare
         </Link>
       </li>
       <li>
-        <Link href="/uk/industries/dental" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/industries/dental" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Dental
         </Link>
       </li>
       <li>
-        <Link href="/uk/industries/legal" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/industries/legal" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Legal
         </Link>
       </li>
       <li>
-        <Link href="/uk/industries/real-estate" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/industries/real-estate" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Real Estate
         </Link>
       </li>
       <li>
-        <Link href="/uk/industries/hvac" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/industries/hvac" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           HVAC
         </Link>
       </li>
       <li>
-        <Link href="/uk/industries/plumbing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/industries/plumbing" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Plumbing
         </Link>
       </li>
@@ -206,35 +225,35 @@ export default function PublicFooter() {
 
 {isUK && (
   <nav aria-label="Solutions">
-    <h4 className="font-semibold mb-4">Solutions</h4>
+    <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Solutions</h4>
     <ul className="space-y-2" role="list">
       <li>
-        <Link href="/uk/solutions/ai-phone-answering" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/solutions/ai-phone-answering" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Phone Answering
         </Link>
       </li>
       <li>
-        <Link href="/uk/solutions/ai-appointment-booking" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/solutions/ai-appointment-booking" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Appointment Booking
         </Link>
       </li>
       <li>
-        <Link href="/uk/solutions/ai-lead-qualification" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/solutions/ai-lead-qualification" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Lead Qualification
         </Link>
       </li>
       <li>
-        <Link href="/uk/solutions/ai-outbound-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/solutions/ai-outbound-calling" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Outbound Calling
         </Link>
       </li>
       <li>
-        <Link href="/uk/solutions/ai-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/solutions/ai-workflow-automation" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Workflow Automation
         </Link>
       </li>
       <li>
-        <Link href="/uk/solutions/ai-call-center" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/uk/solutions/ai-call-center" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Call Center
         </Link>
       </li>
@@ -244,35 +263,35 @@ export default function PublicFooter() {
 
 {isUS && (
   <nav aria-label="Industries">
-    <h4 className="font-semibold mb-4">Industries</h4>
+    <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Industries</h4>
     <ul className="space-y-2" role="list">
       <li>
-        <Link href="/industries/healthcare" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/industries/healthcare" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Healthcare
         </Link>
       </li>
       <li>
-        <Link href="/industries/dental" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/industries/dental" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Dental
         </Link>
       </li>
       <li>
-        <Link href="/industries/law-firm" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/industries/law-firm" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Law Firm
         </Link>
       </li>
       <li>
-        <Link href="/industries/real-estate" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/industries/real-estate" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Real Estate
         </Link>
       </li>
       <li>
-        <Link href="/industries/hvac" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/industries/hvac" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           HVAC
         </Link>
       </li>
       <li>
-        <Link href="/industries/plumbing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/industries/plumbing" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           Plumbing
         </Link>
       </li>
@@ -282,35 +301,35 @@ export default function PublicFooter() {
 
 {isUS && (
   <nav aria-label="Solutions">
-    <h4 className="font-semibold mb-4">Solutions</h4>
+    <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Solutions</h4>
     <ul className="space-y-2" role="list">
       <li>
-        <Link href="/solutions/ai-phone-answering" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/solutions/ai-phone-answering" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Phone Answering
         </Link>
       </li>
       <li>
-        <Link href="/solutions/ai-appointment-booking" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/solutions/ai-appointment-booking" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Appointment Booking
         </Link>
       </li>
       <li>
-        <Link href="/solutions/ai-lead-qualification" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/solutions/ai-lead-qualification" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Lead Qualification
         </Link>
       </li>
       <li>
-        <Link href="/solutions/ai-outbound-calling" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/solutions/ai-outbound-calling" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Outbound Calling
         </Link>
       </li>
       <li>
-        <Link href="/solutions/ai-workflow-automation" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/solutions/ai-workflow-automation" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Workflow Automation
         </Link>
       </li>
       <li>
-        <Link href="/solutions/ai-call-center" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/solutions/ai-call-center" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">
           AI Call Center
         </Link>
       </li>
@@ -320,23 +339,52 @@ export default function PublicFooter() {
 
 {isUS && (
   <nav aria-label="Compare">
-    <h4 className="font-semibold mb-4">Compare</h4>
+    <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Compare</h4>
     <ul className="space-y-2" role="list">
-      <li><Link href="/comparison" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-comparison">All Comparisons</Link></li>
-      <li><Link href="/ai-vs-human" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI vs Human</Link></li>
-      <li><Link href="/comparison/Smithai-vs-goodcall" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-vs-goodcall">Smith AI vs GoodCall</Link></li>
-      <li><Link href="/alternative/smith-ai" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Smith.ai Alternative</Link></li>
-      <li><Link href="/alternative/ruby" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Ruby Alternative</Link></li>
-      <li><Link href="/area-code" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Cities We Serve</Link></li>
+      <li><Link href="/comparison" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-comparison">All Comparisons</Link></li>
+      <li><Link href="/ai-vs-human" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">AI vs Human</Link></li>
+      <li><Link href="/comparison/Smithai-vs-goodcall" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-vs-goodcall">Smith AI vs GoodCall</Link></li>
+      <li><Link href="/alternative/smith-ai" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">Smith.ai Alternative</Link></li>
+      <li><Link href="/alternative/ruby" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">Ruby Alternative</Link></li>
+      <li><Link href="/area-code" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white">Cities We Serve</Link></li>
     </ul>
   </nav>
 )}
+            </div>
           </div>
-          
-          <div className="border-t border-border/50 pt-8 text-center">
-            <p className="text-sm text-muted-foreground">
-              © 2026 Callacy AI. All rights reserved.
+
+          <div className="relative flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 sm:flex-row dark:border-white/10">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              © {new Date().getFullYear()} Callacy AI. All rights reserved.
             </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <Link
+                href={p("/privacy")}
+                className="text-xs text-slate-500 transition-colors hover:text-red-600 dark:text-slate-400 dark:hover:text-white"
+              >
+                Privacy
+              </Link>
+              <Link
+                href={p("/terms")}
+                className="text-xs text-slate-500 transition-colors hover:text-red-600 dark:text-slate-400 dark:hover:text-white"
+              >
+                Terms
+              </Link>
+              <Link
+                href={p("/security")}
+                className="text-xs text-slate-500 transition-colors hover:text-red-600 dark:text-slate-400 dark:hover:text-white"
+              >
+                Security
+              </Link>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                </span>
+                All systems operational
+              </span>
+            </div>
           </div>
         </div>
       </footer>

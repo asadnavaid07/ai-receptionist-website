@@ -127,7 +127,7 @@ function ChamferedCard({
 export default function PricingSection() {
   return (
     <section
-      className="relative w-full overflow-hidden py-20 bg-cover bg-center bg-no-repeat"
+      className="relative w-full overflow-hidden py-10 bg-cover bg-center bg-no-repeat"
   style={{
     backgroundColor: "#070000",
     backgroundImage: "url('/bg7.webp')",

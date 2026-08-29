@@ -333,7 +333,7 @@ export default function IndustriesSection({ isUS }: Props) {
   );
 
   return (
-    <section id="industries" className="py-24 cv-auto relative overflow-hidden">
+    <section id="industries" className="py-16 cv-auto relative overflow-hidden">
       {/* Base wash. Light mode used to be a flat `bg-background`, which left
           the photo cards floating on nothing; it now gets the same top-centre
           bloom the dark theme has, just in a much lower key. */}
@@ -515,7 +515,7 @@ export default function IndustriesSection({ isUS }: Props) {
           whileInView="animate"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="mx-auto mt-40 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="mx-auto mt-16 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {navIndustries.map((item) => (
             <m.div key={item.href} variants={fadeInUp}>
