@@ -43,7 +43,7 @@ export default function FeaturesSection({ isUS }: Props) {
     <section
       id="features"
       aria-label="From Conversation to Action – Callacy AI Core Features"
-      className="py-24 cv-auto relative overflow-hidden bg-background dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed"
+      className="py-24 cv-auto relative overflow-hidden bg-background"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 ">
         <m.div

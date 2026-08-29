@@ -51,7 +51,7 @@ export default function FAQSection({
     <section
       id="faq"
       aria-label="Frequently Asked Questions about Callacy AI"
-      className="py-16 cv-auto relative overflow-hidden dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed"
+      className="py-16 cv-auto relative overflow-hidden"
     >
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <m.div

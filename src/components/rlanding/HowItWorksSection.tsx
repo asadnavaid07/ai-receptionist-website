@@ -49,7 +49,7 @@ export default function ProductionSection({
   return (
     <section
       id="how-it-works"
-      className="overflow-hidden py-24 cv-auto dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed"
+      className="overflow-hidden py-24 cv-auto"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <m.div

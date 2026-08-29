@@ -131,7 +131,7 @@ export default function WhatToAvoidCustomerServiceOutsourcingCompany() {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp" />
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <BlogHero category="Outsourcing Mistakes" categoryIcon={<AlertTriangle className="w-3.5 h-3.5" />} title="5 Big Mistakes to Avoid Before Outsourcing Customer Service" deck="The costly vendor, compliance, coverage, and contract mistakes businesses should catch before outsourcing customer service." datePublished="2026-06-30" image={{ src: "/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp", alt: "Five mistakes to avoid before outsourcing customer service" }} />
         <nav className="hidden" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">

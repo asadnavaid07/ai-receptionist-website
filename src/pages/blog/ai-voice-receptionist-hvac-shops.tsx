@@ -163,7 +163,7 @@ export default function AIVoiceReceptionistHvacShops() {
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/hvac-companies-ai-receptionist-never-miss-call-2.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <BlogHero category="HVAC AI Receptionist Guide" categoryIcon={<Phone className="w-3.5 h-3.5" />} title="AI Voice Receptionist for HVAC Shops: Stop Losing Calls & Leads" deck="HVAC shops lose real jobs to missed calls every week. See how an AI voice receptionist answers 24/7, books jobs automatically, and handles emergencies." datePublished="2026-06-14" image={{ src: "/BlogPictures/ai-voice-receptionist-hvac-shops.webp", alt: "AI voice receptionist for HVAC shops" }} />
         <nav className="hidden" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">

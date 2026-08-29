@@ -199,7 +199,7 @@ export default function InboundVsOutboundAICallingSmallBusinessGuide() {
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/inbound-vs-outbound-ai-calling-small-business-guide.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 mt-2" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
             <li><Link href="/au" className="hover:text-red-600 transition-colors">Home</Link></li>

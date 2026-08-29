@@ -190,7 +190,7 @@ export default function HowToLearnAIWorkflowAutomation() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <BlogHero
           category="Beginner Guide · 2026"
           categoryIcon={<Workflow className="w-3.5 h-3.5" />}

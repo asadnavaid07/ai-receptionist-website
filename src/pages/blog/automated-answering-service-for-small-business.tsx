@@ -107,7 +107,7 @@ export default function AutomatedAnsweringServiceForSmallBusiness() {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content={OG_IMAGE} />
 
-      <div className="min-h-screen bg-white text-black dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <PublicHeader />
         <BlogHero
           category="Small Business Phone Guide"

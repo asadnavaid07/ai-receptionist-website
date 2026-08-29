@@ -195,15 +195,15 @@
 
 .dark {
 
-  --background: hsl(0 0% 7%);
+  --background: hsl(0 0% 0%);
 
   --foreground: hsl(0 0% 95%);
 
-  --card: hsl(0 0% 10%);
+  --card: hsl(0 0% 4%);
 
   --card-foreground: hsl(0 0% 95%);
 
-  --popover: hsl(0 0% 8%);
+  --popover: hsl(0 0% 0%);
 
   --popover-foreground: hsl(0 0% 95%);
 
@@ -211,15 +211,15 @@
 
   --primary-foreground: hsl(0 0% 100%);
 
-  --secondary: hsl(0 0% 15%);
+  --secondary: hsl(0 0% 10%);
 
   --secondary-foreground: hsl(0 0% 95%);
 
-  --muted: hsl(0 0% 15%);
+  --muted: hsl(0 0% 10%);
 
   --muted-foreground: hsl(0 0% 55%);
 
-  --accent: hsl(0 0% 17%);
+  --accent: hsl(0 0% 12%);
 
   --accent-foreground: hsl(0 0% 90%);
 
@@ -227,13 +227,13 @@
 
   --destructive-foreground: hsl(0 0% 100%);
 
-  --border: hsl(0 0% 20%);
+  --border: hsl(0 0% 14%);
 
-  --input: hsl(0 0% 13%);
+  --input: hsl(0 0% 8%);
 
   --ring: hsl(0 72% 51%);
 
-  --glass-bg: hsla(0, 0%, 11%, 0.85);
+  --glass-bg: hsla(0, 0%, 4%, 0.85);
 
   --glass-border: hsla(0, 0%, 100%, 0.08);
 
@@ -2510,4 +2510,36 @@
 
 @media (prefers-reduced-motion: reduce) {
   ._eq-bar { animation: none; transform: scaleY(0.6); }
+}
+
+/* --- site red bloom --- */
+/* Every section used to carry its own copy of this gradient plus
+   `background-attachment: fixed`, which pinned it to the viewport so the
+   whole page read as one soft glow from the top. `fixed` is also the single
+   worst thing you can do to scroll performance - it forces a repaint of the
+   background on every scroll frame, times 300 sections - so the sections now
+   paint nothing and this one fixed layer does the job instead. Same look,
+   one element, zero scroll cost. */
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Reach and strength are the two knobs worth touching here: the vertical
+     radius decides how far down the page the red carries, the alpha how deep
+     it is at the top. 55%/0.4 died out around the navbar and left hero
+     headings sitting on flat black. */
+  background: radial-gradient(
+    ellipse 115% 75% at 50% 0%,
+    rgba(185, 10, 10, 0.55),
+    rgba(140, 8, 8, 0.22) 40%,
+    transparent 72%
+  );
+}
+
+/* Keeps page content painting above the bloom. */
+#root {
+  position: relative;
+  z-index: 1;
 }

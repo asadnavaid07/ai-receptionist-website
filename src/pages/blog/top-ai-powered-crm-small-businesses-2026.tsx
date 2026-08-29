@@ -220,7 +220,7 @@ export default function TopAIPoweredCRMSmallBusinesses2026() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <BlogHero category="AI CRM" categoryIcon={<Database className="w-3.5 h-3.5" />} title="Top AI-Powered CRMs for Small Businesses in 2026" deck="A practical comparison of the best AI-powered CRMs for small businesses, including pricing, automation strengths, and the teams each platform fits best." datePublished="2026-06-27" image={{ src: "/BlogPictures/top-ai-powered-crm-small-businesses-2026.webp", alt: "Top AI-powered CRM platforms for small businesses" }} />
 
         {/* Breadcrumb */}

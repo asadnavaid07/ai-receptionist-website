@@ -159,7 +159,7 @@ export default function TestimonialsSection(_props: Props) {
     <section
       id="testimonials"
       aria-label="Customer testimonials"
-      className="py-16 cv-auto relative overflow-hidden dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed"
+      className="py-16 cv-auto relative overflow-hidden"
     >
       <style>{`
         /* Left to right: the track starts shifted back by one full copy and

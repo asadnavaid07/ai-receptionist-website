@@ -89,7 +89,7 @@ export default function WorkflowsSection({
 
   return (
     <section id="workflows" className="relative overflow-hidden py-24 cv-auto">
-      <div className="absolute inset-0 bg-background dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
+      <div className="absolute inset-0 bg-background" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <m.div

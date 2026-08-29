@@ -36,7 +36,7 @@ export default function BestAISolutionsForHospitality() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/au/blog/best-ai-solutions-for-hospitality"},"headline":"Best AI Solutions Transforming Hospitality","description":"Explore the top AI technologies redefining hospitality in 2026 with smarter guest communication, automated operations, faster bookings, and personalised customer experiences.","image":"https://callacy.com/logo.png","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-07-02","dateModified":"2026-07-02"}) }} />
       <PublicHeader />
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link href="/au/blog">
             <a className="text-red-600 hover:text-red-700 font-medium mb-8 inline-flex items-center">

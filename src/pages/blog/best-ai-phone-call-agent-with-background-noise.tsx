@@ -308,7 +308,7 @@ export default function BestAIPhoneCallAgentWithBackgroundNoise() {
       <meta name="twitter:image" content="https://callacy.com/BlogPictures/best-ai-phone-call-agent-with-background-noise.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <BlogHero
           category="Voice AI"
           categoryIcon={<Volume2 className="w-3.5 h-3.5" />}

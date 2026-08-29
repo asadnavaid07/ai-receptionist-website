@@ -143,7 +143,7 @@ export default function CanAISendQuotesInvoicesAutomaticallySmallBusiness() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <BlogHero category="AI Billing Automation" categoryIcon={<Phone className="w-3.5 h-3.5" />} title="Can AI Send Quotes and Invoices Automatically for Small Businesses in 2026?" deck="AI can now handle the quote-to-payment cycle for small businesses. Here is how it works, which tools support it, and how to set it up." datePublished="2026-06-25" image={{ src: "/BlogPictures/can-ai-send-quotes-invoices-automatically-small-business.webp", alt: "AI automatically sending quotes and invoices for a small business" }} />
 
         {/* Breadcrumb */}

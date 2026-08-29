@@ -119,7 +119,7 @@ export default function PricingSection({ isUS, countryConfig, pricing }: Props) 
     <section
       id="pricing"
       aria-label="Callacy AI Pricing Plans"
-      className="py-10 cv-auto dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed"
+      className="py-10 cv-auto"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <m.div

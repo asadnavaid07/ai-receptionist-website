@@ -144,7 +144,7 @@ export default function LegalAnsweringServiceCost() {
       <meta name="twitter:image" content="https://callacy.com/logo.webp" />
 
       <PublicHeader />
-      <div className="min-h-screen bg-white dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.13),transparent_65%)] dark:bg-fixed text-black dark:text-white">
+      <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
         <BlogHero category="Legal Pricing Guide" categoryIcon={<DollarSign className="w-3.5 h-3.5" />} title="How Much Does a Legal Answering Service Cost in 2026?" deck="Real legal answering service pricing for 2026, including hidden fees, per-minute versus flat-rate costs, and leading provider comparisons." datePublished="2026-07-03" image={{ src: "/BlogPictures/legal-answering-service-cost.webp", alt: "Legal answering service cost guide" }} />
         <nav className="hidden" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">

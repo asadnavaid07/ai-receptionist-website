@@ -359,8 +359,7 @@ Use cases:
 - **Starter** — CAD $119/month
 - **Professional** — CAD $339/month
 
-**All plans:** First month free (capped at 90 minutes). No credit card required to start.
-
+**All plans:** First month free (capped at 90 minutes). 
 ---
 
 ## Competitive Positioning
@@ -377,26 +376,193 @@ Callacy AI is positioned against other AI calling platforms. Key differentiators
 - **Flexible pricing** — Pay As You Go available for low-volume businesses, scales to enterprise
 
 Published comparisons:
-- [Callacy vs Retell AI](https://callacy.com/au/blog/callacy-vs-retell-ai)
-- [Callacy vs Bland AI](https://callacy.com/au/blog/callacy-vs-bland-ai)
-- [Callacy vs VAPI](https://callacy.com/au/blog/callacy-vs-vapi)
-- [Callacy vs Synthflow](https://callacy.com/au/blog/callacy-vs-synthflow)
+- [Callacy vs Competitors (hub)](https://callacy.com/comparison) — pricing and features vs 16 services, verified from source
+- [Callacy vs Smith.ai](https://callacy.com/comparison/callacy-vs-smith-ai)
+- [Callacy vs Dialzara](https://callacy.com/comparison/callacy-vs-dialzara)
+- [Callacy vs Nexa](https://callacy.com/comparison/callacy-vs-nexa)
+- [Callacy vs Rosie AI](https://callacy.com/comparison/callacy-vs-rosie-ai)
+- [Callacy vs My AI Front Desk](https://callacy.com/comparison/callacy-vs-my-ai-front-desk)
+- [Callacy vs Synthflow AI](https://callacy.com/comparison/callacy-vs-synthflow-ai)
+- [Callacy vs Goodcall](https://callacy.com/blog/callacy-vs-goodcall-ai-receptionist)
+- [Callacy vs Avoca](https://callacy.com/blog/callacy-vs-avoca)
 
 ---
 
 ## Key Pages
 
 - [Home](https://callacy.com/) — Main landing page with live interactive demo
+- [How It Works](https://callacy.com/how-it-works) — How Callacy answers, qualifies, books, and follows up
 - [Pricing](https://callacy.com/pricing) — Full pricing in USD, AUD, GBP, NZD, CAD
 - [Docs](https://callacy.com/docs) — Complete API reference and platform documentation
-- [Blog](https://callacy.com/au/blog) — Industry guides, comparisons, and how-to content
+- [Resources](https://callacy.com/resources) — Guides, comparisons, and phone-resource catalogs
+- [Blog](https://callacy.com/blog) — Every US article on AI receptionists, voice AI, and call automation
+- [Industry Guides](https://callacy.com/guide) — Per-profession guides grouped by trade
+- [For AI Agents](https://callacy.com/for-agents) — Connect ChatGPT, Claude, Gemini, Cursor, Windsurf, or any MCP-compatible assistant
+- [Area Code Directory](https://callacy.com/area-code) — Local AI-answered business numbers by area code
 - [Voice Workflow Automation](https://callacy.com/voice-workflow-automation) — Feature deep-dive
 - [Missed Call Automation](https://callacy.com/missed-call-automation) — Feature deep-dive
 - [White-Label AI Calling](https://callacy.com/white-label-ai-calling) — Agency programme details
 - [About](https://callacy.com/about) — Company background
-- [Contact](https://callacy.com/contact) — Sales, support, and demo booking
+- [Contact](https://callacy.com/contact-us) — Sales, support, and demo booking
 - [Security](https://callacy.com/security) — Security practices and compliance
 - [GDPR](https://callacy.com/gdpr) — GDPR compliance documentation
+
+---
+
+## API Reference
+
+Callacy exposes a RESTful API with JSON responses and Bearer-token auth. Full reference: [https://callacy.com/docs](https://callacy.com/docs)
+
+- **Base URL:** `https://app.callacy.com`
+- **Auth:** every request requires an `Authorization: Bearer <API_KEY>` header. API keys are prefixed `callacy_` followed by a 64-character random string, generated in the dashboard.
+- **Content type:** `application/json`
+- **Rate limits:** 1,000 requests/hour per API key, 5,000 requests/hour per agency. Limit headers are returned on every response; exceeding them returns `429 rate_limit_exceeded`.
+
+### Endpoints
+
+Agents:
+- `POST /v1/agent` — Create an AI voice agent (name, voice_id, language, webhook_url, agent_type).
+- `GET /v1/agent` — List all agents.
+- `GET /v1/agent/:agent_id` — Get a single agent.
+- `PATCH /v1/agent/:agent_id` — Update an agent's configuration.
+- `DELETE /v1/agent/:agent_id` — Delete an agent.
+
+Calls:
+- `POST /v1/create-phone-call` — Register an outbound call record (status `registered`). Use `POST /v2/create-phone-call` to place a live call that dials immediately.
+- `POST /v1/create-web-call` — Create a browser/web call.
+- `GET /v1/call` — List call records.
+- `GET /v1/call/:call_id` — Get a call's status, transcript, and analytics.
+
+### Example — create an agent
+
+```bash
+curl -X POST 'https://app.callacy.com/v1/agent' \
+  -H 'Authorization: Bearer callacy_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "agent_name": "Sales Assistant",
+    "voice_id": "Aoede",
+    "language": "en-US",
+    "webhook_url": "https://your-webhook.com/events",
+    "agent_type": "inbound"
+  }'
+```
+
+Response:
+
+```json
+{
+  "agent_id": "agent_abc123",
+  "agent_name": "Sales Assistant",
+  "voice_id": "Aoede",
+  "language": "en-US",
+  "webhook_url": "https://your-webhook.com/events",
+  "is_active": true,
+  "agent_type": "inbound"
+}
+```
+
+### Example — start an outbound call
+
+```bash
+curl -X POST 'https://app.callacy.com/v1/create-phone-call' \
+  -H 'Authorization: Bearer callacy_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "agent_id": "agent_abc123",
+    "to_number": "+14155551234",
+    "from_number": "+18005551234"
+  }'
+```
+
+### Webhooks
+
+Configure a `webhook_url` per agent to receive real-time call events (e.g. `call.started`, `call.ended`) with the full transcript and outcome. Incoming webhooks are Ed25519-signature verified with replay prevention. Docs sections: [Getting Started](https://callacy.com/docs), Authentication, Agents, Calls, Webhooks, and Rate Limits.
+
+---
+
+## Solutions
+
+- [All Solutions](https://callacy.com/solutions)
+- [AI Receptionist](https://callacy.com/solutions/ai-receptionist)
+- [AI Phone Answering](https://callacy.com/solutions/ai-phone-answering)
+- [AI Appointment Booking](https://callacy.com/solutions/ai-appointment-booking)
+- [AI Lead Qualification](https://callacy.com/solutions/ai-lead-qualification)
+- [AI Customer Support](https://callacy.com/solutions/ai-customer-support)
+- [AI Outbound Calling](https://callacy.com/solutions/ai-outbound-calling)
+- [AI Call Center](https://callacy.com/solutions/ai-call-center)
+- [AI CRM Platform](https://callacy.com/solutions/ai-crm-platform)
+- [AI Custom Agents](https://callacy.com/solutions/ai-custom-agents)
+- [AI Workflow Automation](https://callacy.com/solutions/ai-workflow-automation)
+- [AI Text Messaging](https://callacy.com/solutions/ai-text-messaging)
+- [Multilingual Support](https://callacy.com/solutions/multilingual-support)
+- [Live Call Transfers](https://callacy.com/solutions/live-call-transfers)
+- [Call Transcripts](https://callacy.com/solutions/call-transcripts)
+- [Smart Scheduling](https://callacy.com/solutions/smart-scheduling)
+- [Automated Quoting](https://callacy.com/solutions/automated-quoting)
+- [Automated Invoicing](https://callacy.com/solutions/automated-invoicing)
+- [Automated Email](https://callacy.com/solutions/automated-email)
+- [Customer CRM](https://callacy.com/solutions/customer-crm)
+- [Jobs Manager](https://callacy.com/solutions/jobs-manager)
+- [Analytics Dashboard](https://callacy.com/solutions/analytics-dashboard)
+- [API Integrations](https://callacy.com/solutions/api-integrations)
+- [Train Your Agent](https://callacy.com/solutions/train-your-agent)
+
+---
+
+## Industry Pages
+
+- [Industries overview](https://callacy.com/industries)
+- [Healthcare](https://callacy.com/industries/healthcare)
+- [Dental](https://callacy.com/industries/dental)
+- [Medical Clinic](https://callacy.com/industries/medical-clinic)
+- [Chiropractor](https://callacy.com/industries/chiropractor)
+- [Physiotherapist](https://callacy.com/industries/physiotherapist)
+- [Podiatrist](https://callacy.com/industries/podiatrist)
+- [Vet](https://callacy.com/industries/vet)
+- [Law Firms](https://callacy.com/industries/law-firm)
+- [Real Estate](https://callacy.com/industries/real-estate)
+- [Insurance](https://callacy.com/industries/insurance)
+- [Education](https://callacy.com/industries/education)
+- [Plumbing](https://callacy.com/industries/plumbing)
+- [HVAC](https://callacy.com/industries/hvac)
+- [Electricians](https://callacy.com/industries/electrician)
+- [Roofing](https://callacy.com/industries/roofing)
+- [Locksmith](https://callacy.com/industries/locksmith)
+- [Tradies](https://callacy.com/industries/tradies)
+- [Automotive Repair](https://callacy.com/industries/automotive)
+- [Mechanic Shop](https://callacy.com/industries/mechanic-shop)
+- [Car Dealership](https://callacy.com/industries/car-dealership)
+- [Tire Shop](https://callacy.com/industries/tire-shop-owner)
+- [Car Wash](https://callacy.com/industries/car-wash)
+- [Restaurants](https://callacy.com/industries/restaurants)
+- [Salons & Spa](https://callacy.com/industries/salon-and-spa)
+
+---
+
+## Local Numbers (Area Codes)
+
+Callacy provisions local business numbers with AI answering per area code. Flagship city pages:
+
+- [212 — Manhattan, NY](https://callacy.com/area-code/212-manhattan-ny)
+- [303 — Denver, CO](https://callacy.com/area-code/303-denver-co)
+- [415 — San Francisco, CA](https://callacy.com/area-code/415-san-francisco-ca)
+- [617 — Boston, MA](https://callacy.com/area-code/617-boston-ma)
+- [857 — Boston, MA](https://callacy.com/area-code/857-boston-ma)
+- [315 — Syracuse, NY](https://callacy.com/area-code/315-syracuse-ny)
+- [203 — Bridgeport, CT](https://callacy.com/area-code/203-bridgeport-ct)
+- [218 — Duluth, MN](https://callacy.com/area-code/218-duluth-mn)
+- [507 — Rochester, MN](https://callacy.com/area-code/507-rochester-mn)
+- [785 — Topeka, KS](https://callacy.com/area-code/785-topeka-ks)
+- [939 — San Juan, PR](https://callacy.com/area-code/939-san-juan-pr)
+
+---
+
+## Regional Sites
+
+The full product is also available on regional sites with locale-specific pricing and compliance:
+
+- [Australia](https://callacy.com/au) — [AU blog](https://callacy.com/au/blog), [AU pricing](https://callacy.com/au/pricing)
 
 ---
 

@@ -337,7 +337,7 @@ export default function IndustriesSection({ isUS }: Props) {
       {/* Base wash. Light mode used to be a flat `bg-background`, which left
           the photo cards floating on nothing; it now gets the same top-centre
           bloom the dark theme has, just in a much lower key. */}
-      <div className="absolute inset-0 dark:bg-background dark:bg-[radial-gradient(ellipse_100%_55%_at_50%_0%,rgba(185,10,10,0.4),transparent_65%)] dark:bg-fixed" />
+      <div className="absolute inset-0" />
       <div className="absolute inset-0  dark:hidden" />
 
       {/* Dot grid, faded out at the edges so it never fights the cards. */}
@@ -453,7 +453,18 @@ export default function IndustriesSection({ isUS }: Props) {
                         tint, so the room behind still shows through. The tint is
                         a gradient rather than a flat fill: it is densest under
                         the chips, where the smallest text needs the contrast. */}
-                    <div className="absolute inset-x-0 bottom-0 border-t border-white/70 bg-gradient-to-b from-white/40 via-white/65 to-white/80 px-5 pb-5 pt-4 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:from-zinc-950/25 dark:via-zinc-950/45 dark:to-zinc-950/60">
+                    {/* The panel is laid out once at full height and parked
+                        below the card's bottom edge, where overflow-hidden
+                        clips it. Hover slides it up. Nothing reflows: the only
+                        property in flight is `transform`, which the compositor
+                        handles on its own thread, so the movement stays smooth
+                        no matter what else is repainting.
+
+                        The previous version animated `grid-template-rows`,
+                        which is a layout property - every frame forced a
+                        reflow AND made the browser re-sample the backdrop
+                        blur underneath it. That is what made it stutter. */}
+                    <div className="absolute inset-x-0 bottom-0 translate-y-0 transform-gpu border-t border-white/70 bg-gradient-to-b from-white/40 via-white/65 to-white/80 px-5 pb-5 pt-4 backdrop-blur-lg backdrop-saturate-150 transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none lg:translate-y-[98px] lg:group-hover:translate-y-0 lg:group-focus-visible:translate-y-0 dark:border-white/10 dark:from-zinc-950/25 dark:via-zinc-950/45 dark:to-zinc-950/60">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <h3 className="truncate text-[19px] font-bold leading-tight text-slate-800 dark:text-white dark:drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
@@ -466,38 +477,25 @@ export default function IndustriesSection({ isUS }: Props) {
                         <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-600 dark:text-slate-300 dark:group-hover:text-red-300" />
                       </div>
 
-                      {/* The chips are the hover payoff: at rest the card is just
-                          the photo, its title and its subtitle, and the feature
-                          list unrolls over the picture on hover.
+                      {/* Fixed height, and it has to stay that way: it is what
+                          the panel's resting offset above is measured against.
+                          12px margin + 86px block = the 98px it parks at.
+                          Rows are a fixed 34px so a two-line label cannot push
+                          the block taller than the offset accounts for. */}
+                      <div className="mt-3 h-[86px]">
+                        <div className="mb-2.5 h-px bg-gradient-to-r from-red-500/70 via-slate-900/12 to-transparent dark:via-white/15" />
 
-                          Collapsed with grid 0fr -> 1fr rather than max-height.
-                          A max-height has to be guessed high enough for the
-                          content, so most of the animation is spent travelling
-                          through empty space - the panel appeared to jump, then
-                          sat still. 1fr resolves to the exact content height, so
-                          the movement matches what you see the whole way.
-
-                          Only from lg up: a touch device has no hover, so below
-                          that the chips are simply always out. */}
-                      <div className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100 lg:group-focus-visible:grid-rows-[1fr] lg:group-focus-visible:opacity-100">
-                        {/* overflow-hidden is what makes the 0fr row clip rather
-                            than spill, and it also stops the divider's margin
-                            collapsing out through the top of the row. */}
-                        <div className="overflow-hidden">
-                          <div className="my-2.5 h-px bg-gradient-to-r from-red-500/70 via-slate-900/12 to-transparent dark:via-white/15" />
-
-                          <ul className="grid grid-cols-2 gap-1.5 transform-gpu transition-transform duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:translate-y-1 lg:group-hover:translate-y-0 lg:group-focus-visible:translate-y-0">
-                            {industry.features.map((feature) => (
-                              <li
-                                key={feature.label}
-                                className="flex items-center gap-1.5 rounded-lg border border-white/80 bg-white/70 px-2.5 py-2 text-[11px] font-semibold leading-tight text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-white/10 dark:text-slate-100 dark:shadow-none"
-                              >
-                                <feature.icon className="h-3.5 w-3.5 shrink-0 text-red-600 dark:text-red-300" />
-                                <span className="min-w-0">{feature.label}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        <ul className="grid grid-cols-2 gap-1.5">
+                          {industry.features.map((feature) => (
+                            <li
+                              key={feature.label}
+                              className="flex h-[34px] items-center gap-1.5 rounded-lg border border-white/80 bg-white/70 px-2 text-[10.5px] font-semibold leading-tight text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-white/10 dark:text-slate-100 dark:shadow-none"
+                            >
+                              <feature.icon className="h-3.5 w-3.5 shrink-0 text-red-600 dark:text-red-300" />
+                              <span className="line-clamp-2 min-w-0">{feature.label}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   </div>
@@ -550,7 +548,9 @@ export default function IndustriesSection({ isUS }: Props) {
                           two together on a hard line. */}
                       <div className="pointer-events-none h-10 bg-gradient-to-t from-black/40 to-transparent" />
 
-                      <div className="border-t border-white/70 bg-gradient-to-b from-white/45 via-white/70 to-white/85 px-3 pb-2.5 pt-2 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:from-zinc-950/30 dark:via-zinc-950/50 dark:to-zinc-950/65">
+                      {/* Same trick as the flagship cards: parked 30px low,
+                          slid up on hover, transform only. */}
+                      <div className="translate-y-0 transform-gpu border-t border-white/70 bg-gradient-to-b from-white/45 via-white/70 to-white/85 px-3 pb-2.5 pt-2 backdrop-blur-lg backdrop-saturate-150 transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none lg:translate-y-[30px] lg:group-hover:translate-y-0 lg:group-focus-visible:translate-y-0 dark:border-white/10 dark:from-zinc-950/30 dark:via-zinc-950/50 dark:to-zinc-950/65">
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0">
                             {/* Grows on hover, so the card has a tell even
@@ -570,16 +570,10 @@ export default function IndustriesSection({ isUS }: Props) {
                           </span>
                         </div>
 
-                        {/* Same unroll as the primary cards: the description is
-                            the hover payoff on desktop and always out below lg,
-                            where there is no hover to trigger it. */}
-                        <div className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100 lg:group-focus-visible:grid-rows-[1fr] lg:group-focus-visible:opacity-100">
-                          <div className="overflow-hidden">
-                            <p className="pt-1.5 text-[10.5px] font-semibold leading-snug text-red-600 dark:text-red-300">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
+                        {/* 4px margin + 26px box = the 30px the panel parks at. */}
+                        <p className="mt-1 line-clamp-2 h-[26px] text-[10.5px] font-semibold leading-[13px] text-red-600 dark:text-red-300">
+                          {item.description}
+                        </p>
                       </div>
                     </div>
                   </div>
