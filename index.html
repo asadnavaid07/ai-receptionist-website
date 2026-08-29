@@ -24,21 +24,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <meta name="msvalidate.01" content="B5118F781CA55BEB67810A506B834CC4" />
+<!-- Manrope powers --font-sans, Space Grotesk --font-display. A plain
+     stylesheet link, not a rel=preload + onload swap: the swap depends on an
+     inline handler firing, and when it does not the page silently falls back
+     to system fonts. This is still discovered immediately in the head and
+     fetched in parallel - unlike the @import that used to sit in index.css,
+     which the browser could not even see until the app stylesheet had
+     downloaded and parsed. Add new families here. -->
 <link
-  rel="preload"
-  as="style"
-  href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap"
-  onload="this.rel='stylesheet'"
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
 />
-<noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700;800&display=swap" />
-</noscript>
-<link rel="preload" as="image" href="/new32-480.webp" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
+<!-- LCP: the desktop hero portrait. srcset/sizes mirror the <picture> in
+     Hero.tsx exactly, so the preload and the element resolve to the same
+     file. Desktop-only, because the hero image is `hidden lg:block`. -->
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      media="(min-width: 1024px)"
+      href="/new32-800.webp"
+      imagesrcset="/new32-640.webp 640w, /new32-800.webp 800w"
+      imagesizes="(min-width: 1536px) 665px, (min-width: 1280px) 590px, 53vw">
 
     <style>
       /* Critical above-fold CSS */
       *,::before,::after{box-sizing:border-box}
-      body{margin:0;background:#000;font-family:'Host Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+      body{margin:0;background:#121212;font-family:'Manrope',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
       #root{min-height:100vh}
       .wallpaper{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(95% 92% at 74% 51%,rgba(197,0,0,.44) 0%,rgba(64,0,0,.28) 28%,rgba(11,0,0,.12) 54%,rgba(0,0,0,0) 73%),linear-gradient(90deg,#000 0%,#000 28%,#050000 45%,#100000 66%,#070000 84%,#000 100%)}
       .layout-stage{position:absolute;right:auto;bottom:0;left:50%;z-index:30;width:min(1536px,76vw,150vh);max-width:100vw;max-height:100vh;aspect-ratio:3/2;transform:translateX(-50%);pointer-events:none}
