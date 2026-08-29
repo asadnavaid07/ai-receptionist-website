@@ -55,10 +55,13 @@ export default defineConfig({
           if (id.includes("node_modules/@radix-ui")) {
             return "vendor-radix";
           }
-          // Split landing page components
-          if (id.includes("components/landing/")) {
-            return "landing-components";
-          }
+          /* Deliberately no rule for components/landing/. Grouping them into
+             one chunk undid the React.lazy() boundaries in pages/landing.tsx -
+             every below-fold section landed in a single file that the entry
+             referenced, so Vite emitted a modulepreload for it and the whole
+             lot downloaded during initial load. Left alone, Rollup emits one
+             chunk per lazy boundary and each section arrives when its Suspense
+             boundary actually mounts. */
         },
       },
     },

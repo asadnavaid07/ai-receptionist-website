@@ -1,4 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Fonts are preloaded in index.html with rel=preload + onload swap. An
+   @import here would re-request the same two families, and because the
+   browser can only discover it after the app stylesheet has downloaded
+   and parsed, it serialises a cross-origin round trip in front of first
+   paint. Add new families to index.html, not here. */
 
 @tailwind base;
 
