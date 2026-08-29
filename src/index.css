@@ -2484,3 +2484,26 @@
   .animate-story-pip { animation: none; }
   .animate-story-pip:first-of-type { background-color: rgb(220 38 38 / 0.95); }
 }
+
+/* ── Voice picker: live-call equaliser ──────────────────────────────────────
+   Shown only while a demo call is up, so unlike the resting card it can afford
+   to animate — nothing is scrolling past it and the bars are a handful of
+   composited transforms. `--eq-delay` staggers them so the row ripples rather
+   than pumping as one block, and `--eq-peak` sets how far each one throws.
+   Two speeds: a fast, tall throw while the agent talks, a slow shallow one
+   while it listens. */
+@keyframes _eq-bar {
+  0%, 100% { transform: scaleY(0.28); }
+  50%      { transform: scaleY(var(--eq-peak, 1)); }
+}
+
+._eq-bar {
+  transform-origin: center;
+  animation: _eq-bar var(--eq-speed, 900ms) ease-in-out infinite;
+  animation-delay: var(--eq-delay, 0s);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._eq-bar { animation: none; transform: scaleY(0.6); }
+}

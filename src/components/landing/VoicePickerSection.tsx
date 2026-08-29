@@ -112,6 +112,10 @@ const BRAND_FILL_X = "bg-gradient-to-r from-red-400 via-red-500 to-rose-500";
 const BRAND_SHEEN =
   "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/20 before:to-transparent before:content-['']";
 
+/* Voice-activity meter on the call screen: tallest in the middle, tapering
+   out, so the row reads as a voice rather than a row of sticks. */
+const EQ_BARS = [34, 52, 74, 96, 68, 88, 100, 62, 80, 46, 30];
+
 /* Same ceiling the Try It Now section puts on a demo call. */
 const CALL_LIMIT = 2 * 60;
 
@@ -624,41 +628,137 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                 <div>
                   <div className="relative min-h-[17rem] overflow-hidden rounded-[2rem] border border-rose-100 bg-white shadow-[0_36px_90px_-36px_rgba(244,63,94,0.45)] sm:min-h-[20rem] dark:border-white/10 dark:bg-zinc-900">
                     {callActive ? (
-                      <div className="relative flex min-h-[17rem] flex-col items-center justify-center gap-5 bg-gradient-to-br from-red-50 via-white to-rose-50 px-6 py-10 sm:min-h-[20rem] dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900">
-                        <div className="relative">
+                      /* The call screen. The card gives its whole face over to
+                         the call: who is on the line, whether they are talking
+                         or listening, how much of the two minutes is left, and
+                         one way out. */
+                      <div className="relative flex min-h-[17rem] flex-col items-center justify-center gap-4 overflow-hidden bg-gradient-to-b from-white to-rose-50/60 px-6 py-8 sm:min-h-[20rem] dark:from-zinc-900 dark:to-zinc-950">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-40"
+                          style={{
+                            background:
+                              "radial-gradient(60% 100% at 50% 0%, rgba(244,63,94,0.16), transparent 70%)",
+                          }}
+                        />
+
+                        {/* Call state on the left, clock on the right — the two
+                            things you look for without reading. */}
+                        <div className="absolute inset-x-4 top-4 flex items-center justify-between">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] ${
+                              isConnected
+                                ? "bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400"
+                                : "bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300"
+                            }`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                isConnected ? "call-dot bg-red-500" : "bg-slate-400"
+                              }`}
+                            />
+                            {isConnected ? "Live" : "Dialling"}
+                          </span>
+
                           {isConnected && (
                             <span
-                              aria-hidden="true"
-                              className="absolute -inset-2 animate-ping rounded-full bg-rose-400/30"
-                            />
+                              className={`font-mono text-sm font-bold tabular-nums ${
+                                secondsLeft <= 30 ? "text-red-600" : "text-slate-500 dark:text-slate-300"
+                              }`}
+                            >
+                              {formatTime(secondsLeft)}
+                            </span>
                           )}
-                          <button
-                            type="button"
-                            onClick={toggleCall}
-                            disabled={connecting}
-                            data-testid="button-voice-call"
-                            aria-label={`End the call with the ${current.name} agent`}
-                            className={`relative grid h-20 w-20 place-items-center rounded-full text-white shadow-[0_16px_34px_-14px_rgba(244,63,94,0.62)] transition ${
-                              connecting ? `cursor-wait opacity-70 ${BRAND_FILL}` : `${BRAND_FILL} hover:brightness-105`
-                            }`}
-                          >
-                            {connecting ? (
-                              <Loader2 className="h-8 w-8 animate-spin" />
-                            ) : (
-                              <PhoneOff className="h-8 w-8" />
-                            )}
-                          </button>
                         </div>
 
-                        <p className="text-center text-sm font-bold text-slate-600 dark:text-slate-300">{statusText()}</p>
+                        {/* Who is on the line. The photo behind the card is
+                            gone, so the agent needs a face of its own. */}
+                        <div className="relative mt-4">
+                          {isConnected && (
+                            <>
+                              <span
+                                aria-hidden="true"
+                                className="absolute -inset-2 animate-ping rounded-full bg-rose-400/25"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="absolute -inset-2 animate-ping rounded-full bg-rose-400/15"
+                                style={{ animationDelay: "0.9s" }}
+                              />
+                            </>
+                          )}
 
+                          <div className="relative h-16 w-16 overflow-hidden rounded-full bg-rose-100 shadow-[0_10px_26px_-10px_rgba(244,63,94,0.5)] ring-2 ring-white dark:ring-zinc-800">
+                            {current.image ? (
+                              <img
+                                src={current.image.replace(/\.webp$/, "-640.webp")}
+                                alt=""
+                                style={{ objectPosition: current.focal ?? "center" }}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <span className="grid h-full w-full place-items-center">
+                                <current.icon className="h-6 w-6 text-red-500" />
+                              </span>
+                            )}
+                          </div>
+
+                          {connecting && (
+                            <span className="absolute inset-0 grid place-items-center rounded-full bg-white/70 dark:bg-zinc-900/70">
+                              <Loader2 className="h-6 w-6 animate-spin text-red-500" />
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="text-center">
+                          <p className="text-sm font-black text-slate-900 dark:text-white">{current.name}</p>
+                          <p className="text-[11px] font-semibold text-red-500">{current.badge}</p>
+                        </div>
+
+                        {/* Voice activity: a fast, tall throw while the agent
+                            talks, a slow shallow one while it waits on you. */}
+                        <div aria-hidden="true" className="flex h-8 items-end gap-1">
+                          {EQ_BARS.map((height, i) => (
+                            <span
+                              key={i}
+                              className={`w-1 rounded-full bg-gradient-to-t from-rose-400 to-red-500 ${
+                                isConnected ? "_eq-bar" : "opacity-40"
+                              }`}
+                              style={{
+                                height: `${height}%`,
+                                ["--eq-delay" as string]: `${i * 0.08}s`,
+                                ["--eq-speed" as string]: state === "speaking" ? "620ms" : "1500ms",
+                                ["--eq-peak" as string]: state === "speaking" ? "1" : "0.55",
+                              }}
+                            />
+                          ))}
+                        </div>
+
+                        <p className="text-center text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          {connecting ? "Allow microphone access when your browser asks" : statusText()}
+                        </p>
+
+                        <button
+                          type="button"
+                          onClick={toggleCall}
+                          disabled={connecting}
+                          data-testid="button-voice-call"
+                          aria-label={`End the call with the ${current.name} agent`}
+                          className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white px-5 py-2.5 text-xs font-bold text-red-600 shadow-sm transition hover:bg-rose-50 disabled:cursor-wait disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-red-400 dark:hover:bg-white/10"
+                        >
+                          <PhoneOff className="h-4 w-4" />
+                          End Call
+                        </button>
+
+                        {/* The two minutes, draining. */}
                         {isConnected && (
-                          <div
-                            className={`text-4xl font-black tabular-nums ${
-                              secondsLeft <= 30 ? "text-red-600" : "text-slate-900 dark:text-white"
-                            }`}
-                          >
-                            {formatTime(secondsLeft)}
+                          <div className="absolute inset-x-0 bottom-0 h-1 bg-slate-200/70 dark:bg-white/10">
+                            <div
+                              className={`h-full transition-[width] duration-1000 ease-linear ${
+                                secondsLeft <= 30 ? "bg-red-500" : "bg-gradient-to-r from-red-400 to-rose-500"
+                              }`}
+                              style={{ width: `${(secondsLeft / CALL_LIMIT) * 100}%` }}
+                            />
                           </div>
                         )}
                       </div>
@@ -696,10 +796,72 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                             only — desktop keeps the photo untouched. */}
                         <div aria-hidden="true" className="absolute inset-0 bg-white/35 sm:hidden dark:bg-black/40" />
 
+                        {/* The dial button, centred over the card. It is the one
+                            thing on this card worth pressing, so it sits in the
+                            middle of it rather than tucked into a corner panel:
+                            a glowing disc with rings running out of it, and the
+                            name of who it calls on a plate underneath. */}
+                        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 flex flex-col items-center gap-2.5 sm:bottom-8">
+                          <button
+                            type="button"
+                            onPointerDown={preWarmAudio}
+                            onClick={toggleCall}
+                            data-testid="button-voice-call"
+                            aria-label={`Call the ${current.name} agent`}
+                            className="pointer-events-auto group relative grid h-16 w-16 shrink-0 place-items-center rounded-full transition duration-300 hover:scale-110 sm:h-[4.5rem] sm:w-[4.5rem]"
+                          >
+                            {/* Rings running out of the button, then a soft
+                                halo, then the face itself. */}
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 animate-ping rounded-full bg-rose-400/40"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 animate-ping rounded-full bg-rose-400/25"
+                              style={{ animationDelay: "0.9s" }}
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="absolute -inset-3 rounded-full bg-rose-400/20 blur-md"
+                            />
+
+                            <span
+                              className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full text-white shadow-[0_14px_34px_-10px_rgba(244,63,94,0.75)] ring-[3px] ring-white/70 ${BRAND_SHEEN} ${
+                                state === "error" ? "bg-gradient-to-br from-rose-400 to-red-500" : BRAND_FILL
+                              }`}
+                            >
+                              <span className="relative transition-transform duration-300 group-hover:scale-110">
+                                {state === "error" ? (
+                                  <AlertCircle className="h-6 w-6" />
+                                ) : (
+                                  <Mic className="h-6 w-6" />
+                                )}
+                              </span>
+                            </span>
+                          </button>
+
+                          {/* Dark plate, because this label has to hold up over
+                              whatever the photo is doing behind it. */}
+                          <span
+                            className={`max-w-[90%] truncate rounded-full bg-slate-900/55 px-3 py-1 text-[11px] font-semibold text-white ${
+                              state === "error" ? "text-rose-200" : ""
+                            }`}
+                          >
+                            {state === "idle" ? (
+                              <>
+                                Tap to talk to <span className="font-bold text-rose-300">{current.name}</span>
+                              </>
+                            ) : (
+                              statusText()
+                            )}
+                          </span>
+                        </div>
+
                         <div
-                      key={`${current.id}-copy`}
-                      className="animate-panel-swap relative z-10 flex min-h-[17rem] flex-col px-5 pb-6 pt-5 sm:min-h-[20rem] sm:px-6"
-                    >
+                          key={`${current.id}-copy`}
+                          className="animate-panel-swap relative z-10 flex min-h-[17rem] flex-col px-5 pb-28 pt-5 sm:min-h-[20rem] sm:px-6 sm:pb-32"
+                        >
                           <div className="flex items-start justify-start">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-red-600 shadow-sm dark:bg-black/70">
                               <span className="call-dot h-1.5 w-1.5 rounded-full bg-red-600" />
@@ -716,59 +878,6 @@ export default function VoicePickerSection({ isUS = true, onBuildWebsite }: Prop
                           <p className="mt-3 line-clamp-2 max-w-[17rem] text-sm font-medium leading-6 text-slate-600 dark:text-slate-300">
                             {current.description}
                           </p>
-
-                          {/* The resting call bar: the button stacked over
-                              what it dials, sized to the pair so the photo
-                              keeps the rest of the card. Two rings pulse out
-                              of the button so the card reads as something to
-                              press rather than a picture. */}
-                          <div className="mt-4 flex w-fit max-w-full flex-col items-center gap-1.5 rounded-xl border border-rose-100 bg-gradient-to-b from-white to-rose-50/80 px-3.5 py-2.5 shadow-[0_12px_28px_-20px_rgba(244,63,94,0.6)] dark:border-white/10 dark:from-zinc-800/95 dark:to-zinc-900/95">
-                            <button
-                              type="button"
-                              onPointerDown={preWarmAudio}
-                              onClick={toggleCall}
-                              data-testid="button-voice-call"
-                              aria-label={`Call the ${current.name} agent`}
-                              className="group relative grid h-10 w-10 shrink-0 place-items-center rounded-full transition hover:scale-105"
-                            >
-                              {/* Radar rings. Transform and opacity only, so
-                                  they ride on the compositor; the global
-                                  reduced-motion rule stops them after one pass. */}
-                              <span
-                                aria-hidden="true"
-                                className="absolute inset-0 animate-ping rounded-full bg-rose-400/40"
-                              />
-                              <span
-                                aria-hidden="true"
-                                className="absolute inset-0 animate-ping rounded-full bg-rose-400/25"
-                                style={{ animationDelay: "0.9s" }}
-                              />
-
-                              <span
-                                className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full text-white ring-2 ring-white shadow-[0_8px_18px_-8px_rgba(244,63,94,0.62)] dark:ring-zinc-800 ${BRAND_SHEEN} ${
-                                  state === "error" ? "bg-gradient-to-br from-rose-400 to-red-500" : BRAND_FILL
-                                }`}
-                              >
-                                <span className="relative">
-                                  {state === "error" ? <AlertCircle className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-                                </span>
-                              </span>
-                            </button>
-
-                            <span
-                              className={`max-w-full truncate text-center text-[11px] font-semibold ${
-                                state === "error" ? "text-red-600" : "text-slate-500 dark:text-slate-400"
-                              }`}
-                            >
-                              {state === "idle" ? (
-                                <>
-                                  Tap to talk to <span className="text-red-600">{current.name}</span>
-                                </>
-                              ) : (
-                                statusText()
-                              )}
-                            </span>
-                          </div>
                         </div>
                       </>
                     )}
