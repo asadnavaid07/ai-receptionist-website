@@ -57,6 +57,50 @@ for (const t of RESIZE_TASKS) {
   }
 }
 
+// ─── Industry card photos: auto-generate the two responsive widths ───────
+// IndustriesSection renders each card photo through a srcSet built by rewriting
+// `foo.webp` into `foo-480.webp` / `foo-900.webp`, so a picture dropped into
+// public/industries without those two files renders nothing at all. Rather than
+// listing every photo in RESIZE_TASKS by hand, derive them: each base file in
+// the folder gets its pair, cropped to the card's 3:4 box.
+console.log('\nGenerating industry card variants...');
+const INDUSTRY_WIDTHS = [
+  // The three flagship cards: a 3:4 portrait box.
+  { w: 480, h: 640, q: 72, suffix: '-480' },
+  { w: 900, h: 1200, q: 74, suffix: '-900' },
+  // The secondary nav cards: a 4:3 thumbnail off the same photo.
+  { w: 640, h: 480, q: 76, suffix: '-nav' },
+];
+const industryDir = path.join(publicDir, 'industries');
+let industryVariants = 0;
+
+if (fs.existsSync(industryDir)) {
+  const bases = fs
+    .readdirSync(industryDir)
+    .filter((f) => f.endsWith('.webp') && !/-(480|900|nav)\.webp$/.test(f));
+
+  for (const base of bases) {
+    for (const v of INDUSTRY_WIDTHS) {
+      const dest = path.join(industryDir, base.replace(/\.webp$/, `${v.suffix}.webp`));
+      if (fs.existsSync(dest)) continue;
+      try {
+        // `cover` + `attention` keeps the subject in frame. These are portrait
+        // photos of a person at a desk, and the `inside` fit used above would
+        // letterbox them instead of filling the card.
+        await sharp(path.join(industryDir, base))
+          .resize(v.w, v.h, { fit: 'cover', position: 'attention' })
+          .webp({ quality: v.q })
+          .toFile(dest);
+        const kb = Math.round(fs.statSync(dest).size / 1024);
+        console.log(`✓ industries/${path.basename(dest)} (${kb} KiB)`);
+        industryVariants++;
+      } catch (err) {
+        console.warn(`⚠ failed industries/${path.basename(dest)}: ${err.message}`);
+      }
+    }
+  }
+}
+
 // ─── Convert remaining PNG/JPG → WebP (full-size, skip if exists) ─────────────
 console.log('\nConverting remaining images to WebP...');
 const images = await glob('**/*.{png,jpg,jpeg}', {
@@ -83,4 +127,4 @@ for (const imgPath of images) {
   }
 }
 
-console.log(`\nDone. Resized: ${resized} | Converted: ${converted} | Skipped: ${skipped}`);
+console.log(`\nDone. Resized: ${resized} | Industry: ${industryVariants} | Converted: ${converted} | Skipped: ${skipped}`);
