@@ -638,10 +638,26 @@ function DeferredToaster() {
   return <Suspense fallback={null}><Toaster /></Suspense>;
 }
 
+/* The site-wide red bloom (see `.dark body::before` in index.css) sits behind
+   every page. Articles are long-form reading and the wash over the header and
+   hero is a distraction there, so blog routes carry a flag that switches it
+   off. Done by route rather than inside BlogHero, because 32 of the 171 posts
+   do not use that component. */
+function BloomManager() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const isBlog = /^\/(?:[a-z]{2}\/)?blog(?:\/|$)/.test(location);
+    document.documentElement.classList.toggle("no-site-bloom", isBlog);
+    return () => document.documentElement.classList.remove("no-site-bloom");
+  }, [location]);
+  return null;
+}
+
 export default function App() {
   const [location] = useLocation();
   return (
     <>
+      <BloomManager />
       <CanonicalManager />
       <ScrollToTop />
       <LangManager />

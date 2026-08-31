@@ -24,6 +24,7 @@ const headings = [
   { id: "trends", title: "Key 2026 Trends" },
   { id: "why-switching", title: "Why Small Businesses Switch" },
   { id: "how-we-test", title: "How We Test These Tools" },
+  { id: "why-trust-us", title: "Why You Can Trust Us" },
   { id: "best-tools", title: "The Best Tools in 2026" },
   { id: "how-to-choose", title: "How to Choose the Right Tool" },
   { id: "setup", title: "Set Up Your First AI Schedule" },
@@ -334,6 +335,28 @@ export default function BestAISchedulingAssistantSoftware() {
                 </p>
                 <p>
                   And where a tool claimed to save hours per week, we looked for evidence beyond the marketing page, since that specific claim is the easiest one in this category to make and the hardest one to actually verify.
+                </p>
+                <h2 id="why-trust-us">Why You Can Trust Us</h2>
+                <p>
+                  We wrote this guide the same way we'd want to read one: by actually using the tools long enough to find their rough edges, not by rewording feature pages.
+                </p>
+                <p>
+                  <strong className="text-black dark:text-white">Hands-on, not desk research.</strong> Every tool in this guide was connected to a real, messy calendar and ran through a full working week before we wrote a word about it. Rankings here come from what broke, what needed manual cleanup, and what genuinely ran itself, not from a vendor's demo or spec sheet.
+                </p>
+                <p>
+                  <strong className="text-black dark:text-white">Independent recommendations.</strong> Our picks reflect which tool fits which specific problem, not which one pays the most for placement. When we mention <Link href="/solutions/smart-scheduling" className={link}>Callacy</Link>, our own product, we say so plainly, and we still point you toward Reclaim, Motion, Calendly, Trevor AI, or Cal.com whenever one of those is the better fit for your actual bottleneck.
+                </p>
+                <p>
+                  <strong className="text-black dark:text-white">Domain experience, not generic AI commentary.</strong> This guide is written by someone who works daily on AI voice agents and phone automation for small businesses, so the client-facing scheduling gap discussed throughout isn't theoretical, it's the specific problem we spend our time on.
+                </p>
+                <p>
+                  <strong className="text-black dark:text-white">Sourced, dated claims.</strong> Pricing, category shifts, and events like Clockwise's shutdown are described as of this article's publish date and are checked against current vendor pricing pages and public reporting rather than memory or assumption.
+                </p>
+                <p>
+                  <strong className="text-black dark:text-white">We tell you when a tool isn't the answer.</strong> Several sections above exist specifically to talk you out of over-automating or picking a category that doesn't match your actual leak. A guide that only ever says "buy this" isn't independent, so we've tried not to write one.
+                </p>
+                <p>
+                  <strong className="text-black dark:text-white">Open to correction.</strong> Software pricing and features change quickly. If something in this guide is out of date, we'd rather hear about it and fix it than leave it standing.
                 </p>
 
                 <h2 id="best-tools">The Best AI Scheduling Tools for Small Business in 2026</h2>

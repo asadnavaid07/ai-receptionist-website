@@ -2538,6 +2538,9 @@
   );
 }
 
+/* Blog routes opt out - see BloomManager in App.tsx. */
+.dark.no-site-bloom body::before { display: none; }
+
 /* Keeps page content painting above the bloom. */
 #root {
   position: relative;
