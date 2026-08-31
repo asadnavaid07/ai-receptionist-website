@@ -269,6 +269,7 @@ type PanelIndustry = {
   caption: string;
   photo: string;
   href: string;
+  icon: LucideIcon;
 };
 
 function formatTime(seconds: number) {
@@ -280,6 +281,12 @@ function formatTime(seconds: number) {
 
 /* Bar heights for the waveform. Fixed rather than random so the shape is the
    same on every render and between server and client. */
+/* What the agent is doing at each point in a call. Shown as an activity
+   strip on the stage, and only animated while a clip is actually playing -
+   an idle console shows the first step at rest rather than miming work that
+   is not happening. */
+const CALL_STEPS = ["Listening", "Understanding", "Acting", "Responding"];
+
 const WAVE_BARS = [
   38, 62, 45, 80, 55, 96, 70, 48, 88, 60, 34, 72, 92, 52, 66, 40, 84, 58, 74,
   46, 90, 64, 36, 78, 56, 68, 44, 86, 50, 76,
@@ -348,12 +355,18 @@ function IndustryConsole({
       />
 
       <div
-        className={`relative h-full overflow-hidden rounded-3xl border bg-white shadow-lg shadow-slate-900/5 transition-colors duration-700 dark:bg-white/[0.03] ${
+        className={`relative h-full overflow-hidden rounded-3xl border bg-white shadow-lg shadow-slate-900/5 transition-[border-color,box-shadow] duration-700 hover:shadow-xl dark:bg-white/[0.03] ${
           playing
             ? "border-red-300 dark:border-red-500/40"
             : "border-slate-200 dark:border-white/10"
         }`}
       >
+        {/* Lit top edge, the same device the sections use. */}
+        <span
+          aria-hidden
+          className="_ind-edge pointer-events-none absolute inset-x-8 top-0 z-10 h-px bg-gradient-to-r from-transparent via-red-500/70 to-transparent"
+        />
+
         <div className="grid sm:grid-cols-[minmax(0,190px)_minmax(0,1fr)]">
           {/* ── Rail ── */}
           <div className="border-b border-slate-200 bg-slate-50/70 sm:border-b-0 sm:border-r dark:border-white/10 dark:bg-white/[0.02]">
@@ -370,12 +383,12 @@ function IndustryConsole({
               {items.map((item, i) => {
                 const isActive = i === active;
                 return (
-                  <li key={item.href}>
+                  <li key={item.href} className="_ind-row" style={{ animationDelay: `${i * 30}ms` }}>
                     <button
                       type="button"
                       aria-current={isActive}
                       onClick={() => select(i)}
-                      className={`relative flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-3 pr-2 text-left transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                      className={`group/row relative flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-3 pr-2 text-left transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                         isActive
                           ? "bg-white font-semibold text-slate-900 shadow-sm dark:bg-white/10 dark:text-white"
                           : "font-medium text-slate-700 hover:translate-x-0.5 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
@@ -388,8 +401,16 @@ function IndustryConsole({
                           isActive ? "h-5 opacity-100" : "h-0 opacity-0"
                         }`}
                       />
-                      <span className="w-4 shrink-0 text-[11px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">
-                        {i + 1}
+                      <span className="relative flex w-4 shrink-0 items-center justify-center">
+                        <span className="text-[11px] font-semibold tabular-nums text-slate-400 transition-all duration-300 group-hover/row:scale-0 group-hover/row:opacity-0 dark:text-slate-500">
+                          {i + 1}
+                        </span>
+                        {/* Swaps in under the cursor - the row answers before
+                            it is even clicked. */}
+                        <span
+                          aria-hidden
+                          className="absolute h-1.5 w-1.5 scale-0 rounded-full bg-red-500 opacity-0 transition-all duration-300 group-hover/row:scale-100 group-hover/row:opacity-100"
+                        />
                       </span>
                       <span className="truncate text-[13px]">{item.name}</span>
                       {isActive && playing && (
@@ -412,9 +433,13 @@ function IndustryConsole({
 
           {/* ── Stage ── */}
           <div className="flex flex-col p-4">
+            {/* The photo is the surface now, not a thumbnail with text stacked
+                underneath it. Title, caption and the activity strip sit on a
+                scrim over the lower third, which is what makes the stage read
+                as one screen rather than three separate blocks. */}
             <div className="relative overflow-hidden rounded-xl ring-1 ring-black/5 dark:ring-white/10">
               <Link href={current.href}>
-                <a className="group block">
+                <a className="_ind-kb group block transform-gpu">
                   <img
                     key={current.photo}
                     src={`/industries/${current.photo}-nav.webp`}
@@ -423,16 +448,23 @@ function IndustryConsole({
                     decoding="async"
                     width={640}
                     height={480}
-                    className="_ind-photo aspect-[16/9] w-full transform-gpu object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.03]"
+                    className="_ind-photo aspect-[5/4] w-full transform-gpu object-cover sm:aspect-[4/3]"
                   />
                 </a>
               </Link>
 
               {/* Live pill, so the photo is not just a static picture. */}
-              <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 backdrop-blur-md">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
+              <div className="_ind-livepill pointer-events-none absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 backdrop-blur-md">
+                {/* A three-bar equaliser rather than a dot - it says "audio" in
+                    a way a pulsing circle does not. */}
+                <span className="flex items-end gap-[2px]" aria-hidden>
+                  {[0, 1, 2].map((b) => (
+                    <span
+                      key={b}
+                      className="_wave h-2 w-[2px] rounded-full bg-red-400"
+                      style={{ animationDelay: `${b * 150}ms` }}
+                    />
+                  ))}
                 </span>
                 <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/90">
                   Answering
@@ -445,27 +477,141 @@ function IndustryConsole({
                   <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </Link>
-            </div>
 
-            <h4 className="mt-3 text-center text-base font-bold text-slate-900 dark:text-white">
-              {current.name}
-            </h4>
-            <p className="mt-0.5 line-clamp-2 text-center text-xs leading-snug text-slate-500 sm:text-[13px] dark:text-slate-400">
-              {current.caption}
-            </p>
+              {/* Corner brackets. Four hairlines, no extra elements beyond
+                  these two spans, framing the stage like a viewfinder. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute left-2.5 top-2.5 h-5 w-5 rounded-tl-md border-l-2 border-t-2 border-white/25"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute bottom-2.5 right-2.5 h-5 w-5 rounded-br-md border-b-2 border-r-2 border-white/25"
+              />
+
+              {/* Scrim, so the copy below holds up over any of the photos. */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25" />
+              {/* Red grade on arrival, clearing as the photo settles - the
+                  sector change gets a colour beat, not just a cross-fade. */}
+              <span
+                key={`grade-${current.photo}`}
+                aria-hidden
+                className="_ind-grade pointer-events-none absolute inset-0 bg-red-600 mix-blend-color"
+              />
+
+              {/* Scan sweep, travelling the frame on a loop. */}
+              <span
+                aria-hidden
+                className="_ind-scan pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-white/10 to-transparent"
+              />
+
+              {/* Vignette, so the frame reads as a screen rather than a flat
+                  crop pasted onto the card. */}
+              <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_20px_rgba(0,0,0,0.35)]" />
+
+              {/* Keyed on the sector so React remounts it and the entry
+                  animation replays - otherwise the text would swap instantly
+                  under a photo that is still cross-fading. */}
+              {/* The copy floats in its own glass card rather than sitting
+                  straight on the photograph. It gives the text a guaranteed
+                  contrast floor on any picture, and reads as a panel on a
+                  screen instead of a caption burnt into the image. */}
+              <div
+                key={current.photo}
+                className="_ind-rise absolute inset-x-3 bottom-3 overflow-hidden rounded-2xl border border-white/15 bg-black/45 p-3.5 shadow-lg shadow-black/30 backdrop-blur-xl"
+              >
+                {/* Refraction streak, one pass per sector change. */}
+                <span
+                  aria-hidden
+                  className="_ind-streak pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent"
+                />
+
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="_ind-eyebrow flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">
+                    Sector
+                    {/* Rolls up out of the mask when the sector changes. */}
+                    <span className="inline-flex h-[10px] overflow-hidden leading-[10px]">
+                      <span className="_ind-roll tabular-nums text-white/70">
+                        {String(active + 1).padStart(2, "0")}
+                      </span>
+                    </span>
+                  </span>
+                  <span aria-hidden className="_ind-rule h-px flex-1 origin-left bg-gradient-to-r from-white/25 to-transparent" />
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  {/* The sector's own icon, so the stage is tied to the rail
+                      selection by more than the photograph. */}
+                  <span className="_ind-ring _ind-pop flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-rose-600 shadow-md shadow-red-900/40">
+                    <current.icon className="h-4 w-4 text-white" strokeWidth={2} />
+                  </span>
+                  {/* Split so each letter can carry its own delay. The
+                      wrapper keeps `truncate` working - the spans are
+                      inline-block inside a nowrap, overflow-hidden line. */}
+                  <h4
+                    className="min-w-0 truncate text-lg font-bold leading-tight text-white"
+                    aria-label={current.name}
+                  >
+                    {current.name.split("").map((ch, ci) => (
+                      <span
+                        key={ci}
+                        aria-hidden
+                        className="_ind-char inline-block"
+                        style={{ animationDelay: `${160 + ci * 26}ms` }}
+                      >
+                        {ch === " " ? "\u00a0" : ch}
+                      </span>
+                    ))}
+                  </h4>
+                </div>
+
+                <p className="_ind-caption mt-1.5 line-clamp-2 text-xs leading-snug text-white/55">
+                  {current.caption}
+                </p>
+
+                {/* Activity rail. A connector line runs behind the four steps
+                    and the highlight walks them while a clip plays, resting on
+                    the first when nothing does. */}
+                <div className="relative mt-3 flex items-center justify-between">
+                  <span aria-hidden className="absolute inset-x-2 top-[5px] h-px overflow-hidden bg-white/15">
+                    {/* Pulse running the line, so the rail reads as a signal
+                        path rather than four separate dots. */}
+                    <span className="_ind-pulse absolute inset-y-0 -left-1/4 w-1/4 bg-gradient-to-r from-transparent via-red-400 to-transparent" />
+                  </span>
+                  {CALL_STEPS.map((step, i) => (
+                    <span key={step} className="relative flex flex-1 flex-col items-center gap-1.5">
+                      <span
+                        className="_ind-step h-2.5 w-2.5 rounded-full border border-white/25 bg-white/15"
+                        style={{ animationDelay: `${i * 900}ms` }}
+                      />
+                      <span
+                        className="_ind-step-label text-[8px] font-bold uppercase tracking-[0.1em] text-white/35"
+                        style={{ animationDelay: `${i * 900}ms` }}
+                      >
+                        {step}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
 
             {/* Waveform doubles as the scrubber: an invisible range input sits
                 over the bars, so they are draggable and keyboard-operable. */}
             {/* One bar, rather than a times row, a waveform row and a pill
                 floating beneath them. Transport left, the waveform doing double
                 duty as the scrubber, elapsed time right. */}
-            <div className="mt-3 flex items-center gap-2 rounded-2xl bg-slate-800 px-2.5 py-2 shadow-lg sm:mt-4 sm:gap-3 sm:px-3 sm:py-2.5 shadow-slate-900/15 dark:bg-white/[0.08]">
+            <div
+              className={`mt-3 flex items-center gap-3 rounded-2xl border bg-slate-100 px-3 py-2.5 shadow-lg shadow-slate-900/10 transition-colors duration-700 sm:mt-4 sm:gap-3.5 sm:px-4 sm:py-3 dark:bg-white/[0.08] dark:shadow-slate-900/15 ${
+                playing ? "border-red-400" : "border-slate-200 dark:border-transparent"
+              }`}
+            >
               <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={() => select(active - 1)}
                   aria-label="Previous industry"
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-white/55 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition-colors duration-300 hover:bg-slate-900/5 hover:text-slate-900 dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white"
                 >
                   <SkipBack className="h-3.5 w-3.5 fill-current" />
                 </button>
@@ -473,8 +619,16 @@ function IndustryConsole({
                   type="button"
                   onClick={toggle}
                   aria-label={playing ? "Pause sample call" : "Play sample call"}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-red-500 to-red-700 text-white shadow-[0_4px_14px_-2px_rgba(220,38,38,0.75)] sm:h-10 sm:w-10 transition-transform duration-300 hover:scale-105 active:scale-95"
+                  className={`relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-red-500 to-red-700 text-white shadow-[0_4px_14px_-2px_rgba(220,38,38,0.75)] sm:h-10 sm:w-10 transition-transform duration-300 hover:scale-105 active:scale-95 ${playing ? "" : "_ind-breathe"}`}
                 >
+                  {/* Halo, so the button reads as live rather than just
+                      swapping its glyph. */}
+                  {playing && (
+                    <span
+                      aria-hidden
+                      className="_ind-halo absolute inset-0 rounded-full ring-2 ring-red-500/60"
+                    />
+                  )}
                   {playing ? (
                     <Pause className="h-4 w-4 fill-current" />
                   ) : (
@@ -485,7 +639,7 @@ function IndustryConsole({
                   type="button"
                   onClick={() => select(active + 1)}
                   aria-label="Next industry"
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-white/55 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition-colors duration-300 hover:bg-slate-900/5 hover:text-slate-900 dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white"
                 >
                   <SkipForward className="h-3.5 w-3.5 fill-current" />
                 </button>
@@ -494,20 +648,29 @@ function IndustryConsole({
               {/* The waveform is the scrubber: an invisible range input sits
                   over the bars, so they are draggable and keyboard-operable. */}
               <div className="relative min-w-0 flex-1">
-                <div className="flex h-6 items-end gap-[2px] overflow-hidden sm:h-7 sm:gap-[3px]" aria-hidden>
+                <div className="flex h-7 items-end gap-[2px] overflow-hidden sm:h-8 sm:gap-[3px]" aria-hidden>
                   {WAVE_BARS.map((h, i) => {
                     const played = (i / WAVE_BARS.length) * 100 <= progress;
                     return (
                       <span
                         key={i}
-                        className={`_wave w-[3px] shrink-0 rounded-full transition-colors duration-300 ${
-                          played ? "bg-red-400" : "bg-white/20"
+                        className={`_wave w-[3px] shrink-0 rounded-full transition-colors duration-500 ${
+                          played
+                            ? "bg-gradient-to-t from-red-600 to-red-400"
+                            : "bg-gradient-to-t from-slate-900/15 to-slate-900/35 dark:from-white/15 dark:to-white/40"
                         }`}
-                        style={{ height: `${h}%`, animationDelay: `${(i % 6) * 120}ms` }}
+                        style={{ height: `${h}%`, animationDelay: `${i * 28}ms` }}
                       />
                     );
                   })}
                 </div>
+                {/* Playhead. Positioned rather than animated, so it tracks
+                    the audio exactly instead of drifting from it. */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute top-0 h-full w-[2px] rounded-full bg-red-400 shadow-[0_0_8px_2px_rgba(248,113,113,0.55)] transition-opacity duration-300"
+                  style={{ left: `${progress}%`, opacity: progress > 0 ? 1 : 0 }}
+                />
                 <input
                   type="range"
                   min={0}
@@ -524,7 +687,7 @@ function IndustryConsole({
                 />
               </div>
 
-              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-white/55">
+              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-white/55">
                 {formatTime(time)} / {formatTime(duration)}
               </span>
             </div>
@@ -639,6 +802,7 @@ export default function IndustriesSection({ isUS }: Props) {
       caption: i.subtitle,
       photo: i.image.replace("/industries/", "").replace(".webp", ""),
       href: i.href,
+      icon: i.icon,
     })),
     ...navIndustries
       .filter((i) => Boolean(i.photo))
@@ -647,6 +811,7 @@ export default function IndustriesSection({ isUS }: Props) {
         caption: i.description,
         photo: i.photo as string,
         href: i.href,
+        icon: i.icon,
       })),
   ];
 
@@ -677,12 +842,21 @@ export default function IndustriesSection({ isUS }: Props) {
           0%, 100% { transform: scaleY(0.35); }
           50%      { transform: scaleY(1); }
         }
+        /* Two amplitudes: a slow shallow idle so the console is alive the
+           moment it is on screen, and the taller faster beat once audio runs.
+           Everything used to be gated on '_is-playing', which left the stage
+           motionless until someone pressed play. */
+        @keyframes _waveIdle {
+          0%, 100% { transform: scaleY(0.45); }
+          50%      { transform: scaleY(1); }
+        }
         ._wave {
           transform-origin: bottom;
-          animation: _waveBeat 1s ease-in-out infinite;
-          animation-play-state: paused;
+          animation: _waveIdle 1.8s ease-in-out infinite;
+          will-change: transform;
         }
         ._is-playing ._wave,
+        ._ind-rail ._wave { animation: _waveBeat 1s ease-in-out infinite; }
 
         /* The photo cross-fades when the sector changes, so switching does not
            flash a hard cut. Keyed on the file name in the JSX, so React
@@ -690,6 +864,155 @@ export default function IndustriesSection({ isUS }: Props) {
         @keyframes _indFade { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
         ._ind-photo { animation: _indFade 700ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 
+
+        /* Slow drift on the photo while a clip plays, so the stage is not
+           a frozen still for a minute at a time. Paused when idle, and
+           transform-only so it stays on the compositor. */
+        @keyframes _indKenBurns {
+          from { transform: scale(1); }
+          to   { transform: scale(1.06); }
+        }
+        ._ind-kb { animation: _indKenBurns 18s ease-in-out infinite alternate; }
+        ._is-playing ._ind-kb { animation-duration: 11s; }
+
+        /* Title and caption enter with the photo rather than snapping. */
+        @keyframes _indRise {
+          from { opacity: 0; transform: translateY(6px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        ._ind-rise { animation: _indRise 500ms cubic-bezier(0.4, 0, 0.2, 1) both 120ms; }
+
+        /* Halo around the play button. */
+        @keyframes _indHalo {
+          0%   { transform: scale(1);    opacity: .7; }
+          100% { transform: scale(1.45); opacity: 0; }
+        }
+        ._ind-halo { animation: _indHalo 1.6s ease-out infinite; }
+
+        /* Rail rows deal in on first paint rather than all appearing at once. */
+        @keyframes _indRowIn {
+          from { opacity: 0; transform: translateX(-6px); }
+          to   { opacity: 1; transform: translateX(0); }
+        }
+        ._ind-row { animation: _indRowIn 420ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+        /* Ambient drift on the section's background orbs. */
+        @keyframes _indFloat {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50%      { transform: translate3d(0, -22px, 0) scale(1.08); }
+        }
+        ._ind-orb { animation: _indFloat 16s ease-in-out infinite; }
+        ._ind-orb-slow { animation: _indFloat 22s ease-in-out infinite reverse; }
+
+        /* Activity strip. Each chip lights in turn on a 3.6s loop, offset
+           by its own delay, so the highlight walks the row. Paused unless a
+           clip is playing - the console should not mime work it is not doing. */
+        @keyframes _indStepDot {
+          0%, 22%   { background: rgb(239,68,68); border-color: rgba(248,113,113,.9); transform: scale(1.25); box-shadow: 0 0 0 4px rgba(239,68,68,.18); }
+          34%, 100% { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.25); transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+        }
+        @keyframes _indStepLabel {
+          0%, 22%   { color: rgba(255,255,255,.95); }
+          34%, 100% { color: rgba(255,255,255,.35); }
+        }
+        ._ind-step { animation: _indStepDot 4.4s linear infinite; }
+        ._ind-step-label { animation: _indStepLabel 4.4s linear infinite; }
+        /* Quicker once a clip runs, so playback still changes the tempo. */
+        ._is-playing ._ind-step,
+        ._is-playing ._ind-step-label { animation-duration: 3s; }
+
+        /* Scan sweep down the frame. One translated element, so it lives on
+           its own compositor layer and costs nothing to leave running. */
+        @keyframes _indScan {
+          0%       { transform: translateY(-120%); opacity: 0; }
+          15%, 55% { opacity: 1; }
+          100%     { transform: translateY(520%); opacity: 0; }
+        }
+        ._ind-scan { animation: _indScan 7s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+        @keyframes _indRing {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,.5); }
+          50%      { box-shadow: 0 0 0 7px rgba(239,68,68,0); }
+        }
+        ._ind-ring { animation: _indRing 2.8s ease-out infinite; }
+
+        /* Highlight travelling the console's top edge. */
+        @keyframes _indEdge {
+          0%   { transform: translateX(-60%); opacity: 0; }
+          20%, 70% { opacity: 1; }
+          100% { transform: translateX(60%); opacity: 0; }
+        }
+        ._ind-edge { animation: _indEdge 5.5s ease-in-out infinite; }
+
+        /* Play button breathes while idle. It stops on playback - the button
+           should stop asking once you have done the thing. */
+        @keyframes _indBreathe {
+          0%, 100% { transform: scale(1);    box-shadow: 0 4px 14px -2px rgba(220,38,38,.75), 0 0 0 0 rgba(239,68,68,.45); }
+          50%      { transform: scale(1.06); box-shadow: 0 4px 14px -2px rgba(220,38,38,.75), 0 0 0 8px rgba(239,68,68,0); }
+        }
+        ._ind-breathe { animation: _indBreathe 2.4s ease-in-out infinite; }
+
+        /* Eyebrow lands a beat after the card. */
+        ._ind-eyebrow { animation: _indRise 500ms cubic-bezier(0.4, 0, 0.2, 1) both 260ms; }
+
+        /* The live pill breathes with its equaliser. */
+        @keyframes _indLivePill {
+          0%, 100% { border-color: rgba(255,255,255,.20); }
+          50%      { border-color: rgba(248,113,113,.55); }
+        }
+        ._ind-livepill { animation: _indLivePill 2.6s ease-in-out infinite; }
+
+        /* Eyebrow rule draws in from the left. */
+        @keyframes _indRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        ._ind-rule { animation: _indRule 700ms cubic-bezier(0.4, 0, 0.2, 1) both 220ms; }
+
+        /* Sector icon pops in when the sector changes. */
+        @keyframes _indPop {
+          0%   { transform: scale(0.5) rotate(-14deg); opacity: 0; }
+          60%  { transform: scale(1.08) rotate(3deg);  opacity: 1; }
+          100% { transform: scale(1) rotate(0deg);     opacity: 1; }
+        }
+        ._ind-pop { animation: _indPop 620ms cubic-bezier(0.34, 1.4, 0.5, 1) both 80ms; }
+
+        /* Caption follows the title in. */
+        ._ind-caption { animation: _indRise 500ms cubic-bezier(0.4, 0, 0.2, 1) both 320ms; }
+
+        /* Pulse travelling the step rail's connector line. */
+        @keyframes _indPulse {
+          0%   { transform: translateX(0); opacity: 0; }
+          15%, 70% { opacity: 1; }
+          100% { transform: translateX(500%); opacity: 0; }
+        }
+        ._ind-pulse { animation: _indPulse 3.2s ease-in-out infinite; }
+
+        /* Per-letter reveal on the sector name. */
+        @keyframes _indChar {
+          from { opacity: 0; transform: translateY(0.5em) rotate(4deg); }
+          to   { opacity: 1; transform: translateY(0) rotate(0deg); }
+        }
+        ._ind-char { animation: _indChar 420ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+        /* Odometer roll on the sector number. */
+        @keyframes _indRoll {
+          from { transform: translateY(100%); opacity: 0; }
+          to   { transform: translateY(0); opacity: 1; }
+        }
+        ._ind-roll { display: inline-block; animation: _indRoll 520ms cubic-bezier(0.34, 1.3, 0.5, 1) both 300ms; }
+
+        /* One refraction pass across the card per sector change. */
+        @keyframes _indStreak {
+          0%   { transform: translateX(0) skewX(-12deg); opacity: 0; }
+          25%  { opacity: 1; }
+          100% { transform: translateX(320%) skewX(-12deg); opacity: 0; }
+        }
+        ._ind-streak { animation: _indStreak 1.1s cubic-bezier(0.4, 0, 0.2, 1) both 200ms; }
+
+        /* Red grade that clears as the new photo settles. */
+        @keyframes _indGrade {
+          from { opacity: 0.85; }
+          to   { opacity: 0; }
+        }
+        ._ind-grade { animation: _indGrade 900ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 
         ._ind-rail { scrollbar-width: thin; scrollbar-color: rgba(100,116,139,.35) transparent; }
         ._ind-rail::-webkit-scrollbar { width: 6px; }
@@ -699,6 +1022,13 @@ export default function IndustriesSection({ isUS }: Props) {
         @media (prefers-reduced-motion: reduce) {
           ._wave { animation: none; transform: scaleY(0.6); }
           ._ind-photo { animation: none; }
+          ._ind-kb, ._ind-rise, ._ind-halo { animation: none; }
+          ._ind-row, ._ind-orb, ._ind-orb-slow { animation: none; }
+          ._ind-step, ._ind-step-label, ._ind-scan, ._ind-ring { animation: none; }
+          ._ind-edge, ._ind-breathe, ._ind-eyebrow, ._ind-livepill { animation: none; }
+          ._ind-rule, ._ind-pop, ._ind-caption, ._ind-pulse { animation: none; }
+          ._ind-char, ._ind-roll, ._ind-streak { animation: none; }
+          ._ind-grade { animation: none; opacity: 0; }
         }
       `}</style>
 
