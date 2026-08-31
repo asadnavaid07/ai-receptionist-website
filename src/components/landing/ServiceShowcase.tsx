@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
-import { Bot, LayoutDashboard, Mail, MessageSquareText, PhoneCall, ReceiptText, Share2, Sparkles } from "lucide-react";
+import { Bot, Mail, MessageSquareText, PhoneCall, ReceiptText, Share2, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
   AbandonedChatVisual,
@@ -29,34 +29,15 @@ type ServiceTab = {
   /* Shown in the stacked mobile grid, where the full label will not fit. */
   short: string;
   icon: LucideIcon;
-  /* Every other tab argues with a pair of animated panels. CRM is a still of
-     the product itself, so it carries an image instead and renders through its
-     own branch below. */
-  image?: { light: string; dark: string; alt: string };
-  /* Phones only. The desktop layout already shows the dashboard elsewhere, and
-     the tab row is a single fitted line at lg - a seventh entry would break it. */
-  mobileOnly?: boolean;
-  Visual?: () => JSX.Element;
-  LeftVisual?: () => JSX.Element;
-  leftLabel?: string;
+  Visual: () => JSX.Element;
+  LeftVisual: () => JSX.Element;
+  leftLabel: string;
   /* The left panel is normally the problem half and wears the warning palette.
      "brand" marks the exception: two halves of one job rather than a contrast. */
   leftTone?: "brand" | "warning";
 };
 
 const serviceTabs: ServiceTab[] = [
-  {
-    id: "crm",
-    label: "Callacy CRM",
-    short: "CRM",
-    icon: LayoutDashboard,
-    mobileOnly: true,
-    image: {
-      light: "/dash/whitedash.webp",
-      dark: "/dash/blackdash.webp",
-      alt: "The Callacy CRM dashboard",
-    },
-  },
   {
     id: "phone",
     label: "AI Phone Answering",
@@ -121,17 +102,7 @@ const serviceTabs: ServiceTab[] = [
 
 export default function ServiceShowcase() {
   const shouldReduce = useShouldReduceAnimations();
-  /* CRM leads on phones and is skipped on desktop, where its tab is hidden.
-     Decided in the initialiser rather than an effect so desktop never mounts
-     the CRM panel for a frame first. Safe to read matchMedia here: the app
-     client-renders through createRoot, so there is no server markup to match. */
-  const [active, setActive] = useState(() => {
-    const firstReachable = serviceTabs.find((t) => !t.mobileOnly)!.id;
-    if (typeof window === "undefined") return firstReachable;
-    return window.matchMedia("(min-width: 1024px)").matches
-      ? firstReachable
-      : serviceTabs[0].id;
-  });
+  const [active, setActive] = useState(serviceTabs[0].id);
   const current = serviceTabs.find((tab) => tab.id === active) ?? serviceTabs[0];
   const { Visual, LeftVisual } = current;
   const leftIsBrand = current.leftTone === "brand";
@@ -140,21 +111,6 @@ export default function ServiceShowcase() {
      the section is reached instead of when the page loads — otherwise anyone
      who scrolls down to it arrives after the story has already finished.
      Switching tabs replays it, because the panels are keyed on the tab id. */
-  /* The CRM tab has no button above lg, so a viewport that grows past that
-     - a rotated tablet, a resized window - would strand the reader on a panel
-     they can no longer switch away from. Send them back to the first tab that
-     is actually reachable. */
-  useEffect(() => {
-    if (!current.mobileOnly) return;
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const sync = () => {
-      if (mq.matches) setActive(serviceTabs.find((t) => !t.mobileOnly)!.id);
-    };
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, [current.mobileOnly]);
-
   const sectionRef = useRef<HTMLElement>(null);
   const [started, setStarted] = useState(false);
 
@@ -223,15 +179,8 @@ export default function ServiceShowcase() {
               role="tablist"
               aria-label="Explore what Callacy handles"
             >
-              {serviceTabs.map(({ id, label, short, icon: Icon, mobileOnly }, i) => {
+              {serviceTabs.map(({ id, label, short, icon: Icon }) => {
                 const isActive = id === active;
-                /* Seven tabs below lg. Three on the first row, four on the
-                   second - the basis is derived from the gap so the row always
-                   fills exactly: three items span two gaps, four span three. */
-                const basis =
-                  i < 3
-                    ? "basis-[calc((100%-1rem)/3)] sm:basis-[calc((100%-1.5rem)/3)]"
-                    : "basis-[calc((100%-1.5rem)/4)] sm:basis-[calc((100%-2.25rem)/4)]";
 
                 return (
                   <button
@@ -240,7 +189,7 @@ export default function ServiceShowcase() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActive(id)}
-                    className={`${mobileOnly ? "lg:hidden" : ""} ${basis} group relative flex min-w-0 shrink-0 grow-0 flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3.5 text-xs font-bold transition sm:flex-row sm:gap-2.5 sm:px-3 sm:py-3 sm:text-sm lg:-mb-px lg:basis-auto lg:rounded-b-none lg:border-b-0 lg:px-4 lg:py-3 ${
+                    className={`group relative flex min-w-0 shrink-0 grow-0 basis-[calc((100%-1rem)/3)] flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3.5 text-xs font-bold transition sm:basis-[calc((100%-1.5rem)/3)] sm:flex-row sm:gap-2.5 sm:px-3 sm:py-3 sm:text-sm lg:-mb-px lg:basis-auto lg:rounded-b-none lg:border-b-0 lg:px-4 lg:py-3 ${
                       isActive
                         ? "border-viz/40 bg-gradient-to-b from-viz/15 to-viz/5 text-ink shadow-[0_10px_24px_-14px_rgb(var(--viz-rgb))] lg:border-slate-200 lg:bg-white lg:bg-none lg:shadow-none dark:text-white lg:dark:border-white/10 lg:dark:bg-zinc-900"
                         : "border-slate-200 bg-white/50 text-ink/55 hover:-translate-y-0.5 hover:border-viz/25 hover:bg-viz/5 hover:text-ink lg:translate-y-0 lg:border-transparent lg:bg-transparent lg:hover:translate-y-0 lg:hover:border-transparent dark:border-white/10 dark:bg-white/[0.03] dark:text-white/55 dark:hover:bg-white/[0.07] dark:hover:text-white lg:dark:border-transparent lg:dark:bg-transparent"
@@ -272,47 +221,15 @@ export default function ServiceShowcase() {
             </div>
 
             {/* Body. Same white as the active tab, so the join is seamless. */}
-            <div
-              className={`bg-white dark:bg-zinc-900 ${
-                current.image ? "p-3 sm:p-5" : "p-6 sm:p-10"
-              }`}
-            >
+            <div className="bg-white p-6 sm:p-10 dark:bg-zinc-900">
               {/* The two halves of the argument, side by side. No copy between
                   the tab and what it switches — the animations carry the point.
                   The grid stretches both panels to the taller of the two, so
                   the pair always reads as one comparison. */}
-              {current.image ? (
-                /* One still, full width. Two <img> tags rather than a single
-                   swapped src: the theme is a CSS class, not React state, so
-                   letting CSS pick means no re-render and no flash on toggle.
-                   The hidden one is never fetched, because a display:none img
-                   is not a load the browser makes. */
-                <div
-                  key={`${current.id}-shot`}
-                  className="animate-panel-swap overflow-hidden rounded-[1.5rem] border border-slate-200 dark:border-white/10"
-                  role="tabpanel"
-                  aria-label={current.label}
-                >
-                  <img
-                    src={current.image.light}
-                    alt={current.image.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="block w-full dark:hidden"
-                  />
-                  <img
-                    src={current.image.dark}
-                    alt={current.image.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="hidden w-full dark:block"
-                  />
-                </div>
-              ) : (
               <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
                 <div
                   key={`${current.id}-left`}
-                  className={`animate-panel-swap relative flex min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 p-4 sm:p-8 dark:border-white/10 ${
+                  className={`animate-panel-swap relative hidden min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 p-4 sm:p-8 lg:flex dark:border-white/10 ${
                     leftIsBrand
                       ? "bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
                       : "bg-gradient-to-br from-rose-500/[0.07] via-transparent to-amber-500/[0.06] dark:from-rose-500/15 dark:via-transparent dark:to-amber-500/10"
@@ -343,7 +260,7 @@ export default function ServiceShowcase() {
                   </span>
 
                   <div className="relative w-full min-w-0 max-w-2xl">
-                    {started && LeftVisual && <LeftVisual />}
+                    {started && <LeftVisual />}
                   </div>
                 </div>
 
@@ -364,11 +281,10 @@ export default function ServiceShowcase() {
                   </span>
 
                   <div className="relative w-full min-w-0 max-w-2xl">
-                    {started && Visual && <Visual />}
+                    {started && <Visual />}
                   </div>
                 </div>
               </div>
-              )}
             </div>
           </div>
         </div>
