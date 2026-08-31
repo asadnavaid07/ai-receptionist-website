@@ -306,7 +306,7 @@ function HeroVideo() {
   const [started, setStarted] = useState(false);
 
   return (
-    <div className="mt-2 w-full max-w-full sm:max-w-[420px] lg:hidden">
+    <div className="mt-3 w-full max-w-full sm:max-w-[420px] lg:hidden">
       <div className="relative aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-lg dark:border-white/10">
         {started ? (
           <iframe
@@ -581,7 +581,7 @@ const handleMicClick = useCallback(async () => {
     <div className={`flex flex-col justify-start items-start mt-8   ${!headline?"mt-[2rem]":"lg:mt-4 2xl:mt-[2rem]"}`}>
 
       {/* Badge */}
-     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-1 xl:mb-1 ":"mb-3 xl:mb-3 "} max-w-fit`}>
+     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-2 xl:mb-1 ":"mb-2.5 xl:mb-3 "} max-w-fit`}>
         <span className="spark">
           
             <img
@@ -603,7 +603,7 @@ const handleMicClick = useCallback(async () => {
       </div>
 
       {/* Heading */}
-      <div className="relative flex flex-col lg:gap-2 xl:gap-2 2xl:gap-4 z-10">
+      <div className="relative flex flex-col gap-1.5 lg:gap-2 xl:gap-2 2xl:gap-4 z-10">
 
         {headline ? (
           <h1
@@ -653,7 +653,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`2xl:mt-3 text-[15px] sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
+        <p className={`2xl:mt-3 text-[15px] sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-0 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creates and sends quotes & invoices.
@@ -685,10 +685,10 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
   <span className="relative z-10">Launch AI Agent →</span>
 </button>
                 </div>
-                <p className="text-[10px] sm:text-[12px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
+                <p className="mt-1 text-[12.5px] sm:text-[14px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
                   In 3 minutes, experience the future of your business.
                 </p>
-               <div className="mt-2 mb-2 md:mt-2 md:mb-0 flex flex-wrap items-center gap-2 md:gap-0 xl:gap-4 text-base">
+               <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex flex-wrap items-center gap-2 md:gap-0 xl:gap-4 text-base">
   {/* Trusted */}
   {/* <div className="flex items-center gap-3 min-w-[210px]">
     <div className="relative shrink-0">
@@ -746,15 +746,26 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       would add the whole testimonial set to the initial bundle. Keep it in
       step with INITIAL_TESTIMONIALS + CASE_STUDY_TESTIMONIALS. */}
   <div className="w-full lg:w-auto">
-    <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 sm:mb-2 sm:gap-2 sm:px-3 sm:py-1 lg:mb-0 lg:mr-3">
+    <div className="mb-2 inline-flex max-w-full items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 py-1 pl-1.5 pr-3 sm:mb-2 sm:gap-2.5 sm:py-1.5 sm:pl-2 sm:pr-3.5 lg:mb-0 lg:mr-3">
+      {/* The faces and the rating belong together - a number is a claim, a
+          row of customers is the evidence for it. */}
+      <img
+        src="/Hero/people.webp"
+        alt=""
+        width="273"
+        height="96"
+        loading="lazy"
+        decoding="async"
+        className="h-6 w-auto shrink-0 sm:h-7"
+      />
       <span className="flex items-center gap-0.5" aria-hidden>
         {[1, 2, 3, 4, 5].map((n) => (
-          <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5 text-amber-400 sm:h-3 sm:w-3">
+          <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 text-amber-400 sm:h-[18px] sm:w-[18px]">
             <path d="M12 2l2.9 6.2 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" />
           </svg>
         ))}
       </span>
-      <span className="text-[9.5px] font-semibold text-red-600 sm:text-[11px] dark:text-red-400">
+      <span className="whitespace-nowrap text-[10.5px] font-semibold text-red-600 sm:text-[12px] dark:text-red-400">
         4.9 / 5 across 15 verified reviews
       </span>
     </div>
@@ -762,11 +773,11 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
 
   {/* SOC 2 */}
   <div className="flex">
-  <div className="flex items-center gap-1.5 px-1 py-0.5 sm:py-1.5 xl:px-3 rounded-xl">
-    <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-black dark:text-white shrink-0" />
+  <div className="flex items-center gap-2.5 px-1 py-1.5 sm:py-2 xl:px-3 rounded-xl">
+    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0" />
     <div className="flex flex-col leading-tight">
-      <span className="text-[10px] xl:text-sm font-bold text-black dark:text-white">SOC 2</span>
-      <span className="text-[9px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
+      <span className="text-[12px] xl:text-sm font-bold text-black dark:text-white">SOC 2</span>
+      <span className="text-[10px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 
@@ -774,9 +785,9 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
   <div>
 
   
-  <div className="flex items-center gap-1.5 px-1 py-0.5 sm:py-1.5 xl:px-3 rounded-xl">
+  <div className="flex items-center gap-2.5 px-1 py-1.5 sm:py-2 xl:px-3 rounded-xl">
     <svg
-      className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-black dark:text-white shrink-0"
+      className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -789,8 +800,8 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
     </svg>
 
     <div className="flex flex-col leading-tight">
-      <span className="text-[10px] xl:text-sm font-bold text-black dark:text-white">GDPR</span>
-      <span className="text-[9px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
+      <span className="text-[12px] xl:text-sm font-bold text-black dark:text-white">GDPR</span>
+      <span className="text-[10px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 </div> </div></div>
@@ -914,7 +925,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-[95%]   ${countryConfig?.country === "au" ? "lg:top-[70%] xl:top-[72%]" : "lg:top-[73%] xl:top-[73%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[70%] xl:top-[72%]" : "lg:top-[73%] xl:top-[73%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -951,7 +962,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
               { line1: "Missed Call", line2: "Recovered" },
             ].map((item, i) => (
               <span key={i} className="flex items-center text-white whitespace-nowrap">
-                <span className="flex flex-col leading-tight px-5 md:px-7">
+                <span className="flex flex-col leading-tight px-2.5 md:px-5">
                   <span className="text-[20px] md:text-[24px] text-black dark:text-white">{item.line1} {item.line2}</span>
                   {/* <span className="text-[12px] md:text-[24px] font-semibold text-black">{item.line2}</span> */}
                 </span>
