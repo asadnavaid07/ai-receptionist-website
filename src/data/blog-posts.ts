@@ -678,6 +678,16 @@ export const blogPosts = [
     date: "2026-07-02",
   },
   {
+    slug: "/blog/ai-voice-agent-what-it-is-how-it-works",
+    title: "What Is an AI Voice Agent and How Does It Work?",
+    excerpt: "Learn what an AI voice agent is, how it works, real use cases, costs, and ROI. A complete guide for businesses exploring AI phone automation.",
+    icon: Mic,
+    color: "from-blue-500 to-indigo-500",
+    category: "Blog",
+    readTime: "12 min",
+    date: "2026-08-31",
+  },
+  {
     slug: "/blog/how-to-build-ai-voice-agent",
     title: "How to Build an AI Voice Agent",
     excerpt: "Learn how to build an AI voice agent step by step. From choosing your tech stack and training intents to deploying phone integrations and optimizing NLP — a complete 2026 guide.",

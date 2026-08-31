@@ -90,6 +90,7 @@ const USBestAIPhoneAnsweringService = lazy(() => import("@/pages/blog/us-best-ai
 const USBestAIReceptionistSmallBusiness = lazy(() => import("@/pages/blog/us-best-ai-receptionist-small-business"))
 const ConversionRateOptimization = lazy(() => import("@/pages/blog/conversion-rate-optimization"))
 const USHowToBuildAIVoiceAgent = lazy(() => import("@/pages/blog/us-how-to-build-ai-voice-agent"))
+const USAIVoiceAgentWhatItIs = lazy(() => import("@/pages/blog/us-ai-voice-agent-what-it-is-how-it-works"))
 const CompleteGuideAIInboundOutboundCallingSystem = lazy(() => import("@/pages/blog/complete-guide-ai-inbound-outbound-calling-system"))
 const WhyOutboundCallingFails = lazy(() => import("@/pages/blog/why-outbound-calling-fails"))
 const InboundCallHandlingStrategiesBetterCustomerService = lazy(() => import("@/pages/blog/inbound-call-handling-strategies-better-customer-service"))
@@ -1024,6 +1025,7 @@ export default function App() {
           <Route path="/blog/best-ai-receptionist-small-business-in-2026">{() => <USBestAIReceptionistSmallBusiness />}</Route>
           <Route path="/blog/conversion-rate-optimization">{() => <ConversionRateOptimization />}</Route>
           <Route path="/blog/how-to-build-ai-voice-agent">{() => <USHowToBuildAIVoiceAgent />}</Route>
+          <Route path="/blog/ai-voice-agent-what-it-is-how-it-works">{() => <USAIVoiceAgentWhatItIs />}</Route>
           <Route path="/blog/complete-guide-ai-inbound-outbound-calling-system">{() => <CompleteGuideAIInboundOutboundCallingSystem />}</Route>
           <Route path="/blog/why-outbound-calling-fails">{() => <WhyOutboundCallingFails />}</Route>
           <Route path="/blog/inbound-call-handling-strategies-better-customer-service">{() => <InboundCallHandlingStrategiesBetterCustomerService />}</Route>

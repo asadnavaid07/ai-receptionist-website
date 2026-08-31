@@ -354,7 +354,7 @@ function IndustryConsole({
             : "border-slate-200 dark:border-white/10"
         }`}
       >
-        <div className="grid sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)]">
+        <div className="grid sm:grid-cols-[minmax(0,190px)_minmax(0,1fr)]">
           {/* ── Rail ── */}
           <div className="border-b border-slate-200 bg-slate-50/70 sm:border-b-0 sm:border-r dark:border-white/10 dark:bg-white/[0.02]">
             <div className="flex items-center justify-between px-3 pb-1.5 pt-2.5 sm:pb-2 sm:pt-3">
@@ -366,7 +366,7 @@ function IndustryConsole({
               </span>
             </div>
 
-            <ul className="_ind-rail max-h-[172px] overflow-y-auto px-2 pb-2 sm:max-h-[400px] sm:pb-2.5">
+            <ul className="_ind-rail max-h-[172px] overflow-y-auto px-2 pb-2 sm:max-h-none sm:overflow-visible sm:pb-3">
               {items.map((item, i) => {
                 const isActive = i === active;
                 return (
@@ -375,7 +375,7 @@ function IndustryConsole({
                       type="button"
                       aria-current={isActive}
                       onClick={() => select(i)}
-                      className={`relative flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-3 pr-2 text-left sm:py-2.5 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                      className={`relative flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-3 pr-2 text-left transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                         isActive
                           ? "bg-white font-semibold text-slate-900 shadow-sm dark:bg-white/10 dark:text-white"
                           : "font-medium text-slate-700 hover:translate-x-0.5 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
@@ -411,7 +411,7 @@ function IndustryConsole({
           </div>
 
           {/* ── Stage ── */}
-          <div className="flex flex-col p-4 sm:p-5">
+          <div className="flex flex-col p-4">
             <div className="relative overflow-hidden rounded-xl ring-1 ring-black/5 dark:ring-white/10">
               <Link href={current.href}>
                 <a className="group block">
@@ -423,7 +423,7 @@ function IndustryConsole({
                     decoding="async"
                     width={640}
                     height={480}
-                    className="_ind-photo aspect-[16/9] w-full transform-gpu object-cover sm:aspect-[16/10] transition-transform duration-[900ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.03]"
+                    className="_ind-photo aspect-[16/9] w-full transform-gpu object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.03]"
                   />
                 </a>
               </Link>
@@ -447,7 +447,7 @@ function IndustryConsole({
               </Link>
             </div>
 
-            <h4 className="mt-3 text-center text-base font-bold text-slate-900 sm:mt-4 sm:text-lg dark:text-white">
+            <h4 className="mt-3 text-center text-base font-bold text-slate-900 dark:text-white">
               {current.name}
             </h4>
             <p className="mt-0.5 line-clamp-2 text-center text-xs leading-snug text-slate-500 sm:text-[13px] dark:text-slate-400">
@@ -667,7 +667,7 @@ export default function IndustriesSection({ isUS }: Props) {
 
 
   return (
-    <section id="industries" className="py-16 cv-auto relative overflow-hidden">
+    <section id="industries" className="py-12 cv-auto relative overflow-hidden">
       <style>{`
         /* Waveform. The bars only animate while a clip is actually playing -
            '_is-playing' is toggled on the stage, so an idle console costs
@@ -723,98 +723,48 @@ export default function IndustriesSection({ isUS }: Props) {
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-red-500/20 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mx-auto grid max-w-[70rem] items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
-          {/* ── Copy ── */}
-          <m.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={getStaggerAnimation(shouldReduce)}
-            className="text-center lg:text-left"
+        {/* Heading across the top, console centred beneath it. The two-column
+            split is gone, so the console gets the full measure instead of
+            sharing the row with a copy rail. */}
+        <m.div
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          variants={getStaggerAnimation(shouldReduce)}
+          className="mb-8 text-center"
+        >
+          <m.h3
+            variants={fadeInUp}
+            className="mx-auto max-w-3xl text-2xl font-bold text-slate-900 sm:text-3xl lg:text-[2.25rem] lg:leading-[1.15] dark:text-white"
           >
-            <m.h3
-              variants={fadeInUp}
-              className="text-2xl font-bold text-slate-900 sm:text-3xl lg:text-[2rem] lg:leading-[1.15] dark:text-white"
-            >
-              Built for the Way Your Industry{" "}
-              <span className="bg-gradient-to-r from-red-500 via-red-700 to-rose-700 bg-clip-text text-transparent">
-                Actually Takes Calls
-              </span>
-            </m.h3>
+            Built for the Way Your Industry{" "}
+            <span className="bg-gradient-to-r from-red-500 via-red-700 to-rose-700 bg-clip-text text-transparent">
+              Actually Takes Calls
+            </span>
+          </m.h3>
 
-            <m.div
-              variants={fadeInUp}
-              aria-hidden
-              className="mx-auto mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-red-600 to-rose-500 lg:mx-0"
-            />
-
-            <m.p
-              variants={fadeInUp}
-              className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-slate-600 lg:mx-0 dark:text-slate-300"
-            >
-              {isUS ? (
-                <>
-                  A prescription call is not a burst-pipe-at-midnight call.{" "}
-                  <span className="font-semibold text-slate-900 dark:text-white">Callacy knows the difference</span>{" "}
-                  - and tunes the voice, workflows and integrations to match.
-                </>
-              ) : (
-                <>
-                  A repeat script is not a burst pipe at midnight.{" "}
-                  <span className="font-semibold text-slate-900 dark:text-white">Callacy knows the difference</span>{" "}
-                  - and shapes voice, urgency and routing to match.
-                </>
-              )}
-            </m.p>
-
-            {/* Two numbers rather than a bare button - they give the column
-                something to hold now that it is carrying its own half of the
-                layout. */}
-            <m.div variants={fadeInUp} className="mt-6 flex items-center justify-center gap-7 lg:justify-start">
-              <div>
-                <span className="block bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-xl font-bold text-transparent dark:from-red-400 dark:to-rose-400">
-                  {allIndustries.length}
-                </span>
-                <span className="mt-0.5 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  Sectors pre-trained
-                </span>
-              </div>
-              <div className="h-8 w-px bg-slate-200 dark:bg-white/10" />
-              <div>
-                <span className="block bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-xl font-bold text-transparent dark:from-red-400 dark:to-rose-400">
-                  24/7
-                </span>
-                <span className="mt-0.5 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  Every call answered
-                </span>
-              </div>
-            </m.div>
-
-            <m.div variants={fadeInUp} className="mt-6">
-              <Link href={isUS ? "/industries" : "/au/industries"}>
-                <a className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-red-600 px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-red-900/20 dark:from-red-500 dark:to-rose-600 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-900/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 motion-reduce:transition-none">
-                  View All Industries
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </Link>
-            </m.div>
-          </m.div>
-
-          {/* ── Every industry, one console ── */}
           <m.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={getAnimation(shouldReduce, fadeInUp)}
-          >
-            <IndustryConsole
-              items={allIndustries}
-              panelId={0}
-              playingPanel={playingPanel}
-              setPlayingPanel={setPlayingPanel}
-            />
-          </m.div>
-        </div>
+            variants={fadeInUp}
+            aria-hidden
+            className="mx-auto mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-red-600 to-rose-500"
+          />
+
+        </m.div>
+
+        <m.div
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          variants={getAnimation(shouldReduce, fadeInUp)}
+          className="mx-auto max-w-3xl"
+        >
+          <IndustryConsole
+            items={allIndustries}
+            panelId={0}
+            playingPanel={playingPanel}
+            setPlayingPanel={setPlayingPanel}
+          />
+        </m.div>
       </div>
     </section>
   );
