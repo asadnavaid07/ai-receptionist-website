@@ -18,6 +18,8 @@ const HERO_IMAGE = "/BlogPictures/best-ai-receptionist-law-firms.webp";
 const OG_IMAGE = "https://callacy.com/BlogPictures/best-ai-receptionist-law-firms.webp";
 
 const link = "text-red-600 dark:text-red-400 hover:underline";
+const shot =
+  "not-prose my-5 w-full rounded-xl border border-gray-200 shadow-sm dark:border-white/10";
 const th = "text-left p-4 text-[13px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-white/10";
 const td = "p-4 align-top text-[14.5px] text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-white/5";
 const tdFirst = "p-4 align-top text-[14.5px] font-semibold text-black dark:text-white border-b border-gray-100 dark:border-white/5";
@@ -247,6 +249,13 @@ export default function BestAIReceptionistLawFirms() {
                 <h2 id="best-platforms">The Best AI Receptionists for Law Firms in 2026</h2>
 
                 <h3>Callacy</h3>
+                <img
+                  src="/legal/callacy.webp"
+                  alt="The Callacy website"
+                  loading="lazy"
+                  decoding="async"
+                  className={shot}
+                />
                 <p>
                   Built around accurate, structured intake rather than basic message-taking. Every call gets a full transcript and a clean summary, so nothing depends on a human correctly hearing a name over a bad phone connection. Configurable intake questions by practice area mean a personal injury firm and a family law practice can each run their own tailored script from the same platform.
                 </p>
@@ -258,6 +267,13 @@ export default function BestAIReceptionistLawFirms() {
                 </p>
 
                 <h3>SkipCalls</h3>
+                <img
+                  src="/legal/skipcall.webp"
+                  alt="The SkipCalls website"
+                  loading="lazy"
+                  decoding="async"
+                  className={shot}
+                />
                 <p>
                   An entry-level AI answering option built around a simple flat monthly rate, which makes it genuinely appealing for a solo practitioner watching every dollar. It answers on the first ring and generates transcripts of intake calls, which solves the basic "nothing goes to voicemail" problem cleanly.
                 </p>
@@ -269,6 +285,13 @@ export default function BestAIReceptionistLawFirms() {
                 </p>
 
                 <h3>Smith.ai</h3>
+                <img
+                  src="/legal/smithai.webp"
+                  alt="The Smith.ai website"
+                  loading="lazy"
+                  decoding="async"
+                  className={shot}
+                />
                 <p>
                   A hybrid model pairing AI call handling with live, North America based human agents for calls that need a real person. This appeals to firms uneasy about fully automating sensitive legal conversations, since a distressed caller or a complex intake can be routed to a human quickly.
                 </p>
@@ -280,6 +303,13 @@ export default function BestAIReceptionistLawFirms() {
                 </p>
 
                 <h3>Ruby</h3>
+                <img
+                  src="/legal/ruby.webp"
+                  alt="The Ruby website"
+                  loading="lazy"
+                  decoding="async"
+                  className={shot}
+                />
                 <p>
                   A long-established, fully human receptionist service known for a polished, high-touch caller experience. For firms that specifically want every call handled by a live person with no AI involved at all, Ruby remains a recognizable option.
                 </p>
@@ -291,6 +321,13 @@ export default function BestAIReceptionistLawFirms() {
                 </p>
 
                 <h3>Posh Virtual Receptionists</h3>
+                <img
+                  src="/legal/posh.webp"
+                  alt="The Posh Virtual Receptionists website"
+                  loading="lazy"
+                  decoding="async"
+                  className={shot}
+                />
                 <p>
                   A hybrid service combining live, legally trained receptionists with technology-assisted call handling. Posh has built a reputation specifically within the legal industry for understanding intake nuance and confidentiality requirements.
                 </p>
@@ -302,6 +339,13 @@ export default function BestAIReceptionistLawFirms() {
                 </p>
 
                 <h3>Alert Communications</h3>
+                <img
+                  src="/legal/alert.webp"
+                  alt="The Alert Communications website"
+                  loading="lazy"
+                  decoding="async"
+                  className={shot}
+                />
                 <p>
                   An established legal-industry answering service built for higher-volume firms, particularly those with heavy after-hours intake needs like personal injury practices fielding calls around the clock.
                 </p>

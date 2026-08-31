@@ -745,8 +745,8 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       critical path and is not lazy-loaded, so pulling that module in here
       would add the whole testimonial set to the initial bundle. Keep it in
       step with INITIAL_TESTIMONIALS + CASE_STUDY_TESTIMONIALS. */}
-  <div className="w-full">
-    <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 sm:mb-2 sm:gap-2 sm:px-3 sm:py-1">
+  <div className="w-full lg:w-auto">
+    <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 sm:mb-2 sm:gap-2 sm:px-3 sm:py-1 lg:mb-0 lg:mr-3">
       <span className="flex items-center gap-0.5" aria-hidden>
         {[1, 2, 3, 4, 5].map((n) => (
           <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5 text-amber-400 sm:h-3 sm:w-3">
