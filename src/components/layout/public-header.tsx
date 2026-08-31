@@ -719,6 +719,7 @@ const navLinks: NavLink[] = [
   };
 
   return (
+    <>
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         scrolled
@@ -1404,6 +1405,14 @@ const navLinks: NavLink[] = [
         </div>
       </div>
 
+    </nav>
+
+      {/* The drawer and its backdrop are siblings of <nav>, not children.
+          The bar carries `backdrop-blur`, and backdrop-filter makes an element
+          a containing block for fixed-position descendants - so nested here,
+          the drawer's `fixed inset-0 h-full` resolved against the 80px bar
+          instead of the viewport and the page showed straight through it. */
+      }
       {/* MOBILE DRAWER BACKDROP */}
       <div
         className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 md:hidden ${
@@ -1574,7 +1583,6 @@ const navLinks: NavLink[] = [
           </a>
         </div>
       </div>
-
-    </nav>
+    </>
   );
 }

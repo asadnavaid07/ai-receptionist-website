@@ -296,6 +296,53 @@ interface HeroComponentProps {
   description?: string;
 }
 
+/* Click-to-load, not a bare <iframe>. YouTube's embed pulls roughly a megabyte
+   of script and several third-party connections on load; dropping one straight
+   into the hero would undo the LCP work. This shows the poster frame and only
+   mounts the player once someone actually asks for it. */
+const HERO_VIDEO_ID = "elOktgfNFNg";
+
+function HeroVideo() {
+  const [started, setStarted] = useState(false);
+
+  return (
+    <div className="mt-2 w-full max-w-full sm:max-w-[420px] lg:hidden">
+      <div className="relative aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-lg dark:border-white/10">
+        {started ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}
+            title="Callacy AI walkthrough"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setStarted(true)}
+            aria-label="Play the Callacy walkthrough video"
+            className="group absolute inset-0 cursor-pointer"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${HERO_VIDEO_ID}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <span className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/15" />
+            <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-red-600 shadow-lg shadow-red-900/40 transition-transform duration-300 group-hover:scale-110">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-6 w-6 text-white" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, countryConfig, eyebrow, headline, description }: HeroComponentProps) => {
 
   // Demo state
@@ -561,7 +608,7 @@ const handleMicClick = useCallback(async () => {
         {headline ? (
           <h1
   className="
-    text-[clamp(3.2rem,5vw,3.7rem)]
+    text-[clamp(2.3rem,5vw,3.7rem)]
     font-black
     leading-[0.95]
     tracking-tight
@@ -579,7 +626,7 @@ const handleMicClick = useCallback(async () => {
           <>
        <h1
   className="
-    text-[clamp(3.2rem,5vw,3.7rem)]
+    text-[clamp(1.9rem,5vw,3.7rem)]
     2xl:text-[5rem]
     font-black
     leading-[0.95]
@@ -592,7 +639,7 @@ const handleMicClick = useCallback(async () => {
   Your AI Front Desk{" "}
   <span
     className="
-      text-[clamp(2.8rem,5.2vw,4.3rem)]
+      text-[clamp(2.1rem,5.2vw,4.3rem)]
       2xl:text-[4.5rem]
       text-[#D21323]
       drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
@@ -606,12 +653,12 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`2xl:mt-3 text-[17px] sm:text-[15px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
+        <p className={`2xl:mt-3 text-[15px] sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
-Callacy handles your bookings, quotes, invoices, and customer follow-ups all in one platform. Calls get routed to the right person automatically, so nothing slips through.
+Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creates and sends quotes & invoices.
 
-              <span className="font-bold text-[#D21323]"> Built for the way Australian businesses actually run.</span>
+              <span className="font-bold text-[#D21323]">  All in one place.</span>
             </>
           )}
          
@@ -638,12 +685,12 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
   <span className="relative z-10">Launch AI Agent →</span>
 </button>
                 </div>
-                <p className="text-[10px] sm:text-[12px] text-[#5E5E5E] dark:text-gray-400  lg:text-[17px] ">
+                <p className="text-[10px] sm:text-[12px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
                   In 3 minutes, experience the future of your business.
                 </p>
-               <div className="mt-4 mb-4 md:mt-2 md:mb-0 flex flex-wrap items-center gap-3 md:gap-0 xl:gap-4 text-base">
+               <div className="mt-2 mb-2 md:mt-2 md:mb-0 flex flex-wrap items-center gap-2 md:gap-0 xl:gap-4 text-base">
   {/* Trusted */}
-  <div className="flex items-center gap-3 min-w-[210px]">
+  {/* <div className="flex items-center gap-3 min-w-[210px]">
     <div className="relative shrink-0">
       <img
         src="/Hero/people.webp"
@@ -691,15 +738,33 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
         </p>
       </div>
     </div>
+  </div> */}
+
+  {/* Rating pill, sitting above the compliance badges. The review count is
+      literal rather than read from @/data/testimonials - the hero is on the
+      critical path and is not lazy-loaded, so pulling that module in here
+      would add the whole testimonial set to the initial bundle. Keep it in
+      step with INITIAL_TESTIMONIALS + CASE_STUDY_TESTIMONIALS. */}
+  <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 sm:mb-2 sm:gap-2 sm:px-3 sm:py-1">
+    <span className="flex items-center gap-0.5" aria-hidden>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5 text-amber-400 sm:h-3 sm:w-3">
+          <path d="M12 2l2.9 6.2 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" />
+        </svg>
+      ))}
+    </span>
+    <span className="text-[9.5px] font-semibold text-red-600 sm:text-[11px] dark:text-red-400">
+      4.9 / 5 across 15 verified reviews
+    </span>
   </div>
 
   {/* SOC 2 */}
   <div className="flex">
-  <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
-    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0" />
+  <div className="flex items-center gap-1.5 px-1 py-0.5 sm:py-1.5 xl:px-3 rounded-xl">
+    <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-black dark:text-white shrink-0" />
     <div className="flex flex-col leading-tight">
-      <span className="text-[12px] xl:text-sm font-bold text-black dark:text-white">SOC 2</span>
-      <span className="text-[11px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
+      <span className="text-[10px] xl:text-sm font-bold text-black dark:text-white">SOC 2</span>
+      <span className="text-[9px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 
@@ -707,9 +772,9 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
   <div>
 
   
-  <div className="flex items-center gap-2 px-1 xl:px-3 py-2 rounded-xl">
+  <div className="flex items-center gap-1.5 px-1 py-0.5 sm:py-1.5 xl:px-3 rounded-xl">
     <svg
-      className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0"
+      className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-black dark:text-white shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -722,11 +787,13 @@ Callacy handles your bookings, quotes, invoices, and customer follow-ups all in 
     </svg>
 
     <div className="flex flex-col leading-tight">
-      <span className="text-[12px] xltext-sm font-bold text-black dark:text-white">GDPR</span>
-      <span className="text-[11px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
+      <span className="text-[10px] xl:text-sm font-bold text-black dark:text-white">GDPR</span>
+      <span className="text-[9px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 </div> </div></div>
+
+                <HeroVideo />
               </div>
             </div>
           </div>
