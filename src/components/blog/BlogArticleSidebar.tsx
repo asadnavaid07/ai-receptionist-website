@@ -37,7 +37,11 @@ export default function BlogArticleSidebar({ items, url, title }: { items: TocIt
 
   return (
     <aside
-      className=" w-72 flex-shrink-0 self-start lg:block"
+      /* `lg:block` was doing nothing without a `hidden` to override - the
+         default display already is block, so the sidebar rendered at every
+         width. Articles are a single column on phones, where a 288px sticky
+         rail has nowhere to sit. */
+      className="hidden w-72 flex-shrink-0 self-start lg:block"
       style={{
         position: "sticky",
         top: 96,
