@@ -626,7 +626,7 @@ const handleMicClick = useCallback(async () => {
           <>
        <h1
   className="
-    text-[clamp(1.9rem,5vw,3.7rem)]
+    text-[clamp(2.4rem,5vw,3.7rem)]
     2xl:text-[5rem]
     font-black
     leading-[0.95]
@@ -639,7 +639,7 @@ const handleMicClick = useCallback(async () => {
   Your AI Front Desk{" "}
   <span
     className="
-      text-[clamp(2.1rem,5.2vw,4.3rem)]
+      text-[clamp(2.4rem,5.2vw,4.3rem)]
       2xl:text-[4.5rem]
       text-[#D21323]
       drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
