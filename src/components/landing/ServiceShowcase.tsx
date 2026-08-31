@@ -121,12 +121,17 @@ const serviceTabs: ServiceTab[] = [
 
 export default function ServiceShowcase() {
   const shouldReduce = useShouldReduceAnimations();
-  /* Not serviceTabs[0] - that is now the mobile-only CRM tab, and starting
-     there would mount its panel on desktop for one frame before the effect
-     below swapped it out. Start on the first tab every viewport can reach. */
-  const [active, setActive] = useState(
-    serviceTabs.find((t) => !t.mobileOnly)!.id,
-  );
+  /* CRM leads on phones and is skipped on desktop, where its tab is hidden.
+     Decided in the initialiser rather than an effect so desktop never mounts
+     the CRM panel for a frame first. Safe to read matchMedia here: the app
+     client-renders through createRoot, so there is no server markup to match. */
+  const [active, setActive] = useState(() => {
+    const firstReachable = serviceTabs.find((t) => !t.mobileOnly)!.id;
+    if (typeof window === "undefined") return firstReachable;
+    return window.matchMedia("(min-width: 1024px)").matches
+      ? firstReachable
+      : serviceTabs[0].id;
+  });
   const current = serviceTabs.find((tab) => tab.id === active) ?? serviceTabs[0];
   const { Visual, LeftVisual } = current;
   const leftIsBrand = current.leftTone === "brand";
