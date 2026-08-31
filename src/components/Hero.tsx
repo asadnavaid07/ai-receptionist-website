@@ -745,17 +745,19 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       critical path and is not lazy-loaded, so pulling that module in here
       would add the whole testimonial set to the initial bundle. Keep it in
       step with INITIAL_TESTIMONIALS + CASE_STUDY_TESTIMONIALS. */}
-  <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 sm:mb-2 sm:gap-2 sm:px-3 sm:py-1">
-    <span className="flex items-center gap-0.5" aria-hidden>
-      {[1, 2, 3, 4, 5].map((n) => (
-        <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5 text-amber-400 sm:h-3 sm:w-3">
-          <path d="M12 2l2.9 6.2 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" />
-        </svg>
-      ))}
-    </span>
-    <span className="text-[9.5px] font-semibold text-red-600 sm:text-[11px] dark:text-red-400">
-      4.9 / 5 across 15 verified reviews
-    </span>
+  <div className="w-full">
+    <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 sm:mb-2 sm:gap-2 sm:px-3 sm:py-1">
+      <span className="flex items-center gap-0.5" aria-hidden>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5 text-amber-400 sm:h-3 sm:w-3">
+            <path d="M12 2l2.9 6.2 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" />
+          </svg>
+        ))}
+      </span>
+      <span className="text-[9.5px] font-semibold text-red-600 sm:text-[11px] dark:text-red-400">
+        4.9 / 5 across 15 verified reviews
+      </span>
+    </div>
   </div>
 
   {/* SOC 2 */}
