@@ -880,7 +880,7 @@ export const blogPosts = [
     color: "from-teal-500 to-emerald-600",
     category: "Industry Guides",
     readTime: "22 min",
-    date: "2026-08-20",
+    date: "2026-08-31",
   },
  
 ];
