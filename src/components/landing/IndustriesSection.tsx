@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import { Link } from "wouter";
 import type { LucideIcon } from "lucide-react";
@@ -36,6 +36,10 @@ import {
   Receipt,
   Video,
   ArrowUpRight,
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
 } from "lucide-react";
 import { fadeInUp, staggerContainer, getAnimation, getStaggerAnimation } from "./animations";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
@@ -99,7 +103,24 @@ interface Props {
 }
 
 const globalIndustries = [
+   {
+    name: "Education",
+    href: "/au/industries/education",
+    icon: GraduationCap,
+    description:
+      "Enrolment queries, term dates, fee questions, and parent communications. Calls are routed to the right department on the first ring instead of being passed around three times.",
+    color: "from-emerald-500 to-emerald-600",
+    photo: "educationagent",
+  },
   {
+    name: "E-commerce & Retail",
+    href: "/au/industries/e-commerce",
+    icon: ShoppingCart,
+    description:
+      "Order inquiries, returns and refunds, stock questions, and after-hours support that doesn't make customers wait until Monday. The phone never goes to voicemail again.",
+    color: "from-purple-500 to-purple-600",
+    photo: "ecommerceagent",
+  },{
     name: "Healthcare",
     href: "/au/industries/healthcare",
     icon: Stethoscope,
@@ -135,24 +156,7 @@ const globalIndustries = [
     color: "from-red-500 to-red-600",
     photo: "legalagent",
   },
-  {
-    name: "Education",
-    href: "/au/industries/education",
-    icon: GraduationCap,
-    description:
-      "Enrolment queries, term dates, fee questions, and parent communications. Calls are routed to the right department on the first ring instead of being passed around three times.",
-    color: "from-emerald-500 to-emerald-600",
-    photo: "educationagent",
-  },
-  {
-    name: "E-commerce & Retail",
-    href: "/au/industries/e-commerce",
-    icon: ShoppingCart,
-    description:
-      "Order inquiries, returns and refunds, stock questions, and after-hours support that doesn't make customers wait until Monday. The phone never goes to voicemail again.",
-    color: "from-purple-500 to-purple-600",
-    photo: "ecommerceagent",
-  },
+ 
   {
     name: "Hospitality & Travel",
     href: "/au/industries/hospital-travel",
@@ -254,6 +258,299 @@ const usIndustries = [
   { name: "Tradies", href: "/industries/tradies", icon: Wrench, description: "Emergency callouts, job booking, technician dispatch", color: "from-orange-500 to-amber-600", photo: "tradiesagent" },
 ];
 
+/* Every industry plays the same Callacy sample. There is no per-industry
+   recording in the repo, so the panel says "sample call" rather than implying
+   the clip belongs to the sector on screen. Swap this for a per-industry
+   lookup the moment real files land in public/voices/. */
+const DEMO_CLIP = "/voices/callacy/cscript.mp3";
+
+type PanelIndustry = {
+  name: string;
+  caption: string;
+  photo: string;
+  href: string;
+};
+
+function formatTime(seconds: number) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
+/* Bar heights for the waveform. Fixed rather than random so the shape is the
+   same on every render and between server and client. */
+const WAVE_BARS = [
+  38, 62, 45, 80, 55, 96, 70, 48, 88, 60, 34, 72, 92, 52, 66, 40, 84, 58, 74,
+  46, 90, 64, 36, 78, 56, 68, 44, 86, 50, 76,
+];
+
+function IndustryConsole({
+  items,
+  panelId,
+  playingPanel,
+  setPlayingPanel,
+}: {
+  items: PanelIndustry[];
+  panelId: number;
+  playingPanel: number | null;
+  setPlayingPanel: (id: number | null) => void;
+}) {
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const current = items[active];
+  const progress = duration ? (time / duration) * 100 : 0;
+
+  /* Two consoles, one pair of ears. Starting either stops the other; the flag
+     lives in the parent so neither panel needs to know the other exists. */
+  useEffect(() => {
+    if (playingPanel !== panelId && playing) {
+      audioRef.current?.pause();
+      setPlaying(false);
+    }
+  }, [playingPanel, panelId, playing]);
+
+  const select = (i: number) => {
+    setActive(((i % items.length) + items.length) % items.length);
+    setTime(0);
+    if (audioRef.current) audioRef.current.currentTime = 0;
+  };
+
+  const toggle = () => {
+    const el = audioRef.current;
+    if (!el) return;
+    if (playing) {
+      el.pause();
+      setPlaying(false);
+      setPlayingPanel(null);
+      return;
+    }
+    setPlayingPanel(panelId);
+    /* A rejection here is an autoplay block or a play() cut short by the next
+       load, not a broken file - fall back to the paused state rather than
+       leaving the button mid-flight. */
+    void el.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+  };
+
+  return (
+    <div className={`group/panel relative ${playing ? "_is-playing" : ""}`}>
+      {/* Red bloom behind the panel, lit only while this console is the one
+          making sound - so at a glance you can tell which of the two is live. */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute -inset-2 rounded-[32px] bg-gradient-to-b from-red-500/0 via-red-500/15 to-red-600/25 blur-2xl transition-opacity duration-700 ${
+          playing ? "opacity-100" : "opacity-0"
+        }`}
+      />
+
+      <div
+        className={`relative h-full overflow-hidden rounded-3xl border bg-white shadow-lg shadow-slate-900/5 transition-colors duration-700 dark:bg-white/[0.03] ${
+          playing
+            ? "border-red-300 dark:border-red-500/40"
+            : "border-slate-200 dark:border-white/10"
+        }`}
+      >
+        <div className="grid sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)]">
+          {/* ── Rail ── */}
+          <div className="border-b border-slate-200 bg-slate-50/70 sm:border-b-0 sm:border-r dark:border-white/10 dark:bg-white/[0.02]">
+            <div className="flex items-center justify-between px-3 pb-1.5 pt-2.5 sm:pb-2 sm:pt-3">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                Sector
+              </span>
+              <span className="text-[10px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">
+                {String(active + 1).padStart(2, "0")}/{String(items.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            <ul className="_ind-rail max-h-[172px] overflow-y-auto px-2 pb-2 sm:max-h-[400px] sm:pb-2.5">
+              {items.map((item, i) => {
+                const isActive = i === active;
+                return (
+                  <li key={item.href}>
+                    <button
+                      type="button"
+                      aria-current={isActive}
+                      onClick={() => select(i)}
+                      className={`relative flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-3 pr-2 text-left sm:py-2.5 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                        isActive
+                          ? "bg-white font-semibold text-slate-900 shadow-sm dark:bg-white/10 dark:text-white"
+                          : "font-medium text-slate-700 hover:translate-x-0.5 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                      }`}
+                    >
+                      {/* Accent bar grows into place rather than appearing. */}
+                      <span
+                        aria-hidden
+                        className={`absolute left-0 top-1/2 w-[3px] -translate-y-1/2 rounded-full bg-gradient-to-b from-red-500 to-rose-600 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                          isActive ? "h-5 opacity-100" : "h-0 opacity-0"
+                        }`}
+                      />
+                      <span className="w-4 shrink-0 text-[11px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">
+                        {i + 1}
+                      </span>
+                      <span className="truncate text-[13px]">{item.name}</span>
+                      {isActive && playing && (
+                        <span className="ml-auto flex items-end gap-[2px] pr-0.5" aria-hidden>
+                          {[0, 1, 2].map((b) => (
+                            <span
+                              key={b}
+                              className="_wave h-2 w-[2px] rounded-full bg-red-500"
+                              style={{ animationDelay: `${b * 140}ms` }}
+                            />
+                          ))}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* ── Stage ── */}
+          <div className="flex flex-col p-4 sm:p-5">
+            <div className="relative overflow-hidden rounded-xl ring-1 ring-black/5 dark:ring-white/10">
+              <Link href={current.href}>
+                <a className="group block">
+                  <img
+                    key={current.photo}
+                    src={`/industries/${current.photo}-nav.webp`}
+                    alt={`${current.name} front desk`}
+                    loading="lazy"
+                    decoding="async"
+                    width={640}
+                    height={480}
+                    className="_ind-photo aspect-[16/9] w-full transform-gpu object-cover sm:aspect-[16/10] transition-transform duration-[900ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.03]"
+                  />
+                </a>
+              </Link>
+
+              {/* Live pill, so the photo is not just a static picture. */}
+              <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 backdrop-blur-md">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
+                </span>
+                <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/90">
+                  Answering
+                </span>
+              </div>
+
+              <Link href={current.href}>
+                <a className="group absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white/90 backdrop-blur-md transition-colors duration-300 hover:border-red-400/60">
+                  Open
+                  <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Link>
+            </div>
+
+            <h4 className="mt-3 text-center text-base font-bold text-slate-900 sm:mt-4 sm:text-lg dark:text-white">
+              {current.name}
+            </h4>
+            <p className="mt-0.5 line-clamp-2 text-center text-xs leading-snug text-slate-500 sm:text-[13px] dark:text-slate-400">
+              {current.caption}
+            </p>
+
+            {/* Waveform doubles as the scrubber: an invisible range input sits
+                over the bars, so they are draggable and keyboard-operable. */}
+            {/* One bar, rather than a times row, a waveform row and a pill
+                floating beneath them. Transport left, the waveform doing double
+                duty as the scrubber, elapsed time right. */}
+            <div className="mt-3 flex items-center gap-2 rounded-2xl bg-slate-800 px-2.5 py-2 shadow-lg sm:mt-4 sm:gap-3 sm:px-3 sm:py-2.5 shadow-slate-900/15 dark:bg-white/[0.08]">
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => select(active - 1)}
+                  aria-label="Previous industry"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-white/55 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                >
+                  <SkipBack className="h-3.5 w-3.5 fill-current" />
+                </button>
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-label={playing ? "Pause sample call" : "Play sample call"}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-red-500 to-red-700 text-white shadow-[0_4px_14px_-2px_rgba(220,38,38,0.75)] sm:h-10 sm:w-10 transition-transform duration-300 hover:scale-105 active:scale-95"
+                >
+                  {playing ? (
+                    <Pause className="h-4 w-4 fill-current" />
+                  ) : (
+                    <Play className="ml-0.5 h-4 w-4 fill-current" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => select(active + 1)}
+                  aria-label="Next industry"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-white/55 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+                >
+                  <SkipForward className="h-3.5 w-3.5 fill-current" />
+                </button>
+              </div>
+
+              {/* The waveform is the scrubber: an invisible range input sits
+                  over the bars, so they are draggable and keyboard-operable. */}
+              <div className="relative min-w-0 flex-1">
+                <div className="flex h-6 items-end gap-[2px] overflow-hidden sm:h-7 sm:gap-[3px]" aria-hidden>
+                  {WAVE_BARS.map((h, i) => {
+                    const played = (i / WAVE_BARS.length) * 100 <= progress;
+                    return (
+                      <span
+                        key={i}
+                        className={`_wave w-[3px] shrink-0 rounded-full transition-colors duration-300 ${
+                          played ? "bg-red-400" : "bg-white/20"
+                        }`}
+                        style={{ height: `${h}%`, animationDelay: `${(i % 6) * 120}ms` }}
+                      />
+                    );
+                  })}
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={duration || 0}
+                  step={0.1}
+                  value={time}
+                  aria-label={`Seek ${current.name} sample call`}
+                  onChange={(e) => {
+                    const next = Number(e.target.value);
+                    setTime(next);
+                    if (audioRef.current) audioRef.current.currentTime = next;
+                  }}
+                  className="absolute inset-0 w-full cursor-pointer opacity-0"
+                />
+              </div>
+
+              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-white/55">
+                {formatTime(time)} / {formatTime(duration)}
+              </span>
+            </div>
+
+            <p className="mt-2 text-center text-[10px] text-slate-400 dark:text-slate-500">
+              Sample Callacy call
+            </p>
+
+            <audio
+              ref={audioRef}
+              src={DEMO_CLIP}
+              preload="none"
+              onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+              onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+              onEnded={() => {
+                setPlaying(false);
+                setPlayingPanel(null);
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function IndustriesSection({ isUS }: Props) {
   const shouldReduce = useShouldReduceAnimations();
   /* The three flagship cards. Each one is a photo tile: the picture fills the
@@ -332,8 +629,79 @@ export default function IndustriesSection({ isUS }: Props) {
     (item) => !primaryHrefs.has(item.href),
   );
 
+  /* One flat list for the panels: the three flagship sectors first, then the
+     rest of the region's list. The two shapes differ - flagship entries carry
+     `image` and `subtitle`, nav entries carry `photo` and `description` - so
+     they are normalised here rather than in the panel. */
+  const combined: PanelIndustry[] = [
+    ...primaryIndustries.map((i) => ({
+      name: i.title,
+      caption: i.subtitle,
+      photo: i.image.replace("/industries/", "").replace(".webp", ""),
+      href: i.href,
+    })),
+    ...navIndustries
+      .filter((i) => Boolean(i.photo))
+      .map((i) => ({
+        name: i.name,
+        caption: i.description,
+        photo: i.photo as string,
+        href: i.href,
+      })),
+  ];
+
+  /* These three lead the rail. Matched by name and skipped where a region does
+     not carry one - AU has no standalone Plumbing entry, for instance, since
+     Tradies covers it - so the order degrades to whatever is present rather
+     than leaving a gap. Everything else keeps its existing order behind them. */
+  const LEAD_SECTORS = ["Education", "HVAC", "Plumbing"];
+  const allIndustries: PanelIndustry[] = [
+    ...LEAD_SECTORS.flatMap((name) => combined.filter((i) => i.name === name)),
+    ...combined.filter((i) => !LEAD_SECTORS.includes(i.name)),
+  ];
+
+  /* One console now, but the guard stays: it is what stops a second clip if
+     another console is ever added beside this one. */
+  const [playingPanel, setPlayingPanel] = useState<number | null>(null);
+
+
+
   return (
     <section id="industries" className="py-16 cv-auto relative overflow-hidden">
+      <style>{`
+        /* Waveform. The bars only animate while a clip is actually playing -
+           '_is-playing' is toggled on the stage, so an idle console costs
+           nothing. transform:scaleY keeps it on the compositor rather than
+           relaying out thirty elements per frame. */
+        @keyframes _waveBeat {
+          0%, 100% { transform: scaleY(0.35); }
+          50%      { transform: scaleY(1); }
+        }
+        ._wave {
+          transform-origin: bottom;
+          animation: _waveBeat 1s ease-in-out infinite;
+          animation-play-state: paused;
+        }
+        ._is-playing ._wave,
+
+        /* The photo cross-fades when the sector changes, so switching does not
+           flash a hard cut. Keyed on the file name in the JSX, so React
+           remounts the element and replays this. */
+        @keyframes _indFade { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+        ._ind-photo { animation: _indFade 700ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+
+        ._ind-rail { scrollbar-width: thin; scrollbar-color: rgba(100,116,139,.35) transparent; }
+        ._ind-rail::-webkit-scrollbar { width: 6px; }
+        ._ind-rail::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 9999px; }
+        ._ind-rail::-webkit-scrollbar-track { background: transparent; }
+
+        @media (prefers-reduced-motion: reduce) {
+          ._wave { animation: none; transform: scaleY(0.6); }
+          ._ind-photo { animation: none; }
+        }
+      `}</style>
+
       {/* Base wash. Light mode used to be a flat `bg-background`, which left
           the photo cards floating on nothing; it now gets the same top-centre
           bloom the dark theme has, just in a much lower key. */}
@@ -355,249 +723,98 @@ export default function IndustriesSection({ isUS }: Props) {
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-red-500/20 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <m.div
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          variants={getStaggerAnimation(shouldReduce)}
-          className="text-center mb-14"
-        >
-          
-
-          <m.h3 variants={fadeInUp} className="text-3xl font-bold text-slate-900 sm:text-4xl lg:text-[2.75rem] dark:text-white">
-            Built for the Way Your Industry{" "}
-            <span className="bg-gradient-to-r from-red-500 via-red-700 to-rose-700 bg-clip-text text-transparent">
-              Actually Takes Calls
-            </span>
-          </m.h3>
-
-          {/* Short accent rule under the headline. */}
+        <div className="mx-auto grid max-w-[70rem] items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+          {/* ── Copy ── */}
           <m.div
-            variants={fadeInUp}
-            aria-hidden
-            className="mx-auto mt-5 h-[3px] w-20 rounded-full bg-gradient-to-r from-red-600 to-rose-500"
-          />
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={getStaggerAnimation(shouldReduce)}
+            className="text-center lg:text-left"
+          >
+            <m.h3
+              variants={fadeInUp}
+              className="text-2xl font-bold text-slate-900 sm:text-3xl lg:text-[2rem] lg:leading-[1.15] dark:text-white"
+            >
+              Built for the Way Your Industry{" "}
+              <span className="bg-gradient-to-r from-red-500 via-red-700 to-rose-700 bg-clip-text text-transparent">
+                Actually Takes Calls
+              </span>
+            </m.h3>
 
-          <m.p variants={fadeInUp} className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            {isUS ? (
-              <>
-                A prescription call is not a burst-pipe-at-midnight call.{" "}
-                <span className="font-semibold text-slate-900 dark:text-white">Callacy knows the difference</span>{" "}
-                - and tunes the voice, workflows and integrations to match.
-              </>
-            ) : (
-              <>
-                A repeat script is not a burst pipe at midnight.{" "}
-                <span className="font-semibold text-slate-900 dark:text-white">Callacy knows the difference</span>{" "}
-                - and shapes voice, urgency and routing to match.
-              </>
-            )}
-          </m.p>
-        </m.div>
+            <m.div
+              variants={fadeInUp}
+              aria-hidden
+              className="mx-auto mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-red-600 to-rose-500 lg:mx-0"
+            />
 
-        <m.div
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-          className="relative mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
-        >
-          {/* The red wash the cards appear to be standing on. */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 -bottom-16 h-40 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(220,38,38,0.35),transparent_70%)] blur-2xl"
-          />
+            <m.p
+              variants={fadeInUp}
+              className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-slate-600 lg:mx-0 dark:text-slate-300"
+            >
+              {isUS ? (
+                <>
+                  A prescription call is not a burst-pipe-at-midnight call.{" "}
+                  <span className="font-semibold text-slate-900 dark:text-white">Callacy knows the difference</span>{" "}
+                  - and tunes the voice, workflows and integrations to match.
+                </>
+              ) : (
+                <>
+                  A repeat script is not a burst pipe at midnight.{" "}
+                  <span className="font-semibold text-slate-900 dark:text-white">Callacy knows the difference</span>{" "}
+                  - and shapes voice, urgency and routing to match.
+                </>
+              )}
+            </m.p>
 
-          {primaryIndustries.map((industry) => (
-            <m.div key={industry.href} variants={fadeInUp} className="relative">
-              <Link href={industry.href} className="group block h-full focus:outline-none">
-                <article className="relative h-full">
-                  {/* Glow sits behind the card rather than on it, so the frosted
-                      panel keeps its own contrast on hover. */}
-                  <div className="pointer-events-none absolute -inset-3 rounded-[36px] bg-gradient-to-b from-red-500/0 via-red-500/25 to-red-600/40 opacity-0 blur-2xl transition-opacity duration-[1200ms] group-hover:opacity-100" />
-
-                  <div className="relative aspect-[5/6] overflow-hidden rounded-[26px] border border-white/90 bg-slate-900 shadow-[0_18px_44px_-20px_rgba(76,5,25,0.35)] ring-1 ring-slate-900/10 transform-gpu transition-[transform,box-shadow] duration-[1200ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_64px_-24px_rgba(185,28,28,0.5)] group-focus-visible:ring-2 group-focus-visible:ring-red-500 dark:border-white/10 dark:ring-white/5">
-                    <img
-                      /* The 900w file, not the untouched original - the base
-                         src is what a browser without srcSet support fetches,
-                         and the source images are multi-megabyte. */
-                      src={industry.image.replace(/\.webp$/, "-900.webp")}
-                      srcSet={`${industry.image.replace(/\.webp$/, "-480.webp")} 480w, ${industry.image.replace(/\.webp$/, "-900.webp")} 900w`}
-                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw"
-                      alt={`${industry.title} front office powered by Callacy`}
-                      loading="lazy"
-                      decoding="async"
-                      width={900}
-                      height={1200}
-                      className="absolute inset-0 h-full w-full transform-gpu object-cover transition-transform duration-[1450ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
-                    />
-
-                    {/* Darkens the top of the photo so the icon tile reads on
-                        all three pictures. */}
-                    {/* <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-transparent" /> */}
-
-                    {/* Frosted chip rather than a filled red tile - the photo
-                        reads through it, and the red stays as a rim light so it
-                        still belongs to the brand without stamping a block on
-                        the picture. */}
-                    <div className="absolute left-4 top-4">
-                      <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 shadow-lg shadow-black/25 ring-1 ring-white/40 backdrop-blur-md transition-colors duration-[1200ms] group-hover:bg-white/25">
-                        <span className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/35 via-transparent to-red-500/25" />
-                        <span className="pointer-events-none absolute inset-x-1.5 top-1 h-1/3 rounded-full bg-white/30 blur-[2px]" />
-                        <industry.icon className="relative h-6 w-6 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]" strokeWidth={2} />
-                      </span>
-                    </div>
-
-                    {/* Frosted panel over the lower half of the photo. */}
-                    {/* Deliberately thin glass - a heavy blur with only a light
-                        tint, so the room behind still shows through. The tint is
-                        a gradient rather than a flat fill: it is densest under
-                        the chips, where the smallest text needs the contrast. */}
-                    {/* The panel is laid out once at full height and parked
-                        below the card's bottom edge, where overflow-hidden
-                        clips it. Hover slides it up. Nothing reflows: the only
-                        property in flight is `transform`, which the compositor
-                        handles on its own thread, so the movement stays smooth
-                        no matter what else is repainting.
-
-                        The previous version animated `grid-template-rows`,
-                        which is a layout property - every frame forced a
-                        reflow AND made the browser re-sample the backdrop
-                        blur underneath it. That is what made it stutter. */}
-                    <div className="absolute inset-x-0 bottom-0 translate-y-0 transform-gpu border-t border-white/70 bg-gradient-to-b from-white/40 via-white/65 to-white/80 px-5 pb-5 pt-4 backdrop-blur-lg backdrop-saturate-150 transition-transform duration-[1200ms] ease-[cubic-bezier(0.4,0,0.2,1)] will-change-transform motion-reduce:transition-none lg:translate-y-[106px] lg:group-hover:translate-y-0 lg:group-focus-visible:translate-y-0 dark:border-white/10 dark:from-zinc-950/25 dark:via-zinc-950/45 dark:to-zinc-950/60">
-                      <div className="flex items-start justify-between gap-2 pb-4">
-                        <div className="min-w-0">
-                          <h3 className="truncate text-[19px] font-bold leading-tight text-slate-800 dark:text-white dark:drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
-                            {industry.title}
-                          </h3>
-                          <p className="mt-0.5 text-[12.5px] font-semibold text-red-600 dark:text-red-300">
-                            {industry.subtitle}
-                          </p>
-                        </div>
-                        <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-600 dark:text-slate-300 dark:group-hover:text-red-300" />
-                      </div>
-
-                      {/* Fixed height, and it has to stay that way: the panel's
-                          resting offset is measured against it. 86px block +
-                          the panel's own pb-5 (20px) = the 106px it parks at.
-                          Rows are a fixed 34px so a two-line label cannot push
-                          the block past what the offset accounts for. */}
-                      <div className="h-[86px]">
-                        <div className="mb-2.5 h-px bg-gradient-to-r from-red-500/70 via-slate-900/12 to-transparent dark:via-white/15" />
-
-                        <ul className="grid grid-cols-2 gap-1.5">
-                          {industry.features.map((feature) => (
-                            <li
-                              key={feature.label}
-                              className="flex h-[34px] items-center gap-1.5 rounded-lg border border-white/80 bg-white/70 px-2 text-[10.5px] font-semibold leading-tight text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-white/10 dark:text-slate-100 dark:shadow-none"
-                            >
-                              <feature.icon className="h-3.5 w-3.5 shrink-0 text-red-600 dark:text-red-300" />
-                              <span className="line-clamp-2 min-w-0">{feature.label}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </Link>
+            {/* Two numbers rather than a bare button - they give the column
+                something to hold now that it is carrying its own half of the
+                layout. */}
+            <m.div variants={fadeInUp} className="mt-6 flex items-center justify-center gap-7 lg:justify-start">
+              <div>
+                <span className="block bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-xl font-bold text-transparent dark:from-red-400 dark:to-rose-400">
+                  {allIndustries.length}
+                </span>
+                <span className="mt-0.5 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  Sectors pre-trained
+                </span>
+              </div>
+              <div className="h-8 w-px bg-slate-200 dark:bg-white/10" />
+              <div>
+                <span className="block bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-xl font-bold text-transparent dark:from-red-400 dark:to-rose-400">
+                  24/7
+                </span>
+                <span className="mt-0.5 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  Every call answered
+                </span>
+              </div>
             </m.div>
-          ))}
-        </m.div>
 
-        {/* Secondary Industries Grid */}
-        {/* {isUS && <p className="p-5 text-center">Pick the agent that fits your business and customize it in minutes. Each one comes pre-trained on how your industry actually talks to customers. Or build your own from scratch with Custom Agents.</p>}
-         {!isUS && <p className="p-5 text-center">Whether you take calls all day or only when the system pings, Callacy is built around how your industry actually works. Each agent comes pre-trained for your sector. Tweak the wording, lock in your offers, pick a voice. You're answering live the same morning.</p>} */}
-        <m.div
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-          className="mx-auto mt-16 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {navIndustries.map((item) => (
-            <m.div key={item.href} variants={fadeInUp}>
-              <Link href={item.href}>
-                {/* The lift is CSS rather than framer's whileHover so it shares
-                    one transform with the rest of the card - two sources
-                    writing transform on nested nodes is what made the primary
-                    cards judder. */}
-                <a className="group relative block cursor-pointer">
-                  {/* Glow lives outside the clipped tile so it can bleed past
-                      the corners the way it does on the flagship cards. */}
-                  <div className="pointer-events-none absolute -inset-2 rounded-[26px] bg-gradient-to-b from-red-500/0 via-red-500/20 to-red-600/35 opacity-0 blur-xl transition-opacity duration-[850ms] group-hover:opacity-100" />
-
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-slate-200 bg-slate-900 shadow-sm ring-1 ring-slate-900/5 transition-[transform,box-shadow,border-color] duration-[850ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-y-1 group-hover:border-red-300 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-red-500 motion-reduce:transition-none dark:border-white/10 dark:ring-white/5 dark:group-hover:border-red-500/40">
-                    <NavThumb item={item} />
-
-                    {/* Top scrim, so the icon chip has something to sit on. */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent" />
-
-                    {/* The same frosted chip the flagship cards wear, a size
-                        down. Skipped when the card has no photo - the fallback
-                        tile already shows this icon at full size. */}
-                    {item.photo && (
-                      <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 shadow-md shadow-black/25 ring-1 ring-white/40 backdrop-blur-md transition-colors duration-[850ms] group-hover:bg-white/25">
-                        <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-br from-white/35 via-transparent to-red-500/25" />
-                        <item.icon className="relative h-4 w-4 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]" strokeWidth={2} />
-                      </span>
-                    )}
-
-                    <div className="absolute inset-x-0 bottom-0 translate-y-0 transform-gpu transition-transform duration-[850ms] ease-[cubic-bezier(0.4,0,0.2,1)] will-change-transform motion-reduce:transition-none lg:translate-y-[36px] lg:group-hover:translate-y-0 lg:group-focus-visible:translate-y-0">
-                      {/* Fades the photo into the glass instead of butting the
-                          two together on a hard line. */}
-                      <div className="pointer-events-none h-10 bg-gradient-to-t from-black/40 to-transparent" />
-
-                      <div className="border-t border-white/70 bg-gradient-to-b from-white/45 via-white/70 to-white/85 px-3 pb-2.5 pt-2 backdrop-blur-lg backdrop-saturate-150 dark:border-white/10 dark:from-zinc-950/30 dark:via-zinc-950/50 dark:to-zinc-950/65">
-                        <div className="flex items-center justify-between gap-2 pb-2">
-                          <div className="min-w-0">
-                            {/* Grows on hover, so the card has a tell even
-                                before the description finishes unrolling. */}
-                            <span
-                              aria-hidden
-                              className="mb-1 block h-[3px] w-5 rounded-full bg-gradient-to-r from-red-600 to-rose-500 transition-[width] duration-[850ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:w-9 motion-reduce:transition-none"
-                            />
-                            <h4 className="truncate text-[13px] font-bold leading-tight text-slate-900 dark:text-white dark:drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
-                              {item.name}{" "}
-                              <span className="font-medium text-slate-500 dark:text-slate-400">Agent</span>
-                            </h4>
-                          </div>
-
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/70 ring-1 ring-slate-900/10 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:bg-red-600 group-hover:ring-red-600 dark:bg-white/10 dark:ring-white/15">
-                            <ArrowUpRight className="h-3.5 w-3.5 text-slate-600 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white dark:text-slate-200" />
-                          </span>
-                        </div>
-
-                        {/* 26px box + the panel's own pb-2.5 (10px) = the 36px
-                            the panel parks at. */}
-                        <p className="line-clamp-2 h-[26px] text-[10.5px] font-semibold leading-[13px] text-red-600 dark:text-red-300">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+            <m.div variants={fadeInUp} className="mt-6">
+              <Link href={isUS ? "/industries" : "/au/industries"}>
+                <a className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-red-600 px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-red-900/20 dark:from-red-500 dark:to-rose-600 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-900/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 motion-reduce:transition-none">
+                  View All Industries
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </Link>
             </m.div>
-          ))}
-        </m.div>
+          </m.div>
 
-        {/* The grid is a selection, not the catalogue - the index page carries
-            the sectors that did not make it into twelve tiles. */}
-        <m.div
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          variants={getAnimation(shouldReduce, fadeInUp)}
-          className="mt-12 flex justify-center"
-        >
-          <Link href={isUS ? "/industries" : "/au/industries"}>
-            <a className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-red-700 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-900/25 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-900/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 motion-reduce:transition-none">
-              View All Industries
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </Link>
-        </m.div>
+          {/* ── Every industry, one console ── */}
+          <m.div
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={getAnimation(shouldReduce, fadeInUp)}
+          >
+            <IndustryConsole
+              items={allIndustries}
+              panelId={0}
+              playingPanel={playingPanel}
+              setPlayingPanel={setPlayingPanel}
+            />
+          </m.div>
+        </div>
       </div>
     </section>
   );
