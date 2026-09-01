@@ -757,7 +757,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                     <button
                       disabled={!customUrl.trim()}
                       onClick={submitUrl}
-                      className="group relative ml-auto flex shrink-0 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#B00E1D] via-[#D21323] to-[#F0454F] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_26px_-8px_rgba(210,19,35,0.75)] transition-transform duration-300 hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:hover:scale-100 sm:px-5 sm:py-2 sm:text-[14px] 2xl:px-6 2xl:py-3 2xl:text-[15px]"
+                      className="group relative ml-auto flex shrink-0 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full bg-[#D21323] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_26px_-8px_rgba(210,19,35,0.75)] transition-transform duration-300 hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:hover:scale-100 sm:px-5 sm:py-2 sm:text-[14px] 2xl:px-6 2xl:py-3 2xl:text-[15px]"
                     >
                       <span
                         aria-hidden="true"
