@@ -32,7 +32,9 @@ interface BlogHeroProps {
   deck: string;
   /** ISO date, e.g. "2026-07-28". */
   datePublished: string;
-  image: { src: string; alt: string; title?: string };
+  /** `aspect` overrides the default 3:2 crop - pass the image's own ratio
+   *  (e.g. "aspect-[16/9]") when it must be shown whole. */
+  image: { src: string; alt: string; title?: string; aspect?: string };
   /** "/blog" or "/au/blog". */
   blogHref?: string;
   /** "/" or "/au". */
@@ -115,7 +117,7 @@ export default function BlogHero({
             alt={image.alt}
             title={image.title}
             loading="eager"
-            className="aspect-[3/2] w-full rounded-2xl border border-gray-200 object-cover shadow-2xl shadow-black/5 dark:border-white/10 dark:shadow-red-900/10"
+            className={`${image.aspect ?? "aspect-[3/2]"} w-full rounded-2xl border border-gray-200 object-cover shadow-2xl shadow-black/5 dark:border-white/10 dark:shadow-red-900/10`}
           />
         </figure>
       </div>

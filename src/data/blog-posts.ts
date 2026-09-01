@@ -33,7 +33,8 @@ import {
   BookMarked,
   FileText,
   Handshake,
-  Bot
+  Bot,
+  Wind,
 } from "lucide-react";
 
 export const blogPosts = [
@@ -676,6 +677,16 @@ export const blogPosts = [
     category: "Phone Resources",
     readTime: "26 min",
     date: "2026-07-02",
+  },
+  {
+    slug: "/blog/best-hvac-ai-virtual-receptionists",
+    title: "The 5 Best HVAC AI Virtual Receptionists",
+    excerpt: "Compare the 5 best HVAC AI virtual receptionists for emergency call handling, scheduling, and CRM integration. Find the right fit for your HVAC business.",
+    icon: Wind,
+    color: "from-blue-500 to-indigo-500",
+    category: "Blog",
+    readTime: "9 min",
+    date: "2026-09-01",
   },
   {
     slug: "/blog/ai-voice-agent-what-it-is-how-it-works",
