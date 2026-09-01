@@ -663,7 +663,7 @@ const handleMicClick = useCallback(async () => {
         {headline ? (
           <h1
   className="
-    text-[clamp(2rem,4vw,3.7rem)]
+    text-[clamp(2.1rem,8.8vw,3.7rem)] sm:text-[clamp(2.1rem,4vw,3.7rem)]
     font-black
     leading-[0.95]
     tracking-tight
@@ -681,7 +681,7 @@ const handleMicClick = useCallback(async () => {
           <>
        <h1
   className="
-    text-[clamp(2rem,4vw,3.7rem)]
+    text-[clamp(2.1rem,8.8vw,3.7rem)] sm:text-[clamp(2.1rem,4vw,3.7rem)]
     font-black
     leading-[0.95]
     tracking-tight
