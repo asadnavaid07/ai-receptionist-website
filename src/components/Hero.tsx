@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, lazy, Suspense, useCallback } from 'react';
 import type { RefObject } from 'react';
-import { ShieldCheck, Globe, PhoneCall, MessageSquareText, Mail, Share2, CalendarCheck, ReceiptText, Check } from "lucide-react";
+import { ShieldCheck, Globe } from "lucide-react";
 const WorldMapBackground = lazy(() => import("./WorldMapBackground"));
 const ConversationDemo = lazy(() =>
   import("./conversation-demo").then((m) => ({ default: m.ConversationDemo }))
@@ -297,118 +297,6 @@ interface HeroComponentProps {
    of script and several third-party connections on load; dropping one straight
    into the hero would undo the LCP work. This shows the poster frame and only
    mounts the player once someone actually asks for it. */
-/* The reference graphic, rebuilt: six event cards down the left, a curved
-   dashed connector from each one, all converging on a single tick.
-
-   The geometry is fixed on purpose. CARD_H and CARD_GAP below drive both the
-   card layout and the SVG's viewBox, so the curves always meet the cards they
-   belong to - a percentage-based layout would drift out of alignment the
-   moment a label wrapped. The whole graphic scales as one unit instead. */
-const FLOW_W = 300;
-const CARD_H = 52;
-const CARD_GAP = 8;
-const CARD_W = 206;
-const FLOW_H = 6 * CARD_H + 5 * CARD_GAP;
-const NODE_R = 21;
-const NODE_X = FLOW_W - NODE_R - 2;
-const NODE_Y = FLOW_H / 2;
-
-const FLOW_EVENTS = [
-  { icon: PhoneCall,         title: "Call answered",          note: "New lead captured",       time: "3m ago",  tint: "bg-red-500",     wire: "#ef4444" },
-  { icon: MessageSquareText, title: "Text replied",           note: "To: 0412 345 678",        time: "3m ago",  tint: "bg-emerald-500", wire: "#10b981" },
-  { icon: Mail,              title: "Email responded",        note: "Quote request",           time: "3m ago",  tint: "bg-blue-500",    wire: "#3b82f6" },
-  { icon: Share2,            title: "Social message handled", note: "New inquiry",             time: "3m ago",  tint: "bg-pink-500",    wire: "#ec4899" },
-  { icon: CalendarCheck,     title: "Appointment booked",     note: "Tue, 21 May at 10:00 AM", time: "3m ago",  tint: "bg-sky-500",     wire: "#0ea5e9" },
-  { icon: ReceiptText,       title: "Invoice paid",           note: "INV-1024 - $1,250",       time: "15m ago", tint: "bg-amber-500",   wire: "#f59e0b" },
-];
-
-function HeroFlowGraphic() {
-  return (
-    <div
-      aria-hidden
-      /* The graphic is laid out in fixed pixels so the connectors stay aligned
-         with their cards, so it cannot reflow to fit a narrower column - it
-         scales as one piece instead. Full size from xl up, three-quarters on
-         the 1024-1279px laptops where the hero column is tightest.
-         `origin-left` keeps it pinned to the same left edge as it shrinks. */
-      className="_flow pointer-events-none absolute left-[50px] xl:left-[20px] top-[40%] xl:top-[48%] z-20 hidden origin-left -translate-y-[90%] scale-[0.75] lg:block xl:scale-100"
-      style={{ width: FLOW_W, height: FLOW_H }}
-    >
-      {/* Connectors sit under the cards, so a curve leaving a dot is hidden
-          behind the card it came from rather than crossing over it. */}
-      <svg
-        className="absolute inset-0 h-full w-full"
-        viewBox={`0 0 ${FLOW_W} ${FLOW_H}`}
-        fill="none"
-      >
-        {FLOW_EVENTS.map((e, i) => {
-          const y = i * (CARD_H + CARD_GAP) + CARD_H / 2;
-          const x = CARD_W - 6;
-          const endX = NODE_X - NODE_R - 2;
-          /* Two control points pulled horizontally: the curve leaves each card
-             flat and arrives at the tick flat, which is what stops the six
-             lines crossing each other on the way in. */
-          const d = `M ${x} ${y} C ${x + 44} ${y} ${endX - 40} ${NODE_Y} ${endX} ${NODE_Y}`;
-          return (
-            <path
-              key={e.title}
-              d={d}
-              stroke={e.wire}
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-              strokeLinecap="round"
-              opacity="0.75"
-              className="_flow-wire"
-              style={{ animationDelay: `${240 + i * 380}ms` }}
-            />
-          );
-        })}
-      </svg>
-
-      {/* Cards */}
-      <div className="relative flex flex-col" style={{ gap: CARD_GAP }}>
-        {FLOW_EVENTS.map((e, i) => (
-          <div
-            key={e.title}
-            className="_flow-card relative flex items-center gap-2.5 rounded-xl border border-black/5 bg-white px-2.5 shadow-[0_10px_26px_-12px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-900"
-            style={{ width: CARD_W, height: CARD_H, animationDelay: `${i * 380}ms` }}
-          >
-            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white ${e.tint}`}>
-              <e.icon className="h-4 w-4" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[11.5px] font-bold leading-tight text-slate-900 dark:text-white">
-                {e.title}
-              </span>
-              <span className="block truncate text-[9.5px] leading-tight text-slate-500 dark:text-slate-400">
-                {e.note}
-              </span>
-              <span className="block text-[8px] leading-tight text-slate-400 dark:text-slate-500">
-                {e.time}
-              </span>
-            </span>
-            {/* The dot each connector leaves from. */}
-            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${e.tint}`} />
-          </div>
-        ))}
-      </div>
-
-      {/* The tick everything converges on. */}
-      <div
-        className="_flow-node absolute flex items-center justify-center rounded-full border border-black/5 bg-white shadow-[0_10px_28px_-10px_rgba(15,23,42,0.5)] dark:border-white/10 dark:bg-zinc-900"
-        style={{
-          width: NODE_R * 2,
-          height: NODE_R * 2,
-          left: NODE_X - NODE_R,
-          top: NODE_Y - NODE_R,
-        }}
-      >
-        <Check className="h-5 w-5 text-red-600" strokeWidth={3} />
-      </div>
-    </div>
-  );
-}
-
 const HERO_VIDEO_ID = "elOktgfNFNg";
 
 function HeroVideo() {
@@ -674,43 +562,10 @@ const handleMicClick = useCallback(async () => {
   return (
     <>
       <style>{`
-        /* Cards deal in one at a time; each connector draws itself right after
-           its own card lands; the tick pops once the last wire has arrived.
-           One 9s cycle, then it replays. */
-        @keyframes _flowCard {
-          0%      { opacity: 0; transform: translateX(-16px) scale(.96); }
-          6%, 88% { opacity: 1; transform: translateX(0) scale(1); }
-          96%,100%{ opacity: 0; transform: translateX(-16px) scale(.96); }
-        }
-        ._flow-card { animation: _flowCard 9s cubic-bezier(0.4,0,0.2,1) infinite both; }
-
-        /* dasharray/dashoffset is what makes a path appear to draw itself. */
-        @keyframes _flowWire {
-          0%      { stroke-dashoffset: 240; opacity: 0; }
-          6%      { opacity: .75; }
-          26%,88% { stroke-dashoffset: 0; opacity: .75; }
-          96%,100%{ opacity: 0; }
-        }
-        ._flow-wire { stroke-dashoffset: 240; animation: _flowWire 9s linear infinite both; }
-
-        @keyframes _flowNode {
-          0%, 26% { opacity: 0; transform: scale(.4); }
-          34%     { opacity: 1; transform: scale(1.15); }
-          40%,88% { opacity: 1; transform: scale(1); }
-          96%,100%{ opacity: 0; transform: scale(.4); }
-        }
-        ._flow-node { animation: _flowNode 9s cubic-bezier(0.34,1.4,0.5,1) infinite both; }
-
-        @media (prefers-reduced-motion: reduce) {
-          ._flow-card, ._flow-wire, ._flow-node { animation: none; opacity: 1; transform: none; }
-          ._flow-wire { stroke-dashoffset: 0; }
-        }
-        @keyframes _carFloat {
-          0%, 100% { transform: translateY(0); }
-          50%      { transform: translateY(-16px); }
-        }
-        ._car-float { animation: _carFloat 4.5s ease-in-out infinite; will-change: transform; }
-        @media (prefers-reduced-motion: reduce) { ._car-float { animation: none; } }
+        /* The bubble drifts, so it reads as hovering rather than pasted on. */
+        @keyframes _cloudImgFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        ._cloud-img { animation: _cloudImgFloat 6.5s ease-in-out infinite; will-change: transform; }
+        @media (prefers-reduced-motion: reduce) { ._cloud-img { animation: none; } }
         @keyframes _hf1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
         @keyframes _hf2{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
         ._hfa{animation:_hf1 2.2s ease-in-out infinite;will-change:transform}
@@ -721,8 +576,33 @@ const handleMicClick = useCallback(async () => {
  <div
   className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
 >
-        
-        <div className="relative isolate grid grid-cols-1 lg:grid-cols-12 w-full">
+            <img
+            src="/Hero/whitehero3-1536.webp"
+            srcSet="/Hero/whitehero3-1024.webp 1024w, /Hero/whitehero3-1536.webp 1536w"
+            sizes="(min-width: 1350px) 1350px, 100vw"
+            alt=""
+            aria-hidden
+            width="1751"
+            height="898"
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
+            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:block lg:dark:hidden"
+          />
+          <img
+            src="/Hero/darkhero-1536.webp"
+            srcSet="/Hero/darkhero-1024.webp 1024w, /Hero/darkhero-1536.webp 1536w"
+            sizes="(min-width: 1350px) 1350px, 100vw"
+            alt=""
+            aria-hidden
+            width="1751"
+            height="898"
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
+            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:dark:block"
+          />
+        <div className="relative isolate max-w-[1450px] grid grid-cols-1 lg:grid-cols-12 w-full">
           {/* Backdrop for the whole grid. Two <img> tags rather than one with a
               swapped src: the theme is a CSS class, not React state, so letting
               CSS choose means no re-render and no flash on toggle, and the
@@ -735,33 +615,8 @@ const handleMicClick = useCallback(async () => {
               `isolate` on the parent keeps the negative z-index inside this
               grid. Eager because it is above the fold, but low priority so it
               never competes with the hero portrait the LCP preload fetches. */}
-          <img
-            src="/Hero/herobg2-1536.webp"
-            srcSet="/Hero/herobg2-1024.webp 1024w, /Hero/herobg2-1536.webp 1536w"
-            sizes="(min-width: 1350px) 1350px, 100vw"
-            alt=""
-            aria-hidden
-            width="1672"
-            height="941"
-            loading="eager"
-            fetchPriority="low"
-            decoding="async"
-            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:block lg:dark:hidden"
-          />
-          <img
-            src="/Hero/herobg3-1536.webp"
-            srcSet="/Hero/herobg3-1024.webp 1024w, /Hero/herobg3-1536.webp 1536w"
-            sizes="(min-width: 1350px) 1350px, 100vw"
-            alt=""
-            aria-hidden
-            width="1672"
-            height="941"
-            loading="eager"
-            fetchPriority="low"
-            decoding="async"
-            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:dark:block"
-          />
-          <div className="flex lg:col-span-5">
+      
+          <div className="flex lg:col-span-6">
     <div className={`flex flex-col ml-2 2xl:ml-16 justify-start items-start mt-8   ${!headline?"mt-[2rem]":"lg:mt-4 2xl:mt-[2rem]"}`}>
 
       {/* Badge */}
@@ -1000,26 +855,38 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
             </div>
           </div>
 
-          <div className="flex items-start justify-center lg:col-span-7">
+          <div className="flex items-start justify-center lg:col-span-6">
             <div className='relative flex justify-center items-end lg:items-baseline  h-full  w-[88%] xl:w-[95%] max-w-[740px]'>
-              <HeroFlowGraphic />
 
-              {/* Thought bubble, pinned to the right end of this column. It is
-                  a transparent PNG source, so it is encoded with alpha and
-                  needs no frame of its own. Scaled down on the 1024-1279px
-                  laptops for the same reason the flow graphic is - the column
-                  is tightest there. */}
+              {/* Thought bubble. Two <img> tags rather than one with a swapped
+                  src: the theme is a CSS class, not React state, so CSS picks
+                  and the hidden one is never fetched - a display:none image is
+                  not a load the browser makes. Both carry a readable dashboard,
+                  so they are sized to stay legible rather than as decoration,
+                  and both are lazy: the LCP here is the hero portrait. */}
               <img
-                src="/Hero/car-520.webp"
-                srcSet="/Hero/car-320.webp 320w, /Hero/car-520.webp 520w"
-                sizes="(min-width: 1280px) 260px, 190px"
+                src="/Hero/whitecloud-1536.webp"
+                srcSet="/Hero/whitecloud-1024.webp 1024w, /Hero/whitecloud-1536.webp 1536w"
+                sizes="(min-width: 1280px) 560px, 420px"
                 alt=""
                 aria-hidden
-                width="520"
-                height="520"
+                width="1536"
+                height="1024"
                 loading="lazy"
                 decoding="async"
-                className="_car-float pointer-events-none absolute right-0 top-6 z-20 hidden w-[190px] lg:block xl:w-[260px]"
+                className="_cloud-img pointer-events-none absolute left-0 top-[6%] z-20 hidden w-[57%] lg:block lg:dark:hidden xl:w-[57%]"
+              />
+              <img
+                src="/Hero/blackcloud-1536.webp"
+                srcSet="/Hero/blackcloud-1024.webp 1024w, /Hero/blackcloud-1536.webp 1536w"
+                sizes="(min-width: 1280px) 560px, 420px"
+                alt=""
+                aria-hidden
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                className="_cloud-img pointer-events-none absolute left-0 top-[6%] z-20 hidden w-[57%] lg:dark:block xl:w-[57%]"
               />
               
               
