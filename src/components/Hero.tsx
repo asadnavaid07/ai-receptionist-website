@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, lazy, Suspense, useCallback } from 'react';
 import type { RefObject } from 'react';
-import { ShieldCheck, Globe } from "lucide-react";
+import { ShieldCheck, Globe, Sparkles, Zap, ArrowRight } from "lucide-react";
 const WorldMapBackground = lazy(() => import("./WorldMapBackground"));
 const ConversationDemo = lazy(() =>
   import("./conversation-demo").then((m) => ({ default: m.ConversationDemo }))
@@ -346,6 +346,16 @@ const HeroComponent = ({ onBuildWebsite, customAgentId, customDemoToken, country
   const [selectedScenario, setSelectedScenario] = useState<DemoScenario>('callacy');
  
   const [customUrl, setCustomUrl] = useState('');
+
+  /* Shared by the button and the Enter key, so typing a URL and hitting return
+     does the same thing as clicking. Blurs first: on mobile the keyboard stays
+     up over the result otherwise. */
+  const submitUrl = () => {
+    const url = customUrl.trim();
+    if (!url || !onBuildWebsite) return;
+    (document.activeElement as HTMLElement)?.blur();
+    onBuildWebsite(url);
+  };
   const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
   const [typedPlaceholder, setTypedPlaceholder] = useState('');
   useEffect(() => {
@@ -617,75 +627,72 @@ const handleMicClick = useCallback(async () => {
               never competes with the hero portrait the LCP preload fetches. */}
       
           <div className="flex lg:col-span-6">
-    <div className={`flex flex-col ml-2 2xl:ml-16 justify-start items-start mt-8   ${!headline?"mt-[2rem]":"lg:mt-4 2xl:mt-[2rem]"}`}>
+    <div className={`flex flex-col ml-2 2xl:ml-16 justify-start items-start mt-8   mt-[2rem]`}>
 
-      {/* Badge */}
-     <div className={`border-2 border-[#F5CFCF]  dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-2 xl:mb-1 ":"mb-2.5 xl:mb-3 "} max-w-fit`}>
-        <span className="spark">
-          
-            <img
-              src="/Hero/star.webp"
-              alt="star"
-              width="25"
-              height="25"
-              className="w-[20px] h-[20px] sm:w-[20px] sm:h-[20px]"
+      {/* Eyebrow. A gradient hairline ring around a solid core rather than a
+          flat 2px border: the ring is a 1.5px gradient-filled parent showing
+          through the padding, which no single border colour can do. The star
+          image was a 25px raster for a glyph, so it is an icon now. */}
+      <div className="relative z-20 mb-2.5 max-w-fit xl:mb-3">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -inset-[3px] rounded-full bg-[#D21323]/20 blur-md dark:bg-[#D21323]/40"
+        />
+        <span className="relative block rounded-full bg-gradient-to-r from-[#F3B4B4] via-[#D21323] to-[#F3B4B4] p-[1.5px] shadow-[0_6px_18px_-8px_rgba(210,19,35,0.6)] dark:from-[#7A0A12] dark:via-[#FF3B47] dark:to-[#7A0A12]">
+          <span className="relative flex items-center gap-1.5 overflow-hidden rounded-full bg-white px-3 py-[5px] sm:gap-2 sm:px-4 sm:py-1.5 dark:bg-black">
+            <span
+              aria-hidden="true"
+              className="_btn-shimmer pointer-events-none absolute top-0 left-0 h-full w-1/3"
+              style={{ background: 'linear-gradient(90deg,transparent 0%,rgba(210,19,35,0.18) 50%,transparent 100%)', transform: 'skewX(-20deg)' }}
             />
-        
-        </span>
-        <span>
-          {eyebrow
-            ? eyebrow.toUpperCase()
-            : countryConfig
-              ? `Full Front Desk For Australian Businesses `
-              : "REVOLUTIONARY AI BREAKTHROUGH"}
+            <Sparkles className="relative z-10 h-3.5 w-3.5 shrink-0 text-[#D21323] sm:h-4 sm:w-4" strokeWidth={2.5} />
+            <span className="relative z-10 bg-gradient-to-r from-[#B00E1D] via-[#E30000] to-[#FF5A64] bg-clip-text text-[10.5px] font-bold uppercase tracking-[0.11em] text-transparent sm:text-[12px] xl:text-[13px]">
+              {eyebrow
+                ? eyebrow.toUpperCase()
+                : countryConfig
+                  ? `Full Front Desk For Australian Businesses `
+                  : "REVOLUTIONARY AI BREAKTHROUGH"}
+            </span>
+          </span>
         </span>
       </div>
 
       {/* Heading */}
-      <div className="relative flex flex-col gap-1.5 lg:gap-2 xl:gap-2 2xl:gap-4 z-10">
+      <div className="relative flex flex-col gap-[0.5rem] lg:gap-[0.9rem] xl:gap-2 2xl:gap-4 z-10">
 
         {headline ? (
           <h1
   className="
-    text-[clamp(2.3rem,4vw,3.7rem)]
+    text-[clamp(2rem,4vw,3.7rem)]
     font-black
     leading-[0.95]
     tracking-tight
     text-black
     dark:text-white
-    // drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
   "
 >
-  Forget Hiring a Receptionist.{" "}
-  <span className="text-red-600">
-    Get a Complete Front Desk!
-  </span>
+  {/* Two explicit lines rather than letting it wrap: the old copy ran to
+      three or four lines at laptop widths. Both halves are near the same
+      length, so the break reads as deliberate. */}
+  <span className="block">Skip the Receptionist.</span>
+  <span className="block text-[#D21323]">Get a Full Front Desk.</span>
 </h1>
         ) : (
           <>
        <h1
   className="
-    text-[clamp(2.4rem,4vw,4.3rem)]
-    2xl:text-[4.5rem]
+    text-[clamp(2rem,4vw,3.7rem)]
     font-black
     leading-[0.95]
-    2xl:leading-[0.85]
     tracking-tight
     text-black
     dark:text-white
   "
 >
-  Your AI Front Desk{" "}
-  <span
-    className="
-      text-[clamp(2.4rem,4vw,4.3rem)]
-      2xl:text-[4.5rem]
-      text-[#D21323]
-      
-    "
-  >
-    for Aussie Businesses
-  </span>
+  {/* Same scale and the same two-line break as the US headline, so the two
+      markets read identically rather than one running to three lines. */}
+  <span className="block">Your AI Front Desk</span>
+  <span className="block text-[#D21323]">for Aussie Businesses</span>
 </h1>
            
           </>
@@ -703,31 +710,71 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
          
         </p>
 
-                   <div className="  flex mt-2 w-full max-w-2xl items-center rounded-2xl border-[2px] border-[#F59191] dark:border-red-900 dark:bg-black/40   p-1 shadow-[0_0_30px_rgba(255,0,0,0.12)] backdrop-blur-md">
-                  <Globe className="ml-2 shrink-0 w-5 h-5 text-[#AFAFAF]" />
-                  <input     type="url"
+                {/* Composer-style field. The input owns the full top of the
+                    card and the controls sit below a hairline rule - the rule is
+                    what stops the gap between them reading as dead space, and it
+                    is what the height is actually buying. */}
+                <div className="relative mt-3 w-full max-w-xl overflow-hidden rounded-[22px] border border-black/10 bg-white/95 shadow-[0_18px_45px_-20px_rgba(15,23,42,0.4)] backdrop-blur-md transition-[border-color,box-shadow] duration-300 focus-within:border-[#D21323]/50 focus-within:shadow-[0_0_0_4px_rgba(210,19,35,0.09),0_22px_50px_-20px_rgba(210,19,35,0.35)] dark:border-white/[0.09] dark:bg-white/[0.04]">
+                  {/* Brand wash in the corner and a lit top edge, so the card has
+                      some depth of its own instead of sitting flat on the hero. */}
+                  <span aria-hidden className="pointer-events-none absolute -left-16 -top-24 h-52 w-52 rounded-full bg-[#D21323]/15 blur-3xl dark:bg-[#D21323]/25" />
+                  <span aria-hidden className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#D21323]/50 to-transparent" />
+
+                  <div className="relative px-4 pt-2.5 sm:px-5 sm:pt-3 2xl:pt-5">
+                    <label className="flex cursor-text items-center gap-2.5">
+                      {/* Live dot: the field is ready and waiting, and it gives
+                          the caret something to sit against. */}
+                      <span className="relative flex h-2 w-2 shrink-0">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D21323]/60" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D21323]" />
+                      </span>
+                      <input
+                        type="url"
                         value={customUrl}
-                        onChange={e => setCustomUrl(e.target.value)} placeholder={typedPlaceholder} className="flex-1 bg-transparent px-1 lg:px-4 text-[13px] md:text-[15px] xl:text-[21px] font-normal text-black dark:text-white placeholder:text-[#AFAFAF] dark:placeholder:text-gray-500 outline-none" />
-                  <button   disabled={!customUrl.trim()}
-                      onClick={() => {
-                        const url = customUrl.trim();
-                        if (!url || !onBuildWebsite) return;
-                        (document.activeElement as HTMLElement)?.blur();
-                        onBuildWebsite(url);
-                      }}
-                   className="relative overflow-hidden rounded-xl bg-[#D21323] px-2 py-2 md:px-3 md:py-3 xl:px-[12px] xl:py-[12px] text-[14px] sm:text-[12px] md:text-base xl:text-xl font-semibold text-white shadow-[0_0_25px_rgba(255,0,0,0.35)] transition hover:scale-105 whitespace-nowrap">
-  <span
-    aria-hidden="true"
-    className="_btn-shimmer pointer-events-none absolute top-0 left-0 h-full w-1/3"
-    style={{ background: 'linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.45) 50%,transparent 100%)', transform: 'skewX(-20deg)' }}
-  />
-  <span className="relative z-10">Launch AI Agent →</span>
-</button>
+                        onChange={e => setCustomUrl(e.target.value)}
+                        onKeyDown={e => { if (e.key === "Enter") submitUrl(); }}
+                        placeholder={typedPlaceholder}
+                        className="w-full bg-transparent text-[16px] font-medium tracking-tight text-black outline-none placeholder:font-normal placeholder:text-[#B4B4B4] sm:text-[17px] 2xl:text-[21px] dark:text-white dark:placeholder:text-white/30"
+                      />
+                    </label>
+
+                    {/* Desktop only - on a phone the card has to stay short. */}
+                    <p className="mt-1.5 hidden pl-[18px] text-[11px] text-[#9A9A9A] sm:block sm:text-[11.5px] 2xl:mt-2 2xl:text-[12.5px] dark:text-white/35">
+                      Paste any page - we read it and build the agent from it.
+                    </p>
+                  </div>
+
+                  <div className="relative mt-2 flex items-center gap-2 border-t border-black/[0.07] px-4 py-1.5 sm:mt-2.5 sm:gap-2.5 sm:px-5 sm:py-2 2xl:mt-5 2xl:py-3 dark:border-white/[0.07]">
+                    <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-black/[0.04] px-2.5 py-1 text-[11px] font-semibold text-[#6B6B6B] 2xl:py-1.5 2xl:text-[12px] dark:bg-white/[0.07] dark:text-white/60">
+                      <Globe className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      Website
+                    </span>
+                    <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-black/[0.04] px-2.5 py-1 text-[11px] font-semibold text-[#6B6B6B] sm:flex 2xl:py-1.5 2xl:text-[12px] dark:bg-white/[0.07] dark:text-white/60">
+                      <Zap className="h-3.5 w-3.5 text-[#D21323]" strokeWidth={2.4} />
+                      No card needed
+                    </span>
+
+                    <button
+                      disabled={!customUrl.trim()}
+                      onClick={submitUrl}
+                      className="group relative ml-auto flex shrink-0 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#B00E1D] via-[#D21323] to-[#F0454F] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_26px_-8px_rgba(210,19,35,0.75)] transition-transform duration-300 hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:hover:scale-100 sm:px-5 sm:py-2 sm:text-[14px] 2xl:px-6 2xl:py-3 2xl:text-[15px]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="_btn-shimmer pointer-events-none absolute top-0 left-0 h-full w-1/3"
+                        style={{ background: 'linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.45) 50%,transparent 100%)', transform: 'skewX(-20deg)' }}
+                      />
+                      <Sparkles className="relative z-10 h-4 w-4" strokeWidth={2.3} />
+                      <span className="relative z-10">Launch AI Agent</span>
+                      <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.3} />
+                    </button>
+                  </div>
                 </div>
-                <p className="mt-1 text-[12.5px] sm:text-[14px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
+
+                <p className="mt-1 hidden sm:block text-[12.5px] sm:text-[14px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
                   In 3 minutes, experience the future of your business.
                 </p>
-               <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex flex-wrap items-center gap-2 md:gap-0 xl:flex-nowrap xl:gap-3 text-base">
+               <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex flex-nowrap items-center gap-1.5 sm:gap-2 md:gap-0 lg:gap-1.5 xl:gap-3 text-base">
   {/* Trusted */}
   {/* <div className="flex items-center gap-3 min-w-[210px]">
     <div className="relative shrink-0">
@@ -784,8 +831,8 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       critical path and is not lazy-loaded, so pulling that module in here
       would add the whole testimonial set to the initial bundle. Keep it in
       step with INITIAL_TESTIMONIALS + CASE_STUDY_TESTIMONIALS. */}
-  <div className="w-full xl:w-auto">
-    <div className="mb-2 inline-flex max-w-full items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 py-1 pl-1.5 pr-3 sm:mb-2 sm:gap-2.5 sm:py-1.5 sm:pl-2 sm:pr-3.5 xl:mb-0 xl:mr-3">
+  <div className="min-w-0">
+    <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 py-0.5 pl-1 pr-2 sm:gap-2.5 sm:py-1.5 sm:pl-2 sm:pr-3.5 lg:gap-2 lg:pr-3 xl:mr-3">
       {/* The faces and the rating belong together - a number is a claim, a
           row of customers is the evidence for it. */}
       <img
@@ -795,7 +842,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
         height="96"
         loading="lazy"
         decoding="async"
-        className="h-6 w-auto shrink-0 sm:h-7"
+        className="h-5 w-auto shrink-0 sm:h-7 lg:h-6 xl:h-7"
       />
       {/* Stars over the count rather than beside it - stacking halves the
           pill's width, which is what lets it share a row with the compliance
@@ -803,25 +850,25 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       <span className="flex min-w-0 flex-col gap-0.5 leading-none">
         <span className="flex items-center gap-0.5" aria-hidden>
           {[1, 2, 3, 4, 5].map((n) => (
-            <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5 text-amber-400 sm:h-4 sm:w-4">
+            <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5 text-amber-400 sm:h-4 sm:w-4 lg:h-3.5 lg:w-3.5 xl:h-4 xl:w-4">
               <path d="M12 2l2.9 6.2 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" />
             </svg>
           ))}
         </span>
-        <span className="whitespace-nowrap text-[10px] font-semibold leading-tight text-red-600 sm:text-[11px] dark:text-red-400">
-          4.9 / 5 across 15 verified reviews
+        <span className="whitespace-nowrap text-[8.5px] font-semibold leading-tight text-red-600 sm:text-[11px] dark:text-red-400">
+          4.9 / 5<span className="hidden sm:inline lg:hidden xl:inline"> across 15 verified</span><span className="sm:hidden lg:inline xl:hidden"> &middot; 15</span> reviews
         </span>
       </span>
     </div>
   </div>
 
   {/* SOC 2 */}
-  <div className="flex">
-  <div className="flex items-center gap-2.5 px-1 py-1.5 sm:py-2 xl:px-3 rounded-xl">
-    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0" />
+  <div className="flex shrink-0">
+  <div className="flex items-center gap-1 px-0.5 py-1 sm:gap-2.5 sm:px-1 sm:py-2 lg:gap-2 lg:px-0.5 xl:gap-2.5 xl:px-3 rounded-xl">
+    <ShieldCheck className="w-4 h-4 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-6 lg:h-6 xl:w-7 xl:h-7 text-black dark:text-white shrink-0" />
     <div className="flex flex-col leading-tight">
-      <span className="text-[12px] xl:text-sm font-bold text-black dark:text-white">SOC 2</span>
-      <span className="text-[10px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
+      <span className="text-[10px] sm:text-[12px] xl:text-sm font-bold text-black dark:text-white whitespace-nowrap">SOC 2</span>
+      <span className="text-[9px] sm:text-[10px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 
@@ -829,9 +876,9 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
   <div>
 
   
-  <div className="flex items-center gap-2.5 px-1 py-1.5 sm:py-2 xl:px-3 rounded-xl">
+  <div className="flex items-center gap-1 px-0.5 py-1 sm:gap-2.5 sm:px-1 sm:py-2 lg:gap-2 lg:px-0.5 xl:gap-2.5 xl:px-3 rounded-xl">
     <svg
-      className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-black dark:text-white shrink-0"
+      className="w-4 h-4 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-6 lg:h-6 xl:w-7 xl:h-7 text-black dark:text-white shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -844,8 +891,8 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
     </svg>
 
     <div className="flex flex-col leading-tight">
-      <span className="text-[12px] xl:text-sm font-bold text-black dark:text-white">GDPR</span>
-      <span className="text-[10px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
+      <span className="text-[10px] sm:text-[12px] xl:text-sm font-bold text-black dark:text-white whitespace-nowrap">GDPR</span>
+      <span className="text-[9px] sm:text-[10px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
   </div>
 </div> </div></div>
