@@ -259,7 +259,7 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
 
             eyebrow={isUS ? "The Complete AI Communication Platform" : undefined}
             headline={isUS ? "Forget Hiring a Receptionist. Get a Complete Front Desk!" : undefined}
-            description={isUS ? "Callacy doesn't just answer calls, it runs your entire front office. It books jobs, sends quotes and invoices, transfers calls to staff members, allocates bookings, follows up with customers, automates custom workflows, and runs campaigns 24/7." : undefined}
+            description={isUS ? "Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creates and sends quotes & invoices. All in one place." : undefined}
           />
         </div>
 

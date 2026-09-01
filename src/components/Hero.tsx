@@ -1,9 +1,6 @@
 import { useState, useRef, useEffect, lazy, Suspense, useCallback } from 'react';
 import type { RefObject } from 'react';
-import {
-  ShieldCheck,
-  Globe,
-} from "lucide-react";
+import { ShieldCheck, Globe, PhoneCall, MessageSquareText, Mail, Share2, CalendarCheck, ReceiptText, Check } from "lucide-react";
 const WorldMapBackground = lazy(() => import("./WorldMapBackground"));
 const ConversationDemo = lazy(() =>
   import("./conversation-demo").then((m) => ({ default: m.ConversationDemo }))
@@ -300,6 +297,118 @@ interface HeroComponentProps {
    of script and several third-party connections on load; dropping one straight
    into the hero would undo the LCP work. This shows the poster frame and only
    mounts the player once someone actually asks for it. */
+/* The reference graphic, rebuilt: six event cards down the left, a curved
+   dashed connector from each one, all converging on a single tick.
+
+   The geometry is fixed on purpose. CARD_H and CARD_GAP below drive both the
+   card layout and the SVG's viewBox, so the curves always meet the cards they
+   belong to - a percentage-based layout would drift out of alignment the
+   moment a label wrapped. The whole graphic scales as one unit instead. */
+const FLOW_W = 300;
+const CARD_H = 52;
+const CARD_GAP = 8;
+const CARD_W = 206;
+const FLOW_H = 6 * CARD_H + 5 * CARD_GAP;
+const NODE_R = 21;
+const NODE_X = FLOW_W - NODE_R - 2;
+const NODE_Y = FLOW_H / 2;
+
+const FLOW_EVENTS = [
+  { icon: PhoneCall,         title: "Call answered",          note: "New lead captured",       time: "3m ago",  tint: "bg-red-500",     wire: "#ef4444" },
+  { icon: MessageSquareText, title: "Text replied",           note: "To: 0412 345 678",        time: "3m ago",  tint: "bg-emerald-500", wire: "#10b981" },
+  { icon: Mail,              title: "Email responded",        note: "Quote request",           time: "3m ago",  tint: "bg-blue-500",    wire: "#3b82f6" },
+  { icon: Share2,            title: "Social message handled", note: "New inquiry",             time: "3m ago",  tint: "bg-pink-500",    wire: "#ec4899" },
+  { icon: CalendarCheck,     title: "Appointment booked",     note: "Tue, 21 May at 10:00 AM", time: "3m ago",  tint: "bg-sky-500",     wire: "#0ea5e9" },
+  { icon: ReceiptText,       title: "Invoice paid",           note: "INV-1024 - $1,250",       time: "15m ago", tint: "bg-amber-500",   wire: "#f59e0b" },
+];
+
+function HeroFlowGraphic() {
+  return (
+    <div
+      aria-hidden
+      /* The graphic is laid out in fixed pixels so the connectors stay aligned
+         with their cards, so it cannot reflow to fit a narrower column - it
+         scales as one piece instead. Full size from xl up, three-quarters on
+         the 1024-1279px laptops where the hero column is tightest.
+         `origin-left` keeps it pinned to the same left edge as it shrinks. */
+      className="_flow pointer-events-none absolute left-[50px] xl:left-[20px] top-[40%] xl:top-[48%] z-20 hidden origin-left -translate-y-[90%] scale-[0.75] lg:block xl:scale-100"
+      style={{ width: FLOW_W, height: FLOW_H }}
+    >
+      {/* Connectors sit under the cards, so a curve leaving a dot is hidden
+          behind the card it came from rather than crossing over it. */}
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox={`0 0 ${FLOW_W} ${FLOW_H}`}
+        fill="none"
+      >
+        {FLOW_EVENTS.map((e, i) => {
+          const y = i * (CARD_H + CARD_GAP) + CARD_H / 2;
+          const x = CARD_W - 6;
+          const endX = NODE_X - NODE_R - 2;
+          /* Two control points pulled horizontally: the curve leaves each card
+             flat and arrives at the tick flat, which is what stops the six
+             lines crossing each other on the way in. */
+          const d = `M ${x} ${y} C ${x + 44} ${y} ${endX - 40} ${NODE_Y} ${endX} ${NODE_Y}`;
+          return (
+            <path
+              key={e.title}
+              d={d}
+              stroke={e.wire}
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+              strokeLinecap="round"
+              opacity="0.75"
+              className="_flow-wire"
+              style={{ animationDelay: `${240 + i * 380}ms` }}
+            />
+          );
+        })}
+      </svg>
+
+      {/* Cards */}
+      <div className="relative flex flex-col" style={{ gap: CARD_GAP }}>
+        {FLOW_EVENTS.map((e, i) => (
+          <div
+            key={e.title}
+            className="_flow-card relative flex items-center gap-2.5 rounded-xl border border-black/5 bg-white px-2.5 shadow-[0_10px_26px_-12px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-900"
+            style={{ width: CARD_W, height: CARD_H, animationDelay: `${i * 380}ms` }}
+          >
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white ${e.tint}`}>
+              <e.icon className="h-4 w-4" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[11.5px] font-bold leading-tight text-slate-900 dark:text-white">
+                {e.title}
+              </span>
+              <span className="block truncate text-[9.5px] leading-tight text-slate-500 dark:text-slate-400">
+                {e.note}
+              </span>
+              <span className="block text-[8px] leading-tight text-slate-400 dark:text-slate-500">
+                {e.time}
+              </span>
+            </span>
+            {/* The dot each connector leaves from. */}
+            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${e.tint}`} />
+          </div>
+        ))}
+      </div>
+
+      {/* The tick everything converges on. */}
+      <div
+        className="_flow-node absolute flex items-center justify-center rounded-full border border-black/5 bg-white shadow-[0_10px_28px_-10px_rgba(15,23,42,0.5)] dark:border-white/10 dark:bg-zinc-900"
+        style={{
+          width: NODE_R * 2,
+          height: NODE_R * 2,
+          left: NODE_X - NODE_R,
+          top: NODE_Y - NODE_R,
+        }}
+      >
+        <Check className="h-5 w-5 text-red-600" strokeWidth={3} />
+      </div>
+    </div>
+  );
+}
+
 const HERO_VIDEO_ID = "elOktgfNFNg";
 
 function HeroVideo() {
@@ -565,6 +674,43 @@ const handleMicClick = useCallback(async () => {
   return (
     <>
       <style>{`
+        /* Cards deal in one at a time; each connector draws itself right after
+           its own card lands; the tick pops once the last wire has arrived.
+           One 9s cycle, then it replays. */
+        @keyframes _flowCard {
+          0%      { opacity: 0; transform: translateX(-16px) scale(.96); }
+          6%, 88% { opacity: 1; transform: translateX(0) scale(1); }
+          96%,100%{ opacity: 0; transform: translateX(-16px) scale(.96); }
+        }
+        ._flow-card { animation: _flowCard 9s cubic-bezier(0.4,0,0.2,1) infinite both; }
+
+        /* dasharray/dashoffset is what makes a path appear to draw itself. */
+        @keyframes _flowWire {
+          0%      { stroke-dashoffset: 240; opacity: 0; }
+          6%      { opacity: .75; }
+          26%,88% { stroke-dashoffset: 0; opacity: .75; }
+          96%,100%{ opacity: 0; }
+        }
+        ._flow-wire { stroke-dashoffset: 240; animation: _flowWire 9s linear infinite both; }
+
+        @keyframes _flowNode {
+          0%, 26% { opacity: 0; transform: scale(.4); }
+          34%     { opacity: 1; transform: scale(1.15); }
+          40%,88% { opacity: 1; transform: scale(1); }
+          96%,100%{ opacity: 0; transform: scale(.4); }
+        }
+        ._flow-node { animation: _flowNode 9s cubic-bezier(0.34,1.4,0.5,1) infinite both; }
+
+        @media (prefers-reduced-motion: reduce) {
+          ._flow-card, ._flow-wire, ._flow-node { animation: none; opacity: 1; transform: none; }
+          ._flow-wire { stroke-dashoffset: 0; }
+        }
+        @keyframes _carFloat {
+          0%, 100% { transform: translateY(0); }
+          50%      { transform: translateY(-16px); }
+        }
+        ._car-float { animation: _carFloat 4.5s ease-in-out infinite; will-change: transform; }
+        @media (prefers-reduced-motion: reduce) { ._car-float { animation: none; } }
         @keyframes _hf1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
         @keyframes _hf2{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
         ._hfa{animation:_hf1 2.2s ease-in-out infinite;will-change:transform}
@@ -573,15 +719,53 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       <WorldMapBackground>
  <div
-  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-5 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover bg-left "
+  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
 >
         
-        <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-2 max-w-[1350px] w-full">
-          <div className="flex">
-    <div className={`flex flex-col justify-start items-start mt-8   ${!headline?"mt-[2rem]":"lg:mt-4 2xl:mt-[2rem]"}`}>
+        <div className="relative isolate grid grid-cols-1 lg:grid-cols-12 w-full">
+          {/* Backdrop for the whole grid. Two <img> tags rather than one with a
+              swapped src: the theme is a CSS class, not React state, so letting
+              CSS choose means no re-render and no flash on toggle, and the
+              hidden one is never fetched - a display:none image is not a load
+              the browser makes.
+
+              An <img> rather than a CSS background so each can carry a srcset.
+              `-top-20` matches the hero's mt-[5rem], so the picture runs behind
+              the translucent navbar instead of starting where it ends.
+              `isolate` on the parent keeps the negative z-index inside this
+              grid. Eager because it is above the fold, but low priority so it
+              never competes with the hero portrait the LCP preload fetches. */}
+          <img
+            src="/Hero/herobg2-1536.webp"
+            srcSet="/Hero/herobg2-1024.webp 1024w, /Hero/herobg2-1536.webp 1536w"
+            sizes="(min-width: 1350px) 1350px, 100vw"
+            alt=""
+            aria-hidden
+            width="1672"
+            height="941"
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
+            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:block lg:dark:hidden"
+          />
+          <img
+            src="/Hero/herobg3-1536.webp"
+            srcSet="/Hero/herobg3-1024.webp 1024w, /Hero/herobg3-1536.webp 1536w"
+            sizes="(min-width: 1350px) 1350px, 100vw"
+            alt=""
+            aria-hidden
+            width="1672"
+            height="941"
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
+            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:dark:block"
+          />
+          <div className="flex lg:col-span-5">
+    <div className={`flex flex-col ml-2 2xl:ml-16 justify-start items-start mt-8   ${!headline?"mt-[2rem]":"lg:mt-4 2xl:mt-[2rem]"}`}>
 
       {/* Badge */}
-     <div className={`border-2 border-[#F5CFCF] dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-2 xl:mb-1 ":"mb-2.5 xl:mb-3 "} max-w-fit`}>
+     <div className={`border-2 border-[#F5CFCF]  dark:border-[#E30000] flex justify-center items-center text-[12px] sm:text-[14px] xl:text-[16px] text-[#E30000] rounded-3xl z-20 px-4 h-[30px] ${headline?"mb-2 xl:mb-1 ":"mb-2.5 xl:mb-3 "} max-w-fit`}>
         <span className="spark">
           
             <img
@@ -608,13 +792,13 @@ const handleMicClick = useCallback(async () => {
         {headline ? (
           <h1
   className="
-    text-[clamp(2.3rem,5vw,3.7rem)]
+    text-[clamp(2.3rem,4vw,3.7rem)]
     font-black
     leading-[0.95]
     tracking-tight
     text-black
     dark:text-white
-    drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
+    // drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
   "
 >
   Forget Hiring a Receptionist.{" "}
@@ -626,8 +810,8 @@ const handleMicClick = useCallback(async () => {
           <>
        <h1
   className="
-    text-[clamp(2.4rem,5vw,3.7rem)]
-    2xl:text-[5rem]
+    text-[clamp(2.4rem,4vw,4.3rem)]
+    2xl:text-[4.5rem]
     font-black
     leading-[0.95]
     2xl:leading-[0.85]
@@ -639,10 +823,10 @@ const handleMicClick = useCallback(async () => {
   Your AI Front Desk{" "}
   <span
     className="
-      text-[clamp(2.4rem,5.2vw,4.3rem)]
+      text-[clamp(2.4rem,4vw,4.3rem)]
       2xl:text-[4.5rem]
       text-[#D21323]
-      drop-shadow-[0_4px_10px_rgba(255,255,255,0.18)]
+      
     "
   >
     for Aussie Businesses
@@ -688,7 +872,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 <p className="mt-1 text-[12.5px] sm:text-[14px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
                   In 3 minutes, experience the future of your business.
                 </p>
-               <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex flex-wrap items-center gap-2 md:gap-0 xl:gap-4 text-base">
+               <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex flex-wrap items-center gap-2 md:gap-0 xl:flex-nowrap xl:gap-3 text-base">
   {/* Trusted */}
   {/* <div className="flex items-center gap-3 min-w-[210px]">
     <div className="relative shrink-0">
@@ -745,8 +929,8 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       critical path and is not lazy-loaded, so pulling that module in here
       would add the whole testimonial set to the initial bundle. Keep it in
       step with INITIAL_TESTIMONIALS + CASE_STUDY_TESTIMONIALS. */}
-  <div className="w-full lg:w-auto">
-    <div className="mb-2 inline-flex max-w-full items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 py-1 pl-1.5 pr-3 sm:mb-2 sm:gap-2.5 sm:py-1.5 sm:pl-2 sm:pr-3.5 lg:mb-0 lg:mr-3">
+  <div className="w-full xl:w-auto">
+    <div className="mb-2 inline-flex max-w-full items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 py-1 pl-1.5 pr-3 sm:mb-2 sm:gap-2.5 sm:py-1.5 sm:pl-2 sm:pr-3.5 xl:mb-0 xl:mr-3">
       {/* The faces and the rating belong together - a number is a claim, a
           row of customers is the evidence for it. */}
       <img
@@ -758,15 +942,20 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
         decoding="async"
         className="h-6 w-auto shrink-0 sm:h-7"
       />
-      <span className="flex items-center gap-0.5" aria-hidden>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 text-amber-400 sm:h-[18px] sm:w-[18px]">
-            <path d="M12 2l2.9 6.2 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" />
-          </svg>
-        ))}
-      </span>
-      <span className="whitespace-nowrap text-[10.5px] font-semibold text-red-600 sm:text-[12px] dark:text-red-400">
-        4.9 / 5 across 15 verified reviews
+      {/* Stars over the count rather than beside it - stacking halves the
+          pill's width, which is what lets it share a row with the compliance
+          badges instead of pushing them onto their own line. */}
+      <span className="flex min-w-0 flex-col gap-0.5 leading-none">
+        <span className="flex items-center gap-0.5" aria-hidden>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <svg key={n} viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5 text-amber-400 sm:h-4 sm:w-4">
+              <path d="M12 2l2.9 6.2 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" />
+            </svg>
+          ))}
+        </span>
+        <span className="whitespace-nowrap text-[10px] font-semibold leading-tight text-red-600 sm:text-[11px] dark:text-red-400">
+          4.9 / 5 across 15 verified reviews
+        </span>
       </span>
     </div>
   </div>
@@ -811,99 +1000,33 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
             </div>
           </div>
 
-          <div className="flex items-start justify-center">
-            <div className='relative flex justify-center items-end lg:items-baseline  h-full w-full max-w-[640px]'>
+          <div className="flex items-start justify-center lg:col-span-7">
+            <div className='relative flex justify-center items-end lg:items-baseline  h-full  w-[88%] xl:w-[95%] max-w-[740px]'>
+              <HeroFlowGraphic />
+
+              {/* Thought bubble, pinned to the right end of this column. It is
+                  a transparent PNG source, so it is encoded with alpha and
+                  needs no frame of its own. Scaled down on the 1024-1279px
+                  laptops for the same reason the flow graphic is - the column
+                  is tightest there. */}
+              <img
+                src="/Hero/car-520.webp"
+                srcSet="/Hero/car-320.webp 320w, /Hero/car-520.webp 520w"
+                sizes="(min-width: 1280px) 260px, 190px"
+                alt=""
+                aria-hidden
+                width="520"
+                height="520"
+                loading="lazy"
+                decoding="async"
+                className="_car-float pointer-events-none absolute right-0 top-6 z-20 hidden w-[190px] lg:block xl:w-[260px]"
+              />
               
               
-              <div
-  className="
-    hero-glass  hidden lg:inline-flex items-center gap-4 absolute top-[55%] z-20
-    rounded-2xl
-    border-white/20
-    border-[1.25px]
-    px-2 py-1 md:px-5 md:py-2
-  "
-  style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
->
-  <div className="text-6xl text-red-200">
-    <svg
-      width={64}
-      height={64}
-      viewBox="0 0 64 64"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id="spark" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ff6b57" />
-          <stop offset="100%" stopColor="#ff1f1f" />
-        </linearGradient>
-
-        <mask id="cutout">
-          <rect width="64" height="64" fill="white" />
-
-          {/* Inner transparent hole */}
-          <path
-            d="M24 16
-               C25.4 23 28 25.6 35 27
-               C28 28.4 25.4 31 24 38
-               C22.6 31 20 28.4 13 27
-               C20 25.6 22.6 23 24 16Z"
-            fill="black"
-          />
-        </mask>
-
-        <filter id="glow">
-          <feGaussianBlur stdDeviation="1.2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {/* Main sparkle with transparent center */}
-      <path
-        d="M24 5
-           C26.5 20 31 24.5 46 27
-           C31 29.5 26.5 34 24 49
-           C21.5 34 17 29.5 2 27
-           C17 24.5 21.5 20 24 5Z"
-        fill="url(#spark)"
-        mask="url(#cutout)"
-        filter="url(#glow)"
-      />
-
-      {/* Small sparkle */}
-      <path
-        d="M50 10
-           C50.8 13.5 52.5 15.2 56 16
-           C52.5 16.8 50.8 18.5 50 22
-           C49.2 18.5 47.5 16.8 44 16
-           C47.5 15.2 49.2 13.5 50 10Z"
-        fill="#ff3a2e"
-      />
-
-      {/* Tiny dot */}
-      <circle cx="54" cy="8" r="1.4" fill="#ff3a2e" />
-    </svg>
-  </div>
-
-  <div>
-    <h3 className="text-[12px] md:text-[20px]  text-white">
-      AI Receptionist
-    </h3>
-
-    <div className="mt-1 flex items-center gap-2">
-      <p className="text-[12px] md:text-[20px]  text-emerald-400">
-        Online & Ready
-      </p>
-      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-    </div>
-  </div>
-</div>       
+            
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
-<picture className="hidden lg:block">
+{/* <picture className="hidden lg:block">
   <source
     type="image/webp"
     srcSet="/new32-640.webp 640w, /new32-800.webp 800w"
@@ -920,7 +1043,8 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
     height="793"
     className="w-full lg:w-[93%] xl:w-[83%] 2xl:w-[94%] z-10 object-contain"
   />
-</picture></div>
+</picture> */}
+</div>
           </div>
         </div>
 
