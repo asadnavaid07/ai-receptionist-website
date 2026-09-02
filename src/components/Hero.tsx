@@ -627,7 +627,7 @@ const handleMicClick = useCallback(async () => {
               never competes with the hero portrait the LCP preload fetches. */}
       
           <div className="flex lg:col-span-6">
-    <div className={`flex flex-col ml-2 2xl:ml-16 justify-start items-start mt-8   mt-[2rem]`}>
+    <div className={`flex flex-col ml-2 md:ml-4 2xl:ml-16 justify-start items-start mt-8   mt-[2rem]`}>
 
       {/* Eyebrow. A gradient hairline ring around a solid core rather than a
           flat 2px border: the ring is a 1.5px gradient-filled parent showing

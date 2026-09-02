@@ -35,6 +35,10 @@ type ServiceTab = {
   /* The left panel is normally the problem half and wears the warning palette.
      "brand" marks the exception: two halves of one job rather than a contrast. */
   leftTone?: "brand" | "warning";
+  /* The left panel is hidden on phones by default - a "Without Callacy" half
+     is only meaningful next to the half it is being compared against. Tabs
+     whose left panel stands on its own opt back in. */
+  showLeftOnMobile?: boolean;
 };
 
 const serviceTabs: ServiceTab[] = [
@@ -85,6 +89,7 @@ const serviceTabs: ServiceTab[] = [
     LeftVisual: QuoteBuilderVisual,
     leftLabel: "Quote on site",
     leftTone: "brand",
+    showLeftOnMobile: true,
   },
   {
     id: "social",
@@ -229,7 +234,9 @@ export default function ServiceShowcase() {
               <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
                 <div
                   key={`${current.id}-left`}
-                  className={`animate-panel-swap relative hidden min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 p-4 sm:p-8 lg:flex dark:border-white/10 ${
+                  className={`animate-panel-swap relative ${
+                    current.showLeftOnMobile ? "flex" : "hidden"
+                  } min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 p-4 sm:p-8 lg:flex dark:border-white/10 ${
                     leftIsBrand
                       ? "bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
                       : "bg-gradient-to-br from-rose-500/[0.07] via-transparent to-amber-500/[0.06] dark:from-rose-500/15 dark:via-transparent dark:to-amber-500/10"
