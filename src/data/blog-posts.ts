@@ -100,13 +100,13 @@ export const blogPosts = [
   },
   {
     slug: "/blog/best-ai-receptionist-law-firms",
-    title: "Best AI Receptionist for Law Firms in 2026 (USA Guide)",
-    excerpt: "Paying a lot for a legal answering service but still getting bad intake notes? Here's a real comparison of the AI receptionists actually built for law firms in 2026.",
+    title: "Best AI Receptionist for Law Firms in 2026",
+    excerpt: "Honest 2026 comparison of AI receptionists built for law firms. See pricing, accuracy, and Clio integration before you pick one for your firm.",
     icon: Scale,
     color: "from-indigo-500 to-blue-500",
     category: "Phone Resources",
-    readTime: "18 min",
-    date: "2026-08-22",
+    readTime: "20 min",
+    date: "2026-09-02",
   },
   {
     slug: "/blog/lawyer-virtual-receptionist-tro-triage-conflict-checks",
