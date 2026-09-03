@@ -987,7 +987,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[78%] xl:top-[78%]" : "lg:top-[78%] xl:top-[78%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[84%] xl:top-[78%]" : "lg:top-[78%] xl:top-[78%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
