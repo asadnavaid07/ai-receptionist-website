@@ -582,35 +582,33 @@ const handleMicClick = useCallback(async () => {
         ._hfb{animation:_hf2 2.6s ease-in-out infinite;will-change:transform}
       `}</style>
       {/* ── Top Hero ── */}
-      <WorldMapBackground>
+      {/* <WorldMapBackground> */}
  <div
-  className="flex h-auto lg:h-[703px] relative px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
+  className="isolate flex h-auto lg:h-[min(703px,calc(100vh-5rem))] relative px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
 >
-            <img
-            src="/Hero/whitehero3-1536.webp"
-            srcSet="/Hero/whitehero3-1024.webp 1024w, /Hero/whitehero3-1536.webp 1536w"
-            sizes="(min-width: 1350px) 1350px, 100vw"
+            {/* Light-mode background. Back to an <img>, so the theme swap is
+              pure CSS again - the hidden one is never fetched. */}
+          <img
+            src="/whitebg.webp"
             alt=""
             aria-hidden
-            width="1751"
-            height="898"
+            width="1672"
+            height="941"
             loading="eager"
             fetchPriority="low"
             decoding="async"
-            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:block lg:dark:hidden"
+            className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover object-center lg:block lg:dark:hidden"
           />
           <img
-            src="/Hero/darkhero-1536.webp"
-            srcSet="/Hero/darkhero-1024.webp 1024w, /Hero/darkhero-1536.webp 1536w"
-            sizes="(min-width: 1350px) 1350px, 100vw"
+            src="/darkbg.webp"
             alt=""
             aria-hidden
-            width="1751"
-            height="898"
+            width="1672"
+            height="941"
             loading="eager"
             fetchPriority="low"
             decoding="async"
-            className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10 hidden w-full object-cover object-[40%_30%] lg:dark:block"
+            className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover object-center lg:dark:block"
           />
         <div className="relative isolate max-w-[1450px] grid grid-cols-1 lg:grid-cols-12 w-full">
           {/* Backdrop for the whole grid. Two <img> tags rather than one with a
@@ -912,7 +910,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                   not a load the browser makes. Both carry a readable dashboard,
                   so they are sized to stay legible rather than as decoration,
                   and both are lazy: the LCP here is the hero portrait. */}
-              <img
+              {/* <img
                 src="/Hero/whitecloud-1536.webp"
                 srcSet="/Hero/whitecloud-1024.webp 1024w, /Hero/whitecloud-1536.webp 1536w"
                 sizes="(min-width: 1280px) 560px, 420px"
@@ -935,10 +933,35 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="lazy"
                 decoding="async"
                 className="_cloud-img pointer-events-none absolute left-0 top-[6%] z-20 hidden w-[57%] lg:dark:block xl:w-[57%]"
+              /> */}
+
+              {/* Hero portrait. /Hero/girl.webp rather than the root /girl.webp:
+                  that one is a PNG behind a .webp extension at 1.59MB, this is a
+                  real WebP of the same shot at 150KB. lg and up, like the cloud
+                  it replaces - the column stacks under the copy on a phone. */}
+              <img
+                src="/girl.webp"
+                alt=""
+                aria-hidden
+                width="1156"
+                height="1361"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-9rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:block lg:dark:hidden"
               />
-              
-              
-            
+              <img
+                src="/blackgil.webp"
+                alt=""
+                aria-hidden
+                width="1181"
+                height="1332"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-9rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:dark:block"
+              />
+
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
               <img src='/New/circlen.webp' alt='circle' loading="eager" className="absolute  z-10 w-auto  sm:max-w-[497px] md:max-w-[345px] lg:max-w-[450px]    lg:left-auto top-[60px] 2xl:left-auto right-auto bottom-auto object-cover" /> */}
 {/* <picture className="hidden lg:block">
@@ -964,7 +987,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[70%] xl:top-[72%]" : "lg:top-[73%] xl:top-[73%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[78%] xl:top-[78%]" : "lg:top-[78%] xl:top-[78%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -1026,7 +1049,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       <Suspense fallback={null}>
         <ConnectingOverlay visible={overlayVisible} />
       </Suspense>
-      </WorldMapBackground>
+      {/* </WorldMapBackground> */}
     </>
   );
 };
