@@ -29,7 +29,7 @@ const COVER_OVERRIDES: Record<string, string> = {
 };
 
 export function coverFor(slug: string): string {
-  const file = slug.replace(/^\/(au\/)?blog\//, "");
+  const file = slug.replace(/^\/(?:au\/)?(?:blog|resources)\//, "");
   return COVER_OVERRIDES[slug] ?? `/BlogPictures/${file}.webp`;
 }
 

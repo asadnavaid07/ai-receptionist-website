@@ -597,7 +597,7 @@ const handleMicClick = useCallback(async () => {
             loading="eager"
             fetchPriority="low"
             decoding="async"
-            className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover object-center lg:block lg:dark:hidden"
+            className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover object-center lg:block lg:dark:hidden "
           />
           <img
             src="/darkbg.webp"
@@ -948,7 +948,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-9rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:block lg:dark:hidden"
+                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-8rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:block lg:dark:hidden"
               />
               <img
                 src="/blackgil.webp"
@@ -959,7 +959,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-9rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:dark:block"
+                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-8rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:dark:block"
               />
 
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
@@ -987,7 +987,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[84%] xl:top-[78%]" : "lg:top-[78%] xl:top-[78%]"} 2xl:top-[84%] overflow-hidden`}
+        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[81%] xl:top-[80%]" : "lg:top-[81%] xl:top-[80%]"} 2xl:top-[84%] overflow-hidden`}
     >
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

@@ -92,6 +92,7 @@ const ConversionRateOptimization = lazy(() => import("@/pages/blog/conversion-ra
 const USHowToBuildAIVoiceAgent = lazy(() => import("@/pages/blog/us-how-to-build-ai-voice-agent"))
 const USAIVoiceAgentWhatItIs = lazy(() => import("@/pages/blog/us-ai-voice-agent-what-it-is-how-it-works"))
 const BestHVACAIVirtualReceptionists = lazy(() => import("@/pages/blog/best-hvac-ai-virtual-receptionists"))
+const AIReceptionistCostMedicalPractice = lazy(() => import("@/pages/blog/ai-receptionist-cost-medical-practice"))
 const CompleteGuideAIInboundOutboundCallingSystem = lazy(() => import("@/pages/blog/complete-guide-ai-inbound-outbound-calling-system"))
 const WhyOutboundCallingFails = lazy(() => import("@/pages/blog/why-outbound-calling-fails"))
 const InboundCallHandlingStrategiesBetterCustomerService = lazy(() => import("@/pages/blog/inbound-call-handling-strategies-better-customer-service"))
@@ -1044,6 +1045,7 @@ export default function App() {
           <Route path="/blog/how-to-build-ai-voice-agent">{() => <USHowToBuildAIVoiceAgent />}</Route>
           <Route path="/blog/ai-voice-agent-what-it-is-how-it-works">{() => <USAIVoiceAgentWhatItIs />}</Route>
           <Route path="/blog/best-hvac-ai-virtual-receptionists">{() => <BestHVACAIVirtualReceptionists />}</Route>
+          <Route path="/resources/ai-receptionist-cost-medical-practice">{() => <AIReceptionistCostMedicalPractice />}</Route>
           <Route path="/blog/complete-guide-ai-inbound-outbound-calling-system">{() => <CompleteGuideAIInboundOutboundCallingSystem />}</Route>
           <Route path="/blog/why-outbound-calling-fails">{() => <WhyOutboundCallingFails />}</Route>
           <Route path="/blog/inbound-call-handling-strategies-better-customer-service">{() => <InboundCallHandlingStrategiesBetterCustomerService />}</Route>

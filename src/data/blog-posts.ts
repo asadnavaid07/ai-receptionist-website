@@ -679,6 +679,16 @@ export const blogPosts = [
     date: "2026-07-02",
   },
   {
+    slug: "/resources/ai-receptionist-cost-medical-practice",
+    title: "How Much Does an AI Receptionist Cost for a Medical Practice?",
+    excerpt: "Real pricing for AI receptionists at medical practices: flat rate vs per minute plans, hidden costs, and how to test if a tool actually triages callers.",
+    icon: Stethoscope,
+    color: "from-teal-500 to-emerald-500",
+    category: "Blog",
+    readTime: "11 min",
+    date: "2026-09-04",
+  },
+  {
     slug: "/blog/best-hvac-ai-virtual-receptionists",
     title: "The 5 Best HVAC AI Virtual Receptionists",
     excerpt: "Compare the 5 best HVAC AI virtual receptionists for emergency call handling, scheduling, and CRM integration. Find the right fit for your HVAC business.",

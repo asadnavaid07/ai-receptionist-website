@@ -222,11 +222,15 @@ function iconProps(size: number) {
 }
 
 /** Speech bubble with a voice waveform — chat plus the fact that it's a call platform. */
-function ChatIcon({ size = 25 }: { size?: number }) {
+function ChatIcon({ size = 27 }: { size?: number }) {
   return (
-    <svg {...iconProps(size)}>
-      <path d="M20.5 11.6a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.6-.8L3.5 20.5l1.4-4.3a8.4 8.4 0 0 1-1.4-4.6 8.4 8.4 0 0 1 8.5-8.1 8.4 8.4 0 0 1 8.5 8.1Z" />
-      <path d="M8.6 10.6v2M11.7 8.8v5.6M14.8 10.2v2.8" />
+    <svg {...iconProps(size)} strokeWidth={2}>
+      <path
+        d="M20.5 11.6a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.6-.8L3.5 20.5l1.4-4.3a8.4 8.4 0 0 1-1.4-4.6 8.4 8.4 0 0 1 8.5-8.1 8.4 8.4 0 0 1 8.5 8.1Z"
+        fill="currentColor"
+        fillOpacity={0.18}
+      />
+      <path d="M7.4 11v1.9M10 9.2v5.6M12.6 10.1v3.9M15.2 8.6v6.8M17.8 11.2v1.5" />
     </svg>
   );
 }
@@ -984,16 +988,16 @@ export function ChatWidget() {
             width: 58,
             height: 58,
             borderRadius: "50%",
-            border: "1px solid rgba(255,255,255,0.14)",
+            border: "1px solid rgba(210,19,35,0.55)",
             background:
-              "radial-gradient(120% 120% at 30% 20%,#ef4444 0%,#dc2626 45%,#991b1b 100%)",
+              "radial-gradient(120% 120% at 30% 22%,#3D4552 0%,#1C222D 45%,#0B0F16 100%)",
             color: "#fff",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
             boxShadow:
-              "0 14px 34px -10px rgba(220,38,38,0.55),0 6px 18px -8px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.22)",
+              "0 14px 34px -10px rgba(210,19,35,0.45),0 8px 22px -8px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.28)",
             transition: "transform 0.18s ease",
           }}
         >
