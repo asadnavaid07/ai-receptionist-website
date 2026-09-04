@@ -35,14 +35,15 @@
   rel="stylesheet"
   href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
 />
-<!-- LCP: the desktop hero portrait. srcset/sizes mirror the <picture> in
-     Hero.tsx exactly, so the preload and the element resolve to the same
-     file. Desktop-only, because the hero image is `hidden lg:block`. -->
+<!-- LCP: the full-bleed hero backdrop, the largest painted element above the
+     fold. Was pointing at /Hero/hero2-*.webp, which Hero.tsx no longer renders
+     at all - a high-priority fetch of an unused file, competing with the real
+     LCP. Desktop-only, because both hero images are `hidden lg:block`. Only the
+     light one is preloaded: dark-mode visitors are the minority and the wrong
+     guess costs more than it saves. -->
 <link rel="preload" as="image" type="image/webp" fetchpriority="high"
       media="(min-width: 1024px)"
-      href="/Hero/hero2-577.webp"
-      imagesrcset="/Hero/hero2-400.webp 400w, /Hero/hero2-577.webp 577w"
-      imagesizes="(min-width: 1536px) 577px, (min-width: 1280px) 520px, 45vw">
+      href="/whitebg.webp">
 
     <style>
       /* Critical above-fold CSS */
