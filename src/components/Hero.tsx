@@ -656,7 +656,7 @@ const handleMicClick = useCallback(async () => {
       </div>
 
       {/* Heading */}
-      <div className="relative flex flex-col gap-[0.5rem] lg:gap-[0.9rem] xl:gap-2 2xl:gap-4 z-10">
+      <div className="relative mt-1 flex flex-col gap-[0.5rem] lg:gap-[0.9rem] xl:gap-2 2xl:gap-4 z-10">
 
         {headline ? (
           <h1
@@ -697,7 +697,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`2xl:mt-3 text-[15px] sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-0 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
+        <p className={`2xl:mt-3 text-[15px] sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creates and sends quotes & invoices.
