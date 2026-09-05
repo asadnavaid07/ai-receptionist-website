@@ -12,7 +12,6 @@ import {
   MessageSquare,
   Phone,
   ShieldCheck,
-  Sparkles,
   Zap,
 } from "lucide-react";
 import { useSEO } from "@/lib/seo";
@@ -713,7 +712,7 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
 
           {/* Concentric rings, centred on the headline. Pure borders, so they
               cost nothing and scale with the section. */}
-          {[420, 620, 820].map((d) => (
+          {[520, 760, 1000].map((d) => (
             <span
               key={d}
               aria-hidden
@@ -722,15 +721,21 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
             />
           ))}
 
-          <div className="relative mx-auto w-full max-w-3xl">
+          {/* A bordered panel rather than copy floating on the band: a closing
+              CTA has to read as a thing you act on, and the border is what
+              separates it from the decoration behind it. */}
+          <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-[28px] border border-black/10 bg-white/85 px-6 py-14 shadow-[0_30px_70px_-40px_rgba(15,23,42,0.45)] backdrop-blur-sm sm:px-16 dark:border-white/12 dark:bg-white/[0.05]">
+            {/* Lit top edge, so the panel has an origin rather than sitting flat. */}
+            <span aria-hidden className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#D21323] to-transparent" />
+
             {/* Waveform tick, the same motif as the product's call UI. */}
-            <span className="mx-auto mb-8 flex items-end justify-center gap-1" aria-hidden>
+            <span className="mx-auto mb-7 flex items-end justify-center gap-1" aria-hidden>
               {[6, 12, 20, 9, 16, 7].map((h, i) => (
                 <span key={i} className="w-[3px] rounded-full bg-[#D21323]" style={{ height: h }} />
               ))}
             </span>
 
-            <h2 className="text-[clamp(1.9rem,4vw,3rem)] font-bold leading-[1.08] tracking-tight text-black dark:text-white">
+            <h2 className="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold leading-[1.08] tracking-tight text-black dark:text-white">
               <Heading h={config.cta.heading} />
             </h2>
             <p className="mx-auto mt-5 max-w-md text-[15.5px] leading-relaxed text-[#33302C] dark:text-gray-300">
@@ -748,10 +753,6 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
               </Link>
             </div>
 
-            <p className="mt-6 flex items-center justify-center gap-2 text-[13px] font-medium text-[#57534E] dark:text-gray-400">
-              <Sparkles className="h-3.5 w-3.5 text-[#D21323]" strokeWidth={2.4} />
-              {config.heroFine}
-            </p>
           </div>
         </section>
 
