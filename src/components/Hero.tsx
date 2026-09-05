@@ -998,7 +998,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-8rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:block lg:dark:hidden"
+                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-7rem))] max-w-full self-end object-contain lg:-translate-y-1 xl:-translate-y-1 2xl:translate-y-1 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:block lg:dark:hidden"
               />
               <img
                 src="/blackgil.webp"
