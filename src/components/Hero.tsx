@@ -584,7 +584,7 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       {/* <WorldMapBackground> */}
  <div
-  className="isolate flex h-auto lg:h-[min(703px,calc(100vh-5rem))] relative px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
+  className="isolate flex h-auto lg:h-[min(703px,calc(100vh-5rem))] relative overflow-x-clip px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
 >
             {/* Light-mode background. Back to an <img>, so the theme swap is
               pure CSS again - the hidden one is never fetched. */}
@@ -656,7 +656,7 @@ const handleMicClick = useCallback(async () => {
       </div>
 
       {/* Heading */}
-      <div className="relative mt-1 flex flex-col gap-[0.5rem] lg:gap-[0.9rem] xl:gap-2 2xl:gap-4 z-10">
+      <div className="relative mt-1 flex flex-col gap-[0.5rem] lg:gap-[0.9rem] xl:gap-2 2xl:gap-4 z-30">
 
         {headline ? (
           <h1
@@ -697,7 +697,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`2xl:mt-3 text-[15px] sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
+        <p className={`2xl:mt-3 text-[15px]  sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[50%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creates and sends quotes & invoices.
@@ -892,10 +892,60 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
       <span className="text-[10px] sm:text-[12px] xl:text-sm font-bold text-black dark:text-white whitespace-nowrap">GDPR</span>
       <span className="text-[9px] sm:text-[10px] xl:text-sm text-black/70 dark:text-white/70">Compliant</span>
     </div>
+    
   </div>
-</div> </div></div>
+  
+</div> 
 
-                <HeroVideo />
+</div></div>
+
+<HeroVideo />
+
+                <div className="relative z-30 mt-1 -ml-2 w-screen overflow-hidden md:-ml-4 2xl:-ml-16">
+          <style>{`
+            @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+            .hero-marquee-track { animation: hero-marquee 35s linear infinite; will-change: transform; }
+            .hero-marquee-track:hover { animation-play-state: paused; }
+          `}</style>
+          <div className="hero-marquee-track flex items-center " style={{ width: 'max-content' }}>
+            {[
+             
+              { line1: "Set-up in", line2: "60 Seconds" },
+              { line1: "Cancel", line2: "Anytime" },
+              { line1: "1 Month", line2: "Free Trial" },
+           
+             
+              { line1: "24/7 Live", line2: "Smart Answering" },
+              { line1: "Smart", line2: "Bookings" },
+              { line1: "Follow-Up", line2: "Automation" },
+              { line1: "More Customers", line2: "More Revenue" },
+              { line1: "Appointment", line2: "Booked" },
+              { line1: "Quote", line2: "Sent" },
+              { line1: "Missed Call", line2: "Recovered" },
+              
+              { line1: "Set-up in", line2: "60 Seconds" },
+              { line1: "Cancel", line2: "Anytime" },
+              { line1: "1 Month", line2: "Free Trial" },
+             
+             
+              { line1: "24/7 Live", line2: "Smart Answering" },
+              { line1: "Smart", line2: "Bookings" },
+              { line1: "Follow-Up", line2: "Automation" },
+              { line1: "More Customers", line2: "More Revenue" },
+              { line1: "Appointment", line2: "Booked" },
+              { line1: "Quote", line2: "Sent" },
+              { line1: "Missed Call", line2: "Recovered" },
+            ].map((item, i) => (
+              <span key={i} className="flex items-center text-white whitespace-nowrap">
+                <span className="flex flex-col leading-tight px-2.5 md:px-5">
+                  <span className="text-[20px] md:text-[24px] text-black dark:text-white">{item.line1} {item.line2}</span>
+                  {/* <span className="text-[12px] md:text-[24px] font-semibold text-black">{item.line2}</span> */}
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mx-1 select-none" />
+              </span>
+            ))}
+          </div>
+        </div>
 
               </div>
             </div>
@@ -987,52 +1037,8 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
         </div>
 
         {/* ─── Marquee ticker strip ─── */}
-        <div className={`w-full z-40 absolute top-full mt-1.5 lg:mt-0 ${countryConfig?.country === "au" ? "lg:top-[82%] xl:top-[80%]" : "lg:top-[82%] xl:top-[80%]"} 2xl:top-[84%] overflow-hidden`}
-    >
-          <style>{`
-            @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-            .hero-marquee-track { animation: hero-marquee 35s linear infinite; will-change: transform; }
-            .hero-marquee-track:hover { animation-play-state: paused; }
-          `}</style>
-          <div className="hero-marquee-track flex items-center py-8" style={{ width: 'max-content' }}>
-            {[
-             
-              { line1: "Set-up in", line2: "60 Seconds" },
-              { line1: "Cancel", line2: "Anytime" },
-              { line1: "1 Month", line2: "Free Trial" },
-           
-             
-              { line1: "24/7 Live", line2: "Smart Answering" },
-              { line1: "Smart", line2: "Bookings" },
-              { line1: "Follow-Up", line2: "Automation" },
-              { line1: "More Customers", line2: "More Revenue" },
-              { line1: "Appointment", line2: "Booked" },
-              { line1: "Quote", line2: "Sent" },
-              { line1: "Missed Call", line2: "Recovered" },
-              
-              { line1: "Set-up in", line2: "60 Seconds" },
-              { line1: "Cancel", line2: "Anytime" },
-              { line1: "1 Month", line2: "Free Trial" },
-             
-             
-              { line1: "24/7 Live", line2: "Smart Answering" },
-              { line1: "Smart", line2: "Bookings" },
-              { line1: "Follow-Up", line2: "Automation" },
-              { line1: "More Customers", line2: "More Revenue" },
-              { line1: "Appointment", line2: "Booked" },
-              { line1: "Quote", line2: "Sent" },
-              { line1: "Missed Call", line2: "Recovered" },
-            ].map((item, i) => (
-              <span key={i} className="flex items-center text-white whitespace-nowrap">
-                <span className="flex flex-col leading-tight px-2.5 md:px-5">
-                  <span className="text-[20px] md:text-[24px] text-black dark:text-white">{item.line1} {item.line2}</span>
-                  {/* <span className="text-[12px] md:text-[24px] font-semibold text-black">{item.line2}</span> */}
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mx-1 select-none" />
-              </span>
-            ))}
-          </div>
-        </div>
+ 
+       
       </div>
 
       {/* ── Demo Section ── */}
