@@ -109,10 +109,10 @@ export const locksmithConfig: IndustryConfig = {
     body: "Set up in under 5 minutes. Keep your number. Cancel anytime.",
   },
   related: [
-    ["AI receptionist", "/solutions/ai-receptionist"],
-    ["Smart scheduling", "/solutions/smart-scheduling"],
+    ["HVAC", "/industries/hvac"],
+    ["Plumbing", "/industries/plumbing"],
+    ["Electrician", "/industries/electrician"],
+    ["Roofing", "/industries/roofing"],
     ["Tradies", "/industries/tradies"],
-    ["Automotive", "/industries/automotive"],
-    ["Pricing", "/pricing"],
   ],
 };

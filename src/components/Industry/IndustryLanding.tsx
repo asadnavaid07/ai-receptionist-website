@@ -94,8 +94,8 @@ export interface IndustryConfig {
    without needing rules between them. Every accent is a step on the same red
    ramp rather than a second hue, which is what keeps a one-colour theme from
    looking flat. */
-const BAND = "bg-[#EFEDE8] dark:bg-white/[0.035]";
-const PLAIN = "bg-[#FBFAF8] dark:bg-transparent";
+const BAND = "bg-[#F5F2EB] dark:bg-white/[0.035]";
+const PLAIN = "bg-[#FDFCFA] dark:bg-transparent";
 
 /* Full-screen sections, capped on tall displays. */
 const SECTION =
@@ -165,7 +165,6 @@ function SectionFx({
 }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden dark:opacity-40" aria-hidden>
-      <div className="hv-dots hv-dots-drift absolute inset-0 opacity-40" />
       <span className={`hv-orb absolute h-[26rem] w-[26rem] rounded-full bg-[#D21323]/[0.09] blur-3xl ${a}`} />
       <span className={`hv-orb hv-orb-2 absolute h-[28rem] w-[28rem] rounded-full bg-[#8C9AA6]/[0.16] blur-3xl ${b}`} />
     </div>
@@ -264,8 +263,8 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
            of elements, and it sits under the content at low contrast so it reads
            as texture, not pattern. */
         .hv-dots {
-          background-image: radial-gradient(rgba(40,34,28,0.13) 1px, transparent 1px);
-          background-size: 22px 22px;
+          background-image: radial-gradient(rgba(38,32,26,0.16) 1.2px, transparent 1.2px);
+          background-size: 26px 26px;
         }
         .dark .hv-dots {
           background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
@@ -290,10 +289,18 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           50%      { transform: translate3d(4%, 10%, 0) scale(1.1); }
         }
 
-        .hv-dots-drift { animation: hvDots 40s linear infinite; }
-        @keyframes hvDots {
-          from { background-position: 0 0; }
-          to   { background-position: 220px 220px; }
+        /* A short dash and a long one running the same track. pathLength=100
+           makes the dash array a percentage of the path, so one array works for
+           both rules regardless of their actual geometry: 4 long, 12 gap, 20
+           long, 64 gap. Linear, because a travelling light does not ease. */
+        .hv-run {
+          stroke-dasharray: 4 12 20 64;
+          animation: hvRun 7s linear infinite;
+        }
+        .hv-run-late { animation-delay: 2.4s; }
+        @keyframes hvRun {
+          from { stroke-dashoffset: 0; }
+          to   { stroke-dashoffset: -100; }
         }
 
         /* Reveal. Held at opacity 0 until the parent is marked in-view, so the
@@ -306,7 +313,8 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hv-orb, .hv-orb-2, .hv-orb-3, .hv-dots-drift { animation: none; }
+          .hv-orb, .hv-orb-2, .hv-orb-3 { animation: none; }
+          .hv-run { animation: none; stroke-dasharray: none; }
           .hv-rise, .hv-in .hv-rise { animation: none; opacity: 1; }
         }
       `}</style>
@@ -320,7 +328,7 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           {/* Masked at the top: the navbar is transparent with a backdrop blur,
               so anything painted in the first 6rem shows through it as a band. */}
           <div
-            className="hv-dots hv-dots-drift absolute inset-0 opacity-70"
+            className="hv-dots absolute inset-0"
             style={{
               maskImage: "linear-gradient(to bottom, transparent 0, transparent 6rem, black 11rem)",
               WebkitMaskImage: "linear-gradient(to bottom, transparent 0, transparent 6rem, black 11rem)",
@@ -331,8 +339,58 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           <span aria-hidden className="hv-orb hv-orb-2 pointer-events-none absolute -right-28 top-1/2 h-[30rem] w-[30rem] rounded-full bg-[#9AA7B3]/[0.20] blur-3xl" />
           <span aria-hidden className="hv-orb hv-orb-3 pointer-events-none absolute bottom-[-8rem] left-1/3 h-[24rem] w-[24rem] rounded-full bg-[#7A8B7F]/[0.12] blur-3xl" />
 
-          <span aria-hidden className="pointer-events-none absolute left-[6%] top-[38%] hidden h-24 w-40 border-b border-l border-black/10 lg:block dark:border-white/10" />
-          <span aria-hidden className="pointer-events-none absolute right-[6%] top-[32%] hidden h-24 w-40 border-r border-t border-black/10 lg:block dark:border-white/10" />
+          {/* Stepped rules that draw themselves in. Borders cannot be animated
+              along their length, so these are stroked paths: pathLength={100}
+              makes the dash array a percentage, and the offset runs 100 -> 0 to
+              draw and 0 -> -100 to clear, which gives one continuous cycle. */}
+          <svg
+            aria-hidden
+            viewBox="0 0 160 96"
+            fill="none"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute left-[6%] top-[38%] hidden h-24 w-40 lg:block"
+          >
+            <path
+              d="M1 1 V60 H80 V95 H159"
+              className="stroke-black/25 dark:stroke-white/20"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Two dashes of different lengths chasing along the same track. */}
+            <path
+              d="M1 1 V60 H80 V95 H159"
+              pathLength={100}
+              className="hv-run stroke-black/70 dark:stroke-white/70"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <svg
+            aria-hidden
+            viewBox="0 0 160 96"
+            fill="none"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute right-[6%] top-[32%] hidden h-24 w-40 lg:block"
+          >
+            <path
+              d="M159 95 V36 H80 V1 H1"
+              className="stroke-black/25 dark:stroke-white/20"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Two dashes of different lengths chasing along the same track. */}
+            <path
+              d="M159 95 V36 H80 V1 H1"
+              pathLength={100}
+              className="hv-run hv-run-late stroke-black/70 dark:stroke-white/70"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
 
           <div className="relative mx-auto w-full max-w-4xl px-4 pb-20 pt-28 text-center sm:px-6 sm:pt-32">
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-black shadow-sm dark:bg-white/10 dark:text-white">
@@ -706,7 +764,6 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
 
         {/* ── Closing CTA ────────────────────────────────────────────────── */}
         <section className={`relative flex min-h-[min(100vh,880px)] items-center overflow-hidden ${BAND} px-4 py-24 text-center sm:px-6`}>
-          <div className="hv-dots hv-dots-drift absolute inset-0 opacity-50" aria-hidden />
           <span aria-hidden className="hv-orb pointer-events-none absolute -left-32 top-[-6rem] h-[28rem] w-[28rem] rounded-full bg-[#D21323]/[0.12] blur-3xl" />
           <span aria-hidden className="hv-orb hv-orb-3 pointer-events-none absolute -right-32 bottom-[-8rem] h-[26rem] w-[26rem] rounded-full bg-[#9AA7B3]/[0.18] blur-3xl" />
 
@@ -756,21 +813,23 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           </div>
         </section>
 
-        {/* Quiet internal links, kept for crawlers and for anyone who lands here
-            from a search that was not quite this trade. */}
-        <section className={`${PLAIN} border-t border-black/[0.07] px-4 py-12 sm:px-6 dark:border-white/10`}>
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3">
-            <span className={eyebrow}>Related</span>
-            {config.related.map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                className="group inline-flex items-center gap-1 text-[14.5px] font-semibold text-[#57534E] transition-colors hover:text-[#D21323] dark:text-gray-400"
-              >
-                {label}
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            ))}
+        {/* Related trades. Centred, and as chips rather than a bare link row -
+            at the foot of the page this is a menu, not a footnote. */}
+        <section className={`${PLAIN} border-t border-black/[0.07] px-4 py-14 sm:px-6 dark:border-white/10`}>
+          <div className="mx-auto max-w-6xl text-center">
+            <p className={eyebrow}>Related industries</p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              {config.related.map(([label, href]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#33302C] transition-colors hover:border-[#D21323]/45 hover:text-[#D21323] dark:border-white/12 dark:bg-white/5 dark:text-gray-300"
+                >
+                  {label}
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

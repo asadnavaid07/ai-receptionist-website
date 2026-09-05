@@ -110,10 +110,10 @@ export const tradiesConfig: IndustryConfig = {
     body: "Set up in under 5 minutes. Keep your number. Cancel anytime.",
   },
   related: [
-    ["AI receptionist", "/solutions/ai-receptionist"],
-    ["Smart scheduling", "/solutions/smart-scheduling"],
+    ["HVAC", "/industries/hvac"],
     ["Plumbing", "/industries/plumbing"],
     ["Electrician", "/industries/electrician"],
-    ["Pricing", "/pricing"],
+    ["Roofing", "/industries/roofing"],
+    ["Locksmith", "/industries/locksmith"],
   ],
 };

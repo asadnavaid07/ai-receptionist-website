@@ -109,10 +109,10 @@ export const electricianConfig: IndustryConfig = {
     body: "Set up in under 5 minutes. Keep your number. Cancel anytime.",
   },
   related: [
-    ["AI receptionist", "/solutions/ai-receptionist"],
-    ["Smart scheduling", "/solutions/smart-scheduling"],
-    ["Plumbing", "/industries/plumbing"],
     ["HVAC", "/industries/hvac"],
-    ["Pricing", "/pricing"],
+    ["Plumbing", "/industries/plumbing"],
+    ["Roofing", "/industries/roofing"],
+    ["Locksmith", "/industries/locksmith"],
+    ["Tradies", "/industries/tradies"],
   ],
 };
