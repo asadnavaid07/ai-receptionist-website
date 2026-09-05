@@ -649,7 +649,10 @@ function BloomManager() {
   const [location] = useLocation();
   useEffect(() => {
     const isBlog = /^\/(?:[a-z]{2}\/)?blog(?:\/|$)/.test(location);
-    document.documentElement.classList.toggle("no-site-bloom", isBlog);
+    /* Pages that paint their own background wash suppress the site-wide bloom
+       too, otherwise the two reds stack into a haze across the top. */
+    const ownsBackdrop = /^\/(?:[a-z]{2}\/)?industries\/hvac$/.test(location);
+    document.documentElement.classList.toggle("no-site-bloom", isBlog || ownsBackdrop);
     return () => document.documentElement.classList.remove("no-site-bloom");
   }, [location]);
   return null;
