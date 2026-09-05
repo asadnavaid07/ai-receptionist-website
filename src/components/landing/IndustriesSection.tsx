@@ -815,11 +815,25 @@ export default function IndustriesSection({ isUS }: Props) {
       })),
   ];
 
-  /* These three lead the rail. Matched by name and skipped where a region does
-     not carry one - AU has no standalone Plumbing entry, for instance, since
-     Tradies covers it - so the order degrades to whatever is present rather
-     than leaving a gap. Everything else keeps its existing order behind them. */
-  const LEAD_SECTORS = ["Education", "HVAC", "Plumbing"];
+  /* The running order of the rail. Matched by name and skipped where a region
+     does not carry one - AU has no standalone Plumbing entry, for instance,
+     since Tradies covers it - so the order degrades to whatever is present
+     rather than leaving a gap. Anything not named here keeps its existing
+     order behind the list. "Clinical practice" is the Healthcare entry. */
+  const LEAD_SECTORS = [
+    "Tradies",
+    "HVAC",
+    "Locksmith",
+    "Automotive",
+    "Security",
+    "Real Estate",
+    "Legal",
+    "Hospitality & Travel",
+    "Healthcare",
+    "Dental",
+    "Government",
+    "Recruitment & HR",
+  ];
   const allIndustries: PanelIndustry[] = [
     ...LEAD_SECTORS.flatMap((name) => combined.filter((i) => i.name === name)),
     ...combined.filter((i) => !LEAD_SECTORS.includes(i.name)),
