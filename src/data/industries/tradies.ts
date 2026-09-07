@@ -2,9 +2,9 @@ import type { IndustryConfig } from "@/components/Industry/IndustryLanding";
 
 export const tradiesConfig: IndustryConfig = {
   seo: {
-    title: "AI Phone Answering Service for Tradies | Callacy",
+    title: "AI Receptionist for Tradies | Never Miss a Job Call Again | Callacy",
     description:
-      "Every call answered, jobs booked, and leads followed up automatically. Callacy keeps your trade business moving while you focus on the work.",
+      "Callacy answers every call for your trade business, day or night, sorts urgent jobs, then books work into your calendar. Keep your number, cancel any time.",
     canonical: "https://callacy.com/industries/tradies",
     service: { name: "Tradies", ratingValue: "4.8", reviewCount: "364" },
   },
