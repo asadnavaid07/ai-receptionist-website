@@ -584,7 +584,7 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       {/* <WorldMapBackground> */}
  <div
-  className="isolate flex h-auto lg:h-[min(703px,calc(100vh-5rem))] relative overflow-x-clip px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
+  className="isolate flex h-auto lg:h-[min(703px,calc(100vh-5rem))] 2xl:h-[700px] relative overflow-x-clip px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
 >
             {/* Light-mode background. Back to an <img>, so the theme swap is
               pure CSS again - the hidden one is never fetched. */}
@@ -610,7 +610,7 @@ const handleMicClick = useCallback(async () => {
             decoding="async"
             className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover object-center lg:dark:block"
           />
-        <div className="relative isolate max-w-[1450px] grid grid-cols-1 lg:grid-cols-12 w-full">
+        <div className="relative isolate min-w-0 max-w-[1450px] grid grid-cols-1 lg:grid-cols-12 w-full">
           {/* Backdrop for the whole grid. Two <img> tags rather than one with a
               swapped src: the theme is a CSS class, not React state, so letting
               CSS choose means no re-render and no flash on toggle, and the
@@ -624,8 +624,8 @@ const handleMicClick = useCallback(async () => {
               grid. Eager because it is above the fold, but low priority so it
               never competes with the hero portrait the LCP preload fetches. */}
       
-          <div className="flex lg:col-span-6">
-    <div className={`flex flex-col ml-2 md:ml-4 2xl:ml-16 justify-start items-start mt-8   mt-[2rem]`}>
+          <div className="flex min-w-0 lg:col-span-6">
+    <div className={`flex min-w-0 flex-col ml-2 md:ml-4 2xl:ml-16 justify-start items-start mt-8   mt-[2rem]`}>
 
       {/* Eyebrow. A gradient hairline ring around a solid core rather than a
           flat 2px border: the ring is a 1.5px gradient-filled parent showing
@@ -656,7 +656,7 @@ const handleMicClick = useCallback(async () => {
       </div>
 
       {/* Heading */}
-      <div className="relative mt-1 flex flex-col gap-[0.5rem] lg:gap-[0.9rem] xl:gap-2 2xl:gap-4 z-30">
+      <div className="relative mt-1 flex w-full flex-col gap-[0.5rem] lg:gap-[0.9rem] xl:gap-2 2xl:gap-4 z-30">
 
         {headline ? (
           <h1
@@ -697,7 +697,7 @@ const handleMicClick = useCallback(async () => {
         )}
 
         {/* Paragraph */}
-        <p className={`2xl:mt-3 text-[15px]  sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[50%] leading-7 sm:leading-8`}>
+        <p className={`2xl:mt-3 text-[15px]  sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
 Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creates and sends quotes & invoices.
@@ -772,7 +772,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 <p className="mt-1 hidden sm:block text-[12.5px] sm:text-[14px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
                   In 3 minutes, experience the future of your business.
                 </p>
-               <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex flex-nowrap items-center gap-1.5 sm:gap-2 md:gap-0 lg:gap-1.5 xl:gap-3 text-base">
+               <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 sm:gap-2 md:gap-0 lg:gap-1.5 xl:gap-3 text-base">
   {/* Trusted */}
   {/* <div className="flex items-center gap-3 min-w-[210px]">
     <div className="relative shrink-0">
@@ -901,7 +901,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
 
 <HeroVideo />
 
-                <div className="relative z-30 mt-1 -ml-2 w-screen overflow-hidden md:-ml-4 2xl:-ml-16">
+                <div className="relative z-30 mt-1 w-full overflow-hidden lg:-ml-4 lg:w-screen 2xl:-ml-16">
           <style>{`
             @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
             .hero-marquee-track { animation: hero-marquee 35s linear infinite; will-change: transform; }
