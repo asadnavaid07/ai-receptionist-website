@@ -53,8 +53,28 @@ export interface IndustryConfig {
   badge: string;
   h1: SplitHeading;
   heroBody: string;
+  /** One line under the hero copy, set apart in brand red. */
+  heroHighlight?: string;
   /** Small print under the hero buttons. */
   heroFine: string;
+  /** Optional button wording; each falls back to the shared default. */
+  buttons?: { primary?: string; secondary?: string; talk?: string };
+  /** Section furniture. Every field is optional and falls back to the shared
+      wording, so a trade only overrides the lines it actually rewrites. */
+  sections?: {
+    callTypes?: SplitHeading;
+    results?: SplitHeading;
+    integrationsEyebrow?: string;
+    integrations?: SplitHeading;
+    toolsLabel?: string;
+    trustEyebrow?: string;
+    trust?: SplitHeading;
+    securityCta?: string;
+    faq?: SplitHeading;
+  };
+  /** What lands during the call; defaults to the shared four. */
+  duringCall?: string[];
+  certs?: string[];
 
   missed: {
     heading: SplitHeading;
@@ -121,12 +141,25 @@ const DAY_ONE_TINTS = [
 ];
 const RESULT_BARS = ["bg-[#F3A0A7]", "bg-[#F0454F]", "bg-[#D21323]", "bg-[#7A0A12]"];
 
-const DURING_CALL = [
-  { icon: Calendar, text: "Appointment booked into your calendar" },
-  { icon: MessageSquare, text: "Confirmation texted to the caller" },
-  { icon: FileText, text: "Job details and urgency captured on the call" },
-  { icon: Mail, text: "Call summary emailed the moment they hang up" },
+const DURING_CALL_ICONS = [Calendar, MessageSquare, FileText, Mail];
+const DURING_CALL_DEFAULT = [
+  "Appointment booked into your calendar",
+  "Confirmation texted to the caller",
+  "Job details and urgency captured on the call",
+  "Call summary emailed the moment they hang up",
 ];
+
+const SECTION_DEFAULT = {
+  callTypes: { lead: "Every kind of call,", accent: "handled" },
+  results: { lead: "Results you can", accent: "count on" },
+  integrationsEyebrow: "Integrations",
+  integrations: { lead: "Books straight into your", accent: "calendar" },
+  toolsLabel: "Connects to what you already run",
+  trustEyebrow: "Trust & reliability",
+  trust: { lead: "Dependable when it", accent: "matters", tail: "most" },
+  securityCta: "Learn more about security",
+  faq: { lead: "Frequently asked", accent: "questions" },
+};
 
 const TRUST_DEFAULT = [
   "Answers every call, day or night, with no downtime.",
@@ -136,7 +169,7 @@ const TRUST_DEFAULT = [
   "No lock-in. Cancel anytime.",
 ];
 const TRUST_ICONS = [Clock, Phone, FileText, ShieldCheck, CheckCircle2];
-const CERTS = ["SOC 2 Type II", "GDPR Compliant", "Encrypted at rest"];
+const CERTS_DEFAULT = ["SOC 2 Type II", "GDPR Compliant", "Encrypted at rest"];
 
 function BtnArrow({ dark = true }: { dark?: boolean }) {
   return (
@@ -240,6 +273,12 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
   }, [config.callTypes.length]);
 
   const trust = config.trust ?? TRUST_DEFAULT;
+  const labelPrimary = config.buttons?.primary ?? "Try risk free";
+  const labelSecondary = config.buttons?.secondary ?? "See how it works";
+  const labelTalk = config.buttons?.talk ?? "Talk to us";
+  const sec = { ...SECTION_DEFAULT, ...(config.sections ?? {}) };
+  const duringCall = config.duringCall ?? DURING_CALL_DEFAULT;
+  const certs = config.certs ?? CERTS_DEFAULT;
 
   return (
     <>
@@ -404,13 +443,19 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
 
             <p className={`mx-auto mt-6 max-w-2xl ${body}`}>{config.heroBody}</p>
 
+            {config.heroHighlight && (
+              <p className="mx-auto mt-4 max-w-xl text-[14.5px] font-semibold leading-snug text-[#4A443D] dark:text-gray-400">
+                {config.heroHighlight}
+              </p>
+            )}
+
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Link href="/pricing" className={btnPrimary}>
-                Try risk free
+                {labelPrimary}
                 <BtnArrow />
               </Link>
               <a href="#how-it-works" className={btnGhost}>
-                See how it works
+                {labelSecondary}
                 <BtnArrow dark={false} />
               </a>
             </div>
@@ -456,7 +501,7 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           <SectionFx a="-left-32 top-1/4" b="-right-36 bottom-1/4" />
           <div className="relative mx-auto w-full max-w-6xl">
             <h2 className={h2}>
-              Every kind of call, <span className="italic text-[#D21323]">handled</span>
+              <Heading h={sec.callTypes} />
             </h2>
 
             <div className="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -569,7 +614,7 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           <SectionFx a="left-1/4 -top-40" b="-right-28 bottom-[-8rem]" />
           <div className="relative mx-auto w-full max-w-6xl">
             <h2 className={`text-center ${h2}`}>
-              Results you can <span className="italic text-[#D21323]">count on</span>
+              <Heading h={sec.results} />
             </h2>
 
             <div
@@ -641,9 +686,9 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           <div className="relative mx-auto w-full max-w-6xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
               <div>
-                <span className={eyebrow}>Integrations</span>
+                <span className={eyebrow}>{sec.integrationsEyebrow}</span>
                 <h2 className={`mt-4 ${h2}`}>
-                  Books straight into your <span className="italic text-[#D21323]">calendar</span>
+                  <Heading h={sec.integrations} />
                 </h2>
                 <p className={`mt-5 ${body}`}>{config.integrationsBody}</p>
               </div>
@@ -652,20 +697,23 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
                 <div className="rounded-2xl bg-[#F3EDE2] p-5 dark:bg-transparent">
                   <p className={eyebrow}>During the call</p>
                   <ul className="mt-4 space-y-2.5">
-                    {DURING_CALL.map(({ icon: Icon, text }) => (
+                    {duringCall.map((text, i) => {
+                      const Icon = DURING_CALL_ICONS[i % DURING_CALL_ICONS.length];
+                      return (
                       <li key={text} className="flex items-center gap-3 rounded-xl bg-white px-4 py-3.5 dark:bg-white/[0.06]">
                         <Icon className="h-4 w-4 shrink-0 text-[#D21323]" strokeWidth={2.2} />
                         <span className="flex-1 text-[14px] font-medium text-black dark:text-white">{text}</span>
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" strokeWidth={2.4} />
                       </li>
-                    ))}
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
             </div>
 
             <div className="mt-14 border-t border-black/10 pt-9 dark:border-white/10">
-              <p className={eyebrow}>Connects to what you already run</p>
+              <p className={eyebrow}>{sec.toolsLabel}</p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {config.integrations.map((name) => (
                   <span
@@ -686,12 +734,12 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           <SectionFx a="-left-36 top-[-4rem]" b="right-1/4 bottom-[-10rem]" />
           <div className="relative mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <span className={eyebrow}>Trust &amp; reliability</span>
+              <span className={eyebrow}>{sec.trustEyebrow}</span>
               <h2 className={`mt-4 ${h2}`}>
-                Dependable when it <span className="italic text-[#D21323]">matters</span> most
+                <Heading h={sec.trust} />
               </h2>
               <Link href="/security" className={`mt-8 ${btnPrimary}`}>
-                Learn more about security
+                {sec.securityCta}
                 <BtnArrow />
               </Link>
             </div>
@@ -712,7 +760,7 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
               </ul>
 
               <div className="mt-7 flex flex-wrap gap-2.5">
-                {CERTS.map((c) => (
+                {certs.map((c) => (
                   <span
                     key={c}
                     className="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-[13px] font-semibold text-[#57534E] dark:border-white/12 dark:text-gray-300"
@@ -731,7 +779,7 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
           <SectionFx a="left-[-8rem] bottom-[-8rem]" b="right-[-10rem] top-[-6rem]" />
           <div className="relative mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <h2 className={h2}>
-              Frequently asked <span className="italic text-[#D21323]">questions</span>
+              <Heading h={sec.faq} />
             </h2>
 
             <div className="divide-y divide-black/10 dark:divide-white/10">
@@ -801,11 +849,11 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link href="/pricing" className={btnPrimary}>
-                Try risk free
+                {labelPrimary}
                 <BtnArrow />
               </Link>
               <Link href="/contact-us" className={btnGhost}>
-                Talk to us
+                {labelTalk}
                 <BtnArrow dark={false} />
               </Link>
             </div>
