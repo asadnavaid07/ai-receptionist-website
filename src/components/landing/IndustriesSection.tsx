@@ -263,7 +263,8 @@ const usIndustries = [
    sector that has none. Keyed by the industry name as it appears in the rail. */
 const DEMO_CLIP = "/voices/callacy/cscript.mp3";
 const INDUSTRY_CLIPS: Record<string, string> = {
-  Tradies: "/IndustryAudio/tradies.wav",
+  Tradies: "/IndustryAudio/tradies.mp3",
+  HVAC: "/IndustryAudio/hvac.mp3",
 };
 const clipFor = (name: string) => INDUSTRY_CLIPS[name] ?? DEMO_CLIP;
 
@@ -714,7 +715,7 @@ function IndustryConsole({
               key={clip}
               ref={audioRef}
               src={clip}
-              preload="none"
+              preload="metadata"
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
               onEnded={() => {
