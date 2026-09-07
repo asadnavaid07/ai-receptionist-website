@@ -110,6 +110,7 @@ export const tradiesConfig: IndustryConfig = {
       ["Calls sent to voicemail", "Not one"],
       ["Time to get set up", "Under 5 minutes"],
     ],
+    cta: "See Plans and Pricing",
   },
 
   integrationsBody:

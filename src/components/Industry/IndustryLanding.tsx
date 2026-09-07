@@ -93,6 +93,8 @@ export interface IndustryConfig {
     heading: string;
     body: string;
     rows: [string, string][];
+    /** Button wording; falls back to the shared default. */
+    cta?: string;
   };
 
   integrationsBody: string;
@@ -654,7 +656,7 @@ export default function IndustryLanding({ config }: { config: IndustryConfig }) 
                     href="/pricing"
                     className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-white py-3 pl-6 pr-2 text-[14.5px] font-bold text-black transition-transform hover:scale-[1.03]"
                   >
-                    See plans and pricing
+                    {config.proof.cta ?? "See plans and pricing"}
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D21323] text-white transition-transform duration-300 group-hover:translate-x-0.5">
                       <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
                     </span>
