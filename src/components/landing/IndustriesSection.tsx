@@ -258,11 +258,14 @@ const usIndustries = [
   { name: "Tradies", href: "/industries/tradies", icon: Wrench, description: "Emergency callouts, job booking, technician dispatch", color: "from-orange-500 to-amber-600", photo: "tradiesagent" },
 ];
 
-/* Every industry plays the same Callacy sample. There is no per-industry
-   recording in the repo, so the panel says "sample call" rather than implying
-   the clip belongs to the sector on screen. Swap this for a per-industry
-   lookup the moment real files land in public/voices/. */
+/* Industries with a recording of their own play it; everything else falls back
+   to the shared Callacy sample, so the panel never implies a clip belongs to a
+   sector that has none. Keyed by the industry name as it appears in the rail. */
 const DEMO_CLIP = "/voices/callacy/cscript.mp3";
+const INDUSTRY_CLIPS: Record<string, string> = {
+  Tradies: "/IndustryAudio/tradies.wav",
+};
+const clipFor = (name: string) => INDUSTRY_CLIPS[name] ?? DEMO_CLIP;
 
 type PanelIndustry = {
   name: string;
@@ -310,6 +313,7 @@ function IndustryConsole({
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const current = items[active];
+  const clip = clipFor(current.name);
   const progress = duration ? (time / duration) * 100 : 0;
 
   /* Two consoles, one pair of ears. Starting either stops the other; the flag
@@ -322,7 +326,17 @@ function IndustryConsole({
   }, [playingPanel, panelId, playing]);
 
   const select = (i: number) => {
-    setActive(((i % items.length) + items.length) % items.length);
+    const next = ((i % items.length) + items.length) % items.length;
+    /* Moving to an industry with a different clip swaps the element out, so the
+       old duration has to go with it or the scrubber reads against the wrong
+       length until the new metadata loads. */
+    if (clipFor(items[next].name) !== clip) {
+      audioRef.current?.pause();
+      setPlaying(false);
+      setPlayingPanel(null);
+      setDuration(0);
+    }
+    setActive(next);
     setTime(0);
     if (audioRef.current) audioRef.current.currentTime = 0;
   };
@@ -648,9 +662,9 @@ function IndustryConsole({
               {/* The waveform is the scrubber: an invisible range input sits
                   over the bars, so they are draggable and keyboard-operable. */}
               <div className="relative min-w-0 flex-1">
-                <div className="flex h-7 items-end gap-[2px] overflow-hidden sm:h-8 sm:gap-[3px]" aria-hidden>
+                <div className="flex h-7 items-end justify-between gap-[2px] overflow-hidden sm:h-8 sm:gap-[3px]" aria-hidden>
                   {WAVE_BARS.map((h, i) => {
-                    const played = (i / WAVE_BARS.length) * 100 <= progress;
+                    const played = (i / (WAVE_BARS.length - 1)) * 100 <= progress;
                     return (
                       <span
                         key={i}
@@ -697,8 +711,9 @@ function IndustryConsole({
             </p>
 
             <audio
+              key={clip}
               ref={audioRef}
-              src={DEMO_CLIP}
+              src={clip}
               preload="none"
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
