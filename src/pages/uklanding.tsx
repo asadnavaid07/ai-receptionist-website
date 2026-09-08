@@ -8,20 +8,10 @@ import HeroComponent from "@/components/rlanding/Hero";
 import PublicFooter from "@/components/layout/public-footer";
 import { FAQ_ITEMS, USFAQ_ITEMS } from "@/components/landing/faqData";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
-import { featuresSectionData } from "@/countrydata/uk/features-section.data";
-import { workflowSectionData } from "@/countrydata/uk/workflowSectionData";
-import { workflowsSectionData } from "@/countrydata/uk/workflowsSectionData";
-import ProductionSection from "@/components/rlanding/HowItWorksSection";
-import { productionSectionData } from "@/countrydata/uk/productionSectionData";
-import { industriesSectionData } from "@/countrydata/uk/industriesSectionData";
 
-const DemoSection = lazy(() => import("@/components/landing/DemoSection"));
-const FeaturesSection = lazy(() => import("@/components/rlanding/FeaturesSection"));
-const NLWorkflowSection = lazy(() => import("@/components/rlanding/NLWorkflowSection"));
-const WorkflowsSection = lazy(() => import("@/components/rlanding/WorkflowsSection"));
-const HowItWorksSection = lazy(() => import("@/components/landing/HowItWorksSection"));
-const IndustriesSection = lazy(() => import("@/components/rlanding/IndustriesSection"));
-const PricingSection = lazy(() => import("@/components/landing/PricingSection"));
+const ServiceShowcase = lazy(() => import("@/components/landing/ServiceShowcase"));
+const VoicePickerSection = lazy(() => import("@/components/landing/VoicePickerSection"));
+const IndustriesSection = lazy(() => import("@/components/landing/IndustriesSection"));
 const TestimonialsSection = lazy(() => import("@/components/landing/TestimonialsSection"));
 const FAQSection = lazy(() => import("@/components/landing/FAQSection"));
 const CTASection = lazy(() => import("@/components/landing/CTASection"));
@@ -185,21 +175,12 @@ export default function Landing({ countryConfig }: { countryConfig?: CountryPric
           <>
             <Suspense fallback={null}>
               <main id="main-content">
-                <DemoSection
-                  countryConfig={countryConfig}
-                  demoRef={demoRef}
-                  customAgent={customAgent}
-                  vibeBuilderRef={vibeBuilderRef}
+                <ServiceShowcase />
+                <VoicePickerSection
                   isUS={isUS}
-                  isUK={isUK}
+                  onBuildWebsite={(url) => vibeBuilderRef.current?.open(url)}
                 />
-              
-                <FeaturesSection {...featuresSectionData} />
-              <NLWorkflowSection {...workflowSectionData} />
-                <WorkflowsSection {...workflowsSectionData} />
-                <ProductionSection {...productionSectionData} />
-                <IndustriesSection {...industriesSectionData} />
-                <PricingSection isUS={isUS} countryConfig={countryConfig} pricing={pricing} />
+                <IndustriesSection isUS={isUS} />
                 <TestimonialsSection isUS={isUS} isUK={isUK} />
                 <FAQSection
                   isUS={isUS}
