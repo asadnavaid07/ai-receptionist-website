@@ -706,7 +706,7 @@ export const blogPosts = [
     color: "from-blue-500 to-indigo-500",
     category: "Blog",
     readTime: "12 min",
-    date: "2026-08-31",
+    date: "2026-09-08",
   },
   {
     slug: "/blog/how-to-build-ai-voice-agent",
@@ -766,7 +766,7 @@ export const blogPosts = [
     color: "from-violet-500 to-purple-500",
     category: "Best AI Receptionists",
     readTime: "24 min",
-    date: "2026-08-15",
+    date: "2026-09-08",
   },
   {
     slug: "/blog/best-ai-phone-answering-service",
