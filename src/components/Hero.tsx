@@ -1002,7 +1002,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 h-auto w-auto max-h-[38svh] max-w-[62vw] sm:max-h-[34svh] sm:max-w-[45vw] lg:max-h-[min(640px,calc(100vh-7rem))] lg:max-w-full self-end mx-auto object-contain lg:-translate-y-1 xl:-translate-y-1 2xl:translate-y-1 2xl:max-h-[min(700px,calc(100vh-9rem))] block dark:hidden"
+                className="relative z-10 h-auto w-auto max-h-[min(38svh,100%)] max-w-[62vw] sm:max-h-[min(34svh,100%)] sm:max-w-[45vw] lg:max-h-[min(640px,calc(100vh-7rem))] lg:max-w-full self-end mx-auto object-contain lg:-translate-y-1 xl:-translate-y-1 2xl:translate-y-1 2xl:max-h-[min(700px,calc(100vh-9rem))] block dark:hidden"
               />
               <img
                 src="/blackgil.webp"
@@ -1013,7 +1013,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 hidden h-auto w-auto max-h-[38svh] max-w-[62vw] sm:max-h-[34svh] sm:max-w-[45vw] lg:max-h-[min(640px,calc(100vh-8rem))] lg:max-w-full self-end mx-auto object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] dark:block"
+                className="relative z-10 hidden h-auto w-auto max-h-[min(38svh,100%)] max-w-[62vw] sm:max-h-[min(34svh,100%)] sm:max-w-[45vw] lg:max-h-[min(640px,calc(100vh-8rem))] lg:max-w-full self-end mx-auto object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] dark:block"
               />
 
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />

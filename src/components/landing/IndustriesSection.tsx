@@ -352,6 +352,9 @@ function IndustryConsole({
       return;
     }
     setPlayingPanel(panelId);
+    /* Belt and braces: if both metadata events were missed, the duration is
+       still readable off the element by the time play() is called. */
+    if (el.duration && Number.isFinite(el.duration)) setDuration(el.duration);
     /* A rejection here is an autoplay block or a play() cut short by the next
        load, not a broken file - fall back to the paused state rather than
        leaving the button mid-flight. */
@@ -716,7 +719,8 @@ function IndustryConsole({
               ref={audioRef}
               src={clip}
               preload="metadata"
-              onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+              onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+              onDurationChange={(e) => setDuration(e.currentTarget.duration || 0)}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
               onEnded={() => {
                 setPlaying(false);
