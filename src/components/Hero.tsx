@@ -299,6 +299,54 @@ interface HeroComponentProps {
    mounts the player once someone actually asks for it. */
 const HERO_VIDEO_ID = "elOktgfNFNg";
 
+/* The ticker. Rendered twice - once inside the copy column for desktop, once
+   after the grid for mobile - because on a phone the columns stack and the
+   strip belongs under the portrait rather than above it. Same markup either
+   way, so the two can never drift apart. */
+function HeroMarquee({ className = "" }: { className?: string }) {
+  return (
+    <div className={`z-30 overflow-hidden ${className}`}>
+      <style>{`
+      @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .hero-marquee-track { animation: hero-marquee 35s linear infinite; will-change: transform; }
+      .hero-marquee-track:hover { animation-play-state: paused; }
+      `}</style>
+      <div className="hero-marquee-track flex items-center " style={{ width: 'max-content' }}>
+      {[
+      { line1: "Set-up in", line2: "60 Seconds" },
+      { line1: "Cancel", line2: "Anytime" },
+      { line1: "1 Month", line2: "Free Trial" },
+      { line1: "24/7 Live", line2: "Smart Answering" },
+      { line1: "Smart", line2: "Bookings" },
+      { line1: "Follow-Up", line2: "Automation" },
+      { line1: "More Customers", line2: "More Revenue" },
+      { line1: "Appointment", line2: "Booked" },
+      { line1: "Quote", line2: "Sent" },
+      { line1: "Missed Call", line2: "Recovered" },
+      { line1: "Set-up in", line2: "60 Seconds" },
+      { line1: "Cancel", line2: "Anytime" },
+      { line1: "1 Month", line2: "Free Trial" },
+      { line1: "24/7 Live", line2: "Smart Answering" },
+      { line1: "Smart", line2: "Bookings" },
+      { line1: "Follow-Up", line2: "Automation" },
+      { line1: "More Customers", line2: "More Revenue" },
+      { line1: "Appointment", line2: "Booked" },
+      { line1: "Quote", line2: "Sent" },
+      { line1: "Missed Call", line2: "Recovered" },
+      ].map((item, i) => (
+      <span key={i} className="flex items-center text-white whitespace-nowrap">
+      <span className="flex flex-col leading-tight px-2.5 md:px-5">
+      <span className="text-[20px] md:text-[24px] text-black dark:text-white">{item.line1} {item.line2}</span>
+      {/* <span className="text-[12px] md:text-[24px] font-semibold text-black">{item.line2}</span> */}
+      </span>
+      <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mx-1 select-none" />
+      </span>
+      ))}
+      </div>
+    </div>
+  );
+}
+
 function HeroVideo() {
   const [started, setStarted] = useState(false);
 
@@ -584,7 +632,7 @@ const handleMicClick = useCallback(async () => {
       {/* ── Top Hero ── */}
       {/* <WorldMapBackground> */}
  <div
-  className="isolate flex h-auto lg:h-[min(703px,calc(100vh-5rem))] 2xl:h-[700px] relative overflow-x-clip px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-[4rem] lg:mb-[0rem] mt-[5rem]  bg-cover  "
+  className="isolate flex h-[calc(100svh-5rem)] lg:h-[min(703px,calc(100vh-5rem))] 2xl:h-[700px] relative overflow-x-clip px-4 sm:px-6 lg:px-0 justify-center mx-auto mb-0 lg:mb-[0rem] mt-[5rem]  bg-cover  "
 >
             {/* Light-mode background. Back to an <img>, so the theme swap is
               pure CSS again - the hidden one is never fetched. */}
@@ -610,7 +658,7 @@ const handleMicClick = useCallback(async () => {
             decoding="async"
             className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover object-center lg:dark:block"
           />
-        <div className="relative isolate min-w-0 max-w-[1450px] grid grid-cols-1 lg:grid-cols-12 w-full">
+        <div className="relative isolate min-w-0 max-w-[1450px] grid h-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:h-auto lg:grid-cols-12 lg:grid-rows-1 w-full">
           {/* Backdrop for the whole grid. Two <img> tags rather than one with a
               swapped src: the theme is a CSS class, not React state, so letting
               CSS choose means no re-render and no flash on toggle, and the
@@ -899,60 +947,16 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
 
 </div></div>
 
-<HeroVideo />
-
-                <div className="relative z-30 mt-1 w-full overflow-hidden lg:-ml-4 lg:w-screen 2xl:-ml-16">
-          <style>{`
-            @keyframes hero-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-            .hero-marquee-track { animation: hero-marquee 35s linear infinite; will-change: transform; }
-            .hero-marquee-track:hover { animation-play-state: paused; }
-          `}</style>
-          <div className="hero-marquee-track flex items-center " style={{ width: 'max-content' }}>
-            {[
-             
-              { line1: "Set-up in", line2: "60 Seconds" },
-              { line1: "Cancel", line2: "Anytime" },
-              { line1: "1 Month", line2: "Free Trial" },
-           
-             
-              { line1: "24/7 Live", line2: "Smart Answering" },
-              { line1: "Smart", line2: "Bookings" },
-              { line1: "Follow-Up", line2: "Automation" },
-              { line1: "More Customers", line2: "More Revenue" },
-              { line1: "Appointment", line2: "Booked" },
-              { line1: "Quote", line2: "Sent" },
-              { line1: "Missed Call", line2: "Recovered" },
-              
-              { line1: "Set-up in", line2: "60 Seconds" },
-              { line1: "Cancel", line2: "Anytime" },
-              { line1: "1 Month", line2: "Free Trial" },
-             
-             
-              { line1: "24/7 Live", line2: "Smart Answering" },
-              { line1: "Smart", line2: "Bookings" },
-              { line1: "Follow-Up", line2: "Automation" },
-              { line1: "More Customers", line2: "More Revenue" },
-              { line1: "Appointment", line2: "Booked" },
-              { line1: "Quote", line2: "Sent" },
-              { line1: "Missed Call", line2: "Recovered" },
-            ].map((item, i) => (
-              <span key={i} className="flex items-center text-white whitespace-nowrap">
-                <span className="flex flex-col leading-tight px-2.5 md:px-5">
-                  <span className="text-[20px] md:text-[24px] text-black dark:text-white">{item.line1} {item.line2}</span>
-                  {/* <span className="text-[12px] md:text-[24px] font-semibold text-black">{item.line2}</span> */}
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mx-1 select-none" />
-              </span>
-            ))}
-          </div>
-        </div>
+<HeroMarquee className="relative mt-1 hidden w-full lg:-ml-4 lg:block lg:w-screen 2xl:-ml-16" />
 
               </div>
             </div>
           </div>
 
-          <div className="flex items-start justify-center lg:col-span-6">
-            <div className='relative flex justify-center items-end lg:items-baseline  h-full  w-[88%] xl:w-[95%] max-w-[740px]'>
+          <div className="flex min-h-0 items-start justify-center lg:col-span-6">
+            <div className='relative flex justify-center items-end lg:items-baseline  h-full min-h-0 w-[88%] xl:w-[95%] max-w-[740px]'>
+              {/* Ticker laid over the portrait on phones; on desktop it lives under the copy instead. */}
+              <HeroMarquee className="absolute bottom-0 left-1/2 z-30 w-screen -translate-x-1/2 lg:hidden" />
 
               {/* Thought bubble. Two <img> tags rather than one with a swapped
                   src: the theme is a CSS class, not React state, so CSS picks
@@ -998,7 +1002,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-7rem))] max-w-full self-end object-contain lg:-translate-y-1 xl:-translate-y-1 2xl:translate-y-1 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:block lg:dark:hidden"
+                className="relative z-10 h-auto w-auto max-h-[38svh] max-w-[62vw] sm:max-h-[34svh] sm:max-w-[45vw] lg:max-h-[min(640px,calc(100vh-7rem))] lg:max-w-full self-end mx-auto object-contain lg:-translate-y-1 xl:-translate-y-1 2xl:translate-y-1 2xl:max-h-[min(700px,calc(100vh-9rem))] block dark:hidden"
               />
               <img
                 src="/blackgil.webp"
@@ -1009,7 +1013,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 hidden h-auto w-auto max-h-[min(640px,calc(100vh-8rem))] max-w-full self-end object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] lg:dark:block"
+                className="relative z-10 hidden h-auto w-auto max-h-[38svh] max-w-[62vw] sm:max-h-[34svh] sm:max-w-[45vw] lg:max-h-[min(640px,calc(100vh-8rem))] lg:max-w-full self-end mx-auto object-contain lg:-translate-y-8 xl:-translate-y-10 2xl:translate-y-0 2xl:max-h-[min(700px,calc(100vh-9rem))] dark:block"
               />
 
        {/* <img src='/New/waves7.webp' alt='circle' loading="eager" className="absolute  z-10 w-[95%]  lg:left-auto top-[30%] 2xl:left-auto right-auto bottom-auto object-cover" />
