@@ -8,7 +8,6 @@ import HeroComponent from "@/components/rlanding/Hero";
 import PublicFooter from "@/components/layout/public-footer";
 import { FAQ_ITEMS, USFAQ_ITEMS, CAFAQ_ITEMS } from "@/components/landing/faqData";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
-import { featuresSectionData } from "@/countrydata/ca/feature-section.data";
 
 const ServiceShowcase = lazy(() => import("@/components/landing/ServiceShowcase"));
 const VoicePickerSection = lazy(() => import("@/components/landing/VoicePickerSection"));
