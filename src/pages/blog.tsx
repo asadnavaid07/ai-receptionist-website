@@ -31,6 +31,14 @@ import { useSEO } from "@/lib/seo";
 import { CARD_TINTS } from "@/components/resources/directory-card";
 import BlogPostCard from "@/components/blog/BlogPostCard";
 const blogPosts = [{
+    slug: "/au/blog/ai-receptionist-small-business",
+    title: "AI Receptionist for Small AU Business: 2026 Buyer's Guide",
+    excerpt: "Never miss another job call. Compare AI receptionist costs, features and top picks for Australian small businesses in this 2026 buyer's guide.",
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    readTime: "11 min",
+  },{
     slug: "/au/blog/best-ai-for-business-integration-australia",
     title: "Best AI for Business Integration in Australia",
     excerpt: "Learn how Australian businesses are using AI integration tools to improve operations, automate tasks, and boost business efficiency in 2026.",

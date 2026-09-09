@@ -288,7 +288,7 @@ export default function BestAIReceptionistInAustralia() {
                 {/* Section 2 */}
                 <h2 id="what-is">What is AI Receptionist Australia?</h2>
                 <p>
-                  <Link href="/au/solutions/ai-receptionist" className="text-blue-600 dark:text-blue-400 hover:underline">An AI receptionist</Link> is a voice based software system that answers your business phone line the way a trained staff member would, except it never takes a lunch break, never calls in sick, and never lets a call ring out. It uses conversational AI to understand what a caller needs, respond naturally, and take the right action, whether that's booking an appointment, answering a common question, capturing contact details, or transferring the call to a person.
+                  <Link href="/au/solutions/ai-receptionist" className="text-red-600 dark:text-red-400 hover:underline">An AI receptionist</Link> is a voice based software system that answers your business phone line the way a trained staff member would, except it never takes a lunch break, never calls in sick, and never lets a call ring out. It uses conversational AI to understand what a caller needs, respond naturally, and take the right action, whether that's booking an appointment, answering a common question, capturing contact details, or transferring the call to a person.
                 </p>
                 <p>
                   For Australian businesses specifically, AI receptionist tools need to get a few things right that generic international platforms sometimes miss:
@@ -306,7 +306,7 @@ export default function BestAIReceptionistInAustralia() {
                 {/* Section 3 */}
                 <h2 id="pricing">Pricing</h2>
                 <p>
-                  AI receptionist pricing in Australia typically starts around <Link href="/au/pricing" className="text-blue-600 dark:text-blue-400 hover:underline">A$129 per month</Link> for an entry level plan, and climbs from there based on call volume, features, and how deeply the system integrates with your existing tools.
+                  AI receptionist pricing in Australia typically starts around <Link href="/au/pricing" className="text-red-600 dark:text-red-400 hover:underline">A$129 per month</Link> for an entry level plan, and climbs from there based on call volume, features, and how deeply the system integrates with your existing tools.
                 </p>
                 <p>
                   Here's roughly how the tiers break down:
@@ -319,7 +319,7 @@ export default function BestAIReceptionistInAustralia() {
 
                 <h3>Professional (A$329/month)</h3>
                 <p>
-                  Adds <Link href="/au/solutions/ai-appointment-booking" className="text-blue-600 dark:text-blue-400 hover:underline">live appointment booking</Link>, calendar sync, <Link href="/au/solutions/customer-crm" className="text-blue-600 dark:text-blue-400 hover:underline">CRM integration</Link>, and higher call limits. This tier fits established businesses that want the AI receptionist properly woven into daily operations rather than just picking up the phone.
+                  Adds <Link href="/au/solutions/ai-appointment-booking" className="text-red-600 dark:text-red-400 hover:underline">live appointment booking</Link>, calendar sync, <Link href="/au/solutions/customer-crm" className="text-red-600 dark:text-red-400 hover:underline">CRM integration</Link>, and higher call limits. This tier fits established businesses that want the AI receptionist properly woven into daily operations rather than just picking up the phone.
                 </p>
 
                 <h3>Enterprise (Custom pricing)</h3>
@@ -347,7 +347,7 @@ export default function BestAIReceptionistInAustralia() {
 
                 <h3>Step 1: Work out the value of one new customer</h3>
                 <p>
-                  <Link href="/au/industries/plumbing" className="text-blue-600 dark:text-blue-400 hover:underline">For a plumber</Link>, that might be a callout worth a few hundred dollars. For a law firm or clinic, a single new client could be worth thousands over their lifetime. Be honest about your average job or client value.
+                  <Link href="/au/industries/plumbing" className="text-red-600 dark:text-red-400 hover:underline">For a plumber</Link>, that might be a callout worth a few hundred dollars. For a law firm or clinic, a single new client could be worth thousands over their lifetime. Be honest about your average job or client value.
                 </p>
 
                 <h3>Step 2: Estimate how many calls you currently miss</h3>
@@ -357,7 +357,7 @@ export default function BestAIReceptionistInAustralia() {
 
                 <h3>Step 3: Compare the numbers</h3>
                 <p>
-                  Multiply your missed calls by your average customer value, then compare that figure against the monthly <Link href="/au/blog/virtual-receptionist-cost" className="text-blue-600 dark:text-blue-400 hover:underline">cost of an AI receptionist plan</Link>. In most cases, capturing just one or two extra jobs or clients a month covers the subscription many times over.
+                  Multiply your missed calls by your average customer value, then compare that figure against the monthly <Link href="/au/blog/virtual-receptionist-cost" className="text-red-600 dark:text-red-400 hover:underline">cost of an AI receptionist plan</Link>. In most cases, capturing just one or two extra jobs or clients a month covers the subscription many times over.
                 </p>
                 <p>
                   A simple example: if your average job is worth A$400 and you're missing four calls a week that would have converted, that's roughly A$6,400 a month in lost revenue, against a plan that might cost A$129 to A$400 a month. The math tends to favour the AI receptionist quickly for any business with a steady flow of inbound calls.
@@ -382,22 +382,22 @@ export default function BestAIReceptionistInAustralia() {
 
                 <h3>Medical and dental clinics</h3>
                 <p>
-                  <Link href="/au/industries/medical-clinic" className="text-blue-600 dark:text-blue-400 hover:underline">Clinics use AI receptionists</Link> to manage high call volumes, confirm and reschedule appointments, and reduce no-shows through automatic SMS reminders, while keeping sensitive conversations flagged for staff to handle directly.
+                  <Link href="/au/industries/medical-clinic" className="text-red-600 dark:text-red-400 hover:underline">Clinics use AI receptionists</Link> to manage high call volumes, confirm and reschedule appointments, and reduce no-shows through automatic SMS reminders, while keeping sensitive conversations flagged for staff to handle directly.
                 </p>
 
                 <h3>Law firms</h3>
                 <p>
-                  For <Link href="/au/industries/legal" className="text-blue-600 dark:text-blue-400 hover:underline">law firms</Link>, the priority is capturing new enquiries quickly and qualifying them before a lawyer's time is involved, while making sure anything sensitive or urgent is transferred to a person without delay.
+                  For <Link href="/au/industries/legal" className="text-red-600 dark:text-red-400 hover:underline">law firms</Link>, the priority is capturing new enquiries quickly and qualifying them before a lawyer's time is involved, while making sure anything sensitive or urgent is transferred to a person without delay.
                 </p>
 
                 <h3>Real estate and property management</h3>
                 <p>
-                  <Link href="/au/industries/real-estate" className="text-blue-600 dark:text-blue-400 hover:underline">Agencies use AI receptionists</Link> to handle weekend and evening enquiries from buyers and renters browsing listings outside business hours, booking inspections directly into the calendar.
+                  <Link href="/au/industries/real-estate" className="text-red-600 dark:text-red-400 hover:underline">Agencies use AI receptionists</Link> to handle weekend and evening enquiries from buyers and renters browsing listings outside business hours, booking inspections directly into the calendar.
                 </p>
 
                 <h3>Hospitality</h3>
                 <p>
-                  Restaurants and <Link href="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-blue-600 dark:text-blue-400 hover:underline">hospitality venues rely on AI receptionists</Link> to manage booking spikes during lunch and dinner rushes, when a single staff member can't answer the phone and serve customers at the same time.
+                  Restaurants and <Link href="/au/blog/how-ai-receptionists-help-hospitals-urgent-care-centers" className="text-red-600 dark:text-red-400 hover:underline">hospitality venues rely on AI receptionists</Link> to manage booking spikes during lunch and dinner rushes, when a single staff member can't answer the phone and serve customers at the same time.
                 </p>
 
                 <h3>Professional services and agencies</h3>
