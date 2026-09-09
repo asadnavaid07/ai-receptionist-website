@@ -689,12 +689,12 @@ const blogPosts = [{
   },
   {
     slug: "/au/blog/best-ai-receptionist-in-australia",
-    title: "Best AI Receptionist in Australia | Top Platforms & Costs Compared",
-    excerpt: "Looking for the best AI receptionist in Australia? Compare top platforms, real costs vs hiring staff, and how to pick the right fit for your business.",
+    title: "Best AI Receptionist in Australia: 2026 Pricing Guide",
+    excerpt: "Compare the best AI receptionist plans in Australia, from A$129/month. See real pricing, ROI, industry use cases, and what to check before you sign up.",
     icon: Phone,
     color: "from-blue-500 to-cyan-500",
     category: "Guide",
-    readTime: "22 min"
+    readTime: "9 min"
   },
   {
     slug: "/au/blog/best-ai-answering-service-law-firms-australia",
