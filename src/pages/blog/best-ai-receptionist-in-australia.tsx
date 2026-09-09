@@ -364,17 +364,9 @@ export default function BestAIReceptionistInAustralia() {
                 </p>
 
                 <div className="not-prose my-10 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03] px-6 py-6 sm:px-8 sm:py-7">
-                  <p className="text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-300 mb-5">
+                  <p className="text-[15.5px] leading-relaxed text-gray-700 dark:text-gray-300">
                     Want to run these numbers against a real plan? Compare what's included at each tier on the <Link href="/au/pricing" className="font-semibold text-red-600 dark:text-red-400 hover:underline">Callacy pricing page</Link>, or see how the <Link href="/au/solutions/ai-receptionist" className="font-semibold text-red-600 dark:text-red-400 hover:underline">AI receptionist</Link> handles calls end to end.
                   </p>
-                  <a
-                    href="https://app.callacy.com/signup"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-7 py-3 text-[14.5px] font-bold text-white transition-transform hover:scale-105"
-                  >
-                    Book a free demo →
-                  </a>
                 </div>
 
                 {/* Section 5 */}
