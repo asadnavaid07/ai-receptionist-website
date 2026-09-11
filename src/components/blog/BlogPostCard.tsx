@@ -17,6 +17,7 @@ const COVER_OVERRIDES: Record<string, string> = {
   // /blog
   "/blog/best-ai-chatbot-shopify-customer-support": "/BlogPictures/ai-powered-chatbots-help-businesses.webp",
   "/blog/mistakes-to-avoid-customer-service-outsourcing": "/BlogPictures/what-to-avoid-customer-service-outsourcing-company.webp",
+  "/blog/best-ai-receptionist-small-business-in-2026": "/BlogPictures/AI-receptionist-for-small-business.webp",
   // /au/blog
   "/au/blog/the-anatomy-of-an-ai-phone-agent": "/BlogPictures/ai-phone-agents-ultimate-guide-scaling-business-calls.webp",
   "/au/blog/agentic-ai-handling-calls-without-human-help": "/BlogPictures/Agentic-ai-handling-calls-without-human-help.webp",

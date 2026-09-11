@@ -31,6 +31,14 @@ import { useSEO } from "@/lib/seo";
 import { CARD_TINTS } from "@/components/resources/directory-card";
 import BlogPostCard from "@/components/blog/BlogPostCard";
 const blogPosts = [{
+    slug: "/au/blog/best-ai-receptionist-tradies",
+    title: "5 Best AI Receptionists for Tradies (2026 Compared)",
+    excerpt: "5 AI receptionists for Aussie tradies tested on pricing, ServiceM8 integration and call quality. See which one actually books the job for you.",
+    icon: Wrench,
+    color: "from-rose-500 to-red-600",
+    category: "Comparison",
+    readTime: "8 min",
+  },{
     slug: "/au/blog/ai-receptionist-small-business",
     title: "AI Receptionist for Small AU Business: 2026 Buyer's Guide",
     excerpt: "Never miss another job call. Compare AI receptionist costs, features and top picks for Australian small businesses in this 2026 buyer's guide.",
