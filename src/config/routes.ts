@@ -159,6 +159,7 @@ export const routes: RouteConfig[] = [
   { path: "/blog/ai-medical-receptionist-2026", priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-receptionist-for-med-spas", priority: 0.8, changefreq: "monthly" },
   { path: "/blog/virtual-assistant-for-insurance-agencies", priority: 0.8, changefreq: "monthly" },
+  { path: "/blog/ai-in-customer-service", priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-voice-agent-for-property-management", priority: 0.8, changefreq: "monthly" },
   { path: "/blog/ai-answering-service-auto-repair",                                   priority: 0.8, changefreq: "monthly" },
   { path: "/blog/automated-answering-service-for-small-business",                     priority: 0.8, changefreq: "monthly" },

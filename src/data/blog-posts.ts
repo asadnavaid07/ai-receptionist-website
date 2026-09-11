@@ -39,6 +39,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/ai-in-customer-service",
+    title: "AI in Customer Service: Key Benefits, Uses & Best Practices",
+    excerpt: "AI in customer service explained: key benefits, 11 real examples, top platforms, and a practical guide to implementing it the right way.",
+    icon: Headphones,
+    color: "from-rose-500 to-red-600",
+    category: "Blog",
+    readTime: "9 min",
+    date: "2026-09-11",
+  },
+  {
     slug: "/blog/virtual-assistant-for-insurance-agencies",
     title: "5 Best Virtual Assistants for Insurance Agencies (2026)",
     excerpt: "Compare the top 5 virtual assistants for insurance agencies in 2026, human VAs vs AI voice agents, real costs, and how to pick the right one for your agency.",
