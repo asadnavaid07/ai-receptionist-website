@@ -902,7 +902,7 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
           ))}
         </span>
         <span className="whitespace-nowrap text-[8.5px] font-semibold leading-tight text-red-600 sm:text-[11px] dark:text-red-400">
-          4.9 / 5<span className="hidden sm:inline lg:hidden xl:inline"> across 60 verified</span><span className="sm:hidden lg:inline xl:hidden"> &middot; 15</span> reviews
+          4.9 / 5<span className="hidden sm:inline lg:hidden xl:inline"> across 49 verified</span><span className="sm:hidden lg:inline xl:hidden"> &middot; 15</span> reviews
         </span>
       </span>
     </div>
