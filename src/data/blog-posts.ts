@@ -39,6 +39,16 @@ import {
 
 export const blogPosts = [
   {
+    slug: "/blog/best-ai-chatbots-for-business-2026",
+    title: "Best AI Chatbots for Business 2026: Top 7 Ranked",
+    excerpt: "See how Chatbase, Intercom Fin, HubSpot, Gorgias, Manychat, Callacy, and Jotform compare on pricing, features, and best use case for 2026.",
+    icon: Bot,
+    color: "from-rose-500 to-red-600",
+    category: "Compare",
+    readTime: "8 min",
+    date: "2026-09-16",
+  },
+  {
     slug: "/blog/ai-in-customer-service",
     title: "AI in Customer Service: Key Benefits, Uses & Best Practices",
     excerpt: "AI in customer service explained: key benefits, 11 real examples, top platforms, and a practical guide to implementing it the right way.",
