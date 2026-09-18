@@ -781,12 +781,12 @@ export const blogPosts = [
   {
     slug: "/blog/best-ai-receptionist-small-business-in-2026",
     title: "Best AI Receptionist for Small Business in 2026",
-    excerpt: "Find the best AI receptionist for a small business in 2026. Compare pricing, ROI calculations, top US platforms, and reseller profits to choose the right AI voice agent for your company.",
+    excerpt: "We tested 8 AI receptionists for small business: Smith.ai, Dialzara, Goodcall, Callacy, and more. See pricing, voice quality, and hidden fees before you buy.",
     icon: Phone,
     color: "from-violet-500 to-purple-500",
     category: "Best AI Receptionists",
-    readTime: "24 min",
-    date: "2026-09-08",
+    readTime: "11 min",
+    date: "2026-09-18",
   },
   {
     slug: "/blog/best-ai-phone-answering-service",
