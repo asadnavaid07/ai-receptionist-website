@@ -163,7 +163,7 @@ export default function USAIVoiceAgentWhatItIsHowItWorks() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/ai-voice-agent-what-it-is-how-it-works"},"headline":"AI Voice Agents Explained: How They Work in 2026","description":"AI voice agents explained simply: how they work, how they compare to human agents, and why growing businesses are adopting them fast.","image":"https://callacy.com/BlogPictures/ai-voice-agent-what-it-is-how-it-works.webp","author":{"@type":"Person","name":"Danial Malik","url":"https://www.linkedin.com/in/danialmalik1/","description":"Danial writes about AI voice agents and phone automation for small businesses at Callacy."},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-08-31","dateModified":"2026-09-19"}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://callacy.com/blog/ai-voice-agent-what-it-is-how-it-works"},"headline":"AI Voice Agents Explained: How They Work in 2026","description":"AI voice agents explained simply: how they work, how they compare to human agents, and why growing businesses are adopting them fast.","image":"https://callacy.com/BlogPictures/ai-voice-agent-what-it-is-how-it-works.webp","author":{"@type":"Person","name":"Danial Malik","url":"https://www.linkedin.com/in/danialmalik1/","description":"Danial writes about AI voice agents and phone automation for small businesses at Callacy."},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-09-19","dateModified":"2026-09-19"}) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FAQ_ITEMS.map((item) => ({"@type":"Question","name":item.q,"acceptedAnswer":{"@type":"Answer","text":item.a}}))}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/ai-voice-agent-what-it-is-how-it-works.webp" />
@@ -178,7 +178,7 @@ export default function USAIVoiceAgentWhatItIsHowItWorks() {
           categoryIcon={<Mic className="w-3.5 h-3.5" />}
           title="What Is an AI Voice Agent and How Does It Work?"
           deck="A complete breakdown of how AI voice agents handle calls in real time, from speech recognition to CRM integration, plus who's using them and what SMBs actually gain from adding one."
-          datePublished="2026-08-31"
+          datePublished="2026-09-19"
           image={{
             src: "/BlogPictures/ai-voice-agent-what-it-is-how-it-works.webp",
             alt: "What is an AI voice agent and how does it work",

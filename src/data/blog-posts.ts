@@ -726,7 +726,7 @@ export const blogPosts = [
     color: "from-blue-500 to-indigo-500",
     category: "Blog",
     readTime: "7 min",
-    date: "2026-08-31",
+    date: "2026-09-19",
   },
   {
     slug: "/blog/how-to-build-ai-voice-agent",
