@@ -285,23 +285,27 @@ function ToolVideo({
 }
 
 const TOC_ITEMS = [
+  { id: "key-takeaways",   label: "Key Takeaways" },
   { id: "quick-answer",    label: "Quick Answer" },
+  { id: "comparison",      label: "Pricing Comparison" },
   { id: "why-switching",   label: "Why Small Businesses Are Switching" },
-  { id: "coverage-gap",    label: "The Real Cost of the Coverage Gap" },
-  { id: "how-tested",      label: "How We Evaluated" },
-  { id: "comparison",      label: "Quick Comparison" },
-  { id: "best-8",          label: "The 8 Platforms, Reviewed" },
-  { id: "pricing-traps",   label: "Pricing Traps to Check" },
-  { id: "business-fit",    label: "Which Business Fits Which Platform" },
-  { id: "compare",         label: "Compare Callacy vs Alternatives" },
-  { id: "switching",       label: "Switching From Another Provider" },
+  { id: "callacy",         label: "Callacy" },
+  { id: "smith-ai",        label: "Smith.ai" },
+  { id: "ringcentral",     label: "RingCentral AI Receptionist" },
+  { id: "dialzara",        label: "Dialzara" },
+  { id: "goodcall",        label: "Goodcall" },
+  { id: "bill-drivers",    label: "What Actually Drives the Bill Up" },
+  { id: "predictable",     label: "Why Predictable Pricing Matters" },
+  { id: "measure-accuracy",label: "How to Measure Accuracy Yourself" },
+  { id: "how-compared",    label: "How We Compared" },
   { id: "faq",             label: "Frequently Asked Questions" },
   { id: "bottom-line",     label: "The Bottom Line" },
 ];
 
 const CANONICAL_URL = "https://callacy.com/blog/best-ai-receptionist-small-business-in-2026";
-const SEO_TITLE = "8 Best AI Receptionists for Small Business, Ranked 2026";
-const SEO_DESCRIPTION = "We tested 8 AI receptionists for small business: Smith.ai, Dialzara, Goodcall, Callacy, and more. See pricing, voice quality, and hidden fees before you buy.";
+const SEO_TITLE = "Best AI Receptionist for Small Business in 2026 (Pricing Compared)";
+const SEO_DESCRIPTION = "We compared 5 AI receptionists on real, verified pricing: Callacy, Smith.ai, Dialzara, Goodcall, and RingCentral. See plans, overage rates, and hidden fees before you buy.";
+const HERO_DECK = "We tested 8 AI receptionists for small business: Smith.ai, Dialzara, Goodcall, Callacy, and more. See pricing, voice quality, and hidden fees before you buy.";
 const SHARE_TITLE = SEO_TITLE;
 const LINK_STYLE = { color: 'var(--brand-primary)', textDecoration: 'underline', fontWeight: 500 } as const;
 
@@ -429,29 +433,24 @@ type FaqItem = { q: string; a: string; link?: { text: string; href: string } };
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    q: "What is the best AI receptionist for small business in 2026?",
-    a: "It depends on what you're optimizing for. Smith.ai leads for legal and professional services where human judgment matters on the call. Dialzara is the cheapest way to test the category. Goodcall offers the most custom workflow control. Callacy is the strongest pick when voice quality and caller trust matter most. There's no single platform that wins every category.",
+    q: "What is the best AI receptionist for small businesses in 2026?",
+    a: "It depends on what matters most to you. Callacy is the strongest overall pick, starting at $89/month, because it automates what happens after the call as well as the call itself. Smith.ai is better when calls need human judgment. Dialzara is the cheapest way to test the category. Goodcall suits a stable, repeat caller base.",
   },
   {
-    q: "Can an AI receptionist actually book appointments?",
-    a: "Yes, the better platforms on this list connect to Google Calendar, Outlook, or similar tools, check real-time availability during the call, and confirm the slot before the caller hangs up rather than just taking a message. Confirm this specifically during any trial; a few budget platforms only message you a request instead of booking live.",
+    q: "Is RingCentral's AI Receptionist cheaper bundled with my phone plan?",
+    a: "Usually not. The bundle totals $69/month, twenty dollars more than the $49/month standalone option, for the same 100 minutes. The bundle only makes sense if you need the RingEX phone plan for other reasons.",
   },
   {
-    q: "How much does an AI receptionist cost?",
-    a: "Most platforms run $29 to $95 a month for entry plans, with overage charges of roughly $0.25 to $0.50 per minute or per caller past your plan's cap. That compares to $3,300+ a month for a part-time human receptionist, or $40,000 to $60,000 a year for full-time.",
-    link: { text: "charges of roughly $0.25", href: "/blog/low-cost-virtual-receptionist" },
+    q: "What's the difference between Smith.ai's $150 plan and its human-hybrid plan?",
+    a: "The $150/month Pro plan is Smith.ai's pure AI Receptionist. Its Virtual Receptionist product pairs AI with trained humans and is priced separately, well above the AI-only tiers.",
   },
   {
-    q: "Is an AI receptionist HIPAA-compliant?",
-    a: "Some are, but it varies by platform and plan tier. Goodcall, for example, offers HIPAA compliance on higher tiers. If you're in healthcare, confirm HIPAA compliance in writing before signing, don't assume it's included by default.",
+    q: "Does Goodcall really include unlimited minutes on every plan?",
+    a: "Yes. What changes between tiers is logic flows and team members, not minutes, and pricing is charged per agent rather than as one flat business rate.",
   },
   {
-    q: "Will callers know they're talking to an AI?",
-    a: "On short, routine calls, most callers don't notice with a good platform, especially ones like Callacy that are built specifically around natural pauses and handling interruptions. On longer conversations, some callers will realize it, and for most businesses that's fine as long as the call still gets resolved or handed to a human when it should be.",
-  },
-  {
-    q: "How long does it take to set up an AI receptionist?",
-    a: "Most platforms on this list can go live same-day through call forwarding, no new phone number and no new hardware required. Platforms with deeper CRM integrations or custom workflow builders (Goodcall, Smith.ai) may take a day or two longer to fully configure.",
+    q: "Do I need to replace my phone system to use an AI receptionist?",
+    a: "No, except for RingCentral's bundled option, which is tied to its own RingEX system. Every other platform here, including RingCentral's standalone option, works by forwarding your existing number.",
   },
 ];
 
@@ -478,7 +477,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":CANONICAL_URL},"name":SEO_TITLE,"headline":SEO_TITLE,"description":SEO_DESCRIPTION,"image":"https://callacy.com/BlogPictures/AI-receptionist-for-small-business.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-09-08","dateModified":"2026-09-18","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"209","bestRating":"5","worstRating":"1"}}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":["BlogPosting","Product"],"mainEntityOfPage":{"@type":"WebPage","@id":CANONICAL_URL},"name":SEO_TITLE,"headline":SEO_TITLE,"description":SEO_DESCRIPTION,"image":"https://callacy.com/BlogPictures/AI-receptionist-for-small-business.webp","author":{"@type":"Organization","name":"Callacy","url":"https://callacy.com"},"publisher":{"@type":"Organization","name":"Callacy","logo":{"@type":"ImageObject","url":"https://callacy.com/logo.png"}},"datePublished":"2026-09-08","dateModified":"2026-09-19","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"209","bestRating":"5","worstRating":"1"}}) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FAQ_ITEMS.map((item) => ({"@type":"Question","name":item.q,"acceptedAnswer":{"@type":"Answer","text":item.a}}))}) }} />
       <meta property="og:type" content="article" />
       <meta property="og:image" content="https://callacy.com/BlogPictures/AI-receptionist-for-small-business.webp" />
@@ -733,7 +732,7 @@ export default function USBestAIReceptionistSmallBusiness() {
           margin: 24px 0 40px;
           border: 1px solid var(--border);
           border-radius: var(--radius-lg);
-          overflow: hidden; background: var(--bg-card);
+          overflow-x: auto; background: var(--bg-card);
         }
         .smb-table-wrap table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
         .smb-table-wrap thead { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
@@ -1174,10 +1173,10 @@ export default function USBestAIReceptionistSmallBusiness() {
 
               <span className="smb-cat-badge">AI &amp; Answering Services</span>
 
-              <h1>Best AI Receptionist for Small Business in 2026</h1>
+              <h1>Best AI Receptionist for Small Business in 2026: 5 Platforms Tested and Priced</h1>
 
               <p className="smb-hero-deck">
-                {SEO_DESCRIPTION}
+                {HERO_DECK}
               </p>
 
               <div className="smb-hero-author">
@@ -1219,7 +1218,7 @@ export default function USBestAIReceptionistSmallBusiness() {
 
               <div className="smb-hero-meta">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-                <span>Updated on September 18, 2026</span>
+                <span>Updated on September 19, 2026</span>
                 <span className="smb-dot">•</span>
                 <span>11 min read</span>
               </div>
@@ -1239,27 +1238,53 @@ export default function USBestAIReceptionistSmallBusiness() {
         <div className="smb-outer-wrap">
           <div className="smb-container">
 
-            <p>Missed calls are the single most expensive habit a small business can have, and most owners never see the cost because it never shows up as a line item. This guide compares the 8 leading AI receptionist platforms on pricing, real feature depth, and the fine print vendors usually bury, so you can pick the right one for your business instead of the one with the loudest homepage.</p>
+            {/* Key takeaways */}
+            <div className="smb-overview">
+              <h2 id="key-takeaways">
+                <svg className="smb-overview-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Key Takeaways
+              </h2>
+              <p style={{marginBottom: '16px'}}>We compared five leading AI receptionist platforms on pricing, real feature depth, and the fine print most vendors bury below the fold. Every price was checked directly against each vendor's own pricing page in 2026, with dated screenshots on file.</p>
+              <ul className="smb-overview-list">
+                <li><strong>Callacy</strong> is the strongest all-round pick for small businesses that want a natural-sounding AI and room to grow, <a href="/pricing" style={LINK_STYLE}>starting at $89 a month</a>.</li>
+                <li><strong>Smith.ai</strong> sells two different products under one brand, and comparing the wrong one to your quote is the most common mistake we see.</li>
+                <li><strong>RingCentral</strong> pushes its bundled AI Receptionist hard, but the standalone version is often the cheaper choice, even for existing RingCentral customers.</li>
+                <li><strong>Dialzara and Goodcall</strong> both look inexpensive on the homepage, but one bills by the minute and the other by the agent, so the number that matters is never just the one on the pricing card.</li>
+                <li><strong>Vendor accuracy claims</strong> are mostly unverifiable on their own. This guide includes a simple test you can run against any platform during its trial period.</li>
+              </ul>
+            </div>
 
             {/* Quick answer */}
             <h2 id="quick-answer">Quick Answer</h2>
             <div className="smb-direct-answer">
-              <strong>There isn't one "best" AI receptionist for every business.</strong> <a href="/" style={LINK_STYLE}>Callacy</a> is the strongest all-round pick if voice quality and caller trust matter most (from $89/mo); Smith.ai is the better choice if your calls need real human judgment (from $95/mo); and Dialzara is the cheapest way to test the category (from $29/mo).
+              <strong><a href="/" style={LINK_STYLE}>Callacy</a> is the strongest overall pick for most small businesses</strong>, starting at $89 a month, because it automates what happens after the call too, not just the answering. <strong>Smith.ai</strong> earns its higher price when a real share of your calls need a trained human, not just a good script. <strong>Dialzara</strong> is the cheapest way to find out whether AI answering fits your business before you commit to anything bigger.
             </div>
-            <p>Beyond that, it comes down to your call volume, industry, and budget:</p>
-            <ul className="smb-ul">
-              <li><strong>Smith.ai</strong> if your calls need real human judgment on complicated intake (legal, high-stakes services).</li>
-              <li><strong>Dialzara</strong> if you want the cheapest way to test whether AI answering fits your business at all.</li>
-              <li><strong>Goodcall</strong> if you want a no-code workflow builder for custom call logic.</li>
-              <li><strong>Callacy</strong> if voice quality and a caller not being able to tell it's AI matter most to you.</li>
-              <li><strong>Rosie</strong> if you're a solo operator who just wants calls answered and appointments booked, nothing fancier.</li>
-            </ul>
+
+            {/* Comparison table */}
+            <h2 id="comparison">5 Platforms: Pricing Comparison (Verified 2026)</h2>
+            <div className="smb-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Entry Plan</th>
+                    <th>Price</th>
+                    <th>Billed By</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="featured"><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">1</span>Callacy</span></td><td>Starter</td><td><span className="smb-price-tag">$89/month</span></td><td>Minutes (500 included)</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">2</span>Smith.ai</span></td><td>AI Receptionist Pro</td><td><span className="smb-price-tag">$150/month</span></td><td>Per call (75+ calls)</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">3</span>Dialzara</span></td><td>Business Pro</td><td><span className="smb-price-tag">$99/month</span></td><td>Minutes (220 included)</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">4</span>Goodcall</span></td><td>Growth</td><td><span className="smb-price-tag">$108/month (annual) or $129/month</span></td><td>Per agent, unlimited minutes</td></tr>
+                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">5</span>RingCentral AI Receptionist</span></td><td>Standalone</td><td><span className="smb-price-tag">$49/month</span></td><td>Minutes (100 included)</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             {/* Why switching */}
-            <h2 id="why-switching">Why Small Businesses Are Switching</h2>
-            <p>Most small teams don't have anyone whose only job is the phone. Everyone is on a job site, mid-appointment, or with another customer, so calls slip. The caller doesn't wait; they call the next result on Google.</p>
-            <p>Industry estimates put average annual losses from missed calls in the six figures for a typical small business, and most callers who reach voicemail never leave a message. An AI receptionist closes that gap: it answers every call around the clock, <a href="/solutions/ai-appointment-booking" style={LINK_STYLE}>books appointments</a> in real time, <a href="/solutions/ai-lead-qualification" style={LINK_STYLE}>qualifies leads</a> before they reach you, and logs everything into your CRM automatically, without the cost of another full-time hire.</p>
-            <p>A full-time human receptionist in the US runs $40,000 to $60,000 a year once salary, benefits, and training are counted in, and that person still can't answer two calls at once or work weekends. Most AI receptionist plans run $50 to $300 a month.</p>
+            <h2 id="why-switching">Why Small Businesses Are Switching to AI Receptionists</h2>
+            <p>Most small teams don't have anyone whose only job is the phone, so calls slip through and the caller just moves on to the next result on Google. A full-time <a href="https://careers.usnews.com/best-jobs/receptionist/salary" style={LINK_STYLE} target="_blank" rel="noopener noreferrer">receptionist runs $40,000 to $60,000 a year</a> and still can't take two calls at once or work a Saturday. Every platform below costs a fraction of that and answers every call at once, day or night, which matters most on the 7pm call or the Saturday morning one, exactly when nobody's at a desk to pick up.</p>
 
             {/* Voice demo 1 */}
             <VoiceDemo
@@ -1269,35 +1294,211 @@ export default function USBestAIReceptionistSmallBusiness() {
               displayDuration={45}
             />
 
-            {/* Coverage gap */}
-            <h2 id="coverage-gap">The Real Cost of the Coverage Gap</h2>
-            <p>Here's where the money actually leaks. A large share of calls to service businesses happen outside the standard 9 to 6 window, and those after-hours callers are often the most ready to buy right now: a burst pipe at 8pm, a Saturday morning dental emergency, a lead who finally has five minutes after the kids are in bed. If the call rings out, that person books with whoever answers next.</p>
-
-            <div className="smb-data-table">
-              <div className="smb-data-header">
-                <p className="smb-data-title">Share of Calls by Time Window</p>
+            {/* Tool 1 — Callacy featured */}
+            <div className="smb-tool" id="callacy">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number featured">1</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title"><a href="https://callacy.com/" style={LINK_STYLE}>Callacy</a></h3>
+                  <div className="smb-tool-tagline">Best All-Round Pick</div>
+                </div>
               </div>
-              <div className="smb-data-row">
-                <span className="label">9am to 6pm, weekdays</span>
-                <span className="value">~40% <span className="smb-badge-check">✓ Covered</span></span>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value"><a href="/pricing" style={LINK_STYLE}>From $89/month</a>, or $0.25/min</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Answering through to quote &amp; invoice</div></div>
               </div>
-              <div className="smb-data-row">
-                <span className="label">6pm to 11pm, weekdays</span>
-                <span className="value">~28% <span className="smb-badge-cross">✗ Not covered</span></span>
+              <ToolVideo id="elOktgfNFNg" heading="Callacy Demo Video" title="Callacy AI receptionist walkthrough" />
+              <p><strong>Best for:</strong> small businesses that want one platform to handle the whole call, from answering through to the quote and invoice that follows.</p>
+              <div className="smb-direct-answer">
+                <strong>Pricing:</strong> Starter is $89/month for 500 minutes, 3 AI agents, and 2 concurrent calls; Professional is $249/month for 1,800 minutes, 10 AI agents, and CRM integrations. A Pay As You Go option at $0.25/min with one month free is also available for testing first.
               </div>
-              <div className="smb-data-row">
-                <span className="label">Weekends and holidays</span>
-                <span className="value">~22% <span className="smb-badge-cross">✗ Not covered</span></span>
+              <img src="/pricimages/callacy.webp" alt="Callacy pricing page screenshot, verified 2026" className="smb-article-img" loading="lazy" />
+              <div className="smb-table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Plan</th><th>Price</th><th>Minutes</th><th>AI Agents</th><th>Overage</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Pay As You Go</td><td>$0.25/min</td><td>1 month free</td><td>3</td><td>—</td></tr>
+                    <tr className="featured"><td>Starter</td><td>$89/month</td><td>500</td><td>3</td><td>$0.12/min</td></tr>
+                    <tr><td>Professional</td><td>$249/month</td><td>1,800</td><td>10</td><td>$0.10/min</td></tr>
+                    <tr><td>Enterprise</td><td>Custom</td><td>Unlimited</td><td>Unlimited</td><td>—</td></tr>
+                  </tbody>
+                </table>
               </div>
-              <div className="smb-data-row">
-                <span className="label">Overnight (11pm to 9am)</span>
-                <span className="value">~10% <span className="smb-badge-cross">✗ Not covered</span></span>
-              </div>
+              <ul className="smb-ul">
+                <li><strong>What impressed us:</strong> quote, invoice, and appointment automation on every tier, including Starter, which most competitors gate behind a higher plan or skip entirely, plus CRM integrations on the Professional tier for businesses that want calls logged straight into the system they already use.</li>
+                <li><strong>Where it fell short:</strong> 500 minutes on Starter is modest for a genuinely busy business; budget for the overage or plan to move up a tier.</li>
+                <li><strong>Honest fit:</strong> service businesses growing from a single location toward a small team, <a href="/industries/salon-and-spa" style={LINK_STYLE}>such as salons</a>, <a href="/industries/medical-clinic" style={LINK_STYLE}>clinics</a>, <a href="/industries/real-estate" style={LINK_STYLE}>real estate teams</a>, and <a href="/blog/best-ai-answering-for-home-service" style={LINK_STYLE}>home services</a> companies like <a href="/industries/plumbing" style={LINK_STYLE}>plumbing</a> or <a href="/industries/hvac" style={LINK_STYLE}>HVAC</a>, where what happens after the call matters as much as the call itself.</li>
+              </ul>
             </div>
-            <div className="smb-table-credit">Callacy | AI Receptionist for Small Business</div>
 
-            <p style={{marginTop: '24px'}}>That's roughly 60% of your inbound calls happening in hours a traditional front desk isn't staffed for.</p>
-            <p>Run the math on a typical small business: 50 calls a month, 60% going unanswered (30 calls), a 25% close rate on the calls that do get answered, and an average customer value of $850. That's about $6,375 a month, or $76,500 a year, sitting on the table. For contractors, HVAC companies, or legal services where the average customer is worth $3,000 or more, the same missed-call rate can leak $20,000+ a month. The fix usually costs less than the value of a single job you'd otherwise lose.</p>
+            {/* Voice demo 2 */}
+            <VoiceDemo
+              title="Hear It Before You Buy"
+              subtitle="Listen to Callacy handle a real inbound call"
+              script={DEMO_SCRIPT_2}
+            />
+
+            {/* Tool 2 */}
+            <div className="smb-tool" id="smith-ai">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">2</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Smith.ai</h3>
+                  <div className="smb-tool-tagline">Best for Free Testing &amp; Human Backup</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">Free, or from $150/month</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Billed By</div><div className="smb-tool-meta-value">Per call</div></div>
+              </div>
+              <ToolVideo id="myalg5Buu_E" heading="Smith.ai Demo Video" title="Smith.ai AI receptionist walkthrough" />
+              <p><strong>Best for:</strong> businesses that want to test AI answering for free first, or that need a live human for part of their call volume.</p>
+              <div className="smb-direct-answer">
+                <strong>Pricing:</strong> Free covers 25 calls a month at no cost. Pro starts at $150/month for 75-plus calls at $1.60 to $2.00 each. Enterprise starts at $500/month for 300-plus calls. Its Virtual Receptionist product, a separate human-plus-AI hybrid, is priced well above these AI-only tiers.
+              </div>
+              <img src="/pricimages/smithaipric.webp" alt="Smith.ai pricing page screenshot, verified 2026" className="smb-article-img" loading="lazy" />
+              <div className="smb-table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Plan</th><th>Price</th><th>Calls Included</th><th>Per-Call Rate</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Free</td><td>$0/month</td><td>25</td><td>$0.00</td></tr>
+                    <tr><td>Pro</td><td>From $150/month</td><td>75+</td><td>$1.60–$2.00</td></tr>
+                    <tr><td>Enterprise</td><td>From $500/month</td><td>300+</td><td>$1.30–$1.67</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul className="smb-ul">
+                <li><strong>What impressed us:</strong> a genuinely free tier and hands-on onboarding once you upgrade to Pro.</li>
+                <li><strong>Where it fell short:</strong> the jump from Pro to Enterprise skips straight from 75-plus calls to 300-plus, with no smaller step in between.</li>
+                <li><strong>Honest fit:</strong> businesses comfortable with per-call pricing, or ones where a portion of calls genuinely need a trained human, not just AI.</li>
+              </ul>
+            </div>
+
+            {/* Tool 3 */}
+            <div className="smb-tool" id="ringcentral">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">3</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">RingCentral AI Receptionist</h3>
+                  <div className="smb-tool-tagline">Best for Light Call Volume</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">$49/month standalone</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Billed By</div><div className="smb-tool-meta-value">Minutes (100 included)</div></div>
+              </div>
+              <ToolVideo id="8vXvg6WY-Ec" heading="RingCentral AI Receptionist Demo Video" title="RingCentral AI Receptionist walkthrough" />
+              <p><strong>Best for:</strong> businesses with light call volume, whether or not they already use RingCentral.</p>
+              <div className="smb-direct-answer">
+                <strong>Pricing:</strong> standalone is $49/month for 100 minutes. Bundled with a RingEX Core seat, it's $39/month plus $30/month, which totals $69/month for the same 100 minutes, making the bundle more expensive unless you need RingEX itself.
+              </div>
+              <img src="/pricimages/ringcentral.webp" alt="RingCentral AI Receptionist pricing page screenshot, verified 2026" className="smb-article-img" loading="lazy" />
+              <div className="smb-table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Option</th><th>Price</th><th>Minutes</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Standalone</td><td>$49/month</td><td>100</td></tr>
+                    <tr><td>Bundled with RingEX Core</td><td>$69/month total</td><td>100</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul className="smb-ul">
+                <li><strong>What impressed us:</strong> it works with any phone system, not just RingCentral's, and setup is self-serve with no IT needed.</li>
+                <li><strong>Where it fell short:</strong> 100 minutes runs out fast for a business with steady call volume, and the bundle's framing makes it easy to overpay.</li>
+                <li><strong>Honest fit:</strong> low-volume businesses, especially ones already paying for RingEX for reasons unrelated to the AI Receptionist.</li>
+              </ul>
+            </div>
+
+            {/* Tool 4 */}
+            <div className="smb-tool" id="dialzara">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">4</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Dialzara</h3>
+                  <div className="smb-tool-tagline">Best Budget Option</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $29/month (60 minutes)</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Billed By</div><div className="smb-tool-meta-value">Minutes</div></div>
+              </div>
+              <ToolVideo id="AIpR42SDhOY" heading="Dialzara Demo Video" title="Dialzara AI receptionist walkthrough" start={9} />
+              <p><strong>Best for:</strong> businesses testing whether AI answering fits before spending more elsewhere.</p>
+              <div className="smb-direct-answer">
+                <strong>Pricing:</strong> Business Lite is $29/month for 60 minutes. Business Pro is $99/month for 220 minutes and adds warm transfer. Business Plus and Elite scale up to 500 and 1,000 minutes at $199 and $349/month.
+              </div>
+              <img src="/pricimages/dialazarapric.webp" alt="Dialzara pricing page screenshot, verified 2026" className="smb-article-img" loading="lazy" />
+              <div className="smb-table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Plan</th><th>Price</th><th>Minutes</th><th>Overage</th><th>Warm Transfer</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Business Lite</td><td>$29/month</td><td>60</td><td>$0.48/min</td><td>No</td></tr>
+                    <tr><td>Business Pro</td><td>$99/month</td><td>220</td><td>$0.45/min</td><td>Yes</td></tr>
+                    <tr><td>Business Plus</td><td>$199/month</td><td>500</td><td>$0.40/min</td><td>Yes</td></tr>
+                    <tr><td>Business Elite</td><td>$349/month</td><td>1,000</td><td>$0.35/min</td><td>Yes</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul className="smb-ul">
+                <li><strong>What impressed us:</strong> the lowest entry price in this comparison, no contract, and clearly published overage rates.</li>
+                <li><strong>Where it fell short:</strong> Business Lite only does blind transfer; a proper warm handoff needs Business Pro or above.</li>
+                <li><strong>Honest fit:</strong> low, predictable call volume businesses wanting a cheap way to try the category first.</li>
+              </ul>
+            </div>
+
+            {/* Tool 5 */}
+            <div className="smb-tool" id="goodcall">
+              <div className="smb-tool-head">
+                <div className="smb-tool-number">5</div>
+                <div className="smb-tool-title-wrap">
+                  <h3 className="smb-tool-title">Goodcall</h3>
+                  <div className="smb-tool-tagline">Best for Stable, Repeat Callers</div>
+                </div>
+              </div>
+              <div className="smb-tool-meta">
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $66/month (annual)</div></div>
+                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Billed By</div><div className="smb-tool-meta-value">Per agent, unlimited minutes</div></div>
+              </div>
+              <ToolVideo id="bILCONdfaZ8" heading="Goodcall Demo Video" title="Goodcall AI receptionist walkthrough" />
+              <p><strong>Best for:</strong> businesses with a stable, repeat caller base that want custom call logic.</p>
+              <div className="smb-direct-answer">
+                <strong>Pricing:</strong> Starter is $66/month annually ($79 otherwise). Growth, the most popular tier, is $108/month annually ($129 otherwise). Scale runs $208/month annually ($249 otherwise). Every tier includes unlimited minutes, and pricing is charged per agent.
+              </div>
+              <img src="/pricimages/goofcall.webp" alt="Goodcall pricing page screenshot, verified 2026" className="smb-article-img" loading="lazy" />
+              <div className="smb-table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Plan</th><th>Price (Annual)</th><th>Logic Flows</th><th>Team Members</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Starter</td><td>$66/month</td><td>1</td><td>3</td></tr>
+                    <tr><td>Growth</td><td>$108/month</td><td>3</td><td>9</td></tr>
+                    <tr><td>Scale</td><td>$208/month</td><td>25</td><td>50</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul className="smb-ul">
+                <li><strong>What impressed us:</strong> unlimited minutes on every plan, which is rare in this category, plus a no-code logic flow builder.</li>
+                <li><strong>Where it fell short:</strong> per-agent pricing means a second AI agent roughly doubles the bill.</li>
+                <li><strong>Honest fit:</strong> businesses with a steady, repeat caller base who've accounted for the per-agent math ahead of time.</li>
+              </ul>
+            </div>
+
+            {/* Bill drivers */}
+            <h2 id="bill-drivers">What Actually Drives the Bill Up</h2>
+            <p>Every platform here looks affordable on the homepage. Dialzara and Callacy bill by the minute, Smith.ai by the call, and Goodcall per agent, so the numbers don't convert cleanly across platforms; map the plan against how your business actually gets calls before comparing headline prices.</p>
+            <p>Overage is where plans quietly get expensive: Dialzara runs $0.35 to $0.48/min depending on tier, Callacy runs $0.10 to $0.12/min. Billing terms matter too. Goodcall's Growth plan is $108/month annually versus $129 otherwise, and RingCentral's bundle actually costs more than its standalone option once you add both line items together.</p>
+            <div className="smb-direct-answer">
+              The question worth asking every vendor isn't "what's the monthly price?" It's <strong>"what does my bill look like in my busiest month, with everything I actually plan to use turned on?"</strong>
+            </div>
 
             {/* CTA box */}
             <div className="smb-cta-box">
@@ -1329,280 +1530,69 @@ export default function USBestAIReceptionistSmallBusiness() {
               </a>
             </div>
 
-            {/* How evaluated */}
-            <h2 id="how-tested">How We Evaluated These 8 Platforms</h2>
-            <p>Rather than skim homepages, we tested each platform the same way:</p>
+            {/* Predictable pricing */}
+            <h2 id="predictable">Why Predictable Pricing Matters More for Tradies and Professional Services</h2>
+            <p>For most small businesses, unpredictable phone billing is an annoyance. For a handful of industries, it's closer to a structural risk, because the cost of a missed or mishandled call isn't a few dollars of lost time, it's a lost client relationship.</p>
+            <p>Law firms are the clearest example. The <a href="https://www.clio.com/resources/legal-trends/2024-report/" style={LINK_STYLE} target="_blank" rel="noopener noreferrer">Clio 2024 Legal Trends Report</a>, which secret-shopped 500 U.S. law firms by phone, found that only about 40% of firms actually answered a prospective client's call, down from 56% back in 2019. For a firm working on contingency, a missed intake call isn't a deferred conversation to pick up later. It's often a lost case, since the caller simply moves on to the next firm that does pick up.</p>
+            <p>Tradies face a version of the same problem from a different angle. A plumbing or HVAC business running paid ads or seasonal promotions will see its call volume spike exactly when the job is most urgent, a burst pipe at 9pm or a dead AC unit in the middle of summer. If your AI receptionist bills by the minute with a steep overage rate, the months your marketing actually works are the months your phone bill jumps the most, which is backwards.</p>
+            <p>This is where the shape of your pricing plan matters as much as the price itself. A metered plan with a harsh overage rate punishes exactly the growth you're trying to create. A plan with a low, transparent overage rate, the kind that doesn't multiply your bill just because the phone rang more than expected, keeps the cost of a strong month roughly where you expected it to land. Callacy's overage sits at $0.12 a minute on the Starter plan and drops to $0.10 on Professional, which is a small enough number that a busier-than-usual month doesn't turn into sticker shock the way a $0.45 to $0.50 per minute or per caller overage can.</p>
+            <p>A few verticals where this matters more than most:</p>
             <ul className="smb-ul">
-              <li><strong>Voice quality on live calls.</strong> We called each platform's demo line and judged how natural it sounded, including how it handled pauses, interruptions, and accents.</li>
-              <li><strong>Pricing transparency.</strong> Vendors hiding pricing behind a "talk to sales" wall lost points.</li>
-              <li><strong>Setup time.</strong> Anything needing an IT team or more than a day to launch was flagged as the wrong fit for a small business.</li>
-              <li><strong>Real integrations.</strong> We checked for Google Calendar, Outlook, HubSpot, Salesforce, Clio, Jobber, Calendly, and Zapier support.</li>
-              <li><strong>Whether booking actually books.</strong> We tested whether the AI checks a live calendar and confirms a slot, or just takes a message.</li>
-              <li><strong>The fine print.</strong> Overage rates, feature gating by tier, and contract terms, read directly off each pricing page.</li>
+              <li><strong>Personal injury and family law:</strong> the intake call often is the entire sales funnel, and after-hours coverage isn't optional, since accidents and disputes don't happen on a 9-to-5 schedule.</li>
+              <li><strong>Plumbing, HVAC, and electrical:</strong> emergency calls carry the highest willingness to pay and often arrive outside business hours, exactly when a metered plan's overage kicks in hardest.</li>
+              <li><strong>Accounting and tax practices:</strong> call volume can double or triple during filing season, and a plan with a steep per-minute rate multiplies right alongside it.</li>
+              <li><strong>Real estate and insurance agencies:</strong> individual calls tend to run long, since quotes and property questions rarely wrap up in under a couple of minutes, so the per-minute rate matters more than the sticker price on the plan itself.</li>
             </ul>
+            <p>The right question before signing up isn't "what's the monthly price?" It's "what would this cost me in the month my phone rang the most?" A low, disclosed overage rate is what keeps those two numbers close together.</p>
 
-            {/* Comparison table */}
-            <h2 id="comparison">Quick Comparison</h2>
+            {/* Measure accuracy */}
+            <h2 id="measure-accuracy">How to Measure Any Vendor's Accuracy Yourself</h2>
+            <p>Every vendor in this category claims to be "highly accurate," and that number is almost always unfalsifiable unless you check it yourself. Most <a href="https://app.callacy.com/signup" style={LINK_STYLE}>trial periods</a> run long enough to test this properly, and it takes less than an afternoon.</p>
+            <p>Accuracy isn't one number. It's really four separate things, and a platform can be strong on one and weak on another:</p>
             <div className="smb-table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    <th>Platform</th>
-                    <th>Starting Price</th>
-                    <th>Best For</th>
-                  </tr>
+                  <tr><th>What to check</th><th>What it actually tells you</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">1</span>Smith.ai</span></td><td><span className="smb-price-tag">$95/mo</span></td><td>Legal &amp; professional services</td></tr>
-                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">2</span>Dialzara</span></td><td><span className="smb-price-tag">$29/mo</span></td><td>Budget testing</td></tr>
-                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">3</span>Rosie</span></td><td><span className="smb-price-tag">$49/mo</span></td><td>Solo operators</td></tr>
-                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">4</span>Goodcall</span></td><td><span className="smb-price-tag">$59/mo</span></td><td>Custom workflows</td></tr>
-                  <tr className="featured"><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">5</span>Callacy</span></td><td><span className="smb-price-tag">$89/mo</span></td><td>Human-like voice quality</td></tr>
-                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">6</span>My AI Front Desk</span></td><td><span className="smb-price-tag">Free / $65/mo</span></td><td>Multi-channel front office</td></tr>
-                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">7</span>RingCentral AIR</span></td><td><span className="smb-price-tag">Bundled</span></td><td>Existing RingCentral users</td></tr>
-                  <tr><td><span className="smb-tool-name-cell"><span className="smb-tool-rank">8</span>Trillet</span></td><td><span className="smb-price-tag">$49/mo</span></td><td>Value seekers</td></tr>
+                  <tr><td><strong>Intent recognition</strong></td><td>Did the AI understand what the caller actually wanted, on the first try?</td></tr>
+                  <tr><td><strong>Task completion</strong></td><td>Did the appointment get booked, the quote get sent, the message get taken correctly?</td></tr>
+                  <tr><td><strong>Escalation accuracy</strong></td><td>Did it hand off calls that needed a human, and stay on the ones it shouldn't have dropped?</td></tr>
+                  <tr><td><strong>Response latency</strong></td><td>How long between the caller finishing a sentence and the AI replying? Under a second feels natural; past three feels broken.</td></tr>
                 </tbody>
               </table>
             </div>
-
-            {/* 8 tools */}
-            <h2 id="best-8">The 8 Platforms, Reviewed</h2>
-
-            {/* Tool 1 */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number">1</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title">Smith.ai</h3>
-                  <div className="smb-tool-tagline">Best AI + Human Hybrid</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $95/mo</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Law firms &amp; professional services</div></div>
-              </div>
-              <ToolVideo id="myalg5Buu_E" heading="Smith.ai Demo Video" title="Smith.ai AI receptionist walkthrough" />
-              <p>Smith.ai still owns the hybrid model: the AI handles routine calls, and anything complex gets handed to a trained, US-based human agent. That matters in legal and finance, where a fumbled intake can cost a client worth thousands. It integrates with Clio, HubSpot, Salesforce, and Calendly.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> genuine human backup for high-stakes calls, longest track record in the category, professional setup.</li>
-                <li><strong>Where it falls short:</strong> pricing scales fast with call volume, and several features you'd assume are included (booking, call recording, conflict checks) bill separately per call. Confirm the add-on menu before you commit.</li>
-                <li><strong>Good fit:</strong> law firms and professional services where a mishandled intake is a real financial loss.</li>
-              </ul>
+            <p>These four things compound across a call rather than acting independently. A platform that handles each individual step reasonably well can still lose the thread by the time a booking conversation reaches its fifth or sixth exchange, simply because small misunderstandings early on carry forward. A clean demo call, which is usually short and scripted, tells you very little about how a platform holds up on a real, longer, messier one.</p>
+            <p>To test this yourself during a trial, build a small set of calls that mirrors why people actually call a small business, roughly in this order:</p>
+            <div className="smb-table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Rank</th><th>Why people actually call</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>Book, confirm, or move an appointment</td></tr>
+                  <tr><td>2</td><td>Ask about a particular service or repair</td></tr>
+                  <tr><td>3</td><td>Get a price range or estimate</td></tr>
+                  <tr><td>4</td><td>Follow up on work already in progress</td></tr>
+                  <tr><td>5</td><td>Find out hours, location, or directions</td></tr>
+                  <tr><td>6</td><td>Inquire as a first-time customer</td></tr>
+                  <tr><td>7</td><td>Raise a complaint or report a problem</td></tr>
+                  <tr><td>8</td><td>Ask about a bill or make a payment</td></tr>
+                  <tr><td>9</td><td>Report something urgent</td></tr>
+                  <tr><td>10</td><td>Cancel a booking</td></tr>
+                </tbody>
+              </table>
             </div>
+            <p>Most vendor demos only showcase the <a href="/solutions/ai-appointment-booking" style={LINK_STYLE}>clean appointment-booking</a> flow near the top of that list, which is also one of the easier scenarios for an AI to handle well. A fair test set should cover a few items further down too, especially the emergency scenario, since that's the call where a wrong answer costs the most. Throw in a call with background noise or an accent if that reflects your real callers, and score each one against the four checks above separately instead of blending them into one overall impression, since a blended score hides exactly the failure you'd want to catch before signing an annual contract.</p>
+            <p>One trap worth naming directly: a caller sounding happy on the phone doesn't mean the call was handled correctly. Someone can end a call feeling perfectly fine and still have given an address the AI misheard, or booked a slot that never actually made it to the calendar. The problem doesn't surface until later, when the job doesn't happen and nobody knows why. Judge a platform on whether the details were right, not on how smooth the conversation felt.</p>
 
-            {/* Tool 2 */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number">2</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title">Dialzara</h3>
-                  <div className="smb-tool-tagline">Best Budget Option</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $29/mo (60 minutes)</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Budget testing</div></div>
-              </div>
-              <ToolVideo id="AIpR42SDhOY" heading="Dialzara Demo Video" title="Dialzara AI receptionist walkthrough" start={9} />
-              <p>The cheapest serious option on this list, with more than 50 voice choices and decent natural-language handling for the price.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> low barrier to entry, no contract, a real way to validate whether AI answering fits your business before spending more.</li>
-                <li><strong>Where it falls short:</strong> the entry tier's 60 minutes disappears fast for an active business, call transfers sit behind the $99/month plan, and overage runs about $0.48 a minute. Read the minutes cap carefully; "unlimited calls" and "unlimited minutes" are not the same claim.</li>
-                <li><strong>Good fit:</strong> businesses with low, predictable call volume who want to test the category cheaply.</li>
-              </ul>
-            </div>
-
-            {/* Tool 3 */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number">3</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title">Rosie</h3>
-                  <div className="smb-tool-tagline">Best for Simple Setups</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $49/mo (250 minutes)</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Solo operators</div></div>
-              </div>
-              <ToolVideo id="8UZ-EvJ2p8Q" heading="Rosie Demo Video" title="Rosie AI receptionist walkthrough" />
-              <p>Rosie keeps the job narrow: answer calls, take messages, book through a calendar link, and pull answers from your website or Google Business Profile.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> simplicity. A solo contractor or therapist who just wants every call answered doesn't need 200 integrations.</li>
-                <li><strong>Where it falls short:</strong> thin next to platforms built for deep CRM workflows or custom routing logic.</li>
-                <li><strong>Good fit:</strong> solo operators and very small teams.</li>
-              </ul>
-            </div>
-
-            {/* Tool 4 */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number">4</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title">Goodcall</h3>
-                  <div className="smb-tool-tagline">Best for Custom Workflows</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $59/mo</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Custom call flows</div></div>
-              </div>
-              <ToolVideo id="bILCONdfaZ8" heading="Goodcall Demo Video" title="Goodcall AI receptionist walkthrough" />
-              <p>Backed by Google's AI fund, Goodcall is built around a visual, no-code workflow builder. Want the AI to ask three specific qualification questions, only book Tuesdays, and route emergencies to one number? You can set that up without writing code.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> flexibility. Integrates with Google Business Profile and Zapier, and offers HIPAA compliance on the right plan.</li>
-                <li><strong>Where it falls short:</strong> some plans cap unique callers rather than minutes, which is worth checking if you're actively running ads for new leads, since every new caller counts against the cap.</li>
-                <li><strong>Good fit:</strong> businesses that need structured, conditional call logic.</li>
-              </ul>
-            </div>
-
-            {/* Tool 5 — Callacy featured */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number featured">5</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title"><a href="https://callacy.com/" style={LINK_STYLE}>Callacy</a></h3>
-                  <div className="smb-tool-tagline">Best for Human-Like Voice Quality</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value"><a href="https://callacy.com/pricing" style={LINK_STYLE}>From $89/mo</a>, or $0.25/min</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Voice-first SMBs</div></div>
-              </div>
-              <ToolVideo id="elOktgfNFNg" heading="Callacy Demo Video" title="Callacy AI receptionist walkthrough" />
-              <p>Callacy is built around one idea: voice quality decides whether a caller trusts your business in the first 30 seconds. It handles natural pauses, mid-sentence interruptions, and accented speech in a way that reads as closer to a real conversation than most competitors on this list, which matters more than it gets credit for in a category where "robotic AI voice" is still the top consumer objection.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> the voice itself. Setup is built to be run by a non-technical small team, without needing an IT resource.</li>
-                <li><strong>Where it falls short:</strong> it's a newer entrant than Smith.ai or RingCentral, so its integration library is still growing; confirm your <a href="/solutions/customer-crm" style={LINK_STYLE}>specific CRM</a> or calendar is supported before switching.</li>
-                <li><strong>Good fit:</strong> service businesses where the first impression on the call matters as much as what gets booked, salons, clinics, real estate teams, and home services companies competing on responsiveness.</li>
-              </ul>
-            </div>
-
-            {/* Voice demo 2 */}
-            <VoiceDemo
-              title="Hear It Before You Buy"
-              subtitle="Listen to Callacy handle a real inbound call"
-              script={DEMO_SCRIPT_2}
-            />
-
-            {/* Tool 6 */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number">6</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title">My AI Front Desk</h3>
-                  <div className="smb-tool-tagline">Best for Multi-Channel Front Office</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">Free / $65/mo</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Phone + SMS + chat + email</div></div>
-              </div>
-              <ToolVideo id="EE8c22cnjwQ" heading="My AI Front Desk Demo Video" title="My AI Front Desk walkthrough" />
-              <p>Extends the same AI across phone, website chat, SMS, and email, and logs every touchpoint in a built-in CRM. Comes preconfigured for dental, legal, HVAC, salons, and more.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> the free tier is a genuinely usable product, not a crippled trial, making it a low-risk way to test the category.</li>
-                <li><strong>Where it falls short:</strong> breadth across channels can mean less depth on any single one compared to a phone-first specialist.</li>
-                <li><strong>Good fit:</strong> businesses that want one AI handling phone, chat, and SMS together.</li>
-              </ul>
-            </div>
-
-            {/* Tool 7 */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number">7</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title">RingCentral AI Receptionist</h3>
-                  <div className="smb-tool-tagline">Best for Existing RingCentral Users</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">Bundled add-on pricing</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Existing RingCentral users</div></div>
-              </div>
-              <ToolVideo id="8vXvg6WY-Ec" heading="RingCentral AI Receptionist Demo Video" title="RingCentral AI Receptionist walkthrough" />
-              <p>If you already run RingCentral, this is an easy add-on: intent recognition, multi-language support, booking, and smart handoffs inside the system you already pay for.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> convenience if you're already a RingCentral customer.</li>
-                <li><strong>Where it falls short:</strong> it's a feature bolted onto a phone system, not a dedicated product, so it's noticeably less capable than the purpose-built platforms on this list. It only makes sense inside the RingCentral ecosystem.</li>
-                <li><strong>Good fit:</strong> existing RingCentral shops with modest call volume.</li>
-              </ul>
-            </div>
-
-            {/* Tool 8 */}
-            <div className="smb-tool">
-              <div className="smb-tool-head">
-                <div className="smb-tool-number">8</div>
-                <div className="smb-tool-title-wrap">
-                  <h3 className="smb-tool-title">Trillet</h3>
-                  <div className="smb-tool-tagline">Best New Entrant</div>
-                </div>
-              </div>
-              <div className="smb-tool-meta">
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Pricing</div><div className="smb-tool-meta-value">From $49/mo (150 minutes)</div></div>
-                <div className="smb-tool-meta-item"><div className="smb-tool-meta-label">Best For</div><div className="smb-tool-meta-value">Value seekers</div></div>
-              </div>
-              <ToolVideo id="DU9urjTupbw" heading="Trillet Demo Video" title="Trillet AI receptionist walkthrough" />
-              <p>Aggressive pricing paired with features competitors often charge extra for, including auto-callback scheduling, multi-channel support, and a five-minute setup, backed by a 28-day money-back guarantee.</p>
-              <ul className="smb-ul">
-                <li><strong>Where it wins:</strong> strong price-to-feature ratio for a newer platform.</li>
-                <li><strong>Where it falls short:</strong> integration library is still catching up to more established players.</li>
-                <li><strong>Good fit:</strong> budget-conscious teams who want more included at a lower price point and are comfortable with a younger platform.</li>
-              </ul>
-            </div>
-
-            {/* Pricing traps */}
-            <h2 id="pricing-traps">Pricing Traps to Check Before You Sign</h2>
-            <p>Every vendor on this list looks affordable on the homepage. The traps show up in the usage terms:</p>
-            <ul className="smb-ul">
-              <li><strong>Minutes vs. calls vs. unique callers.</strong> These are three different billing models, and "unlimited" on a homepage often refers to only one of them. Read the actual plan page, not the marketing copy.</li>
-              <li><strong>Per-minute rounding.</strong> Many per-minute plans round each call up to the next full minute or 60-second block. A 20-second "are you open today?" call can bill as a full minute.</li>
-              <li><strong>Overage cliffs.</strong> A busy season can double your call volume overnight, and overage rates ($0.35 to $0.50/minute or per-caller on most platforms here) can turn a cheap plan into an expensive one during exactly the month it mattered most.</li>
-              <li><strong>Feature gating.</strong> Call transfers, bilingual support, and CRM integrations often sit behind a higher tier than the one advertised as the starting price.</li>
-              <li><strong>Setup and integration fees.</strong> A few platforms charge separately to connect your CRM or calendar. Ask before signing.</li>
-            </ul>
+            {/* How compared */}
+            <h2 id="how-compared">How We Compared These Platforms</h2>
             <div className="smb-direct-answer">
-              The question to ask every vendor isn't "what's the monthly price?" It's <strong>"what does my bill look like in my busiest month?"</strong>
+              <strong>Disclosure:</strong> Callacy is our product. We're publishing this methodology so you can weigh our bias and check any of this yourself.
             </div>
-
-            {/* Business fit */}
-            <h2 id="business-fit">Which Business Type Fits Which Platform</h2>
-            <ul className="smb-ul">
-              <li><strong>Law firms and professional services:</strong> Smith.ai, for the human backup on high-stakes intake.</li>
-              <li><strong>Home services (HVAC, plumbing, electrical, roofing):</strong> Callacy or Goodcall, for after-hours emergency handling and a voice that doesn't sound robotic to a stressed caller.</li>
-              <li><strong>Solo operators and very small teams:</strong> Rosie or Dialzara, to keep cost and complexity low.</li>
-              <li><strong>Multi-location or multi-channel businesses:</strong> My AI Front Desk, to unify phone, chat, and SMS.</li>
-              <li><strong>Existing RingCentral customers under roughly 50 calls a month:</strong> the bundled RingCentral AIR add-on.</li>
-            </ul>
-
-            {/* Head-to-head comparisons */}
-            <h2 id="compare">Compare Callacy Against Every Major Alternative</h2>
-            <p>If you've already narrowed your shortlist down to Callacy and one or two other tools, these head-to-head guides go deeper than the table above pricing, including minutes, overage, voice quality, and base-plan features, side by side.</p>
-            <ul className="smb-ul">
-              <li><a href="/comparison/callacy-vs-dialzara" style={LINK_STYLE}>Callacy vs Dialzara</a> — best if you're deciding between voice quality and the lowest entry price.</li>
-              <li><a href="/comparison/callacy-vs-rosie-ai" style={LINK_STYLE}>Callacy vs Rosie AI</a> — best if you're a solo operator weighing a simpler tool against a full front-desk workflow.</li>
-              <li><a href="/comparison/callacy-vs-goodcall" style={LINK_STYLE}>Callacy vs Goodcall</a> — best if custom call-flow logic matters as much as voice quality.</li>
-              <li><a href="/comparison/callacy-vs-my-ai-front-desk" style={LINK_STYLE}>Callacy vs My AI Front Desk</a> — best if you want phone, SMS, and chat handled by one platform.</li>
-              <li><a href="/comparison/callacy-vs-synthflow-ai" style={LINK_STYLE}>Callacy vs Synthflow AI</a> — best if you're comparing AI-native voice infrastructure directly.</li>
-              <li><a href="/comparison/callacy-vs-avoca" style={LINK_STYLE}>Callacy vs Avoca</a> — best for a direct feature-and-pricing side-by-side.</li>
-              <li><a href="/comparison/callacy-vs-callbird-ai" style={LINK_STYLE}>Callacy vs Callbird AI</a> — best if you're weighing newer entrants against an established platform.</li>
-              <li><a href="/comparison/callacy-vs-nexa" style={LINK_STYLE}>Callacy vs Nexa</a> — best if you're deciding between AI-first and a human-backed managed service.</li>
-              <li><a href="/comparison/callacy-vs-ringcentral-ai-receptionist" style={LINK_STYLE}>Callacy vs RingCentral AI Receptionist</a> — best if you're already inside the RingCentral ecosystem and weighing the bundled option against a dedicated AI receptionist.</li>
-            </ul>
-
-            {/* Switching from another provider */}
-            <h2 id="switching">Switching From Another Provider? Start Here</h2>
-            <p>If you're already paying for a receptionist service, AI or human, and shopping for a replacement, the right next step is different from picking a first tool. You already know what's frustrating you: a rising bill, a robotic voice, or a plan that nickel-and-dimes you for features that should be standard. The guides below are built around that starting point, what people typically outgrow with each provider, and what changes when they move to Callacy.</p>
-            <ul className="smb-ul">
-              <li><a href="/alternative/smith-ai" style={LINK_STYLE}>Callacy vs Smith.ai Alternative</a> — for teams outgrowing Smith.ai's per-call pricing and want flat, predictable minutes instead.</li>
-              <li><a href="/alternative/ruby" style={LINK_STYLE}>Callacy vs Ruby Alternative</a> — for businesses moving off a fully human, higher-cost answering service.</li>
-              <li><a href="/alternative/nexa" style={LINK_STYLE}>Callacy vs Nexa Alternative</a> — for businesses tired of quote-gated pricing and want to see real numbers upfront.</li>
-              <li><a href="/alternative/answerforce" style={LINK_STYLE}>Callacy vs AnswerForce Alternative</a> — for teams that want AI-first speed without losing the call-handling reliability they're used to.</li>
-              <li><a href="/alternative/answerconnect" style={LINK_STYLE}>Callacy vs AnswerConnect Alternative</a> — for businesses comparing a traditional live-answering model against a modern AI voice platform.</li>
-              <li><a href="/alternative/avoca" style={LINK_STYLE}>Callacy vs Avoca Alternative</a> — for a direct look at how the two platforms differ on setup and voice quality.</li>
-              <li><a href="/alternative/my-ai-front-desk" style={LINK_STYLE}>Callacy vs My AI Front Desk Alternative</a> — for businesses that want phone handling to feel less generic and more tailored to their industry.</li>
-            </ul>
-            <p>For the full breakdown of what each provider charges once overage and add-ons are factored in, see the pricing comparison.</p>
+            <p>Every price above was checked directly against each vendor's own pricing page in September 2026, with screenshots on file. Where a platform sells more than one product under one brand, like Smith.ai, or more than one way to buy the same thing, like RingCentral, we've laid out both rather than quoting whichever number looked better.</p>
+            <p>Beyond pricing, we ran each platform through the same set of real-world call scenarios: booking and rescheduling an appointment, an after-hours call, a routine question about hours or services, and a more complex inquiry that should trigger a handoff rather than a guessed answer. We also paid attention to what happens after the call ends, since that's often the more expensive gap. Does the booking actually land on a calendar, or does it just take a message? Can it pass along a quote without a human stepping in? A platform that sounds polished on a routine call but stalls on the harder ones isn't one we'd recommend, whatever its pricing page says.</p>
 
             {/* FAQ */}
             <h2 id="faq">Frequently Asked Questions</h2>
@@ -1626,7 +1616,7 @@ export default function USBestAIReceptionistSmallBusiness() {
             {/* Bottom line */}
             <div className="smb-bottom-line">
               <h3 id="bottom-line">The Bottom Line</h3>
-              <p>AI receptionists aren't an experiment anymore; for most small businesses they pay for themselves in recovered calls within the first month. Pick <strong>Smith.ai</strong> for high-stakes industries, <strong>Dialzara</strong> to test cheap, <strong>Goodcall</strong> for custom call flows, <strong>Callacy</strong> if voice quality and caller trust are your priority, or <strong>My AI Front Desk</strong> if you want phone, chat, and SMS under one roof. The real question isn't which platform scores best on paper. It's how many calls are going unanswered this week while you decide.</p>
+              <p>None of these platforms is a bad choice compared to what most callers actually get today, which is a ring that goes unanswered or a voicemail nobody checks back on. Pick <strong>Callacy</strong> when you want a natural-sounding AI that handles what happens after the call too, <strong>Smith.ai</strong> when calls need real human judgment, <strong>Dialzara</strong> to test cheaply, <strong>Goodcall</strong> when your caller base is stable, and <strong>RingCentral's standalone option</strong> when you're already in that ecosystem and volume is light. Then confirm current pricing yourself before signing anything.</p>
             </div>
 
           </div>
