@@ -720,13 +720,13 @@ export const blogPosts = [
   },
   {
     slug: "/blog/ai-voice-agent-what-it-is-how-it-works",
-    title: "AI Voice Agents Explained: How They Work in 2026",
-    excerpt: "AI voice agents explained simply: how they work, how they compare to human agents, and why growing businesses are adopting them fast.",
+    title: "AI Voice Agents: How They Work, Cost & Compare to IVR",
+    excerpt: "Explore how AI voice agents work, how they differ from IVR, real-world uses, costs, ROI, and compliance factors businesses should know before adopting one.",
     icon: Mic,
     color: "from-blue-500 to-indigo-500",
     category: "Blog",
-    readTime: "7 min",
-    date: "2026-09-19",
+    readTime: "13 min",
+    date: "2026-09-22",
   },
   {
     slug: "/blog/how-to-build-ai-voice-agent",
