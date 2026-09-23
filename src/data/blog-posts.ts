@@ -40,13 +40,13 @@ import {
 export const blogPosts = [
   {
     slug: "/blog/best-ai-chatbots-for-business-2026",
-    title: "Best AI Chatbots for Business 2026: Top 7 Ranked",
-    excerpt: "See how Chatbase, Intercom Fin, HubSpot, Gorgias, Manychat, Callacy, and Jotform compare on pricing, features, and best use case for 2026.",
+    title: "Best AI Chatbots for Business 2026: 7 Top Picks Compared",
+    excerpt: "Compare ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Callacy AI, and LLaMA for business use in 2026. See strengths, weaknesses, and the best fit for your team.",
     icon: Bot,
     color: "from-rose-500 to-red-600",
     category: "Compare",
     readTime: "8 min",
-    date: "2026-09-16",
+    date: "2026-09-23",
   },
   {
     slug: "/blog/ai-in-customer-service",
