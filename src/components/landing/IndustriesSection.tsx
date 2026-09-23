@@ -275,6 +275,9 @@ const INDUSTRY_CLIPS: Record<string, string> = {
   Education: "/IndustryAudio/education.mp3",
   Plumbing: "/IndustryAudio/plumbing.mp3",
   Electricians: "/IndustryAudio/electrical.mp3",
+  Automotive: "/IndustryAudio/automotive.mp3",
+  "Automotive Repair": "/IndustryAudio/automotive.mp3",
+  Roofing: "/IndustryAudio/roofing.mp3",
 };
 const clipFor = (name: string) => INDUSTRY_CLIPS[name] ?? DEMO_CLIP;
 
