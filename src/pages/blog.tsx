@@ -32,8 +32,8 @@ import { CARD_TINTS } from "@/components/resources/directory-card";
 import BlogPostCard from "@/components/blog/BlogPostCard";
 const blogPosts = [{
     slug: "/au/blog/best-ai-receptionist-tradies",
-    title: "5 Best AI Receptionists for Tradies (2026 Compared)",
-    excerpt: "5 AI receptionists for Aussie tradies tested on pricing, ServiceM8 integration and call quality. See which one actually books the job for you.",
+    title: "Best AI Receptionist for Tradies in Australia (2026 Guide)",
+    excerpt: "Compare AiDial, Callacy AI, Virtual HQ, OfficeHQ and Oracle CMS. See pricing, features and which call answering service suits your trade business in 2026.",
     icon: Wrench,
     color: "from-rose-500 to-red-600",
     category: "Comparison",

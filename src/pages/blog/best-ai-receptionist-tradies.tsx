@@ -9,43 +9,80 @@ import { Link } from 'wouter';
 import { useSEO } from "@/lib/seo";
 
 const PAGE_URL = "https://callacy.com/au/blog/best-ai-receptionist-tradies";
-const PAGE_TITLE = "5 Best AI Receptionists for Tradies (2026 Compared)";
-const PAGE_DESCRIPTION = "5 AI receptionists for Aussie tradies tested on pricing, ServiceM8 integration and call quality. See which one actually books the job for you.";
+const PAGE_TITLE = "Best AI Receptionist for Tradies in Australia (2026 Guide)";
+const PAGE_DESCRIPTION = "Compare AiDial, Callacy AI, Virtual HQ, OfficeHQ and Oracle CMS. See pricing, features and which call answering service suits your trade business in 2026.";
 const PAGE_IMAGE = "https://callacy.com/BlogPictures/best-ai-receptionist-tradies.webp";
-const PUBLISHED = "2026-09-11";
-const MODIFIED = "2026-09-11";
+const PUBLISHED = "2026-09-24";
+const MODIFIED = "2026-09-24";
 
 const headings = [
-  { id: "quick-comparison", title: "Quick Comparison Table" },
-  { id: "top-5", title: "5 Best AI Receptionists for Tradies" },
-  { id: "sophiie-ai", title: "1. Sophiie AI" },
-  { id: "johnni-ai", title: "2. Johnni AI" },
-  { id: "lana-software", title: "3. LANA Software" },
-  { id: "hooroo-ai", title: "4. Hooroo AI" },
-  { id: "callacy", title: "5. Callacy" },
-  { id: "how-to-use", title: "How Do I Use It" },
-  { id: "why-callacy", title: "Why We Trust Callacy" },
-  { id: "bottom-line", title: "The Bottom Line" },
-  { id: "faq", title: "FAQs" },
+    {
+        "id":  "missed-calls",
+        "title":  "Why Tradies Miss Calls and Lose Work"
+    },
+    {
+        "id":  "aidial",
+        "title":  "1. AiDial"
+    },
+    {
+        "id":  "callacy",
+        "title":  "2. Callacy AI"
+    },
+    {
+        "id":  "virtual-hq",
+        "title":  "3. Virtual HQ"
+    },
+    {
+        "id":  "officehq",
+        "title":  "4. OfficeHQ"
+    },
+    {
+        "id":  "oracle-cms",
+        "title":  "5. Oracle CMS"
+    },
+    {
+        "id":  "ai-vs-human",
+        "title":  "AI Receptionists vs Human Answering Services"
+    },
+    {
+        "id":  "how-to-use",
+        "title":  "How to Set Up an AI Receptionist"
+    },
+    {
+        "id":  "why-callacy",
+        "title":  "Why Choose Callacy AI"
+    },
+    {
+        "id":  "bottom-line",
+        "title":  "The Bottom Line"
+    },
+    {
+        "id":  "faq",
+        "title":  "Frequently Asked Questions"
+    }
 ];
 
 const FAQ_ITEMS = [
-  {
-    q: "Is a cheaper, per-minute AI receptionist always the better deal for tradies?",
-    a: "Not necessarily. Trade call volume tends to spike during storms, model-specific busy periods, and after-hours emergencies, which is exactly when per-minute billing gets expensive. Compare your actual call pattern against both pricing models before assuming the lower sticker price wins.",
-  },
-  {
-    q: "Does an AI receptionist replace the need for an office manager or service advisor?",
-    a: "No. It handles call answering, qualification, and booking, but complex disputes, detailed quoting on unusual jobs, and account management still benefit from a human. Most tradies use it to cover the calls they would otherwise miss, not to remove staff entirely.",
-  },
-  {
-    q: "How do I know if a tool is actually qualifying leads or just answering the phone?",
-    a: "Run a test call with a job outside the tool's normal scope, a wrong trade, or an unreasonable request, and see whether it correctly declines or redirects rather than booking anything that comes through.",
-  },
-  {
-    q: "Will this integrate with the job management software I already use?",
-    a: "It depends on the provider. ServiceM8 and Simpro have the widest support across this list, but always confirm whether the integration creates a job directly or simply sends a link, since that changes how much manual work is left for your team.",
-  },
+    {
+        "a":  "Not always. Per minute pricing is great for businesses with low or seasonal call volumes because you only pay for what you use. If you receive a steady, high number of calls, a flat monthly plan with included minutes often works out cheaper.",
+        "q":  "Is a cheaper, per minute AI receptionist always the better deal for tradies?"
+    },
+    {
+        "a":  "It replaces the phone answering part of the role, not the whole job. An AI receptionist handles calls, qualifies leads and books jobs, which frees your office staff to focus on quoting, invoicing and customer follow up.",
+        "q":  "Does an AI receptionist replace an office manager or service advisor?"
+    },
+    {
+        "a":  "Look at the call summaries. A tool that qualifies leads will capture the job type, location, urgency and customer details, and will book or flag the job accordingly. If you only receive a name and phone number, it is simply taking messages.",
+        "q":  "How do I know if a tool is actually qualifying leads or just answering the phone?"
+    },
+    {
+        "a":  "Many do, but support varies between providers. Check whether the tool connects with ServiceM8, Simpro, ServiceTitan or your chosen platform, and whether it creates jobs directly or only sends a booking link.",
+        "q":  "Will an AI receptionist integrate with the job management software I already use?"
+    },
+    {
+        "a":  "For most tradies, yes. AI receptionists answer instantly, work 24/7, handle several calls at once and usually cost less. Human services can suit businesses whose callers strongly prefer speaking with a person.",
+        "q":  "Are AI receptionists better than human answering services for tradies?"
+    }
 ];
 
 const PUBLISHER = {
@@ -82,14 +119,14 @@ const ARTICLE_SCHEMA = {
   inLanguage: "en-AU",
   isAccessibleForFree: true,
   articleSection: "Comparison",
-  wordCount: 1800,
+  wordCount: 1716,
   timeRequired: "PT8M",
   keywords: [
     "best AI receptionist for tradies",
     "AI receptionist tradies Australia",
     "ServiceM8 AI receptionist",
-    "Sophiie AI alternative",
-    "Johnni AI alternative",
+    "AI call answering for tradies",
+    "virtual receptionist Australia",
   ],
   about: [
     { "@type": "Thing", name: "AI receptionist" },
@@ -211,8 +248,6 @@ function StickyTOC() {
 }
 
 // Shared cell styling for the comparison table below.
-const TH = "text-left px-6 py-4 font-semibold text-gray-900 dark:text-white";
-const TD = "px-6 py-4 align-top text-gray-700 dark:text-gray-300";
 const LINK = "text-red-600 dark:text-red-400 hover:underline";
 
 export default function BestAIReceptionistTradies() {
@@ -247,8 +282,8 @@ export default function BestAIReceptionistTradies() {
         <BlogHero
           category="Comparison"
           categoryIcon={<Wrench className="w-3.5 h-3.5" />}
-          title="Best AI Receptionist for Tradies in 2026"
-          deck="Sophiie AI, Johnni AI, LANA Software, Hooroo AI and Callacy compared on AUD pricing, trade integrations, and who each one actually suits, so you can pick the tool that books the job instead of losing it to the next tradie on Google."
+          title={PAGE_TITLE}
+          deck={"AiDial, Callacy AI, Virtual HQ, OfficeHQ and Oracle CMS compared on pricing, features and fit, so you can choose the service that books the job instead of losing it to the next tradie on Google."}
           datePublished={PUBLISHED}
           homeHref="/au"
           blogHref="/au/blog"
@@ -265,148 +300,113 @@ export default function BestAIReceptionistTradies() {
 
               {/* Article */}
               <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
+<p>If you run a trade business, you already know what a missed call really costs. It is not just a voicemail you have to return later. It is a customer who hangs up, goes back to Google, and rings the next plumber, sparky or builder on the list. For most tradies, unanswered phones cost more work than slow quotes or the odd bad review.</p>
 
-                {/* Intro */}
-                <p>
-                  If you run a trade business, you already know the real cost of a missed call. It is not just an awkward voicemail. It is a customer who hangs up, scrolls back to Google, and rings the next plumber, sparky, or builder on the list. Most tradies lose more work to unanswered phones than to bad reviews or slow quotes, and that is exactly the gap AI receptionists are built to close.
-                </p>
-                <p>
-                  The category has grown fast, and every provider claims to be the best fit for Aussie trades. In this guide, we compare five of the most talked about names in the Australian trades market: Sophiie AI, Johnni AI, LANA Software, Hooroo AI, and Callacy. We will break down pricing, integrations, who each tool actually suits, and how to get one running in your business. All prices below are in Australian dollars (AUD) and are shown exclusive of GST unless the provider states otherwise, so confirm the final figure before you sign anything.
-                </p>
+<p>That is the gap AI receptionists and virtual receptionist services are designed to close. In this guide, we compare five popular options for <Link href="/au/industries/tradies" className={LINK}>Australian trade businesses</Link>: <strong>AiDial, Callacy AI, Virtual HQ, OfficeHQ and Oracle CMS.</strong> Some are fully AI powered, while others rely on trained human receptionists, so we will look at how each one works, what it suits, and how to get set up.</p>
 
-                {/* Section 1 */}
-                <h2 id="quick-comparison">Quick Comparison Table</h2>
+<p>All prices are in Australian dollars (AUD). Pricing changes often, so always confirm current figures directly with each provider before you sign up.</p>
 
-                <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-gray-200 dark:border-gray-700">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="bg-gray-50 dark:bg-black border-b border-gray-200 dark:border-gray-700">
-                        <th className={TH}>Tool</th>
-                        <th className={TH}>Starting Price (AUD)</th>
-                        <th className={TH}>Setup Fee</th>
-                        <th className={TH}>Trade Integrations</th>
-                        <th className={TH}>Best For</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                      {[
-                        ["Sophiie AI", "Around A$300/month", "Around A$800 (discounts available through partners)", "ServiceM8, Simpro", "Trades wanting an Australian-built, trades-first brand"],
-                        ["Johnni AI", "Around A$300 to A$500/month", "Varies by workflow complexity", "ServiceM8, Simpro, ServiceTitan", "High call volume tradies who want flat, predictable billing"],
-                        ["LANA Software", "AI Receptionist add-on from A$300/month, base CRM plan from A$0/month", "A$1,000 to A$3,500 for full onboarding and training", "ServiceM8, Simpro, Aroflo, Ascora, Open Solar", "Tradies who want a full CRM, marketing, and receptionist platform in one"],
-                        ["Hooroo AI", "Not publicly published, demo required", "Not publicly disclosed", "ServiceM8 (via custom booking links)", "General small businesses wanting a simple, no-frills AI voice agent"],
-                        ["Callacy", "Pay As You Go from A$0.35/minute, or flat plans from A$129/month (500 minutes included)", "No setup fee disclosed", "Job and shop management platforms, including ServiceTitan", "Trade and service businesses that want clear pricing tied to real call volume, with booking built in"],
-                      ].map(([tool, price, setup, integrations, bestFor], i) => (
-                        <tr key={tool} className={i % 2 === 0 ? "bg-white dark:bg-black" : "bg-gray-50/50 dark:bg-black/50"}>
-                          <td className={`${TD} font-medium text-gray-900 dark:text-white`}>{tool}</td>
-                          <td className={TD}>{price}</td>
-                          <td className={TD}>{setup}</td>
-                          <td className={TD}>{integrations}</td>
-                          <td className={TD}>{bestFor}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+<h2 id="missed-calls">Why Tradies Miss Calls and Lose Work</h2>
 
-                <p>
-                  Pricing above reflects publicly available information as of 2026 and can change, so always confirm current numbers directly with each provider before signing up. All figures are in AUD and most providers quote plans exclusive of GST.
-                </p>
+<p>Tradies rarely miss calls because they do not care. They miss them because the job itself makes answering the phone almost impossible. Here are the most common reasons work slips away.</p>
 
-                {/* Section 2 */}
-                <h2 id="top-5">5 Best AI Receptionist for Tradies in 2026</h2>
+<p><strong>You are on the tools.</strong> Up a ladder, under a sink, or halfway through wiring a switchboard, you cannot stop to take a call. By the time you check your phone, the customer has already moved on.</p>
 
-                <h3 id="sophiie-ai">1. Sophiie AI</h3>
-                <p>
-                  Sophiie is one of the more recognised names in the Australian AI receptionist space, built specifically with trades businesses in mind. It answers calls in an Australian accent, captures job details, and can sync with ServiceM8 and Simpro so it leads to where your team already works.
-                </p>
-                <p>
-                  <strong>Best For:</strong> Tradies who want a locally built brand with genuine trades positioning and are comfortable paying a flat monthly fee plus a one-off setup cost.
-                </p>
-                <p>
-                  <strong>Weak For:</strong> Solo operators on a tight budget. Pricing is not published on Sophiie's own site, so you need to book a demo just to learn the cost, and the setup fee is one of the steeper ones in this list.
-                </p>
+<p><strong>Calls come in at the worst times.</strong> Enquiries peak during business hours, which is exactly when you are on site. Emergencies like burst pipes or power outages often come in after hours or on weekends.</p>
 
-                <h3 id="johnni-ai">2. Johnni AI</h3>
-                <p>
-                  Johnni AI leans hard into the tradie market, with messaging built around plumbers, electricians, HVAC techs, and landscapers. It offers deeper CRM integration than most competitors, including live booking into ServiceM8 and ServiceTitan calendars, and it markets itself as a premium option rather than the cheapest on the shelf.
-                </p>
-                <p>
-                  <strong>Best For:</strong> Established trade businesses with high call volume that want everything, from quoting to job booking, handled through one flat-rate plan.
-                </p>
-                <p>
-                  <strong>Weak For:</strong> Smaller or seasonal operators. At $300 to $500 a month with no pay-per-call option, low call volume businesses may end up paying for capacity they do not use.
-                </p>
+<p><strong>Customers do not leave voicemails.</strong> Most people looking for a tradie treat a missed call as a sign you are unavailable. Rather than wait for a callback, they ring the next business.</p>
 
-                <h3 id="lana-software">3. LANA Software</h3>
-                <p>
-                  LANA is less of a pure receptionist and more of a full customer engagement platform. Alongside the AI voice agent, you get a CRM, social media messaging, review management, and marketing tools, with the option to connect your job management software so nothing needs manual re-entry.
-                </p>
-                <p>
-                  <strong>Best For:</strong> Growing trade businesses that want one system to run calls, leads, quoting, and follow-up, rather than stitching together separate tools.
-                </p>
-                <p>
-                  <strong>Weak For:</strong> A tradie who just wants the phone answered. The setup investment and onboarding process are heavier than a simple call-answering tool, which can feel like overkill if all you need is missed-call coverage.
-                </p>
+<p><strong>Callbacks happen too late.</strong> Returning calls at the end of a long day means you are chasing leads hours after they are hot. Often the job has already been booked with someone else.</p>
 
-                <h3 id="hooroo-ai">4. Hooroo AI</h3>
-                <p>
-                  Hooroo is a newer entrant, launched in 2025, built around natural conversational AI rather than a rigid script. It can send customers a booking link mid-call, which works with ServiceM8's booking form, and gives business owners flexible notification settings for call summaries.
-                </p>
-                <p>
-                  <strong>Best For:</strong> General small businesses, including tradies, who want a straightforward AI voice agent without committing to a full trades-specific platform.
-                </p>
-                <p>
-                  <strong>Weak For:</strong> Tradies who need the AI to create and update jobs directly inside their job management software. Hooroo currently sends a link for the customer to complete the booking rather than writing the job into your system automatically.
-                </p>
+<p><strong>No one is managing the office.</strong> Many <Link href="/au/blog/ai-receptionist-small-business" className={LINK}>small trade businesses</Link> do not have a full time receptionist, and hiring one is expensive. Partners or family members often end up juggling calls on top of everything else.</p>
 
-                <h3 id="callacy">5. Callacy</h3>
-                <p>
-                  Callacy answers every call, qualifies the job, flags urgent or emergency requests, and books appointments straight into the platforms trade and service businesses already run on. Pricing is published upfront: Pay As You Go starts at A$0.35 per minute for businesses that want to test real usage first, and flat monthly plans start at A$129 with included minutes that scale up as call volume grows.
-                </p>
-                <p>
-                  <strong>Best For:</strong> Trade and service businesses that want transparent, predictable pricing without a demo-gated quote, paired with real booking into their existing job management system and built-in urgency detection for emergency calls.
-                </p>
-                <p>
-                  <strong>Weak For:</strong> Businesses looking for a full marketing and CRM suite beyond phone answering and booking. If social media messaging and review automation are the priority, a broader platform like LANA may cover more ground.
-                </p>
+<p>The scale of the problem is real. Sydney startup Chime Labs estimates that Australian tradies miss around 270,000 calls every day, based on roughly 300,000 trade businesses each receiving five calls a day and missing 18 percent of them. Even if your numbers are smaller, a few lost jobs a week adds up to serious money over a year. <a href="https://www.forbes.com.au/?p=184056" target="_blank" rel="noopener noreferrer" className={LINK}>forbes</a></p>
 
-                {/* Section 3 */}
-                <h2 id="how-to-use">How Do I Use It</h2>
-                <p>
-                  Getting an <Link href="/au/solutions/ai-receptionist" className={LINK}>AI receptionist running</Link> in your trade business generally follows the same five steps, no matter which tool you choose.
-                </p>
-                <ol>
-                  <li><strong>Sign up and set your business details.</strong> Provide your hours, services, pricing structure, and service area so the AI knows how to answer common questions correctly.</li>
-                  <li><strong>Forward or divert your calls.</strong> Most tools work alongside your existing number. You can divert only missed calls, or route everything through the AI, depending on how hands-off you want to be.</li>
-                  <li><strong>Connect your job management software.</strong> Link ServiceM8, Simpro, ServiceTitan, or whatever platform you already use, so bookings and lead details land in the right place without manual entry.</li>
-                  <li><strong>Train it on urgent versus routine calls.</strong> Set up rules so a burst pipe or no-power emergency gets flagged straight to your phone, while a routine quote request gets booked and summarised for later.</li>
-                  <li><strong>Go live and review the calls.</strong> Most platforms send a call summary or recording after every conversation, so you can check quality in the first week and adjust the script or FAQs as needed.</li>
-                </ol>
-                <p>
-                  Most providers can have you live within a day or two, and the first fortnight of call summaries usually tells you quickly whether the setup needs tweaking.
-                </p>
+<h2 id="aidial">1. AiDial</h2>
 
-                {/* Section 4 */}
-                <h2 id="why-callacy">Why We Trust Callacy</h2>
-                <p>
-                  Out of the five tools in this comparison, Callacy stands out for how little guesswork is involved before you commit. Pricing is published on the website rather than locked behind a demo request, so you can work out your likely monthly cost before you ever talk to sales. The Pay As You Go option at <Link href="/au/pricing" className={LINK}>A$0.35 per minute</Link> also means a smaller trade business can trial real usage without signing up for a flat fee for a much bigger operation.
-                </p>
-                <p>
-                  Beyond pricing, Callacy is built to do more than take a message. It captures full job intake, detects emergencies so urgent calls are not treated like a routine booking request, and pushes appointments directly into the <Link href="/au/blog/ai-job-management-for-aussie-tradies" className={LINK}>job management systems trade</Link> and service businesses already rely on, rather than leaving that step for a human to finish later. That combination of clear pricing, real qualification, and direct booking is the difference between a tool that answers the phone and one that actually protects your calendar.
-                </p>
+<p>AiDial is an AI voice agent built to answer inbound calls automatically, capture caller details, and pass enquiries back to the business. For tradies, the main appeal is simple: every call gets picked up, even when you are on site or it is well past knock off time.</p>
 
-                {/* Section 5 */}
-                <h2 id="bottom-line">The Bottom Line</h2>
-                <p>
-                  There is no single best AI receptionist for every Aussie tradie. Sophiie and Johnni lean into deep trades-specific integration at a premium price. LANA suits a business ready to run its whole customer pipeline through one platform. Hooroo is a lighter option for general small businesses. Callacy sits in the middle: trade-aware, transparently priced, and built to qualify and book jobs rather than just take a message.
-                </p>
-                <p>
-                  Before you choose, run your own numbers in AUD. Work out roughly how many calls you miss in an average month, what an average job is worth in your state or territory, and compare that against each plan's real monthly cost, including any setup fee. For most trade businesses across Australia, recovering just one or two extra jobs a month is enough to make the switch pay for itself.
-                </p>
+<p><strong>Best For:</strong> Tradies who want a straightforward AI tool that answers calls and collects lead details without a complicated setup.</p>
 
-                {/* FAQ */}
-                <h2 id="faq">Frequently Asked Questions</h2>
-                <div className="not-prose border-t border-gray-200 dark:border-white/10">
+<p><strong>Weak For:</strong> Businesses that need deep integration with job management software. Check with AiDial directly on which platforms it connects to and how bookings are handled before committing.</p>
+
+<h2 id="callacy">2. Callacy AI</h2>
+
+<p><Link href="/au" className={LINK}>Callacy AI</Link> answers every call, qualifies the job, flags urgent or emergency requests, and <Link href="/au/solutions/ai-appointment-booking" className={LINK}>books appointments</Link> straight into the job management platforms trade businesses already use, including ServiceTitan. Pricing is published upfront. Pay As You Go starts at A$0.35 per minute for businesses that want to test real usage first, and flat monthly plans start at A$129 with 500 minutes included.</p>
+
+<p><strong>Best For:</strong> Trade and service businesses that want transparent pricing without sitting through a sales demo, plus real booking into their existing system and built in emergency detection.</p>
+
+<p><strong>Weak For:</strong> Businesses that want a full marketing suite with social media messaging and review automation. Callacy focuses on phone answering, qualification and booking.</p>
+
+<h2 id="virtual-hq">3. Virtual HQ</h2>
+
+<p>Virtual HQ offers a virtual receptionist service where trained people answer your calls in your business name, take messages, and forward important calls to you. Because it relies on human receptionists, callers speak with a real person every time.</p>
+
+<p><strong>Best For:</strong> Tradies who feel their customers expect a human voice and are comfortable with a more traditional answering service model.</p>
+
+<p><strong>Weak For:</strong> Businesses that want instant automated bookings into their job management software, or tradies with high call volumes where per call or per minute human costs can climb quickly. Coverage hours also depend on the plan you choose.</p>
+
+<h2 id="officehq">4. OfficeHQ</h2>
+
+<p>OfficeHQ is an Australian virtual receptionist and call answering service that gives <Link href="/au/blog/ai-receptionist-small-business" className={LINK}>small businesses a professional front desk</Link> without hiring in house staff. Calls are answered by a receptionist team, with messages and enquiries passed on to you.</p>
+
+<p><strong>Best For:</strong> Small trade businesses that want a polished, professional first impression and prefer live receptionists over AI.</p>
+
+<p><strong>Weak For:</strong> Tradies who need detailed job intake, emergency triage rules, or automatic booking into platforms like ServiceM8 or Simpro. Human services are also usually priced higher than AI tools for the same number of calls.</p>
+
+<h2 id="oracle-cms">5. Oracle CMS</h2>
+
+<p>Oracle CMS is a well established Australian contact centre that provides outsourced call handling for businesses of all sizes. It is a fully managed service rather than a plug and play tool, which makes it a strong option for bigger operations.</p>
+
+<p><strong>Best For:</strong> Larger trade businesses, franchises or multi location operators with high call volumes that need a fully managed, scalable call handling partner.</p>
+
+<p><strong>Weak For:</strong> Sole traders and small crews. A full contact centre setup is usually more than a small business needs, and pricing is typically quote based rather than published.</p>
+
+<h2 id="ai-vs-human">AI Receptionists vs Human Answering Services</h2>
+
+<p>Both options stop calls from going to voicemail, but they work very differently.</p>
+
+<p>An AI receptionist like Callacy AI or AiDial answers instantly, handles multiple calls at once, works 24/7 at no extra cost, and can book jobs directly into your system. Pricing is usually lower and scales with your actual usage.</p>
+
+<p>A human virtual receptionist like Virtual HQ, OfficeHQ or Oracle CMS gives callers a real person to speak with. That can suit complex or sensitive conversations, but costs tend to be higher, availability depends on staffing hours, and bookings often still need to be entered manually.</p>
+
+<p>For most tradies who mainly need calls answered, jobs qualified and bookings made, an AI receptionist now offers the better balance of cost and coverage.</p>
+
+<h2 id="how-to-use">How to Set Up an AI Receptionist</h2>
+
+<p>Getting started usually follows the same five steps, whichever tool you choose.</p>
+
+<ol>
+
+<li><strong>Add your business details.</strong> Enter your hours, services, pricing approach and service area so the AI can answer common questions accurately.</li>
+
+<li><strong>Divert your calls.</strong> Most tools work with your existing number. You can send only missed calls to the AI, or route every call through it.</li>
+
+<li><strong>Connect your job management software.</strong> Link ServiceM8, Simpro, ServiceTitan or whatever platform you use, so bookings land in the right place automatically.</li>
+
+<li><strong>Set rules for urgent and routine calls.</strong> Make sure emergencies like a burst pipe or no power get flagged to your phone straight away, while routine quote requests are booked and summarised.</li>
+
+<li><strong>Go live and review your calls.</strong> Check call summaries and recordings during the first week, then fine tune your FAQs and scripts.</li>
+
+</ol>
+
+<p>Most businesses can be live within a day or two, and the first fortnight of calls quickly shows whether any tweaks are needed.</p>
+
+<h2 id="why-callacy">Why Choose Callacy AI</h2>
+
+<p>Out of the five options here, Callacy AI involves the least guesswork before you commit. Pricing is published on the website, so you can estimate your monthly cost without booking a sales call. The Pay As You Go option at <Link href="/au/pricing" className={LINK}>A$0.35 per minute</Link> also lets smaller trade businesses try it with real calls before moving to a monthly plan.</p>
+
+<p>Callacy also does more than take messages. It captures full job details, detects emergencies so urgent calls are handled differently from routine ones, and books appointments directly into your <Link href="/au/solutions/jobs-manager" className={LINK}>job management system</Link>. That mix of clear pricing, proper qualification and direct booking is what separates a tool that answers the phone from one that actually fills your calendar.</p>
+
+<h2 id="bottom-line">The Bottom Line</h2>
+
+<p>There is no single best option for every Aussie tradie. AiDial suits tradies who want simple AI call answering. Virtual HQ and OfficeHQ suit businesses that want a human voice on the line. Oracle CMS is built for larger operations that need a fully managed contact centre. Callacy AI sits in the sweet spot for most trade businesses: transparent pricing, trade aware call handling, and direct job booking.</p>
+
+<p>Before choosing, run your own numbers. Estimate how many calls you miss each month, work out what an average job is worth to you, and compare that with each service&#39;s real monthly cost. For most trade businesses, winning back just one or two extra jobs a month is enough to cover the cost.</p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+
+<div className="not-prose border-t border-gray-200 dark:border-white/10">
                   {FAQ_ITEMS.map((item, i) => (
                     <div key={item.q} className="border-b border-gray-200 dark:border-white/10">
                       <button
@@ -423,11 +423,10 @@ export default function BestAIReceptionistTradies() {
                     </div>
                   ))}
                 </div>
-
                 <div className="not-prose mt-10 rounded-2xl bg-gradient-to-br from-rose-600 to-red-800 px-8 py-10 text-center text-white shadow-xl shadow-rose-500/20">
-                  <h3 className="text-2xl font-bold mb-3">Stop losing jobs to the next tradie on Google.</h3>
+                  <h3 className="text-2xl font-bold mb-3">Stop losing jobs to missed calls.</h3>
                   <p className="text-[15.5px] text-white/90 max-w-xl mx-auto mb-6">
-                    Callacy answers every call, flags the emergencies, and books the job into your calendar while you're still on the tools.
+                    Let Callacy answer your calls, capture job details, and book appointments while you stay on the tools.
                   </p>
                   <a
                     href="https://app.callacy.com/signup"
@@ -435,10 +434,9 @@ export default function BestAIReceptionistTradies() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-red-600 transition-transform hover:scale-105"
                   >
-                    Start Free Trial →
+                    Start Free Trial &rarr;
                   </a>
                 </div>
-
               </article>
 
               <StickyTOC />
