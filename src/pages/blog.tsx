@@ -40,8 +40,8 @@ const blogPosts = [{
     readTime: "8 min",
   },{
     slug: "/au/blog/ai-receptionist-small-business",
-    title: "AI Receptionist for Small AU Business: 2026 Buyer's Guide",
-    excerpt: "Never miss another job call. Compare AI receptionist costs, features and top picks for Australian small businesses in this 2026 buyer's guide.",
+    title: "AI Receptionist Australia: The 2026 Buyer's Guide for Small Businesses",
+    excerpt: "27% of tradie calls go unanswered. Learn what an AI receptionist does, what it costs in AUD, and how to choose the right one for your small business in 2026.",
     icon: Phone,
     color: "from-rose-500 to-red-600",
     category: "Guide",
