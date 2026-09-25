@@ -263,6 +263,10 @@ const usIndustries = [
    sector that has none. Keyed by the industry name as it appears in the rail. */
 const DEMO_CLIP = "/voices/callacy/cscript.mp3";
 const INDUSTRY_CLIPS: Record<string, string> = {
+  Government: "/IndustryAudio/government.mp3",
+  "Financial Services": "/IndustryAudio/financial.mp3",
+  Security: "/IndustryAudio/security.mp3",
+  "Recruitment & HR": "/IndustryAudio/recuriter.mp3",
   "E-commerce & Retail": "/IndustryAudio/ecommerce.mp3",
   "Hospitality & Travel": "/IndustryAudio/hospitality.mp3",
   Tradies: "/IndustryAudio/tradies.mp3",
