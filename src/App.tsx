@@ -116,6 +116,7 @@ const UsEducation = lazy(() => import("@/pages/usindustries/education"));
 const UsBlog = lazy(() => import("@/pages/usblog"));
 const Guide = lazy(() => import("@/pages/guide"));
 const BlogIndex = lazy(() => import("@/pages/blog-index"));
+const ApiBlogPost = lazy(() => import("@/pages/blog/api-blog-post"));
 const TrendingPage = lazy(() => import("@/pages/trending"));
 const USIranWarSupplyChain = lazy(() => import("@/pages/trending-articles/us-iran-war-supply-chain-disruption-outbound-ai"));
 const RisingFuelPricesIranWar = lazy(() => import("@/pages/trending-articles/rising-fuel-prices-iran-war-ai-receptionists"));
@@ -1159,6 +1160,8 @@ export default function App() {
  <Route path="/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia">{() => <BestAIAirConditioningAU />}</Route>
 
           {/* Fallback 404 handler */}
+          {/* SEO Automation API articles. Kept last so hand-written /au/blog/* pages match first. */}
+          <Route path="/au/blog/:slug">{(params) => <ApiBlogPost slug={params.slug} />}</Route>
           <Route>{() => <NotFound />}</Route>
         </Switch>
       </Suspense>

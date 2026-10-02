@@ -4,6 +4,12 @@ import path from "path";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 
 export default defineConfig({
+  /* Vite 5.4 rejects requests whose Host header it does not recognise, which is
+     what makes a tunnelled dev server return 403. Allowing only the Cloudflare
+     quick-tunnel domain keeps that protection everywhere else. */
+  server: {
+    allowedHosts: [".trycloudflare.com"],
+  },
   plugins: [
     react({ babel: { compact: false } }),
     ViteImageOptimizer({

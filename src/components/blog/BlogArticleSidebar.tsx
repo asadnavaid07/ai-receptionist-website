@@ -3,7 +3,7 @@ import { BlogShare, BlogTrialCTA } from "./BlogSidebarPromo";
 
 type TocItem = { id: string; label: string };
 
-export default function BlogArticleSidebar({ items, url, title }: { items: TocItem[]; url: string; title: string }) {
+export default function BlogArticleSidebar({ items, url, title, trialHref }: { items: TocItem[]; url: string; title: string; trialHref?: string }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const listRef = useRef<HTMLOListElement>(null);
 
@@ -61,7 +61,7 @@ export default function BlogArticleSidebar({ items, url, title }: { items: TocIt
           ))}
         </ol>
       </nav>
-      <BlogTrialCTA />
+      <BlogTrialCTA href={trialHref} />
       <BlogShare url={url} title={title} />
     </aside>
   );

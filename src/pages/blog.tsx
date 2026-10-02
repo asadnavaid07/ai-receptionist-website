@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -23,14 +23,30 @@ import {
   Search,
   Wrench,
   Siren,
-  ShoppingCart
+  ShoppingCart,
+  type LucideIcon,
 } from "lucide-react";
 import PublicFooter from "@/components/layout/public-footer";
 
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS } from "@/components/resources/directory-card";
 import BlogPostCard from "@/components/blog/BlogPostCard";
-const blogPosts = [{
+import { listBlogs, API_BLOG_BASE, FALLBACK_BLOG_IMAGE } from "@/lib/blogApi";
+
+type BlogListPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  icon: LucideIcon;
+  color: string;
+  category: string;
+  readTime?: string;
+  date?: string;
+  image?: string;
+  featured?: boolean;
+};
+
+const blogPosts: BlogListPost[] = [{
     slug: "/au/blog/best-ai-receptionist-tradies",
     title: "Best AI Receptionist for Tradies in Australia (2026 Guide)",
     excerpt: "Compare AiDial, Callacy AI, Virtual HQ, OfficeHQ and Oracle CMS. See pricing, features and which call answering service suits your trade business in 2026.",
@@ -775,12 +791,46 @@ const categoryColors: Record<string, string> = {
   "Guide": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
 };
 
+/** Fetches every page of live articles from the SEO Automation API. */
+async function loadApiPosts(): Promise<BlogListPost[]> {
+  const first = await listBlogs(1);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, first.pagination.totalPages - 1) }, (_, i) => listBlogs(i + 2))
+  );
+  return [first, ...rest]
+    .flatMap((r) => r.articles)
+    .map((a) => ({
+      slug: `${API_BLOG_BASE}/${a.slug}`,
+      title: a.title,
+      excerpt: a.excerpt ?? a.meta.description,
+      icon: Phone,
+      color: "from-rose-500 to-red-600",
+      category: "Guide",
+      date: a.publishedAt.slice(0, 10),
+      image: a.image?.url ?? FALLBACK_BLOG_IMAGE,
+    }));
+}
+
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [query, setQuery] = useState("");
+  const [apiPosts, setApiPosts] = useState<BlogListPost[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadApiPosts()
+      .then((posts) => { if (!cancelled) setApiPosts(posts); })
+      .catch(() => { /* API down: the static catalogue still renders */ });
+    return () => { cancelled = true; };
+  }, []);
+
+  // API posts (newest first) go above the hand-written catalogue. A slug that
+  // already exists as a static page keeps its static entry.
+  const staticSlugs = new Set(blogPosts.map((p) => p.slug));
+  const allPosts = [...apiPosts.filter((p) => !staticSlugs.has(p.slug)), ...blogPosts];
 
   const q = query.trim().toLowerCase();
-  const filteredPosts = blogPosts.filter((post) => {
+  const filteredPosts = allPosts.filter((post) => {
     const catOk = activeCategory === "All" || post.category === activeCategory;
     const queryOk =
       q === "" ||
@@ -792,7 +842,7 @@ export default function Blog() {
   // The featured card only makes sense on the unfiltered "All" view with no
   // active search — hide it once the reader narrows the list.
   const isBrowsing = activeCategory === "All" && q === "";
-  const featuredPost = isBrowsing ? blogPosts.find((post) => post.featured) : undefined;
+  const featuredPost = isBrowsing ? allPosts.find((post) => post.featured) : undefined;
   const regularPosts = filteredPosts.filter((post) => !post.featured);
   const featTint = CARD_TINTS[3]; // rose — the brand accent, for the featured card
   useSEO({ title: "Blog | AI Phone Agent Insights & Resources | Callacy", description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.", canonical: "https://callacy.com/au/blog" });
@@ -916,7 +966,7 @@ export default function Blog() {
                         <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
                           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                             <Clock className="h-3.5 w-3.5" />
-                            {featuredPost.readTime} read
+                            {featuredPost.readTime ?? "Quick"} read
                           </span>
                           <span className="flex items-center gap-2 text-sm font-semibold text-primary">
                             Read full article
@@ -957,6 +1007,8 @@ export default function Blog() {
                     readTime={post.readTime}
                     icon={post.icon}
                     color={post.color}
+                    date={post.date}
+                    image={post.image}
                   />
                 </motion.div>
               ))}

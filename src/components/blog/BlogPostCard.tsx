@@ -74,6 +74,7 @@ export default function BlogPostCard({
   readTime,
   icon: Icon,
   color,
+  image,
 }: {
   slug: string;
   title: string;
@@ -81,9 +82,12 @@ export default function BlogPostCard({
   category: string;
   /** Omitted by the AU catalogue, which does not record publish dates. */
   date?: string;
-  readTime: string;
+  /** Omitted when the read time is unknown (e.g. API posts in the list). */
+  readTime?: string;
   icon: LucideIcon;
   color: string;
+  /** Explicit cover URL; API-driven posts carry their own image. */
+  image?: string;
 }) {
   /* A missing cover falls back to the post's icon on its gradient, so a card
      never renders as a broken image. */
@@ -104,7 +108,7 @@ export default function BlogPostCard({
           </span>
         ) : (
           <img
-            src={coverFor(slug)}
+            src={image ?? coverFor(slug)}
             alt=""
             loading="lazy"
             decoding="async"
@@ -133,13 +137,9 @@ export default function BlogPostCard({
             regardless of how long each title and excerpt run. */}
         <div className="mt-auto pt-6">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            {date && (
-              <>
-                <time dateTime={date}>{formatDate(date)}</time>
-                <span aria-hidden="true">•</span>
-              </>
-            )}
-            <span>{readTime} read</span>
+            {date && <time dateTime={date}>{formatDate(date)}</time>}
+            {date && readTime && <span aria-hidden="true">•</span>}
+            {readTime && <span>{readTime} read</span>}
           </div>
 
           <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
