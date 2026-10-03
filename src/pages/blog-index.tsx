@@ -8,6 +8,7 @@ import { ArrowRight, Newspaper, Search } from "lucide-react";
 import { useSEO } from "@/lib/seo";
 import { blogPosts } from "@/data/blog-posts";
 import BlogPostCard from "@/components/blog/BlogPostCard";
+import { BlogCardSkeletons } from "@/components/blog/BlogSkeletons";
 import { listAllBlogs, blogPath, FALLBACK_BLOG_IMAGE, type BlogSummary } from "@/lib/blogApi";
 
 /** Category shown on cards for SEO Automation API articles. */
@@ -34,12 +35,14 @@ export default function BlogIndex() {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [apiArticles, setApiArticles] = useState<BlogSummary[]>([]);
+  const [apiLoading, setApiLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     listAllBlogs("")
       .then((articles) => { if (!cancelled) setApiArticles(articles); })
-      .catch(() => { /* API down: the static catalogue still renders */ });
+      .catch(() => { /* API down: the static catalogue still renders */ })
+      .finally(() => { if (!cancelled) setApiLoading(false); });
     return () => { cancelled = true; };
   }, []);
 
@@ -197,6 +200,8 @@ export default function BlogIndex() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {/* API articles land at the top of the grid, so hold their place while they load. */}
+              {apiLoading && category === "All" && q === "" && <BlogCardSkeletons />}
               {filteredApiPosts.map((a) => (
                 <BlogPostCard
                   key={a.href}
@@ -225,7 +230,7 @@ export default function BlogIndex() {
               ))}
             </div>
 
-            {resultCount === 0 && (
+            {resultCount === 0 && !apiLoading && (
               <p className="py-16 text-center text-sm text-muted-foreground">
                 No articles match{query ? ` “${query}”` : ""}
                 {category !== "All" ? ` in ${category}` : ""}.

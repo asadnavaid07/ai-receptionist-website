@@ -31,6 +31,7 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS } from "@/components/resources/directory-card";
 import BlogPostCard from "@/components/blog/BlogPostCard";
+import { BlogCardSkeletons } from "@/components/blog/BlogSkeletons";
 import { listAllBlogs, blogPath, FALLBACK_BLOG_IMAGE, type BlogRegion } from "@/lib/blogApi";
 
 type BlogListPost = {
@@ -822,13 +823,16 @@ export default function Blog({ region = "au" }: { region?: RegionalBlog }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [apiPosts, setApiPosts] = useState<BlogListPost[]>([]);
+  const [apiLoading, setApiLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     setApiPosts([]);
+    setApiLoading(true);
     loadApiPosts(region)
       .then((posts) => { if (!cancelled) setApiPosts(posts); })
-      .catch(() => { /* API down: the static catalogue still renders */ });
+      .catch(() => { /* API down: the static catalogue still renders */ })
+      .finally(() => { if (!cancelled) setApiLoading(false); });
     return () => { cancelled = true; };
   }, [region]);
 
@@ -1004,6 +1008,8 @@ export default function Blog({ region = "au" }: { region?: RegionalBlog }) {
               transition={{ duration: 0.3 }}
               className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
             >
+              {/* API articles land at the top of the grid, so hold their place while they load. */}
+              {apiLoading && isBrowsing && <BlogCardSkeletons />}
               {regularPosts.map((post, i) => (
                 <motion.div
                   key={post.slug}
@@ -1027,7 +1033,7 @@ export default function Blog({ region = "au" }: { region?: RegionalBlog }) {
             </motion.div>
           </AnimatePresence>
 
-          {regularPosts.length === 0 && (
+          {regularPosts.length === 0 && !apiLoading && (
             <p className="py-16 text-center text-sm text-muted-foreground">
               No articles match{query ? ` “${query}”` : ""}
               {activeCategory !== "All" ? ` in ${activeCategory}` : ""}.

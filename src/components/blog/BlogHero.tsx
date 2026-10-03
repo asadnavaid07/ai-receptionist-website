@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Clock } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { Link } from "wouter";
 
@@ -32,6 +32,8 @@ interface BlogHeroProps {
   deck: string;
   /** ISO date, e.g. "2026-07-28". */
   datePublished: string;
+  /** e.g. "5 min". Shown beside the publish date when given. */
+  readTime?: string;
   /** `aspect` overrides the default 3:2 crop - pass the image's own ratio
    *  (e.g. "aspect-[16/9]") when it must be shown whole. */
   image: { src: string; alt: string; title?: string; aspect?: string };
@@ -48,6 +50,7 @@ export default function BlogHero({
   title,
   deck,
   datePublished,
+  readTime,
   image,
   blogHref = "/blog",
   homeHref = "/",
@@ -105,9 +108,16 @@ export default function BlogHero({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
             <time dateTime={datePublished}>Published on {formatDate(datePublished)}</time>
+            {readTime && (
+              <>
+                <span aria-hidden="true" className="mx-1">•</span>
+                <Clock className="h-4 w-4" aria-hidden="true" />
+                <span>{readTime} read</span>
+              </>
+            )}
           </div>
         </div>
 

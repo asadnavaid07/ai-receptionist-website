@@ -5,6 +5,7 @@ import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 import BlogHero from "@/components/blog/BlogHero";
 import BlogArticleSidebar from "@/components/blog/BlogArticleSidebar";
+import { BlogArticleSkeleton } from "@/components/blog/BlogSkeletons";
 import { useSEO } from "@/lib/seo";
 import {
   getBlog,
@@ -245,19 +246,7 @@ export default function ApiBlogPost({ region, slug }: { region: BlogRegion; slug
     <div className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white">
       <PublicHeader />
 
-      {article === undefined && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 animate-pulse" aria-busy="true">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr]">
-            <div className="space-y-5">
-              <div className="h-4 w-40 rounded bg-muted" />
-              <div className="h-12 w-full rounded bg-muted" />
-              <div className="h-12 w-2/3 rounded bg-muted" />
-              <div className="h-4 w-5/6 rounded bg-muted" />
-            </div>
-            <div className="aspect-[3/2] w-full rounded-2xl bg-muted" />
-          </div>
-        </div>
-      )}
+      {article === undefined && <BlogArticleSkeleton />}
 
       {article === null && (
         <main className="max-w-3xl mx-auto px-4 pt-40 pb-32 text-center">
@@ -275,6 +264,7 @@ export default function ApiBlogPost({ region, slug }: { region: BlogRegion; slug
             title={article.title}
             deck={article.excerpt ?? article.meta.description}
             datePublished={article.publishedAt.slice(0, 10)}
+            readTime={readTimeFor(article.wordCount)}
             homeHref={homePath(region)}
             blogHref={blogPath(region)}
             image={{ src: image, alt: article.image?.alt ?? article.title, title: article.title }}
@@ -283,8 +273,6 @@ export default function ApiBlogPost({ region, slug }: { region: BlogRegion; slug
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex gap-12 items-start">
               <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
-                <p className="not-prose mb-6 text-sm text-gray-500 dark:text-gray-400">{readTimeFor(article.wordCount)} read</p>
-
                 {article.content.intro.map((p, i) => (
                   <Fragment key={i}>
                     {midImage?.section === -1 && midImage.after === i && <MidImageFigure image={midImage} />}
