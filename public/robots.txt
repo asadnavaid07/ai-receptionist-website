@@ -47,3 +47,7 @@ Allow: /
 
 # ── Sitemap ──
 Sitemap: https://callacy.com/sitemap.xml
+Sitemap: https://callacy.com/au/sitemap.xml
+Sitemap: https://callacy.com/uk/sitemap.xml
+Sitemap: https://callacy.com/nz/sitemap.xml
+Sitemap: https://callacy.com/ca/sitemap.xml
