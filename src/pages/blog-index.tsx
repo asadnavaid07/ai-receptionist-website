@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Newspaper, Search } from "lucide-react";
 import { useSEO } from "@/lib/seo";
 import { blogPosts } from "@/data/blog-posts";
 import BlogPostCard from "@/components/blog/BlogPostCard";
+import { listAllBlogs, blogPath, FALLBACK_BLOG_IMAGE, type BlogSummary } from "@/lib/blogApi";
+
+/** Category shown on cards for SEO Automation API articles. */
+const API_CATEGORY = "Blog";
 
 /** Category chips, "All" first then each real category in post order. */
 const CATEGORIES = ["All", ...Array.from(new Set(blogPosts.map((p) => p.category)))];
@@ -29,6 +33,22 @@ export default function BlogIndex() {
 
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
+  const [apiArticles, setApiArticles] = useState<BlogSummary[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    listAllBlogs("")
+      .then((articles) => { if (!cancelled) setApiArticles(articles); })
+      .catch(() => { /* API down: the static catalogue still renders */ });
+    return () => { cancelled = true; };
+  }, []);
+
+  // API articles (newest first) sit above the hand-written catalogue. A slug
+  // that already exists as a static page keeps its static entry.
+  const staticSlugs = new Set(blogPosts.map((p) => p.slug));
+  const apiPosts = apiArticles
+    .map((a) => ({ ...a, href: `${blogPath("")}/${a.slug}` }))
+    .filter((a) => !staticSlugs.has(a.href));
 
   const categoryCount = CATEGORIES.length - 1; // exclude "All"
 
@@ -42,6 +62,15 @@ export default function BlogIndex() {
       p.excerpt.toLowerCase().includes(q);
     return catOk && queryOk;
   });
+  const filteredApiPosts = apiPosts.filter((a) => {
+    const catOk = category === "All" || category === API_CATEGORY;
+    const queryOk =
+      q === "" ||
+      a.title.toLowerCase().includes(q) ||
+      (a.excerpt ?? "").toLowerCase().includes(q);
+    return catOk && queryOk;
+  });
+  const resultCount = filteredApiPosts.length + filteredPosts.length;
 
   return (
     <>
@@ -99,7 +128,7 @@ export default function BlogIndex() {
               <div className="mt-10 flex flex-wrap gap-3">
                 <div className="flex items-baseline gap-2 rounded-2xl border border-border/70 bg-card/50 px-4 py-2.5 backdrop-blur-sm">
                   <span className="font-serif text-2xl font-semibold tabular-nums">
-                    {blogPosts.length}
+                    {blogPosts.length + apiPosts.length}
                   </span>
                   <span className="text-xs text-muted-foreground">Articles</span>
                 </div>
@@ -162,12 +191,25 @@ export default function BlogIndex() {
                 {category === "All" ? "All Articles" : category}
               </h2>
               <span className="whitespace-nowrap text-xs text-muted-foreground">
-                {filteredPosts.length} {filteredPosts.length === 1 ? "guide" : "guides"}
+                {resultCount} {resultCount === 1 ? "guide" : "guides"}
               </span>
               <span aria-hidden="true" className="h-px flex-1 bg-border/70" />
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredApiPosts.map((a) => (
+                <BlogPostCard
+                  key={a.href}
+                  slug={a.href}
+                  title={a.title}
+                  excerpt={a.excerpt ?? a.meta.description}
+                  category={API_CATEGORY}
+                  date={a.publishedAt.slice(0, 10)}
+                  icon={Newspaper}
+                  color="from-rose-500 to-red-600"
+                  image={a.image?.url ?? FALLBACK_BLOG_IMAGE}
+                />
+              ))}
               {filteredPosts.map((post) => (
                 <BlogPostCard
                   key={post.slug}
@@ -183,7 +225,7 @@ export default function BlogIndex() {
               ))}
             </div>
 
-            {filteredPosts.length === 0 && (
+            {resultCount === 0 && (
               <p className="py-16 text-center text-sm text-muted-foreground">
                 No articles match{query ? ` “${query}”` : ""}
                 {category !== "All" ? ` in ${category}` : ""}.

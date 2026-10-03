@@ -142,8 +142,7 @@ export default function PublicFooter() {
               <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-white">Company</h4>
               <ul className="space-y-2" role="list">
                 <li><Link href={p("/about")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-about">About</Link></li>
-                {/* UK has no blog section, so the link is omitted there rather than pointing at a missing route. */}
-                {!isUK && <li><Link href={p("/blog")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-blog">Blog</Link></li>}
+                <li><Link href={p("/blog")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-blog">Blog</Link></li>
                 {/* /trending is a single global page, so it is intentionally unprefixed. */}
                 <li><Link href="/trending" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-trending">Trending News</Link></li>
                 <li><Link href={contactHref} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-contact">Contact</Link></li>

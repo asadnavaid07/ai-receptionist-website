@@ -3,10 +3,23 @@
  * date) articles are ever returned, so nothing here needs to filter drafts.
  */
 const API_BASE = import.meta.env.VITE_BLOG_API_BASE || "https://seo-automation-sooty.vercel.app";
-const SITE_KEY = import.meta.env.VITE_BLOG_SITE_KEY || "cfb50662ca04a026a6";
 
-/** AU blog path the API articles are served under on this site. */
-export const API_BLOG_BASE = "/au/blog";
+/** Region path prefix ("" = main US site) → site key. The keys are public. */
+export const BLOG_SITE_KEYS = {
+  "": "650d564aff1c91d05a", // callacy.com/blog (US)
+  au: "458d61eb825b92852e",
+  ca: "fa68adc7d3571a183e",
+  nz: "250602c9e2b866583f",
+  uk: "bcdc780cf706ec471e",
+} as const;
+export type BlogRegion = keyof typeof BLOG_SITE_KEYS;
+export const BLOG_REGIONS = Object.keys(BLOG_SITE_KEYS) as BlogRegion[];
+
+/** Where a region's blog lives: "/blog" or "/au/blog". */
+export const blogPath = (region: BlogRegion) => (region ? `/${region}/blog` : "/blog");
+
+/** A region's landing page: "/" or "/au". */
+export const homePath = (region: BlogRegion) => (region ? `/${region}` : "/");
 
 /** Cover used when an API article has no featured image yet. */
 export const FALLBACK_BLOG_IMAGE = "/BlogPictures/ai-receptionist-australia-answers-every-call.webp";
@@ -49,8 +62,8 @@ export interface BlogArticle extends BlogSummary {
   schema: Record<string, unknown>[];
 }
 
-export async function listBlogs(page = 1, limit = 50) {
-  const res = await fetch(`${API_BASE}/api/v1/blogs?site=${SITE_KEY}&page=${page}&limit=${limit}`);
+export async function listBlogs(region: BlogRegion, page = 1, limit = 50) {
+  const res = await fetch(`${API_BASE}/api/v1/blogs?site=${BLOG_SITE_KEYS[region]}&page=${page}&limit=${limit}`);
   if (!res.ok) throw new Error(`Blog list failed (${res.status})`);
   return (await res.json()) as {
     articles: BlogSummary[];
@@ -59,8 +72,8 @@ export async function listBlogs(page = 1, limit = 50) {
 }
 
 /** Returns null when the article doesn't exist or isn't published (404). */
-export async function getBlog(slug: string): Promise<BlogArticle | null> {
-  const res = await fetch(`${API_BASE}/api/v1/blogs/${encodeURIComponent(slug)}?site=${SITE_KEY}`);
+export async function getBlog(region: BlogRegion, slug: string): Promise<BlogArticle | null> {
+  const res = await fetch(`${API_BASE}/api/v1/blogs/${encodeURIComponent(slug)}?site=${BLOG_SITE_KEYS[region]}`);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Blog article failed (${res.status})`);
   return ((await res.json()) as { article: BlogArticle }).article;
@@ -71,7 +84,16 @@ export function readTimeFor(wordCount: number): string {
   return `${Math.max(1, Math.round(wordCount / 220))} min`;
 }
 
+/** Fetches every page of a region's live articles, newest first. */
+export async function listAllBlogs(region: BlogRegion): Promise<BlogSummary[]> {
+  const first = await listBlogs(region, 1);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, first.pagination.totalPages - 1) }, (_, i) => listBlogs(region, i + 2))
+  );
+  return [first, ...rest].flatMap((r) => r.articles);
+}
+
 /** Canonical URL on this site for an API article. */
-export function canonicalFor(slug: string): string {
-  return `https://callacy.com${API_BLOG_BASE}/${slug}`;
+export function canonicalFor(region: BlogRegion, slug: string): string {
+  return `https://callacy.com${blogPath(region)}/${slug}`;
 }

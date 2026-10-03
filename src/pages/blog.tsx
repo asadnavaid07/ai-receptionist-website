@@ -31,7 +31,7 @@ import PublicFooter from "@/components/layout/public-footer";
 import { useSEO } from "@/lib/seo";
 import { CARD_TINTS } from "@/components/resources/directory-card";
 import BlogPostCard from "@/components/blog/BlogPostCard";
-import { listBlogs, API_BLOG_BASE, FALLBACK_BLOG_IMAGE } from "@/lib/blogApi";
+import { listAllBlogs, blogPath, FALLBACK_BLOG_IMAGE, type BlogRegion } from "@/lib/blogApi";
 
 type BlogListPost = {
   slug: string;
@@ -46,7 +46,10 @@ type BlogListPost = {
   featured?: boolean;
 };
 
-const blogPosts: BlogListPost[] = [{
+const NO_POSTS: BlogListPost[] = [];
+
+/** Hand-written AU catalogue. */
+const auBlogPosts: BlogListPost[] = [{
     slug: "/au/blog/best-ai-receptionist-tradies",
     title: "Best AI Receptionist for Tradies in Australia (2026 Guide)",
     excerpt: "Compare AiDial, Callacy AI, Virtual HQ, OfficeHQ and Oracle CMS. See pricing, features and which call answering service suits your trade business in 2026.",
@@ -791,38 +794,43 @@ const categoryColors: Record<string, string> = {
   "Guide": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
 };
 
-/** Fetches every page of live articles from the SEO Automation API. */
-async function loadApiPosts(): Promise<BlogListPost[]> {
-  const first = await listBlogs(1);
-  const rest = await Promise.all(
-    Array.from({ length: Math.max(0, first.pagination.totalPages - 1) }, (_, i) => listBlogs(i + 2))
-  );
-  return [first, ...rest]
-    .flatMap((r) => r.articles)
-    .map((a) => ({
-      slug: `${API_BLOG_BASE}/${a.slug}`,
-      title: a.title,
-      excerpt: a.excerpt ?? a.meta.description,
-      icon: Phone,
-      color: "from-rose-500 to-red-600",
-      category: "Guide",
-      date: a.publishedAt.slice(0, 10),
-      image: a.image?.url ?? FALLBACK_BLOG_IMAGE,
-    }));
+/** A region's live articles from the SEO Automation API, as list cards. */
+async function loadApiPosts(region: BlogRegion): Promise<BlogListPost[]> {
+  return (await listAllBlogs(region)).map((a) => ({
+    slug: `${blogPath(region)}/${a.slug}`,
+    title: a.title,
+    excerpt: a.excerpt ?? a.meta.description,
+    icon: Phone,
+    color: "from-rose-500 to-red-600",
+    category: "Guide",
+    date: a.publishedAt.slice(0, 10),
+    image: a.image?.url ?? FALLBACK_BLOG_IMAGE,
+  }));
 }
 
-export default function Blog() {
+/** Regions served by this page. The US list is pages/blog-index.tsx. */
+type RegionalBlog = Exclude<BlogRegion, "">;
+
+const REGION_NAME: Record<RegionalBlog, string> = { au: "Australian", ca: "Canadian", nz: "New Zealand", uk: "UK" };
+
+/**
+ * Regional blog list (/au/blog, /ca/blog, /nz/blog, /uk/blog). API articles
+ * come first; AU also keeps its hand-written catalogue underneath.
+ */
+export default function Blog({ region = "au" }: { region?: RegionalBlog }) {
+  const blogPosts = region === "au" ? auBlogPosts : NO_POSTS;
   const [activeCategory, setActiveCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [apiPosts, setApiPosts] = useState<BlogListPost[]>([]);
 
   useEffect(() => {
     let cancelled = false;
-    loadApiPosts()
+    setApiPosts([]);
+    loadApiPosts(region)
       .then((posts) => { if (!cancelled) setApiPosts(posts); })
       .catch(() => { /* API down: the static catalogue still renders */ });
     return () => { cancelled = true; };
-  }, []);
+  }, [region]);
 
   // API posts (newest first) go above the hand-written catalogue. A slug that
   // already exists as a static page keeps its static entry.
@@ -845,7 +853,11 @@ export default function Blog() {
   const featuredPost = isBrowsing ? allPosts.find((post) => post.featured) : undefined;
   const regularPosts = filteredPosts.filter((post) => !post.featured);
   const featTint = CARD_TINTS[3]; // rose — the brand accent, for the featured card
-  useSEO({ title: "Blog | AI Phone Agent Insights & Resources | Callacy", description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.", canonical: "https://callacy.com/au/blog" });
+  useSEO({
+    title: region === "au" ? "Blog | AI Phone Agent Insights & Resources | Callacy" : `Blog | AI Phone Agent Insights for ${REGION_NAME[region]} Businesses | Callacy`,
+    description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.",
+    canonical: `https://callacy.com${blogPath(region)}`,
+  });
 
   return (
     <>

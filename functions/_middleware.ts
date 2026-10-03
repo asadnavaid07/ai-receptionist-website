@@ -80,6 +80,21 @@ const ROUTE_META: Record<string, RouteMeta> = {
     description: "Read the latest articles on AI receptionists, voice AI, call automation, and how businesses are transforming their phone operations with Callacy.",
     canonical: "https://callacy.com/blog"
   },
+  "/uk/blog": {
+    title: "Blog | AI Phone Agent Insights for UK Businesses | Callacy",
+    description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.",
+    canonical: "https://callacy.com/uk/blog"
+  },
+  "/ca/blog": {
+    title: "Blog | AI Phone Agent Insights for Canadian Businesses | Callacy",
+    description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.",
+    canonical: "https://callacy.com/ca/blog"
+  },
+  "/nz/blog": {
+    title: "Blog | AI Phone Agent Insights for New Zealand Businesses | Callacy",
+    description: "Expert insights on AI voice automation, call handling strategies, platform comparisons, and industry guides. Learn how to transform your business communication with AI phone agents.",
+    canonical: "https://callacy.com/nz/blog"
+  },
   "/industries": {
     title: "AI Voice Solutions for Every Industry | Callacy AI",
     description: "Automate inbound calls, outbound outreach, lead qualification, and customer support with intelligent AI voice agents. Built for modern business communication.",
@@ -255,11 +270,33 @@ class MetaRewriter {
   }
 }
 
-// ─── SEO Automation blog API (AU blog articles) ────────────────────────────────
+// ─── SEO Automation blog API (one blog per region) ─────────────────────────────
 
 const BLOG_API_BASE = 'https://seo-automation-sooty.vercel.app';
-const BLOG_SITE_KEY = 'cfb50662ca04a026a6';
-const API_BLOG_PREFIX = '/au/blog/';
+
+/** Region path prefix ('' = main US site) → site key. Keep in sync with src/lib/blogApi.ts. */
+const BLOG_SITE_KEYS: Record<string, string> = {
+  '': '650d564aff1c91d05a',
+  au: '458d61eb825b92852e',
+  ca: 'fa68adc7d3571a183e',
+  nz: '250602c9e2b866583f',
+  uk: 'bcdc780cf706ec471e',
+};
+
+/** '/blog' or '/au/blog'. */
+const blogPathFor = (region: string) => (region ? `/${region}/blog` : '/blog');
+
+/** '/au/blog/x' → { region: 'au', slug: 'x' }; '/blog/x' → { region: '', slug: 'x' }. */
+function matchBlogArticle(pathname: string): { region: string; slug: string } | null {
+  const m = pathname.match(/^(?:\/(au|ca|nz|uk))?\/blog\/([^/]+)$/);
+  return m ? { region: m[1] ?? '', slug: m[2] } : null;
+}
+
+/** '/sitemap.xml' → '', '/au/sitemap.xml' → 'au'; null for anything else. */
+function matchSitemap(pathname: string): string | null {
+  const m = pathname.match(/^(?:\/(au|ca|nz|uk))?\/sitemap\.xml$/);
+  return m ? m[1] ?? '' : null;
+}
 
 interface ApiArticle {
   slug: string;
@@ -275,12 +312,12 @@ interface ApiArticle {
 
 /** Fetch via the edge cache so every page view doesn't hit the API. */
 function blogApiFetch(path: string): Promise<Response> {
-  return fetch(`${BLOG_API_BASE}${path}`, { cf: { cacheTtl: 300, cacheEverything: true } } as RequestInit);
+  return fetch(`${BLOG_API_BASE}${path}`, { cf: { cacheTtl: 60, cacheEverything: true } } as RequestInit);
 }
 
-async function getApiArticle(slug: string): Promise<ApiArticle | null> {
+async function getApiArticle(region: string, slug: string): Promise<ApiArticle | null> {
   try {
-    const res = await blogApiFetch(`/api/v1/blogs/${encodeURIComponent(slug)}?site=${BLOG_SITE_KEY}`);
+    const res = await blogApiFetch(`/api/v1/blogs/${encodeURIComponent(slug)}?site=${BLOG_SITE_KEYS[region]}`);
     if (!res.ok) return null;
     return ((await res.json()) as { article: ApiArticle }).article;
   } catch {
@@ -288,11 +325,11 @@ async function getApiArticle(slug: string): Promise<ApiArticle | null> {
   }
 }
 
-async function listApiArticles(): Promise<{ slug: string; updatedAt: string }[]> {
+async function listApiArticles(region: string): Promise<{ slug: string; updatedAt: string }[]> {
   const out: { slug: string; updatedAt: string }[] = [];
   try {
     for (let page = 1, totalPages = 1; page <= totalPages && page <= 20; page++) {
-      const res = await blogApiFetch(`/api/v1/blogs?site=${BLOG_SITE_KEY}&page=${page}&limit=50`);
+      const res = await blogApiFetch(`/api/v1/blogs?site=${BLOG_SITE_KEYS[region]}&page=${page}&limit=50`);
       if (!res.ok) break;
       const body = (await res.json()) as { articles: { slug: string; updatedAt: string }[]; pagination: { totalPages: number } };
       out.push(...body.articles);
@@ -386,12 +423,14 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   // ── 3. Get the original response ─────────────────────────────────────────────
   const response = await next();
 
-  // ── 3b. Sitemap: append live API articles ────────────────────────────────────
-  if (pathname === '/sitemap.xml' && response.ok) {
-    const [xml, articles] = await Promise.all([response.text(), listApiArticles()]);
+  // ── 3b. Sitemaps: append each region's live API articles to its own sitemap ──
+  const sitemapRegion = matchSitemap(pathname);
+  if (sitemapRegion !== null && response.ok && (response.headers.get('content-type') || '').includes('xml')) {
+    const base = `https://callacy.com${blogPathFor(sitemapRegion)}`;
+    const [xml, articles] = await Promise.all([response.text(), listApiArticles(sitemapRegion)]);
     const entries = articles
-      .filter((a) => !xml.includes(`<loc>https://callacy.com${API_BLOG_PREFIX}${a.slug}</loc>`))
-      .map((a) => `<url><loc>https://callacy.com${API_BLOG_PREFIX}${esc(a.slug)}</loc><lastmod>${a.updatedAt.slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
+      .filter((a) => !xml.includes(`<loc>${base}/${a.slug}</loc>`))
+      .map((a) => `<url><loc>${base}/${esc(a.slug)}</loc><lastmod>${a.updatedAt.slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
       .join('');
     const headers = new Headers(response.headers);
     headers.delete('content-length');
@@ -405,10 +444,10 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   // ── 4. Look up meta for this route ───────────────────────────────────────────
   const meta = ROUTE_META[pathname];
   if (!meta) {
-    // AU blog article not hand-written here — try the SEO Automation API.
-    const slug = pathname.startsWith(API_BLOG_PREFIX) ? pathname.slice(API_BLOG_PREFIX.length) : '';
-    if (slug && !slug.includes('/')) {
-      const article = await getApiArticle(slug);
+    // Blog article not hand-written here — try that region's SEO Automation API.
+    const blog = matchBlogArticle(pathname);
+    if (blog) {
+      const article = await getApiArticle(blog.region, blog.slug);
       if (article) return injectApiArticle(response, article, `https://callacy.com${pathname}`);
     }
     return response; // Unknown route — serve as-is with default meta

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type CSSProperties } from "react";
 import { Switch, Route, useLocation, Link } from "wouter";
+import { BLOG_REGIONS, blogPath } from "@/lib/blogApi";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { COUNTRY_CONFIGS } from "@/lib/country-pricing";
 
@@ -1160,8 +1161,17 @@ export default function App() {
  <Route path="/au/blog/best-ai-answer-calls-book-jobs-air-conditioning-australia">{() => <BestAIAirConditioningAU />}</Route>
 
           {/* Fallback 404 handler */}
-          {/* SEO Automation API articles. Kept last so hand-written /au/blog/* pages match first. */}
-          <Route path="/au/blog/:slug">{(params) => <ApiBlogPost slug={params.slug} />}</Route>
+          {/* Regional blog lists that have no hand-written catalogue. */}
+          <Route path="/ca/blog">{() => <Blog region="ca" />}</Route>
+          <Route path="/nz/blog">{() => <Blog region="nz" />}</Route>
+          <Route path="/uk/blog">{() => <Blog region="uk" />}</Route>
+
+          {/* SEO Automation API articles, one route per region. Kept last so hand-written blog pages match first. */}
+          {BLOG_REGIONS.map((region) => (
+            <Route key={region} path={`${blogPath(region)}/:slug`}>
+              {(params) => <ApiBlogPost region={region} slug={params.slug} />}
+            </Route>
+          ))}
           <Route>{() => <NotFound />}</Route>
         </Switch>
       </Suspense>

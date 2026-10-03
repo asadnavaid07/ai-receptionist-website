@@ -655,11 +655,19 @@ const isUK =
   location.startsWith("/uk/") ||
   location.startsWith("/UK/");
 
+const isCA = location === "/ca" || location.startsWith("/ca/");
+const isNZ = location === "/nz" || location.startsWith("/nz/");
+
 // Region-aware path prefix: "" for US (root), "/au" or "/uk" otherwise.
 const regionPrefix = isUK ? "/uk" : isAU ? "/au" : "";
 
-// US is the default branch — same rule the industries/solutions lists use below.
-const isUS = !isUK && !isAU;
+// CA and NZ only have their own home, pricing and blog pages; every other
+// link (solutions, industries, about) keeps using the US pages.
+const localPrefix = isCA ? "/ca" : isNZ ? "/nz" : regionPrefix;
+
+// US is the default branch. CA and NZ share its solutions/industries lists
+// below, but get their own Blog link instead of the US Resources menu.
+const isUS = !isUK && !isAU && !isCA && !isNZ;
 
 const industries = isUK ? ukIndustries : isAU ? globalIndustries : usIndustries;
 const solutionsList = isUK ? ukSolutions : isAU ? solutions : usSolutions;
@@ -697,15 +705,12 @@ const navLinks: NavLink[] = [
     items: industries,
   },
   { name: "About Us", href: `${regionPrefix}/about` },
-  { name: "Pricing", href: `${regionPrefix}/pricing` },
+  { name: "Pricing", href: `${localPrefix}/pricing` },
   // Docs lives in the footer ("API Docs") rather than the header.
-  // US listing moved to /resources; AU keeps /blog. UK has no blog section,
-  // so it gets no entry at all rather than a link to a route that doesn't exist.
+  // US listing moved to /resources; every other region links to its own blog.
   ...(isUS
     ? [{ name: "Resources", isDropdown: true, items: resourcesList } as NavLink]
-    : isUK
-      ? []
-      : [{ name: "Blog", href: `${regionPrefix}/blog` } as NavLink]),
+    : [{ name: "Blog", href: `${localPrefix}/blog` } as NavLink]),
 ];
   const handleAnchorClick = (href: string) => {
     if (!href) return;
@@ -914,7 +919,7 @@ const navLinks: NavLink[] = [
 
           {/* LOGO */}
           <div className="flex items-center gap-2">
-            <Link href={regionPrefix || "/"}>
+            <Link href={localPrefix || "/"}>
               <div className="flex items-center gap-2 cursor-pointer">
                 <img
                   src="/logo-64.webp"
@@ -1429,7 +1434,7 @@ const navLinks: NavLink[] = [
       >
         {/* Drawer header */}
         <div className="flex items-center justify-between px-5 py-5 border-b border-gray-100">
-          <Link href={regionPrefix || "/"} onClick={() => setMobileMenuOpen(false)}>
+          <Link href={localPrefix || "/"} onClick={() => setMobileMenuOpen(false)}>
             <div className="flex items-center gap-2">
               <img src="/logo-64.webp" className="w-7 h-7" width="28" height="28" />
               <span className="font-display text-lg font-semibold">Callacy AI</span>

@@ -10,21 +10,25 @@ import {
   getBlog,
   readTimeFor,
   canonicalFor,
-  API_BLOG_BASE,
+  blogPath,
+  homePath,
   FALLBACK_BLOG_IMAGE,
   type BlogArticle,
+  type BlogRegion,
   type ContentBlock,
 } from "@/lib/blogApi";
 
 /**
- * AU blog article served from the SEO Automation API, laid out like the
- * hand-written /au/blog posts: BlogHero, prose article, sticky TOC sidebar,
- * accordion FAQ and the red CTA box. It renders from `article.content` (the
- * structured JSON) rather than `article.html`, so the API's own <h1> and image
- * aren't duplicated under the hero. Hand-written /au/blog/* routes match first.
+ * Blog article served from the SEO Automation API for any region (/blog,
+ * /au/blog, /ca/blog, /nz/blog, /uk/blog), laid out like the hand-written
+ * posts: BlogHero, prose article, sticky TOC sidebar, accordion FAQ and the red
+ * CTA box. It renders from `article.content` (the structured JSON) rather than
+ * `article.html`, so the API's own <h1> and image aren't duplicated under the
+ * hero. Hand-written blog routes match first.
  */
 
 const CATEGORY = "Guide";
+const OG_LOCALE: Record<BlogRegion, string> = { "": "en_US", au: "en_AU", ca: "en_CA", nz: "en_NZ", uk: "en_GB" };
 const LINK = "text-red-600 dark:text-red-400 hover:underline";
 const CELL = "border border-slate-300 dark:border-slate-600 px-4 py-2 text-left align-top";
 
@@ -32,12 +36,60 @@ function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-/** callacy.com links become in-app routes; the bare homepage goes to /au. */
+/** callacy.com links become in-app routes. The trailing slash is dropped so
+ *  "https://callacy.com/uk/" matches the "/uk" route. */
 function toInternalPath(url: string): string | null {
   const m = url.match(/^https?:\/\/(?:www\.)?callacy\.com(\/[^\s]*)?$/i);
   if (!m) return null;
-  const path = m[1] && m[1] !== "/" ? m[1] : "/au";
-  return path;
+  const path = m[1] ?? "/";
+  return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+}
+
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+type MidImage = { src: string; alt: string; section: number; after: number };
+
+/** The API's second image only exists in `article.html`. Returns it with its
+ *  position: the section it sits in (-1 = intro) and how many blocks precede it. */
+function midImageFrom(html: string): MidImage | null {
+  const at = html.indexOf('<figure class="article-image"');
+  if (at === -1) return null;
+  const tag = html.slice(at, html.indexOf("</figure>", at));
+  const src = tag.match(/src="([^"]+)"/)?.[1];
+  if (!src) return null;
+
+  const before = html.slice(0, at);
+  const lastHeading = Math.max(before.lastIndexOf("<h2"), before.lastIndexOf("<h3"));
+  // A callout wraps its own <p>; collapse it so it counts as one block.
+  const sinceHeading = (lastHeading === -1 ? before : before.slice(lastHeading))
+    .replace(/<blockquote[\s\S]*?<\/blockquote>/g, "<blockquote>");
+  return {
+    src: decodeEntities(src),
+    alt: decodeEntities(tag.match(/alt="([^"]*)"/)?.[1] ?? ""),
+    section: (before.match(/<h[23][ >]/g) ?? []).length - 1,
+    after: (sinceHeading.match(/<(?:p|ul|ol|table|blockquote)[ >]/g) ?? []).length,
+  };
+}
+
+function MidImageFigure({ image }: { image: MidImage }) {
+  return (
+    <figure className="not-prose my-8">
+      <img
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+        decoding="async"
+        className="w-full rounded-2xl border border-gray-200 dark:border-white/10"
+      />
+    </figure>
+  );
 }
 
 /** Renders the API's two inline formats: **bold** and [label](url). Everything
@@ -104,7 +156,7 @@ function Block({ block }: { block: ContentBlock }) {
 }
 
 /** Head tags useSEO doesn't cover. Removed again when the page unmounts. */
-function useHeadTags(article: BlogArticle | null | undefined, pageUrl: string, image: string) {
+function useHeadTags(article: BlogArticle | null | undefined, region: BlogRegion, pageUrl: string, image: string) {
   useEffect(() => {
     if (article === undefined) return;
     const added: Element[] = [];
@@ -122,7 +174,7 @@ function useHeadTags(article: BlogArticle | null | undefined, pageUrl: string, i
     } else {
       meta("og:type", "article", true);
       meta("og:site_name", "Callacy", true);
-      meta("og:locale", "en_AU", true);
+      meta("og:locale", OG_LOCALE[region], true);
       meta("og:image", image, true);
       meta("article:published_time", article.publishedAt, true);
       meta("article:modified_time", article.updatedAt, true);
@@ -135,8 +187,8 @@ function useHeadTags(article: BlogArticle | null | undefined, pageUrl: string, i
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://callacy.com/au" },
-          { "@type": "ListItem", position: 2, name: "Blog", item: "https://callacy.com/au/blog" },
+          { "@type": "ListItem", position: 1, name: "Home", item: `https://callacy.com${region ? `/${region}` : ""}` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `https://callacy.com${blogPath(region)}` },
           { "@type": "ListItem", position: 3, name: article.title, item: pageUrl },
         ],
       };
@@ -149,23 +201,23 @@ function useHeadTags(article: BlogArticle | null | undefined, pageUrl: string, i
       }
     }
     return () => added.forEach((el) => el.remove());
-  }, [article, pageUrl, image]);
+  }, [article, region, pageUrl, image]);
 }
 
-export default function ApiBlogPost({ slug }: { slug: string }) {
+export default function ApiBlogPost({ region, slug }: { region: BlogRegion; slug: string }) {
   // undefined = loading, null = not found / not published
   const [article, setArticle] = useState<BlogArticle | null | undefined>(undefined);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const pageUrl = canonicalFor(slug);
+  const pageUrl = canonicalFor(region, slug);
 
   useEffect(() => {
     let cancelled = false;
     setArticle(undefined);
-    getBlog(slug)
+    getBlog(region, slug)
       .then((a) => { if (!cancelled) setArticle(a); })
       .catch(() => { if (!cancelled) setArticle(null); });
     return () => { cancelled = true; };
-  }, [slug]);
+  }, [region, slug]);
 
   const image = article?.image?.url ?? FALLBACK_BLOG_IMAGE;
   const absImage = image.startsWith("http") ? image : `https://callacy.com${image}`;
@@ -175,7 +227,9 @@ export default function ApiBlogPost({ slug }: { slug: string }) {
     description: article?.meta.description ?? "",
     canonical: pageUrl,
   });
-  useHeadTags(article, pageUrl, absImage);
+  useHeadTags(article, region, pageUrl, absImage);
+
+  const midImage = useMemo(() => (article ? midImageFrom(article.html) : null), [article]);
 
   // h2 sections form the table of contents; FAQ is appended when present.
   const toc = useMemo(() => {
@@ -209,7 +263,7 @@ export default function ApiBlogPost({ slug }: { slug: string }) {
         <main className="max-w-3xl mx-auto px-4 pt-40 pb-32 text-center">
           <h1 className="text-3xl font-bold">Article not found</h1>
           <p className="mt-3 text-gray-600 dark:text-gray-400">This article doesn't exist or isn't published yet.</p>
-          <Link href={API_BLOG_BASE} className={`mt-6 inline-block font-semibold ${LINK}`}>Browse all articles</Link>
+          <Link href={blogPath(region)} className={`mt-6 inline-block font-semibold ${LINK}`}>Browse all articles</Link>
         </main>
       )}
 
@@ -221,8 +275,8 @@ export default function ApiBlogPost({ slug }: { slug: string }) {
             title={article.title}
             deck={article.excerpt ?? article.meta.description}
             datePublished={article.publishedAt.slice(0, 10)}
-            homeHref="/au"
-            blogHref={API_BLOG_BASE}
+            homeHref={homePath(region)}
+            blogHref={blogPath(region)}
             image={{ src: image, alt: article.image?.alt ?? article.title, title: article.title }}
           />
 
@@ -231,14 +285,26 @@ export default function ApiBlogPost({ slug }: { slug: string }) {
               <article className="flex-1 min-w-0 prose prose-lg prose-gray dark:prose-invert max-w-none">
                 <p className="not-prose mb-6 text-sm text-gray-500 dark:text-gray-400">{readTimeFor(article.wordCount)} read</p>
 
-                {article.content.intro.map((p, i) => <p key={i}>{inline(p)}</p>)}
+                {article.content.intro.map((p, i) => (
+                  <Fragment key={i}>
+                    {midImage?.section === -1 && midImage.after === i && <MidImageFigure image={midImage} />}
+                    <p>{inline(p)}</p>
+                  </Fragment>
+                ))}
 
                 {article.content.sections.map((section, i) => (
                   <Fragment key={i}>
                     {section.level === 2
                       ? <h2 id={slugify(section.heading)}>{section.heading}</h2>
                       : <h3 id={slugify(section.heading)}>{section.heading}</h3>}
-                    {section.blocks.map((block, j) => <Block key={j} block={block} />)}
+                    {section.blocks.map((block, j) => (
+                      <Fragment key={j}>
+                        {midImage?.section === i && midImage.after === j && <MidImageFigure image={midImage} />}
+                        <Block block={block} />
+                      </Fragment>
+                    ))}
+                    {/* Image sitting at or past the section's last block. */}
+                    {midImage?.section === i && midImage.after >= section.blocks.length && <MidImageFigure image={midImage} />}
                   </Fragment>
                 ))}
 
@@ -281,7 +347,7 @@ export default function ApiBlogPost({ slug }: { slug: string }) {
                 </div>
               </article>
 
-              <BlogArticleSidebar items={toc} url={pageUrl} title={article.title} trialHref="/au" />
+              <BlogArticleSidebar items={toc} url={pageUrl} title={article.title} trialHref={homePath(region)} />
             </div>
           </main>
         </>
