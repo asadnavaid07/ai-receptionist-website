@@ -377,6 +377,56 @@ function injectApiArticle(response: Response, article: ApiArticle, canonical: st
     .transform(response);
 }
 
+/** '/blog' → '', '/au/blog' → 'au' (with or without a trailing slash); null for anything else. */
+function matchBlogList(pathname: string): string | null {
+  const m = pathname.match(/^(?:\/(au|ca|nz|uk))?\/blog\/?$/);
+  return m ? m[1] ?? '' : null;
+}
+
+/** Every post of a region's blog as a link: API articles first (newest first), then hand-written pages. */
+async function blogListLinks(region: string): Promise<{ href: string; title: string }[]> {
+  const base = blogPathFor(region);
+  const links: { href: string; title: string }[] = [];
+  try {
+    for (let page = 1, totalPages = 1; page <= totalPages && page <= 20; page++) {
+      const res = await blogApiFetch(`/api/v1/blogs?site=${BLOG_SITE_KEYS[region]}&page=${page}&limit=50`);
+      if (!res.ok) break;
+      const body = (await res.json()) as { articles: { slug: string; title: string }[]; pagination: { totalPages: number } };
+      links.push(...body.articles.map((a) => ({ href: `${base}/${a.slug}`, title: a.title })));
+      totalPages = body.pagination.totalPages;
+    }
+  } catch { /* serve whatever was collected */ }
+
+  // Hand-written posts already listed in ROUTE_META for this region.
+  const seen = new Set(links.map((l) => l.href));
+  for (const [path, meta] of Object.entries(ROUTE_META)) {
+    if (path.startsWith(`${base}/`) && !seen.has(path)) links.push({ href: path, title: meta.title });
+  }
+  return links;
+}
+
+/** Writes the blog list's meta tags and a plain list of post links into the SPA shell,
+ *  so crawlers find every post from the list page. React replaces #root when it loads. */
+function injectBlogList(response: Response, region: string, links: { href: string; title: string }[]): Response {
+  const path = blogPathFor(region);
+  const meta: RouteMeta = ROUTE_META[path] ?? {
+    title: 'Blog | AI Receptionist & Voice AI Insights | Callacy',
+    description: 'Articles on AI receptionists, voice AI and call automation from Callacy.',
+    canonical: `https://callacy.com${path}`,
+  };
+  const html =
+    `<main><h1>${esc(meta.title)}</h1><ul>` +
+    links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.title)}</a></li>`).join('') +
+    `</ul></main>`;
+  const rewriter = new MetaRewriter(meta);
+  return new HTMLRewriter()
+    .on('title', rewriter)
+    .on('meta', rewriter)
+    .on('link', rewriter)
+    .on('div#root', { element(el) { el.setInnerContent(html, { html: true }); } })
+    .transform(response);
+}
+
 // ─── Main handler ─────────────────────────────────────────────────────────────
 
 export const onRequest: PagesFunction<Env> = async (context) => {
@@ -440,6 +490,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   // Only rewrite HTML responses
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) return response;
+
+  // ── 3c. Blog list pages: meta tags plus a crawlable list of every post ────────
+  const listRegion = matchBlogList(pathname);
+  if (listRegion !== null) {
+    return injectBlogList(response, listRegion, await blogListLinks(listRegion));
+  }
 
   // ── 4. Look up meta for this route ───────────────────────────────────────────
   const meta = ROUTE_META[pathname];
