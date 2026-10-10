@@ -817,8 +817,15 @@ Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creat
                   </div>
                 </div>
 
-                <p className="mt-1 hidden sm:block text-[12.5px] sm:text-[14px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
-                  In 3 minutes, experience the future of your business.
+                <p className="mt-1 hidden sm:flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12.5px] sm:text-[14px] text-[#5E5E5E] dark:text-gray-400 lg:text-[17px]">
+                  <span>In 3 minutes, experience the future of your business.</span>
+                  {/* AU only: the local domain, set smaller than the sentence it follows. */}
+                  {countryConfig?.country === "au" && (
+                    <span className="flex items-center gap-1 text-[12px] font-semibold tracking-wide text-black/60 lg:text-[13px] dark:text-white/60">
+                      <Globe className="h-3.5 w-3.5 shrink-0 text-[#D21323]" strokeWidth={2.2} />
+                      callacy.com.au
+                    </span>
+                  )}
                 </p>
                <div className="mt-3 mb-2 md:mt-3 md:mb-0 flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 sm:gap-2 md:gap-0 lg:gap-1.5 xl:gap-3 text-base">
   {/* Trusted */}
