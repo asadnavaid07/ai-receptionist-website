@@ -73,7 +73,7 @@ export async function listBlogs(region: BlogRegion, page = 1, limit = 50) {
 
 /** Returns null when the article doesn't exist or isn't published (404). */
 export async function getBlog(region: BlogRegion, slug: string): Promise<BlogArticle | null> {
-  const res = await fetch(`${API_BASE}/api/v1/blogs/${encodeURIComponent(slug)}?site=${BLOG_SITE_KEYS[region]}`);
+  const res = await fetch(`${API_BASE}/api/seo/v1/blogs/${encodeURIComponent(slug)}?site=${BLOG_SITE_KEYS[region]}`);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Blog article failed (${res.status})`);
   return ((await res.json()) as { article: BlogArticle }).article;
