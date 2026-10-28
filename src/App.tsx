@@ -34,6 +34,7 @@ const CookiesPage               = lazy(() => import("@/pages/cookies"));
 const DocsPage                  = lazy(() => import("@/pages/docs"));
 const USDocsPage                  = lazy(() => import("@/pages/usdocs"));
 const Blog                      = lazy(() => import("@/pages/blog"));
+const BlogEmbedTest = lazy(() => import("@/pages/blog-embed-test"));
 const UsIndustries              = lazy(() => import("@/pages/usindustries"));
 const IndustriesPage            = lazy(() => import("@/pages/industries"));
 const HealthcareIndustryPage      = lazy(() => import("@/pages/industries/healthcare"));
@@ -944,6 +945,7 @@ export default function App() {
           {/* <Route path="/industry/:slug">{() => <ServicesType />}</Route> */}
           {/* Blogs Content Matrix Chunks */}
           <Route path="/au/blog">{() => <Blog />}</Route>
+          <Route path="/au/blog-test">{() => <BlogEmbedTest />}</Route>
           <Route path="/resources">{() => <UsBlog />}</Route>
           {/* Industry Guides retired — pages kept in src/pages/ for later revival.
               <Route path="/guide">{() => <Guide />}</Route>
