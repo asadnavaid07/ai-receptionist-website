@@ -272,15 +272,15 @@ class MetaRewriter {
 
 // ─── SEO Automation blog API (one blog per region) ─────────────────────────────
 
-const BLOG_API_BASE = 'https://a69ecfb0-c65e-4060-9e55-00b15facc488-00-1deg0b4zhi9hj.picard.replit.dev';
+const BLOG_API_BASE = 'https://app.callacy.com';
 
 /** Region path prefix ('' = main US site) → site key. Keep in sync with src/lib/blogApi.ts. */
 const BLOG_SITE_KEYS: Record<string, string> = {
-  '': '0a44c779b07f605f95',
-  au: '9136eed7a500a48de4',
-  ca: '895baa18f2f44b30eb',
-  nz: '7291457f459b6b82af',
-  uk: '44ffb7cda318f2ab0b',
+  "": "ae6166d248b6577244",
+  au: "71a72fb9329bd15c3a",
+  ca: "9a6581b4c82087294b",
+  nz: "ad324174d681bfdd5f",
+  uk: "129fc8d040e7cfab36",
 };
 
 /** '/blog' or '/au/blog'. */
