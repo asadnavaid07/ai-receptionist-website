@@ -2,15 +2,15 @@
  * Client for the SEO Automation blog API. Only live (published, past publish
  * date) articles are ever returned, so nothing here needs to filter drafts.
  */
-const API_BASE = import.meta.env.VITE_BLOG_API_BASE || "https://seo-automation-sooty.vercel.app";
+const API_BASE = import.meta.env.VITE_BLOG_API_BASE || "https://a69ecfb0-c65e-4060-9e55-00b15facc488-00-1deg0b4zhi9hj.picard.replit.dev";
 
 /** Region path prefix ("" = main US site) → site key. The keys are public. */
 export const BLOG_SITE_KEYS = {
-  "": "650d564aff1c91d05a", // callacy.com/blog (US)
-  au: "458d61eb825b92852e",
-  ca: "fa68adc7d3571a183e",
-  nz: "250602c9e2b866583f",
-  uk: "bcdc780cf706ec471e",
+  "": "0a44c779b07f605f95", // callacy.com/blog (US)
+  au: "9136eed7a500a48de4",
+  ca: "895baa18f2f44b30eb",
+  nz: "7291457f459b6b82af",
+  uk: "44ffb7cda318f2ab0b",
 } as const;
 export type BlogRegion = keyof typeof BLOG_SITE_KEYS;
 export const BLOG_REGIONS = Object.keys(BLOG_SITE_KEYS) as BlogRegion[];
@@ -63,7 +63,7 @@ export interface BlogArticle extends BlogSummary {
 }
 
 export async function listBlogs(region: BlogRegion, page = 1, limit = 50) {
-  const res = await fetch(`${API_BASE}/api/v1/blogs?site=${BLOG_SITE_KEYS[region]}&page=${page}&limit=${limit}`);
+  const res = await fetch(`${API_BASE}/api/seo/v1/blogs?site=${BLOG_SITE_KEYS[region]}&page=${page}&limit=${limit}`);
   if (!res.ok) throw new Error(`Blog list failed (${res.status})`);
   return (await res.json()) as {
     articles: BlogSummary[];
