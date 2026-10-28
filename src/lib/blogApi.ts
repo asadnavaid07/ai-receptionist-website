@@ -2,15 +2,15 @@
  * Client for the SEO Automation blog API. Only live (published, past publish
  * date) articles are ever returned, so nothing here needs to filter drafts.
  */
-const API_BASE = import.meta.env.VITE_BLOG_API_BASE || "https://a69ecfb0-c65e-4060-9e55-00b15facc488-00-1deg0b4zhi9hj.picard.replit.dev";
+const API_BASE = import.meta.env.VITE_BLOG_API_BASE || "https://app.callacy.com";
 
 /** Region path prefix ("" = main US site) → site key. The keys are public. */
 export const BLOG_SITE_KEYS = {
-  "": "0a44c779b07f605f95", // callacy.com/blog (US)
-  au: "9136eed7a500a48de4",
-  ca: "895baa18f2f44b30eb",
-  nz: "7291457f459b6b82af",
-  uk: "44ffb7cda318f2ab0b",
+  "": "ae6166d248b6577244",
+  au: "71a72fb9329bd15c3a",
+  ca: "9a6581b4c82087294b",
+  nz: "ad324174d681bfdd5f",
+  uk: "129fc8d040e7cfab36",
 } as const;
 export type BlogRegion = keyof typeof BLOG_SITE_KEYS;
 export const BLOG_REGIONS = Object.keys(BLOG_SITE_KEYS) as BlogRegion[];
