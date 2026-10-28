@@ -272,15 +272,15 @@ class MetaRewriter {
 
 // ─── SEO Automation blog API (one blog per region) ─────────────────────────────
 
-const BLOG_API_BASE = 'https://seo-automation-sooty.vercel.app';
+const BLOG_API_BASE = 'https://a69ecfb0-c65e-4060-9e55-00b15facc488-00-1deg0b4zhi9hj.picard.replit.dev';
 
 /** Region path prefix ('' = main US site) → site key. Keep in sync with src/lib/blogApi.ts. */
 const BLOG_SITE_KEYS: Record<string, string> = {
-  '': '650d564aff1c91d05a',
-  au: '458d61eb825b92852e',
-  ca: 'fa68adc7d3571a183e',
-  nz: '250602c9e2b866583f',
-  uk: 'bcdc780cf706ec471e',
+  '': '0a44c779b07f605f95',
+  au: '9136eed7a500a48de4',
+  ca: '895baa18f2f44b30eb',
+  nz: '7291457f459b6b82af',
+  uk: '44ffb7cda318f2ab0b',
 };
 
 /** '/blog' or '/au/blog'. */
