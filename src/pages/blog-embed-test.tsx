@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** Region → site key on the new API ("" = US main blog). */
+/** Region → site key on the API ("" = US main blog). */
 const SITE_KEYS = {
   "": "ae6166d248b6577244",
   au: "71a72fb9329bd15c3a",
@@ -9,7 +9,6 @@ const SITE_KEYS = {
   uk: "129fc8d040e7cfab36",
 } as const;
 
-/** Flip to https://app.callacy.com at final cutover. */
 const API_ORIGIN = "https://app.callacy.com";
 
 export default function BlogEmbedTest() {
