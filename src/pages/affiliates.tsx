@@ -527,8 +527,8 @@ function AffiliatePageContent() {
                     },
                     {
                       icon: PhoneOutgoing,
-                      title: "Go outbound with our tools",
-                      text: "Approved affiliates get a power dialer, cold-email platform and verified lead lists — free.",
+                      title: "Call local businesses",
+                      text: "Outbound calling is the fastest way to close. Use your own stack — or we'll equip you with a power dialer, cold-email platform and lead lists.",
                     },
                     {
                       icon: Megaphone,
