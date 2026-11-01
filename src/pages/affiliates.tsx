@@ -276,7 +276,7 @@ function AffiliatePageContent() {
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#a39d93]">
               Select the channels you use
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               {OUTREACH_CHANNELS.map((c) => {
                 const active = ownTools.includes(c.id);
                 return (
@@ -720,11 +720,11 @@ function AffiliatePageContent() {
         <div className="mx-auto max-w-6xl px-6 py-28">
           <div className="mx-auto max-w-2xl text-center">
             <p className="cx-eyebrow">Why it converts</p>
-            <h2 className="cx-display mt-4 text-[40px] font-bold leading-[1.1]">
+            <h2 className="cx-display mt-4 text-[30px] font-bold leading-[1.1] sm:text-[40px]">
               A product that's easy to recommend
             </h2>
           </div>
-          <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-8 sm:mt-16 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-4">
             {[
               {
                 icon: Clock,
@@ -747,12 +747,14 @@ function AffiliatePageContent() {
                 text: "Dedicated onboarding, ready-made creative, and a real human when you need one.",
               },
             ].map((f) => (
-              <div key={f.title} className="group">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#d21323]/[0.07] text-[#d21323] ring-1 ring-[#d21323]/15 transition-transform duration-300 group-hover:-translate-y-1">
+              <div key={f.title} className="group flex gap-4 sm:block">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d21323]/[0.07] text-[#d21323] ring-1 ring-[#d21323]/15 transition-transform duration-300 group-hover:-translate-y-1 sm:h-12 sm:w-12">
                   <f.icon className="h-5 w-5" />
                 </div>
-                <h3 className="cx-display mt-5 text-[17px] font-bold">{f.title}</h3>
-                <p className="mt-2.5 text-[14px] leading-relaxed text-[#6f6a62]">{f.text}</p>
+                <div>
+                  <h3 className="cx-display mt-1 text-[16px] font-bold sm:mt-5 sm:text-[17px]">{f.title}</h3>
+                  <p className="mt-1 text-[14px] leading-relaxed text-[#6f6a62] sm:mt-2.5">{f.text}</p>
+                </div>
               </div>
             ))}
           </div>
