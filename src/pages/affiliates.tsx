@@ -140,6 +140,8 @@ function AffiliatePageContent() {
   const [market, setMarket] = useState<(typeof MARKETS)[number]>(MARKETS[1]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [toolsMode, setToolsMode] = useState<"own" | "callacy">("own");
   const [ownTools, setOwnTools] = useState<string[]>(["dialer"]);
   const [cvName, setCvName] = useState<string | null>(null);
@@ -176,35 +178,59 @@ function AffiliatePageContent() {
     </div>
   ) : (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setSubmitted(true);
+        if (submitting) return;
+        setSubmitError(null);
+        setSubmitting(true);
+        try {
+          const fd = new FormData(e.currentTarget);
+          fd.set("outreachTools", toolsMode);
+          fd.set("channels", JSON.stringify(toolsMode === "own" ? ownTools : []));
+          const res = await fetch("/api/affiliate-apply", { method: "POST", body: fd });
+          if (res.status === 201) {
+            setSubmitted(true);
+          } else if (res.status === 409) {
+            setSubmitError("You already have an application under review.");
+          } else {
+            const data = await res.json().catch(() => ({} as { error?: string }));
+            setSubmitError(
+              typeof data.error === "string" && data.error
+                ? data.error
+                : "Something went wrong submitting your application. Please try again.",
+            );
+          }
+        } catch {
+          setSubmitError("Could not send your application. Check your connection and try again.");
+        } finally {
+          setSubmitting(false);
+        }
       }}
       className="grid gap-4 sm:grid-cols-2"
     >
       <div>
         <label className={labelCls}>First name *</label>
-        <input required placeholder="Sarah" className={inputCls} />
+        <input required name="firstName" autoComplete="given-name" placeholder="Sarah" className={inputCls} />
       </div>
       <div>
         <label className={labelCls}>Last name *</label>
-        <input required placeholder="Mitchell" className={inputCls} />
+        <input required name="lastName" autoComplete="family-name" placeholder="Mitchell" className={inputCls} />
       </div>
       <div>
         <label className={labelCls}>Email *</label>
-        <input required type="email" placeholder="sarah@example.com" className={inputCls} />
+        <input required name="email" type="email" autoComplete="email" placeholder="sarah@example.com" className={inputCls} />
       </div>
       <div>
         <label className={labelCls}>Phone</label>
-        <input type="tel" placeholder="+1 555 000 1234" className={inputCls} />
+        <input name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 1234" className={inputCls} />
       </div>
       <div className="sm:col-span-2">
         <label className={labelCls}>Website or main social profile *</label>
-        <input required placeholder="https://" className={inputCls} />
+        <input required name="website" type="url" placeholder="https://" className={inputCls} />
       </div>
       <div className="sm:col-span-2">
         <label className={labelCls}>How many clients can you onboard within 1 month?</label>
-        <select className={inputCls} defaultValue="10-30">
+        <select name="audienceSize" className={inputCls} defaultValue="10-30">
           <option value="lt10">Under 10</option>
           <option value="10-30">10 to 30</option>
           <option value="30-100">30 to 100</option>
@@ -359,6 +385,7 @@ function AffiliatePageContent() {
         >
           <input
             required
+            name="cv"
             type="file"
             accept=".pdf,.doc,.docx"
             className="sr-only"
@@ -393,12 +420,18 @@ function AffiliatePageContent() {
         />
         I agree to the affiliate terms and to be contacted about my application.
       </label>
+      {submitError && (
+        <p className="rounded-xl border border-[#d21323]/30 bg-[#d21323]/[0.05] px-4 py-3 text-[13px] font-medium text-[#d21323] sm:col-span-2">
+          {submitError}
+        </p>
+      )}
       <button
         type="submit"
-        className="cx-btn-primary cx-display mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-3.5 text-[14.5px] font-bold text-white sm:col-span-2"
+        disabled={submitting}
+        className="cx-btn-primary cx-display mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-3.5 text-[14.5px] font-bold text-white disabled:opacity-60 sm:col-span-2"
       >
-        Submit application
-        <ArrowRight className="h-4 w-4" />
+        {submitting ? "Submitting…" : "Submit application"}
+        {!submitting && <ArrowRight className="h-4 w-4" />}
       </button>
     </form>
   );
