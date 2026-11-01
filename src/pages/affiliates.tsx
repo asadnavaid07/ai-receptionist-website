@@ -607,8 +607,8 @@ function AffiliatePageContent() {
               {
                 icon: Link2,
                 step: "02",
-                title: "Share your link",
-                text: "Get a personal referral link plus ready-made banners, email copy, and social posts — with outreach tools if you need them.",
+                title: "Promote Callacy",
+                text: "Call leads, send emails, or promote Callacy however you reach business owners — every company you bring in is tracked to you.",
               },
               {
                 icon: DollarSign,
