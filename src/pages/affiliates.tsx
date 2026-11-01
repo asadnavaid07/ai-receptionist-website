@@ -236,23 +236,13 @@ function AffiliatePageContent() {
         <label className={labelCls}>Website or main social profile *</label>
         <input required placeholder="https://" className={inputCls} />
       </div>
-      <div>
-        <label className={labelCls}>Audience size</label>
-        <select className={inputCls} defaultValue="1k-10k">
-          <option value="lt1k">Under 1,000</option>
-          <option value="1k-10k">1,000 – 10,000</option>
-          <option value="10k-50k">10,000 – 50,000</option>
-          <option value="gt50k">50,000+</option>
-        </select>
-      </div>
-      <div>
-        <label className={labelCls}>How will you promote?</label>
-        <select className={inputCls} defaultValue="content">
-          <option value="content">Content / social media</option>
-          <option value="clients">To my clients directly</option>
-          <option value="newsletter">Newsletter / email list</option>
-          <option value="community">Community / events</option>
-          <option value="other">Other</option>
+      <div className="sm:col-span-2">
+        <label className={labelCls}>How many clients can you onboard within 1 month?</label>
+        <select className={inputCls} defaultValue="10-30">
+          <option value="lt10">Under 10</option>
+          <option value="10-30">10 to 30</option>
+          <option value="30-100">30 to 100</option>
+          <option value="gt100">Over 100</option>
         </select>
       </div>
 
@@ -519,6 +509,49 @@ function AffiliatePageContent() {
                 See how it works
                 <ArrowRight className="h-4 w-4" />
               </a>
+
+              {/* How you'll land clients */}
+              <div className="cx-card mt-10 max-w-xl rounded-2xl p-7">
+                <p className="cx-eyebrow">How you'll land clients</p>
+                <ul className="mt-5 space-y-4">
+                  {[
+                    {
+                      icon: Users,
+                      title: "Start with who you know",
+                      text: "Clients, colleagues and business groups you're already in — a warm intro converts best.",
+                    },
+                    {
+                      icon: PenSquare,
+                      title: "Share content that shows the product",
+                      text: "Reviews, demos and before/after stories — referrals start with a 1-month free trial.",
+                    },
+                    {
+                      icon: PhoneOutgoing,
+                      title: "Go outbound with our tools",
+                      text: "Approved affiliates get a power dialer, cold-email platform and verified lead lists — free.",
+                    },
+                    {
+                      icon: Megaphone,
+                      title: "Promote your link anywhere",
+                      text: "Socials, newsletters, ads or events — every paid signup through your link earns 28%.",
+                    },
+                  ].map((w) => (
+                    <li key={w.title} className="flex items-start gap-3.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#d21323]/[0.07] text-[#d21323] ring-1 ring-[#d21323]/15">
+                        <w.icon className="h-4 w-4" />
+                      </span>
+                      <span>
+                        <span className="cx-display block text-[14px] font-bold text-[#1b1815]">
+                          {w.title}
+                        </span>
+                        <span className="mt-0.5 block text-[12.5px] leading-relaxed text-[#6f6a62]">
+                          {w.text}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Right: application form sidebar */}
