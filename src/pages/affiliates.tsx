@@ -21,8 +21,6 @@ import {
   Share2,
   Building2,
   Sparkles,
-  Upload,
-  FileCheck2,
   Wrench,
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
@@ -144,7 +142,6 @@ function AffiliatePageContent() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [toolsMode, setToolsMode] = useState<"own" | "callacy">("own");
   const [ownTools, setOwnTools] = useState<string[]>(["dialer"]);
-  const [cvName, setCvName] = useState<string | null>(null);
 
   const planPrice =
     plan.key === "Enterprise" ? null : market.prices[plan.key as "Starter" | "Professional"];
@@ -373,42 +370,17 @@ function AffiliatePageContent() {
         )}
       </div>
 
-      {/* CV upload */}
+      {/* Strengths */}
       <div className="sm:col-span-2">
-        <label className={labelCls}>Your CV *</label>
-        <label
-          className={`group flex cursor-pointer items-center gap-4 rounded-xl border border-dashed px-4 py-4 transition ${
-            cvName
-              ? "border-[#d21323]/40 bg-[#d21323]/[0.04]"
-              : "border-[#1b1815]/20 bg-[#fdfcf9] hover:border-[#d21323]/50 hover:bg-[#d21323]/[0.03]"
-          }`}
-        >
-          <input
-            required
-            name="cv"
-            type="file"
-            accept=".pdf,.doc,.docx"
-            className="sr-only"
-            onChange={(e) => setCvName(e.target.files?.[0]?.name ?? null)}
-          />
-          <span
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition ${
-              cvName
-                ? "bg-[#d21323] text-white"
-                : "bg-[#1b1815]/[0.05] text-[#6f6a62] group-hover:bg-[#d21323]/10 group-hover:text-[#d21323]"
-            }`}
-          >
-            {cvName ? <FileCheck2 className="h-4.5 w-4.5" /> : <Upload className="h-4.5 w-4.5" />}
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate text-[13.5px] font-bold text-[#1b1815]">
-              {cvName ?? "Upload your CV"}
-            </span>
-            <span className="mt-0.5 block text-[12px] text-[#a39d93]">
-              {cvName ? "Looks good — click to replace" : "PDF, DOC or DOCX, up to 10 MB"}
-            </span>
-          </span>
-        </label>
+        <label className={labelCls}>Your strengths *</label>
+        <textarea
+          required
+          name="strengths"
+          rows={4}
+          maxLength={2000}
+          placeholder="Explain your strengths and what you can achieve in sales for Callacy…"
+          className={`${inputCls} resize-y`}
+        />
       </div>
 
       <label className="flex items-start gap-3 text-[12.5px] leading-relaxed text-[#6f6a62] sm:col-span-2">
