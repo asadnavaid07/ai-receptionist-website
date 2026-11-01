@@ -86,7 +86,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
     },
     pageTitle: "AI Receptionist for UK Businesses | 24/7 Call Answering | Callacy",
     metaDescription:
-      "Callacy is the AI front desk for UK businesses. Answer every call 24/7, book jobs, qualify leads, and follow up automatically. ICO-registered, UK GDPR compliant. Plans from £99/month excl. VAT, with 1 month free (capped at 90 min).",
+      "Callacy is the AI front desk for UK businesses. Answer every call 24/7, book jobs, qualify leads, and follow up automatically. ICO-registered, UK GDPR compliant. Plans from £99/month excl. VAT, with 7 days free (capped at 50 min).",
     ogDescription:
       "The AI receptionist for UK businesses. Answer every call 24/7, book jobs, and follow up automatically. ICO-registered, UK GDPR compliant. Plans from £99/month excl. VAT.",
   },
@@ -176,7 +176,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryPricingConfig> = {
     },
     pageTitle: "AI Phone Agents for Canadian Businesses | Callacy AI",
     metaDescription:
-      "Callacy AI brings intelligent AI phone agents to Canadian businesses. Handle inbound & outbound calls 24/7. Plans from C$149/month excl. taxes. Start with 1st month free (capped at 90 min), no credit card required.",
+      "Callacy AI brings intelligent AI phone agents to Canadian businesses. Handle inbound & outbound calls 24/7. Plans from C$149/month excl. taxes. Start with 7 days free (capped at 50 min), no credit card required.",
     ogDescription:
       "AI phone agents for Canadian businesses. Plans from C$149/month CAD excl. taxes.",
   },

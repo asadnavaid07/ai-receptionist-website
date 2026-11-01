@@ -74,7 +74,7 @@ const benefits = [
 const pricingFaqs = [
   {
     question: "How does the free trial work?",
-    answer: "Every new account gets 1 month free, capped at 90 minutes.You'll get full access to all features. After the trial, choose a plan that fits your needs."
+    answer: "Every new account gets 7 days free, capped at 50 minutes. You'll get full access to all features. After the trial, choose a plan that fits your needs."
   },
   {
     question: "What counts as a minute?",
@@ -312,7 +312,7 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
           >
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
               <Gift className="w-4 h-4" />
-              Every new account gets 1 month free
+              Every new account gets 7 days free
             </motion.div>
             <h1 className="text-4xl sm:text-5xl font-bold mb-6" data-testid="pricing-title">
               Honest Pricing{" "}
@@ -321,12 +321,12 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
               </span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-4">
-              Start with a <span className="text-primary font-semibold">1 month free</span>, scale only when it's earning. Every new account gets one month free (capped at 90 minutes).
+              Start with <span className="text-primary font-semibold">7 days free</span>, scale only when it's earning. Every new account gets 7 days free (capped at 50 minutes).
             </p>
             <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 text-sm font-medium text-primary mb-8">
               <Check className="w-4 h-4 text-green-500" />
-              Every new account gets 1 month free
-              <span className="text-xs font-normal text-primary/60">· capped at 90 min</span>
+              Every new account gets 7 days free
+              <span className="text-xs font-normal text-primary/60">· capped at 50 min</span>
             </div>
           </motion.div>
         </div>
@@ -582,7 +582,7 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
               </Link>
             </div>
             <p className="text-sm text-muted-foreground mt-6">
-           1 month free · Cancel anytime <span className="text-xs opacity-60">(Trial capped at 90 min)</span>
+           7 days free · Cancel anytime <span className="text-xs opacity-60">(Trial capped at 50 min)</span>
             </p>
           </motion.div>
         </div>

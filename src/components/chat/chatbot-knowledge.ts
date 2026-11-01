@@ -595,7 +595,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "budget",
     ],
     answer:
-      "US pricing:\n\n- **Starter** — $99/month ($83/month billed annually), 500 included minutes\n- **Professional** — $249/month ($207/month annually), 1,800 included minutes\n- **Enterprise** — custom, unlimited agents and dedicated support\n\n**First month free** on all plans, capped at 90 minutes.",
+      "US pricing:\n\n- **Starter** — $99/month ($83/month billed annually), 500 included minutes\n- **Professional** — $249/month ($207/month annually), 1,800 included minutes\n- **Enterprise** — custom, unlimited agents and dedicated support\n\n**7-day free trial** on all plans, capped at 50 minutes.",
     links: [{ label: "Full pricing", href: "/pricing" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -612,7 +612,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "australian dollars",
     ],
     answer:
-      "Australian pricing:\n\n- **Starter** — AUD $149/month\n- **Professional** — AUD $349/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "Australian pricing:\n\n- **Starter** — AUD $149/month\n- **Professional** — AUD $349/month\n- **Enterprise** — custom pricing\n\n**7-day free trial**, capped at 50 minutes.",
     links: [{ label: "AU pricing", href: "/pricing?country=au" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -629,7 +629,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "price in uk",
     ],
     answer:
-      "UK pricing:\n\n- **Starter** — £99/month\n- **Professional** — £249/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "UK pricing:\n\n- **Starter** — £99/month\n- **Professional** — £249/month\n- **Enterprise** — custom pricing\n\n**7-day free trial**, capped at 50 minutes.",
     links: [{ label: "UK pricing", href: "/pricing?country=uk" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -639,7 +639,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
     category: "pricing",
     keywords: ["nzd", "new zealand pricing", "nz price", "price in new zealand"],
     answer:
-      "New Zealand pricing:\n\n- **Starter** — NZD $149/month\n- **Professional** — NZD $349/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "New Zealand pricing:\n\n- **Starter** — NZD $149/month\n- **Professional** — NZD $349/month\n- **Enterprise** — custom pricing\n\n**7-day free trial**, capped at 50 minutes.",
     links: [{ label: "NZ pricing", href: "/pricing?country=nz" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -649,7 +649,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
     category: "pricing",
     keywords: ["cad", "canadian pricing", "canada price", "price in canada"],
     answer:
-      "Canadian pricing:\n\n- **Starter** — CAD $149/month\n- **Professional** — CAD $349/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "Canadian pricing:\n\n- **Starter** — CAD $149/month\n- **Professional** — CAD $349/month\n- **Enterprise** — custom pricing\n\n**7-day free trial**, capped at 50 minutes.",
     links: [{ label: "CA pricing", href: "/pricing?country=ca" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -669,7 +669,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "sample",
     ],
     answer:
-      "Yes — **your first month is free**, capped at 90 minutes, on every plan.\n\nYou can also hear an agent right now without signing up: the live demo agent on the homepage takes a real call.",
+      "Yes — **your first 7 days are free**, capped at 50 minutes, on every plan.\n\nYou can also hear an agent right now without signing up: the live demo agent on the homepage takes a real call.",
     links: [
       { label: "Start free", href: "https://app.callacy.com" },
       { label: "Try the live demo", href: "/" },

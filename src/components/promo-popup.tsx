@@ -13,7 +13,8 @@ export const DEMO_LIMIT_EVENT = "callacy:demoLimitReached";
 const LANDING_PATHS = new Set(['/', '/us', '/uk', '/au', '/nz', '/ca']);
 
 const FEATURES = [
-  { icon: "✦", label: "Smart AI Agent Builder" },
+  { icon: "✦", label: "Social Media Auto Posting" },
+  { icon: "✦", label: "Social Media Auto Replies" },
   { icon: "✦", label: "Pricing & Quote Automation" },
   { icon: "✦", label: "Email & SMS Notifications" },
   { icon: "✦", label: "Appointment Booking" },
@@ -21,7 +22,7 @@ const FEATURES = [
   { icon: "✦", label: "Invoice Automation" },
   { icon: "✦", label: "Call Recording & Transcripts" },
   { icon: "✦", label: "Multi-Department Transfer" },
-  { icon: "✦", label: "Webhooks & API Access" },
+  { icon: "✦", label: "SEO Automation" },
   { icon: "✦", label: "24/7 Inbound & Outbound" },
   { icon: "✦", label: "Mass Campaign Dialler" },
   { icon: "✦", label: "Mid Call Human Takeover" },
@@ -204,7 +205,7 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="1 month free promotional offer"
+        aria-label="7 days free promotional offer"
         style={{
           position: "fixed",
           inset: 0,
@@ -361,7 +362,7 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
                       color: "#fff",
                     }}
                   >
-                    1
+                    7
                   </div>
                   <div style={{ paddingBottom: 9, display: "flex", flexDirection: "column", gap: 2 }}>
                     <div
@@ -376,7 +377,7 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
                         backgroundClip: "text",
                       }}
                     >
-                      month
+                      days
                     </div>
                     <div
                       style={{
@@ -533,7 +534,7 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
                     marginBottom: 10,
                   }}
                 >
-                  Claim 1 Free Month
+                  Claim 7 Free Days
                   <span style={{ fontSize: 15, opacity: 0.9 }}>→</span>
                 </button>
               </a>
@@ -547,7 +548,7 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
                   lineHeight: 1.5,
                 }}
               >
-                Free trial capped at 90 min/month.
+                Free trial capped at 50 minutes.
               </p>
             </div>
 
@@ -619,7 +620,7 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
                     marginBottom: 8,
                   }}
                 >
-                  Your price for 1 month
+                  Your price for 7 days
                 </div>
 
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
