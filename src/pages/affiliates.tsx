@@ -105,43 +105,37 @@ const OUTREACH_CHANNELS = [
   {
     id: "dialer",
     label: "Cold calling",
-    desc: "Phone outreach to local business lists",
-    examples: "Aircall, JustCall, RingCentral",
+    desc: "Phone outreach to local businesses",
     icon: PhoneOutgoing,
   },
   {
     id: "email",
     label: "Email outreach",
-    desc: "Cold email sequences & newsletters",
-    examples: "Instantly, Lemlist, Mailchimp",
+    desc: "Cold email & newsletters",
     icon: Mail,
   },
   {
     id: "social",
     label: "Social media",
-    desc: "LinkedIn, Instagram, Facebook, TikTok, X",
-    examples: "Native apps, Buffer, Hootsuite",
+    desc: "LinkedIn, Instagram, TikTok, X",
     icon: Share2,
   },
   {
     id: "ads",
-    label: "Paid advertising",
-    desc: "Search & social ads to your referral link",
-    examples: "Google Ads, Meta Ads",
+    label: "Paid ads",
+    desc: "Search & social ads",
     icon: Megaphone,
   },
   {
     id: "content",
     label: "Content & SEO",
-    desc: "Blog, YouTube or podcast audience",
-    examples: "Your own site or channel",
+    desc: "Blog, YouTube or podcast",
     icon: PenSquare,
   },
   {
     id: "community",
     label: "Communities & events",
-    desc: "Groups, forums and local meetups",
-    examples: "Facebook groups, Slack, chambers",
+    desc: "Groups, forums, meetups",
     icon: Users,
   },
 ];
@@ -326,7 +320,7 @@ function AffiliatePageContent() {
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#a39d93]">
               Select the channels you use
             </p>
-            <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2">
               {OUTREACH_CHANNELS.map((c) => {
                 const active = ownTools.includes(c.id);
                 return (
@@ -336,40 +330,39 @@ function AffiliatePageContent() {
                     onClick={() => toggleTool(c.id)}
                     className={
                       active
-                        ? "flex w-full items-center gap-3 rounded-xl border border-[#d21323]/40 bg-[#d21323]/[0.05] px-3.5 py-3 text-left transition"
-                        : "flex w-full items-center gap-3 rounded-xl border border-[#1b1815]/12 bg-white px-3.5 py-3 text-left transition hover:border-[#1b1815]/30"
+                        ? "flex items-center gap-2.5 rounded-xl border border-[#d21323]/40 bg-[#d21323]/[0.05] px-3 py-2.5 text-left transition"
+                        : "flex items-center gap-2.5 rounded-xl border border-[#1b1815]/12 bg-white px-3 py-2.5 text-left transition hover:border-[#1b1815]/30"
                     }
                   >
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition ${
                         active
                           ? "bg-[#d21323] text-white"
                           : "bg-[#1b1815]/[0.05] text-[#6f6a62]"
                       }`}
                     >
-                      <c.icon className="h-4 w-4" />
+                      <c.icon className="h-3.5 w-3.5" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span
-                        className={`block text-[13px] font-bold ${
+                        className={`block truncate text-[12.5px] font-bold ${
                           active ? "text-[#d21323]" : "text-[#1b1815]"
                         }`}
                       >
                         {c.label}
                       </span>
-                      <span className="block truncate text-[11.5px] leading-snug text-[#a39d93]">
+                      <span className="block truncate text-[11px] leading-snug text-[#a39d93]">
                         {c.desc}
-                        <span className="text-[#c9c3b8]"> · {c.examples}</span>
                       </span>
                     </span>
                     <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${
+                      className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border transition ${
                         active
                           ? "border-[#d21323] bg-[#d21323] text-white"
                           : "border-[#1b1815]/20 bg-white text-transparent"
                       }`}
                     >
-                      <Check className="h-3 w-3" strokeWidth={3.5} />
+                      <Check className="h-2.5 w-2.5" strokeWidth={3.5} />
                     </span>
                   </button>
                 );
