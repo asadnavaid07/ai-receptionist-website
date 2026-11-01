@@ -187,7 +187,7 @@ function AffiliatePageContent() {
     return { monthly, yearly: monthly * 12 };
   }, [refs, plan]);
 
-  const sliderFill = `${((refs - 1) / 49) * 100}%`;
+  const sliderFill = `${((refs - 1) / 199) * 100}%`;
 
   const toggleTool = (id: string) =>
     setOwnTools((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id]));
@@ -737,7 +737,7 @@ function AffiliatePageContent() {
                 <input
                   type="range"
                   min={1}
-                  max={50}
+                  max={200}
                   value={refs}
                   onChange={(e) => setRefs(Number(e.target.value))}
                   className="cx-slider mt-3 w-full"
@@ -746,7 +746,7 @@ function AffiliatePageContent() {
                 />
                 <div className="mt-1 flex justify-between text-[10.5px] font-medium text-[#a39d93]">
                   <span>1</span>
-                  <span>50</span>
+                  <span>200</span>
                 </div>
 
                 <div className="mt-5">
