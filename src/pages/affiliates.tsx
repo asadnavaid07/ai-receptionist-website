@@ -2,9 +2,6 @@ import { useMemo, useState } from "react";
 import {
   Check,
   ChevronDown,
-  Link2,
-  UserPlus,
-  DollarSign,
   Clock,
   Globe,
   ShieldCheck,
@@ -502,14 +499,6 @@ function AffiliatePageContent() {
                 ))}
               </div>
 
-              <a
-                href="#how"
-                className="cx-rise cx-rise-5 cx-display mt-8 inline-flex items-center gap-2 text-[14.5px] font-bold text-[#d21323] transition hover:gap-3"
-              >
-                See how it works
-                <ArrowRight className="h-4 w-4" />
-              </a>
-
               {/* How you'll land clients */}
               <div className="cx-card mt-10 max-w-xl rounded-2xl p-7">
                 <p className="cx-eyebrow">How you'll land clients</p>
@@ -582,53 +571,6 @@ function AffiliatePageContent() {
                 {ind}
                 <span className="h-1 w-1 rounded-full bg-[#d21323]/40" />
               </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ HOW IT WORKS ============ */}
-      <section id="how" className="cx-rule bg-[#f5f2ec]/60">
-        <div className="mx-auto max-w-6xl px-6 py-28">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="cx-eyebrow">How it works</p>
-            <h2 className="cx-display mt-4 text-[40px] font-bold leading-[1.1]">
-              Three steps to your first commission
-            </h2>
-          </div>
-          <div className="mt-16 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                icon: UserPlus,
-                step: "01",
-                title: "Apply in 2 minutes",
-                text: "Fill in the form above with your details and CV. Most applications are approved within 48 hours.",
-              },
-              {
-                icon: Link2,
-                step: "02",
-                title: "Promote Callacy",
-                text: "Call leads, send emails, or promote Callacy however you reach business owners — every company you bring in is tracked to you.",
-              },
-              {
-                icon: DollarSign,
-                step: "03",
-                title: "Earn recurring income",
-                text: "Every paid signup through your link earns you 28% commission — recurring, for the life of the customer.",
-              },
-            ].map((s) => (
-              <div key={s.step} className="cx-card cx-card-hover group rounded-2xl p-9">
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#d21323]/[0.07] text-[#d21323] ring-1 ring-[#d21323]/15">
-                    <s.icon className="h-5 w-5" />
-                  </div>
-                  <span className="cx-display text-[15px] font-bold text-[#d8d2c8] transition-colors duration-300 group-hover:text-[#d21323]">
-                    {s.step}
-                  </span>
-                </div>
-                <h3 className="cx-display mt-6 text-[20px] font-bold">{s.title}</h3>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-[#6f6a62]">{s.text}</p>
-              </div>
             ))}
           </div>
         </div>
