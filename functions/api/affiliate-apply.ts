@@ -150,17 +150,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json(400, { error: "A full name and a valid email are required." });
   }
 
+  // The intake schema accepts phone only as a string of 5+ chars, so omit the
+  // key entirely when the field is left blank (null and "" are both rejected).
   const payload: Record<string, unknown> = {
     fullName,
     email,
-    // The intake schema requires phone as a string — send "" when blank, not null.
-    phone,
     website: website || null,
     audienceSize,
     promoteHow: strengths || null,
     outreachTools,
     channels,
   };
+  if (phone) payload.phone = phone;
 
   // Optional CV: real pdf / doc / docx only, ≤ 10 MB decoded.
   // The declared MIME type is untrusted — sniff the actual bytes instead.
