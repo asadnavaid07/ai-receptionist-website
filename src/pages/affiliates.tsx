@@ -30,10 +30,18 @@ import "./affiliates.css";
 
 const RATE = 0.28;
 
+const MARKETS = [
+  { id: "us", flag: "\u{1F1FA}\u{1F1F8}", label: "USA", symbol: "$", prices: { Starter: 99, Professional: 249 } },
+  { id: "au", flag: "\u{1F1E6}\u{1F1FA}", label: "AU", symbol: "A$", prices: { Starter: 149, Professional: 349 } },
+  { id: "nz", flag: "\u{1F1F3}\u{1F1FF}", label: "NZ", symbol: "NZ$", prices: { Starter: 149, Professional: 349 } },
+  { id: "ca", flag: "\u{1F1E8}\u{1F1E6}", label: "CA", symbol: "C$", prices: { Starter: 149, Professional: 349 } },
+  { id: "uk", flag: "\u{1F1EC}\u{1F1E7}", label: "UK", symbol: "\u00A3", prices: { Starter: 99, Professional: 249 } },
+] as const;
+
 const PLANS = [
-  { name: "Starter", price: 149 },
-  { name: "Professional", price: 349 },
-  { name: "Enterprise", price: null },
+  { key: "Starter", name: "Starter" },
+  { key: "Professional", name: "Professional" },
+  { key: "Enterprise", name: "Enterprise" },
 ] as const;
 
 
@@ -120,7 +128,7 @@ const FAQS = [
   },
   {
     q: "What does Callacy do for my referrals?",
-    a: "Callacy answers their calls, texts, emails and socials 24/7, books jobs, and sends quotes and invoices. Setup takes about 60 seconds, and every referral starts with a 1-month free trial — which makes it easy to recommend.",
+    a: "Callacy answers their calls, texts, emails and socials 24/7, books jobs, and sends quotes and invoices. Setup takes about 60 seconds, and every referral starts with a 7-day free trial — which makes it easy to recommend.",
   },
 ];
 
@@ -129,17 +137,21 @@ type Plan = (typeof PLANS)[number];
 function AffiliatePageContent() {
   const [refs, setRefs] = useState(14);
   const [plan, setPlan] = useState<Plan>(PLANS[1]);
+  const [market, setMarket] = useState<(typeof MARKETS)[number]>(MARKETS[1]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
   const [toolsMode, setToolsMode] = useState<"own" | "callacy">("own");
   const [ownTools, setOwnTools] = useState<string[]>(["dialer"]);
   const [cvName, setCvName] = useState<string | null>(null);
 
+  const planPrice =
+    plan.key === "Enterprise" ? null : market.prices[plan.key as "Starter" | "Professional"];
+
   const calc = useMemo(() => {
-    if (plan.price == null) return null;
-    const monthly = Math.round(refs * plan.price * RATE);
+    if (planPrice == null) return null;
+    const monthly = Math.round(refs * planPrice * RATE);
     return { monthly, yearly: monthly * 12 };
-  }, [refs, plan]);
+  }, [refs, planPrice]);
 
   const sliderFill = `${((refs - 1) / 199) * 100}%`;
 
@@ -469,7 +481,7 @@ function AffiliatePageContent() {
                     {
                       icon: PenSquare,
                       title: "Share content that shows the product",
-                      text: "Reviews, demos and before/after stories — referrals start with a 1-month free trial.",
+                      text: "Reviews, demos and before/after stories — referrals start with a 7-day free trial.",
                     },
                     {
                       icon: PhoneOutgoing,
@@ -543,7 +555,8 @@ function AffiliatePageContent() {
             </h2>
             <p className="mt-5 text-[16px] leading-relaxed text-[#6f6a62]">
               No tiers, no thresholds, no negotiations. Every affiliate earns the same 28% — on
-              Starter, Professional, and Enterprise alike.
+              Starter, Professional, and Enterprise alike — in whichever market you sell: the USA,
+              Australia, Canada, New Zealand or the UK, priced locally for your referrals.
             </p>
           </div>
 
@@ -559,6 +572,28 @@ function AffiliatePageContent() {
                 Flat <span className="font-bold text-[#d21323]">28%</span> on every package —
                 recurring, for as long as your referral stays.
               </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="cx-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6f6a62]">
+                Your market
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {MARKETS.map((m) => (
+                  <button
+                    key={m.id}
+                    onClick={() => setMarket(m)}
+                    className={
+                      market.id === m.id
+                        ? "flex items-center gap-1.5 rounded-full border border-[#d21323] bg-[#d21323]/[0.06] px-3 py-1.5 text-[12px] font-bold text-[#d21323] ring-1 ring-[#d21323]/30 transition"
+                        : "flex items-center gap-1.5 rounded-full border border-[#1b1815]/12 bg-white px-3 py-1.5 text-[12px] font-semibold text-[#6f6a62] transition hover:border-[#1b1815]/30"
+                    }
+                  >
+                    <span className="text-[13px] leading-none">{m.flag}</span>
+                    {m.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="mt-7 grid items-center gap-8 lg:grid-cols-[1fr_360px]">
@@ -604,7 +639,9 @@ function AffiliatePageContent() {
                       >
                         {p.name}
                         <span className="cx-num mt-0.5 block text-[11px] font-medium text-[#a39d93]">
-                          {p.price == null ? "Custom" : `$${p.price}/mo`}
+                          {p.key === "Enterprise"
+                            ? "Custom"
+                            : `${market.symbol}${market.prices[p.key as "Starter" | "Professional"]}/mo`}
                         </span>
                       </button>
                     ))}
@@ -613,7 +650,7 @@ function AffiliatePageContent() {
 
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5">
                   {[
-                    "1-month free trial for your referrals",
+                    "7-day free trial for your referrals",
                     "60-second setup — fewer drop-offs",
                   ].map((t) => (
                     <span
@@ -639,15 +676,15 @@ function AffiliatePageContent() {
                   <div className="mt-3 flex items-end justify-between gap-4">
                     <div>
                       <div className="cx-display cx-num text-[34px] font-bold leading-none">
-                        ${calc.monthly.toLocaleString()}
+                        {market.symbol}{calc.monthly.toLocaleString()}
                         <span className="text-[14px] font-medium text-white/45">/mo</span>
                       </div>
                       <div className="cx-num mt-1.5 text-[12px] font-medium text-white/55">
-                        ${calc.yearly.toLocaleString()} per year
+                        {market.symbol}{calc.yearly.toLocaleString()} per year
                       </div>
                     </div>
                     <div className="cx-num text-right text-[11.5px] leading-relaxed text-white/45">
-                      {refs} × ${plan.price} × 28%
+                      {refs} × {market.symbol}{planPrice} × 28%
                     </div>
                   </div>
                 ) : (
