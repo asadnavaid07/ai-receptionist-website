@@ -481,7 +481,6 @@ function PromoPopupModal({ onDismiss, limitReached = false }: { onDismiss: () =>
               {/* Trust line */}
               <div style={{ display: "flex", gap: 12, marginTop: 10, flexWrap: "wrap" }}>
                 {[
-                  { text: "No credit card" },
                   { text: "Cancel anytime" },
                   { text: "Live in 10 min" },
                 ].map((item) => (
