@@ -125,6 +125,9 @@ const FAQS = [
 
 type Plan = (typeof PLANS)[number];
 
+// Set to true to re-enable the commission structure + earnings estimator section.
+const SHOW_COMMISSION = false;
+
 function AffiliatePageContent() {
   const [refs, setRefs] = useState(20);
   const [plan, setPlan] = useState<Plan>(PLANS[1]);
@@ -498,7 +501,8 @@ function AffiliatePageContent() {
         </div>
       </section>
 
-      {/* ============ COMMISSION ============ */}
+      {/* ============ COMMISSION (hidden — flip SHOW_COMMISSION to restore) ============ */}
+      {SHOW_COMMISSION && (
       <section className="cx-rule">
         <div className="mx-auto max-w-6xl px-6 py-28">
           <div className="mx-auto max-w-2xl text-center">
@@ -667,6 +671,7 @@ function AffiliatePageContent() {
           </p>
         </div>
       </section>
+      )}
 
       {/* ============ WHY CALLACY ============ */}
       <section className="cx-rule">
