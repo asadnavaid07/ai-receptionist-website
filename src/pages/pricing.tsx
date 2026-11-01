@@ -74,11 +74,11 @@ const benefits = [
 const pricingFaqs = [
   {
     question: "How does the free trial work?",
-    answer: "Every new account gets 1 month free, capped at 90 minutes.You'll get full access to all features. After the trial, choose a plan that fits your needs or continue on Pay As You Go."
+    answer: "Every new account gets 1 month free, capped at 90 minutes.You'll get full access to all features. After the trial, choose a plan that fits your needs."
   },
   {
     question: "What counts as a minute?",
-    answer: "Minutes are counted based on actual call duration for both inbound and outbound calls. Calls are rounded up to the nearest minute. Unused monthly minutes don't roll over, but Pay As You Go lets you pay only for what you use."
+    answer: "Minutes are counted based on actual call duration for both inbound and outbound calls. Calls are rounded up to the nearest minute. Unused monthly minutes don't roll over."
   },
   {
     question: "Can I change plans at any time?",
@@ -86,7 +86,7 @@ const pricingFaqs = [
   },
   {
     question: "What happens if I exceed my minutes?",
-    answer: "If you exceed your monthly minutes, calls continue working with overage fees: Starter at $0.12/min, Professional at $0.10/min. We notify you at 80% and 100% of your limit. Pay As You Go has no overage—you pay per minute."
+    answer: "If you exceed your monthly minutes, calls continue working with overage fees: Starter at $0.12/min, Professional at $0.10/min. We notify you at 80% and 100% of your limit."
   },
   {
     question: "Do you offer annual billing?",
@@ -98,11 +98,11 @@ const pricingFaqs = [
   },
   {
     question: "Is there a setup fee?",
-    answer: "No setup fees for Pay As You Go, Starter, and Professional plans. Enterprise plans may have a one-time setup fee depending on customization, often waived with annual contracts."
+    answer: "No setup fees for Starter and Professional plans. Enterprise plans may have a one-time setup fee depending on customization, often waived with annual contracts."
   },
   {
     question: "What kind of support is included?",
-    answer: "Pay As You Go and Starter include email support. Professional includes priority email and chat support. Enterprise includes a dedicated account manager and 24/7 phone support with guaranteed response times."
+    answer: "Starter includes email support. Professional includes priority email and chat support. Enterprise includes a dedicated account manager and 24/7 phone support with guaranteed response times."
   },
   {
     question: "Can I keep my existing phone number?",
@@ -126,147 +126,126 @@ function buildComparisonFeatures(pricing: CountryPricingConfig) {
   return [
   {
     name: "Monthly Minutes",
-    payg: "Pay per use",
     starter: "500",
     professional: "1,800",
     enterprise: "Unlimited"
   },
   {
     name: "Per-Minute Cost",
-    payg: pricing.payg.overageLabel,
     starter: "Included",
     professional: "Included",
     enterprise: "Included"
   },
   {
     name: "AI Agents",
-    payg: "3",
     starter: "3",
     professional: "10",
     enterprise: "Unlimited"
   },
   {
     name: "Concurrent Calls",
-    payg: "2",
     starter: "2",
     professional: "5",
     enterprise: "Unlimited"
   },
   {
     name: "Free Phone Number",
-    payg: "1 included",
     starter: "1 included",
     professional: "1 included",
     enterprise: "1 included"
   },
   {
     name: "NL Workflow Automations",
-    payg: "Not included",
     starter: "2 included",
     professional: "5 included",
     enterprise: "Unlimited"
   },
   {
     name: "Quote Automation",
-    payg: true,
     starter: true,
     professional: true,
     enterprise: true
   },
   {
     name: "Invoice Automation",
-    payg: true,
     starter: true,
     professional: true,
     enterprise: true
   },
   {
     name: "Appointment Booking",
-    payg: true,
     starter: true,
     professional: true,
     enterprise: true
   },
   {
     name: "Analytics Dashboard",
-    payg: "Basic",
     starter: "Basic",
     professional: "Advanced",
     enterprise: "Enterprise Suite"
   },
   {
     name: "Voice Quality",
-    payg: "Standard",
     starter: "Standard",
     professional: "HD",
     enterprise: "Ultra HD"
   },
   {
     name: "API Access",
-    payg: true,
     starter: true,
     professional: true,
     enterprise: true
   },
   {
     name: "Call Recordings",
-    payg: true,
     starter: true,
     professional: true,
     enterprise: true
   },
   {
     name: "Transcriptions",
-    payg: true,
     starter: true,
     professional: true,
     enterprise: true
   },
   {
     name: "Webhook Integrations",
-    payg: false,
     starter: false,
     professional: true,
     enterprise: true
   },
   {
     name: "CRM Integrations",
-    payg: false,
     starter: false,
     professional: true,
     enterprise: true
   },
   {
     name: "Custom Agent Personas",
-    payg: false,
     starter: false,
     professional: true,
     enterprise: true
   },
   {
     name: "White-Label Solution",
-    payg: false,
     starter: false,
     professional: false,
     enterprise: true
   },
   {
     name: "Dedicated Support",
-    payg: false,
     starter: false,
     professional: false,
     enterprise: true
   },
   {
     name: "SLA Guarantees",
-    payg: false,
     starter: false,
     professional: false,
     enterprise: true
   },
   {
     name: "On-Premise Option",
-    payg: false,
     starter: false,
     professional: false,
     enterprise: true
@@ -380,17 +359,9 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
           >
             {[
-              {
-                name: "Pay As You Go",
-                price: pricing.payg.price,
-                period: pricing.payg.period,
-                description: "For occasional use, no commitment.",
-                features: [`1 month free`, `Pay ${pricing.payg.overageLabel} after trial`, "3 AI agents", "2 concurrent calls", "1 free phone number", "Basic analytics", "Email support", "Quote, Invoice & Appointment Automation"],
-                popular: false,
-              },
               {
                 name: "Starter",
                 price: pricing.starter.price,
@@ -501,7 +472,6 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
               <thead>
                 <tr className="border-b border-border">
                   <th className="text-left py-4 px-4 font-semibold">Feature</th>
-                  <th className="text-center py-4 px-4 font-semibold">Pay As You Go</th>
                   <th className="text-center py-4 px-4 font-semibold">Starter</th>
                   <th className="text-center py-4 px-4 font-semibold text-primary">Professional</th>
                   <th className="text-center py-4 px-4 font-semibold">Enterprise</th>
@@ -518,9 +488,6 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
                     data-testid={`row-feature-${index}`}
                   >
                     <td className="py-4 px-4 text-muted-foreground">{feature.name}</td>
-                    <td className="py-4 px-4 text-center">
-                      <FeatureCell value={feature.payg} />
-                    </td>
                     <td className="py-4 px-4 text-center">
                       <FeatureCell value={feature.starter} />
                     </td>
