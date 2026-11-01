@@ -135,7 +135,7 @@ const FAQS = [
 type Plan = (typeof PLANS)[number];
 
 function AffiliatePageContent() {
-  const [refs, setRefs] = useState(14);
+  const [refs, setRefs] = useState(20);
   const [plan, setPlan] = useState<Plan>(PLANS[1]);
   const [market, setMarket] = useState<(typeof MARKETS)[number]>(MARKETS[1]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -596,7 +596,7 @@ function AffiliatePageContent() {
               </div>
             </div>
 
-            <div className="mt-7 grid items-center gap-8 lg:grid-cols-[1fr_360px]">
+            <div className="mt-7 grid items-stretch gap-8 lg:grid-cols-[1fr_360px]">
               {/* Controls */}
               <div>
                 <div className="flex items-center justify-between">
@@ -665,7 +665,7 @@ function AffiliatePageContent() {
               </div>
 
               {/* Result */}
-              <div className="cx-dark-panel rounded-xl p-5 text-white">
+              <div className="cx-dark-panel flex flex-col justify-center rounded-xl p-5 text-white">
                 <div className="flex items-center justify-between text-[11px] font-medium text-white/50">
                   <span>
                     Flat <span className="font-bold text-white">28%</span> · recurring
