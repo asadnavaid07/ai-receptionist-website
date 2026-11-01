@@ -36,49 +36,6 @@ const PLANS = [
   { name: "Enterprise", price: null },
 ] as const;
 
-const PACKAGES = [
-  {
-    name: "Starter",
-    price: "$149",
-    suffix: "/mo",
-    blurb: "For solo operators who need every call answered.",
-    earn: "$41.72",
-    earnSuffix: "/mo per referral",
-    features: [
-      { icon: PhoneCall, text: "24/7 AI call answering" },
-      { icon: MessageSquareText, text: "Text & email responses" },
-      { icon: CalendarCheck2, text: "Smart bookings" },
-    ],
-  },
-  {
-    name: "Professional",
-    price: "$349",
-    suffix: "/mo",
-    blurb: "The full front desk — our most referred plan.",
-    earn: "$97.72",
-    earnSuffix: "/mo per referral",
-    featured: true,
-    features: [
-      { icon: Check, text: "Everything in Starter" },
-      { icon: FileText, text: "Quotes & invoices" },
-      { icon: Database, text: "Built-in Callacy CRM" },
-      { icon: Share2, text: "Social posting" },
-    ],
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    suffix: "",
-    blurb: "For multi-location teams and franchises.",
-    earn: "28%",
-    earnSuffix: "of every custom deal",
-    features: [
-      { icon: Check, text: "Everything in Professional" },
-      { icon: Building2, text: "Multi-location support" },
-      { icon: Headset, text: "Priority onboarding" },
-    ],
-  },
-];
 
 const INDUSTRIES = [
   "Trades",
@@ -576,7 +533,7 @@ function AffiliatePageContent() {
         </div>
       </section>
 
-      {/* ============ COMMISSION / PACKAGES ============ */}
+      {/* ============ COMMISSION ============ */}
       <section className="cx-rule">
         <div className="mx-auto max-w-6xl px-6 py-28">
           <div className="mx-auto max-w-2xl text-center">
@@ -590,68 +547,7 @@ function AffiliatePageContent() {
             </p>
           </div>
 
-          <div className="mt-16 grid items-stretch gap-5 md:grid-cols-3">
-            {PACKAGES.map((p) => (
-              <div
-                key={p.name}
-                className={
-                  p.featured
-                    ? "cx-card cx-tier-featured relative flex flex-col rounded-2xl p-9 md:-my-3 md:py-12"
-                    : "cx-card cx-card-hover flex flex-col rounded-2xl p-9"
-                }
-              >
-                {p.featured && (
-                  <span className="cx-display absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#d21323] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_6px_16px_-4px_rgba(210,19,35,0.5)]">
-                    Most referred
-                  </span>
-                )}
-                <div className="flex items-baseline justify-between">
-                  <h3 className="cx-display text-[17px] font-bold">{p.name}</h3>
-                  <span className="cx-display cx-num text-[15px] font-bold text-[#6f6a62]">
-                    {p.price}
-                    <span className="text-[12px] font-medium text-[#a39d93]">{p.suffix}</span>
-                  </span>
-                </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#a39d93]">{p.blurb}</p>
-
-                <div className="mt-6 rounded-xl bg-[#d21323]/[0.05] px-5 py-4 ring-1 ring-[#d21323]/12">
-                  <div className="cx-display text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#6f6a62]">
-                    You earn
-                  </div>
-                  <div className="mt-1.5 flex items-baseline gap-2">
-                    <span className="cx-display cx-num text-[34px] font-bold leading-none text-[#d21323]">
-                      {p.earn}
-                    </span>
-                    <span className="text-[12.5px] font-medium text-[#6f6a62]">{p.earnSuffix}</span>
-                  </div>
-                </div>
-
-                <ul className="mt-7 space-y-3 border-t border-[#1b1815]/8 pt-7">
-                  {p.features.map((f) => (
-                    <li key={f.text} className="flex items-center gap-3 text-[14px] text-[#4a463f]">
-                      <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md bg-[#d21323]/[0.07] text-[#d21323]">
-                        <f.icon className="h-3 w-3" strokeWidth={2.5} />
-                      </span>
-                      {f.text}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <p className="cx-display mx-auto mt-12 flex max-w-xl items-center justify-center gap-2.5 text-center text-[13px] font-semibold text-[#6f6a62]">
-            <Sparkles className="h-4 w-4 text-[#d21323]" />
-            Commission is recurring — you earn on every payment your referral makes, for as long as
-            they stay.
-          </p>
-        </div>
-      </section>
-
-      {/* ============ EARNINGS CALCULATOR ============ */}
-      <section className="cx-rule bg-[#f5f2ec]/60">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="cx-card rounded-2xl p-6 md:p-8">
+          <div className="cx-card mt-14 rounded-2xl p-6 md:p-8">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
               <div>
                 <p className="cx-eyebrow">Earnings estimator</p>
@@ -772,6 +668,13 @@ function AffiliatePageContent() {
               </div>
             </div>
           </div>
+
+
+          <p className="cx-display mx-auto mt-12 flex max-w-xl items-center justify-center gap-2.5 text-center text-[13px] font-semibold text-[#6f6a62]">
+            <Sparkles className="h-4 w-4 text-[#d21323]" />
+            Commission is recurring — you earn on every payment your referral makes, for as long as
+            they stay.
+          </p>
         </div>
       </section>
 
