@@ -42,14 +42,14 @@ function write(routePath, title, description) {
 const routes = [
   // ── Landing pages ──────────────────────────────────────────────────────────
   ['/us', 'Callacy | AI Receptionist for Every Business, 24/7', 'Callacy is an affordable virtual answering service that picks up every business call in a natural human voice, books appointments, and runs on autopilot.'],
-  ['/uk', 'AI Phone Agents for UK Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to UK businesses. Handle inbound & outbound calls 24/7. Plans from £69/month excl. VAT.'],
-  ['/au', 'AI Phone Agents for Australian Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to Australian businesses. Handle inbound & outbound calls 24/7. Plans from A$129/month excl. GST.'],
-  ['/nz', 'AI Phone Agents for New Zealand Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to New Zealand businesses. Handle inbound & outbound calls 24/7. Plans from NZ$139/month excl. GST.'],
-  ['/ca', 'AI Phone Agents for Canadian Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to Canadian businesses. Handle inbound & outbound calls 24/7. Plans from C$119/month excl. taxes.'],
+  ['/uk', 'AI Phone Agents for UK Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to UK businesses. Handle inbound & outbound calls 24/7. Plans from £99/month excl. VAT.'],
+  ['/au', 'AI Phone Agents for Australian Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to Australian businesses. Handle inbound & outbound calls 24/7. Plans from A$149/month excl. GST.'],
+  ['/nz', 'AI Phone Agents for New Zealand Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to New Zealand businesses. Handle inbound & outbound calls 24/7. Plans from NZ$149/month excl. GST.'],
+  ['/ca', 'AI Phone Agents for Canadian Businesses | Callacy AI', 'Callacy AI brings intelligent AI phone agents to Canadian businesses. Handle inbound & outbound calls 24/7. Plans from C$149/month excl. taxes.'],
 
   // ── Core pages ─────────────────────────────────────────────────────────────
   ['/pricing',    'Pricing | Callacy AI Phone Agent Plans', 'Simple, transparent pricing for AI phone agents. Start free, scale as you grow. Plans for every business size.'],
-  ['/au/pricing', 'Pricing | Callacy AI Phone Agent Plans', 'Simple, transparent pricing for AI phone agents in Australia. Plans from A$129/month excl. GST.'],
+  ['/au/pricing', 'Pricing | Callacy AI Phone Agent Plans', 'Simple, transparent pricing for AI phone agents in Australia. Plans from A$149/month excl. GST.'],
   ['/about',      'About Callacy | AI Phone Agent Company', 'Learn about Callacy — the team building human-like AI voice agents that help businesses never miss a call.'],
   ['/au/about',   'About Callacy | AI Phone Agent Company', 'Learn about Callacy — the team building human-like AI voice agents that help businesses never miss a call.'],
   ['/contact-us', 'Contact Callacy | Get in Touch', 'Contact the Callacy team. We help businesses set up AI phone agents that answer every call, 24/7.'],

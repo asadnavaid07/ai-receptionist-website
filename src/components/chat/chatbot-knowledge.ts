@@ -595,7 +595,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "budget",
     ],
     answer:
-      "US pricing:\n\n- **Pay As You Go** — $0.25/min, no monthly commitment\n- **Starter** — $89/month ($74/month billed annually), ~200 included minutes\n- **Professional** — $249/month ($207/month annually), ~600 included minutes\n- **Enterprise** — custom, unlimited agents and dedicated support\n\n**First month free** on all plans, capped at 90 minutes.",
+      "US pricing:\n\n- **Starter** — $99/month ($83/month billed annually), 500 included minutes\n- **Professional** — $249/month ($207/month annually), 1,800 included minutes\n- **Enterprise** — custom, unlimited agents and dedicated support\n\n**First month free** on all plans, capped at 90 minutes.",
     links: [{ label: "Full pricing", href: "/pricing" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -612,7 +612,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "australian dollars",
     ],
     answer:
-      "Australian pricing:\n\n- **Pay As You Go** — AUD $0.39/min\n- **Starter** — AUD $139/month\n- **Professional** — AUD $389/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "Australian pricing:\n\n- **Starter** — AUD $149/month\n- **Professional** — AUD $349/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
     links: [{ label: "AU pricing", href: "/pricing?country=au" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -629,7 +629,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "price in uk",
     ],
     answer:
-      "UK pricing:\n\n- **Pay As You Go** — £0.20/min\n- **Starter** — £69/month\n- **Professional** — £199/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "UK pricing:\n\n- **Starter** — £99/month\n- **Professional** — £249/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
     links: [{ label: "UK pricing", href: "/pricing?country=uk" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -639,7 +639,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
     category: "pricing",
     keywords: ["nzd", "new zealand pricing", "nz price", "price in new zealand"],
     answer:
-      "New Zealand pricing:\n\n- **Pay As You Go** — NZD $0.43/min\n- **Starter** — NZD $149/month\n- **Professional** — NZD $429/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "New Zealand pricing:\n\n- **Starter** — NZD $149/month\n- **Professional** — NZD $349/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
     links: [{ label: "NZ pricing", href: "/pricing?country=nz" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -649,7 +649,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
     category: "pricing",
     keywords: ["cad", "canadian pricing", "canada price", "price in canada"],
     answer:
-      "Canadian pricing:\n\n- **Pay As You Go** — CAD $0.34/min\n- **Starter** — CAD $119/month\n- **Professional** — CAD $339/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
+      "Canadian pricing:\n\n- **Starter** — CAD $149/month\n- **Professional** — CAD $349/month\n- **Enterprise** — custom pricing\n\n**First month free**, capped at 90 minutes.",
     links: [{ label: "CA pricing", href: "/pricing?country=ca" }],
     followUps: ["free-trial", "enterprise", "minutes"],
   },
@@ -692,7 +692,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "how is it billed",
     ],
     answer:
-      "Plans include a monthly minute allowance — roughly 200 minutes on Starter and 600 on Professional (US). Usage beyond that is billed per minute at your plan's rate, and Pay As You Go is per-minute only with no monthly commitment.\n\nUsage is visible in the dashboard in real time.",
+      "Plans include a monthly minute allowance — 500 minutes on Starter and 1,800 on Professional. Usage beyond that is billed per minute at your plan's overage rate.\n\nUsage is visible in the dashboard in real time.",
     links: [{ label: "Pricing details", href: "/pricing" }],
     followUps: ["pricing", "cancel", "enterprise"],
   },
@@ -711,7 +711,7 @@ export const KNOWLEDGE_BASE: KbEntry[] = [
       "notice period",
     ],
     answer:
-      "Plans are monthly, and Pay As You Go has no monthly commitment at all — you only pay for minutes used. Annual billing is available on Starter and Professional at a discount.\n\nFor specifics on your account, [our team](/contact-us) can confirm in writing.",
+      "Plans are monthly with no lock-in contracts — you can change or cancel at any time. Annual billing is available on Starter and Professional at a discount.\n\nFor specifics on your account, [our team](/contact-us) can confirm in writing.",
     links: [
       { label: "Terms", href: "/terms" },
       { label: "Contact us", href: "/contact-us" },
