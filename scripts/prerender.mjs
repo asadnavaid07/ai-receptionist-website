@@ -54,6 +54,7 @@ const routes = [
   ['/au/about',   'About Callacy | AI Phone Agent Company', 'Learn about Callacy — the team building human-like AI voice agents that help businesses never miss a call.'],
   ['/contact-us', 'Contact Callacy | Get in Touch', 'Contact the Callacy team. We help businesses set up AI phone agents that answer every call, 24/7.'],
   ['/au/contact', 'Contact Callacy | Get in Touch', 'Contact the Callacy team. We help businesses set up AI phone agents that answer every call, 24/7.'],
+  ['/affiliates', 'Callacy Affiliate Program | Earn 28% Recurring Commission', 'Join the Callacy affiliate program and earn up to 28% recurring commission on every referral. No cap, 48-hour approval, outreach tools included.'],
   ['/careers',    'Careers at Callacy | Join Our Team', 'Join the Callacy team and help build the future of AI-powered business communication.'],
   ['/docs',       'Callacy API Docs | AI Voice Agent Developer Reference', 'Comprehensive documentation for the Callacy AI platform — API reference, agent configuration, campaigns, appointments, contacts CRM, and automation workflows.'],
   ['/au/docs',    'Callacy API Docs | AI Voice Agent Developer Reference', 'Comprehensive documentation for the Callacy AI platform — API reference, agent configuration, campaigns, appointments, contacts CRM, and automation workflows.'],

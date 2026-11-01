@@ -16,6 +16,7 @@ const HowItWorksPage            = lazy(() => import("@/pages/how-it-works"));
 const ComparisonPage            = lazy(() => import("@/pages/comparison"));
 const AboutPage                 = lazy(() => import("@/pages/about"));
 const CareersPage               = lazy(() => import("@/pages/careers"));
+const AffiliatesPage            = lazy(() => import("@/pages/affiliates"));
 const ContactPage               = lazy(() => import("@/pages/contact"));
 const CaseStudiesPage           = lazy(() => import("@/pages/case-studies"));
 const TestimonialsPage          = lazy(() => import("@/pages/testimonials"));
@@ -744,6 +745,7 @@ export default function App() {
           <Route path="/case-studies/david-lavender-callacy">{() => <DavidLavenderCaseStudy />}</Route>
           <Route path="/testimonials">{() => <TestimonialsPage />}</Route>
           <Route path="/case-studies">{() => <CaseStudiesPage />}</Route>
+          <Route path="/affiliates">{() => <AffiliatesPage />}</Route>
           <Route path="/careers">{() => <CareersPage />}</Route>
           <Route path="/au/careers">{() => <CareersPage />}</Route>
           <Route path="/au/contact">{() => <ContactPage />}</Route>

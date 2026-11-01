@@ -1,0 +1,289 @@
+/* Premium polish for the Callacy affiliate page — scoped, self-contained */
+
+.cx-root {
+  --cx-ink: #1b1815;
+  --cx-muted: #6f6a62;
+  --cx-faint: #a39d93;
+  --cx-red: #d21323;
+  --cx-red-deep: #a80e1c;
+  --cx-paper: #fbfaf7;
+  --cx-cream: #f5f2ec;
+  --cx-line: rgba(27, 24, 21, 0.09);
+}
+
+.cx-root {
+  background: var(--cx-paper);
+  color: var(--cx-ink);
+}
+
+/* Fine paper grain over the whole page */
+.cx-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.cx-display {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.cx-body {
+  font-family: "Manrope", sans-serif;
+}
+
+.cx-eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cx-red);
+}
+
+/* Red gradient display accent */
+.cx-red-grad {
+  background: linear-gradient(115deg, #d21323 10%, #f04a3a 55%, #d21323 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary CTA */
+.cx-btn-primary {
+  position: relative;
+  background: linear-gradient(180deg, #e01a2b 0%, #c1101f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(27, 24, 21, 0.12),
+    0 14px 30px -10px rgba(210, 19, 35, 0.5);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
+}
+.cx-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 4px rgba(27, 24, 21, 0.1),
+    0 20px 40px -12px rgba(210, 19, 35, 0.55);
+}
+.cx-btn-primary:active {
+  transform: translateY(0);
+}
+
+.cx-btn-ghost {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
+}
+.cx-btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: rgba(27, 24, 21, 0.25);
+  background: #fff;
+}
+
+/* Elevated card */
+.cx-card {
+  background: #fff;
+  border: 1px solid var(--cx-line);
+  box-shadow:
+    0 1px 2px rgba(27, 24, 21, 0.04),
+    0 12px 32px -18px rgba(27, 24, 21, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+}
+.cx-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(210, 19, 35, 0.25);
+  box-shadow:
+    0 2px 4px rgba(27, 24, 21, 0.05),
+    0 24px 48px -20px rgba(210, 19, 35, 0.2);
+}
+
+/* Featured tier card */
+.cx-tier-featured {
+  border: 1px solid rgba(210, 19, 35, 0.45);
+  box-shadow:
+    0 1px 2px rgba(27, 24, 21, 0.05),
+    0 24px 60px -20px rgba(210, 19, 35, 0.32);
+}
+
+/* Dark result panel */
+.cx-dark-panel {
+  background:
+    radial-gradient(120% 140% at 20% 0%, rgba(210, 19, 35, 0.16) 0%, transparent 55%),
+    linear-gradient(160deg, #211d19 0%, #14110e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 48px -20px rgba(20, 17, 14, 0.5);
+}
+
+/* Inputs */
+.cx-input {
+  background: #fdfcf9;
+  border: 1px solid rgba(27, 24, 21, 0.14);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.cx-input:hover {
+  border-color: rgba(27, 24, 21, 0.28);
+}
+.cx-input:focus {
+  background: #fff;
+  border-color: var(--cx-red);
+  box-shadow: 0 0 0 4px rgba(210, 19, 35, 0.12);
+  outline: none;
+}
+
+/* Range slider */
+.cx-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--cx-red) 0%,
+    var(--cx-red) var(--fill, 30%),
+    rgba(27, 24, 21, 0.1) var(--fill, 30%),
+    rgba(27, 24, 21, 0.1) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.cx-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--cx-red);
+  box-shadow: 0 2px 8px rgba(210, 19, 35, 0.35);
+  transition: transform 0.15s ease;
+}
+.cx-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.cx-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--cx-red);
+  box-shadow: 0 2px 8px rgba(210, 19, 35, 0.35);
+}
+
+/* Entrance motion — transform/opacity only */
+@keyframes cx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cx-rise {
+  animation: cx-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cx-rise-1 { animation-delay: 0.05s; }
+.cx-rise-2 { animation-delay: 0.15s; }
+.cx-rise-3 { animation-delay: 0.25s; }
+.cx-rise-4 { animation-delay: 0.35s; }
+.cx-rise-5 { animation-delay: 0.45s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-rise { animation: none; }
+  .cx-card-hover:hover, .cx-btn-primary:hover, .cx-btn-ghost:hover { transform: none; }
+}
+
+/* Earnings number transition */
+.cx-num {
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.2s ease;
+}
+
+/* FAQ open animation */
+@keyframes cx-faq {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cx-faq-open {
+  animation: cx-faq 0.3s ease both;
+}
+
+/* Industries marquee */
+.cx-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+.cx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cx-marquee 36s linear infinite;
+}
+.cx-marquee:hover .cx-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes cx-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-marquee-track {
+    animation: none;
+  }
+}
+
+/* Soft red halo behind the hero stats card */
+.cx-halo {
+  position: relative;
+}
+.cx-halo::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  border-radius: 28px;
+  background: radial-gradient(
+    60% 90% at 50% 50%,
+    rgba(210, 19, 35, 0.1),
+    transparent 70%
+  );
+  filter: blur(8px);
+}
+
+/* Hairline section rule with red tick */
+.cx-rule {
+  position: relative;
+  border-top: 1px solid var(--cx-line);
+}
+.cx-rule::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 1px;
+  background: var(--cx-red);
+  opacity: 0.6;
+}
