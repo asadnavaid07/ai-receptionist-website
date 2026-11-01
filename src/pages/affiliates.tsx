@@ -21,7 +21,6 @@ import {
   Share2,
   Building2,
   Sparkles,
-  Wrench,
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
 import "./affiliates.css";
@@ -100,12 +99,6 @@ const OUTREACH_CHANNELS = [
   },
 ];
 
-const PROVIDED_TOOLS = [
-  { icon: PhoneOutgoing, text: "Power dialer with local caller-ID numbers" },
-  { icon: Mail, text: "Cold-email platform with warmed-up domains" },
-  { icon: Database, text: "Verified lead lists of businesses in your niche" },
-  { icon: Share2, text: "Social templates and a posting scheduler" },
-];
 
 const FAQS = [
   {
@@ -140,8 +133,8 @@ function AffiliatePageContent() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [toolsMode, setToolsMode] = useState<"own" | "callacy">("own");
   const [ownTools, setOwnTools] = useState<string[]>(["dialer"]);
+  const [strengthsLen, setStrengthsLen] = useState(0);
 
   const planPrice =
     plan.key === "Enterprise" ? null : market.prices[plan.key as "Starter" | "Professional"];
@@ -182,19 +175,41 @@ function AffiliatePageContent() {
         setSubmitting(true);
         try {
           const fd = new FormData(e.currentTarget);
-          fd.set("outreachTools", toolsMode);
-          fd.set("channels", JSON.stringify(toolsMode === "own" ? ownTools : []));
+          fd.set("channels", JSON.stringify(ownTools));
           const res = await fetch("/api/affiliate-apply", { method: "POST", body: fd });
           if (res.status === 201) {
             setSubmitted(true);
           } else if (res.status === 409) {
             setSubmitError("You already have an application under review.");
           } else {
-            const data = await res.json().catch(() => ({} as { error?: string }));
+            const data = await res.json().catch(
+              () => ({} as { error?: string; details?: Record<string, { _errors?: string[] }> }),
+            );
+            const fieldLabels: Record<string, string> = {
+              fullName: "Name",
+              email: "Email",
+              phone: "Phone",
+              website: "Website or social profile",
+              audienceSize: "Clients per month",
+              promoteHow: "Your strengths",
+              channels: "Channels",
+            };
+            let detail: string | null = null;
+            if (data.details) {
+              const entries = Object.entries(data.details) as [string, { _errors?: string[] }][];
+              for (const [field, info] of entries) {
+                const msg = info?._errors?.[0];
+                if (field !== "_errors" && msg) {
+                  detail = `${fieldLabels[field] ?? field}: ${msg}`;
+                  break;
+                }
+              }
+            }
             setSubmitError(
-              typeof data.error === "string" && data.error
-                ? data.error
-                : "Something went wrong submitting your application. Please try again.",
+              detail ??
+                (typeof data.error === "string" && data.error && data.error !== "Invalid input"
+                  ? data.error
+                  : "Something went wrong submitting your application. Please try again."),
             );
           }
         } catch {
@@ -218,8 +233,8 @@ function AffiliatePageContent() {
         <input required name="email" type="email" autoComplete="email" placeholder="sarah@example.com" className={inputCls} />
       </div>
       <div>
-        <label className={labelCls}>Phone</label>
-        <input name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 1234" className={inputCls} />
+        <label className={labelCls}>Phone *</label>
+        <input required name="phone" type="tel" autoComplete="tel" minLength={5} placeholder="+1 555 000 1234" className={inputCls} />
       </div>
       <div className="sm:col-span-2">
         <label className={labelCls}>Website or main social profile *</label>
@@ -235,71 +250,10 @@ function AffiliatePageContent() {
         </select>
       </div>
 
-      {/* Tools access */}
+      {/* Channels */}
       <div className="sm:col-span-2">
-        <label className={labelCls}>Outreach tools</label>
-        <p className="-mt-1 mb-2.5 text-[12px] leading-snug text-[#a39d93]">
-          How will you reach business owners? Use your own stack, or let us equip you.
-        </p>
-        <div className="grid gap-2.5 sm:grid-cols-2">
-          <button
-            type="button"
-            onClick={() => setToolsMode("own")}
-            className={
-              toolsMode === "own"
-                ? "rounded-xl border border-[#d21323] bg-[#d21323]/[0.05] px-4 py-3.5 text-left ring-1 ring-[#d21323]/25 transition"
-                : "rounded-xl border border-[#1b1815]/12 bg-[#fdfcf9] px-4 py-3.5 text-left transition hover:border-[#1b1815]/30"
-            }
-          >
-            <span className="flex items-center gap-2.5">
-              <Wrench
-                className={`h-4 w-4 ${toolsMode === "own" ? "text-[#d21323]" : "text-[#a39d93]"}`}
-              />
-              <span
-                className={`text-[13.5px] font-bold ${
-                  toolsMode === "own" ? "text-[#d21323]" : "text-[#1b1815]"
-                }`}
-              >
-                I have my own tools
-              </span>
-            </span>
-            <span className="mt-1 block pl-[26px] text-[12px] leading-snug text-[#a39d93]">
-              Cold calling, email, socials, ads &amp; more
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setToolsMode("callacy")}
-            className={
-              toolsMode === "callacy"
-                ? "rounded-xl border border-[#d21323] bg-[#d21323]/[0.05] px-4 py-3.5 text-left ring-1 ring-[#d21323]/25 transition"
-                : "rounded-xl border border-[#1b1815]/12 bg-[#fdfcf9] px-4 py-3.5 text-left transition hover:border-[#1b1815]/30"
-            }
-          >
-            <span className="flex items-center gap-2.5">
-              <Sparkles
-                className={`h-4 w-4 ${toolsMode === "callacy" ? "text-[#d21323]" : "text-[#a39d93]"}`}
-              />
-              <span
-                className={`text-[13.5px] font-bold ${
-                  toolsMode === "callacy" ? "text-[#d21323]" : "text-[#1b1815]"
-                }`}
-              >
-                Callacy provides tools
-              </span>
-            </span>
-            <span className="mt-1 block pl-[26px] text-[12px] leading-snug text-[#a39d93]">
-              Dialer, email platform &amp; lead lists included
-            </span>
-          </button>
-        </div>
-
-        {toolsMode === "own" && (
-          <div className="mt-3">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#a39d93]">
-              Select the channels you use
-            </p>
-            <div className="grid gap-2 sm:grid-cols-2">
+        <label className={labelCls}>Which channels do you use?</label>
+        <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
               {OUTREACH_CHANNELS.map((c) => {
                 const active = ownTools.includes(c.id);
                 return (
@@ -346,41 +300,35 @@ function AffiliatePageContent() {
                   </button>
                 );
               })}
-            </div>
-          </div>
-        )}
+        </div>
 
-        {toolsMode === "callacy" && (
-          <div className="mt-3 rounded-xl border border-[#d21323]/20 bg-[#d21323]/[0.03] p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d21323]">
-              Included free for approved affiliates
-            </p>
-            <ul className="mt-2.5 space-y-2">
-              {PROVIDED_TOOLS.map((t) => (
-                <li key={t.text} className="flex items-center gap-2.5 text-[12.5px] font-medium text-[#4a453e]">
-                  <t.icon className="h-3.5 w-3.5 shrink-0 text-[#d21323]" />
-                  {t.text}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 border-t border-[#d21323]/10 pt-2.5 text-[11.5px] leading-snug text-[#a39d93]">
-              No tool costs, no setup — we activate everything when your application is approved.
-            </p>
-          </div>
-        )}
       </div>
+
 
       {/* Strengths */}
       <div className="sm:col-span-2">
-        <label className={labelCls}>Your strengths *</label>
+        <div className="flex items-baseline justify-between gap-3">
+          <label className={labelCls}>Your strengths *</label>
+          <span
+            className={`text-[11px] font-semibold tabular-nums ${
+              strengthsLen >= 1000 ? "text-[#d21323]" : "text-[#a39d93]"
+            }`}
+          >
+            {strengthsLen}/1000
+          </span>
+        </div>
         <textarea
           required
           name="strengths"
           rows={4}
-          maxLength={2000}
-          placeholder="Explain your strengths and what you can achieve in sales for Callacy…"
+          maxLength={1000}
+          onChange={(e) => setStrengthsLen(e.target.value.length)}
+          placeholder="In 1–2 sentences: how will you bring Callacy to new clients?"
           className={`${inputCls} resize-y`}
         />
+        <p className="mt-1.5 text-[11.5px] leading-snug text-[#a39d93]">
+          Maximum 1,000 characters — keep it short and specific.
+        </p>
       </div>
 
       <label className="flex items-start gap-3 text-[12.5px] leading-relaxed text-[#6f6a62] sm:col-span-2">

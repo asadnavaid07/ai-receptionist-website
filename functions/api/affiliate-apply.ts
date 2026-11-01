@@ -135,7 +135,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const phone = str("phone");
   const website = str("website");
   const audienceSize = AUDIENCE_LABELS[str("audienceSize")] ?? null;
-  const strengths = str("strengths").slice(0, 2000);
+  // Form enforces a 1,000-char cap; note the intake schema's own promoteHow
+  // limit (currently 120) still applies upstream and is surfaced to the user.
+  const strengths = str("strengths").slice(0, 1000);
   const outreachTools = str("outreachTools") === "callacy" ? "callacy" : "own";
 
   let channels: string[] = [];
