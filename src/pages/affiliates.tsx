@@ -165,8 +165,8 @@ function AffiliatePageContent() {
       </div>
       <h3 className="cx-display mt-6 text-[24px] font-bold">Application received</h3>
       <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-[#6f6a62]">
-        Thanks for applying. Our partnerships team will review your application and CV, and get back
-        to you within 48 hours.
+        Thanks for applying. Our partnerships team personally reviews every application and will get
+        back to you by email.
       </p>
     </div>
   ) : (
@@ -398,7 +398,7 @@ function AffiliatePageContent() {
               </p>
 
               <div className="cx-rise cx-rise-4 mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-                {["No cap on earnings", "Same rate on every package", "48-hour approval"].map(
+                {["No cap on earnings", "Same rate on every package", "Free to join"].map(
                   (t) => (
                     <span
                       key={t}
@@ -478,7 +478,7 @@ function AffiliatePageContent() {
                 Become a Callacy affiliate
               </h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-[#6f6a62]">
-                Two minutes to apply. Most applications are reviewed within 48 hours.
+                Two minutes to apply. Every application is reviewed by our partnerships team.
               </p>
               <div className="mt-6 border-t border-[#1b1815]/8 pt-6">{formBody}</div>
             </div>
@@ -813,7 +813,7 @@ export default function Affiliates() {
   return (
     <PublicPageLayout
       title="Affiliate Program – Earn Recurring Commission"
-      description="Join the Callacy affiliate program. Earn recurring commission on every referral — no cap, 48-hour approval."
+      description="Join the Callacy affiliate program. Earn recurring commission on every referral — free to join, no cap on earnings."
     >
       <AffiliatePageContent />
     </PublicPageLayout>
