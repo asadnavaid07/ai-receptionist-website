@@ -107,7 +107,7 @@ const FAQS = [
   },
   {
     q: "How does the commission work?",
-    a: "You earn commission on every package — Starter, Professional, and Enterprise — plus recurring commission for as long as your referral stays on a paid plan. The rate is the same for every affiliate: no tiers, no negotiations.",
+    a: "You earn up to 28% on every package — Starter, Professional, and Enterprise — plus recurring commission for as long as your referral stays on a paid plan. The rate is the same for every affiliate: no tiers, no negotiations.",
   },
   {
     q: "How do I get paid?",
@@ -126,7 +126,7 @@ const FAQS = [
 type Plan = (typeof PLANS)[number];
 
 // Set to true to re-enable the commission structure + earnings estimator section.
-const SHOW_COMMISSION = false;
+const SHOW_COMMISSION = true;
 
 function AffiliatePageContent() {
   const [refs, setRefs] = useState(20);
@@ -388,7 +388,7 @@ function AffiliatePageContent() {
               </span>
 
               <h1 className="cx-rise cx-rise-2 cx-display mt-7 text-[44px] font-bold leading-[1.05] md:text-[58px]">
-                Earn <span className="cx-red-grad">recurring commission</span> on every referral
+                Earn up to <span className="cx-red-grad">28% commission</span> on every referral
               </h1>
 
               <p className="cx-rise cx-rise-3 mt-6 max-w-lg text-[16.5px] leading-relaxed text-[#6f6a62]">
@@ -398,7 +398,7 @@ function AffiliatePageContent() {
               </p>
 
               <div className="cx-rise cx-rise-4 mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-                {["No cap on earnings", "Same rate on every package", "Free to join"].map(
+                {["No cap on earnings", "Same 28% on every package", "Free to join"].map(
                   (t) => (
                     <span
                       key={t}
@@ -413,7 +413,7 @@ function AffiliatePageContent() {
 
               <div className="cx-rise cx-rise-5 cx-card cx-halo mt-10 grid max-w-xl grid-cols-1 divide-y divide-[#1b1815]/8 rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {[
-                  { top: "Recurring", bottom: "commission on every package" },
+                  { top: "Up to 28%", bottom: "plus recurring commission" },
                   { top: "Lifetime", bottom: "earn for as long as they stay" },
                   { top: "No cap", bottom: "on total earnings" },
                 ].map((s) => (
@@ -447,7 +447,7 @@ function AffiliatePageContent() {
                     {
                       icon: Megaphone,
                       title: "Promote your link anywhere",
-                      text: "Socials, newsletters, ads or events — every paid signup through your link earns you commission.",
+                      text: "Socials, newsletters, ads or events — every paid signup through your link earns 28%.",
                     },
                   ].map((w) => (
                     <li key={w.title} className="flex items-start gap-3.5">
@@ -812,8 +812,8 @@ function AffiliatePageContent() {
 export default function Affiliates() {
   return (
     <PublicPageLayout
-      title="Affiliate Program – Earn Recurring Commission"
-      description="Join the Callacy affiliate program. Earn recurring commission on every referral — free to join, no cap on earnings."
+      title="Affiliate Program – Earn 28% Recurring Commission"
+      description="Join the Callacy affiliate program. Earn up to 28% recurring commission on every referral — free to join, no cap on earnings."
     >
       <AffiliatePageContent />
     </PublicPageLayout>
