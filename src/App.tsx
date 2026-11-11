@@ -31,6 +31,7 @@ const TermsPage                 = lazy(() => import("@/pages/terms"));
 const USTermsPage               = lazy(() => import("@/pages/usterms"));
 const SecurityPage              = lazy(() => import("@/pages/security"));
 const GDPRPage                  = lazy(() => import("@/pages/gdpr"));
+const AccountDeletionPage       = lazy(() => import("@/pages/account-deletion"));
 const CookiesPage               = lazy(() => import("@/pages/cookies"));
 const DocsPage                  = lazy(() => import("@/pages/docs"));
 const USDocsPage                  = lazy(() => import("@/pages/usdocs"));
@@ -761,6 +762,7 @@ export default function App() {
           <Route path="/au/gdpr">{() => <GDPRPage />}</Route>
           <Route path="/au/cookies">{() => <CookiesPage />}</Route>
           <Route path="/terms">{() => <USTermsPage />}</Route>
+          <Route path="/account-deletion">{() => <AccountDeletionPage />}</Route>
 
           {/* Docs Viewports */}
           <Route path="/docs">{() => <USDocsPage     />}</Route>

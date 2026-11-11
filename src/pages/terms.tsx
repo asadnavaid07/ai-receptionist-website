@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import {
   FileText, AlertCircle, CreditCard, Ban, Scale, Mail,
-  Shield, Phone, Cpu, Building2, Globe, Zap, Users, Lock, RefreshCw
+  Shield, Phone, Cpu, Building2, Globe, Zap, Users, Lock, RefreshCw, UserX
 } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
 
@@ -312,6 +312,27 @@ const sections: TermSection[] = [
       {
         heading: "International Users",
         text: "If you access the Platform from outside Australia, you do so at your own initiative and are responsible for compliance with local laws. These Terms do not limit any rights that cannot be excluded under the laws of your jurisdiction."
+      },
+    ]
+  },
+  {
+    icon: UserX, title: "Account Deletion & Closure", color: "from-red-500 to-rose-600",
+    content: [
+      {
+        heading: "Verified Deletion Requests",
+        text: "You may submit a verified request for permanent account deletion through Account Settings \u2192 Delete Account in the Callacy app or through our Account Deletion page. We process verified requests within 30 days and confirm when processing is complete."
+      },
+      {
+        heading: "Deletion Is Not Sign-Out or Cancellation",
+        text: "Account deletion is distinct from signing out, uninstalling the app, temporarily disabling an account, or cancelling a subscription. Until your request has been processed, do not assume that your account, connected services or subscriptions have already been closed."
+      },
+      {
+        heading: "Store-Billed Subscriptions (Apple & Google Play)",
+        text: "If a subscription is billed by Apple or Google Play, submitting an account-deletion request does not itself cancel the store-managed subscription. You can manage those subscriptions through Apple (apps.apple.com/account/subscriptions) or Google Play (play.google.com/store/account/subscriptions). You may still initiate account deletion without first cancelling a store-managed subscription."
+      },
+      {
+        heading: "Callacy-Billed Subscriptions & Refunds",
+        text: "For subscriptions billed directly by Callacy, billing and connected services are reviewed as part of account closure. Deletion does not automatically create a refund or waive amounts lawfully due; applicable refund rights and our existing refund terms continue to apply. We handle personal data in accordance with our Privacy Policy, and legally required records and data belonging to other members of a shared business workspace may be treated differently from your own personal data."
       },
     ]
   },

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Shield, Eye, Lock, Database, Bell, Mail, Globe, Phone, Cookie, Users, AlertTriangle, FileText, Building2, Megaphone } from "lucide-react";
+import { Shield, Eye, Lock, Database, Bell, Mail, Globe, Phone, Cookie, Users, AlertTriangle, FileText, Building2, Megaphone, UserX } from "lucide-react";
 import PublicPageLayout from "@/components/public-page-layout";
 
 const fadeInUp = { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
@@ -297,6 +297,31 @@ const sections: PolicySection[] = [
       {
         heading: "If We Become Aware of Minor's Data",
         text: "If Callacy AI becomes aware that it has inadvertently collected personal information from a minor without appropriate consent, we will take steps to delete that information as soon as practicable. Business Customers should notify us immediately at privacy@callacy.com if they become aware of such a situation."
+      },
+    ]
+  },
+  {
+    icon: UserX, title: "Deleting Your Account & Personal Data", color: "from-red-500 to-rose-600",
+    content: [
+      {
+        heading: "How to Request Deletion",
+        text: "You can request permanent deletion of your Callacy account and the personal data associated with it: in the Callacy app, open Account Settings \u2192 Delete Account; or visit our Account Deletion page in a web browser. You do not need to reinstall the app to use this option."
+      },
+      {
+        heading: "Verification & Processing",
+        text: "We verify control of the email address associated with the account before accepting a deletion request. After verification, we provide a request reference and a target completion date. We process verified requests within 30 days and send a confirmation when deletion is complete. Submitting a request does not mean that deletion has already happened."
+      },
+      {
+        heading: "What Deletion Covers",
+        text: "Deletion covers your account and associated personal data, including personal profile information, authentication data and account-related content, subject to lawful retention requirements and the rights of other people. Where our service providers hold data on our behalf that must be deleted, we also arrange the appropriate deletion with those providers."
+      },
+      {
+        heading: "Lawful Retention Exceptions",
+        text: "Some records may need to be retained to comply with legal obligations, resolve disputes, prevent fraud or maintain security. Any retained data is limited to what is necessary for the applicable purpose and retained only for the applicable period. We explain any such exceptions and the relevant retention period when confirming the outcome of your request. Data retained for these purposes is not used to reactivate your account or for unrelated marketing."
+      },
+      {
+        heading: "Shared Business Workspaces",
+        text: "If your account is part of a shared business workspace, we distinguish your personal data from records belonging to that business or other members. We review ownership and access as part of processing the request rather than indiscriminately deleting other people's records. For subscription and billing information relevant to account closure, see our Terms."
       },
     ]
   },

@@ -158,6 +158,7 @@ export default function PublicFooter() {
               <ul className="space-y-2" role="list">
                 <li><Link href={p("/privacy")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-privacy">Privacy Policy</Link></li>
                 <li><Link href={p("/terms")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-terms">Terms of Service</Link></li>
+                <li><Link href="/account-deletion" className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-account-deletion">Account Deletion</Link></li>
                 <li><Link href={p("/security")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-security">Security</Link></li>
                 <li><Link href={p("/gdpr")} className="inline-block text-sm text-slate-600 transition-colors duration-200 hover:text-red-600 dark:text-slate-300 dark:hover:text-white" data-testid="footer-link-gdpr">GDPR</Link></li>
               </ul>
