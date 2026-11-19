@@ -1378,34 +1378,24 @@ const navLinks: NavLink[] = [
             </a>
           </div>
 
-          {/* MOBILE HAMBURGER */}
-          <div className="flex gap-2 md:hidden  justify-center items-center">
-             <button
-            onClick={toggleTheme}
-            className="w-8 h-8 flex items-center justify-center  text-sm border-primary/40 border font-medium text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
-          >
-        
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-            <button
-              onClick={toggleAnthemPanel}
-              aria-label={anthemOpen ? "Close anthem" : "Play anthem"}
-              aria-expanded={anthemOpen}
-              className={`flex w-8 h-8 md:hidden items-center border-primary/40 justify-center rounded-full border transition-colors ${
-                anthemPlaying || anthemOpen
-                  ? "border-primary/40 bg-primary/10 text-primary"
-                  : "border-border/60 text-muted-foreground hover:text-primary hover:bg-accent"
-              }`}
+          {/* MOBILE ACTIONS */}
+          <div className="flex items-center gap-2 md:hidden">
+            <a
+              href={`${APP_BASE}/signup`}
+              className="group relative inline-flex h-9 shrink-0 items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-b from-red-500 to-red-700 px-3.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/15 shadow-[0_4px_14px_-2px_rgba(220,38,38,0.55),inset_0_1px_0_rgba(255,255,255,0.45)] transition-colors hover:from-red-400 hover:to-red-600"
             >
-              {anthemPlaying ? <Pause className="h-4 w-4" /> : <Music className="h-4 w-4" />}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent" />
+              <span className="relative z-10 whitespace-nowrap">Get Started</span>
+              <ArrowRight aria-hidden="true" className="relative z-10 h-3.5 w-3.5" />
+            </a>
+            <button
+              className="p-2 -mr-2"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu className="w-6 h-6 text-black dark:text-white" />
             </button>
-          <button
-            className="md:hidden p-2 -mr-2 "
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu className="w-6 h-6 text-black dark:text-white" />
-          </button></div>
+          </div>
 
         </div>
       </div>
@@ -1534,6 +1524,26 @@ const navLinks: NavLink[] = [
               )}
             </div>
           ))}
+          <div className="mt-2 border-t border-gray-100 px-3 pt-3 dark:border-slate-700">
+            <button
+              onClick={toggleTheme}
+              className="flex w-full items-center gap-2 py-2 text-sm font-medium text-foreground"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {isDark ? "Light mode" : "Dark mode"}
+            </button>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                toggleAnthemPanel();
+              }}
+              aria-expanded={anthemOpen}
+              className="flex w-full items-center gap-2 py-2 text-sm font-medium text-foreground"
+            >
+              {anthemPlaying ? <Pause className="h-4 w-4" /> : <Music className="h-4 w-4" />}
+              {anthemOpen ? "Close anthem" : "Our Anthem"}
+            </button>
+          </div>
         </nav>
 
         {/* Drawer footer actions */}
