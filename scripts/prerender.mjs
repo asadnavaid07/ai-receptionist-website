@@ -52,6 +52,7 @@ const routes = [
   ['/au/pricing', 'Pricing | Callacy AI Phone Agent Plans', 'Simple, transparent pricing for AI phone agents in Australia. Plans from A$149/month excl. GST.'],
   ['/about',      'About Callacy | AI Phone Agent Company', 'Learn about Callacy — the team building human-like AI voice agents that help businesses never miss a call.'],
   ['/au/about',   'About Callacy | AI Phone Agent Company', 'Learn about Callacy — the team building human-like AI voice agents that help businesses never miss a call.'],
+  ['/zoom-integration', 'Callacy Zoom App – Setup & Support', 'How to add, use and remove the Callacy Zoom app: connect your Zoom account, book demo meetings, and disconnect.'],
   ['/contact-us', 'Contact Callacy | Get in Touch', 'Contact the Callacy team. We help businesses set up AI phone agents that answer every call, 24/7.'],
   ['/au/contact', 'Contact Callacy | Get in Touch', 'Contact the Callacy team. We help businesses set up AI phone agents that answer every call, 24/7.'],
   ['/affiliates', 'Callacy Affiliate Program | Earn 28% Recurring Commission', 'Join the Callacy affiliate program and earn up to 28% recurring commission on every referral. No cap, 48-hour approval, outreach tools included.'],
