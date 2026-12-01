@@ -1,0 +1,766 @@
+/* ---------------------------------------------------------------------------
+   Sculptural, non-card motion graphics for the 6-tab ServiceShowcase.
+   Built around organic geometry — radial constellations, curved journey arcs,
+   sweeping conic radar scopes, circular clock-dials, orbital CRM rings,
+   animated SVG donut charts, and kinetic pillar waves — so every single tab
+   delivers a distinct, airy visual experience matching PhoneAnsweringVisual.
+--------------------------------------------------------------------------- */
+import type { CSSProperties } from 'react'
+import type { LucideIcon } from 'lucide-react'
+import type { IconType } from 'react-icons'
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
+import {
+  BadgeCheck,
+  Bot,
+  CalendarCheck,
+  CheckCheck,
+  CheckCircle2,
+  ClipboardCheck,
+  FileCheck2,
+  Globe,
+  Lock,
+  Mail,
+  MessageSquareText,
+  PhoneCall,
+  ReceiptText,
+  ScanLine,
+  Search,
+  Send,
+  Sparkles,
+  TrendingUp,
+  UserCheck,
+  Zap,
+} from 'lucide-react'
+
+/* ============================================================================
+   TAB 1 (LEFT) — AI FRONT OFFICE: RADIAL CHANNEL CONSTELLATION
+   Open circular hub + 5 vibrant circular channel orbs wired by glowing SVG
+   energy paths + single clean floating live-action pill. Zero boxy cards!
+   ============================================================================ */
+
+export function FrontOfficeChannelsVisual() {
+  const nodes: {
+    Icon: IconType | LucideIcon
+    label: string
+    x: number
+    y: number
+    hex: string
+    bg: string
+    glow: string
+    delay: string
+  }[] = [
+    {
+      Icon: MessageSquareText,
+      label: 'SMS',
+      x: 16,
+      y: 26,
+      hex: '#E11D48',
+      bg: 'bg-gradient-to-br from-rose-500 to-red-600 text-white',
+      glow: 'shadow-[0_10px_24px_-6px_rgba(225,29,72,0.55)]',
+      delay: '0s',
+    },
+    {
+      Icon: Mail,
+      label: 'Email',
+      x: 84,
+      y: 26,
+      hex: '#F97316',
+      bg: 'bg-gradient-to-br from-amber-400 to-orange-600 text-white',
+      glow: 'shadow-[0_10px_24px_-6px_rgba(249,115,22,0.55)]',
+      delay: '0.3s',
+    },
+    {
+      Icon: Bot,
+      label: 'Chatbot',
+      x: 14,
+      y: 72,
+      hex: '#7C3AED',
+      bg: 'bg-gradient-to-br from-violet-500 to-indigo-600 text-white',
+      glow: 'shadow-[0_10px_24px_-6px_rgba(124,58,237,0.55)]',
+      delay: '0.6s',
+    },
+    {
+      Icon: FaWhatsapp,
+      label: 'WhatsApp',
+      x: 86,
+      y: 72,
+      hex: '#25D366',
+      bg: 'bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white',
+      glow: 'shadow-[0_10px_24px_-6px_rgba(37,211,102,0.55)]',
+      delay: '0.9s',
+    },
+    {
+      Icon: FaInstagram,
+      label: 'Social',
+      x: 50,
+      y: 12,
+      hex: '#DD2A7B',
+      bg: 'bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white',
+      glow: 'shadow-[0_10px_24px_-6px_rgba(221,42,123,0.55)]',
+      delay: '1.2s',
+    },
+  ]
+
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      {/* Open Radial Constellation Canvas */}
+      <div className="relative h-[19rem] w-full max-w-[23rem]">
+        {/* Soft ambient aura */}
+        <div className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle_at_50%_52%,rgba(225,29,72,0.16),transparent_68%)] blur-xl" />
+
+        {/* Subtle concentric rings */}
+        <span className="pointer-events-none absolute left-1/2 top-[52%] h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-viz/20" />
+        <span className="pointer-events-none absolute left-1/2 top-[52%] h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-viz/[0.06] ring-1 ring-viz/15" />
+
+        {/* Curved SVG Energy Tethers */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {nodes.map(({ label, x, y, hex, delay }) => {
+            const d = `M 50 52 Q ${(50 + x) / 2} ${y + 6}, ${x} ${y}`
+            return (
+              <g key={label}>
+                <path
+                  d={d}
+                  pathLength={1}
+                  stroke={hex}
+                  strokeOpacity={0.35}
+                  strokeWidth="1.6"
+                  fill="none"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d={d}
+                  pathLength={1}
+                  stroke={hex}
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  fill="none"
+                  vectorEffect="non-scaling-stroke"
+                  className="halo-packet"
+                  style={{ '--link-delay': delay } as CSSProperties}
+                />
+              </g>
+            )
+          })}
+        </svg>
+
+        {/* Central Callacy Core Orb */}
+        <div className="absolute left-1/2 top-[52%] z-10 -translate-x-1/2 -translate-y-1/2">
+          <span className="animate-halo absolute inset-0 rounded-full border border-viz/45" />
+          <div className="relative grid h-20 w-20 place-items-center rounded-full bg-white shadow-[0_20px_48px_-14px_rgba(225,29,72,0.55)] ring-2 ring-viz/15 dark:bg-zinc-950 dark:ring-white/15">
+            <img src="/logo-64.webp" alt="Callacy" width="44" height="44" className="h-11 w-11 rounded-full" />
+          </div>
+          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-viz to-deep px-2.5 py-0.5 text-[0.5rem] font-black uppercase tracking-wider text-white shadow-glow">
+            Auto-Reply 24/7
+          </span>
+        </div>
+
+        {/* 5 Vibrant Circular Channel Orbs */}
+        {nodes.map(({ Icon, label, x, y, bg, glow, delay }) => (
+          <div
+            key={label}
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${x}%`, top: `${y}%` }}
+          >
+            <div
+              className="animate-float-gentle flex flex-col items-center gap-1"
+              style={{ '--row-delay': delay } as CSSProperties}
+            >
+              <span className={`grid h-12 w-12 place-items-center rounded-full ${bg} ${glow} ring-4 ring-white dark:ring-zinc-950`}>
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="rounded-full bg-white/95 px-2 py-0.5 text-[0.5625rem] font-black text-ink shadow-sm dark:bg-zinc-900/95 dark:text-white">
+                {label}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Single Clean Floating Outcome Pill */}
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-500" />
+        <span className="text-xs font-black text-ink dark:text-white">Every message &amp; DM answered in seconds</span>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   TAB 2 (LEFT) — WEBSITE & SEO: 3-NODE CURVED JOURNEY ARC
+   Sweeping SVG highway connecting 3 circular milestone medallions:
+   1. Buy Domain (Lock) -> 2. Build Website (Sparkles) -> 3. Live 99/100 (Globe)
+   Zero rectangular boxes!
+   ============================================================================ */
+
+export function WebsiteJourneyVisual() {
+  const milestones: {
+    step: string
+    title: string
+    sub: string
+    Icon: LucideIcon
+    ring: string
+    badge: string
+    x: string
+    y: string
+    delay: string
+  }[] = [
+    {
+      step: '01',
+      title: 'Buy Domain',
+      sub: 'rapidfix.com · SSL',
+      Icon: Lock,
+      ring: 'from-viz to-rose-600',
+      badge: 'Available ✓',
+      x: '18%',
+      y: '68%',
+      delay: '0s',
+    },
+    {
+      step: '02',
+      title: 'Build Website',
+      sub: 'AI layout & copy',
+      Icon: Sparkles,
+      ring: 'from-orange-500 to-viz',
+      badge: '5 min build',
+      x: '50%',
+      y: '30%',
+      delay: '0.45s',
+    },
+    {
+      step: '03',
+      title: 'Go Live',
+      sub: '99/100 · Mobile ready',
+      Icon: Globe,
+      ring: 'from-emerald-500 to-teal-500',
+      badge: 'Published',
+      x: '82%',
+      y: '68%',
+      delay: '0.9s',
+    },
+  ]
+
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      <div className="relative h-[18.5rem] w-full">
+        {/* Soft crimson glow behind arc */}
+        <div className="pointer-events-none absolute inset-x-10 top-6 h-44 rounded-full bg-viz/10 blur-3xl" />
+
+        {/* Sweeping Curved SVG Journey Path */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+          <path
+            d="M 56 150 C 96 66, 128 66, 160 66 C 192 66, 224 66, 264 150"
+            stroke="rgb(220 38 38 / 0.22)"
+            strokeWidth="3"
+            strokeDasharray="6 6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 56 150 C 96 66, 128 66, 160 66 C 192 66, 224 66, 264 150"
+            pathLength={1}
+            stroke="rgb(220 38 38)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            className="halo-packet"
+          />
+        </svg>
+
+        {/* 3 Sculptural Circular Milestone Medallions */}
+        {milestones.map(({ step, title, sub, Icon, ring, badge, x, y, delay }) => (
+          <div
+            key={step}
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: x, top: y }}
+          >
+            <div
+              className="animate-float-gentle flex flex-col items-center text-center"
+              style={{ '--row-delay': delay } as CSSProperties}
+            >
+              <div className="relative">
+                <span className={`animate-blip-ping absolute inset-0 rounded-full bg-gradient-to-br ${ring} opacity-35`} style={{ '--row-delay': delay } as CSSProperties} />
+                <div className="relative grid h-16 w-16 place-items-center rounded-full bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-zinc-100 dark:bg-zinc-950 dark:ring-white/10">
+                  <span className={`grid h-full w-full place-items-center rounded-full bg-gradient-to-br ${ring} text-white`}>
+                    <Icon className="h-6 w-6" />
+                  </span>
+                </div>
+                <span className="absolute -right-2 -top-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-[0.5rem] font-black text-white dark:bg-white dark:text-zinc-900">
+                  {step}
+                </span>
+              </div>
+
+              <span className="mt-2 text-xs font-black text-ink dark:text-white">{title}</span>
+              <span className="text-[0.5625rem] font-bold text-ink/50 dark:text-white/50">{sub}</span>
+              <span className="mt-1 rounded-full bg-white px-2 py-0.5 text-[0.5rem] font-black text-viz shadow-sm ring-1 ring-viz/15 dark:bg-zinc-900">
+                {badge}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <Zap className="h-4 w-4 text-viz" />
+        <span className="text-xs font-black text-ink dark:text-white">Domain to live website in under 5 minutes</span>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   TAB 2 (RIGHT) — WEBSITE & SEO: RISING CURVE & #1 TROPHY ORBIT
+   Open-canvas animated SVG growth curve with a glowing #1 circular badge
+   climbing above #8 and #3 milestones + clean Google search pill.
+   ============================================================================ */
+
+export function SeoRankingVisual() {
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      {/* Floating Google Search Pill */}
+      <div className="flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <Search className="h-3.5 w-3.5 text-viz" />
+        <span className="text-xs font-black text-ink dark:text-white">“emergency plumber near me”</span>
+      </div>
+
+      {/* Open Growth Trajectory Canvas (zero boxes!) */}
+      <div className="relative mt-2 h-[15.5rem] w-full">
+        <svg className="h-full w-full overflow-visible" viewBox="0 0 320 200" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="seoCurveFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgb(220 38 38)" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="rgb(220 38 38)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle horizontal elevation guides */}
+          {[55, 110, 165].map((y) => (
+            <line key={y} x1="16" y1={y} x2="304" y2={y} stroke="currentColor" className="text-ink/[0.06] dark:text-white/[0.07]" strokeDasharray="4 6" />
+          ))}
+
+          {/* Area fill under growth spline */}
+          <path
+            d="M 24 172 C 88 168, 128 134, 178 96 C 222 62, 250 46, 286 38 L 286 184 L 24 184 Z"
+            fill="url(#seoCurveFill)"
+          />
+
+          {/* Animated Rising Growth Spline */}
+          <path
+            d="M 24 172 C 88 168, 128 134, 178 96 C 222 62, 250 46, 286 38"
+            pathLength={1}
+            className="seoscene-spark stroke-viz"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {/* Past rank dots (#8 and #3) */}
+        <span className="absolute bottom-[14%] left-[10%] grid h-8 w-8 place-items-center rounded-full bg-white text-[0.625rem] font-black text-ink/45 shadow-md ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-white/45 dark:ring-white/10">
+          #8
+        </span>
+        <span className="absolute bottom-[43%] left-[51%] grid h-9 w-9 place-items-center rounded-full bg-white text-[0.625rem] font-black text-viz/75 shadow-md ring-1 ring-viz/25 dark:bg-zinc-900">
+          #3
+        </span>
+
+        {/* Hero #1 Circular Trophy Node at peak */}
+        <div className="animate-float-gentle absolute right-[4%] top-[8%] flex flex-col items-center">
+          <div className="relative">
+            <span className="animate-halo absolute inset-0 rounded-full border-2 border-viz/50" />
+            <div className="relative grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-viz to-deep text-white shadow-glow ring-4 ring-white dark:ring-zinc-950">
+              <span className="font-display text-xl font-black">#1</span>
+            </div>
+          </div>
+          <span className="mt-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">
+            +312% calls
+          </span>
+        </div>
+
+        {/* Floating SEO Proof Pills */}
+        <span className="absolute left-[6%] top-[24%] rounded-full border border-zinc-100 bg-white px-3 py-1 text-[0.5625rem] font-black text-ink shadow-md dark:border-white/10 dark:bg-zinc-950 dark:text-white">
+          24 Local Pages Indexed
+        </span>
+        <span className="absolute left-[22%] top-[44%] rounded-full border border-zinc-100 bg-white px-3 py-1 text-[0.5625rem] font-black text-viz shadow-md dark:border-white/10 dark:bg-zinc-950">
+          Weekly Auto-Blogs
+        </span>
+      </div>
+
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <TrendingUp className="h-4 w-4 text-viz" />
+        <span className="text-xs font-black text-ink dark:text-white">Ranking #1 on Google &amp; AI Search</span>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   TAB 3 (RIGHT) — LEADS & SOCIAL: ROTATING CONIC-GRADIENT RADAR SCOPE
+   True circular sweeping radar dish with concentric rings, rotating sweep beam,
+   and 3 pinging lead blips around the perimeter! Zero stacked cards!
+   ============================================================================ */
+
+export function LeadGenOutreachVisual() {
+  const blips = [
+    { label: 'Apex Strata · Booked', x: '20%', y: '24%', delay: '0s', Icon: PhoneCall },
+    { label: 'Northside Co · Qualified', x: '80%', y: '34%', delay: '0.8s', Icon: MessageSquareText },
+    { label: 'Bayside Group · Replied', x: '26%', y: '78%', delay: '1.6s', Icon: Mail },
+  ]
+
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      {/* Circular Radar Scope */}
+      <div className="relative grid h-[19rem] w-[19rem] place-items-center">
+        {/* Concentric radar rings */}
+        <span className="absolute inset-0 rounded-full border border-viz/20 bg-viz/[0.03]" />
+        <span className="absolute inset-7 rounded-full border border-dashed border-viz/25" />
+        <span className="absolute inset-16 rounded-full border border-viz/20 bg-viz/[0.04]" />
+        <span className="absolute inset-[5.75rem] rounded-full border border-viz/15" />
+
+        {/* Crosshair axes */}
+        <span className="pointer-events-none absolute inset-x-4 top-1/2 h-px bg-viz/10" />
+        <span className="pointer-events-none absolute inset-y-4 left-1/2 w-px bg-viz/10" />
+
+        {/* Rotating Conic Radar Sweep Arm */}
+        <div
+          className="animate-radar-sweep pointer-events-none absolute inset-0 rounded-full"
+          style={{
+            background:
+              'conic-gradient(from 0deg, rgba(220,38,38,0.34) 0deg, rgba(220,38,38,0.08) 42deg, transparent 72deg, transparent 360deg)',
+          }}
+        />
+
+        {/* Center AI Outbound Core */}
+        <div className="relative z-10 grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-viz to-deep text-white shadow-glow ring-4 ring-white dark:ring-zinc-950">
+          <Sparkles className="h-6 w-6" />
+        </div>
+
+        {/* 3 Pinging Lead Blips on the Radar */}
+        {blips.map(({ label, x, y, delay, Icon }) => (
+          <div
+            key={label}
+            className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: x, top: y }}
+          >
+            <div className="relative flex flex-col items-center">
+              <span className="relative grid h-8 w-8 place-items-center">
+                <span
+                  className="animate-blip-ping absolute inset-0 rounded-full bg-emerald-500/50"
+                  style={{ '--row-delay': delay } as CSSProperties}
+                />
+                <span className="relative grid h-7 w-7 place-items-center rounded-full bg-emerald-500 text-white shadow-md ring-2 ring-white dark:ring-zinc-950">
+                  <Icon className="h-3.5 w-3.5" />
+                </span>
+              </span>
+              <span className="mt-1 whitespace-nowrap rounded-full border border-zinc-100 bg-white/95 px-2.5 py-0.5 text-[0.5625rem] font-black text-ink shadow-md dark:border-white/10 dark:bg-zinc-950/95 dark:text-white">
+                {label}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-500" />
+        <span className="text-xs font-black text-ink dark:text-white">Leads discovered &amp; contacted automatically</span>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   TAB 4 (LEFT) — CUSTOMERS & BOOKINGS: CIRCULAR 24/7 CLOCK-DIAL WHEEL
+   Sculptural circular day-wheel with glowing booked arcs & floating speech/SMS
+   confirmation bubbles — zero rectangular calendar grids!
+   ============================================================================ */
+
+export function SmartBookingVisual() {
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      <div className="relative grid h-[19rem] w-full max-w-[21rem] place-items-center">
+        {/* Circular Clock-Dial SVG */}
+        <svg className="h-56 w-56 -rotate-90" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="48" stroke="currentColor" className="text-zinc-200/80 dark:text-white/10" strokeWidth="10" />
+          {/* Morning booked arc */}
+          <circle
+            cx="60"
+            cy="60"
+            r="48"
+            pathLength={1}
+            stroke="rgb(220 38 38)"
+            strokeWidth="10"
+            strokeLinecap="round"
+            className="animate-donut-draw"
+            style={{ '--donut-target': 0.72, '--row-delay': '0s' } as CSSProperties}
+          />
+          {/* Confirmed new slot arc (emerald) */}
+          <circle
+            cx="60"
+            cy="60"
+            r="48"
+            pathLength={1}
+            stroke="#10B981"
+            strokeWidth="10"
+            strokeLinecap="round"
+            strokeDasharray="0.22 1"
+            strokeDashoffset="-0.34"
+          />
+        </svg>
+
+        {/* Center Live Time Readout */}
+        <div className="absolute flex flex-col items-center text-center">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <CalendarCheck className="h-5 w-5" />
+          </span>
+          <span className="mt-1 font-display text-lg font-black text-ink dark:text-white">10:30 AM</span>
+          <span className="text-[0.5625rem] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Thu · Confirmed
+          </span>
+        </div>
+
+        {/* Floating Caller Request Pill (top-left) */}
+        <div className="animate-float-gentle absolute left-0 top-3 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-3 py-1.5 shadow-lg dark:border-white/10 dark:bg-zinc-950">
+          <PhoneCall className="h-3.5 w-3.5 text-viz" />
+          <span className="text-[0.625rem] font-black text-ink dark:text-white">“Thu morning?”</span>
+        </div>
+
+        {/* Floating Booked Slot Pill (right) */}
+        <div
+          className="animate-float-gentle absolute right-0 top-[44%] flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1.5 text-white shadow-lg"
+          style={{ '--row-delay': '0.5s' } as CSSProperties}
+        >
+          <CheckCircle2 className="h-3.5 w-3.5" />
+          <span className="text-[0.625rem] font-black">Mia Thompson</span>
+        </div>
+
+        {/* Floating SMS Invite Pill (bottom-left) */}
+        <div
+          className="animate-float-gentle absolute bottom-3 left-2 flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-white px-3 py-1.5 shadow-lg dark:bg-zinc-950"
+          style={{ '--row-delay': '1s' } as CSSProperties}
+        >
+          <Send className="h-3 w-3 text-emerald-500" />
+          <span className="text-[0.5625rem] font-black text-ink dark:text-white">SMS &amp; calendar invite sent</span>
+          <CheckCheck className="h-3 w-3 text-emerald-500" />
+        </div>
+      </div>
+
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <CalendarCheck className="h-4 w-4 text-emerald-500" />
+        <span className="text-xs font-black text-ink dark:text-white">Booked &amp; synced — zero double-bookings</span>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   TAB 4 (RIGHT) — CUSTOMERS & BOOKINGS: ORBITAL 360° CUSTOMER RING
+   Central glowing customer hub surrounded by rotating dashed orbit and 4
+   circular touchpoint nodes (Call, SMS, Quote, Booked) + 3-stage progress pill.
+   ============================================================================ */
+
+export function FullCrmVisual() {
+  const satellites: { Icon: LucideIcon; label: string; x: string; y: string; tone: string; delay: string }[] = [
+    { Icon: PhoneCall, label: 'Call Log', x: '16%', y: '24%', tone: 'bg-viz text-white', delay: '0s' },
+    { Icon: MessageSquareText, label: 'SMS Thread', x: '84%', y: '24%', tone: 'bg-orange-500 text-white', delay: '0.4s' },
+    { Icon: ReceiptText, label: 'Quote $448', x: '16%', y: '76%', tone: 'bg-violet-600 text-white', delay: '0.8s' },
+    { Icon: CalendarCheck, label: 'Job Booked', x: '84%', y: '76%', tone: 'bg-emerald-500 text-white', delay: '1.2s' },
+  ]
+
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      <div className="relative grid h-[18rem] w-full max-w-[22rem] place-items-center">
+        {/* Rotating Orbital Ring */}
+        <span className="animate-radar-sweep pointer-events-none absolute h-48 w-48 rounded-full border border-dashed border-viz/30" />
+        <span className="pointer-events-none absolute h-32 w-32 rounded-full bg-viz/[0.06] ring-1 ring-viz/15" />
+
+        {/* Central 360° Customer Avatar Hub */}
+        <div className="relative z-10 flex flex-col items-center">
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-viz to-deep text-white shadow-glow ring-4 ring-white dark:ring-zinc-950">
+            <UserCheck className="h-7 w-7" />
+          </span>
+          <span className="mt-1.5 rounded-full bg-white px-3 py-0.5 text-xs font-black text-ink shadow-md dark:bg-zinc-950 dark:text-white">
+            Mia Thompson
+          </span>
+          <span className="text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">VIP · $448 Value</span>
+        </div>
+
+        {/* 4 Floating Circular Touchpoint Satellites */}
+        {satellites.map(({ Icon, label, x, y, tone, delay }) => (
+          <div
+            key={label}
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: x, top: y }}
+          >
+            <div
+              className="animate-float-gentle flex flex-col items-center gap-1"
+              style={{ '--row-delay': delay } as CSSProperties}
+            >
+              <span className={`grid h-11 w-11 place-items-center rounded-full shadow-lg ring-4 ring-white dark:ring-zinc-950 ${tone}`}>
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="whitespace-nowrap rounded-full bg-white/95 px-2 py-0.5 text-[0.5625rem] font-black text-ink shadow-sm dark:bg-zinc-900/95 dark:text-white">
+                {label}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Sleek 3-Step Pipeline Pill */}
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <span className="text-[0.625rem] font-black text-ink/45 dark:text-white/45">New</span>
+        <span className="text-ink/25 dark:text-white/25">→</span>
+        <span className="text-[0.625rem] font-black text-viz">Qualified</span>
+        <span className="text-ink/25 dark:text-white/25">→</span>
+        <span className="flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[0.625rem] font-black text-emerald-600 dark:text-emerald-400">
+          <CheckCircle2 className="h-3 w-3" />
+          Booked in CRM
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   TAB 6 (LEFT) — EXPENSES & REPORTS: ANIMATED SVG PROFIT/EXPENSE DONUT RING
+   Large hollow SVG ring chart animating smoothly via stroke-dashoffset with
+   net margin in the center + 3 floating pill tags around the perimeter.
+   ============================================================================ */
+
+export function ExpenseTrackerVisual() {
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      <div className="relative grid h-[19rem] w-full max-w-[22rem] place-items-center">
+        {/* Animated SVG Donut Chart */}
+        <svg className="h-56 w-56 -rotate-90" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" stroke="currentColor" className="text-zinc-200/70 dark:text-white/10" strokeWidth="12" />
+          {/* 59% Profit Arc (Emerald) */}
+          <circle
+            cx="60"
+            cy="60"
+            r="46"
+            pathLength={1}
+            stroke="#10B981"
+            strokeWidth="12"
+            strokeLinecap="round"
+            className="animate-donut-draw"
+            style={{ '--donut-target': 0.41, '--row-delay': '0s' } as CSSProperties}
+          />
+          {/* 28% Parts & Materials Arc (Crimson) */}
+          <circle
+            cx="60"
+            cy="60"
+            r="46"
+            pathLength={1}
+            stroke="rgb(220 38 38)"
+            strokeWidth="12"
+            strokeLinecap="round"
+            strokeDasharray="0.26 1"
+            strokeDashoffset="-0.62"
+          />
+        </svg>
+
+        {/* Center Hollow Net Profit Readout */}
+        <div className="absolute flex flex-col items-center text-center">
+          <span className="text-[0.5625rem] font-black uppercase tracking-[0.14em] text-ink/45 dark:text-white/45">
+            Job #208 Profit
+          </span>
+          <span className="font-display text-2xl font-black text-ink dark:text-white">$263.50</span>
+          <span className="mt-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">
+            59% margin
+          </span>
+        </div>
+
+        {/* 3 Floating Expense Pill Tags */}
+        <div className="animate-float-gentle absolute left-0 top-4 flex items-center gap-1.5 rounded-full border border-zinc-100 bg-white px-3 py-1.5 shadow-lg dark:border-white/10 dark:bg-zinc-950">
+          <ScanLine className="h-3.5 w-3.5 text-viz" />
+          <span className="text-[0.625rem] font-black text-ink dark:text-white">Receipt OCR · $184.50</span>
+        </div>
+
+        <div
+          className="animate-float-gentle absolute right-0 top-[46%] flex items-center gap-1.5 rounded-full border border-zinc-100 bg-white px-3 py-1.5 shadow-lg dark:border-white/10 dark:bg-zinc-950"
+          style={{ '--row-delay': '0.5s' } as CSSProperties}
+        >
+          <span className="h-2 w-2 rounded-full bg-viz" />
+          <span className="text-[0.625rem] font-black text-ink dark:text-white">Materials · 28%</span>
+        </div>
+
+        <div
+          className="animate-float-gentle absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-white px-3 py-1.5 shadow-lg dark:bg-zinc-950"
+          style={{ '--row-delay': '1s' } as CSSProperties}
+        >
+          <ReceiptText className="h-3.5 w-3.5 text-emerald-500" />
+          <span className="text-[0.625rem] font-black text-ink dark:text-white">GST $16.77 auto-logged</span>
+        </div>
+      </div>
+
+      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-500" />
+        <span className="text-xs font-black text-ink dark:text-white">Every receipt scanned &amp; categorized</span>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   TAB 6 (RIGHT) — EXPENSES & REPORTS: KINETIC PILLAR WAVE & CHECK PILLS
+   Open-canvas rising pill-shaped equalizer bars crowned by floating customizable
+   report chips (Pre-Work Check, Site Status, Weekly P&L) — zero boxy frames!
+   ============================================================================ */
+
+export function AutoReportsVisual() {
+  const pillars = [
+    { h: '42%', label: 'Mon', delay: '0s', tone: 'from-viz/60 to-rose-400/70' },
+    { h: '64%', label: 'Tue', delay: '0.12s', tone: 'from-viz/75 to-rose-400/85' },
+    { h: '52%', label: 'Wed', delay: '0.24s', tone: 'from-viz/70 to-rose-400/80' },
+    { h: '78%', label: 'Thu', delay: '0.36s', tone: 'from-viz to-rose-500' },
+    { h: '68%', label: 'Fri', delay: '0.48s', tone: 'from-viz/85 to-rose-400' },
+    { h: '92%', label: 'Sat', delay: '0.6s', tone: 'from-viz to-deep' },
+    { h: '100%', label: 'Sun', delay: '0.72s', tone: 'from-emerald-500 to-teal-400' },
+  ]
+
+  const templates = [
+    { label: 'Pre-Work Check', delay: '0s' },
+    { label: 'Site Status', delay: '0.35s' },
+    { label: 'Weekly P&L', delay: '0.7s' },
+  ]
+
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
+      {/* Floating Customizable Template Check Pills */}
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {templates.map(({ label, delay }) => (
+          <span
+            key={label}
+            className="animate-float-gentle inline-flex items-center gap-1.5 rounded-full border border-zinc-100 bg-white px-3 py-1.5 text-[0.625rem] font-black text-ink shadow-md dark:border-white/10 dark:bg-zinc-950 dark:text-white"
+            style={{ '--row-delay': delay } as CSSProperties}
+          >
+            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+            {label}
+          </span>
+        ))}
+      </div>
+
+      {/* Open Kinetic Pillar Wave (Zero Box!) */}
+      <div className="relative mt-6 flex h-44 w-full max-w-[21rem] items-end justify-between gap-3 px-2">
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 h-24 rounded-full bg-viz/10 blur-3xl" />
+
+        {pillars.map(({ h, label, delay, tone }) => (
+          <div key={label} className="relative z-10 flex h-full flex-1 flex-col items-center justify-end gap-2">
+            <span
+              className={`reportscene-bar w-full rounded-full bg-gradient-to-t shadow-md ${tone}`}
+              style={{ height: h, '--row-delay': delay } as CSSProperties}
+            />
+            <span className="text-[0.5625rem] font-black uppercase tracking-wider text-ink/45 dark:text-white/45">
+              {label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Auto-Sent PDF Confirmation Pill */}
+      <div className="mt-5 flex items-center gap-2.5 rounded-full border border-viz/20 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(225,29,72,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-viz to-deep text-white">
+          <FileCheck2 className="h-3.5 w-3.5" />
+        </span>
+        <span className="text-xs font-black text-ink dark:text-white">Custom PDF reports auto-sent on schedule</span>
+        <ClipboardCheck className="h-3.5 w-3.5 text-emerald-500" />
+      </div>
+    </div>
+  )
+}

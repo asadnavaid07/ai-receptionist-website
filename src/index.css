@@ -1490,7 +1490,285 @@
 }
 
 
-/* Each automation line arriving under the tiles. */
+/* ── ServiceShowcase: Website & SEO, Leads, CRM/Bookings, Expenses/Reports ── */
+
+/* Website Journey (Buy Domain -> Build Website -> Live) */
+@keyframes webscene-step1 {
+  0%, 4%   { opacity: 0; transform: translateY(8px) }
+  10%, 42% { opacity: 1; transform: translateY(0) }
+  48%, 100%{ opacity: 0; transform: translateY(-8px) }
+}
+@keyframes webscene-step2 {
+  0%, 46%  { opacity: 0; transform: translateY(10px) scale(0.98) }
+  54%, 92% { opacity: 1; transform: translateY(0) scale(1) }
+  97%, 100%{ opacity: 0; transform: translateY(-6px) scale(0.99) }
+}
+@keyframes webscene-cursor {
+  0%, 14%  { opacity: 0; transform: translate(28px, 24px) scale(1) }
+  22%      { opacity: 1; transform: translate(0, 0) scale(1) }
+  28%      { opacity: 1; transform: translate(0, 0) scale(0.84) }
+  34%, 40% { opacity: 1; transform: translate(0, 0) scale(1) }
+  45%, 100%{ opacity: 0; transform: translate(8px, 10px) scale(0.95) }
+}
+@keyframes webscene-ripple {
+  0%, 27%  { opacity: 0; transform: scale(0.4) }
+  32%      { opacity: 0.7; transform: scale(1.2) }
+  40%, 100%{ opacity: 0; transform: scale(2.1) }
+}
+@keyframes webscene-bar {
+  0%, 48%  { transform: scaleX(0) }
+  72%, 94% { transform: scaleX(1) }
+  100%     { transform: scaleX(0) }
+}
+@keyframes webscene-block {
+  0%, 52%  { opacity: 0; transform: translateY(10px) scale(0.96) }
+  62%, 92% { opacity: 1; transform: translateY(0) scale(1) }
+  97%, 100%{ opacity: 0; transform: translateY(0) scale(0.98) }
+}
+@keyframes webscene-badge {
+  0%, 72%  { opacity: 0; transform: translateY(10px) scale(0.92) }
+  80%, 93% { opacity: 1; transform: translateY(0) scale(1) }
+  98%, 100%{ opacity: 0; transform: translateY(4px) scale(0.96) }
+}
+
+.webscene-step1 { animation: webscene-step1 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+.webscene-step2 { animation: webscene-step2 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+.webscene-cursor { animation: webscene-cursor 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+.webscene-ripple { animation: webscene-ripple 12s ease-out infinite both; }
+.webscene-bar { transform-origin: left; animation: webscene-bar 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.webscene-block { animation: webscene-block 12s cubic-bezier(.2,.8,.25,1) infinite both; animation-delay: var(--row-delay, 0s); }
+.webscene-badge { animation: webscene-badge 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+
+/* SEO Google Ranking Climb */
+@keyframes seoscene-bar {
+  0%, 6%   { transform: scaleX(0) }
+  28%, 92% { transform: scaleX(1) }
+  98%, 100%{ transform: scaleX(0) }
+}
+@keyframes seoscene-climb {
+  0%, 26%  { transform: translateY(88px); border-color: rgb(228 228 231 / 0.8); box-shadow: none; }
+  44%, 56% { transform: translateY(44px); }
+  68%, 92% { transform: translateY(0); box-shadow: 0 14px 32px -14px rgb(var(--viz-rgb) / 0.45); }
+  98%, 100%{ transform: translateY(88px); }
+}
+@keyframes seoscene-drop-1 {
+  0%, 56%  { transform: translateY(0); opacity: 0.9 }
+  68%, 92% { transform: translateY(44px); opacity: 0.55 }
+  98%, 100%{ transform: translateY(0); opacity: 0.9 }
+}
+@keyframes seoscene-drop-2 {
+  0%, 28%  { transform: translateY(0); opacity: 0.8 }
+  44%, 92% { transform: translateY(44px); opacity: 0.45 }
+  98%, 100%{ transform: translateY(0); opacity: 0.8 }
+}
+@keyframes seoscene-spark {
+  0%, 24%  { stroke-dashoffset: 1 }
+  68%, 92% { stroke-dashoffset: 0 }
+  98%, 100%{ stroke-dashoffset: 1 }
+}
+
+.seoscene-bar { transform-origin: left; animation: seoscene-bar 12s cubic-bezier(.22,1,.36,1) infinite both; animation-delay: var(--row-delay, 0s); }
+.seoscene-climb { animation: seoscene-climb 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seoscene-drop-1 { animation: seoscene-drop-1 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seoscene-drop-2 { animation: seoscene-drop-2 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seoscene-spark { stroke-dasharray: 1; stroke-dashoffset: 1; animation: seoscene-spark 12s cubic-bezier(.22,1,.36,1) infinite both; }
+
+/* AI Lead Generation & Auto-Contact */
+@keyframes leadscene-row {
+  0%, 6%   { opacity: 0; transform: translateX(-12px) }
+  14%, 92% { opacity: 1; transform: translateX(0) }
+  97%, 100%{ opacity: 0; transform: translateX(6px) }
+}
+@keyframes leadscene-pending {
+  0%, 10%  { opacity: 0 }
+  16%, 44% { opacity: 1 }
+  50%, 100%{ opacity: 0 }
+}
+@keyframes leadscene-booked {
+  0%, 48%  { opacity: 0; transform: scale(0.88) }
+  56%, 92% { opacity: 1; transform: scale(1) }
+  97%, 100%{ opacity: 0; transform: scale(0.92) }
+}
+@keyframes leadscene-pulse {
+  0%       { transform: translateX(-10px); opacity: 0 }
+  20%, 80% { opacity: 1 }
+  100%     { transform: translateX(84px); opacity: 0 }
+}
+
+.leadscene-row { animation: leadscene-row 12s cubic-bezier(.2,.8,.25,1) infinite both; animation-delay: var(--row-delay, 0s); }
+.leadscene-pending { animation: leadscene-pending 12s ease-in-out infinite both; animation-delay: var(--row-delay, 0s); }
+.leadscene-booked { animation: leadscene-booked 12s cubic-bezier(.2,.9,.3,1.2) infinite both; animation-delay: var(--row-delay, 0s); }
+.leadscene-pulse { animation: leadscene-pulse 2.4s ease-in-out infinite; animation-delay: var(--row-delay, 0s); }
+
+/* Smart Bookings Calendar */
+@keyframes bookscene-req {
+  0%, 4%   { opacity: 0; transform: translateY(-10px) }
+  12%, 92% { opacity: 1; transform: translateY(0) }
+  97%, 100%{ opacity: 0; transform: translateY(-6px) }
+}
+@keyframes bookscene-cursor {
+  0%, 22%  { opacity: 0; transform: translate(34px, 26px) scale(1) }
+  32%      { opacity: 1; transform: translate(0, 0) scale(1) }
+  38%      { opacity: 1; transform: translate(0, 0) scale(0.84) }
+  44%, 52% { opacity: 1; transform: translate(0, 0) scale(1) }
+  58%, 100%{ opacity: 0; transform: translate(10px, 12px) scale(0.95) }
+}
+@keyframes bookscene-ripple {
+  0%, 36%  { opacity: 0; transform: scale(0.4) }
+  42%      { opacity: 0.75; transform: scale(1.25) }
+  50%, 100%{ opacity: 0; transform: scale(2.2) }
+}
+@keyframes bookscene-slot-open {
+  0%, 38%  { opacity: 1 }
+  44%, 95% { opacity: 0 }
+  100%     { opacity: 1 }
+}
+@keyframes bookscene-slot-locked {
+  0%, 40%  { opacity: 0; transform: scale(0.92) }
+  48%, 92% { opacity: 1; transform: scale(1) }
+  97%, 100%{ opacity: 0; transform: scale(0.95) }
+}
+@keyframes bookscene-sms {
+  0%, 54%  { opacity: 0; transform: translateY(10px) }
+  62%, 92% { opacity: 1; transform: translateY(0) }
+  97%, 100%{ opacity: 0; transform: translateY(6px) }
+}
+
+.bookscene-req { animation: bookscene-req 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+.bookscene-cursor { animation: bookscene-cursor 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+.bookscene-ripple { animation: bookscene-ripple 12s ease-out infinite both; }
+.bookscene-slot-open { animation: bookscene-slot-open 12s ease-in-out infinite both; }
+.bookscene-slot-locked { animation: bookscene-slot-locked 12s cubic-bezier(.2,.9,.3,1.2) infinite both; }
+.bookscene-sms { animation: bookscene-sms 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+
+/* Full AI CRM Pipeline */
+@keyframes crmscene-stage1 {
+  0%, 6%   { opacity: 0; transform: translateY(6px) }
+  12%, 34% { opacity: 1; transform: translateY(0) }
+  40%, 100%{ opacity: 0.32; transform: scale(0.97) }
+}
+@keyframes crmscene-stage2 {
+  0%, 34%  { opacity: 0; transform: translateX(-16px) }
+  42%, 62% { opacity: 1; transform: translateX(0) }
+  68%, 100%{ opacity: 0.32; transform: scale(0.97) }
+}
+@keyframes crmscene-stage3 {
+  0%, 62%  { opacity: 0; transform: translateX(-16px) scale(0.96) }
+  70%, 92% { opacity: 1; transform: translateX(0) scale(1) }
+  97%, 100%{ opacity: 0; transform: scale(0.96) }
+}
+
+.crmscene-stage1 { animation: crmscene-stage1 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+.crmscene-stage2 { animation: crmscene-stage2 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+.crmscene-stage3 { animation: crmscene-stage3 12s cubic-bezier(.2,.9,.3,1.2) infinite both; }
+
+/* Smart Expenses Laser OCR & Margin Bar */
+@keyframes expscene-laser {
+  0%, 8%   { opacity: 0; transform: translateY(0) }
+  14%      { opacity: 1; transform: translateY(0) }
+  36%      { opacity: 1; transform: translateY(96px) }
+  44%      { opacity: 0; transform: translateY(96px) }
+  100%     { opacity: 0; transform: translateY(0) }
+}
+@keyframes expscene-chip {
+  0%, 36%  { opacity: 0; transform: translateY(8px) scale(0.94) }
+  45%, 92% { opacity: 1; transform: translateY(0) scale(1) }
+  97%, 100%{ opacity: 0; transform: translateY(4px) scale(0.96) }
+}
+@keyframes expscene-meter {
+  0%, 42%  { transform: scaleX(0.12) }
+  64%, 92% { transform: scaleX(1) }
+  98%, 100%{ transform: scaleX(0.12) }
+}
+
+.expscene-laser { animation: expscene-laser 12s ease-in-out infinite both; }
+.expscene-chip { animation: expscene-chip 12s cubic-bezier(.2,.8,.25,1) infinite both; animation-delay: var(--row-delay, 0s); }
+.expscene-meter { transform-origin: left; animation: expscene-meter 12s cubic-bezier(.22,1,.36,1) infinite both; }
+
+/* Automated & Custom Reports */
+@keyframes reportscene-check {
+  0%, 14%  { opacity: 0; transform: scale(0.6) }
+  22%, 92% { opacity: 1; transform: scale(1) }
+  97%, 100%{ opacity: 0; transform: scale(0.8) }
+}
+@keyframes reportscene-bar {
+  0%, 20%  { transform: scaleY(0.15) }
+  48%, 92% { transform: scaleY(1) }
+  98%, 100%{ transform: scaleY(0.15) }
+}
+@keyframes reportscene-send {
+  0%, 58%  { opacity: 0; transform: translateY(10px) }
+  66%, 92% { opacity: 1; transform: translateY(0) }
+  97%, 100%{ opacity: 0; transform: translateY(6px) }
+}
+
+.reportscene-check { animation: reportscene-check 12s cubic-bezier(.2,.9,.3,1.25) infinite both; animation-delay: var(--row-delay, 0s); }
+.reportscene-bar { transform-origin: bottom; animation: reportscene-bar 12s cubic-bezier(.22,1,.36,1) infinite both; animation-delay: var(--row-delay, 0s); }
+.reportscene-send { animation: reportscene-send 12s cubic-bezier(.2,.8,.25,1) infinite both; }
+
+/* Sculptural Motion Primitives: Radar Sweep, Donut Arc Draw, Orbit Spin */
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes donut-draw {
+  0%, 8%   { stroke-dashoffset: 1; }
+  45%, 88% { stroke-dashoffset: var(--donut-target, 0.35); }
+  96%, 100%{ stroke-dashoffset: 1; }
+}
+@keyframes blip-ping {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%      { transform: scale(1.65); opacity: 0; }
+}
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-5px); }
+}
+
+.animate-radar-sweep { animation: radar-sweep 5.5s linear infinite; }
+.animate-donut-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: donut-draw 10s cubic-bezier(.22,1,.36,1) infinite both; animation-delay: var(--row-delay, 0s); }
+.animate-blip-ping { animation: blip-ping 2.4s cubic-bezier(0,0,.2,1) infinite; animation-delay: var(--row-delay, 0s); }
+.animate-float-gentle { animation: float-gentle 4.5s ease-in-out infinite; animation-delay: var(--row-delay, 0s); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-sweep,
+  .animate-blip-ping,
+  .animate-float-gentle { animation: none !important; }
+  .animate-donut-draw { animation: none !important; stroke-dashoffset: var(--donut-target, 0.35); }
+  .webscene-step1,
+  .webscene-cursor,
+  .webscene-ripple,
+  .leadscene-pending,
+  .leadscene-pulse,
+  .bookscene-cursor,
+  .bookscene-ripple,
+  .bookscene-slot-open,
+  .expscene-laser { animation: none !important; opacity: 0 }
+
+  .webscene-step2,
+  .webscene-bar,
+  .webscene-block,
+  .webscene-badge,
+  .seoscene-bar,
+  .seoscene-climb,
+  .seoscene-drop-1,
+  .seoscene-drop-2,
+  .seoscene-spark,
+  .leadscene-row,
+  .leadscene-booked,
+  .bookscene-req,
+  .bookscene-slot-locked,
+  .bookscene-sms,
+  .crmscene-stage1,
+  .crmscene-stage2,
+  .crmscene-stage3,
+  .expscene-chip,
+  .expscene-meter,
+  .reportscene-check,
+  .reportscene-bar,
+  .reportscene-send { animation: none !important; opacity: 1; transform: none; stroke-dashoffset: 0 }
+}
 
 
 @media (prefers-reduced-motion: reduce) {

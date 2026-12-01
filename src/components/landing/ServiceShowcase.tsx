@@ -1,107 +1,110 @@
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
-import { Bot, Mail, MessageSquareText, PhoneCall, ReceiptText, Share2, Sparkles } from "lucide-react";
+import {
+  BarChart3,
+  CalendarCheck,
+  Globe,
+  Headphones,
+  ReceiptText,
+  Share2,
+  Sparkles,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
-  AbandonedChatVisual,
   InvoiceQuoteVisual,
-  MissedCallVisual,
-  MissedThreadVisual,
   PhoneAnsweringVisual,
   QuoteBuilderVisual,
-  ReplyDeskVisual,
-  SiteWidgetVisual,
   SocialAutopostVisual,
-  SocialConnectedVisual,
-  StalledInboxVisual,
-  ThreadStreamVisual,
 } from "@/components/HeroVisuals";
+import {
+  AutoReportsVisual,
+  ExpenseTrackerVisual,
+  FrontOfficeChannelsVisual,
+  FullCrmVisual,
+  LeadGenOutreachVisual,
+  SeoRankingVisual,
+  SmartBookingVisual,
+  WebsiteJourneyVisual,
+} from "@/components/ShowcaseVisuals";
 import { fadeInUp, getAnimation } from "./animations";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
 
-/* Every channel argues the same way: the same enquiry, handled without Callacy
-   on the left and by Callacy on the right. Only the active tab's visuals are
-   mounted, which keeps the animation count on the page bounded no matter how
-   many channels are listed here. */
+/* Strictly 6 tabs so the desktop single-row folder-tab bar and mobile 3x2 grid
+   stay clean and balanced. Every tab pairs two positive, explanatory animations
+   covering both halves of the capability. Only the active tab's visuals are
+   mounted, keeping animation overhead bounded. */
 type ServiceTab = {
   id: string;
   label: string;
-  /* Shown in the stacked mobile grid, where the full label will not fit. */
+  /* Shown in the stacked 3x2 mobile grid where the full label will not fit. */
   short: string;
   icon: LucideIcon;
-  Visual: () => JSX.Element;
   LeftVisual: () => JSX.Element;
   leftLabel: string;
-  /* The left panel is normally the problem half and wears the warning palette.
-     "brand" marks the exception: two halves of one job rather than a contrast. */
-  leftTone?: "brand" | "warning";
-  /* The left panel is hidden on phones by default - a "Without Callacy" half
-     is only meaningful next to the half it is being compared against. Tabs
-     whose left panel stands on its own opt back in. */
-  showLeftOnMobile?: boolean;
+  Visual: () => JSX.Element;
+  rightLabel: string;
 };
 
 const serviceTabs: ServiceTab[] = [
   {
-    id: "phone",
-    label: "AI Phone Answering",
-    short: "Phone",
-    icon: PhoneCall,
+    id: "front-office",
+    label: "AI Front Office",
+    short: "Front Office",
+    icon: Headphones,
+    LeftVisual: FrontOfficeChannelsVisual,
+    leftLabel: "SMS, Email, Chat & Social",
     Visual: PhoneAnsweringVisual,
-    LeftVisual: MissedCallVisual,
-    leftLabel: "Without Callacy",
+    rightLabel: "AI Voice Receptionist",
   },
   {
-    id: "text",
-    label: "AI Text Messaging",
-    short: "Text",
-    icon: MessageSquareText,
-    Visual: ThreadStreamVisual,
-    LeftVisual: MissedThreadVisual,
-    leftLabel: "Without Callacy",
+    id: "website-seo",
+    label: "Website & SEO",
+    short: "Web & SEO",
+    icon: Globe,
+    LeftVisual: WebsiteJourneyVisual,
+    leftLabel: "Buy Domain → Build Site",
+    Visual: SeoRankingVisual,
+    rightLabel: "Start Google Ranking",
   },
   {
-    id: "email",
-    label: "AI Email Responder",
-    short: "Email",
-    icon: Mail,
-    Visual: ReplyDeskVisual,
-    LeftVisual: StalledInboxVisual,
-    leftLabel: "Without Callacy",
+    id: "leads-social",
+    label: "Leads & Social",
+    short: "Leads & Social",
+    icon: Share2,
+    LeftVisual: SocialAutopostVisual,
+    leftLabel: "Auto-Publishing",
+    Visual: LeadGenOutreachVisual,
+    rightLabel: "AI Lead Generation",
   },
   {
-    id: "chat",
-    label: "AI Chat Bot",
-    short: "Chat",
-    icon: Bot,
-    Visual: SiteWidgetVisual,
-    LeftVisual: AbandonedChatVisual,
-    leftLabel: "Without Callacy",
+    id: "customers-bookings",
+    label: "Customers & Bookings",
+    short: "CRM & Bookings",
+    icon: CalendarCheck,
+    LeftVisual: SmartBookingVisual,
+    leftLabel: "Automated Bookings",
+    Visual: FullCrmVisual,
+    rightLabel: "Full AI CRM",
   },
   {
-    id: "invoicing",
-    label: "Invoicing & Quoting",
-    short: "Invoicing",
+    id: "quotes-invoices",
+    label: "Quotes & Invoices",
+    short: "Quotes",
     icon: ReceiptText,
-    Visual: InvoiceQuoteVisual,
-    // Not a contrast like the tabs above — the two halves of the same job,
-    // quote then invoice — so it takes the brand palette and its own label.
     LeftVisual: QuoteBuilderVisual,
     leftLabel: "Quote on site",
-    leftTone: "brand",
-    showLeftOnMobile: true,
+    Visual: InvoiceQuoteVisual,
+    rightLabel: "Invoiced & paid",
   },
   {
-    id: "social",
-    label: "AI Social Posting",
-    short: "Social",
-    icon: Share2,
-    // Like Invoicing, this tab is not a contrast — it is two halves of one
-    // job. The clip publishing itself, and the accounts it publishes into.
-    Visual: SocialConnectedVisual,
-    LeftVisual: SocialAutopostVisual,
-    leftLabel: "Publishes for you",
-    leftTone: "brand",
+    id: "expenses-reports",
+    label: "Expenses & Reports",
+    short: "Expenses",
+    icon: BarChart3,
+    LeftVisual: ExpenseTrackerVisual,
+    leftLabel: "Smart Expenses",
+    Visual: AutoReportsVisual,
+    rightLabel: "Automated & Custom Reports",
   },
 ];
 
@@ -110,12 +113,7 @@ export default function ServiceShowcase() {
   const [active, setActive] = useState(serviceTabs[0].id);
   const current = serviceTabs.find((tab) => tab.id === active) ?? serviceTabs[0];
   const { Visual, LeftVisual } = current;
-  const leftIsBrand = current.leftTone === "brand";
 
-  /* Each scene plays through once rather than looping, so it has to start when
-     the section is reached instead of when the page loads — otherwise anyone
-     who scrolls down to it arrives after the story has already finished.
-     Switching tabs replays it, because the panels are keyed on the tab id. */
   const sectionRef = useRef<HTMLElement>(null);
   const [started, setStarted] = useState(false);
 
@@ -140,7 +138,7 @@ export default function ServiceShowcase() {
     <section
       ref={sectionRef}
       id="channels"
-      aria-label="See Callacy working, channel by channel"
+      aria-label="See Callacy working, feature by feature"
       className="cv-auto relative overflow-hidden px-5 py-10 lg:px-8"
     >
       <div className="absolute -left-32 top-40 -z-10 h-[380px] w-[380px] rounded-full bg-viz/10 blur-[130px]" />
@@ -154,31 +152,24 @@ export default function ServiceShowcase() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-gradient-to-r from-red-700/10 to-red-800/10 px-4 py-2 text-sm font-medium text-primary">
             <Sparkles className="h-4 w-4" />
-            One front desk, every channel
+            One platform, your entire business
           </span>
           <h2 className="mt-5 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
             See it working,{" "}
             <span className="bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
-              channel by channel
+              workflow by workflow
             </span>
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
-            Pick a channel to watch what your customers actually experience.
+            Pick a module to watch how Callacy runs your front office, growth, and operations automatically.
           </p>
         </m.div>
 
-        {/* One shell holds the tabs and what they switch. The active tab shares
-            the body's background and sits on top of the divider, so the two
-            read as a single control rather than two stacked blocks. */}
         <div className="relative mt-10">
           <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_40px_90px_-45px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
-            {/* Below lg the five tabs cannot sit in one row, so they wrap three
-                to a row — every option stays on screen instead of hiding half
-                of them behind a sideways scroll. Wrapping flex rather than a
-                grid so the leftover pair on the second row centres under the
-                first three; a grid would pin them to the left columns. At lg
-                they fit, and become one centred row of folder tabs joined to
-                the body below. */}
+            {/* Strict 6-tab bar: 3x2 wrapped grid on mobile/tablet so nothing
+                overflows or scrolls sideways, and a single seamless folder-tab
+                row on desktop (lg+). */}
             <div
               className="flex flex-wrap justify-center gap-2 border-b border-slate-200 p-3 sm:gap-3 sm:p-4 lg:flex-nowrap lg:gap-1 lg:p-0 lg:px-3 lg:pt-3 dark:border-white/10"
               role="tablist"
@@ -194,14 +185,12 @@ export default function ServiceShowcase() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActive(id)}
-                    className={`group relative flex min-w-0 shrink-0 grow-0 basis-[calc((100%-1rem)/3)] flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3.5 text-xs font-bold transition sm:basis-[calc((100%-1.5rem)/3)] sm:flex-row sm:gap-2.5 sm:px-3 sm:py-3 sm:text-sm lg:-mb-px lg:basis-auto lg:rounded-b-none lg:border-b-0 lg:px-4 lg:py-3 ${
+                    className={`group relative flex min-w-0 shrink-0 grow-0 basis-[calc((100%-1rem)/3)] flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3.5 text-xs font-bold transition sm:basis-[calc((100%-1.5rem)/3)] sm:flex-row sm:gap-2.5 sm:px-3 sm:py-3 sm:text-sm lg:-mb-px lg:basis-auto lg:rounded-b-none lg:border-b-0 lg:px-3.5 lg:py-3 xl:px-4 ${
                       isActive
                         ? "border-viz/40 bg-gradient-to-b from-viz/15 to-viz/5 text-ink shadow-[0_10px_24px_-14px_rgb(var(--viz-rgb))] lg:border-slate-200 lg:bg-white lg:bg-none lg:shadow-none dark:text-white lg:dark:border-white/10 lg:dark:bg-zinc-900"
                         : "border-slate-200 bg-white/50 text-ink/55 hover:-translate-y-0.5 hover:border-viz/25 hover:bg-viz/5 hover:text-ink lg:translate-y-0 lg:border-transparent lg:bg-transparent lg:hover:translate-y-0 lg:hover:border-transparent dark:border-white/10 dark:bg-white/[0.03] dark:text-white/55 dark:hover:bg-white/[0.07] dark:hover:text-white lg:dark:border-transparent lg:dark:bg-transparent"
                     }`}
                   >
-                    {/* Folder-tab trimmings — only meaningful in the single
-                        desktop row, where the active tab meets the body. */}
                     {isActive && (
                       <>
                         <span className="absolute inset-x-4 top-0 hidden h-0.5 rounded-full bg-gradient-to-r from-viz to-deep lg:block" />
@@ -225,44 +214,21 @@ export default function ServiceShowcase() {
               })}
             </div>
 
-            {/* Body. Same white as the active tab, so the join is seamless. */}
+            {/* Body: two explanatory halves side by side (stacked on mobile). */}
             <div className="bg-white p-6 sm:p-10 dark:bg-zinc-900">
-              {/* The two halves of the argument, side by side. No copy between
-                  the tab and what it switches — the animations carry the point.
-                  The grid stretches both panels to the taller of the two, so
-                  the pair always reads as one comparison. */}
               <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
                 <div
                   key={`${current.id}-left`}
-                  className={`animate-panel-swap relative ${
-                    current.showLeftOnMobile ? "flex" : "hidden"
-                  } min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 p-4 sm:p-8 lg:flex dark:border-white/10 ${
-                    leftIsBrand
-                      ? "bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
-                      : "bg-gradient-to-br from-rose-500/[0.07] via-transparent to-amber-500/[0.06] dark:from-rose-500/15 dark:via-transparent dark:to-amber-500/10"
-                  }`}
+                  className="animate-panel-swap relative flex min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] p-4 sm:p-8 dark:border-white/10 dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
                   role="group"
                   aria-label={current.leftLabel}
                 >
-                  {/* Sits above the mock on phones, where there is no spare
-                      corner to float it over. z-10 keeps it clear of the mock,
-                      which is positioned too and would otherwise paint over it
-                      once it floats into the corner. */}
-                  <span
-                    className={`relative z-10 flex items-center gap-1.5 self-center overflow-hidden rounded-full bg-white/80 px-2.5 py-1 text-xs font-black shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10 ${
-                      leftIsBrand ? "text-viz _pill-glow-brand" : "text-rose-500 _pill-glow"
-                    }`}
-                  >
-                    {/* Same sweep the CTA buttons use, tinted by currentColor. */}
+                  <span className="_pill-glow-brand relative z-10 flex items-center gap-1.5 self-center overflow-hidden rounded-full bg-white/85 px-2.5 py-1 text-xs font-black text-viz shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10">
                     <span
                       aria-hidden="true"
                       className="_pill-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3"
                     />
-                    <span
-                      className={`call-dot relative z-10 h-1.5 w-1.5 rounded-full ${
-                        leftIsBrand ? "bg-viz" : "bg-rose-500"
-                      }`}
-                    />
+                    <span className="call-dot relative z-10 h-1.5 w-1.5 rounded-full bg-viz" />
                     <span className="relative z-10">{current.leftLabel}</span>
                   </span>
 
@@ -275,16 +241,15 @@ export default function ServiceShowcase() {
                   key={`${current.id}-right`}
                   className="animate-panel-swap relative flex min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] p-4 sm:p-8 dark:border-white/10 dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
                   role="tabpanel"
-                  aria-label={current.label}
+                  aria-label={current.rightLabel}
                 >
-                  <span className="_pill-glow-brand relative z-10 flex items-center gap-1.5 self-center overflow-hidden rounded-full bg-white/80 px-2.5 py-1 text-xs font-black text-viz shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10">
-                    {/* Same sweep the CTA buttons use, tinted by currentColor. */}
+                  <span className="_pill-glow-brand relative z-10 flex items-center gap-1.5 self-center overflow-hidden rounded-full bg-white/85 px-2.5 py-1 text-xs font-black text-viz shadow-sm backdrop-blur sm:absolute sm:right-4 sm:top-4 sm:self-auto dark:bg-white/10">
                     <span
                       aria-hidden="true"
                       className="_pill-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3"
                     />
                     <span className="call-dot relative z-10 h-1.5 w-1.5 rounded-full bg-viz" />
-                    <span className="relative z-10">With Callacy</span>
+                    <span className="relative z-10">{current.rightLabel}</span>
                   </span>
 
                   <div className="relative w-full min-w-0 max-w-2xl">
