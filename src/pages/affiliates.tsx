@@ -110,18 +110,6 @@ const OUTREACH_CHANNELS = [
     icon: Share2,
   },
   {
-    id: "ads",
-    label: "Paid ads",
-    desc: "Search & social ads",
-    icon: Megaphone,
-  },
-  {
-    id: "content",
-    label: "Content & SEO",
-    desc: "Blog, YouTube or podcast",
-    icon: PenSquare,
-  },
-  {
     id: "community",
     label: "Communities & events",
     desc: "Groups, forums, meetups",
