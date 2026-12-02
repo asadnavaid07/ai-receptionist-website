@@ -156,6 +156,8 @@ function AffiliatePageContent() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [ownTools, setOwnTools] = useState<string[]>(["dialer"]);
   const [strengthsLen, setStrengthsLen] = useState(0);
+  const [phoneCountry, setPhoneCountry] = useState("");
+  const selectedCallingCode = countryCallingCodes.find((item) => item.country === phoneCountry)?.code;
 
   const planPrice =
     plan.key === "Enterprise" ? null : market.prices[plan.key as "Starter" | "Professional"];
@@ -262,19 +264,26 @@ function AffiliatePageContent() {
       </div>
       <div>
         <label htmlFor="affiliate-phone" className={labelCls}>Phone *</label>
-        <div className="flex gap-2">
-          <select
-            required
-            name="phoneCountry"
-            defaultValue=""
-            aria-label="Phone country code"
-            className={`${inputCls} min-w-0 w-[42%] px-2`}
-          >
-            <option value="" disabled>Code</option>
-            {countryCallingCodes.map(({ country, code }) => (
-              <option key={country} value={country}>+{code} · {regionNames?.of(country) ?? country}</option>
-            ))}
-          </select>
+        <div className="cx-input flex w-full rounded-xl focus-within:border-[#d21323] focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgba(210,19,35,0.12)]">
+          <div className="relative flex w-[74px] shrink-0 items-center justify-between border-r border-[rgba(27,24,21,0.14)] px-2">
+            <span aria-hidden="true" className="text-[13px] font-medium text-[#1b1815]">
+              {selectedCallingCode ? `+${selectedCallingCode}` : "Code"}
+            </span>
+            <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 text-[#6f6a62]" />
+            <select
+              required
+              name="phoneCountry"
+              value={phoneCountry}
+              onChange={(e) => setPhoneCountry(e.target.value)}
+              aria-label="Phone country code"
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            >
+              <option value="" disabled>Choose country code</option>
+              {countryCallingCodes.map(({ country, code }) => (
+                <option key={country} value={country}>{regionNames?.of(country) ?? country} (+{code})</option>
+              ))}
+            </select>
+          </div>
           <input
             id="affiliate-phone"
             required
@@ -284,7 +293,7 @@ function AffiliatePageContent() {
             pattern="[ ().-]*(?:[0-9][ ().-]*){5,15}"
             title="Enter at least five digits without the country code."
             placeholder="Phone number"
-            className={`${inputCls} min-w-0 flex-1`}
+            className="min-w-0 flex-1 bg-transparent px-2.5 py-2.5 text-[13.5px] font-medium text-[#1b1815] placeholder:text-[#a39d93] focus:outline-none"
           />
         </div>
       </div>
