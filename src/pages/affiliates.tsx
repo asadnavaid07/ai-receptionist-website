@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Check,
   ChevronDown,
@@ -158,6 +158,20 @@ function AffiliatePageContent() {
   const [strengthsLen, setStrengthsLen] = useState(0);
   const [phoneCountry, setPhoneCountry] = useState("");
   const selectedCallingCode = countryCallingCodes.find((item) => item.country === phoneCountry)?.code;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/cdn-cgi/trace", { cache: "no-store", signal: controller.signal })
+      .then((response) => response.ok ? response.text() : "")
+      .then((text) => {
+        const country = text.match(/^loc=([A-Z]{2})$/m)?.[1];
+        if (country && countryCallingCodes.some((item) => item.country === country)) {
+          setPhoneCountry((current) => current || country);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   const planPrice =
     plan.key === "Enterprise" ? null : market.prices[plan.key as "Starter" | "Professional"];
