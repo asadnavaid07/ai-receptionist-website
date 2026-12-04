@@ -2,6 +2,7 @@ import {
   Bot, Phone, Calendar, DollarSign, Users, Shield, Clock, Gift,
   ChevronRight, Lock, X, Sparkles, Star,
 } from "lucide-react";
+import { withReferral } from "@/lib/referral";
 
 export function DemoSignupModal({ agentName, isRateLimit, onClose }: {
   agentName?: string | null;
@@ -199,7 +200,7 @@ export function DemoSignupModal({ agentName, isRateLimit, onClose }: {
       <button
         onClick={() => {
           onClose();
-          window.location.href = "https://app.callacy.com/signup";
+          window.location.href = withReferral("https://app.callacy.com/signup");
         }}
         className="w-full h-12 sm:h-[50px] rounded-xl font-bold text-sm sm:text-[14px] text-white flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.98] relative overflow-hidden group"
         style={{

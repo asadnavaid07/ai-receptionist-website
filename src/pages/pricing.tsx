@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { withReferral } from "@/lib/referral";
 import { COUNTRY_CONFIGS, type CountryCode, type CountryPricingConfig } from "@/lib/country-pricing";
 import { useSEO } from "@/lib/seo";
 import { motion } from "framer-motion";
@@ -429,7 +430,7 @@ export default function PricingPage({ countryConfig }: { countryConfig?: Country
                       className={`w-full ${plan.popular ? "bg-gradient-to-r from-red-700 to-red-800 hover:opacity-90" : ""}`}
                       variant={plan.popular ? "default" : "outline"}
                       data-testid={`button-pricing-${plan.name.toLowerCase()}`}
-                      onClick={() => { window.location.href = "https://app.callacy.com/signup"; }}
+                      onClick={() => { window.location.href = withReferral("https://app.callacy.com/signup"); }}
                     >
                       Get Started
                     </Button>

@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary, reloadForChunkError } from "./components/error-boundary";
+import { initReferral } from "./lib/referral";
+
+initReferral();
 // Lazy load the main App component
 const AsyncApp = lazy(() => import("./App"));
 

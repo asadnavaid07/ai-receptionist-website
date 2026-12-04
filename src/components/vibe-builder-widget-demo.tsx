@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback, forwardRef, useImperativeHandle, KeyboardEvent } from "react";
 import { APP_BASE, APP_WS_BASE } from "@/lib/api";
+import { withReferral } from "@/lib/referral";
 import {
   Mic, MicOff, PhoneOff, Loader2, CheckCircle, Globe, Bot,
   Sparkles, X, Send, Zap, ArrowRight, Phone,
@@ -1553,7 +1554,7 @@ export const VibeBuilderWidgetDemo = forwardRef<VibeBuilderWidgetDemoHandle, Vib
                     )}
                     <div className="flex gap-2">
                       <button
-                        onClick={() => { window.location.href = "https://app.callacy.com/signup"; }}
+                        onClick={() => { window.location.href = withReferral("https://app.callacy.com/signup"); }}
                         className="flex-1 flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.10] border border-white/[0.10] text-white text-[12px] font-semibold h-9 rounded-xl transition-all"
                       >
                         <UserPlus className="w-3.5 h-3.5" />
