@@ -1775,6 +1775,48 @@
   animation-delay: var(--fo-delay, 0s);
 }
 
+/* AI Front Office: 4-channel 12s Floating Dialogue Cascade (3s per channel) */
+@keyframes msg-in {
+  0%        { opacity: 0; transform: translateX(-14px) translateY(4px); }
+  4%, 21%   { opacity: 1; transform: translateX(0) translateY(0); }
+  25%, 100% { opacity: 0; transform: translateX(6px) translateY(-4px); }
+}
+@keyframes msg-out {
+  0%, 5%    { opacity: 0; transform: translateX(14px) translateY(6px); }
+  9%, 21%   { opacity: 1; transform: translateX(0) translateY(0); }
+  25%, 100% { opacity: 0; transform: translateX(-6px) translateY(-4px); }
+}
+@keyframes msg-action {
+  0%, 10%   { opacity: 0; transform: translateY(8px) scale(0.95); }
+  14%, 21%  { opacity: 1; transform: translateY(0) scale(1); }
+  25%, 100% { opacity: 0; transform: translateY(-4px) scale(0.97); }
+}
+@keyframes msg-pill-active {
+  0%, 25%, 100% { opacity: 0; }
+  2%, 22%       { opacity: 1; }
+}
+
+.animate-msg-in {
+  opacity: 0;
+  animation: msg-in 12s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--msg-delay, 0s);
+}
+.animate-msg-out {
+  opacity: 0;
+  animation: msg-out 12s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--msg-delay, 0s);
+}
+.animate-msg-action {
+  opacity: 0;
+  animation: msg-action 12s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--msg-delay, 0s);
+}
+.animate-msg-pill-active {
+  opacity: 0;
+  animation: msg-pill-active 12s ease-in-out infinite both;
+  animation-delay: var(--msg-delay, 0s);
+}
+
 /* Website Journey: smooth 9s 3-step sequential progression (3s per milestone) */
 @keyframes journey-step {
   0%        { opacity: 0; transform: translateY(6px) scale(0.98); }
@@ -1841,6 +1883,14 @@
   .animate-journey-step { animation: none !important; opacity: 0; }
   .animate-fo-cycle:first-child,
   .animate-journey-step:last-child { opacity: 1; transform: none; }
+  .animate-msg-in,
+  .animate-msg-out,
+  .animate-msg-action,
+  .animate-msg-pill-active { animation: none !important; opacity: 0; }
+  .animate-msg-in:first-child,
+  .animate-msg-out:first-child,
+  .animate-msg-action:first-child,
+  .animate-msg-pill-active:first-child { opacity: 1; transform: none; }
   .animate-journey-arc-1,
   .animate-journey-arc-2 { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
   .animate-donut-draw { animation: none !important; stroke-dashoffset: var(--donut-target, 0.35); }

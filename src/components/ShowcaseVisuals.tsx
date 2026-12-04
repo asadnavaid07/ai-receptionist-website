@@ -11,7 +11,6 @@ import type { IconType } from 'react-icons'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 import {
   BadgeCheck,
-  Bot,
   CalendarCheck,
   CheckCheck,
   CheckCircle2,
@@ -32,242 +31,176 @@ import {
 } from 'lucide-react'
 
 /* ============================================================================
-   TAB 1 (LEFT) — AI FRONT OFFICE: BOUNDED RADIAL CHANNEL CONSTELLATION
-   Strictly contained geometry: everything lives inside one aspect-square box
-   (max 20rem) whose SVG viewBox is also 100x100, so tethers always land
-   exactly on the orbs at any width. Five channel orbs sit on a regular
-   pentagon at radius 34% (inset well away from every edge), the dashed orbit
-   ring is drawn at that same radius, and a single cycling reply chip below
-   shows one channel being auto-answered at a time, synced to a highlight
-   ring on that channel's orb. Nothing is positioned outside the box.
+   TAB 1 (LEFT) — AI FRONT OFFICE: FLOATING OMNICHANNEL DIALOGUE CASCADE
+   Completely distinct silhouette from the radial Voice Orb on the right:
+   a horizontal channel switcher bar synced with a clean, airy floating
+   message exchange (Customer Incoming -> Callacy Instant Auto-Reply ->
+   Action Confirmed) cycling smoothly across SMS, Email, WhatsApp & Social.
+   Zero radial hub, zero browser chrome, 100% brand-red & white palette.
    ============================================================================ */
 
-const FO_CENTER_X = 50
-const FO_CENTER_Y = 48
-const FO_RADIUS = 33
-
 export function FrontOfficeChannelsVisual() {
-  const channels: {
-    Icon: IconType | LucideIcon
+  const threads: {
+    id: string
     label: string
-    angle: number
-    from: string
+    Icon: IconType | LucideIcon
+    sender: string
+    channelTag: string
     incoming: string
     reply: string
-    status: string
+    speed: string
+    action: string
+    delay: string
   }[] = [
     {
-      Icon: FaInstagram,
-      label: 'Social',
-      angle: -90,
-      from: 'Instagram DM',
-      incoming: '“Saw your reel — callout fee?”',
-      reply: '$90 flat, waived on repair',
-      status: 'Replied',
-    },
-    {
-      Icon: Mail,
-      label: 'Email',
-      angle: -18,
-      from: 'Email Enquiry',
-      incoming: '“Quote for a hot water unit?”',
-      reply: 'Sent Quote #Q-208 ($448)',
-      status: 'Sent',
-    },
-    {
-      Icon: FaWhatsapp,
-      label: 'WhatsApp',
-      angle: 54,
-      from: 'WhatsApp',
-      incoming: '“Free Thursday morning?”',
-      reply: 'Confirmed Thu 10:30 AM',
-      status: 'Booked',
-    },
-    {
-      Icon: Bot,
-      label: 'Chatbot',
-      angle: 126,
-      from: 'Website Chat',
-      incoming: '“Do you cover Northside?”',
-      reply: 'Yes — lead saved & booked',
-      status: 'Saved',
-    },
-    {
-      Icon: MessageSquareText,
+      id: 'sms',
       label: 'SMS',
-      angle: 198,
-      from: 'SMS Text',
-      incoming: '“Can a plumber come at 2pm?”',
-      reply: 'Booked 2:00 PM · SMS sent',
-      status: 'Booked',
+      Icon: MessageSquareText,
+      sender: 'Mia Thompson',
+      channelTag: 'SMS Text',
+      incoming: 'Hi, can a plumber come out around 2pm today?',
+      reply: 'Yes — 2:00 PM is open. I’ve booked it and sent your confirmation.',
+      speed: '1.1s',
+      action: 'Booked · Calendar & CRM synced',
+      delay: '0s',
+    },
+    {
+      id: 'email',
+      label: 'Email',
+      Icon: Mail,
+      sender: 'Daniel Brooks',
+      channelTag: 'Email Enquiry',
+      incoming: 'Could you send a quote for replacing a hot water unit?',
+      reply: 'Just emailed itemized Quote #Q-208 ($448) with tomorrow’s slots.',
+      speed: '1.4s',
+      action: 'Quote #Q-208 sent · Follow-up scheduled',
+      delay: '3s',
+    },
+    {
+      id: 'whatsapp',
+      label: 'WhatsApp',
+      Icon: FaWhatsapp,
+      sender: 'Priya Patel',
+      channelTag: 'WhatsApp',
+      incoming: 'Do you service Northside for urgent leaks after hours?',
+      reply: 'We do — 24/7 same-day dispatch. Want me to lock in 10:30 AM?',
+      speed: '0.9s',
+      action: 'Lead qualified · Priority slot held',
+      delay: '6s',
+    },
+    {
+      id: 'social',
+      label: 'Social & Chat',
+      Icon: FaInstagram,
+      sender: 'Luke Chen',
+      channelTag: 'Instagram DM',
+      incoming: 'Saw your post! What is your standard callout fee?',
+      reply: '$90 flat callout, waived if you go ahead. Ready to book a time?',
+      speed: '1.0s',
+      action: 'DM answered · Lead captured in CRM',
+      delay: '9s',
     },
   ]
 
-  const nodes = channels.map((c, i) => {
-    const rad = (c.angle * Math.PI) / 180
-    return {
-      ...c,
-      x: FO_CENTER_X + FO_RADIUS * Math.cos(rad),
-      y: FO_CENTER_Y + FO_RADIUS * Math.sin(rad),
-      // Each channel owns a clean 2s slot in the shared 10s fo-cycle loop.
-      delay: `${i * 2}s`,
-    }
-  })
-
   return (
-    <div className="relative mx-auto flex w-full max-w-[24.5rem] flex-col items-center gap-3.5 px-1 py-1">
-      {/* Header status pill — balances the Mia Thompson bar on the right card */}
-      <div className="mx-auto flex w-fit items-center gap-3 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
-        <span className="relative grid h-8 w-8 shrink-0 place-items-center">
-          <span className="animate-launcher-ping absolute inset-0 rounded-full bg-viz/30" />
-          <span className="relative grid h-8 w-8 place-items-center rounded-full bg-viz/15 text-viz">
-            <Sparkles className="h-4 w-4" />
-          </span>
-        </span>
-        <span className="min-w-0">
-          <span className="block truncate text-xs font-black text-ink sm:text-sm dark:text-white">
-            Omnichannel Auto-Reply
-          </span>
-          <span className="block truncate text-[0.6875rem] font-bold text-viz">
-            5 channels active · Instant response
-          </span>
-        </span>
-      </div>
-
-      {/* Strictly bounded square stage scaled up ~15% for laptop readability.
-          Unified brand-red & white palette matching PhoneAnsweringVisual. */}
-      <div className="relative aspect-square w-full max-w-[21.5rem]">
-        {/* Deeper crimson ambient aura for crisp contrast */}
-        <div className="pointer-events-none absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(185,28,28,0.22),rgba(185,28,28,0.06)_54%,transparent_72%)] blur-xl dark:bg-[radial-gradient(circle,rgba(220,38,38,0.28),transparent_72%)]" />
-
-        {/* Undistorted SVG orbit rings + brand-red synced signal beams */}
-        <svg
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 100 100"
-          fill="none"
-          aria-hidden="true"
-        >
-          {/* Outer dashed orbit ring */}
-          <circle
-            cx={FO_CENTER_X}
-            cy={FO_CENTER_Y}
-            r={FO_RADIUS}
-            stroke="rgb(185 28 28 / 0.32)"
-            strokeWidth="1.25"
-            strokeDasharray="3.5 4"
-            vectorEffect="non-scaling-stroke"
-          />
-          {/* Mid & inner contrast rings */}
-          <circle
-            cx={FO_CENTER_X}
-            cy={FO_CENTER_Y}
-            r="22"
-            fill="rgb(185 28 28 / 0.08)"
-            stroke="rgb(185 28 28 / 0.22)"
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-          />
-          <circle
-            cx={FO_CENTER_X}
-            cy={FO_CENTER_Y}
-            r="14"
-            fill="rgb(185 28 28 / 0.14)"
-            stroke="rgb(185 28 28 / 0.28)"
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-          />
-
-          {nodes.map(({ label, x, y, delay }) => {
-            const d = `M ${FO_CENTER_X} ${FO_CENTER_Y} L ${x.toFixed(2)} ${y.toFixed(2)}`
-            return (
-              <g key={label}>
-                <path
-                  d={d}
-                  stroke="rgb(185 28 28 / 0.34)"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d={d}
-                  pathLength={1}
-                  stroke="rgb(220 38 38)"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                  className="animate-fo-beam"
-                  style={{ '--fo-delay': delay } as CSSProperties}
-                />
-              </g>
-            )
-          })}
-        </svg>
-
-        {/* Central Callacy AI Hub Orb — higher contrast ring & deeper shadow */}
-        <div
-          className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-          style={{ left: `${FO_CENTER_X}%`, top: `${FO_CENTER_Y}%` }}
-        >
-          <span className="animate-halo absolute inset-0 rounded-full border-2 border-viz/55" />
-          <div className="relative grid h-14 w-14 place-items-center rounded-full bg-white shadow-[0_18px_42px_-10px_rgba(185,28,28,0.65)] ring-2 ring-viz/30 sm:h-[4.5rem] sm:w-[4.5rem] dark:bg-zinc-950 dark:ring-viz/45">
-            <img src="/logo-64.webp" alt="Callacy" width="44" height="44" className="h-8 w-8 rounded-full sm:h-11 sm:w-11" />
-          </div>
-          <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-viz to-deep px-2.5 py-0.5 text-[0.5rem] font-black uppercase tracking-wider text-white shadow-md">
-            Auto-Reply
-          </span>
-        </div>
-
-        {/* 5 Unified Brand-Red & White Channel Orbs */}
-        {nodes.map(({ Icon, label, x, y, delay }) => (
+    <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-5 px-1 py-2">
+      {/* Top Channel Switcher Strip — active pill illuminates in brand red */}
+      <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 p-1.5 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.3)] dark:border-white/10 dark:bg-zinc-950">
+        {threads.map(({ id, label, Icon, delay }) => (
           <div
-            key={label}
-            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-            style={{ left: `${x}%`, top: `${y}%` }}
+            key={id}
+            className="relative flex items-center gap-1.5 overflow-hidden rounded-full px-3 py-1.5 text-[0.6875rem] font-black text-ink/55 dark:text-white/55"
           >
-            <div
-              className="animate-fo-orb-lift relative grid h-10 w-10 place-items-center sm:h-12 sm:w-12"
-              style={{ '--fo-delay': delay } as CSSProperties}
+            {/* Active brand-red highlight layer */}
+            <span
+              aria-hidden="true"
+              className="animate-msg-pill-active absolute inset-0 rounded-full bg-gradient-to-r from-viz to-deep shadow-glow"
+              style={{ '--msg-delay': delay } as CSSProperties}
+            />
+            <span className="relative z-10 flex items-center gap-1.5">
+              <Icon className="h-3.5 w-3.5 shrink-0 text-viz" aria-hidden="true" />
+              <span className="whitespace-nowrap">{label}</span>
+            </span>
+            {/* Crisp white text overlay while active */}
+            <span
+              aria-hidden="true"
+              className="animate-msg-pill-active pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-1.5 text-white"
+              style={{ '--msg-delay': delay } as CSSProperties}
             >
-              <span
-                aria-hidden="true"
-                className="animate-fo-ring pointer-events-none absolute inset-0 rounded-full ring-4 ring-viz/45"
-                style={{ '--fo-delay': delay } as CSSProperties}
-              />
-              <span className="relative grid h-full w-full place-items-center rounded-full bg-white text-viz shadow-[0_12px_28px_-10px_rgba(185,28,28,0.45)] ring-2 ring-viz/25 dark:bg-zinc-950 dark:ring-viz/35">
-                <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-              </span>
-            </div>
-            <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-[0.5625rem] font-black text-ink shadow-sm ring-1 ring-zinc-200/90 sm:text-[0.6875rem] dark:bg-zinc-900 dark:text-white dark:ring-white/15">
-              {label}
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="whitespace-nowrap">{label}</span>
             </span>
           </div>
         ))}
       </div>
 
-      {/* Synced Live Auto-Reply Card — unified brand-red badge & non-truncating copy */}
-      <div className="grid w-full">
-        {nodes.map(({ Icon, label, from, incoming, reply, status, delay }) => (
-          <div
-            key={label}
-            className="animate-fo-cycle col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white px-3.5 py-2.5 shadow-[0_16px_36px_-18px_rgba(15,23,42,0.4)] dark:border-white/10 dark:bg-zinc-950"
-            style={{ '--fo-delay': delay } as CSSProperties}
-          >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-viz to-deep text-white shadow-glow">
-              <Icon className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-black text-ink dark:text-white">{from}</span>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">
-                  <CheckCheck className="h-3 w-3" />
-                  {status}
+      {/* Floating Dialogue Stage — single fixed grid cell so height never shifts */}
+      <div className="relative grid w-full min-h-[16.5rem] items-center">
+        {/* Subtle vertical timeline thread connecting the floating messages */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 left-1/2 top-4 w-px -translate-x-1/2 bg-gradient-to-b from-viz/25 via-viz/15 to-transparent"
+        />
+
+        {threads.map(({ id, Icon, sender, channelTag, incoming, reply, speed, action, delay }) => (
+          <div key={id} className="col-start-1 row-start-1 flex w-full flex-col gap-3.5">
+            {/* Bubble 1: Incoming Customer Message (Left-aligned) */}
+            <div
+              className="animate-msg-in self-start max-w-[88%] rounded-2xl rounded-tl-sm border border-zinc-200/85 bg-white px-4 py-3 shadow-[0_18px_38px_-18px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950"
+              style={{ '--msg-delay': delay } as CSSProperties}
+            >
+              <div className="mb-1 flex items-center gap-2">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-viz/10 text-viz">
+                  <Icon className="h-3 w-3" aria-hidden="true" />
+                </span>
+                <span className="text-[0.6875rem] font-black text-ink dark:text-white">{sender}</span>
+                <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[0.5625rem] font-bold text-ink/55 dark:bg-white/10 dark:text-white/55">
+                  {channelTag}
                 </span>
               </div>
-              <p className="truncate text-[0.6875rem] font-semibold text-ink/60 dark:text-white/60">{incoming}</p>
-              <p className="truncate text-[0.6875rem] font-bold text-viz">{reply}</p>
+              <p className="text-xs font-semibold leading-relaxed text-ink/80 sm:text-[0.8125rem] dark:text-white/80">
+                {incoming}
+              </p>
+            </div>
+
+            {/* Bubble 2: Callacy Instant Auto-Reply (Right-aligned, Brand Red) */}
+            <div
+              className="animate-msg-out self-end max-w-[88%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-viz to-deep px-4 py-3 text-white shadow-[0_20px_42px_-16px_rgba(185,28,28,0.55)]"
+              style={{ '--msg-delay': delay } as CSSProperties}
+            >
+              <div className="mb-1 flex items-center justify-between gap-3">
+                <span className="flex items-center gap-1.5 text-[0.625rem] font-black uppercase tracking-wider text-white/90">
+                  <Sparkles className="h-3 w-3" />
+                  Callacy AI
+                </span>
+                <span className="flex items-center gap-1 text-[0.5625rem] font-bold text-white/80">
+                  <CheckCheck className="h-3 w-3" />
+                  Replied in {speed}
+                </span>
+              </div>
+              <p className="text-xs font-semibold leading-relaxed text-white sm:text-[0.8125rem]">
+                {reply}
+              </p>
+            </div>
+
+            {/* Action Outcome Chip (Centered) */}
+            <div
+              className="animate-msg-action mx-auto flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-white px-3.5 py-1.5 shadow-[0_14px_30px_-14px_rgba(16,185,129,0.35)] dark:bg-zinc-950"
+              style={{ '--msg-delay': delay } as CSSProperties}
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+              <span className="text-[0.6875rem] font-black text-ink dark:text-white">{action}</span>
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Bottom Summary Pill (matches right panel's bottom pill weight) */}
+      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-500" />
+        <span className="text-xs font-black text-ink sm:text-sm dark:text-white">
+          Every message &amp; DM answered 24/7
+        </span>
       </div>
     </div>
   )
