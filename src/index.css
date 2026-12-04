@@ -1730,11 +1730,61 @@
 .animate-blip-ping { animation: blip-ping 2.4s cubic-bezier(0,0,.2,1) infinite; animation-delay: var(--row-delay, 0s); }
 .animate-float-gentle { animation: float-gentle 4.5s ease-in-out infinite; animation-delay: var(--row-delay, 0s); }
 
+/* AI Front Office: 5-channel synced 10s auto-reply cycle (2s per channel) */
+@keyframes fo-cycle {
+  0%        { opacity: 0; transform: translateY(6px) scale(0.98); }
+  3%, 17%   { opacity: 1; transform: translateY(0) scale(1); }
+  20%, 100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+@keyframes fo-ring {
+  0%        { opacity: 0; transform: scale(0.9); }
+  4%, 15%   { opacity: 1; transform: scale(1.26); }
+  20%, 100% { opacity: 0; transform: scale(1.38); }
+}
+@keyframes fo-orb-lift {
+  0%, 20%, 100% { transform: scale(1); }
+  4%, 16%       { transform: scale(1.1); }
+}
+@keyframes fo-beam {
+  0%        { opacity: 0; stroke-dashoffset: 1; }
+  2%        { opacity: 1; }
+  15%       { opacity: 1; stroke-dashoffset: 0; }
+  20%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+.animate-fo-cycle {
+  opacity: 0;
+  pointer-events: none;
+  animation: fo-cycle 10s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--fo-delay, 0s);
+}
+.animate-fo-ring {
+  opacity: 0;
+  animation: fo-ring 10s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--fo-delay, 0s);
+}
+.animate-fo-orb-lift {
+  animation: fo-orb-lift 10s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--fo-delay, 0s);
+}
+.animate-fo-beam {
+  opacity: 0;
+  stroke-dasharray: 0.32 1;
+  stroke-dashoffset: 1;
+  animation: fo-beam 10s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--fo-delay, 0s);
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .animate-radar-sweep,
   .animate-blip-ping,
-  .animate-float-gentle { animation: none !important; }
+  .animate-float-gentle,
+  .animate-fo-orb-lift { animation: none !important; }
+  .animate-fo-ring,
+  .animate-fo-beam,
+  .animate-fo-cycle { animation: none !important; opacity: 0; }
+  .animate-fo-cycle:first-child { opacity: 1; transform: none; }
   .animate-donut-draw { animation: none !important; stroke-dashoffset: var(--donut-target, 0.35); }
   .webscene-step1,
   .webscene-cursor,

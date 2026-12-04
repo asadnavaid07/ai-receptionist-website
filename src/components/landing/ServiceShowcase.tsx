@@ -219,7 +219,7 @@ export default function ServiceShowcase() {
               <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
                 <div
                   key={`${current.id}-left`}
-                  className="animate-panel-swap relative flex min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] p-4 sm:p-8 dark:border-white/10 dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
+                  className="animate-panel-swap relative flex min-h-[30rem] min-w-0 flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] p-4 sm:px-8 sm:pb-8 sm:pt-12 dark:border-white/10 dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
                   role="group"
                   aria-label={current.leftLabel}
                 >
@@ -232,14 +232,14 @@ export default function ServiceShowcase() {
                     <span className="relative z-10">{current.leftLabel}</span>
                   </span>
 
-                  <div className="relative w-full min-w-0 max-w-2xl">
+                  <div className="relative w-full min-w-0 max-w-2xl overflow-hidden">
                     {started && <LeftVisual />}
                   </div>
                 </div>
 
                 <div
                   key={`${current.id}-right`}
-                  className="animate-panel-swap relative flex min-h-[30rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] p-4 sm:p-8 dark:border-white/10 dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
+                  className="animate-panel-swap relative flex min-h-[30rem] min-w-0 flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-viz/[0.07] via-transparent to-rose-500/[0.07] p-4 sm:px-8 sm:pb-8 sm:pt-12 dark:border-white/10 dark:from-viz/15 dark:via-transparent dark:to-rose-500/15"
                   role="tabpanel"
                   aria-label={current.rightLabel}
                 >
