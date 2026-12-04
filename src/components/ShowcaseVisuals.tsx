@@ -103,22 +103,28 @@ export function FrontOfficeChannelsVisual() {
   ]
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-5 px-1 py-2">
-      {/* Top Channel Switcher Strip — active pill illuminates in brand red */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 p-1.5 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.3)] dark:border-white/10 dark:bg-zinc-950">
+    <div className="relative mx-auto flex w-full max-w-[26.5rem] flex-col items-center gap-5 px-1 py-2">
+      {/* Bright luminous backdrop aura behind the floating dialogue */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-2 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,rgba(255,255,255,0.95),rgba(254,226,226,0.38)_58%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,rgba(239,35,60,0.18),transparent_72%)]"
+      />
+
+      {/* Top Channel Switcher Strip — brighter white pill bar & vibrant red active highlight */}
+      <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-rose-200/70 bg-white p-1.5 shadow-[0_14px_36px_-14px_rgba(220,38,38,0.2)] dark:border-white/15 dark:bg-zinc-950">
         {threads.map(({ id, label, Icon, delay }) => (
           <div
             key={id}
-            className="relative flex items-center gap-1.5 overflow-hidden rounded-full px-3 py-1.5 text-[0.6875rem] font-black text-ink/55 dark:text-white/55"
+            className="relative flex items-center gap-1.5 overflow-hidden rounded-full px-3 py-1.5 text-[0.6875rem] font-black text-slate-600 dark:text-white/70"
           >
-            {/* Active brand-red highlight layer */}
+            {/* Active bright crimson highlight layer */}
             <span
               aria-hidden="true"
-              className="animate-msg-pill-active absolute inset-0 rounded-full bg-gradient-to-r from-viz to-deep shadow-glow"
+              className="animate-msg-pill-active absolute inset-0 rounded-full bg-gradient-to-r from-[#EF233C] to-viz shadow-[0_8px_20px_-6px_rgba(239,35,60,0.65)]"
               style={{ '--msg-delay': delay } as CSSProperties}
             />
             <span className="relative z-10 flex items-center gap-1.5">
-              <Icon className="h-3.5 w-3.5 shrink-0 text-viz" aria-hidden="true" />
+              <Icon className="h-3.5 w-3.5 shrink-0 text-[#E11D48]" aria-hidden="true" />
               <span className="whitespace-nowrap">{label}</span>
             </span>
             {/* Crisp white text overlay while active */}
@@ -135,47 +141,47 @@ export function FrontOfficeChannelsVisual() {
       </div>
 
       {/* Floating Dialogue Stage — single fixed grid cell so height never shifts */}
-      <div className="relative grid w-full min-h-[16.5rem] items-center">
-        {/* Subtle vertical timeline thread connecting the floating messages */}
+      <div className="relative grid w-full min-h-[16.75rem] items-center">
+        {/* Crisp luminous vertical timeline thread */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 left-1/2 top-4 w-px -translate-x-1/2 bg-gradient-to-b from-viz/25 via-viz/15 to-transparent"
+          className="pointer-events-none absolute bottom-6 left-1/2 top-4 w-[2px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#EF233C]/35 via-viz/25 to-emerald-500/35"
         />
 
         {threads.map(({ id, Icon, sender, channelTag, incoming, reply, speed, action, delay }) => (
           <div key={id} className="col-start-1 row-start-1 flex w-full flex-col gap-3.5">
-            {/* Bubble 1: Incoming Customer Message (Left-aligned) */}
+            {/* Bubble 1: Incoming Customer Message (Bright crisp white card) */}
             <div
-              className="animate-msg-in self-start max-w-[88%] rounded-2xl rounded-tl-sm border border-zinc-200/85 bg-white px-4 py-3 shadow-[0_18px_38px_-18px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950"
+              className="animate-msg-in self-start max-w-[89%] rounded-2xl rounded-tl-sm border border-rose-100 bg-white px-4 py-3 shadow-[0_20px_44px_-16px_rgba(220,38,38,0.16)] ring-1 ring-white dark:border-white/15 dark:bg-zinc-950 dark:ring-white/5"
               style={{ '--msg-delay': delay } as CSSProperties}
             >
-              <div className="mb-1 flex items-center gap-2">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-viz/10 text-viz">
+              <div className="mb-1.5 flex items-center gap-2">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-rose-500/15 text-[#E11D48]">
                   <Icon className="h-3 w-3" aria-hidden="true" />
                 </span>
-                <span className="text-[0.6875rem] font-black text-ink dark:text-white">{sender}</span>
-                <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[0.5625rem] font-bold text-ink/55 dark:bg-white/10 dark:text-white/55">
+                <span className="text-xs font-black text-slate-900 dark:text-white">{sender}</span>
+                <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[0.5625rem] font-extrabold text-[#E11D48] dark:bg-white/10 dark:text-rose-300">
                   {channelTag}
                 </span>
               </div>
-              <p className="text-xs font-semibold leading-relaxed text-ink/80 sm:text-[0.8125rem] dark:text-white/80">
+              <p className="text-xs font-semibold leading-relaxed text-slate-700 sm:text-[0.8125rem] dark:text-white/85">
                 {incoming}
               </p>
             </div>
 
-            {/* Bubble 2: Callacy Instant Auto-Reply (Right-aligned, Brand Red) */}
+            {/* Bubble 2: Callacy Instant Auto-Reply (Bright luminous crimson gradient) */}
             <div
-              className="animate-msg-out self-end max-w-[88%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-viz to-deep px-4 py-3 text-white shadow-[0_20px_42px_-16px_rgba(185,28,28,0.55)]"
+              className="animate-msg-out self-end max-w-[89%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#EF233C] via-[#DC2626] to-[#B91C1C] px-4 py-3 text-white shadow-[0_22px_48px_-14px_rgba(239,35,60,0.6)] ring-1 ring-inset ring-white/25"
               style={{ '--msg-delay': delay } as CSSProperties}
             >
-              <div className="mb-1 flex items-center justify-between gap-3">
-                <span className="flex items-center gap-1.5 text-[0.625rem] font-black uppercase tracking-wider text-white/90">
+              <div className="mb-1.5 flex items-center justify-between gap-3">
+                <span className="flex items-center gap-1.5 text-[0.625rem] font-black uppercase tracking-wider text-white">
                   <Sparkles className="h-3 w-3" />
                   Callacy AI
                 </span>
-                <span className="flex items-center gap-1 text-[0.5625rem] font-bold text-white/80">
+                <span className="flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[0.5625rem] font-extrabold text-white">
                   <CheckCheck className="h-3 w-3" />
-                  Replied in {speed}
+                  {speed}
                 </span>
               </div>
               <p className="text-xs font-semibold leading-relaxed text-white sm:text-[0.8125rem]">
@@ -183,22 +189,24 @@ export function FrontOfficeChannelsVisual() {
               </p>
             </div>
 
-            {/* Action Outcome Chip (Centered) */}
+            {/* Action Outcome Chip (Bright emerald confirmation) */}
             <div
-              className="animate-msg-action mx-auto flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-white px-3.5 py-1.5 shadow-[0_14px_30px_-14px_rgba(16,185,129,0.35)] dark:bg-zinc-950"
+              className="animate-msg-action mx-auto flex w-fit items-center gap-2 rounded-full border border-emerald-400/40 bg-white px-4 py-1.5 shadow-[0_14px_32px_-12px_rgba(16,185,129,0.4)] dark:bg-zinc-950"
               style={{ '--msg-delay': delay } as CSSProperties}
             >
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-              <span className="text-[0.6875rem] font-black text-ink dark:text-white">{action}</span>
+              <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-500 text-white">
+                <CheckCircle2 className="h-3 w-3 shrink-0" />
+              </span>
+              <span className="text-[0.6875rem] font-black text-slate-900 dark:text-white">{action}</span>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Bottom Summary Pill (matches right panel's bottom pill weight) */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+      {/* Bottom Summary Pill (crisp, bright, high-contrast) */}
+      <div className="flex items-center gap-2 rounded-full border border-rose-200/70 bg-white px-4 py-2 shadow-[0_16px_36px_-14px_rgba(220,38,38,0.2)] dark:border-white/15 dark:bg-zinc-950">
         <BadgeCheck className="h-4 w-4 text-emerald-500" />
-        <span className="text-xs font-black text-ink sm:text-sm dark:text-white">
+        <span className="text-xs font-black text-slate-900 sm:text-sm dark:text-white">
           Every message &amp; DM answered 24/7
         </span>
       </div>
