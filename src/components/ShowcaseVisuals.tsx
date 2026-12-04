@@ -216,10 +216,10 @@ export function FrontOfficeChannelsVisual() {
 
 /* ============================================================================
    TAB 2 (LEFT) — WEBSITE & SEO: 3-NODE CURVED JOURNEY ARC
-   Exact aspect-[16/10] stage matching viewBox 320x200 1:1. Each medallion's
-   coordinate is anchored strictly to the circle center so the curved SVG
-   highway enters/exits dead-center at every screen width, paced smoothly on a
-   9s sequential loop (01 Buy Domain -> 02 Build Website -> 03 Go Live).
+   Bright, cleanly proportioned aspect-[16/9] stage matching viewBox 320x180 1:1.
+   Medallion coordinates are anchored to exact circle centers with a gentler
+   arch (y=56%, 28%, 56%) so labels breathe cleanly above the live step card.
+   Smooth 9s sequential flow: 01 Buy Domain -> 02 Build Website -> 03 Go Live.
    ============================================================================ */
 
 export function WebsiteJourneyVisual() {
@@ -241,25 +241,25 @@ export function WebsiteJourneyVisual() {
       step: '01',
       title: 'Buy Domain',
       sub: 'rapidfix.com · SSL',
-      statusTitle: 'Step 1 · Domain Claimed',
-      statusDetail: 'rapidfix.com registered & SSL auto-configured',
+      statusTitle: 'Step 1 · Buy Domain',
+      statusDetail: 'rapidfix.com claimed with instant SSL & DNS',
       statusTag: 'Connected',
       Icon: Lock,
-      ring: 'from-viz to-rose-600',
-      halo: 'ring-viz/40',
-      x: 18,
-      y: 62,
+      ring: 'from-[#EF233C] to-[#B91C1C]',
+      halo: 'ring-[#EF233C]/40',
+      x: 16,
+      y: 54,
       delay: '0s',
     },
     {
       step: '02',
       title: 'Build Website',
       sub: 'AI layout & copy',
-      statusTitle: 'Step 2 · Website Assembled',
-      statusDetail: 'Mobile-first layout, copy & AI chat built in 5 min',
-      statusTag: 'Built',
+      statusTitle: 'Step 2 · Build Website',
+      statusDetail: 'Mobile-first pages, copy & AI booking generated',
+      statusTag: 'Built in 5m',
       Icon: Sparkles,
-      ring: 'from-viz to-deep',
+      ring: 'from-[#EF233C] via-viz to-[#B91C1C]',
       halo: 'ring-viz/40',
       x: 50,
       y: 26,
@@ -268,44 +268,48 @@ export function WebsiteJourneyVisual() {
     {
       step: '03',
       title: 'Go Live',
-      sub: '99/100 · Mobile ready',
-      statusTitle: 'Step 3 · Live & Indexing',
-      statusDetail: 'Published at 99/100 speed — ready for Google #1',
-      statusTag: 'Live',
+      sub: '99/100 speed',
+      statusTitle: 'Step 3 · Go Live',
+      statusDetail: 'Published worldwide — ready to rank on Google',
+      statusTag: 'Live Now',
       Icon: Globe,
-      ring: 'from-emerald-500 to-teal-500',
+      ring: 'from-emerald-500 to-emerald-600',
       halo: 'ring-emerald-500/40',
-      x: 82,
-      y: 62,
+      x: 84,
+      y: 54,
       delay: '6s',
     },
   ]
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[25rem] flex-col items-center gap-4 px-1 py-1">
-      {/* Top domain pill — balances the Google search pill on the right card */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+    <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-4 px-1 py-2">
+      {/* Bright radial stage glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-2 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,rgba(255,255,255,0.95),rgba(254,226,226,0.36)_58%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,rgba(239,35,60,0.16),transparent_72%)]"
+      />
+
+      {/* Top domain bar — aligns horizontally with Google search bar on right card */}
+      <div className="flex items-center gap-2.5 rounded-full border border-rose-200/70 bg-white px-4 py-2 shadow-[0_14px_34px_-14px_rgba(220,38,38,0.18)] dark:border-white/15 dark:bg-zinc-950">
         <Lock className="h-3.5 w-3.5 text-emerald-500" />
-        <span className="text-xs font-black text-ink dark:text-white">https://rapidfix.com</span>
-        <span className="rounded-full bg-viz/10 px-2 py-0.5 text-[0.5625rem] font-black text-viz">5 min launch</span>
+        <span className="text-xs font-black text-slate-900 dark:text-white">https://rapidfix.com</span>
+        <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[0.5625rem] font-extrabold text-[#E11D48] dark:bg-viz/20 dark:text-rose-300">
+          5 min launch
+        </span>
       </div>
 
-      {/* Exact 16:10 stage matching viewBox 320x200 so curve & medallions align 1:1 */}
-      <div className="relative aspect-[16/10] w-full">
-        {/* Soft crimson glow behind arc */}
-        <div className="pointer-events-none absolute inset-x-10 top-4 h-36 rounded-full bg-viz/15 blur-3xl" />
-
-        {/* Sweeping Curved SVG Journey Path split into Segment 1 (01->02) & Segment 2 (02->03) */}
+      {/* Exact 16:9 stage matching viewBox 320x180 1:1 */}
+      <div className="relative aspect-[16/9] w-full">
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 320 200"
+          viewBox="0 0 320 180"
           fill="none"
           aria-hidden="true"
         >
-          {/* Base dashed guide path passing dead-center through (57.6,124) -> (160,52) -> (262.4,124) */}
+          {/* Base dashed guide path passing dead-center through (51.2,97.2) -> (160,46.8) -> (268.8,97.2) */}
           <path
-            d="M 57.6 124 C 86 52, 126 52, 160 52 C 194 52, 234 52, 262.4 124"
-            stroke="rgb(185 28 28 / 0.25)"
+            d="M 51.2 97.2 C 84 46.8, 122 46.8, 160 46.8 C 198 46.8, 236 46.8, 268.8 97.2"
+            stroke="rgb(225 29 72 / 0.24)"
             strokeWidth="2.5"
             strokeDasharray="5 5"
             strokeLinecap="round"
@@ -314,10 +318,10 @@ export function WebsiteJourneyVisual() {
 
           {/* Segment 1: Buy Domain -> Build Website */}
           <path
-            d="M 57.6 124 C 86 52, 126 52, 160 52"
+            d="M 51.2 97.2 C 84 46.8, 122 46.8, 160 46.8"
             pathLength={1}
-            stroke="rgb(220 38 38)"
-            strokeWidth="3.2"
+            stroke="#EF233C"
+            strokeWidth="3.5"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
             className="animate-journey-arc-1"
@@ -325,17 +329,17 @@ export function WebsiteJourneyVisual() {
 
           {/* Segment 2: Build Website -> Go Live */}
           <path
-            d="M 160 52 C 194 52, 234 52, 262.4 124"
+            d="M 160 46.8 C 198 46.8, 236 46.8, 268.8 97.2"
             pathLength={1}
-            stroke="rgb(16 185 129)"
-            strokeWidth="3.2"
+            stroke="#10B981"
+            strokeWidth="3.5"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
             className="animate-journey-arc-2"
           />
         </svg>
 
-        {/* 3 Circular Milestone Medallions — anchored to exact circle centers */}
+        {/* 3 Circular Milestone Medallions */}
         {milestones.map(({ step, title, sub, Icon, ring, halo, x, y, delay }) => (
           <div
             key={step}
@@ -351,20 +355,19 @@ export function WebsiteJourneyVisual() {
                 className={`animate-journey-ring pointer-events-none absolute inset-0 rounded-full ring-4 ${halo}`}
                 style={{ '--j-delay': delay } as CSSProperties}
               />
-              <div className="relative grid h-full w-full place-items-center rounded-full bg-white p-1.5 shadow-[0_18px_38px_-12px_rgba(15,23,42,0.45)] ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:ring-white/15">
-                <span className={`grid h-full w-full place-items-center rounded-full bg-gradient-to-br ${ring} text-white`}>
+              <div className="relative grid h-full w-full place-items-center rounded-full bg-white p-1.5 shadow-[0_18px_38px_-12px_rgba(220,38,38,0.32)] ring-2 ring-rose-100 dark:bg-zinc-950 dark:ring-white/15">
+                <span className={`grid h-full w-full place-items-center rounded-full bg-gradient-to-br ${ring} text-white ring-1 ring-inset ring-white/25`}>
                   <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </span>
               </div>
-              <span className="absolute -right-1.5 -top-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-[0.5rem] font-black text-white shadow-sm dark:bg-white dark:text-zinc-900">
+              <span className="absolute -right-1.5 -top-1 rounded-full bg-slate-900 px-1.5 py-0.5 text-[0.5rem] font-black text-white shadow-sm dark:bg-white dark:text-slate-900">
                 {step}
               </span>
             </div>
 
-            {/* Label hung below circle center so SVG arc stays pixel-aligned */}
             <div className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-center">
-              <span className="block text-xs font-black text-ink sm:text-[0.8125rem] dark:text-white">{title}</span>
-              <span className="block text-[0.5625rem] font-bold text-ink/55 sm:text-[0.625rem] dark:text-white/55">
+              <span className="block text-xs font-black text-slate-900 sm:text-[0.8125rem] dark:text-white">{title}</span>
+              <span className="block text-[0.5625rem] font-bold text-slate-500 sm:text-[0.625rem] dark:text-white/55">
                 {sub}
               </span>
             </div>
@@ -372,26 +375,26 @@ export function WebsiteJourneyVisual() {
         ))}
       </div>
 
-      {/* Synced Sequential Step Card (cycles cleanly 01 -> 02 -> 03) */}
-      <div className="mt-4 grid w-full">
+      {/* Synced Live Step Card (cycles smoothly 01 -> 02 -> 03) */}
+      <div className="mt-2 grid w-full">
         {milestones.map(({ step, statusTitle, statusDetail, statusTag, Icon, ring, delay }) => (
           <div
             key={step}
-            className="animate-journey-step col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white px-3.5 py-2.5 shadow-[0_16px_36px_-18px_rgba(15,23,42,0.38)] dark:border-white/10 dark:bg-zinc-950"
+            className="animate-journey-step col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-rose-100 bg-white px-4 py-3 shadow-[0_18px_40px_-16px_rgba(220,38,38,0.16)] dark:border-white/15 dark:bg-zinc-950"
             style={{ '--j-delay': delay } as CSSProperties}
           >
-            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm ${ring}`}>
+            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm ${ring}`}>
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-black text-ink dark:text-white">{statusTitle}</span>
+                <span className="truncate text-xs font-black text-slate-900 dark:text-white">{statusTitle}</span>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="h-3 w-3" />
                   {statusTag}
                 </span>
               </div>
-              <p className="truncate text-[0.6875rem] font-semibold text-ink/60 dark:text-white/60">{statusDetail}</p>
+              <p className="truncate text-[0.6875rem] font-semibold text-slate-600 dark:text-white/65">{statusDetail}</p>
             </div>
           </div>
         ))}
@@ -401,84 +404,116 @@ export function WebsiteJourneyVisual() {
 }
 
 /* ============================================================================
-   TAB 2 (RIGHT) — WEBSITE & SEO: RISING CURVE & #1 TROPHY ORBIT
-   Open-canvas animated SVG growth curve with a glowing #1 circular badge
-   climbing above #8 and #3 milestones + clean Google search pill.
+   TAB 2 (RIGHT) — WEBSITE & SEO: CRYSTAL-CLEAR GOOGLE RANKING CLIMB
+   Immediately obvious in 2 seconds:
+   1. Google Search bar ("emergency plumber near me")
+   2. Live Google search results where your business physically climbs from
+      #3 -> #2 -> #1 above competitors with glowing #1 badge
+   3. Three automated SEO engine progress bars showing *why* it climbs
+      (Local Pages, Weekly AI Blogs, Schema & Maps)
    ============================================================================ */
 
 export function SeoRankingVisual() {
+  const autoTasks = [
+    { label: 'Local Pages', stat: '24 live', delay: '0s' },
+    { label: 'AI Blogs', stat: 'Weekly', delay: '0.25s' },
+    { label: 'Google Maps', stat: 'Synced', delay: '0.5s' },
+  ]
+
   return (
-    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
-      {/* Floating Google Search Pill */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
-        <Search className="h-3.5 w-3.5 text-viz" />
-        <span className="text-xs font-black text-ink dark:text-white">“emergency plumber near me”</span>
+    <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-4 px-1 py-2">
+      {/* Bright luminous backdrop aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-2 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,rgba(255,255,255,0.95),rgba(254,226,226,0.36)_58%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,rgba(239,35,60,0.16),transparent_72%)]"
+      />
+
+      {/* Step 1: Google Search Bar Pill */}
+      <div className="flex w-full max-w-[23rem] items-center gap-2.5 rounded-full border border-rose-200/70 bg-white px-4 py-2 shadow-[0_14px_34px_-14px_rgba(220,38,38,0.18)] dark:border-white/15 dark:bg-zinc-950">
+        <Search className="h-4 w-4 shrink-0 text-[#E11D48]" />
+        <span className="min-w-0 flex-1 truncate text-xs font-black text-slate-900 dark:text-white">
+          emergency plumber near me
+        </span>
+        <span className="shrink-0 rounded-full bg-rose-50 px-2.5 py-0.5 text-[0.5625rem] font-extrabold text-[#E11D48] dark:bg-viz/20 dark:text-rose-300">
+          Google Search
+        </span>
       </div>
 
-      {/* Open Growth Trajectory Canvas (zero boxes!) */}
-      <div className="relative mt-2 h-[15.5rem] w-full">
-        <svg className="h-full w-full overflow-visible" viewBox="0 0 320 200" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="seoCurveFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgb(220 38 38)" stopOpacity="0.24" />
-              <stop offset="100%" stopColor="rgb(220 38 38)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          {/* Subtle horizontal elevation guides */}
-          {[55, 110, 165].map((y) => (
-            <line key={y} x1="16" y1={y} x2="304" y2={y} stroke="currentColor" className="text-ink/[0.06] dark:text-white/[0.07]" strokeDasharray="4 6" />
-          ))}
-
-          {/* Area fill under growth spline */}
-          <path
-            d="M 24 172 C 88 168, 128 134, 178 96 C 222 62, 250 46, 286 38 L 286 184 L 24 184 Z"
-            fill="url(#seoCurveFill)"
-          />
-
-          {/* Animated Rising Growth Spline */}
-          <path
-            d="M 24 172 C 88 168, 128 134, 178 96 C 222 62, 250 46, 286 38"
-            pathLength={1}
-            className="seoscene-spark stroke-viz"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-        </svg>
-
-        {/* Past rank dots (#8 and #3) */}
-        <span className="absolute bottom-[14%] left-[10%] grid h-8 w-8 place-items-center rounded-full bg-white text-[0.625rem] font-black text-ink/45 shadow-md ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-white/45 dark:ring-white/10">
-          #8
-        </span>
-        <span className="absolute bottom-[43%] left-[51%] grid h-9 w-9 place-items-center rounded-full bg-white text-[0.625rem] font-black text-viz/75 shadow-md ring-1 ring-viz/25 dark:bg-zinc-900">
-          #3
-        </span>
-
-        {/* Hero #1 Circular Trophy Node at peak */}
-        <div className="animate-float-gentle absolute right-[4%] top-[8%] flex flex-col items-center">
-          <div className="relative">
-            <span className="animate-halo absolute inset-0 rounded-full border-2 border-viz/50" />
-            <div className="relative grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-viz to-deep text-white shadow-glow ring-4 ring-white dark:ring-zinc-950">
-              <span className="font-display text-xl font-black">#1</span>
-            </div>
-          </div>
-          <span className="mt-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">
-            +312% calls
+      {/* Step 2: Live Animated Google Results — Your site climbs #3 -> #2 -> #1 */}
+      <div className="relative h-[8.5rem] w-full">
+        {/* Competitor A — pushed from #1 down to #2 */}
+        <div className="seoscene-drop-1 absolute inset-x-1 top-0 flex h-[2.55rem] items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white/95 px-3.5 shadow-sm dark:border-white/10 dark:bg-zinc-950/90">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-zinc-100 text-[0.625rem] font-black text-slate-500 dark:bg-white/10 dark:text-white/50">
+            2
           </span>
+          <div className="min-w-0 flex-1">
+            <span className="block truncate text-xs font-bold text-slate-500 dark:text-white/55">
+              competitorplumbing.com
+            </span>
+          </div>
+          <span className="shrink-0 text-[0.5625rem] font-bold text-slate-400 dark:text-white/35">Competitor</span>
         </div>
 
-        {/* Floating SEO Proof Pills */}
-        <span className="absolute left-[6%] top-[24%] rounded-full border border-zinc-100 bg-white px-3 py-1 text-[0.5625rem] font-black text-ink shadow-md dark:border-white/10 dark:bg-zinc-950 dark:text-white">
-          24 Local Pages Indexed
-        </span>
-        <span className="absolute left-[22%] top-[44%] rounded-full border border-zinc-100 bg-white px-3 py-1 text-[0.5625rem] font-black text-viz shadow-md dark:border-white/10 dark:bg-zinc-950">
-          Weekly Auto-Blogs
-        </span>
+        {/* Competitor B — pushed from #2 down to #3 */}
+        <div className="seoscene-drop-2 absolute inset-x-2 top-[44px] flex h-[2.55rem] items-center gap-3 rounded-2xl border border-zinc-200/70 bg-white/90 px-3.5 shadow-sm dark:border-white/10 dark:bg-zinc-950/80">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-zinc-100 text-[0.625rem] font-black text-slate-400 dark:bg-white/10 dark:text-white/40">
+            3
+          </span>
+          <div className="min-w-0 flex-1">
+            <span className="block truncate text-xs font-bold text-slate-400 dark:text-white/45">
+              localtradesdirectory.com
+            </span>
+          </div>
+          <span className="shrink-0 text-[0.5625rem] font-bold text-slate-400 dark:text-white/30">Directory</span>
+        </div>
+
+        {/* Your Website — physically climbs past both competitors into #1 */}
+        <div className="seoscene-climb absolute inset-x-0 top-0 z-10 flex h-[2.75rem] items-center gap-3 rounded-2xl border-2 border-[#EF233C]/50 bg-white px-3.5 dark:bg-zinc-950">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#EF233C] to-[#B91C1C] font-display text-xs font-black text-white shadow-glow">
+            #1
+          </span>
+          <div className="min-w-0 flex-1">
+            <span className="block truncate text-xs font-black text-slate-900 dark:text-white">
+              rapidfix.com · Your Business
+            </span>
+            <span className="block truncate text-[0.5625rem] font-bold text-emerald-600 dark:text-emerald-400">
+              24/7 Local Plumbing · Instant AI Booking
+            </span>
+          </div>
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-500 px-2.5 py-1 text-[0.5625rem] font-black text-white shadow-sm">
+            <TrendingUp className="h-3 w-3" />
+            Top #1
+          </span>
+        </div>
       </div>
 
-      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
-        <TrendingUp className="h-4 w-4 text-viz" />
-        <span className="text-xs font-black text-ink dark:text-white">Ranking #1 on Google &amp; AI Search</span>
+      {/* Step 3: Automated SEO Engine Strip — clearly explains WHAT drives the climb */}
+      <div className="grid w-full grid-cols-3 gap-2">
+        {autoTasks.map(({ label, stat, delay }) => (
+          <div
+            key={label}
+            className="rounded-xl border border-rose-100 bg-white px-2.5 py-2 shadow-sm dark:border-white/10 dark:bg-zinc-950"
+          >
+            <div className="flex items-center justify-between gap-1">
+              <span className="truncate text-[0.625rem] font-black text-slate-900 dark:text-white">{label}</span>
+              <span className="shrink-0 text-[0.5rem] font-black text-emerald-600 dark:text-emerald-400">{stat}</span>
+            </div>
+            <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-rose-100 dark:bg-white/10">
+              <span
+                className="seoscene-bar block h-full w-full rounded-full bg-gradient-to-r from-[#EF233C] to-[#B91C1C]"
+                style={{ '--row-delay': delay } as CSSProperties}
+              />
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Bottom Outcome Pill */}
+      <div className="flex items-center gap-2 rounded-full border border-rose-200/70 bg-white px-4 py-2 shadow-[0_14px_34px_-14px_rgba(220,38,38,0.18)] dark:border-white/15 dark:bg-zinc-950">
+        <TrendingUp className="h-4 w-4 text-[#E11D48]" />
+        <span className="text-xs font-black text-slate-900 sm:text-sm dark:text-white">
+          Climb to #1 on Google automatically
+        </span>
       </div>
     </div>
   )
