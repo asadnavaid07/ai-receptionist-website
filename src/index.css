@@ -1775,16 +1775,74 @@
   animation-delay: var(--fo-delay, 0s);
 }
 
+/* Website Journey: smooth 9s 3-step sequential progression (3s per milestone) */
+@keyframes journey-step {
+  0%        { opacity: 0; transform: translateY(6px) scale(0.98); }
+  5%, 28%   { opacity: 1; transform: translateY(0) scale(1); }
+  33%, 100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+@keyframes journey-ring {
+  0%        { opacity: 0; transform: scale(0.92); }
+  6%, 26%   { opacity: 1; transform: scale(1.24); }
+  33%, 100% { opacity: 0; transform: scale(1.36); }
+}
+@keyframes journey-lift {
+  0%, 33%, 100% { transform: scale(1); }
+  6%, 27%       { transform: scale(1.08); }
+}
+@keyframes journey-arc-1 {
+  0%, 6%    { stroke-dashoffset: 1; opacity: 0.3; }
+  30%, 90%  { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100% { stroke-dashoffset: 1; opacity: 0.3; }
+}
+@keyframes journey-arc-2 {
+  0%, 36%   { stroke-dashoffset: 1; opacity: 0.3; }
+  62%, 90%  { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100% { stroke-dashoffset: 1; opacity: 0.3; }
+}
+
+.animate-journey-step {
+  opacity: 0;
+  pointer-events: none;
+  animation: journey-step 9s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--j-delay, 0s);
+}
+.animate-journey-ring {
+  opacity: 0;
+  animation: journey-ring 9s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--j-delay, 0s);
+}
+.animate-journey-lift {
+  animation: journey-lift 9s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--j-delay, 0s);
+}
+.animate-journey-arc-1 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: journey-arc-1 9s cubic-bezier(.22,1,.36,1) infinite both;
+}
+.animate-journey-arc-2 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: journey-arc-2 9s cubic-bezier(.22,1,.36,1) infinite both;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .animate-radar-sweep,
   .animate-blip-ping,
   .animate-float-gentle,
-  .animate-fo-orb-lift { animation: none !important; }
+  .animate-fo-orb-lift,
+  .animate-journey-lift { animation: none !important; }
   .animate-fo-ring,
   .animate-fo-beam,
-  .animate-fo-cycle { animation: none !important; opacity: 0; }
-  .animate-fo-cycle:first-child { opacity: 1; transform: none; }
+  .animate-fo-cycle,
+  .animate-journey-ring,
+  .animate-journey-step { animation: none !important; opacity: 0; }
+  .animate-fo-cycle:first-child,
+  .animate-journey-step:last-child { opacity: 1; transform: none; }
+  .animate-journey-arc-1,
+  .animate-journey-arc-2 { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
   .animate-donut-draw { animation: none !important; stroke-dashoffset: var(--donut-target, 0.35); }
   .webscene-step1,
   .webscene-cursor,

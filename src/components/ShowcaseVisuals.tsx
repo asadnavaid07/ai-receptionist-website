@@ -29,7 +29,6 @@ import {
   Sparkles,
   TrendingUp,
   UserCheck,
-  Zap,
 } from 'lucide-react'
 
 /* ============================================================================
@@ -276,9 +275,10 @@ export function FrontOfficeChannelsVisual() {
 
 /* ============================================================================
    TAB 2 (LEFT) — WEBSITE & SEO: 3-NODE CURVED JOURNEY ARC
-   Sweeping SVG highway connecting 3 circular milestone medallions:
-   1. Buy Domain (Lock) -> 2. Build Website (Sparkles) -> 3. Live 99/100 (Globe)
-   Zero rectangular boxes!
+   Exact aspect-[16/10] stage matching viewBox 320x200 1:1. Each medallion's
+   coordinate is anchored strictly to the circle center so the curved SVG
+   highway enters/exits dead-center at every screen width, paced smoothly on a
+   9s sequential loop (01 Buy Domain -> 02 Build Website -> 03 Go Live).
    ============================================================================ */
 
 export function WebsiteJourneyVisual() {
@@ -286,109 +286,174 @@ export function WebsiteJourneyVisual() {
     step: string
     title: string
     sub: string
+    statusTitle: string
+    statusDetail: string
+    statusTag: string
     Icon: LucideIcon
     ring: string
-    badge: string
-    x: string
-    y: string
+    halo: string
+    x: number
+    y: number
     delay: string
   }[] = [
     {
       step: '01',
       title: 'Buy Domain',
       sub: 'rapidfix.com · SSL',
+      statusTitle: 'Step 1 · Domain Claimed',
+      statusDetail: 'rapidfix.com registered & SSL auto-configured',
+      statusTag: 'Connected',
       Icon: Lock,
       ring: 'from-viz to-rose-600',
-      badge: 'Available ✓',
-      x: '18%',
-      y: '68%',
+      halo: 'ring-viz/40',
+      x: 18,
+      y: 62,
       delay: '0s',
     },
     {
       step: '02',
       title: 'Build Website',
       sub: 'AI layout & copy',
+      statusTitle: 'Step 2 · Website Assembled',
+      statusDetail: 'Mobile-first layout, copy & AI chat built in 5 min',
+      statusTag: 'Built',
       Icon: Sparkles,
-      ring: 'from-orange-500 to-viz',
-      badge: '5 min build',
-      x: '50%',
-      y: '30%',
-      delay: '0.45s',
+      ring: 'from-viz to-deep',
+      halo: 'ring-viz/40',
+      x: 50,
+      y: 26,
+      delay: '3s',
     },
     {
       step: '03',
       title: 'Go Live',
       sub: '99/100 · Mobile ready',
+      statusTitle: 'Step 3 · Live & Indexing',
+      statusDetail: 'Published at 99/100 speed — ready for Google #1',
+      statusTag: 'Live',
       Icon: Globe,
       ring: 'from-emerald-500 to-teal-500',
-      badge: 'Published',
-      x: '82%',
-      y: '68%',
-      delay: '0.9s',
+      halo: 'ring-emerald-500/40',
+      x: 82,
+      y: 62,
+      delay: '6s',
     },
   ]
 
   return (
-    <div className="relative mx-auto flex w-full max-w-md flex-col items-center py-2">
-      <div className="relative h-[18.5rem] w-full">
-        {/* Soft crimson glow behind arc */}
-        <div className="pointer-events-none absolute inset-x-10 top-6 h-44 rounded-full bg-viz/10 blur-3xl" />
+    <div className="relative mx-auto flex w-full max-w-[25rem] flex-col items-center gap-4 px-1 py-1">
+      {/* Top domain pill — balances the Google search pill on the right card */}
+      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <Lock className="h-3.5 w-3.5 text-emerald-500" />
+        <span className="text-xs font-black text-ink dark:text-white">https://rapidfix.com</span>
+        <span className="rounded-full bg-viz/10 px-2 py-0.5 text-[0.5625rem] font-black text-viz">5 min launch</span>
+      </div>
 
-        {/* Sweeping Curved SVG Journey Path */}
-        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+      {/* Exact 16:10 stage matching viewBox 320x200 so curve & medallions align 1:1 */}
+      <div className="relative aspect-[16/10] w-full">
+        {/* Soft crimson glow behind arc */}
+        <div className="pointer-events-none absolute inset-x-10 top-4 h-36 rounded-full bg-viz/15 blur-3xl" />
+
+        {/* Sweeping Curved SVG Journey Path split into Segment 1 (01->02) & Segment 2 (02->03) */}
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 320 200"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Base dashed guide path passing dead-center through (57.6,124) -> (160,52) -> (262.4,124) */}
           <path
-            d="M 56 150 C 96 66, 128 66, 160 66 C 192 66, 224 66, 264 150"
-            stroke="rgb(220 38 38 / 0.22)"
-            strokeWidth="3"
-            strokeDasharray="6 6"
+            d="M 57.6 124 C 86 52, 126 52, 160 52 C 194 52, 234 52, 262.4 124"
+            stroke="rgb(185 28 28 / 0.25)"
+            strokeWidth="2.5"
+            strokeDasharray="5 5"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
+
+          {/* Segment 1: Buy Domain -> Build Website */}
           <path
-            d="M 56 150 C 96 66, 128 66, 160 66 C 192 66, 224 66, 264 150"
+            d="M 57.6 124 C 86 52, 126 52, 160 52"
             pathLength={1}
             stroke="rgb(220 38 38)"
-            strokeWidth="3.5"
+            strokeWidth="3.2"
             strokeLinecap="round"
-            className="halo-packet"
+            vectorEffect="non-scaling-stroke"
+            className="animate-journey-arc-1"
+          />
+
+          {/* Segment 2: Build Website -> Go Live */}
+          <path
+            d="M 160 52 C 194 52, 234 52, 262.4 124"
+            pathLength={1}
+            stroke="rgb(16 185 129)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            className="animate-journey-arc-2"
           />
         </svg>
 
-        {/* 3 Sculptural Circular Milestone Medallions */}
-        {milestones.map(({ step, title, sub, Icon, ring, badge, x, y, delay }) => (
+        {/* 3 Circular Milestone Medallions — anchored to exact circle centers */}
+        {milestones.map(({ step, title, sub, Icon, ring, halo, x, y, delay }) => (
           <div
             key={step}
             className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-            style={{ left: x, top: y }}
+            style={{ left: `${x}%`, top: `${y}%` }}
           >
             <div
-              className="animate-float-gentle flex flex-col items-center text-center"
-              style={{ '--row-delay': delay } as CSSProperties}
+              className="animate-journey-lift relative grid h-14 w-14 place-items-center sm:h-[4.25rem] sm:w-[4.25rem]"
+              style={{ '--j-delay': delay } as CSSProperties}
             >
-              <div className="relative">
-                <span className={`animate-blip-ping absolute inset-0 rounded-full bg-gradient-to-br ${ring} opacity-35`} style={{ '--row-delay': delay } as CSSProperties} />
-                <div className="relative grid h-16 w-16 place-items-center rounded-full bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-zinc-100 dark:bg-zinc-950 dark:ring-white/10">
-                  <span className={`grid h-full w-full place-items-center rounded-full bg-gradient-to-br ${ring} text-white`}>
-                    <Icon className="h-6 w-6" />
-                  </span>
-                </div>
-                <span className="absolute -right-2 -top-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-[0.5rem] font-black text-white dark:bg-white dark:text-zinc-900">
-                  {step}
+              <span
+                aria-hidden="true"
+                className={`animate-journey-ring pointer-events-none absolute inset-0 rounded-full ring-4 ${halo}`}
+                style={{ '--j-delay': delay } as CSSProperties}
+              />
+              <div className="relative grid h-full w-full place-items-center rounded-full bg-white p-1.5 shadow-[0_18px_38px_-12px_rgba(15,23,42,0.45)] ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:ring-white/15">
+                <span className={`grid h-full w-full place-items-center rounded-full bg-gradient-to-br ${ring} text-white`}>
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </span>
               </div>
+              <span className="absolute -right-1.5 -top-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-[0.5rem] font-black text-white shadow-sm dark:bg-white dark:text-zinc-900">
+                {step}
+              </span>
+            </div>
 
-              <span className="mt-2 text-xs font-black text-ink dark:text-white">{title}</span>
-              <span className="text-[0.5625rem] font-bold text-ink/50 dark:text-white/50">{sub}</span>
-              <span className="mt-1 rounded-full bg-white px-2 py-0.5 text-[0.5rem] font-black text-viz shadow-sm ring-1 ring-viz/15 dark:bg-zinc-900">
-                {badge}
+            {/* Label hung below circle center so SVG arc stays pixel-aligned */}
+            <div className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-center">
+              <span className="block text-xs font-black text-ink sm:text-[0.8125rem] dark:text-white">{title}</span>
+              <span className="block text-[0.5625rem] font-bold text-ink/55 sm:text-[0.625rem] dark:text-white/55">
+                {sub}
               </span>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
-        <Zap className="h-4 w-4 text-viz" />
-        <span className="text-xs font-black text-ink dark:text-white">Domain to live website in under 5 minutes</span>
+      {/* Synced Sequential Step Card (cycles cleanly 01 -> 02 -> 03) */}
+      <div className="mt-4 grid w-full">
+        {milestones.map(({ step, statusTitle, statusDetail, statusTag, Icon, ring, delay }) => (
+          <div
+            key={step}
+            className="animate-journey-step col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white px-3.5 py-2.5 shadow-[0_16px_36px_-18px_rgba(15,23,42,0.38)] dark:border-white/10 dark:bg-zinc-950"
+            style={{ '--j-delay': delay } as CSSProperties}
+          >
+            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm ${ring}`}>
+              <Icon className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-xs font-black text-ink dark:text-white">{statusTitle}</span>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">
+                  <CheckCircle2 className="h-3 w-3" />
+                  {statusTag}
+                </span>
+              </div>
+              <p className="truncate text-[0.6875rem] font-semibold text-ink/60 dark:text-white/60">{statusDetail}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   )
