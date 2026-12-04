@@ -44,7 +44,7 @@ import {
    ============================================================================ */
 
 const FO_CENTER_X = 50
-const FO_CENTER_Y = 47
+const FO_CENTER_Y = 48
 const FO_RADIUS = 33
 
 export function FrontOfficeChannelsVisual() {
@@ -52,10 +52,6 @@ export function FrontOfficeChannelsVisual() {
     Icon: IconType | LucideIcon
     label: string
     angle: number
-    hex: string
-    bg: string
-    glow: string
-    ring: string
     from: string
     incoming: string
     reply: string
@@ -65,66 +61,46 @@ export function FrontOfficeChannelsVisual() {
       Icon: FaInstagram,
       label: 'Social',
       angle: -90,
-      hex: '#DD2A7B',
-      bg: 'bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white',
-      glow: 'shadow-[0_10px_22px_-8px_rgba(221,42,123,0.6)]',
-      ring: 'ring-[#DD2A7B]/45',
       from: 'Instagram DM',
       incoming: '“Saw your reel — callout fee?”',
-      reply: '$90 flat, waived on repair · Booked',
-      status: 'Auto-replied',
+      reply: '$90 flat, waived on repair',
+      status: 'Replied',
     },
     {
       Icon: Mail,
       label: 'Email',
       angle: -18,
-      hex: '#F97316',
-      bg: 'bg-gradient-to-br from-amber-400 to-orange-600 text-white',
-      glow: 'shadow-[0_10px_22px_-8px_rgba(249,115,22,0.6)]',
-      ring: 'ring-orange-500/45',
       from: 'Email Enquiry',
-      incoming: '“Quote for a hot water system?”',
-      reply: 'Sent itemized Quote #Q-208',
-      status: 'Quote sent',
+      incoming: '“Quote for a hot water unit?”',
+      reply: 'Sent Quote #Q-208 ($448)',
+      status: 'Sent',
     },
     {
       Icon: FaWhatsapp,
       label: 'WhatsApp',
       angle: 54,
-      hex: '#25D366',
-      bg: 'bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white',
-      glow: 'shadow-[0_10px_22px_-8px_rgba(37,211,102,0.6)]',
-      ring: 'ring-[#25D366]/50',
       from: 'WhatsApp',
-      incoming: '“Are you free Thursday morning?”',
-      reply: 'Confirmed Thu 10:30 AM slot',
+      incoming: '“Free Thursday morning?”',
+      reply: 'Confirmed Thu 10:30 AM',
       status: 'Booked',
     },
     {
       Icon: Bot,
       label: 'Chatbot',
       angle: 126,
-      hex: '#7C3AED',
-      bg: 'bg-gradient-to-br from-violet-500 to-indigo-600 text-white',
-      glow: 'shadow-[0_10px_22px_-8px_rgba(124,58,237,0.6)]',
-      ring: 'ring-violet-500/45',
       from: 'Website Chat',
-      incoming: '“Do you service Northside 24/7?”',
-      reply: 'Yes — captured details & dispatched',
-      status: 'Lead saved',
+      incoming: '“Do you cover Northside?”',
+      reply: 'Yes — lead saved & booked',
+      status: 'Saved',
     },
     {
       Icon: MessageSquareText,
       label: 'SMS',
       angle: 198,
-      hex: '#E11D48',
-      bg: 'bg-gradient-to-br from-rose-500 to-red-600 text-white',
-      glow: 'shadow-[0_10px_22px_-8px_rgba(225,29,72,0.6)]',
-      ring: 'ring-rose-500/45',
       from: 'SMS Text',
       incoming: '“Can a plumber come at 2pm?”',
-      reply: 'Locked in 2:00 PM · SMS invite sent',
-      status: 'Confirmed',
+      reply: 'Booked 2:00 PM · SMS sent',
+      status: 'Booked',
     },
   ]
 
@@ -140,56 +116,83 @@ export function FrontOfficeChannelsVisual() {
   })
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[21rem] flex-col items-center gap-3 px-1">
-      {/* Strictly bounded square stage: viewBox 100x100 matches percentage
-          coordinates 1:1, with R=30 keeping every orb, halo ring, and label
-          comfortably inside all four edges on both mobile and desktop. */}
-      <div className="relative aspect-square w-full max-w-[18.5rem]">
-        {/* Contained ambient glow */}
-        <div className="pointer-events-none absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.16),transparent_70%)] blur-xl" />
+    <div className="relative mx-auto flex w-full max-w-[24.5rem] flex-col items-center gap-3.5 px-1 py-1">
+      {/* Header status pill — balances the Mia Thompson bar on the right card */}
+      <div className="mx-auto flex w-fit items-center gap-3 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
+        <span className="relative grid h-8 w-8 shrink-0 place-items-center">
+          <span className="animate-launcher-ping absolute inset-0 rounded-full bg-viz/30" />
+          <span className="relative grid h-8 w-8 place-items-center rounded-full bg-viz/15 text-viz">
+            <Sparkles className="h-4 w-4" />
+          </span>
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate text-xs font-black text-ink sm:text-sm dark:text-white">
+            Omnichannel Auto-Reply
+          </span>
+          <span className="block truncate text-[0.6875rem] font-bold text-viz">
+            5 channels active · Instant response
+          </span>
+        </span>
+      </div>
 
-        {/* Undistorted SVG orbit rings + synced signal beams */}
+      {/* Strictly bounded square stage scaled up ~15% for laptop readability.
+          Unified brand-red & white palette matching PhoneAnsweringVisual. */}
+      <div className="relative aspect-square w-full max-w-[21.5rem]">
+        {/* Deeper crimson ambient aura for crisp contrast */}
+        <div className="pointer-events-none absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(185,28,28,0.22),rgba(185,28,28,0.06)_54%,transparent_72%)] blur-xl dark:bg-[radial-gradient(circle,rgba(220,38,38,0.28),transparent_72%)]" />
+
+        {/* Undistorted SVG orbit rings + brand-red synced signal beams */}
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox="0 0 100 100"
           fill="none"
           aria-hidden="true"
         >
+          {/* Outer dashed orbit ring */}
           <circle
             cx={FO_CENTER_X}
             cy={FO_CENTER_Y}
             r={FO_RADIUS}
-            stroke="rgb(220 38 38 / 0.2)"
+            stroke="rgb(185 28 28 / 0.32)"
+            strokeWidth="1.25"
+            strokeDasharray="3.5 4"
+            vectorEffect="non-scaling-stroke"
+          />
+          {/* Mid & inner contrast rings */}
+          <circle
+            cx={FO_CENTER_X}
+            cy={FO_CENTER_Y}
+            r="22"
+            fill="rgb(185 28 28 / 0.08)"
+            stroke="rgb(185 28 28 / 0.22)"
             strokeWidth="1"
-            strokeDasharray="3 4"
             vectorEffect="non-scaling-stroke"
           />
           <circle
             cx={FO_CENTER_X}
             cy={FO_CENTER_Y}
-            r="15"
-            fill="rgb(220 38 38 / 0.05)"
-            stroke="rgb(220 38 38 / 0.16)"
+            r="14"
+            fill="rgb(185 28 28 / 0.14)"
+            stroke="rgb(185 28 28 / 0.28)"
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
           />
 
-          {nodes.map(({ label, x, y, hex, delay }) => {
+          {nodes.map(({ label, x, y, delay }) => {
             const d = `M ${FO_CENTER_X} ${FO_CENTER_Y} L ${x.toFixed(2)} ${y.toFixed(2)}`
             return (
               <g key={label}>
                 <path
                   d={d}
-                  stroke={hex}
-                  strokeOpacity={0.26}
-                  strokeWidth="1.5"
+                  stroke="rgb(185 28 28 / 0.34)"
+                  strokeWidth="1.6"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                 />
                 <path
                   d={d}
                   pathLength={1}
-                  stroke={hex}
+                  stroke="rgb(220 38 38)"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
@@ -201,73 +204,68 @@ export function FrontOfficeChannelsVisual() {
           })}
         </svg>
 
-        {/* Central Callacy AI Hub Orb (anchored at FO_CENTER_X, FO_CENTER_Y) */}
+        {/* Central Callacy AI Hub Orb — higher contrast ring & deeper shadow */}
         <div
           className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
           style={{ left: `${FO_CENTER_X}%`, top: `${FO_CENTER_Y}%` }}
         >
-          <span className="animate-halo absolute inset-0 rounded-full border border-viz/40" />
-          <div className="relative grid h-12 w-12 place-items-center rounded-full bg-white shadow-[0_16px_36px_-12px_rgba(225,29,72,0.55)] ring-2 ring-viz/15 sm:h-16 sm:w-16 dark:bg-zinc-950 dark:ring-white/15">
-            <img src="/logo-64.webp" alt="Callacy" width="36" height="36" className="h-7 w-7 rounded-full sm:h-9 sm:w-9" />
+          <span className="animate-halo absolute inset-0 rounded-full border-2 border-viz/55" />
+          <div className="relative grid h-14 w-14 place-items-center rounded-full bg-white shadow-[0_18px_42px_-10px_rgba(185,28,28,0.65)] ring-2 ring-viz/30 sm:h-[4.5rem] sm:w-[4.5rem] dark:bg-zinc-950 dark:ring-viz/45">
+            <img src="/logo-64.webp" alt="Callacy" width="44" height="44" className="h-8 w-8 rounded-full sm:h-11 sm:w-11" />
           </div>
-          <span className="pointer-events-none absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-viz to-deep px-1.5 py-px text-[0.4375rem] font-black uppercase tracking-wider text-white shadow-sm sm:mt-1 sm:px-2 sm:py-0.5">
+          <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-viz to-deep px-2.5 py-0.5 text-[0.5rem] font-black uppercase tracking-wider text-white shadow-md">
             Auto-Reply
           </span>
         </div>
 
-        {/* 5 Channel Orbs — coordinate is the exact center of the circular orb,
-            with the pill label hung below via top-full so tethers and rings
-            align to the pixel. */}
-        {nodes.map(({ Icon, label, x, y, bg, glow, ring, delay }) => (
+        {/* 5 Unified Brand-Red & White Channel Orbs */}
+        {nodes.map(({ Icon, label, x, y, delay }) => (
           <div
             key={label}
             className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
             style={{ left: `${x}%`, top: `${y}%` }}
           >
             <div
-              className="animate-fo-orb-lift relative grid h-9 w-9 place-items-center sm:h-11 sm:w-11"
+              className="animate-fo-orb-lift relative grid h-10 w-10 place-items-center sm:h-12 sm:w-12"
               style={{ '--fo-delay': delay } as CSSProperties}
             >
               <span
                 aria-hidden="true"
-                className={`animate-fo-ring pointer-events-none absolute inset-0 rounded-full ring-4 ${ring}`}
+                className="animate-fo-ring pointer-events-none absolute inset-0 rounded-full ring-4 ring-viz/45"
                 style={{ '--fo-delay': delay } as CSSProperties}
               />
-              <span
-                className={`relative grid h-full w-full place-items-center rounded-full ring-[3px] ring-white dark:ring-zinc-900 ${bg} ${glow}`}
-              >
-                <Icon className="h-4 w-4 sm:h-[1.125rem] sm:w-[1.125rem]" aria-hidden="true" />
+              <span className="relative grid h-full w-full place-items-center rounded-full bg-white text-viz shadow-[0_12px_28px_-10px_rgba(185,28,28,0.45)] ring-2 ring-viz/25 dark:bg-zinc-950 dark:ring-viz/35">
+                <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </span>
             </div>
-            <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-2 py-0.5 text-[0.5rem] font-black text-ink shadow-sm ring-1 ring-zinc-200/70 sm:text-[0.5625rem] dark:bg-zinc-900/95 dark:text-white dark:ring-white/10">
+            <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-[0.5625rem] font-black text-ink shadow-sm ring-1 ring-zinc-200/90 sm:text-[0.6875rem] dark:bg-zinc-900 dark:text-white dark:ring-white/15">
               {label}
             </span>
           </div>
         ))}
       </div>
 
-      {/* Synced Live Auto-Reply Card: cycles cleanly through the 5 channels in
-          one fixed grid cell so height never jumps and width never overflows. */}
+      {/* Synced Live Auto-Reply Card — unified brand-red badge & non-truncating copy */}
       <div className="grid w-full">
-        {nodes.map(({ Icon, label, bg, from, incoming, reply, status, delay }) => (
+        {nodes.map(({ Icon, label, from, incoming, reply, status, delay }) => (
           <div
             key={label}
-            className="animate-fo-cycle col-start-1 row-start-1 flex w-full min-w-0 items-center gap-2.5 rounded-2xl border border-zinc-100 bg-white px-3 py-2.5 shadow-[0_16px_36px_-18px_rgba(15,23,42,0.38)] dark:border-white/10 dark:bg-zinc-950"
+            className="animate-fo-cycle col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white px-3.5 py-2.5 shadow-[0_16px_36px_-18px_rgba(15,23,42,0.4)] dark:border-white/10 dark:bg-zinc-950"
             style={{ '--fo-delay': delay } as CSSProperties}
           >
-            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl shadow-sm ${bg}`}>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-viz to-deep text-white shadow-glow">
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[0.625rem] font-black text-ink dark:text-white">{from}</span>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.5rem] font-black text-emerald-600 dark:text-emerald-400">
-                  <CheckCheck className="h-2.5 w-2.5" />
+                <span className="truncate text-xs font-black text-ink dark:text-white">{from}</span>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[0.5625rem] font-black text-emerald-600 dark:text-emerald-400">
+                  <CheckCheck className="h-3 w-3" />
                   {status}
                 </span>
               </div>
-              <p className="truncate text-[0.5625rem] font-semibold text-ink/55 dark:text-white/55">{incoming}</p>
-              <p className="truncate text-[0.625rem] font-bold text-viz">{reply}</p>
+              <p className="truncate text-[0.6875rem] font-semibold text-ink/60 dark:text-white/60">{incoming}</p>
+              <p className="truncate text-[0.6875rem] font-bold text-viz">{reply}</p>
             </div>
           </div>
         ))}

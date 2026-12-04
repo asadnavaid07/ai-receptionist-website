@@ -101,14 +101,14 @@ export function HaloOrb({
   return (
     <div className={`relative aspect-square w-full ${className}`}>
       {/* Ambient wash — keeps the composition from reading as flat circles. */}
-      <div className={`absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(220,38,38,0.20),rgba(220,38,38,0.06)_52%,transparent_70%)] dark:bg-[radial-gradient(circle_at_50%_45%,rgba(240,90,90,0.24),rgba(240,90,90,0.07)_52%,transparent_70%)] ${live ? 'halo-sequence-ambient' : ''}`} />
+      <div className={`absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(185,28,28,0.26),rgba(185,28,28,0.09)_52%,transparent_70%)] dark:bg-[radial-gradient(circle_at_50%_45%,rgba(240,90,90,0.30),rgba(240,90,90,0.10)_52%,transparent_70%)] ${live ? 'halo-sequence-ambient' : ''}`} />
 
       {/* Three static discs, each smaller and a shade stronger, give depth
           before the ripples animate over the top. */}
       {[
-        ['h-[74%] w-[74%]', 'bg-viz/[0.07] ring-viz/10'],
-        ['h-[54%] w-[54%]', 'bg-viz/[0.11] ring-viz/15'],
-        ['h-[36%] w-[36%]', 'bg-viz/[0.16] ring-viz/20'],
+        ['h-[74%] w-[74%]', 'bg-viz/[0.11] ring-viz/20'],
+        ['h-[54%] w-[54%]', 'bg-viz/[0.17] ring-viz/25'],
+        ['h-[36%] w-[36%]', 'bg-viz/[0.24] ring-viz/30'],
       ].map(([size, tone], i) => (
         <span
           key={size}
@@ -121,7 +121,7 @@ export function HaloOrb({
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="animate-halo absolute left-1/2 top-[46%] h-[28%] w-[28%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-viz/40"
+            className="animate-halo absolute left-1/2 top-[46%] h-[28%] w-[28%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-viz/50"
             style={{ '--halo-delay': `${i * 1.45}s` } as CSSProperties}
           />
         ))}
@@ -133,7 +133,7 @@ export function HaloOrb({
               outer centres it, the inner does the turning, because the spin
               would otherwise replace the centring translate. */}
           <span className="halo-sequence-orbit pointer-events-none absolute left-1/2 top-[46%] h-[66%] w-[66%] -translate-x-1/2 -translate-y-1/2">
-            <span className="halo-orbit block h-full w-full rounded-full border border-dashed border-viz/25" />
+            <span className="halo-orbit block h-full w-full rounded-full border border-dashed border-viz/35" />
           </span>
 
           {/* Voice level ringing the orb. Each bar needs three transforms —
@@ -160,7 +160,7 @@ export function HaloOrb({
                 y1={hub.y}
                 x2={parseFloat(left)}
                 y2={parseFloat(top)}
-                className="halo-link stroke-viz/35"
+                className="halo-link stroke-viz/45"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
@@ -186,7 +186,7 @@ export function HaloOrb({
       <span className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2">
         <span className={`animate-orb-breathe absolute inset-0 rounded-full bg-viz/40 blur-2xl ${live ? 'halo-sequence-core-glow' : ''}`} />
         <span
-          className={`relative grid ${orbSize} place-items-center rounded-full bg-white shadow-[0_18px_44px_-14px_rgba(220,38,38,0.55)] ring-1 ring-viz/10 dark:bg-zinc-950 dark:ring-white/10`}
+          className={`relative grid ${orbSize} place-items-center rounded-full bg-white shadow-[0_18px_44px_-12px_rgba(185,28,28,0.65)] ring-2 ring-viz/25 dark:bg-zinc-950 dark:ring-viz/40`}
         >
           <span className="halo-logo-wrap relative grid h-14 w-14 place-items-center rounded-full">
             <img
@@ -213,7 +213,7 @@ export function HaloOrb({
             ['animate-callscene-state-book', 'Booking the job'],
             ['animate-callscene-state-done', 'Call handled'],
           ].map(([scene, label]) => (
-            <span key={label} className={`${scene} col-start-1 row-start-1 flex w-max items-center gap-1.5 rounded-full border border-viz/15 bg-white/95 px-2.5 py-1 text-[0.5625rem] font-black uppercase tracking-[0.12em] text-viz shadow-sm backdrop-blur dark:border-white/10 dark:bg-zinc-950/95`}>
+            <span key={label} className={`${scene} col-start-1 row-start-1 flex w-max items-center gap-1.5 rounded-full border border-viz/25 bg-white px-3 py-1 text-[0.625rem] font-black uppercase tracking-[0.12em] text-viz shadow-md dark:border-viz/30 dark:bg-zinc-950`}>
               <i className="h-1.5 w-1.5 rounded-full bg-current" />
               {label}
             </span>
@@ -381,18 +381,18 @@ export function PhoneAnsweringVisual() {
 
   const captured = [
     { label: 'Name', value: 'Mia Thompson', scene: 'animate-callscene-field-1' },
-    { label: 'Email', value: 'mia@email.com', scene: 'animate-callscene-field-2' },
-    { label: 'Intent', value: 'Emergency repair', scene: 'animate-callscene-field-3' },
-    { label: 'Address', value: '42 Pacific Hwy', scene: 'animate-callscene-field-4' },
+    { label: 'Email', value: 'mia@mail.com', scene: 'animate-callscene-field-2' },
+    { label: 'Intent', value: 'Burst pipe', scene: 'animate-callscene-field-3' },
+    { label: 'Address', value: '42 Pacific Rd', scene: 'animate-callscene-field-4' },
   ]
 
   return (
-    <div className="relative mx-auto w-full max-w-lg">
+    <div className="relative mx-auto w-full max-w-lg py-1">
       {/* Who is on the line, and the fact it was picked up straight away. */}
-      <div className="animate-callscene-callbar mx-auto flex w-fit items-center gap-3 rounded-full border border-zinc-100 bg-white px-4 py-2.5 shadow-[0_18px_40px_-20px_rgba(15,23,42,0.4)] dark:border-white/10 dark:bg-zinc-950">
+      <div className="animate-callscene-callbar mx-auto flex w-fit items-center gap-3 rounded-full border border-zinc-200/80 bg-white px-4 py-2.5 shadow-[0_18px_40px_-20px_rgba(15,23,42,0.4)] dark:border-white/10 dark:bg-zinc-950">
         <span className="relative grid h-9 w-9 shrink-0 place-items-center">
           <span className="animate-launcher-ping absolute inset-0 rounded-full bg-viz/30" />
-          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-viz/12 text-viz">
+          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-viz/15 text-viz">
             <PhoneCall className="h-4 w-4" />
           </span>
         </span>
@@ -414,34 +414,34 @@ export function PhoneAnsweringVisual() {
         </span>
       </div>
 
-      {/* The orb, unchanged apart from losing its fixed caption — the lines
-          below say more than a single frozen greeting could. */}
-      <div className="relative">
+      {/* The orb, scaled up ~12% with cleaner spacing between top pill, nodes,
+          live status pill, and the Captured Lead card below. */}
+      <div className="relative pb-6">
         <HaloOrb
           live
-          className="mx-auto -mt-2 max-w-[19rem]"
+          className="mx-auto mt-3 max-w-[21.5rem]"
           bubbles={[
-            { icon: PhoneCall, label: 'Answers', scene: 'animate-callscene-capability-1', top: '14%', left: '20%', size: 'h-10 px-3', delay: '0s', shift: '-5px' },
-            { icon: Sparkles, label: 'Understands', scene: 'animate-callscene-capability-2', top: '24%', left: '84%', size: 'h-10 px-3', delay: '.8s', shift: '5px' },
-            { icon: FileText, label: 'Captures', scene: 'animate-callscene-capability-3', top: '52%', left: '76%', size: 'h-10 px-3', delay: '1.6s', shift: '5px' },
-            { icon: CalendarCheck, label: 'Books', scene: 'animate-callscene-capability-4', top: '79%', left: '82%', size: 'h-10 px-3', delay: '2.4s', shift: '4px' },
-            { icon: ReceiptText, label: 'Quote', scene: 'animate-callscene-capability-5', top: '83%', left: '22%', size: 'h-10 px-3', delay: '3.2s', shift: '-4px' },
-            { icon: User, label: 'Transfer to human', scene: 'animate-callscene-capability-6', top: '49%', left: '14%', size: 'h-10 px-3', delay: '4s', shift: '-5px' },
+            { icon: PhoneCall, label: 'Answers', scene: 'animate-callscene-capability-1', top: '16%', left: '20%', size: 'h-10 px-3.5', delay: '0s', shift: '-4px' },
+            { icon: Sparkles, label: 'Understands', scene: 'animate-callscene-capability-2', top: '24%', left: '84%', size: 'h-10 px-3.5', delay: '.8s', shift: '4px' },
+            { icon: FileText, label: 'Captures', scene: 'animate-callscene-capability-3', top: '50%', left: '80%', size: 'h-10 px-3.5', delay: '1.6s', shift: '4px' },
+            { icon: CalendarCheck, label: 'Books', scene: 'animate-callscene-capability-4', top: '73%', left: '84%', size: 'h-10 px-3.5', delay: '2.4s', shift: '3px' },
+            { icon: ReceiptText, label: 'Quote', scene: 'animate-callscene-capability-5', top: '73%', left: '16%', size: 'h-10 px-3.5', delay: '3.2s', shift: '-3px' },
+            { icon: User, label: 'Transfer to human', scene: 'animate-callscene-capability-6', top: '48%', left: '14%', size: 'h-10 px-3.5', delay: '4s', shift: '-4px' },
           ]}
         />
 
         <aside
-          className="animate-callscene-lead-panel absolute left-1/2 top-[88%] z-20 w-[23rem] max-w-full rounded-xl border border-zinc-100 bg-white/95 p-2 shadow-[0_16px_32px_-18px_rgba(15,23,42,.5)] backdrop-blur dark:border-white/10 dark:bg-zinc-950/95"
+          className="animate-callscene-lead-panel absolute left-1/2 top-[88%] z-20 w-[25rem] max-w-full rounded-xl border border-zinc-200/80 bg-white/95 p-2.5 shadow-[0_16px_32px_-18px_rgba(15,23,42,.5)] backdrop-blur dark:border-white/10 dark:bg-zinc-950/95"
           aria-label="Captured lead details"
         >
           <p className="mb-1.5 flex items-center gap-1.5 px-1 text-[0.5625rem] font-black uppercase tracking-[0.14em] text-viz">
             <FileText className="h-3 w-3" /> Captured lead
           </p>
-          <div className="grid grid-cols-4 gap-1">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {captured.map(({ label, value, scene }) => (
               <span key={label} className={`${scene} min-w-0 rounded-md bg-zinc-50 px-2 py-1.5 dark:bg-white/5`}>
-                <span className="block text-[0.5rem] font-black uppercase tracking-wider text-ink/35 dark:text-white/35">{label}</span>
-                <span className="mt-0.5 block truncate text-[0.5625rem] font-black text-ink dark:text-white">{value}</span>
+                <span className="block text-[0.5rem] font-black uppercase tracking-wider text-ink/40 dark:text-white/40">{label}</span>
+                <span className="mt-0.5 block whitespace-nowrap text-[0.625rem] font-black text-ink dark:text-white">{value}</span>
               </span>
             ))}
           </div>
@@ -450,11 +450,11 @@ export function PhoneAnsweringVisual() {
 
       {/* The conversation itself, in the spot the caption used to hold. The
           lines share one box so the composition never shifts under them. */}
-      <div className="relative -mt-6 grid min-h-[5.5rem] place-items-start">
+      <div className="relative -mt-4 grid min-h-[5.5rem] place-items-start">
         {spoken.map(({ from, text, scene }) => (
           <p
             key={text}
-            className={`${scene} col-start-1 row-start-1 w-full max-w-[24rem] justify-self-center rounded-2xl border border-zinc-100 bg-white px-5 py-3.5 text-center text-sm font-bold shadow-[0_18px_40px_-18px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950 ${
+            className={`${scene} col-start-1 row-start-1 w-full max-w-[24rem] justify-self-center rounded-2xl border border-zinc-200/80 bg-white px-5 py-3.5 text-center text-sm font-bold shadow-[0_18px_40px_-18px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950 ${
               from === 'ai' ? 'text-ink dark:text-white' : 'text-ink/60 dark:text-white/60'
             }`}
           >
@@ -471,7 +471,7 @@ export function PhoneAnsweringVisual() {
         ))}
       </div>
 
-      <div className="animate-callscene-booked mx-auto mt-3 flex w-fit items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
+      <div className="animate-callscene-booked mx-auto mb-1 mt-5 flex w-fit items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
         <CheckCircle2 className="h-4 w-4 text-emerald-500" />
         <span className="text-sm font-black text-ink dark:text-white">Job booked · plumber on the way</span>
       </div>
