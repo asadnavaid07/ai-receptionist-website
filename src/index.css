@@ -1573,6 +1573,47 @@
 .seoscene-drop-2 { animation: seoscene-drop-2 12s cubic-bezier(.22,1,.36,1) infinite both; }
 .seoscene-spark { stroke-dasharray: 1; stroke-dashoffset: 1; animation: seoscene-spark 12s cubic-bezier(.22,1,.36,1) infinite both; }
 
+/* Synced 3-phase SEO stepper (Built -> Published -> Ranking) on the same 12s clock */
+@keyframes seostep-1 {
+  0%, 4%    { opacity: 0.45; transform: scale(0.98); }
+  8%, 34%   { opacity: 1; transform: scale(1.03); }
+  38%, 94%  { opacity: 0.85; transform: scale(1); }
+  100%      { opacity: 0.45; transform: scale(0.98); }
+}
+@keyframes seostep-2 {
+  0%, 30%   { opacity: 0.45; transform: scale(0.98); }
+  36%, 62%  { opacity: 1; transform: scale(1.03); }
+  66%, 94%  { opacity: 0.85; transform: scale(1); }
+  100%      { opacity: 0.45; transform: scale(0.98); }
+}
+@keyframes seostep-3 {
+  0%, 60%   { opacity: 0.45; transform: scale(0.98); }
+  66%, 92%  { opacity: 1; transform: scale(1.04); }
+  97%, 100% { opacity: 0.45; transform: scale(0.98); }
+}
+@keyframes seostatus-1 {
+  0%, 3%    { opacity: 0; transform: translateY(4px); }
+  7%, 31%   { opacity: 1; transform: translateY(0); }
+  35%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes seostatus-2 {
+  0%, 33%   { opacity: 0; transform: translateY(4px); }
+  37%, 61%  { opacity: 1; transform: translateY(0); }
+  65%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes seostatus-3 {
+  0%, 63%   { opacity: 0; transform: translateY(4px); }
+  67%, 93%  { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.seostep-1 { animation: seostep-1 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seostep-2 { animation: seostep-2 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seostep-3 { animation: seostep-3 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seostatus-1 { opacity: 0; animation: seostatus-1 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seostatus-2 { opacity: 0; animation: seostatus-2 12s cubic-bezier(.22,1,.36,1) infinite both; }
+.seostatus-3 { opacity: 0; animation: seostatus-3 12s cubic-bezier(.22,1,.36,1) infinite both; }
+
 /* AI Lead Generation & Auto-Contact */
 @keyframes leadscene-row {
   0%, 6%   { opacity: 0; transform: translateX(-12px) }
@@ -1913,6 +1954,10 @@
   .seoscene-drop-1,
   .seoscene-drop-2,
   .seoscene-spark,
+  .seostep-1,
+  .seostep-2,
+  .seostep-3,
+  .seostatus-3,
   .leadscene-row,
   .leadscene-booked,
   .bookscene-req,
