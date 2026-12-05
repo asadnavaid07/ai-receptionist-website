@@ -407,11 +407,12 @@ export function WebsiteJourneyVisual() {
 }
 
 /* ============================================================================
-   TAB 2 (RIGHT) — WEBSITE & SEO: BUILT -> PUBLISHED -> STARTS RANKING
-   Clearly structured 3-phase progression on a shared 12s clock:
-   1. Built (AI creates local SEO pages & schema)
-   2. Published (Auto-published & indexed to Google)
-   3. Ranking (Your site physically climbs #3 -> #2 -> #1 on Google)
+   TAB 2 (RIGHT) — WEBSITE & SEO: 3-SCENE STORY (BUILT -> PUBLISHED -> RANKING)
+   Plays 3 clean, distinct visual scenes one at a time (4s each in a 12s loop)
+   so any viewer understands immediately in 1 second:
+   Scene 1 (Built):     AI writes & optimizes your SEO page + keywords.
+   Scene 2 (Published): Page publishes live & indexes directly onto Google.
+   Scene 3 (Ranking):   Google Search opens — Your Business rises to #1 on top.
    ============================================================================ */
 
 export function SeoRankingVisual() {
@@ -421,50 +422,23 @@ export function SeoRankingVisual() {
     { num: '3', label: 'Ranking #1', Icon: TrendingUp, anim: 'seostep-3' },
   ]
 
-  const statusBeats = [
-    {
-      anim: 'seostatus-1',
-      Icon: Sparkles,
-      title: '1. Built — SEO pages & schema ready',
-      detail: '24 local service pages & weekly blog posts generated',
-      tag: 'Built',
-      tagTone: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
-    },
-    {
-      anim: 'seostatus-2',
-      Icon: Globe,
-      title: '2. Published — Live & indexed on Google',
-      detail: 'Submitted to Google Search & Maps automatically',
-      tag: 'Published',
-      tagTone: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
-    },
-    {
-      anim: 'seostatus-3',
-      Icon: TrendingUp,
-      title: '3. Ranking — Climbing to #1 on Google',
-      detail: 'Overtaking local competitors for high-intent searches',
-      tag: 'Ranking #1',
-      tagTone: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
-    },
-  ]
-
   return (
-    <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-3.5 px-1 py-2">
+    <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-4 px-1 py-2">
       {/* Gentle soft backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-4 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(255,255,255,0.88),rgba(254,226,226,0.22)_60%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(220,38,38,0.10),transparent_72%)]"
       />
 
-      {/* Top 3-Step Sequential Progression Bar: Built -> Published -> Ranking */}
+      {/* Top 3-Step Sequential Bar: 1. Built -> 2. Published -> 3. Ranking #1 */}
       <div className="flex w-full items-center justify-between gap-1.5 rounded-full border border-zinc-200/80 bg-white px-2.5 py-1.5 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
         {stages.map(({ num, label, Icon, anim }, i) => (
           <div key={num} className="flex items-center gap-1.5">
             <span
-              className={`${anim} inline-flex items-center gap-1.5 rounded-full border border-rose-200/70 bg-rose-50/70 px-2.5 py-1 text-[0.625rem] font-extrabold text-slate-800 dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
+              className={`${anim} inline-flex items-center gap-1.5 rounded-full border border-rose-200/70 bg-rose-50/80 px-2.5 py-1 text-[0.625rem] font-extrabold text-slate-800 dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
             >
               <Icon className="h-3 w-3 shrink-0 text-rose-600 dark:text-rose-400" />
-              <span className="whitespace-nowrap">{label}</span>
+              <span className="whitespace-nowrap">{num}. {label}</span>
             </span>
             {i < stages.length - 1 && (
               <span className="text-[0.625rem] font-bold text-slate-300 dark:text-white/25">→</span>
@@ -473,81 +447,167 @@ export function SeoRankingVisual() {
         ))}
       </div>
 
-      {/* Google Search Context Bar */}
-      <div className="flex w-full items-center gap-2 rounded-full border border-zinc-200/75 bg-white/95 px-3.5 py-1.5 shadow-sm dark:border-white/10 dark:bg-zinc-950">
-        <Search className="h-3.5 w-3.5 shrink-0 text-rose-600/80 dark:text-rose-400" />
-        <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-bold text-slate-700 dark:text-white/80">
-          emergency plumber near me
-        </span>
-        <span className="shrink-0 text-[0.5625rem] font-bold text-slate-400 dark:text-white/40">Google</span>
-      </div>
-
-      {/* Live Animated Google Results — Your site climbs #3 -> #2 -> #1 */}
-      <div className="relative h-[8.5rem] w-full">
-        {/* Competitor A */}
-        <div className="seoscene-drop-1 absolute inset-x-1 top-0 flex h-[2.5rem] items-center gap-3 rounded-2xl border border-zinc-200/75 bg-white/95 px-3.5 shadow-sm dark:border-white/10 dark:bg-zinc-950/90">
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-zinc-100 text-[0.625rem] font-bold text-slate-500 dark:bg-white/10 dark:text-white/50">
-            2
-          </span>
-          <span className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-500 dark:text-white/55">
-            competitorplumbing.com
-          </span>
-          <span className="shrink-0 text-[0.5625rem] font-semibold text-slate-400 dark:text-white/35">Competitor</span>
-        </div>
-
-        {/* Competitor B */}
-        <div className="seoscene-drop-2 absolute inset-x-2 top-[44px] flex h-[2.5rem] items-center gap-3 rounded-2xl border border-zinc-200/65 bg-white/90 px-3.5 shadow-sm dark:border-white/10 dark:bg-zinc-950/80">
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-zinc-100 text-[0.625rem] font-bold text-slate-400 dark:bg-white/10 dark:text-white/40">
-            3
-          </span>
-          <span className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-400 dark:text-white/45">
-            localtradesdirectory.com
-          </span>
-          <span className="shrink-0 text-[0.5625rem] font-semibold text-slate-400 dark:text-white/30">Directory</span>
-        </div>
-
-        {/* Your Website — smoothly climbs into #1 */}
-        <div className="seoscene-climb absolute inset-x-0 top-0 z-10 flex h-[2.7rem] items-center gap-3 rounded-2xl border border-rose-300/80 bg-white px-3.5 dark:border-rose-500/40 dark:bg-zinc-950">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-rose-50 font-display text-xs font-black text-rose-700 ring-1 ring-rose-200 dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-500/30">
-            #1
-          </span>
-          <div className="min-w-0 flex-1">
-            <span className="block truncate text-xs font-extrabold text-slate-800 dark:text-white">
-              rapidfix.com · Your Business
-            </span>
-            <span className="block truncate text-[0.5625rem] font-semibold text-emerald-700/90 dark:text-emerald-400">
-              24/7 Local Plumbing · Instant AI Booking
-            </span>
-          </div>
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[0.5625rem] font-bold text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25">
-            <TrendingUp className="h-3 w-3" />
-            Top #1
-          </span>
-        </div>
-      </div>
-
-      {/* Synced Live Stage Explainer Card (Built -> Published -> Ranking) */}
-      <div className="grid w-full">
-        {statusBeats.map(({ anim, Icon, title, detail, tag, tagTone }) => (
-          <div
-            key={title}
-            className={`${anim} col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-zinc-200/75 bg-white px-4 py-3 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950`}
-          >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-700 ring-1 ring-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/25">
-              <Icon className="h-4 w-4" aria-hidden="true" />
+      {/* Single Clean Center Stage: 3 Distinct Scenes Playing One at a Time */}
+      <div className="relative grid min-h-[15.25rem] w-full items-center">
+        {/* ── SCENE 1 (0s–4s): BUILT — AI writes & optimizes your SEO page ── */}
+        <div className="seoslide-1 col-start-1 row-start-1 flex w-full flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950">
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-700 ring-1 ring-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300">
+              <Sparkles className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-extrabold text-slate-800 dark:text-white">{title}</span>
-                <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[0.5625rem] font-bold ${tagTone}`}>
-                  <CheckCircle2 className="h-3 w-3" />
-                  {tag}
-                </span>
+              <span className="block truncate text-xs font-extrabold text-slate-800 dark:text-white">
+                AI Writing Your SEO Page…
+              </span>
+              <span className="block truncate text-[0.625rem] font-semibold text-slate-500 dark:text-white/55">
+                24/7 Emergency Plumber — Northside
+              </span>
+            </div>
+            <span className="shrink-0 rounded-full bg-rose-50 px-2 py-0.5 text-[0.5625rem] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+              Step 1
+            </span>
+          </div>
+
+          {/* Animated writing bars showing content being built */}
+          <div className="space-y-2 rounded-xl bg-zinc-50/90 p-3 dark:bg-white/[0.04]">
+            {[
+              { w: 'w-full', delay: '0s' },
+              { w: 'w-5/6', delay: '0.25s' },
+              { w: 'w-2/3', delay: '0.5s' },
+            ].map(({ w, delay }, idx) => (
+              <span key={idx} className={`block h-2 ${w} overflow-hidden rounded-full bg-zinc-200/70 dark:bg-white/10`}>
+                <span
+                  className="seo-write-bar block h-full w-full rounded-full bg-rose-400/70 dark:bg-rose-400/60"
+                  style={{ '--row-delay': delay } as CSSProperties}
+                />
+              </span>
+            ))}
+          </div>
+
+          {/* Auto-added SEO keywords & schema */}
+          <div className="flex flex-wrap gap-1.5">
+            {['Local Keywords ✓', 'FAQ Schema ✓', 'Fast Mobile Page ✓'].map((chip) => (
+              <span
+                key={chip}
+                className="rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[0.5625rem] font-bold text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/80"
+              >
+                {chip}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* ── SCENE 2 (4s–8s): PUBLISHED — Pushed live to your site & Google ── */}
+        <div className="seoslide-2 col-start-1 row-start-1 flex w-full flex-col gap-3.5 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-extrabold text-slate-800 dark:text-white">
+              Auto-Published &amp; Sent to Google
+            </span>
+            <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[0.5625rem] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+              Step 2
+            </span>
+          </div>
+
+          {/* Visual handoff: Your Page ---> Live on Google */}
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-zinc-50/90 px-3.5 py-4 dark:bg-white/[0.04]">
+            <div className="flex flex-col items-center gap-1 text-center">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-rose-700 shadow-sm ring-1 ring-rose-200/80 dark:bg-zinc-900 dark:text-rose-300">
+                <Globe className="h-5 w-5" />
+              </span>
+              <span className="text-[0.5625rem] font-extrabold text-slate-700 dark:text-white">rapidfix.com</span>
+            </div>
+
+            {/* Animated pulse bridge */}
+            <div className="relative mx-1 flex flex-1 flex-col items-center gap-1">
+              <span className="text-[0.5rem] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                Publishing…
+              </span>
+              <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-rose-100 dark:bg-white/10">
+                <span className="leadscene-pulse absolute inset-y-0 left-0 w-10 rounded-full bg-gradient-to-r from-transparent via-rose-500 to-transparent" />
               </div>
-              <p className="truncate text-[0.6875rem] font-medium text-slate-500 dark:text-white/60">{detail}</p>
+            </div>
+
+            <div className="flex flex-col items-center gap-1 text-center">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 shadow-sm ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300">
+                <Search className="h-5 w-5" />
+              </span>
+              <span className="text-[0.5625rem] font-extrabold text-emerald-700 dark:text-emerald-400">Google Live</span>
             </div>
           </div>
-        ))}
+
+          <div className="flex items-center justify-between text-[0.625rem] font-bold text-slate-600 dark:text-white/70">
+            <span className="flex items-center gap-1">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              Indexed by Google
+            </span>
+            <span className="flex items-center gap-1">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              Maps &amp; Sitemap Synced
+            </span>
+          </div>
+        </div>
+
+        {/* ── SCENE 3 (8s–12s): RANKING #1 — Your site takes #1 on Google ── */}
+        <div className="seoslide-3 col-start-1 row-start-1 flex w-full flex-col gap-2.5 rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950">
+          {/* Google Search Bar */}
+          <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-zinc-50/80 px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.05]">
+            <Search className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
+            <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-bold text-slate-700 dark:text-white/85">
+              emergency plumber near me
+            </span>
+            <span className="text-[0.5625rem] font-bold text-slate-400">Google</span>
+          </div>
+
+          {/* Clean Top-to-Bottom Search Results: #1 ALWAYS on top! */}
+          <div className="space-y-1.5">
+            {/* #1 — Your Business rising smoothly into the top spot */}
+            <div className="seo-rank-rise flex items-center gap-2.5 rounded-xl border border-rose-300/80 bg-rose-50/40 px-3 py-2 shadow-sm dark:border-rose-500/35 dark:bg-rose-500/10">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-rose-600 font-display text-[0.6875rem] font-black text-white">
+                #1
+              </span>
+              <div className="min-w-0 flex-1">
+                <span className="block truncate text-xs font-extrabold text-slate-900 dark:text-white">
+                  rapidfix.com · Your Business
+                </span>
+                <span className="block truncate text-[0.5625rem] font-semibold text-emerald-700 dark:text-emerald-400">
+                  ★★★★★ 4.9 · 24/7 Local Plumbing
+                </span>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[0.5625rem] font-bold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300">
+                <TrendingUp className="h-2.5 w-2.5" />
+                Top #1
+              </span>
+            </div>
+
+            {/* #2 — Competitor below */}
+            <div className="flex items-center gap-2.5 rounded-xl border border-zinc-100 bg-zinc-50/70 px-3 py-1.5 opacity-65 dark:border-white/5 dark:bg-white/[0.03]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-zinc-200/80 text-[0.5625rem] font-bold text-slate-500 dark:bg-white/10 dark:text-white/50">
+                #2
+              </span>
+              <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-semibold text-slate-500 dark:text-white/50">
+                competitorplumbing.com
+              </span>
+            </div>
+
+            {/* #3 — Directory below */}
+            <div className="flex items-center gap-2.5 rounded-xl border border-zinc-100 bg-zinc-50/50 px-3 py-1.5 opacity-50 dark:border-white/5 dark:bg-white/[0.02]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-zinc-200/70 text-[0.5625rem] font-bold text-slate-400 dark:bg-white/10 dark:text-white/40">
+                #3
+              </span>
+              <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-semibold text-slate-400 dark:text-white/45">
+                localtradesdirectory.com
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Clean Bottom Outcome Pill */}
+      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-500" />
+        <span className="text-xs font-extrabold text-slate-800 dark:text-white">
+          Built → Published → Ranking #1 on Google
+        </span>
       </div>
     </div>
   )
