@@ -374,9 +374,9 @@ export function MissedCallVisual() {
 export function PhoneAnsweringVisual() {
   // Stacked in one spot under the orb, so these play one at a time.
   const spoken = [
-    { from: 'ai', text: 'Thanks for calling RapidFix Plumbing — how can I help?', scene: 'animate-callscene-line-1' },
+    { from: 'ai', text: 'Thanks for calling RapidFix Plumbing, how can I help?', scene: 'animate-callscene-line-1' },
     { from: 'caller', text: 'A pipe has burst under my kitchen sink.', scene: 'animate-callscene-line-2' },
-    { from: 'ai', text: 'I have a plumber near you — I can book them within the hour.', scene: 'animate-callscene-line-3' },
+    { from: 'ai', text: 'I have a plumber near you, and I can book them within the hour.', scene: 'animate-callscene-line-3' },
   ]
 
   const captured = [

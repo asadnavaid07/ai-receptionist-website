@@ -59,7 +59,7 @@ export function FrontOfficeChannelsVisual() {
       sender: 'Mia Thompson',
       channelTag: 'SMS Text',
       incoming: 'Hi, can a plumber come out around 2pm today?',
-      reply: 'Yes — 2:00 PM is open. I’ve booked it and sent your confirmation.',
+      reply: 'Yes, 2:00 PM is open. I’ve booked it and sent your confirmation.',
       speed: '1.1s',
       action: 'Booked · Calendar & CRM synced',
       delay: '0s',
@@ -83,7 +83,7 @@ export function FrontOfficeChannelsVisual() {
       sender: 'Priya Patel',
       channelTag: 'WhatsApp',
       incoming: 'Do you service Northside for urgent leaks after hours?',
-      reply: 'We do — 24/7 same-day dispatch. Want me to lock in 10:30 AM?',
+      reply: 'Yes, we offer 24/7 same day dispatch. Want me to lock in 10:30 AM?',
       speed: '0.9s',
       action: 'Lead qualified · Priority slot held',
       delay: '6s',
@@ -272,7 +272,7 @@ export function WebsiteJourneyVisual() {
       title: 'Go Live',
       sub: '99/100 speed',
       statusTitle: 'Step 3 · Go Live',
-      statusDetail: 'Published worldwide — ready to rank on Google',
+      statusDetail: 'Published worldwide and ready to rank on Google',
       statusTag: 'Live Now',
       Icon: Globe,
       iconChip: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25',
@@ -460,7 +460,7 @@ export function SeoRankingVisual() {
                 AI Writing Your SEO Page…
               </span>
               <span className="block truncate text-[0.625rem] font-semibold text-slate-500 dark:text-white/55">
-                24/7 Emergency Plumber — Northside
+                24/7 Emergency Plumber, Northside
               </span>
             </div>
             <span className="shrink-0 rounded-full bg-rose-50 px-2 py-0.5 text-[0.5625rem] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
@@ -765,7 +765,7 @@ export function SmartBookingVisual() {
 
       <div className="mt-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-zinc-950">
         <CalendarCheck className="h-4 w-4 text-emerald-500" />
-        <span className="text-xs font-black text-ink dark:text-white">Booked &amp; synced — zero double-bookings</span>
+        <span className="text-xs font-black text-ink dark:text-white">Booked &amp; synced, zero double bookings</span>
       </div>
     </div>
   )
