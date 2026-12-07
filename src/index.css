@@ -3085,3 +3085,102 @@
 .blog-content .cta { margin-top: 3rem; padding: 1.5rem 2rem; border-radius: 16px; background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; }
 .blog-content .cta h2, .blog-content .cta p { color: #fff; margin-top: 0; }
 .blog-content .cta-button { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 9999px; background: #fff; color: #e11d48 !important; text-decoration: none !important; font-weight: 600; }
+
+/* ── Showcase Liveness & Synced Micro-Animations ─────────────────────────── */
+@keyframes viz-track-pulse-y {
+  0% { transform: translate3d(-50%, 0%, 0) scale(0.75); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(-50%, 520%, 0) scale(0.95); opacity: 0; }
+}
+.animate-track-pulse-y {
+  animation: viz-track-pulse-y 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+
+@keyframes viz-step-cycle {
+  0%, 5% { opacity: 0.52; transform: scale(0.97); }
+  12%, 30% { opacity: 1; transform: scale(1.04); }
+  38%, 100% { opacity: 0.52; transform: scale(0.97); }
+}
+.animate-step-cycle-1 { animation: viz-step-cycle 6s ease-in-out infinite 0s; }
+.animate-step-cycle-2 { animation: viz-step-cycle 6s ease-in-out infinite 2s; }
+.animate-step-cycle-3 { animation: viz-step-cycle 6s ease-in-out infinite 4s; }
+
+@keyframes viz-inv-paid {
+  0%, 52% { opacity: 0; transform: scale(0.8); }
+  62%, 86% { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(0.92); }
+}
+.animate-inv-paid {
+  animation: viz-inv-paid 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes viz-slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-slow-spin {
+  animation: viz-slow-spin 22s linear infinite;
+}
+
+@keyframes viz-soft-pulse-seq {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.86; }
+  25% { transform: translateY(-2px) scale(1.035); opacity: 1; }
+  50% { transform: translateY(0) scale(1); opacity: 0.86; }
+}
+.animate-soft-pulse-seq {
+  animation: viz-soft-pulse-seq 4.5s ease-in-out infinite;
+  animation-delay: var(--row-delay, 0s);
+}
+
+@keyframes viz-light-sweep {
+  0% { transform: translateX(-120%); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.85; }
+  100% { transform: translateX(260%); opacity: 0; }
+}
+.animate-light-sweep {
+  animation: viz-light-sweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--sweep-delay, 0s);
+}
+
+@keyframes viz-wave-bar {
+  0%, 100% { transform: scaleY(0.76); opacity: 0.85; }
+  45% { transform: scaleY(1); opacity: 1; }
+}
+.animate-wave-bar {
+  transform-origin: bottom;
+  animation: viz-wave-bar 3.6s ease-in-out infinite;
+  animation-delay: var(--row-delay, 0s);
+}
+
+@keyframes viz-report-line {
+  0%, 8% { stroke-dashoffset: 260; opacity: 0.2; }
+  55%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.animate-report-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: viz-report-line 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-track-pulse-y,
+  .animate-step-cycle-1,
+  .animate-step-cycle-2,
+  .animate-step-cycle-3,
+  .animate-inv-paid,
+  .animate-slow-spin,
+  .animate-soft-pulse-seq,
+  .animate-light-sweep,
+  .animate-wave-bar,
+  .animate-report-line {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+

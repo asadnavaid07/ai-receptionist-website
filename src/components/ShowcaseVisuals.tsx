@@ -79,7 +79,7 @@ export function FrontOfficeChannelsVisual() {
       id: 'whatsapp',
       label: 'WhatsApp',
       Icon: FaWhatsapp,
-      sender: 'Priya Patel',
+      sender: 'Hannah Clarke',
       channelTag: 'WhatsApp',
       incoming: 'Do you service Northside for urgent leaks after hours?',
       reply: 'Yes, we offer 24/7 same day dispatch. Want me to lock in 10:30 AM?',
@@ -141,10 +141,20 @@ export function FrontOfficeChannelsVisual() {
 
       {/* Floating Dialogue Stage — single fixed grid cell so height never shifts */}
       <div className="relative grid w-full min-h-[16.75rem] items-center">
-        {/* Crisp luminous vertical timeline thread */}
+        {/* Crisp luminous vertical timeline thread with live traveling pulses */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 left-1/2 top-4 w-[2px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#EF233C]/35 via-viz/25 to-emerald-500/35"
+          className="pointer-events-none absolute bottom-6 left-1/2 top-4 w-[2px] -translate-x-1/2 overflow-hidden rounded-full bg-gradient-to-b from-[#EF233C]/35 via-viz/25 to-emerald-500/35"
+        />
+        <span
+          aria-hidden="true"
+          className="animate-track-pulse-y pointer-events-none absolute left-1/2 top-4 h-7 w-1.5 rounded-full bg-gradient-to-b from-transparent via-rose-500 to-emerald-400 shadow-[0_0_10px_2px_rgba(225,29,72,0.45)]"
+          style={{ '--pulse-delay': '0s' } as CSSProperties}
+        />
+        <span
+          aria-hidden="true"
+          className="animate-track-pulse-y pointer-events-none absolute left-1/2 top-4 h-5 w-1.5 rounded-full bg-gradient-to-b from-transparent via-rose-400 to-rose-600 shadow-[0_0_8px_1px_rgba(225,29,72,0.35)]"
+          style={{ '--pulse-delay': '1.4s' } as CSSProperties}
         />
 
         {threads.map(({ id, Icon, sender, channelTag, incoming, reply, speed, action, delay }) => (
@@ -244,9 +254,9 @@ export function WebsiteJourneyVisual() {
       statusDetail: 'rapidfix.com claimed with instant SSL & DNS',
       statusTag: 'Connected',
       Icon: Lock,
-      iconChip: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/25',
-      halo: 'ring-rose-300/60 dark:ring-rose-500/35',
-      tagTone: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
+      iconChip: 'bg-slate-100 text-slate-700 ring-1 ring-slate-200/90 dark:bg-white/10 dark:text-white dark:ring-white/15',
+      halo: 'ring-slate-300/70 dark:ring-white/25',
+      tagTone: 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-white/85',
       x: 16,
       y: 54,
       delay: '0s',
@@ -259,9 +269,9 @@ export function WebsiteJourneyVisual() {
       statusDetail: 'Mobile-first pages, copy & AI booking generated',
       statusTag: 'Built in 5m',
       Icon: Sparkles,
-      iconChip: 'bg-rose-100/80 text-rose-700 ring-1 ring-rose-200/90 dark:bg-viz/20 dark:text-rose-300 dark:ring-viz/30',
-      halo: 'ring-rose-300/60 dark:ring-viz/35',
-      tagTone: 'bg-rose-50 text-rose-700 dark:bg-viz/20 dark:text-rose-300',
+      iconChip: 'bg-red-800/10 text-red-800 ring-1 ring-red-200/90 dark:bg-red-500/20 dark:text-red-300 dark:ring-red-500/30',
+      halo: 'ring-red-300/70 dark:ring-red-500/35',
+      tagTone: 'bg-red-50 text-red-800 dark:bg-red-500/20 dark:text-red-300',
       x: 50,
       y: 26,
       delay: '3s',
@@ -274,8 +284,8 @@ export function WebsiteJourneyVisual() {
       statusDetail: 'Published worldwide and ready to rank on Google',
       statusTag: 'Live Now',
       Icon: Globe,
-      iconChip: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25',
-      halo: 'ring-emerald-300/60 dark:ring-emerald-500/35',
+      iconChip: 'bg-emerald-600/10 text-emerald-700 ring-1 ring-emerald-200/90 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25',
+      halo: 'ring-emerald-300/70 dark:ring-emerald-500/35',
       tagTone: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
       x: 84,
       y: 54,
@@ -285,17 +295,17 @@ export function WebsiteJourneyVisual() {
 
   return (
     <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-4 px-1 py-2">
-      {/* Gentle soft backdrop */}
+      {/* Clean neutral backdrop aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(255,255,255,0.88),rgba(254,226,226,0.22)_60%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(220,38,38,0.10),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-4 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(255,255,255,0.92),rgba(241,245,249,0.55)_60%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(185,28,28,0.12),transparent_72%)]"
       />
 
-      {/* Top domain bar — soft, balanced contrast */}
-      <div className="flex items-center gap-2.5 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950">
-        <Lock className="h-3.5 w-3.5 text-emerald-600/85 dark:text-emerald-400" />
-        <span className="text-xs font-extrabold text-slate-800 dark:text-white">https://rapidfix.com</span>
-        <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[0.5625rem] font-bold text-rose-700 dark:bg-viz/15 dark:text-rose-300">
+      {/* Top domain bar — crisp slate & Callacy red accent */}
+      <div className="flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white px-4 py-2 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <Lock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+        <span className="text-xs font-extrabold text-slate-900 dark:text-white">https://rapidfix.com</span>
+        <span className="rounded-full bg-slate-900 px-2.5 py-0.5 text-[0.5625rem] font-bold text-white dark:bg-white/15 dark:text-white">
           5 min launch
         </span>
       </div>
@@ -308,32 +318,32 @@ export function WebsiteJourneyVisual() {
           fill="none"
           aria-hidden="true"
         >
-          {/* Subtle dashed guide path */}
+          {/* Subtle slate dashed guide path */}
           <path
             d="M 51.2 97.2 C 84 46.8, 122 46.8, 160 46.8 C 198 46.8, 236 46.8, 268.8 97.2"
-            stroke="rgb(185 28 28 / 0.16)"
+            stroke="rgb(100 116 139 / 0.22)"
             strokeWidth="2"
             strokeDasharray="4 5"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
           />
 
-          {/* Segment 1: Buy Domain -> Build Website (softened rose) */}
+          {/* Segment 1: Buy Domain -> Build Website (deep Callacy crimson) */}
           <path
             d="M 51.2 97.2 C 84 46.8, 122 46.8, 160 46.8"
             pathLength={1}
-            stroke="rgb(225 29 72 / 0.65)"
+            stroke="rgb(185 28 28 / 0.72)"
             strokeWidth="2.5"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
             className="animate-journey-arc-1"
           />
 
-          {/* Segment 2: Build Website -> Go Live (softened sage/emerald) */}
+          {/* Segment 2: Build Website -> Go Live (clean forest emerald) */}
           <path
             d="M 160 46.8 C 198 46.8, 236 46.8, 268.8 97.2"
             pathLength={1}
-            stroke="rgb(16 185 129 / 0.65)"
+            stroke="rgb(5 150 105 / 0.72)"
             strokeWidth="2.5"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
@@ -341,7 +351,7 @@ export function WebsiteJourneyVisual() {
           />
         </svg>
 
-        {/* 3 Soft, Refined Circular Milestone Medallions */}
+        {/* 3 Cohesive Circular Milestone Medallions */}
         {milestones.map(({ step, title, sub, Icon, iconChip, halo, x, y, delay }) => (
           <div
             key={step}
@@ -357,18 +367,18 @@ export function WebsiteJourneyVisual() {
                 className={`animate-journey-ring pointer-events-none absolute inset-0 rounded-full ring-[3px] ${halo}`}
                 style={{ '--j-delay': delay } as CSSProperties}
               />
-              <div className="relative grid h-full w-full place-items-center rounded-full bg-white p-1.5 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.22)] ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:ring-white/15">
+              <div className="relative grid h-full w-full place-items-center rounded-full bg-white p-1.5 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.2)] ring-1 ring-slate-200/85 dark:bg-zinc-950 dark:ring-white/15">
                 <span className={`grid h-full w-full place-items-center rounded-full ${iconChip}`}>
                   <Icon className="h-5 w-5 sm:h-[1.35rem] sm:w-[1.35rem]" />
                 </span>
               </div>
-              <span className="absolute -right-1.5 -top-1 rounded-full border border-zinc-200/90 bg-white px-1.5 py-0.5 text-[0.5rem] font-extrabold text-slate-600 shadow-sm dark:border-white/15 dark:bg-zinc-900 dark:text-white/80">
+              <span className="absolute -right-1.5 -top-1 rounded-full border border-slate-200 bg-white px-1.5 py-0.5 text-[0.5rem] font-extrabold text-slate-700 shadow-sm dark:border-white/15 dark:bg-zinc-900 dark:text-white/80">
                 {step}
               </span>
             </div>
 
             <div className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-center">
-              <span className="block text-xs font-extrabold text-slate-800 sm:text-[0.8125rem] dark:text-white">{title}</span>
+              <span className="block text-xs font-extrabold text-slate-900 sm:text-[0.8125rem] dark:text-white">{title}</span>
               <span className="block text-[0.5625rem] font-semibold text-slate-500 sm:text-[0.625rem] dark:text-white/55">
                 {sub}
               </span>
@@ -382,7 +392,7 @@ export function WebsiteJourneyVisual() {
         {milestones.map(({ step, statusTitle, statusDetail, statusTag, Icon, iconChip, tagTone, delay }) => (
           <div
             key={step}
-            className="animate-journey-step col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-zinc-200/75 bg-white px-4 py-3 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950"
+            className="animate-journey-step col-start-1 row-start-1 flex w-full min-w-0 items-center gap-3 rounded-2xl border border-slate-200/85 bg-white px-4 py-3 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950"
             style={{ '--j-delay': delay } as CSSProperties}
           >
             <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${iconChip}`}>
@@ -390,7 +400,7 @@ export function WebsiteJourneyVisual() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-extrabold text-slate-800 dark:text-white">{statusTitle}</span>
+                <span className="truncate text-xs font-extrabold text-slate-900 dark:text-white">{statusTitle}</span>
                 <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[0.5625rem] font-bold ${tagTone}`}>
                   <CheckCircle2 className="h-3 w-3" />
                   {statusTag}
@@ -408,10 +418,7 @@ export function WebsiteJourneyVisual() {
 /* ============================================================================
    TAB 2 (RIGHT) — WEBSITE & SEO: 3-SCENE STORY (BUILT -> PUBLISHED -> RANKING)
    Plays 3 clean, distinct visual scenes one at a time (4s each in a 12s loop)
-   so any viewer understands immediately in 1 second:
-   Scene 1 (Built):     AI writes & optimizes your SEO page + keywords.
-   Scene 2 (Published): Page publishes live & indexes directly onto Google.
-   Scene 3 (Ranking):   Google Search opens — Your Business rises to #1 on top.
+   with cohesive Callacy slate, deep crimson, and forest-emerald styling.
    ============================================================================ */
 
 export function SeoRankingVisual() {
@@ -423,20 +430,20 @@ export function SeoRankingVisual() {
 
   return (
     <div className="relative mx-auto flex w-full max-w-[26rem] flex-col items-center gap-4 px-1 py-2">
-      {/* Gentle soft backdrop */}
+      {/* Clean neutral backdrop aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(255,255,255,0.88),rgba(254,226,226,0.22)_60%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(220,38,38,0.10),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-4 top-8 bottom-8 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(255,255,255,0.92),rgba(241,245,249,0.55)_60%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,rgba(185,28,28,0.12),transparent_72%)]"
       />
 
       {/* Top 3-Step Sequential Bar: 1. Built -> 2. Published -> 3. Ranking #1 */}
-      <div className="flex w-full items-center justify-between gap-1.5 rounded-full border border-zinc-200/80 bg-white px-2.5 py-1.5 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
+      <div className="flex w-full items-center justify-between gap-1.5 rounded-full border border-slate-200/90 bg-white px-2.5 py-1.5 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
         {stages.map(({ num, label, Icon, anim }, i) => (
           <div key={num} className="flex items-center gap-1.5">
             <span
-              className={`${anim} inline-flex items-center gap-1.5 rounded-full border border-rose-200/70 bg-rose-50/80 px-2.5 py-1 text-[0.625rem] font-extrabold text-slate-800 dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
+              className={`${anim} inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-[0.625rem] font-extrabold text-slate-800 dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
             >
-              <Icon className="h-3 w-3 shrink-0 text-rose-600 dark:text-rose-400" />
+              <Icon className="h-3 w-3 shrink-0 text-red-700 dark:text-red-400" />
               <span className="whitespace-nowrap">{num}. {label}</span>
             </span>
             {i < stages.length - 1 && (
@@ -449,34 +456,34 @@ export function SeoRankingVisual() {
       {/* Single Clean Center Stage: 3 Distinct Scenes Playing One at a Time */}
       <div className="relative grid min-h-[15.25rem] w-full items-center">
         {/* ── SCENE 1 (0s–4s): BUILT — AI writes & optimizes your SEO page ── */}
-        <div className="seoslide-1 col-start-1 row-start-1 flex w-full flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950">
+        <div className="seoslide-1 col-start-1 row-start-1 flex w-full flex-col gap-3 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-700 ring-1 ring-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-800/10 text-red-800 ring-1 ring-red-200/80 dark:bg-red-500/15 dark:text-red-300">
               <Sparkles className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <span className="block truncate text-xs font-extrabold text-slate-800 dark:text-white">
+              <span className="block truncate text-xs font-extrabold text-slate-900 dark:text-white">
                 AI Writing Your SEO Page…
               </span>
               <span className="block truncate text-[0.625rem] font-semibold text-slate-500 dark:text-white/55">
                 24/7 Emergency Plumber, Northside
               </span>
             </div>
-            <span className="shrink-0 rounded-full bg-rose-50 px-2 py-0.5 text-[0.5625rem] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+            <span className="shrink-0 rounded-full bg-slate-900 px-2.5 py-0.5 text-[0.5625rem] font-bold text-white dark:bg-white/15">
               Step 1
             </span>
           </div>
 
           {/* Animated writing bars showing content being built */}
-          <div className="space-y-2 rounded-xl bg-zinc-50/90 p-3 dark:bg-white/[0.04]">
+          <div className="space-y-2 rounded-xl bg-slate-50 p-3 dark:bg-white/[0.04]">
             {[
               { w: 'w-full', delay: '0s' },
               { w: 'w-5/6', delay: '0.25s' },
               { w: 'w-2/3', delay: '0.5s' },
             ].map(({ w, delay }, idx) => (
-              <span key={idx} className={`block h-2 ${w} overflow-hidden rounded-full bg-zinc-200/70 dark:bg-white/10`}>
+              <span key={idx} className={`block h-2 ${w} overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10`}>
                 <span
-                  className="seo-write-bar block h-full w-full rounded-full bg-rose-400/70 dark:bg-rose-400/60"
+                  className="seo-write-bar block h-full w-full rounded-full bg-gradient-to-r from-red-700/85 to-red-500/75 dark:from-red-500/80 dark:to-rose-400/70"
                   style={{ '--row-delay': delay } as CSSProperties}
                 />
               </span>
@@ -488,7 +495,7 @@ export function SeoRankingVisual() {
             {['Local Keywords ✓', 'FAQ Schema ✓', 'Fast Mobile Page ✓'].map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[0.5625rem] font-bold text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/80"
+                className="rounded-full border border-slate-200/85 bg-slate-50 px-2.5 py-1 text-[0.5625rem] font-bold text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/80"
               >
                 {chip}
               </span>
@@ -497,20 +504,20 @@ export function SeoRankingVisual() {
         </div>
 
         {/* ── SCENE 2 (4s–8s): PUBLISHED — Pushed live to your site & Google ── */}
-        <div className="seoslide-2 col-start-1 row-start-1 flex w-full flex-col gap-3.5 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950">
+        <div className="seoslide-2 col-start-1 row-start-1 flex w-full flex-col gap-3.5 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold text-slate-800 dark:text-white">
+            <span className="text-xs font-extrabold text-slate-900 dark:text-white">
               Auto-Published &amp; Sent to Google
             </span>
-            <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[0.5625rem] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+            <span className="rounded-full bg-red-800/10 px-2.5 py-0.5 text-[0.5625rem] font-bold text-red-800 dark:bg-red-500/15 dark:text-red-300">
               Step 2
             </span>
           </div>
 
           {/* Visual handoff: Your Page ---> Live on Google */}
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-zinc-50/90 px-3.5 py-4 dark:bg-white/[0.04]">
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3.5 py-4 dark:bg-white/[0.04]">
             <div className="flex flex-col items-center gap-1 text-center">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-rose-700 shadow-sm ring-1 ring-rose-200/80 dark:bg-zinc-900 dark:text-rose-300">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-slate-800 shadow-sm ring-1 ring-slate-200/90 dark:bg-zinc-900 dark:text-white">
                 <Globe className="h-5 w-5" />
               </span>
               <span className="text-[0.5625rem] font-extrabold text-slate-700 dark:text-white">rapidfix.com</span>
@@ -518,16 +525,16 @@ export function SeoRankingVisual() {
 
             {/* Animated pulse bridge */}
             <div className="relative mx-1 flex flex-1 flex-col items-center gap-1">
-              <span className="text-[0.5rem] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <span className="text-[0.5rem] font-extrabold uppercase tracking-wider text-red-700 dark:text-red-400">
                 Publishing…
               </span>
-              <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-rose-100 dark:bg-white/10">
-                <span className="leadscene-pulse absolute inset-y-0 left-0 w-10 rounded-full bg-gradient-to-r from-transparent via-rose-500 to-transparent" />
+              <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
+                <span className="leadscene-pulse absolute inset-y-0 left-0 w-10 rounded-full bg-gradient-to-r from-transparent via-red-700 to-transparent" />
               </div>
             </div>
 
             <div className="flex flex-col items-center gap-1 text-center">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 shadow-sm ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 shadow-sm ring-1 ring-emerald-200/90 dark:bg-emerald-500/15 dark:text-emerald-300">
                 <Search className="h-5 w-5" />
               </span>
               <span className="text-[0.5625rem] font-extrabold text-emerald-700 dark:text-emerald-400">Google Live</span>
@@ -536,22 +543,22 @@ export function SeoRankingVisual() {
 
           <div className="flex items-center justify-between text-[0.625rem] font-bold text-slate-600 dark:text-white/70">
             <span className="flex items-center gap-1">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
               Indexed by Google
             </span>
             <span className="flex items-center gap-1">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
               Maps &amp; Sitemap Synced
             </span>
           </div>
         </div>
 
         {/* ── SCENE 3 (8s–12s): RANKING #1 — Your site takes #1 on Google ── */}
-        <div className="seoslide-3 col-start-1 row-start-1 flex w-full flex-col gap-2.5 rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950">
+        <div className="seoslide-3 col-start-1 row-start-1 flex w-full flex-col gap-2.5 rounded-2xl border border-slate-200/85 bg-white p-3.5 shadow-[0_16px_38px_-18px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
           {/* Google Search Bar */}
-          <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-zinc-50/80 px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.05]">
-            <Search className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
-            <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-bold text-slate-700 dark:text-white/85">
+          <div className="flex items-center gap-2 rounded-full border border-slate-200/85 bg-slate-50 px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.05]">
+            <Search className="h-3.5 w-3.5 shrink-0 text-red-700 dark:text-red-400" />
+            <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-bold text-slate-800 dark:text-white/85">
               emergency plumber near me
             </span>
             <span className="text-[0.5625rem] font-bold text-slate-400">Google</span>
@@ -560,8 +567,8 @@ export function SeoRankingVisual() {
           {/* Clean Top-to-Bottom Search Results: #1 ALWAYS on top! */}
           <div className="space-y-1.5">
             {/* #1 — Your Business rising smoothly into the top spot */}
-            <div className="seo-rank-rise flex items-center gap-2.5 rounded-xl border border-rose-300/80 bg-rose-50/40 px-3 py-2 shadow-sm dark:border-rose-500/35 dark:bg-rose-500/10">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-rose-600 font-display text-[0.6875rem] font-black text-white">
+            <div className="seo-rank-rise flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-slate-50/70 px-3 py-2 shadow-sm dark:border-white/15 dark:bg-white/[0.06]">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-red-700 font-display text-[0.6875rem] font-black text-white">
                 #1
               </span>
               <div className="min-w-0 flex-1">
@@ -579,8 +586,8 @@ export function SeoRankingVisual() {
             </div>
 
             {/* #2 — Competitor below */}
-            <div className="flex items-center gap-2.5 rounded-xl border border-zinc-100 bg-zinc-50/70 px-3 py-1.5 opacity-65 dark:border-white/5 dark:bg-white/[0.03]">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-zinc-200/80 text-[0.5625rem] font-bold text-slate-500 dark:bg-white/10 dark:text-white/50">
+            <div className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50/50 px-3 py-1.5 opacity-65 dark:border-white/5 dark:bg-white/[0.03]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-slate-200/80 text-[0.5625rem] font-bold text-slate-500 dark:bg-white/10 dark:text-white/50">
                 #2
               </span>
               <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-semibold text-slate-500 dark:text-white/50">
@@ -589,8 +596,8 @@ export function SeoRankingVisual() {
             </div>
 
             {/* #3 — Directory below */}
-            <div className="flex items-center gap-2.5 rounded-xl border border-zinc-100 bg-zinc-50/50 px-3 py-1.5 opacity-50 dark:border-white/5 dark:bg-white/[0.02]">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-zinc-200/70 text-[0.5625rem] font-bold text-slate-400 dark:bg-white/10 dark:text-white/40">
+            <div className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50/40 px-3 py-1.5 opacity-50 dark:border-white/5 dark:bg-white/[0.02]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-slate-200/70 text-[0.5625rem] font-bold text-slate-400 dark:bg-white/10 dark:text-white/40">
                 #3
               </span>
               <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-semibold text-slate-400 dark:text-white/45">
@@ -602,9 +609,9 @@ export function SeoRankingVisual() {
       </div>
 
       {/* Clean Bottom Outcome Pill */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-emerald-500" />
-        <span className="text-xs font-extrabold text-slate-800 dark:text-white">
+      <div className="flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-600" />
+        <span className="text-xs font-extrabold text-slate-900 dark:text-white">
           Built → Published → Ranking #1 on Google
         </span>
       </div>
@@ -627,14 +634,18 @@ export function LeadGenOutreachVisual() {
 
   return (
     <div className="relative mx-auto flex w-full max-w-[25rem] flex-col items-center gap-3 px-1 py-2">
-      {/* Clear workflow header strip */}
-      <div className="flex w-full items-center justify-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/90 px-3 py-1.5 text-[0.625rem] font-bold text-slate-600 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/75">
-        <span>Find Leads</span>
+      {/* Clear sequential workflow header: Find Leads -> Auto-Contact -> Booked */}
+      <div className="flex w-full items-center justify-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1.5 text-[0.625rem] font-bold text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/80">
+        <span className="animate-step-cycle-1 rounded-full bg-rose-50 px-2.5 py-0.5 font-extrabold text-rose-800 dark:bg-rose-500/15 dark:text-rose-300">
+          1. Find Leads
+        </span>
         <span className="text-slate-300 dark:text-white/25">→</span>
-        <span>Auto-Contact</span>
+        <span className="animate-step-cycle-2 rounded-full bg-rose-50 px-2.5 py-0.5 font-extrabold text-rose-800 dark:bg-rose-500/15 dark:text-rose-300">
+          2. Auto-Contact
+        </span>
         <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="rounded-full bg-emerald-50/80 px-2 py-0.5 font-extrabold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-          Booked
+        <span className="animate-step-cycle-3 rounded-full bg-emerald-50 px-2.5 py-0.5 font-extrabold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+          3. Booked
         </span>
       </div>
 
@@ -696,64 +707,84 @@ export function LeadGenOutreachVisual() {
 
 /* ============================================================================
    TAB 4 (LEFT) — CUSTOMERS & BOOKINGS: AUTOMATED BOOKING FLOW
-   Open-canvas vertical time track (no heavy outer box):
-   Floating caller bubble -> 3 floating time pills along a dashed spine ->
-   10:30 AM locks in soft emerald -> SMS invite pill.
+   Open-canvas vertical time track with live traveling light sweeps,
+   pulsing availability indicator, and smooth 10:30 AM slot confirmation.
    ============================================================================ */
 
 export function SmartBookingVisual() {
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3 px-2 py-2">
-      {/* Floating caller speech pill */}
-      <div className="bookscene-req flex items-center gap-2.5 self-start rounded-full rounded-bl-md border border-rose-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950">
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+      {/* Floating caller speech pill with subtle light sweep */}
+      <div className="bookscene-req relative flex items-center gap-2.5 self-start overflow-hidden rounded-full rounded-bl-md border border-rose-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/45 to-transparent"
+          style={{ '--sweep-delay': '0s' } as CSSProperties}
+        />
+        <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
           <PhoneCall className="h-3.5 w-3.5" />
         </span>
-        <div className="min-w-0">
+        <div className="relative min-w-0">
           <span className="block truncate text-[0.6875rem] font-extrabold text-slate-800 dark:text-white">
             Mia: “Thursday morning free?”
           </span>
         </div>
       </div>
 
-      {/* Open-canvas time track with floating slot pills */}
+      {/* Open-canvas time track with live traveling pulse & floating slot pills */}
       <div className="relative flex w-full flex-col gap-2 py-1">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 left-7 top-3 -z-10 w-px border-l border-dashed border-rose-300/60 dark:border-white/15"
+          className="pointer-events-none absolute bottom-3 left-7 top-3 -z-10 w-px border-l border-dashed border-rose-300/65 dark:border-white/15"
+        />
+        <span
+          aria-hidden="true"
+          className="animate-track-pulse-y pointer-events-none absolute left-7 top-3 -z-10 h-6 w-1 rounded-full bg-gradient-to-b from-transparent via-rose-500/80 to-emerald-400/80"
+          style={{ '--pulse-delay': '0.2s' } as CSSProperties}
         />
 
         {/* 8:30 AM muted pill */}
         <div className="flex items-center gap-2.5 rounded-full border border-zinc-200/70 bg-white/75 px-3 py-1.5 text-[0.6875rem] backdrop-blur-sm dark:border-white/10 dark:bg-zinc-950/70">
           <span className="font-bold text-slate-400 dark:text-white/45">8:30 AM</span>
           <span className="min-w-0 flex-1 truncate font-semibold text-slate-500 dark:text-white/60">
-            Priya K. · Pipe Check
+            Sarah M. · Pipe Check
           </span>
           <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[0.5625rem] font-bold text-slate-500 dark:bg-white/10 dark:text-white/50">
             Booked
           </span>
         </div>
 
-        {/* 10:30 AM animated target slot pill */}
+        {/* 10:30 AM animated target slot pill with light sweep */}
         <div className="relative grid h-[3.1rem] w-full">
-          <div className="bookscene-slot-open col-start-1 row-start-1 flex items-center justify-between rounded-full border border-dashed border-rose-300 bg-white/95 px-4 shadow-sm dark:border-rose-500/40 dark:bg-zinc-950">
-            <span className="flex items-center gap-2 text-xs font-extrabold text-rose-700 dark:text-rose-300">
+          <div className="bookscene-slot-open col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-dashed border-rose-300 bg-white/95 px-4 shadow-sm dark:border-rose-500/40 dark:bg-zinc-950">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/50 to-transparent"
+              style={{ '--sweep-delay': '0.9s' } as CSSProperties}
+            />
+            <span className="relative flex items-center gap-2 text-xs font-extrabold text-rose-700 dark:text-rose-300">
               <CalendarCheck className="h-4 w-4" />
               10:30 AM · Thu 13 Nov
             </span>
-            <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-[0.5625rem] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+            <span className="relative inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[0.5625rem] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+              <span className="call-dot h-1.5 w-1.5 rounded-full bg-rose-500" />
               Open slot
             </span>
           </div>
 
-          <div className="bookscene-slot-locked col-start-1 row-start-1 flex items-center justify-between rounded-full border border-emerald-200 bg-emerald-50/95 px-4 shadow-[0_12px_28px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-500/30 dark:bg-emerald-500/15">
-            <div className="flex min-w-0 items-center gap-2">
+          <div className="bookscene-slot-locked col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-emerald-200 bg-emerald-50/95 px-4 shadow-[0_12px_28px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-500/30 dark:bg-emerald-500/15">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+              style={{ '--sweep-delay': '1.6s' } as CSSProperties}
+            />
+            <div className="relative flex min-w-0 items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span className="truncate text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
                 10:30 AM · Mia Thompson
               </span>
             </div>
-            <span className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[0.5625rem] font-bold text-white">
+            <span className="relative shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[0.5625rem] font-bold text-white">
               Confirmed
             </span>
           </div>
@@ -773,13 +804,18 @@ export function SmartBookingVisual() {
         </div>
       </div>
 
-      {/* Floating SMS confirmation pill */}
-      <div className="bookscene-sms flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-500/25 dark:bg-zinc-950">
-        <Send className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-        <span className="text-xs font-bold text-slate-700 dark:text-white/90">
+      {/* Floating SMS confirmation pill with gentle light sweep */}
+      <div className="bookscene-sms relative flex items-center gap-2 overflow-hidden rounded-full border border-emerald-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-500/25 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-200/40 to-transparent"
+          style={{ '--sweep-delay': '2.1s' } as CSSProperties}
+        />
+        <Send className="relative h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+        <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
           SMS &amp; calendar invite sent automatically
         </span>
-        <CheckCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <CheckCheck className="relative h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
       </div>
     </div>
   )
@@ -787,40 +823,45 @@ export function SmartBookingVisual() {
 
 /* ============================================================================
    TAB 4 (RIGHT) — CUSTOMERS & BOOKINGS: FULL AI CRM
-   Open-canvas circular customer hub + connected lifecycle stepper +
-   floating activity pills (zero heavy rectangular box, zero blank stage gaps).
+   Open-canvas circular customer hub with rotating halo, sequentially
+   highlighting 3-stage lifecycle pills, and gently pulsing activity chips.
    ============================================================================ */
 
 export function FullCrmVisual() {
   const activities = [
-    { icon: PhoneCall, label: 'Call transcribed', time: '8:12 AM' },
-    { icon: MessageSquareText, label: 'SMS logged', time: '8:13 AM' },
-    { icon: ReceiptText, label: 'Quote #Q-208', time: '8:15 AM' },
+    { icon: PhoneCall, label: 'Call transcribed', time: '8:12 AM', delay: '0s' },
+    { icon: MessageSquareText, label: 'SMS logged', time: '8:13 AM', delay: '1.4s' },
+    { icon: ReceiptText, label: 'Quote #Q-208', time: '8:15 AM', delay: '2.8s' },
   ]
 
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-2">
-      {/* Always-visible 3-stage connected pill progression (no blank gaps) */}
+      {/* Sequentially highlighting 3-stage lifecycle strip */}
       <div className="flex w-full items-center justify-center gap-1.5 text-[0.625rem] font-bold">
-        <span className="rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 text-slate-600 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/75">
+        <span className="animate-step-cycle-1 rounded-full border border-slate-200/90 bg-white px-2.5 py-1 text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/80">
           1. New Lead
         </span>
         <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="rounded-full border border-rose-200/80 bg-rose-50/90 px-2.5 py-1 text-rose-700 shadow-sm dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300">
+        <span className="animate-step-cycle-2 rounded-full border border-rose-200/90 bg-rose-50 px-2.5 py-1 text-rose-700 shadow-sm dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300">
           2. Qualified
         </span>
         <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 bg-emerald-50/95 px-2.5 py-1 text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+        <span className="animate-step-cycle-3 inline-flex items-center gap-1 rounded-full border border-emerald-200/90 bg-emerald-50 px-2.5 py-1 text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
           <CheckCircle2 className="h-3 w-3" />
           3. Booked
         </span>
       </div>
 
-      {/* Central open-canvas Customer Avatar Hub */}
+      {/* Central open-canvas Customer Avatar Hub with rotating dashed orbit */}
       <div className="relative flex flex-col items-center">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-4 rounded-full border border-dashed border-rose-200/70 dark:border-white/10"
+          className="animate-slow-spin pointer-events-none absolute -top-3 h-[5.5rem] w-[5.5rem] rounded-full border border-dashed border-rose-300/75 dark:border-white/15"
+        />
+        <span
+          aria-hidden="true"
+          className="animate-blip-ping pointer-events-none absolute top-0 h-16 w-16 rounded-full bg-rose-200/35 dark:bg-rose-500/15"
+          style={{ '--row-delay': '0.4s' } as CSSProperties}
         />
         <div className="relative grid h-16 w-16 place-items-center rounded-full border border-rose-200/90 bg-white text-rose-700 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.2)] ring-4 ring-rose-50 dark:border-rose-500/30 dark:bg-zinc-950 dark:text-rose-300 dark:ring-rose-500/10">
           <UserCheck className="h-7 w-7" />
@@ -836,12 +877,13 @@ export function FullCrmVisual() {
         </div>
       </div>
 
-      {/* Floating auto-logged activity pills on open canvas */}
+      {/* Floating auto-logged activity pills with staggered pulse motion */}
       <div className="flex w-full flex-wrap items-center justify-center gap-2">
-        {activities.map(({ icon: Icon, label, time }) => (
+        {activities.map(({ icon: Icon, label, time, delay }) => (
           <div
             key={label}
-            className="flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 py-1.5 pl-2 pr-3 text-[0.625rem] shadow-sm dark:border-white/10 dark:bg-zinc-950"
+            className="animate-soft-pulse-seq flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 py-1.5 pl-2 pr-3 text-[0.625rem] shadow-sm dark:border-white/10 dark:bg-zinc-950"
+            style={{ '--row-delay': delay } as CSSProperties}
           >
             <span className="grid h-5 w-5 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
               <Icon className="h-2.5 w-2.5" />
@@ -852,10 +894,15 @@ export function FullCrmVisual() {
         ))}
       </div>
 
-      {/* Bottom Outcome Pill */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        <span className="text-xs font-bold text-slate-700 dark:text-white/90">
+      {/* Bottom Outcome Pill with subtle light sweep */}
+      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/35 to-transparent"
+          style={{ '--sweep-delay': '1.2s' } as CSSProperties}
+        />
+        <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
           Full CRM updated with zero manual entry
         </span>
       </div>
@@ -865,24 +912,24 @@ export function FullCrmVisual() {
 
 /* ============================================================================
    TAB 6 (LEFT) — EXPENSES & REPORTS: SMART EXPENSE CAPTURE
-   Open-canvas floating receipt slip with laser scan -> floating extracted
-   tag pills -> floating job profit gauge (no heavy outer box).
+   Open-canvas floating receipt slip with continuous OCR laser scan ->
+   live pulsing extracted chips -> shimmering profit gauge -> live footer.
    ============================================================================ */
 
 export function ExpenseTrackerVisual() {
   const tags = [
     { label: 'Materials', delay: '0s' },
-    { label: 'GST $16.77', delay: '0.25s' },
-    { label: 'Job #208', delay: '0.5s' },
+    { label: 'GST $16.77', delay: '1.2s' },
+    { label: 'Job #208', delay: '2.4s' },
   ]
 
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-2">
-      {/* Floating dashed receipt slip with laser OCR scan */}
-      <div className="relative w-full max-w-[20rem] overflow-hidden rounded-2xl border border-dashed border-rose-300/80 bg-white/95 px-4 py-3 shadow-[0_14px_30px_-18px_rgba(15,23,42,0.18)] dark:border-white/15 dark:bg-zinc-950">
+      {/* Floating dashed receipt slip with continuous laser OCR scan */}
+      <div className="relative w-full max-w-[20.5rem] overflow-hidden rounded-2xl border border-dashed border-rose-300/80 bg-white/95 px-4 py-3 shadow-[0_14px_30px_-18px_rgba(15,23,42,0.18)] dark:border-white/15 dark:bg-zinc-950">
         <span
           aria-hidden="true"
-          className="expscene-laser pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-transparent via-rose-500 to-transparent shadow-[0_0_8px_1px_rgba(225,29,72,0.4)]"
+          className="expscene-laser pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-transparent via-rose-500 to-transparent shadow-[0_0_8px_1px_rgba(225,29,72,0.45)]"
         />
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -893,8 +940,9 @@ export function ExpenseTrackerVisual() {
               <span className="block truncate text-xs font-extrabold text-slate-800 dark:text-white">
                 Reece Plumbing Supply
               </span>
-              <span className="block text-[0.5625rem] font-semibold text-slate-400 dark:text-white/50">
-                Receipt #RP-9041 · OCR Scan
+              <span className="flex items-center gap-1.5 text-[0.5625rem] font-semibold text-slate-400 dark:text-white/50">
+                <span className="call-dot h-1.5 w-1.5 rounded-full bg-rose-500" />
+                Receipt #RP-9041 · OCR Scanning
               </span>
             </div>
           </div>
@@ -902,12 +950,12 @@ export function ExpenseTrackerVisual() {
         </div>
       </div>
 
-      {/* Floating auto-extracted tag pills directly on canvas */}
+      {/* Continuously alive staggered tag pills directly on canvas */}
       <div className="flex flex-wrap items-center justify-center gap-2">
         {tags.map(({ label, delay }) => (
           <span
             key={label}
-            className="expscene-chip inline-flex items-center gap-1.5 rounded-full border border-rose-200/80 bg-rose-50/85 px-3 py-1 text-[0.6875rem] font-bold text-rose-800 shadow-sm dark:border-rose-500/25 dark:bg-rose-500/15 dark:text-rose-200"
+            className="animate-soft-pulse-seq inline-flex items-center gap-1.5 rounded-full border border-rose-200/80 bg-rose-50/90 px-3 py-1 text-[0.6875rem] font-bold text-rose-800 shadow-sm dark:border-rose-500/25 dark:bg-rose-500/15 dark:text-rose-200"
             style={{ '--row-delay': delay } as CSSProperties}
           >
             <CheckCircle2 className="h-3 w-3 text-rose-600 dark:text-rose-400" />
@@ -916,21 +964,32 @@ export function ExpenseTrackerVisual() {
         ))}
       </div>
 
-      {/* Floating open profit meter pill */}
-      <div className="w-full max-w-[20.5rem] rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2.5 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+      {/* Floating open profit meter pill with continuous light sweep */}
+      <div className="relative w-full max-w-[20.5rem] overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2.5 shadow-sm dark:border-white/10 dark:bg-zinc-950">
         <div className="flex items-center justify-between gap-2 text-[0.6875rem]">
           <span className="font-bold text-slate-600 dark:text-white/70">Job #208 Net Profit</span>
           <span className="font-extrabold text-emerald-700 dark:text-emerald-400">$263.50 (59%)</span>
         </div>
-        <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10">
-          <span className="expscene-meter block h-full w-[59%] rounded-full bg-emerald-500/85" />
+        <span className="relative mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10">
+          <span className="expscene-meter relative block h-full w-[59%] overflow-hidden rounded-full bg-emerald-500/85">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+              style={{ '--sweep-delay': '0.8s' } as CSSProperties}
+            />
+          </span>
         </span>
       </div>
 
-      {/* Bottom Outcome Pill */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        <span className="text-xs font-bold text-slate-700 dark:text-white/90">
+      {/* Bottom Outcome Pill with subtle live light sweep */}
+      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-200/35 to-transparent"
+          style={{ '--sweep-delay': '1.8s' } as CSSProperties}
+        />
+        <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
           Receipts scanned &amp; categorized automatically
         </span>
       </div>
@@ -939,76 +998,91 @@ export function ExpenseTrackerVisual() {
 }
 
 /* ============================================================================
-   TAB 6 (RIGHT) — EXPENSES & REPORTS: AUTOMATED & CUSTOM REPORTS
-   Open-canvas sculptural rising bar wave + floating template & checklist pills
-   (completely different silhouette from left side, zero heavy outer box).
+   TAB 6 (RIGHT) — EXPENSES & REPORTS: ENGAGING LIVE REPORTS & AUTO-DISPATCH
+   Open-canvas animated template switcher + breathing 5-day bar wave with
+   live SVG upward trend line + pulsing compliance checks + shimmering PDF pill.
    ============================================================================ */
 
 export function AutoReportsVisual() {
   const checks = [
     { label: 'Pre-work safety', delay: '0s' },
-    { label: '4 site photos', delay: '0.35s' },
-    { label: 'Client sign-off', delay: '0.7s' },
+    { label: '4 site photos', delay: '1.3s' },
+    { label: 'Client sign-off', delay: '2.6s' },
   ]
 
   const bars = [
-    { h: '42%', label: 'Mon', delay: '0s' },
-    { h: '64%', label: 'Tue', delay: '0.1s' },
-    { h: '54%', label: 'Wed', delay: '0.2s' },
-    { h: '80%', label: 'Thu', delay: '0.3s' },
-    { h: '96%', label: 'Fri', delay: '0.4s' },
+    { h: '44%', label: 'Mon', delay: '0s' },
+    { h: '62%', label: 'Tue', delay: '0.25s' },
+    { h: '54%', label: 'Wed', delay: '0.5s' },
+    { h: '80%', label: 'Thu', delay: '0.75s' },
+    { h: '96%', label: 'Fri', delay: '1.0s' },
   ]
 
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-2">
-      {/* Floating customizable template pills */}
+      {/* Sequentially cycling customizable template pills */}
       <div className="flex flex-wrap items-center justify-center gap-1.5">
-        {[
-          { label: 'Pre-Work Check', active: true },
-          { label: 'Site Status', active: false },
-          { label: 'Weekly P&L', active: false },
-        ].map(({ label, active }) => (
-          <span
-            key={label}
-            className={`rounded-full px-3 py-1 text-[0.625rem] font-bold shadow-sm ${
-              active
-                ? 'border border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/20 dark:text-rose-300'
-                : 'border border-zinc-200/80 bg-white/90 text-slate-500 dark:border-white/10 dark:bg-zinc-950 dark:text-white/60'
-            }`}
-          >
-            {label}
-          </span>
-        ))}
+        <span className="animate-step-cycle-1 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[0.625rem] font-extrabold text-rose-800 shadow-sm dark:border-rose-500/30 dark:bg-rose-500/20 dark:text-rose-300">
+          Pre-Work Check
+        </span>
+        <span className="animate-step-cycle-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 text-[0.625rem] font-extrabold text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/80">
+          Site Status
+        </span>
+        <span className="animate-step-cycle-3 rounded-full border border-emerald-200/90 bg-emerald-50 px-3 py-1 text-[0.625rem] font-extrabold text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+          Weekly P&amp;L
+        </span>
       </div>
 
-      {/* Open-canvas rising pillar wave (no card box around the chart) */}
-      <div className="relative flex h-[7.75rem] w-full max-w-[18.5rem] items-end justify-between gap-3 px-2 pt-4">
-        <span className="absolute right-2 top-0 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-0.5 text-[0.625rem] font-extrabold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+      {/* Dynamic open-canvas wave chart + animated SVG trend curve */}
+      <div className="relative flex h-[8.5rem] w-full max-w-[19.5rem] items-end justify-between gap-3 px-2 pt-6">
+        <span className="absolute left-2 top-0 inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/95 px-2.5 py-0.5 text-[0.5625rem] font-bold text-slate-600 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/75">
+          <span className="call-dot h-1.5 w-1.5 rounded-full bg-rose-500" />
+          Live KPI Trend
+        </span>
+
+        <span className="absolute right-2 top-0 inline-flex items-center gap-1 rounded-full border border-emerald-200/90 bg-emerald-50/95 px-2.5 py-0.5 text-[0.625rem] font-extrabold text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+          <TrendingUp className="h-3 w-3" />
           +28% this week
         </span>
 
+        {/* Sweeping SVG trend curve gliding smoothly above the bars */}
+        <svg
+          viewBox="0 0 220 80"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-3 bottom-6 top-5 h-[calc(100%-2.75rem)] w-[calc(100%-1.5rem)]"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M 8 58 Q 52 34, 92 42 T 165 20 T 212 6"
+            stroke="#be123c"
+            strokeOpacity="0.65"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            className="animate-report-line"
+          />
+        </svg>
+
         {bars.map(({ h, label, delay }) => (
-          <div key={label} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+          <div key={label} className="relative z-10 flex h-full flex-1 flex-col items-center justify-end gap-1.5">
             <span
-              className="reportscene-bar w-full max-w-[2.25rem] rounded-full bg-gradient-to-t from-rose-500/75 to-rose-300/70 shadow-sm"
+              className="animate-wave-bar w-full max-w-[2.15rem] rounded-full bg-gradient-to-t from-red-700/80 via-rose-500/70 to-rose-300/65 shadow-sm"
               style={{ height: h, '--row-delay': delay } as CSSProperties}
             />
-            <span className="text-[0.5625rem] font-bold text-slate-400 dark:text-white/50">{label}</span>
+            <span className="text-[0.5625rem] font-bold text-slate-500 dark:text-white/55">{label}</span>
           </div>
         ))}
       </div>
 
-      {/* Floating compliance check pills directly on canvas */}
+      {/* Live staggered compliance check pills directly on canvas */}
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         {checks.map(({ label, delay }) => (
           <span
             key={label}
-            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 text-[0.625rem] font-bold text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/85"
+            className="animate-soft-pulse-seq inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 text-[0.625rem] font-bold text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/85"
+            style={{ '--row-delay': delay } as CSSProperties}
           >
-            <span
-              className="reportscene-check grid h-4 w-4 place-items-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
-              style={{ '--row-delay': delay } as CSSProperties}
-            >
+            <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
               <CheckCircle2 className="h-3 w-3" />
             </span>
             {label}
@@ -1016,11 +1090,19 @@ export function AutoReportsVisual() {
         ))}
       </div>
 
-      {/* Bottom Auto-Emailed PDF Pill */}
-      <div className="reportscene-send flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
-        <FileCheck2 className="h-4 w-4 text-rose-600 dark:text-rose-400" />
-        <span className="text-xs font-bold text-slate-700 dark:text-white/90">
+      {/* Bottom Auto-Emailed PDF Pill with traveling light sweep */}
+      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/40 to-transparent"
+          style={{ '--sweep-delay': '0.5s' } as CSSProperties}
+        />
+        <FileCheck2 className="relative h-4 w-4 text-red-700 dark:text-rose-400" />
+        <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
           Site-Status-Report.pdf · Auto-emailed
+        </span>
+        <span className="relative rounded-full bg-emerald-50 px-2 py-0.5 text-[0.5625rem] font-extrabold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+          Sent
         </span>
       </div>
     </div>

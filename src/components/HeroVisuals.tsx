@@ -269,7 +269,7 @@ export function MissedCallVisual() {
     { icon: PhoneMissed, name: 'Mia Thompson', detail: 'Burst pipe · rang out', time: '8:12 AM', scene: 'animate-pile-1' },
     { icon: Voicemail, name: 'Unknown caller', detail: 'Voicemail · 0:04, hung up', time: '11:03 AM', scene: 'animate-pile-2' },
     { icon: PhoneMissed, name: 'Dan R.', detail: 'No voicemail left', time: '1:47 PM', scene: 'animate-pile-3' },
-    { icon: UserX, name: 'Priya K.', detail: 'Called someone else', time: '4:20 PM', lost: true, scene: 'animate-pile-4' },
+    { icon: UserX, name: 'Sarah M.', detail: 'Called someone else', time: '4:20 PM', lost: true, scene: 'animate-pile-4' },
   ]
 
   return (
@@ -488,7 +488,7 @@ export function ReplyDeskVisual() {
   const incoming = [
     { icon: FileText, tag: 'Quote', name: 'Sarah M.', subject: 'Price for a new install?', scene: 'animate-mailscene-row-1' },
     { icon: CalendarCheck, tag: 'Booking', name: 'Dan R.', subject: 'Free Tuesday morning?', scene: 'animate-mailscene-row-2' },
-    { icon: TriangleAlert, tag: 'Urgent', name: 'Priya K.', subject: 'Leak under the sink', scene: 'animate-mailscene-row-3' },
+    { icon: TriangleAlert, tag: 'Urgent', name: 'Sarah M.', subject: 'Leak under the sink', scene: 'animate-mailscene-row-3' },
   ]
 
   return (
@@ -614,7 +614,7 @@ export function StalledInboxVisual() {
   const waiting = [
     { icon: FileText, name: 'Sarah M.', subject: 'Price for a new install?', age: '2 days ago', scene: 'animate-pile-1' },
     { icon: CalendarCheck, name: 'Dan R.', subject: 'Free Tuesday morning?', age: 'Yesterday', scene: 'animate-pile-2' },
-    { icon: TriangleAlert, name: 'Priya K.', subject: 'Leak under the sink', age: '4 hours ago', scene: 'animate-pile-3' },
+    { icon: TriangleAlert, name: 'Sarah M.', subject: 'Leak under the sink', age: '4 hours ago', scene: 'animate-pile-3' },
   ]
 
   return (
@@ -1250,29 +1250,40 @@ export function QuoteBuilderVisual() {
 }
 
 /* Open-canvas circular payment ring: quote converts into an invoice,
-   the payment ring fills smoothly around $448.00, and PAID lands cleanly. */
+   the payment ring fills smoothly around $448.00, and PAID lands cleanly in sync. */
 export function InvoiceQuoteVisual() {
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-3">
-      {/* Top open-canvas flow pills */}
+      {/* Synchronized 3-step open-canvas flow strip */}
       <div className="flex flex-wrap items-center justify-center gap-1.5 text-[0.625rem] font-bold text-slate-600 dark:text-white/75">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
-          <ReceiptText className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+        <span className="animate-step-cycle-1 inline-flex items-center gap-1 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+          <ReceiptText className="h-3 w-3 text-rose-700 dark:text-rose-400" />
           Invoice #1042
         </span>
         <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
-          <Send className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+        <span className="animate-step-cycle-2 inline-flex items-center gap-1 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+          <Send className="h-3 w-3 text-rose-700 dark:text-rose-400" />
           Pay Link Sent
+        </span>
+        <span className="text-slate-300 dark:text-white/25">→</span>
+        <span className="animate-step-cycle-3 inline-flex items-center gap-1 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-1 text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+          <CheckCircle2 className="h-3 w-3" />
+          Settled
         </span>
       </div>
 
-      {/* Sculptural open circular payment ring (no rectangular card box) */}
-      <div className="relative grid h-[12.75rem] w-[12.75rem] place-items-center">
-        {/* Soft halo behind the ring */}
+      {/* Sculptural open circular payment ring */}
+      <div className="relative grid h-[13.25rem] w-[13.25rem] place-items-center">
+        {/* Soft ambient aura */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-full bg-emerald-50/70 blur-xl dark:bg-emerald-500/10"
+          className="pointer-events-none absolute inset-4 rounded-full bg-rose-100/45 blur-xl dark:bg-rose-500/10"
+        />
+
+        {/* Subtle rotating outer dashed orbit */}
+        <span
+          aria-hidden="true"
+          className="animate-slow-spin pointer-events-none absolute -inset-1.5 rounded-full border border-dashed border-rose-200/65 dark:border-white/10"
         />
 
         <svg
@@ -1282,52 +1293,62 @@ export function InvoiceQuoteVisual() {
         >
           <defs>
             <linearGradient id="callacyPayRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#e11d48" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.9" />
+              <stop offset="0%" stopColor="#be123c" stopOpacity="0.88" />
+              <stop offset="60%" stopColor="#e11d48" stopOpacity="0.82" />
+              <stop offset="100%" stopColor="#059669" stopOpacity="0.92" />
             </linearGradient>
           </defs>
-          {/* Subtle track */}
+          {/* Track */}
           <circle
             cx="64"
             cy="64"
             r="54"
             fill="none"
             stroke="currentColor"
-            strokeWidth="7"
+            strokeWidth="6.5"
             className="text-rose-100/90 dark:text-white/10"
           />
-          {/* Animated payment progress ring */}
+          {/* Animated payment progress ring (6.5s loop) */}
           <circle
             cx="64"
             cy="64"
             r="54"
             fill="none"
             stroke="url(#callacyPayRingGrad)"
-            strokeWidth="7"
+            strokeWidth="6.5"
             strokeLinecap="round"
             className="animate-pay-ring"
           />
         </svg>
 
-        {/* Crisp open center dial */}
-        <div className="absolute inset-5 flex flex-col items-center justify-center rounded-full border border-zinc-200/70 bg-white/95 text-center shadow-[0_14px_30px_-18px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950">
+        {/* Open center dial with synced PAID badge */}
+        <div className="absolute inset-5 flex flex-col items-center justify-center rounded-full border border-zinc-200/75 bg-white/95 text-center shadow-[0_14px_30px_-18px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950">
           <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-slate-400 dark:text-white/45">
-            Amount paid
+            Invoice total
           </span>
           <span className="mt-0.5 font-display text-2xl font-black tracking-tight text-slate-900 dark:text-white">
             $448.00
           </span>
-          <span className="animate-paid-slam mt-1.5 inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
-            <CheckCircle2 className="h-3 w-3" />
-            Paid
-          </span>
+          <div className="relative mt-1.5 grid h-6 place-items-center">
+            <span className="col-start-1 row-start-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wider text-slate-500 dark:bg-white/10 dark:text-white/55">
+              Processing
+            </span>
+            <span className="animate-inv-paid col-start-1 row-start-1 inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300">
+              <CheckCircle2 className="h-3 w-3" />
+              Paid
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* Bottom floating settlement pill */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        <span className="text-xs font-bold text-slate-700 dark:text-white/90">
+      {/* Bottom floating settlement pill with gentle light sweep */}
+      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-200/35 to-transparent"
+        />
+        <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
           Paid same day · Settled to bank
         </span>
       </div>
