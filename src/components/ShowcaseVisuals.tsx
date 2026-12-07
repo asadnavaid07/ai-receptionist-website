@@ -828,64 +828,106 @@ export function SmartBookingVisual() {
    ============================================================================ */
 
 export function FullCrmVisual() {
+  const stages = [
+    { label: '1. New Lead', anim: 'animate-crm-stage-1', fill: 'bg-slate-800 text-white' },
+    { label: '2. Qualified', anim: 'animate-crm-stage-2', fill: 'bg-red-700 text-white' },
+    { label: '3. Booked ✓', anim: 'animate-crm-stage-3', fill: 'bg-emerald-600 text-white' },
+  ]
+
   const activities = [
-    { icon: PhoneCall, label: 'Call transcribed', time: '8:12 AM', delay: '0s' },
-    { icon: MessageSquareText, label: 'SMS logged', time: '8:13 AM', delay: '1.4s' },
-    { icon: ReceiptText, label: 'Quote #Q-208', time: '8:15 AM', delay: '2.8s' },
+    { icon: PhoneCall, label: 'Call transcribed', time: '8:12 AM', anim: 'animate-crm-event-1' },
+    { icon: MessageSquareText, label: 'SMS logged', time: '8:13 AM', anim: 'animate-crm-event-2' },
+    { icon: ReceiptText, label: 'Quote #Q-208', time: '8:15 AM', anim: 'animate-crm-event-3' },
+  ]
+
+  const statuses = [
+    { text: 'AI logging call transcript to CRM…', anim: 'animate-crm-status-1', tone: 'text-slate-600 dark:text-white/75' },
+    { text: 'AI syncing confirmation SMS…', anim: 'animate-crm-status-2', tone: 'text-red-700 dark:text-rose-300' },
+    { text: 'Deal updated · $448 Booked ✓', anim: 'animate-crm-status-3', tone: 'text-emerald-700 dark:text-emerald-300' },
   ]
 
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-2">
-      {/* Sequentially highlighting 3-stage lifecycle strip */}
-      <div className="flex w-full items-center justify-center gap-1.5 text-[0.625rem] font-bold">
-        <span className="animate-step-cycle-1 rounded-full border border-slate-200/90 bg-white px-2.5 py-1 text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/80">
-          1. New Lead
-        </span>
-        <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="animate-step-cycle-2 rounded-full border border-rose-200/90 bg-rose-50 px-2.5 py-1 text-rose-700 shadow-sm dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300">
-          2. Qualified
-        </span>
-        <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="animate-step-cycle-3 inline-flex items-center gap-1 rounded-full border border-emerald-200/90 bg-emerald-50 px-2.5 py-1 text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
-          <CheckCircle2 className="h-3 w-3" />
-          3. Booked
-        </span>
+      {/* 3-stage pipeline with unmistakable cycling solid active pill */}
+      <div className="flex w-full items-center justify-center gap-1.5 text-[0.625rem] font-extrabold">
+        {stages.map(({ label, anim, fill }, i) => (
+          <div key={label} className="flex items-center gap-1.5">
+            <div className="relative overflow-hidden rounded-full border border-slate-200/90 bg-white/95 px-2.5 py-1 text-slate-500 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/55">
+              <span>{label}</span>
+              <span
+                aria-hidden="true"
+                className={`${anim} ${fill} pointer-events-none absolute inset-0 flex items-center justify-center rounded-full shadow-sm`}
+              >
+                {label}
+              </span>
+            </div>
+            {i < stages.length - 1 && (
+              <span className="text-slate-300 dark:text-white/25">→</span>
+            )}
+          </div>
+        ))}
       </div>
 
-      {/* Central open-canvas Customer Avatar Hub with rotating dashed orbit */}
-      <div className="relative flex flex-col items-center">
-        <span
-          aria-hidden="true"
-          className="animate-slow-spin pointer-events-none absolute -top-3 h-[5.5rem] w-[5.5rem] rounded-full border border-dashed border-rose-300/75 dark:border-white/15"
-        />
-        <span
-          aria-hidden="true"
-          className="animate-blip-ping pointer-events-none absolute top-0 h-16 w-16 rounded-full bg-rose-200/35 dark:bg-rose-500/15"
-          style={{ '--row-delay': '0.4s' } as CSSProperties}
-        />
-        <div className="relative grid h-16 w-16 place-items-center rounded-full border border-rose-200/90 bg-white text-rose-700 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.2)] ring-4 ring-rose-50 dark:border-rose-500/30 dark:bg-zinc-950 dark:text-rose-300 dark:ring-rose-500/10">
-          <UserCheck className="h-7 w-7" />
-          <span className="absolute -bottom-1 -right-2 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-display text-[0.625rem] font-black text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300">
-            $448
+      {/* Central open-canvas Customer Avatar Hub with visibly orbiting signal dot */}
+      <div className="relative flex flex-col items-center pt-2">
+        <div className="relative grid h-20 w-20 place-items-center">
+          {/* Dashed orbit track strictly around the avatar */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-rose-300/80 dark:border-white/15"
+          />
+          {/* Visibly orbiting glowing satellite dot */}
+          <span
+            aria-hidden="true"
+            className="animate-crm-orbit pointer-events-none absolute inset-0"
+          >
+            <span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-red-600 shadow-[0_0_8px_2px_rgba(220,38,38,0.55)] ring-2 ring-white dark:ring-zinc-950" />
           </span>
+
+          {/* Soft pulsing aura */}
+          <span
+            aria-hidden="true"
+            className="animate-blip-ping pointer-events-none absolute inset-2 rounded-full bg-rose-200/40 dark:bg-rose-500/15"
+            style={{ '--row-delay': '0s' } as CSSProperties}
+          />
+
+          <div className="relative grid h-14 w-14 place-items-center rounded-full border border-rose-200/90 bg-white text-red-700 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.2)] ring-4 ring-rose-50 dark:border-rose-500/30 dark:bg-zinc-950 dark:text-rose-300 dark:ring-rose-500/10">
+            <UserCheck className="h-6 w-6" />
+            <span className="absolute -bottom-1 -right-2.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-display text-[0.625rem] font-black text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300">
+              $448
+            </span>
+          </div>
         </div>
-        <div className="mt-2.5 text-center">
-          <span className="block text-sm font-extrabold text-slate-800 dark:text-white">Mia Thompson</span>
+
+        <div className="mt-2 text-center">
+          <span className="block text-sm font-extrabold text-slate-900 dark:text-white">Mia Thompson</span>
           <span className="block text-[0.625rem] font-semibold text-slate-500 dark:text-white/55">
             42 Pacific Rd · Emergency Plumbing
           </span>
         </div>
+
+        {/* Live cycling AI sync status ticker */}
+        <div className="relative mt-1.5 grid h-5 w-full place-items-center">
+          {statuses.map(({ text, anim, tone }) => (
+            <span
+              key={text}
+              className={`${anim} ${tone} col-start-1 row-start-1 inline-flex items-center gap-1.5 whitespace-nowrap text-[0.625rem] font-extrabold`}
+            >
+              <span className="call-dot h-1.5 w-1.5 rounded-full bg-current" />
+              {text}
+            </span>
+          ))}
+        </div>
       </div>
 
-      {/* Floating auto-logged activity pills with staggered pulse motion */}
+      {/* Floating auto-logged activity pills visibly lifting & lighting up in sequence */}
       <div className="flex w-full flex-wrap items-center justify-center gap-2">
-        {activities.map(({ icon: Icon, label, time, delay }) => (
+        {activities.map(({ icon: Icon, label, time, anim }) => (
           <div
             key={label}
-            className="animate-soft-pulse-seq flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 py-1.5 pl-2 pr-3 text-[0.625rem] shadow-sm dark:border-white/10 dark:bg-zinc-950"
-            style={{ '--row-delay': delay } as CSSProperties}
+            className={`${anim} flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 py-1.5 pl-2 pr-3 text-[0.625rem] shadow-sm dark:border-white/10 dark:bg-zinc-950`}
           >
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-rose-50 text-red-700 dark:bg-rose-500/15 dark:text-rose-300">
               <Icon className="h-2.5 w-2.5" />
             </span>
             <span className="font-bold text-slate-700 dark:text-white/85">{label}</span>
@@ -894,11 +936,11 @@ export function FullCrmVisual() {
         ))}
       </div>
 
-      {/* Bottom Outcome Pill with subtle light sweep */}
+      {/* Bottom Outcome Pill with traveling light sweep */}
       <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
         <span
           aria-hidden="true"
-          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/35 to-transparent"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/40 to-transparent"
           style={{ '--sweep-delay': '1.2s' } as CSSProperties}
         />
         <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />

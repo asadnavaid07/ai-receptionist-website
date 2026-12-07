@@ -3166,6 +3166,42 @@
   animation: viz-report-line 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* ── Full AI CRM 9s Living Storyline ─────────────────────────────────────── */
+@keyframes viz-crm-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-crm-orbit {
+  animation: viz-crm-orbit 7s linear infinite;
+}
+
+@keyframes viz-crm-stage-fill {
+  0%, 3% { opacity: 0; transform: scale(0.92); }
+  8%, 30% { opacity: 1; transform: scale(1); }
+  36%, 100% { opacity: 0; transform: scale(0.94); }
+}
+.animate-crm-stage-1 { animation: viz-crm-stage-fill 9s ease-in-out infinite 0s; }
+.animate-crm-stage-2 { animation: viz-crm-stage-fill 9s ease-in-out infinite 3s; }
+.animate-crm-stage-3 { animation: viz-crm-stage-fill 9s ease-in-out infinite 6s; }
+
+@keyframes viz-crm-event {
+  0%, 100% { transform: translateY(0) scale(0.96); opacity: 0.5; border-color: rgba(228, 228, 231, 0.8); }
+  10%, 30% { transform: translateY(-4px) scale(1.04); opacity: 1; border-color: rgba(190, 18, 60, 0.45); box-shadow: 0 12px 24px -12px rgba(190, 18, 60, 0.28); }
+  40% { transform: translateY(0) scale(0.98); opacity: 0.72; }
+}
+.animate-crm-event-1 { animation: viz-crm-event 9s ease-in-out infinite 0s; }
+.animate-crm-event-2 { animation: viz-crm-event 9s ease-in-out infinite 3s; }
+.animate-crm-event-3 { animation: viz-crm-event 9s ease-in-out infinite 6s; }
+
+@keyframes viz-crm-status {
+  0%, 3% { opacity: 0; transform: translateY(6px); }
+  9%, 28% { opacity: 1; transform: translateY(0); }
+  34%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+.animate-crm-status-1 { animation: viz-crm-status 9s ease-in-out infinite 0s; }
+.animate-crm-status-2 { animation: viz-crm-status 9s ease-in-out infinite 3s; }
+.animate-crm-status-3 { animation: viz-crm-status 9s ease-in-out infinite 6s; }
+
 @media (prefers-reduced-motion: reduce) {
   .animate-track-pulse-y,
   .animate-step-cycle-1,
@@ -3176,7 +3212,17 @@
   .animate-soft-pulse-seq,
   .animate-light-sweep,
   .animate-wave-bar,
-  .animate-report-line {
+  .animate-report-line,
+  .animate-crm-orbit,
+  .animate-crm-stage-1,
+  .animate-crm-stage-2,
+  .animate-crm-stage-3,
+  .animate-crm-event-1,
+  .animate-crm-event-2,
+  .animate-crm-event-3,
+  .animate-crm-status-1,
+  .animate-crm-status-2,
+  .animate-crm-status-3 {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
