@@ -629,35 +629,35 @@ export function LeadGenOutreachVisual() {
   return (
     <div className="relative mx-auto flex w-full max-w-[25rem] flex-col items-center gap-3 px-1 py-2">
       {/* Clear workflow header strip */}
-      <div className="flex w-full items-center justify-center gap-1.5 rounded-full border border-zinc-200/80 bg-white px-3 py-1.5 text-[0.625rem] font-extrabold text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/80">
-        <span className="text-rose-700 dark:text-rose-300">Find Leads</span>
+      <div className="flex w-full items-center justify-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/90 px-3 py-1.5 text-[0.625rem] font-bold text-slate-600 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/75">
+        <span>Find Leads</span>
         <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="text-rose-700 dark:text-rose-300">Auto-Contact</span>
+        <span>Auto-Contact</span>
         <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+        <span className="rounded-full bg-emerald-50/80 px-2 py-0.5 font-extrabold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
           Booked
         </span>
       </div>
 
       {/* Responsive bounded circular radar scope */}
       <div className="relative grid aspect-square w-full max-w-[17.5rem] place-items-center">
-        <span className="absolute inset-0 rounded-full border border-viz/20 bg-viz/[0.03]" />
-        <span className="absolute inset-[13%] rounded-full border border-dashed border-viz/25" />
-        <span className="absolute inset-[27%] rounded-full border border-viz/20 bg-viz/[0.04]" />
-        <span className="absolute inset-[40%] rounded-full border border-viz/15" />
+        <span className="absolute inset-0 rounded-full border border-rose-200/60 bg-rose-50/20 dark:border-white/10 dark:bg-white/[0.02]" />
+        <span className="absolute inset-[13%] rounded-full border border-dashed border-rose-200/55 dark:border-white/10" />
+        <span className="absolute inset-[27%] rounded-full border border-rose-200/50 bg-rose-50/25 dark:border-white/10 dark:bg-white/[0.02]" />
+        <span className="absolute inset-[40%] rounded-full border border-rose-200/40 dark:border-white/10" />
 
-        <span className="pointer-events-none absolute inset-x-4 top-1/2 h-px bg-viz/10" />
-        <span className="pointer-events-none absolute inset-y-4 left-1/2 w-px bg-viz/10" />
+        <span className="pointer-events-none absolute inset-x-4 top-1/2 h-px bg-rose-200/45 dark:bg-white/10" />
+        <span className="pointer-events-none absolute inset-y-4 left-1/2 w-px bg-rose-200/45 dark:bg-white/10" />
 
         <div
           className="animate-radar-sweep pointer-events-none absolute inset-0 rounded-full"
           style={{
             background:
-              'conic-gradient(from 0deg, rgba(220,38,38,0.28) 0deg, rgba(220,38,38,0.06) 42deg, transparent 72deg, transparent 360deg)',
+              'conic-gradient(from 0deg, rgba(190,18,60,0.14) 0deg, rgba(190,18,60,0.03) 42deg, transparent 72deg, transparent 360deg)',
           }}
         />
 
-        <div className="relative z-10 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-viz to-deep text-white shadow-glow ring-4 ring-white dark:ring-zinc-950">
+        <div className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-rose-200/90 bg-rose-50 text-rose-700 shadow-sm ring-4 ring-white dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-zinc-950">
           <Sparkles className="h-5 w-5" />
         </div>
 
@@ -670,14 +670,14 @@ export function LeadGenOutreachVisual() {
             <div className="relative flex flex-col items-center">
               <span className="relative grid h-7 w-7 place-items-center">
                 <span
-                  className="animate-blip-ping absolute inset-0 rounded-full bg-emerald-500/45"
+                  className="animate-blip-ping absolute inset-0 rounded-full bg-emerald-400/25"
                   style={{ '--row-delay': delay } as CSSProperties}
                 />
-                <span className="relative grid h-6 w-6 place-items-center rounded-full bg-emerald-500 text-white shadow-md ring-2 ring-white dark:ring-zinc-950">
+                <span className="relative grid h-6 w-6 place-items-center rounded-full border border-emerald-200/90 bg-emerald-50 text-emerald-700 shadow-sm ring-2 ring-white dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300 dark:ring-zinc-950">
                   <Icon className="h-3 w-3" />
                 </span>
               </span>
-              <span className="mt-1 whitespace-nowrap rounded-full border border-zinc-200/80 bg-white/95 px-2 py-0.5 text-[0.5625rem] font-extrabold text-slate-800 shadow-sm dark:border-white/10 dark:bg-zinc-950/95 dark:text-white">
+              <span className="mt-1 whitespace-nowrap rounded-full border border-zinc-200/80 bg-white/95 px-2 py-0.5 text-[0.5625rem] font-bold text-slate-700 shadow-sm dark:border-white/10 dark:bg-zinc-950/95 dark:text-white/90">
                 {label}
               </span>
             </div>
@@ -685,9 +685,9 @@ export function LeadGenOutreachVisual() {
         ))}
       </div>
 
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-4 py-2 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-emerald-500" />
-        <span className="text-xs font-extrabold text-slate-800 dark:text-white">
+      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-600/90 dark:text-emerald-400" />
+        <span className="text-xs font-bold text-slate-700 dark:text-white/90">
           Leads found &amp; contacted automatically
         </span>
       </div>
