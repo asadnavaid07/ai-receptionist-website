@@ -1175,134 +1175,161 @@ export function DashboardVisual() {
    press always lands after there is something to send. */
 export function QuoteBuilderVisual() {
   const lines = [
-    { label: 'Callout', amount: '$90.00', scene: 'animate-quotescene-row-1' },
-    { label: 'Labour · 2 hrs', amount: '$240.00', scene: 'animate-quotescene-row-2' },
-    { label: 'Parts', amount: '$118.00', scene: 'animate-quotescene-row-3' },
+    { label: 'Callout', amount: '$90', scene: 'animate-quotescene-row-1', align: 'self-start' },
+    { label: 'Labour · 2 hrs', amount: '$240', scene: 'animate-quotescene-row-2', align: 'self-end' },
+    { label: 'Parts', amount: '$118', scene: 'animate-quotescene-row-3', align: 'self-start' },
   ]
 
   return (
-    <div className="relative mx-auto w-full max-w-sm px-2 py-6">
-      <div className="absolute inset-x-5 top-9 bottom-2 -rotate-3 rounded-[1.5rem] border border-viz/15 bg-viz/[0.06] dark:border-white/10 dark:bg-white/[0.03]" />
+    <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3 px-2 py-3">
+      {/* Subtle ambient glow (no outer rectangular box) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-rose-200/20 blur-3xl dark:bg-rose-500/10"
+      />
 
-      <div className="relative overflow-hidden rounded-[1.5rem] border border-zinc-100 bg-white p-5 shadow-[0_36px_80px_-40px_rgba(15,23,42,0.55)] dark:border-white/10 dark:bg-zinc-950">
-        <span className="animate-scan pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-viz/10 to-transparent" />
+      {/* Floating job header pill */}
+      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-3.5 py-1.5 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+          <FileText className="h-3.5 w-3.5" />
+        </span>
+        <span className="text-xs font-extrabold text-slate-800 dark:text-white">Quote #Q-208</span>
+        <span className="text-[0.625rem] font-semibold text-slate-400 dark:text-white/45">On site</span>
+      </div>
 
-        <div className="relative flex items-center gap-3 border-b border-zinc-100 pb-4 dark:border-white/10">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-viz/10 text-viz">
-            <FileText className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-black text-ink dark:text-white">Quote #Q-208</p>
-            <p className="truncate text-xs font-semibold text-ink/45 dark:text-white/45">42 Pacific Hwy · on site</p>
+      {/* Open-canvas staggered floating price chips connected by a vertical dashed thread */}
+      <div className="relative flex w-full max-w-[20.5rem] flex-col gap-2.5 py-1">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-3 left-1/2 top-3 -z-10 w-px -translate-x-1/2 border-l border-dashed border-rose-300/60 dark:border-white/15"
+        />
+
+        {lines.map(({ label, amount, scene, align }) => (
+          <div
+            key={label}
+            className={`${scene} ${align} flex items-center gap-3 rounded-full border border-zinc-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950`}
+          >
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+              <Wrench className="h-3.5 w-3.5" />
+            </span>
+            <span className="text-xs font-bold text-slate-700 dark:text-white/85">{label}</span>
+            <span className="font-display text-sm font-black text-slate-900 dark:text-white">{amount}</span>
           </div>
-          <span className="ml-auto shrink-0 rounded-full bg-viz/10 px-2.5 py-1 text-[0.625rem] font-black uppercase tracking-wider text-viz">
-            Drafting
+        ))}
+      </div>
+
+      {/* Floating Total + Send pill */}
+      <div className="animate-quotescene-total relative flex items-center gap-3 rounded-full border border-rose-200/80 bg-white py-2 pl-5 pr-2 shadow-[0_16px_34px_-18px_rgba(15,23,42,0.22)] dark:border-rose-500/30 dark:bg-zinc-950">
+        <div className="flex flex-col">
+          <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-slate-400 dark:text-white/45">
+            Quote total
+          </span>
+          <span className="font-display text-xl font-black leading-tight text-slate-900 dark:text-white">
+            $448.00
           </span>
         </div>
 
-        {/* Line items going on the quote as the job is walked. */}
-        <ul className="relative mt-4 space-y-2">
-          {lines.map(({ label, amount, scene }) => (
-            <li
-              key={label}
-              className={`${scene} flex items-center gap-2.5 rounded-xl bg-zinc-50 px-3 py-2.5 dark:bg-white/[0.04]`}
-            >
-              <Wrench className="h-4 w-4 shrink-0 text-viz" />
-              <span className="text-sm font-bold text-ink dark:text-white">{label}</span>
-              <span className="ml-auto font-display text-sm font-black text-ink dark:text-white">{amount}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="animate-quotescene-total relative mt-4 flex items-center gap-2 border-t border-zinc-100 pt-4 dark:border-white/10">
-          <span className="text-xs font-black uppercase tracking-[0.18em] text-viz">Quote total</span>
-          <span className="ml-auto font-display text-2xl font-black text-ink dark:text-white">$448.00</span>
-        </div>
-
-        {/* Send, pressed on the spot. The ripple shares the press frame. */}
-        <div className="relative mt-4">
-          <span className="animate-quotescene-send flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-viz to-deep py-2.5 text-sm font-black text-white shadow-glow">
-            <Send className="h-4 w-4" />
-            Send quote
+        <div className="relative">
+          <span className="animate-quotescene-send inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm">
+            <Send className="h-3.5 w-3.5" />
+            Send
           </span>
-          <span className="animate-quotescene-press pointer-events-none absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-viz/40" />
+          <span className="animate-quotescene-press pointer-events-none absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-400/35" />
         </div>
       </div>
 
-      {/* The reply, landing once the quote is out. */}
-      <div className="animate-quotescene-accepted absolute -bottom-1 right-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-emerald-500" />
-        <span className="text-sm font-black text-ink dark:text-white">Accepted in 6 min</span>
+      {/* Floating customer acceptance pill */}
+      <div className="animate-quotescene-accepted flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-4 py-1.5 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15">
+        <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+          Accepted by customer in 6 min
+        </span>
       </div>
     </div>
   )
 }
 
-/* A quote becoming a paid invoice: line items stamp in, the total lands, and a
-   PAID mark slams across the document. */
+/* Open-canvas circular payment ring: quote converts into an invoice,
+   the payment ring fills smoothly around $448.00, and PAID lands cleanly. */
 export function InvoiceQuoteVisual() {
-  const lines = [
-    { label: 'Callout', amount: '$90.00', delay: '0s' },
-    { label: 'Labour · 2 hrs', amount: '$240.00', delay: '0.5s' },
-    { label: 'Parts', amount: '$118.00', delay: '1s' },
-  ]
-
   return (
-    <div className="relative mx-auto w-full max-w-sm px-2 py-6">
-      {/* Ghost copy behind the document — a quote and its invoice. */}
-      <div className="absolute inset-x-5 top-9 bottom-2 rotate-3 rounded-[1.5rem] border border-viz/15 bg-viz/[0.06] dark:border-white/10 dark:bg-white/[0.03]" />
-
-      <div className="relative overflow-hidden rounded-[1.5rem] border border-zinc-100 bg-white p-5 shadow-[0_36px_80px_-40px_rgba(15,23,42,0.55)] dark:border-white/10 dark:bg-zinc-950">
-        {/* Sheen sweeping the document as it is drawn up. */}
-        <span className="animate-scan pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-viz/10 to-transparent" />
-
-        <div className="relative flex items-center gap-3 border-b border-zinc-100 pb-4 dark:border-white/10">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-viz/10 text-viz">
-            <ReceiptText className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-black text-ink dark:text-white">Invoice #1042</p>
-            <p className="truncate text-xs font-semibold text-ink/45 dark:text-white/45">From quote, same day</p>
-          </div>
-          <span className="ml-auto shrink-0 rounded-full bg-viz/10 px-2.5 py-1 text-[0.625rem] font-black uppercase tracking-wider text-viz">
-            Sent
-          </span>
-        </div>
-
-        {/* Line items landing one at a time. */}
-        <ul className="relative mt-4 space-y-2">
-          {lines.map(({ label, amount, delay }) => (
-            <li
-              key={label}
-              className="animate-stamp flex items-center gap-2.5 rounded-xl bg-zinc-50 px-3 py-2.5 dark:bg-white/[0.04]"
-              style={{ '--stamp-delay': delay } as CSSProperties}
-            >
-              <Wrench className="h-4 w-4 shrink-0 text-viz" />
-              <span className="text-sm font-bold text-ink dark:text-white">{label}</span>
-              <span className="ml-auto font-display text-sm font-black text-ink dark:text-white">{amount}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div
-          className="animate-stamp relative mt-4 flex items-center gap-2 border-t border-zinc-100 pt-4 dark:border-white/10"
-          style={{ '--stamp-delay': '1.5s' } as CSSProperties}
-        >
-          <span className="text-xs font-black uppercase tracking-[0.18em] text-viz">Total due</span>
-          <span className="ml-auto font-display text-2xl font-black text-ink dark:text-white">$448.00</span>
-        </div>
-
-        {/* The rubber stamp landing across the document. */}
-        <span className="animate-paid-slam pointer-events-none absolute bottom-6 left-6 inline-flex items-center gap-2 rounded-xl border-[3px] border-emerald-500/70 px-3 py-1.5 text-lg font-black uppercase tracking-[0.2em] text-emerald-500/80">
-          <CheckCircle2 className="h-5 w-5" />
-          Paid
+    <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-3">
+      {/* Top open-canvas flow pills */}
+      <div className="flex flex-wrap items-center justify-center gap-1.5 text-[0.625rem] font-bold text-slate-600 dark:text-white/75">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+          <ReceiptText className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+          Invoice #1042
+        </span>
+        <span className="text-slate-300 dark:text-white/25">→</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+          <Send className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+          Pay Link Sent
         </span>
       </div>
 
-      {/* Confirmation pill, breaking the card edge. */}
-      <div className="animate-reply-send absolute -bottom-1 right-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-emerald-500" />
-        <span className="text-sm font-black text-ink dark:text-white">Invoice accepted</span>
+      {/* Sculptural open circular payment ring (no rectangular card box) */}
+      <div className="relative grid h-[12.75rem] w-[12.75rem] place-items-center">
+        {/* Soft halo behind the ring */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 rounded-full bg-emerald-50/70 blur-xl dark:bg-emerald-500/10"
+        />
+
+        <svg
+          viewBox="0 0 128 128"
+          className="h-full w-full -rotate-90 drop-shadow-[0_10px_24px_rgba(15,23,42,0.08)]"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="callacyPayRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#e11d48" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#10b981" stopOpacity="0.9" />
+            </linearGradient>
+          </defs>
+          {/* Subtle track */}
+          <circle
+            cx="64"
+            cy="64"
+            r="54"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="7"
+            className="text-rose-100/90 dark:text-white/10"
+          />
+          {/* Animated payment progress ring */}
+          <circle
+            cx="64"
+            cy="64"
+            r="54"
+            fill="none"
+            stroke="url(#callacyPayRingGrad)"
+            strokeWidth="7"
+            strokeLinecap="round"
+            className="animate-pay-ring"
+          />
+        </svg>
+
+        {/* Crisp open center dial */}
+        <div className="absolute inset-5 flex flex-col items-center justify-center rounded-full border border-zinc-200/70 bg-white/95 text-center shadow-[0_14px_30px_-18px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950">
+          <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-slate-400 dark:text-white/45">
+            Amount paid
+          </span>
+          <span className="mt-0.5 font-display text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+            $448.00
+          </span>
+          <span className="animate-paid-slam mt-1.5 inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+            <CheckCircle2 className="h-3 w-3" />
+            Paid
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom floating settlement pill */}
+      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+        <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <span className="text-xs font-bold text-slate-700 dark:text-white/90">
+          Paid same day · Settled to bank
+        </span>
       </div>
     </div>
   )

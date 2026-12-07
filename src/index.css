@@ -1143,6 +1143,17 @@
   animation: viz-paid-slam 4.5s cubic-bezier(.2,.9,.3,1) 1 both;
 }
 
+@keyframes viz-pay-ring {
+  0%, 10% { stroke-dashoffset: 339.29 }
+  62%, 88% { stroke-dashoffset: 0 }
+  100% { stroke-dashoffset: 339.29 }
+}
+.animate-pay-ring {
+  stroke-dasharray: 339.29;
+  stroke-dashoffset: 339.29;
+  animation: viz-pay-ring 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* The confirmation pill leaving the assistant — a short outward push, so it
    reads as "sent" rather than simply appearing. */
 @keyframes viz-reply-send {
