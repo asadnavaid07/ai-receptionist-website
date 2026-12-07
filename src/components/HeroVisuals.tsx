@@ -21,7 +21,6 @@ import {
   ArrowLeftRight,
   AtSign,
   BadgeCheck,
-  Bell,
   Bot,
   CalendarCheck,
   Clapperboard,
@@ -1687,340 +1686,200 @@ export function SocialConnectedVisual() {
 }
 
 export function SocialAutopostVisual() {
-  /* `bar` is the platform's own colour: four identical red bars told you
-     nothing about where the clip was going. Instagram takes its gradient. */
   const channels: {
     Icon: IconType
     name: string
-    kind: string
     delay: string
-    fly: string
     tone: string
     chip: string
     solid: string
     bar: string
-    /* The one thing it did on that network after the clip went up. */
-    act: string
-    /* How many notifications it handled there. */
-    notes: number
   }[] = [
     {
-      Icon: FaInstagram, name: 'Instagram', kind: 'Reel', delay: '0s', fly: '-6px',
+      Icon: FaInstagram, name: 'Instagram', delay: '0s',
       tone: 'text-[#E4405F]', chip: 'bg-[#E4405F]/10', solid: 'bg-[#E4405F]',
       bar: 'bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]',
-      act: 'DMs answered', notes: 3,
     },
     {
-      Icon: FaFacebookF, name: 'Facebook', kind: 'Page video', delay: '0.35s', fly: '22px',
+      Icon: FaFacebookF, name: 'Facebook', delay: '0.35s',
       tone: 'text-[#1877F2]', chip: 'bg-[#1877F2]/10', solid: 'bg-[#1877F2]',
       bar: 'bg-[#1877F2]',
-      act: 'Commented', notes: 2,
     },
     {
-      Icon: FaXTwitter, name: 'X (Twitter)', kind: 'Native video', delay: '0.7s', fly: '50px',
+      Icon: FaXTwitter, name: 'X', delay: '0.7s',
       tone: 'text-ink dark:text-white', chip: 'bg-ink/10 dark:bg-white/10', solid: 'bg-ink dark:bg-white dark:text-ink',
       bar: 'bg-ink dark:bg-white',
-      act: 'Replied', notes: 2,
     },
     {
-      Icon: FaLinkedinIn, name: 'LinkedIn', kind: 'Company post', delay: '1.05s', fly: '78px',
+      Icon: FaLinkedinIn, name: 'LinkedIn', delay: '1.05s',
       tone: 'text-[#0A66C2]', chip: 'bg-[#0A66C2]/10', solid: 'bg-[#0A66C2]',
       bar: 'bg-[#0A66C2]',
-      act: 'Reacted', notes: 3,
     },
   ]
 
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      {/* Browser frame, matching the chat-bot scene — this is the scheduler as
-          the owner actually sees it, not a phone notification about it. */}
-      <div className="relative overflow-hidden rounded-[1.75rem] border border-zinc-100 bg-white shadow-[0_36px_80px_-40px_rgba(15,23,42,0.55)] dark:border-white/10 dark:bg-zinc-950">
-        {/* Hairline of brand along the very top, so the window has an edge. */}
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-viz/60 to-transparent" />
-
-        <div className="flex items-center gap-3 border-b border-zinc-100 px-4 py-3 dark:border-white/10">
+    <div className="relative mx-auto w-full max-w-[26rem] px-1 py-2">
+      <div className="relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_22px_50px_-28px_rgba(15,23,42,0.28)] dark:border-white/10 dark:bg-zinc-950">
+        {/* Browser Header */}
+        <div className="flex items-center gap-2.5 border-b border-zinc-100 px-4 py-2.5 dark:border-white/10">
           <span className="flex gap-1.5">
             {['bg-rose-400/70', 'bg-amber-400/70', 'bg-emerald-400/70'].map((tone) => (
               <span key={tone} className={`h-2.5 w-2.5 rounded-full ${tone}`} />
             ))}
           </span>
-          <span className="flex flex-1 items-center gap-2 rounded-full bg-zinc-50 px-3 py-1.5 dark:bg-white/[0.06]">
-            <Globe className="h-3 w-3 shrink-0 text-viz" />
-            <span className="truncate text-[0.6875rem] font-bold text-ink/45 dark:text-white/45">
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full bg-zinc-50 px-3 py-1 dark:bg-white/[0.06]">
+            <Globe className="h-3 w-3 shrink-0 text-rose-500" />
+            <span className="truncate text-[0.6875rem] font-semibold text-slate-500 dark:text-white/55">
               callacy.com/social
             </span>
           </span>
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-[0.625rem] font-bold text-rose-700 ring-1 ring-inset ring-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/25">
+            <span className="call-dot h-1.5 w-1.5 rounded-full bg-rose-500" />
+            Live
+          </span>
         </div>
 
-        <div className="socialscene-grid relative h-[19rem] px-4 py-3.5">
-          <div className="relative flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center overflow-hidden rounded-lg bg-white ring-1 ring-viz/20 dark:bg-zinc-900">
-              <img src="/logo-64.webp" alt="" width="16" height="16" className="h-4 w-4" />
-            </span>
-            <span className="text-[0.6875rem] font-black tracking-tight text-ink dark:text-white">Auto-publish</span>
-            <span className="ml-auto flex items-center gap-1.5 rounded-full bg-viz/10 px-2 py-0.5 text-[0.5625rem] font-black text-viz ring-1 ring-inset ring-viz/20">
-              <span className="call-dot h-1.5 w-1.5 rounded-full bg-viz" />
-              Live
-            </span>
-          </div>
-
-          <div className="mt-2.5 grid grid-cols-[1.02fr_1fr] gap-2.5">
-            {/* The player. Footage rather than an empty gradient: someone on
-                camera in a lit room, drifting under the vignette, wearing the
-                furniture of the post it is about to become. */}
-            <div className="animate-socialscene-clip relative overflow-hidden rounded-xl border border-zinc-100 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.7)] dark:border-white/10">
-              <div className="relative h-[6.75rem] overflow-hidden bg-zinc-900">
-                {/* Stage one: the clip, playing while it uploads. Everything in
-                    here fades together, because once it is out the clip clears
-                    the frame rather than sitting behind the confirmation. */}
+        <div className="space-y-3.5 p-4">
+          {/* Main Stage: 1 Clip -> 4 Channels */}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[0.92fr_1.08fr]">
+            {/* Left: Single Video Clip */}
+            <div className="animate-socialscene-clip relative flex flex-col overflow-hidden rounded-xl border border-zinc-200/80 shadow-sm dark:border-white/10">
+              <div className="relative min-h-[8.5rem] flex-1 overflow-hidden bg-zinc-900">
+                {/* Uploading state */}
                 <span className="animate-socialscene-pending absolute inset-0">
                   <span aria-hidden="true" className="animate-socialscene-kenburns absolute inset-0">
-                    <span className="absolute -left-7 -top-5 h-20 w-20 rounded-full bg-viz/45 blur-xl" />
-                    <span className="absolute -right-5 top-1 h-20 w-20 rounded-full bg-deep/50 blur-xl" />
-                    <span className="absolute -bottom-7 left-6 h-16 w-28 rounded-full bg-amber-400/25 blur-2xl" />
-
-                    <span className="absolute inset-x-0 bottom-[1.6rem] h-px bg-white/12" />
-                    {/* The pipe being filmed, catching the light. */}
-                    <span className="absolute bottom-[2.1rem] right-5 h-[3px] w-10 rounded-full bg-white/25" />
-                    <span className="absolute bottom-[1.6rem] right-5 h-6 w-[3px] rounded-full bg-white/20" />
+                    <span className="absolute -left-6 -top-4 h-20 w-20 rounded-full bg-rose-500/35 blur-xl" />
+                    <span className="absolute -right-5 top-2 h-20 w-20 rounded-full bg-rose-900/45 blur-xl" />
                   </span>
-
-                  <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent,rgba(0,0,0,0.6))]" />
                   <span
                     aria-hidden="true"
-                    className="animate-scan pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    className="animate-scan pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
                   />
 
-                  {/* Whose post it is — the frame belongs to an account. */}
-                  <span className="absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full bg-black/55 py-0.5 pl-0.5 pr-1.5">
-                    <span className="grid h-3 w-3 place-items-center overflow-hidden rounded-full bg-white">
-                      <img src="/logo-64.webp" alt="" width="10" height="10" className="h-2.5 w-2.5" />
-                    </span>
-                    <span className="text-[0.4375rem] font-black text-white/95">rapidfix.plumbing</span>
-                  </span>
-
-                  <span className="absolute right-1.5 top-1.5 flex items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5">
-                    <span className="call-dot h-1 w-1 rounded-full bg-rose-400" />
-                    <span className="text-[0.4375rem] font-black uppercase tracking-[0.16em] text-white/90">On site</span>
-                  </span>
-
                   <span className="absolute inset-0 grid place-items-center">
-                    <span className="relative grid h-8 w-8 place-items-center rounded-full bg-white text-viz shadow-glow">
-                      <span className="animate-launcher-ping absolute inset-0 rounded-full bg-white/40" />
-                      <Play className="relative ml-0.5 h-3 w-3 fill-current" />
+                    <span className="relative grid h-9 w-9 place-items-center rounded-full bg-white text-rose-600 shadow-md">
+                      <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
                     </span>
                   </span>
 
-                  {/* Levels, so the clip has audio rather than just pixels. */}
-                  <span aria-hidden="true" className="absolute bottom-2 left-1.5 flex h-3 items-end gap-[2px]">
-                    {[0, 1, 2, 3, 4, 5].map((i) => (
-                      <span
-                        key={i}
-                        className="animate-socialscene-level w-[2px] rounded-full bg-white/70"
-                        style={{ height: '100%', '--level-delay': `${i * 0.12}s` } as CSSProperties}
-                      />
-                    ))}
-                  </span>
-
-                  <span className="absolute bottom-1.5 right-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[0.5rem] font-black text-white">
+                  <span className="absolute bottom-2 right-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[0.5625rem] font-bold text-white">
                     0:32
                   </span>
                 </span>
 
                 <span className="animate-socialscene-pending absolute inset-x-0 bottom-0 h-[3px] bg-white/20">
-                  <span className="animate-socialscene-progress block h-full bg-gradient-to-r from-viz to-deep" />
+                  <span className="animate-socialscene-progress block h-full bg-rose-500" />
+                </span>
+
+                {/* Published state */}
+                <span className="animate-socialscene-tick absolute inset-0 grid place-items-center bg-zinc-900/95 p-3 text-center">
+                  <span className="flex flex-col items-center gap-2">
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-emerald-500 text-white shadow-sm">
+                      <CheckCircle2 className="h-4 w-4" />
+                    </span>
+                    <span className="text-[0.6875rem] font-extrabold text-white">
+                      Posted Live
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      {[
+                        { Mark: FaInstagram, skin: 'bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white' },
+                        { Mark: FaFacebookF, skin: 'bg-[#1877F2] text-white' },
+                        { Mark: FaXTwitter, skin: 'bg-white text-zinc-900' },
+                        { Mark: FaLinkedinIn, skin: 'bg-[#0A66C2] text-white' },
+                      ].map(({ Mark, skin }, i) => (
+                        <span
+                          key={i}
+                          className={`grid h-4 w-4 place-items-center rounded-full ${skin}`}
+                        >
+                          <Mark className="h-2 w-2" aria-hidden="true" />
+                        </span>
+                      ))}
+                    </span>
+                  </span>
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white px-2 py-1.5 dark:bg-zinc-950">
-                <Clapperboard className="h-3 w-3 shrink-0 text-viz" />
-                <span className="truncate text-[0.5625rem] font-black text-ink dark:text-white">
+
+              <div className="flex items-center gap-1.5 border-t border-zinc-100 bg-white px-2.5 py-2 dark:border-white/10 dark:bg-zinc-950">
+                <Clapperboard className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                <span className="truncate text-[0.625rem] font-bold text-slate-700 dark:text-white/85">
                   job-walkthrough.mp4
                 </span>
               </div>
-
-              {/* Stage two: the clip has gone and the receipt takes the whole
-                  card — where it landed, and what it picked up there. */}
-              <span className="animate-socialscene-tick absolute inset-0 grid place-items-center bg-zinc-900">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-br from-viz/30 via-transparent to-deep/30"
-                />
-                <span className="flex flex-col items-center gap-1.5">
-                  <span className="relative grid h-7 w-7 place-items-center rounded-full bg-viz text-white shadow-glow">
-                    <span className="animate-launcher-ping absolute inset-0 rounded-full bg-viz/50" />
-                    <CheckCircle2 className="relative h-4 w-4" />
-                  </span>
-                  <span className="text-[0.5rem] font-black uppercase tracking-[0.14em] text-white">
-                    Posted to your socials
-                  </span>
-                  {/* Each mark in its own colour. X has no brand colour, so
-                      it keeps the white chip it is normally drawn on. */}
-                  <span className="flex items-center gap-1">
-                    {[
-                      { Mark: FaInstagram, skin: 'bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white' },
-                      { Mark: FaFacebookF, skin: 'bg-[#1877F2] text-white' },
-                      { Mark: FaXTwitter, skin: 'bg-white text-zinc-900' },
-                      { Mark: FaLinkedinIn, skin: 'bg-[#0A66C2] text-white' },
-                    ].map(({ Mark, skin }, i) => (
-                      <span
-                        key={i}
-                        className={`grid h-3.5 w-3.5 place-items-center rounded-full ring-1 ring-white/25 ${skin}`}
-                      >
-                        <Mark className="h-2 w-2" aria-hidden="true" />
-                      </span>
-                    ))}
-                  </span>
-                  {/* Engagement lands last: a clip only collects likes once
-                      it is actually out there. */}
-                  <span className="animate-socialscene-reply flex items-center gap-2.5">
-                    {[
-                      { Icon: Heart, count: '128' },
-                      { Icon: MessageSquareText, count: '24' },
-                      { Icon: Share2, count: '9' },
-                    ].map(({ Icon, count }) => (
-                      <span key={count} className="flex items-center gap-0.5">
-                        <Icon className="h-2 w-2 text-white/80" />
-                        <span className="text-[0.4375rem] font-black text-white/80">{count}</span>
-                      </span>
-                    ))}
-                  </span>
-                </span>
-              </span>
             </div>
 
-            {/* Where it is going — each row in its platform's colour, and each
-                saying what it is doing before it says it is done. */}
-            <ul className="space-y-[7px]">
-              {channels.map(({ Icon, name, kind, delay, tone, chip, bar, act, notes }) => (
+            {/* Right: 4 Clean Channel Rows */}
+            <ul className="flex flex-col justify-between gap-2">
+              {channels.map(({ Icon, name, delay, tone, chip, bar }) => (
                 <li
                   key={name}
-                  className="animate-socialscene-row rounded-lg border border-zinc-100 px-1.5 py-1.5 dark:border-white/10"
+                  className="animate-socialscene-row rounded-xl border border-zinc-200/70 bg-zinc-50/50 px-2.5 py-2 dark:border-white/10 dark:bg-white/[0.03]"
                   style={{ '--row-delay': delay } as CSSProperties}
                 >
-                  <div className="flex items-center gap-1.5">
-                    <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${chip} ${tone}`}>
-                      <Icon className="h-2 w-2" aria-hidden="true" />
-                    </span>
-                    <span className="shrink-0 text-[0.5625rem] font-black text-ink dark:text-white">
-                      {name}
-                    </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full ${chip} ${tone}`}>
+                        <Icon className="h-2.5 w-2.5" aria-hidden="true" />
+                      </span>
+                      <span className="truncate text-[0.6875rem] font-bold text-slate-800 dark:text-white">
+                        {name}
+                      </span>
+                    </div>
 
-                    {/* What it did on that network, next to whose network it is. */}
-                    <span
-                      className="animate-socialscene-reply min-w-0 flex-1 truncate text-[0.4375rem] font-black uppercase tracking-wider text-viz"
-                      style={{ '--row-delay': delay } as CSSProperties}
-                    >
-                      {act}
-                    </span>
-
-                    {/* The two states share a slot, so the row never reflows. */}
-                    <span className="relative grid h-3 w-[4.35rem] shrink-0 place-items-center">
+                    <span className="relative grid h-4 w-16 shrink-0 place-items-end">
                       <span
-                        className="animate-socialscene-pending absolute inset-0 grid place-items-center text-[0.4375rem] font-black uppercase tracking-wider text-ink/35 dark:text-white/35"
+                        className="animate-socialscene-pending absolute inset-0 flex items-center justify-end text-[0.5625rem] font-semibold text-slate-400 dark:text-white/45"
                         style={{ '--row-delay': delay } as CSSProperties}
                       >
-                        Uploading
+                        Posting…
                       </span>
                       <span
-                        className="animate-socialscene-tick absolute inset-0 flex items-center justify-end gap-1 whitespace-nowrap text-[0.4375rem] font-black text-viz"
+                        className="animate-socialscene-tick absolute inset-0 flex items-center justify-end gap-1 text-[0.5625rem] font-bold text-emerald-600 dark:text-emerald-400"
                         style={{ '--row-delay': delay } as CSSProperties}
                       >
-                        <span className="relative grid h-2.5 w-2.5 place-items-center">
-                          <span
-                            aria-hidden="true"
-                            className="animate-socialscene-burst absolute inset-0 rounded-full bg-viz/50"
-                            style={{ '--row-delay': delay } as CSSProperties}
-                          />
-                          <Bell className="relative h-2 w-2" />
-                        </span>
-                        {notes} notifications
+                        <CheckCircle2 className="h-3 w-3 shrink-0" />
+                        Posted
                       </span>
                     </span>
                   </div>
 
-                  <span className="relative mt-1 block h-[3px] w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10">
+                  <span className="relative mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-zinc-200/70 dark:bg-white/10">
                     <span
                       className={`animate-socialscene-bar block h-full rounded-full ${bar}`}
                       style={{ '--row-delay': delay } as CSSProperties}
                     />
-                    <span
-                      aria-hidden="true"
-                      className="animate-socialscene-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-white/50"
-                      style={{ '--row-delay': delay } as CSSProperties}
-                    />
                   </span>
-
-                  <span className="sr-only">{kind}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* A copy of the clip thrown at each channel, so the distribution is
-              something you watch rather than something a tick asserts. Each
-              card wears the platform it is headed for. */}
-          <div aria-hidden="true" className="pointer-events-none absolute left-[4.5rem] top-[6.25rem]">
-            {channels.map(({ Icon, name, delay, fly, solid }) => (
-              <span
-                key={name}
-                className={`animate-socialscene-fly absolute grid h-6 w-6 place-items-center rounded-md text-white shadow-glow ${solid}`}
-                style={{ '--row-delay': delay, '--fly-x': '9.5rem', '--fly-y': fly } as CSSProperties}
-              >
-                <Icon className="h-3 w-3" />
-              </span>
-            ))}
-          </div>
-
-          {/* One slot, two states: what is happening, then what happened.
-              Stacked in a single grid cell so the panel never reflows when the
-              message changes. */}
-          <div className="relative mt-2.5 grid">
-            <div className="animate-socialscene-pending col-start-1 row-start-1 flex items-center gap-2 rounded-xl border border-zinc-100 px-2.5 py-2 dark:border-white/10">
-              <Send className="h-3 w-3 shrink-0 text-ink/40 dark:text-white/40" />
-              <p className="text-[0.5625rem] font-bold text-ink/60 dark:text-white/60">
-                Preparing your post…
+          {/* Single Clean Summary Footer (no duplicate bars or clipped overlays) */}
+          <div className="relative grid">
+            <div className="animate-socialscene-pending col-start-1 row-start-1 flex items-center gap-2 rounded-xl border border-zinc-200/70 bg-zinc-50/80 px-3 py-2 dark:border-white/10 dark:bg-white/[0.04]">
+              <Send className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <p className="text-[0.6875rem] font-semibold text-slate-600 dark:text-white/65">
+                Publishing 1 clip to 4 channels…
               </p>
-              <span className="ml-auto flex items-center gap-1">
-                {[0, 1, 2].map((i) => (
+            </div>
+
+            <div className="animate-socialscene-tick col-start-1 row-start-1 flex items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/60 px-3 py-2 dark:border-emerald-500/25 dark:bg-emerald-500/10">
+              <span className="flex -space-x-1.5">
+                {channels.map(({ Icon, name, solid }) => (
                   <span
-                    key={i}
-                    className="call-dot h-1 w-1 rounded-full bg-ink/30 dark:bg-white/30"
-                    style={{ animationDelay: `${i * 0.15}s` }}
-                  />
+                    key={name}
+                    className={`grid h-4 w-4 place-items-center rounded-full text-white ring-2 ring-white dark:ring-zinc-950 ${solid}`}
+                  >
+                    <Icon className="h-2 w-2" aria-hidden="true" />
+                  </span>
                 ))}
               </span>
+              <span className="min-w-0 flex-1 truncate text-[0.6875rem] font-bold text-emerald-800 dark:text-emerald-300">
+                1 clip posted to 4 channels
+              </span>
+              <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             </div>
-
-            <div className="animate-socialscene-tick col-start-1 row-start-1 flex items-center gap-2 rounded-xl border border-viz/25 bg-gradient-to-br from-viz/[0.12] to-transparent px-2.5 py-2">
-              <CheckCircle2 className="h-3 w-3 shrink-0 text-viz" />
-              <p className="min-w-0 flex-1 truncate text-[0.5625rem] font-bold text-ink/80 dark:text-white/80">
-                <span className="font-black text-viz">Video posted</span> to Instagram, Facebook, X &amp; LinkedIn
-              </p>
-              <span className="shrink-0 text-[0.5rem] font-black text-ink/45 dark:text-white/45">now</span>
-            </div>
-          </div>
-
-          {/* The outcome, with the channels it actually landed on stacked in. */}
-          <div className="animate-socialscene-done mt-2.5 flex items-center gap-2 rounded-xl bg-gradient-to-r from-viz/[0.12] to-viz/[0.04] px-2.5 py-2 ring-1 ring-inset ring-viz/15">
-            <span className="flex -space-x-1.5">
-              {channels.map(({ Icon, name, solid }) => (
-                <span
-                  key={name}
-                  className={`grid h-4 w-4 place-items-center rounded-full text-white ring-2 ring-white dark:ring-zinc-950 ${solid}`}
-                >
-                  <Icon className="h-2 w-2" aria-hidden="true" />
-                </span>
-              ))}
-            </span>
-            <span className="text-[0.5625rem] font-black text-viz">Posted to 4 channels</span>
-            <span className="ml-auto text-[0.5rem] font-bold text-ink/55 dark:text-white/55">12:04 PM</span>
           </div>
         </div>
-      </div>
-
-      <div className="animate-socialscene-badge absolute -bottom-3 -right-2 flex items-center gap-2 rounded-full border border-zinc-100 bg-white px-4 py-2.5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] dark:border-white/10 dark:bg-zinc-950">
-        <BadgeCheck className="h-4 w-4 text-viz" />
-        <span className="text-sm font-black text-ink dark:text-white">1 clip · 4 channels</span>
       </div>
     </div>
   )
