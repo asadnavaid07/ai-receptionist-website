@@ -3214,6 +3214,43 @@
 .animate-crm-status-2 { animation-delay: 3s; }
 .animate-crm-status-3 { animation-delay: 6s; }
 
+/* ── Fast One-Shot Invoice Flow (completes in ~2.8s and holds at Paid) ───── */
+@keyframes viz-inv-enter {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes viz-inv-open-hide {
+  0% { opacity: 0; transform: scale(0.97); }
+  18% { opacity: 1; transform: scale(1); }
+  78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.96); }
+}
+@keyframes viz-inv-paid-hold {
+  0% { opacity: 0; transform: scale(0.94); }
+  60% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-invflow-1 {
+  opacity: 0;
+  animation: viz-inv-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 forwards;
+}
+.animate-invflow-2 {
+  opacity: 0;
+  animation: viz-inv-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 1 forwards;
+}
+.animate-invflow-open {
+  opacity: 0;
+  animation: viz-inv-open-hide 1.55s ease-in-out 0.85s 1 forwards;
+}
+.animate-invflow-paid {
+  opacity: 0;
+  animation: viz-inv-paid-hold 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.2s 1 forwards;
+}
+.animate-invflow-settled {
+  opacity: 0;
+  animation: viz-inv-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.6s 1 forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-track-pulse-y,
   .animate-step-cycle-1,
@@ -3228,7 +3265,11 @@
   .animate-crm-orbit,
   .animate-crm-event-1,
   .animate-crm-event-2,
-  .animate-crm-event-3 {
+  .animate-crm-event-3,
+  .animate-invflow-1,
+  .animate-invflow-2,
+  .animate-invflow-paid,
+  .animate-invflow-settled {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -3237,7 +3278,8 @@
   .animate-crm-stage-1,
   .animate-crm-stage-2,
   .animate-crm-status-1,
-  .animate-crm-status-2 {
+  .animate-crm-status-2,
+  .animate-invflow-open {
     animation: none !important;
     opacity: 0 !important;
   }

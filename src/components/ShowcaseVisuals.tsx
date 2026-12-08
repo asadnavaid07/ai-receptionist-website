@@ -355,30 +355,30 @@ export function WebsiteJourneyVisual() {
             vectorEffect="non-scaling-stroke"
           />
 
-          {/* Segment 1: Buy Domain -> Build Website (rich Callacy burgundy) */}
+          {/* Segment 1: Buy Domain -> Build Website (luminous Callacy burgundy) */}
           <path
             d="M 51.2 97.2 C 84 46.8, 122 46.8, 160 46.8"
             pathLength={1}
-            stroke="rgb(159 18 57 / 0.8)"
-            strokeWidth="2.5"
+            stroke="rgb(190 18 60 / 0.85)"
+            strokeWidth="3"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            className="animate-journey-arc-1"
+            className="animate-journey-arc-1 [filter:drop-shadow(0_0_5px_rgba(225,29,72,0.45))]"
           />
 
-          {/* Segment 2: Build Website -> Go Live (clean forest emerald) */}
+          {/* Segment 2: Build Website -> Go Live (luminous forest emerald) */}
           <path
             d="M 160 46.8 C 198 46.8, 236 46.8, 268.8 97.2"
             pathLength={1}
-            stroke="rgb(5 150 105 / 0.8)"
-            strokeWidth="2.5"
+            stroke="rgb(5 150 105 / 0.85)"
+            strokeWidth="3"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            className="animate-journey-arc-2"
+            className="animate-journey-arc-2 [filter:drop-shadow(0_0_5px_rgba(16,185,129,0.45))]"
           />
         </svg>
 
-        {/* 3 Cohesive Circular Milestone Medallions */}
+        {/* 3 Cohesive Circular Milestone Medallions with live lighting */}
         {milestones.map(({ step, title, sub, Icon, iconChip, halo, x, y, delay }) => (
           <div
             key={step}
@@ -391,12 +391,22 @@ export function WebsiteJourneyVisual() {
             >
               <span
                 aria-hidden="true"
+                className="animate-blip-ping pointer-events-none absolute -inset-1 rounded-full bg-rose-300/35 dark:bg-rose-500/20"
+                style={{ '--row-delay': delay } as CSSProperties}
+              />
+              <span
+                aria-hidden="true"
                 className={`animate-journey-ring pointer-events-none absolute inset-0 rounded-full ring-[3px] ${halo}`}
                 style={{ '--j-delay': delay } as CSSProperties}
               />
-              <div className="relative grid h-full w-full place-items-center rounded-full bg-white p-1.5 shadow-[0_14px_30px_-14px_rgba(159,18,57,0.22)] ring-1 ring-rose-200/90 dark:bg-zinc-950 dark:ring-white/15">
-                <span className={`grid h-full w-full place-items-center rounded-full ${iconChip}`}>
-                  <Icon className="h-5 w-5 sm:h-[1.35rem] sm:w-[1.35rem]" />
+              <div className="relative grid h-full w-full place-items-center overflow-hidden rounded-full bg-white p-1.5 shadow-[0_14px_30px_-14px_rgba(159,18,57,0.28)] ring-1 ring-rose-200/90 dark:bg-zinc-950 dark:ring-white/15">
+                <span className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full ${iconChip}`}>
+                  <span
+                    aria-hidden="true"
+                    className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+                    style={{ '--sweep-delay': delay } as CSSProperties}
+                  />
+                  <Icon className="relative h-5 w-5 sm:h-[1.35rem] sm:w-[1.35rem]" />
                 </span>
               </div>
               <span className="absolute -right-1.5 -top-1 rounded-full border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[0.5rem] font-extrabold text-red-900 shadow-sm dark:border-white/15 dark:bg-zinc-900 dark:text-white/85">
@@ -450,7 +460,7 @@ export function WebsiteJourneyVisual() {
 /* ============================================================================
    TAB 2 (RIGHT) — WEBSITE & SEO: 3-SCENE STORY (BUILT -> PUBLISHED -> RANKING)
    Subtle warm blush-burgundy & forest-emerald Callacy theme (not whitish)
-   with sleek light-sweep polish.
+   with sleek light-sweep polish across the 3 writing lines and scenes.
    ============================================================================ */
 
 export function SeoRankingVisual() {
@@ -493,7 +503,7 @@ export function SeoRankingVisual() {
       {/* Single Clean Center Stage: 3 Distinct Scenes Playing One at a Time */}
       <div className="relative grid min-h-[15.25rem] w-full items-center">
         {/* ── SCENE 1 (0s–4s): BUILT — AI writes & optimizes your SEO page ── */}
-        <div className="seoslide-1 col-start-1 row-start-1 flex w-full flex-col gap-3 rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white via-rose-50/40 to-rose-50/75 p-4 shadow-[0_16px_38px_-18px_rgba(159,18,57,0.18)] dark:border-white/10 dark:from-zinc-950 dark:via-zinc-950 dark:to-rose-950/20">
+        <div className="seoslide-1 col-start-1 row-start-1 relative flex w-full flex-col gap-3 overflow-hidden rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white via-rose-50/40 to-rose-50/75 p-4 shadow-[0_16px_38px_-18px_rgba(159,18,57,0.18)] dark:border-white/10 dark:from-zinc-950 dark:via-zinc-950 dark:to-rose-950/20">
           <div className="flex items-center gap-2.5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-800 text-white shadow-sm dark:bg-red-600">
               <Sparkles className="h-4 w-4" />
@@ -511,30 +521,46 @@ export function SeoRankingVisual() {
             </span>
           </div>
 
-          {/* Animated writing bars showing content being built */}
-          <div className="space-y-2 rounded-xl border border-rose-100/90 bg-white/85 p-3 dark:border-white/10 dark:bg-white/[0.04]">
+          {/* Animated 3 writing lines with sleek light-sweep sheen */}
+          <div className="relative space-y-2.5 overflow-hidden rounded-xl border border-rose-200/80 bg-white/90 p-3 shadow-inner dark:border-white/10 dark:bg-white/[0.04]">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/45 to-transparent"
+              style={{ '--sweep-delay': '0.3s' } as CSSProperties}
+            />
             {[
-              { w: 'w-full', delay: '0s' },
-              { w: 'w-5/6', delay: '0.25s' },
-              { w: 'w-2/3', delay: '0.5s' },
-            ].map(({ w, delay }, idx) => (
-              <span key={idx} className={`block h-2 ${w} overflow-hidden rounded-full bg-rose-100 dark:bg-white/10`}>
+              { w: 'w-full', delay: '0s', sweep: '0.1s' },
+              { w: 'w-5/6', delay: '0.25s', sweep: '0.6s' },
+              { w: 'w-2/3', delay: '0.5s', sweep: '1.1s' },
+            ].map(({ w, delay, sweep }, idx) => (
+              <span key={idx} className={`relative block h-2.5 ${w} overflow-hidden rounded-full bg-rose-100 dark:bg-white/10`}>
                 <span
-                  className="seo-write-bar block h-full w-full rounded-full bg-gradient-to-r from-red-800/85 to-rose-500/80"
+                  className="seo-write-bar relative block h-full w-full overflow-hidden rounded-full bg-gradient-to-r from-red-800 via-rose-600 to-rose-400 shadow-[0_0_8px_rgba(225,29,72,0.35)]"
                   style={{ '--row-delay': delay } as CSSProperties}
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent"
+                    style={{ '--sweep-delay': sweep } as CSSProperties}
+                  />
+                </span>
               </span>
             ))}
           </div>
 
-          {/* Auto-added SEO keywords & schema */}
+          {/* Auto-added SEO keywords & schema with sleek light sweeps */}
           <div className="flex flex-wrap gap-1.5">
-            {['Local Keywords ✓', 'FAQ Schema ✓', 'Fast Mobile Page ✓'].map((chip) => (
+            {['Local Keywords ✓', 'FAQ Schema ✓', 'Fast Mobile Page ✓'].map((chip, idx) => (
               <span
                 key={chip}
-                className="rounded-full border border-rose-200/80 bg-white/90 px-2.5 py-1 text-[0.5625rem] font-bold text-red-900 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/85"
+                className="relative overflow-hidden rounded-full border border-rose-200/85 bg-white/95 px-2.5 py-1 text-[0.5625rem] font-bold text-red-900 shadow-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-white/85"
               >
-                {chip}
+                <span
+                  aria-hidden="true"
+                  className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-rose-200/50 to-transparent"
+                  style={{ '--sweep-delay': `${0.4 + idx * 0.5}s` } as CSSProperties}
+                />
+                <span className="relative">{chip}</span>
               </span>
             ))}
           </div>
@@ -551,9 +577,14 @@ export function SeoRankingVisual() {
             </span>
           </div>
 
-          {/* Visual handoff: Your Page ---> Live on Google */}
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-100/90 bg-white/85 px-3.5 py-4 dark:border-white/10 dark:bg-white/[0.04]">
-            <div className="flex flex-col items-center gap-1 text-center">
+          {/* Visual handoff: Your Page ---> Live on Google with light sweep */}
+          <div className="relative flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-rose-100/90 bg-white/90 px-3.5 py-4 dark:border-white/10 dark:bg-white/[0.04]">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/40 to-transparent"
+              style={{ '--sweep-delay': '0.4s' } as CSSProperties}
+            />
+            <div className="relative flex flex-col items-center gap-1 text-center">
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-rose-100 text-red-800 shadow-sm ring-1 ring-rose-200 dark:bg-rose-500/20 dark:text-rose-200">
                 <Globe className="h-5 w-5" />
               </span>
@@ -570,7 +601,7 @@ export function SeoRankingVisual() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center gap-1 text-center">
+            <div className="relative flex flex-col items-center gap-1 text-center">
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-600 text-white shadow-sm">
                 <Search className="h-5 w-5" />
               </span>
@@ -601,14 +632,19 @@ export function SeoRankingVisual() {
             <span className="text-[0.5625rem] font-bold text-rose-900/50 dark:text-white/45">Google</span>
           </div>
 
-          {/* Clean Top-to-Bottom Search Results: #1 ALWAYS on top! */}
+          {/* Clean Top-to-Bottom Search Results: #1 ALWAYS on top with sleek light sweep */}
           <div className="space-y-1.5">
             {/* #1 — Your Business rising smoothly into the top spot */}
-            <div className="seo-rank-rise flex items-center gap-2.5 rounded-xl border border-emerald-200/90 bg-emerald-50/70 px-3 py-2 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-red-800 font-display text-[0.6875rem] font-black text-white">
+            <div className="seo-rank-rise relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-emerald-200/90 bg-emerald-50/75 px-3 py-2 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15">
+              <span
+                aria-hidden="true"
+                className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent"
+                style={{ '--sweep-delay': '0.6s' } as CSSProperties}
+              />
+              <span className="relative grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-red-800 font-display text-[0.6875rem] font-black text-white">
                 #1
               </span>
-              <div className="min-w-0 flex-1">
+              <div className="relative min-w-0 flex-1">
                 <span className="block truncate text-xs font-extrabold text-slate-900 dark:text-white">
                   rapidfix.com · Your Business
                 </span>
@@ -616,7 +652,7 @@ export function SeoRankingVisual() {
                   ★★★★★ 4.9 · 24/7 Local Plumbing
                 </span>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[0.5625rem] font-bold text-white shadow-sm">
+              <span className="relative inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[0.5625rem] font-bold text-white shadow-sm">
                 <TrendingUp className="h-2.5 w-2.5" />
                 Top #1
               </span>
@@ -872,29 +908,59 @@ export function SmartBookingVisual() {
 export function FullCrmVisual() {
   const stages = [
     { label: '1. New Lead', anim: 'animate-crm-stage-1', fill: 'bg-slate-800 text-white' },
-    { label: '2. Qualified', anim: 'animate-crm-stage-2', fill: 'bg-red-700 text-white' },
+    { label: '2. Qualified', anim: 'animate-crm-stage-2', fill: 'bg-red-800 text-white' },
     { label: '3. Booked ✓', anim: 'animate-crm-stage-3', fill: 'bg-emerald-600 text-white' },
   ]
 
   const activities = [
-    { icon: PhoneCall, label: 'Call transcribed', time: '8:12 AM', anim: 'animate-crm-event-1' },
-    { icon: MessageSquareText, label: 'SMS logged', time: '8:13 AM', anim: 'animate-crm-event-2' },
-    { icon: ReceiptText, label: 'Quote #Q-208', time: '8:15 AM', anim: 'animate-crm-event-3' },
+    {
+      icon: PhoneCall,
+      label: 'Call transcribed',
+      time: '8:12 AM',
+      anim: 'animate-crm-event-1',
+      pill: 'border-rose-200/90 bg-rose-50/90 dark:border-rose-500/25 dark:bg-rose-500/15',
+      iconTone: 'bg-red-800 text-white',
+      sweep: '0.3s',
+    },
+    {
+      icon: MessageSquareText,
+      label: 'SMS logged',
+      time: '8:13 AM',
+      anim: 'animate-crm-event-2',
+      pill: 'border-rose-200/90 bg-rose-50/90 dark:border-rose-500/25 dark:bg-rose-500/15',
+      iconTone: 'bg-rose-600 text-white',
+      sweep: '1.1s',
+    },
+    {
+      icon: ReceiptText,
+      label: 'Quote #Q-208',
+      time: '8:15 AM',
+      anim: 'animate-crm-event-3',
+      pill: 'border-emerald-200/90 bg-emerald-50/90 dark:border-emerald-500/25 dark:bg-emerald-500/15',
+      iconTone: 'bg-emerald-600 text-white',
+      sweep: '1.9s',
+    },
   ]
 
   const statuses = [
-    { text: 'AI logging call transcript to CRM…', anim: 'animate-crm-status-1', tone: 'text-slate-600 dark:text-white/75' },
-    { text: 'AI syncing confirmation SMS…', anim: 'animate-crm-status-2', tone: 'text-red-700 dark:text-rose-300' },
+    { text: 'AI logging call transcript to CRM…', anim: 'animate-crm-status-1', tone: 'text-slate-700 dark:text-white/80' },
+    { text: 'AI syncing confirmation SMS…', anim: 'animate-crm-status-2', tone: 'text-red-800 dark:text-rose-300' },
     { text: 'Deal updated · $448 Booked ✓', anim: 'animate-crm-status-3', tone: 'text-emerald-700 dark:text-emerald-300' },
   ]
 
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-2">
-      {/* 3-stage pipeline with unmistakable cycling solid active pill */}
+      {/* Warm blush-rose backdrop aura so it never looks washed-out white */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-3 top-6 bottom-6 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_80%_75%_at_50%_45%,rgba(255,228,230,0.68),rgba(254,205,211,0.24)_60%,transparent_100%)] blur-xl dark:bg-[radial-gradient(ellipse_80%_75%_at_50%_45%,rgba(190,18,60,0.16),transparent_72%)]"
+      />
+
+      {/* 3-stage pipeline with tinted blush base & vivid cycling active fills */}
       <div className="flex w-full items-center justify-center gap-1.5 text-[0.625rem] font-extrabold">
         {stages.map(({ label, anim, fill }, i) => (
           <div key={label} className="flex items-center gap-1.5">
-            <div className="relative overflow-hidden rounded-full border border-slate-200/90 bg-white/95 px-2.5 py-1 text-slate-500 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/55">
+            <div className="relative overflow-hidden rounded-full border border-rose-200/90 bg-rose-50/85 px-2.5 py-1 text-red-900/75 shadow-sm dark:border-white/10 dark:bg-zinc-950 dark:text-white/60">
               <span>{label}</span>
               <span
                 aria-hidden="true"
@@ -904,19 +970,19 @@ export function FullCrmVisual() {
               </span>
             </div>
             {i < stages.length - 1 && (
-              <span className="text-slate-300 dark:text-white/25">→</span>
+              <span className="font-bold text-rose-400 dark:text-white/25">→</span>
             )}
           </div>
         ))}
       </div>
 
-      {/* Central open-canvas Customer Avatar Hub with visibly orbiting signal dot */}
+      {/* Central open-canvas Customer Avatar Hub with rich burgundy fill & orbiting dot */}
       <div className="relative flex flex-col items-center pt-2">
         <div className="relative grid h-20 w-20 place-items-center">
           {/* Dashed orbit track strictly around the avatar */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-rose-300/80 dark:border-white/15"
+            className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-rose-400/75 dark:border-white/20"
           />
           {/* Visibly orbiting glowing satellite dot */}
           <span
@@ -929,13 +995,13 @@ export function FullCrmVisual() {
           {/* Soft pulsing aura */}
           <span
             aria-hidden="true"
-            className="animate-blip-ping pointer-events-none absolute inset-2 rounded-full bg-rose-200/40 dark:bg-rose-500/15"
+            className="animate-blip-ping pointer-events-none absolute inset-2 rounded-full bg-rose-300/45 dark:bg-rose-500/20"
             style={{ '--row-delay': '0s' } as CSSProperties}
           />
 
-          <div className="relative grid h-14 w-14 place-items-center rounded-full border border-rose-200/90 bg-white text-red-700 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.2)] ring-4 ring-rose-50 dark:border-rose-500/30 dark:bg-zinc-950 dark:text-rose-300 dark:ring-rose-500/10">
+          <div className="relative grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-red-700 via-red-800 to-rose-800 text-white shadow-[0_14px_30px_-10px_rgba(159,18,57,0.5)] ring-4 ring-rose-100 dark:ring-rose-500/20">
             <UserCheck className="h-6 w-6" />
-            <span className="absolute -bottom-1 -right-2.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-display text-[0.625rem] font-black text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300">
+            <span className="absolute -bottom-1 -right-2.5 rounded-full bg-emerald-600 px-2 py-0.5 font-display text-[0.625rem] font-black text-white shadow-sm ring-2 ring-white dark:ring-zinc-950">
               $448
             </span>
           </div>
@@ -943,7 +1009,7 @@ export function FullCrmVisual() {
 
         <div className="mt-2 text-center">
           <span className="block text-sm font-extrabold text-slate-900 dark:text-white">Mia Thompson</span>
-          <span className="block text-[0.625rem] font-semibold text-slate-500 dark:text-white/55">
+          <span className="block text-[0.625rem] font-semibold text-rose-900/65 dark:text-white/55">
             42 Pacific Rd · Emergency Plumbing
           </span>
         </div>
@@ -962,31 +1028,36 @@ export function FullCrmVisual() {
         </div>
       </div>
 
-      {/* Floating auto-logged activity pills visibly lifting & lighting up in sequence */}
+      {/* Color-accented auto-logged activity pills visibly lifting & lighting up in sequence */}
       <div className="flex w-full flex-wrap items-center justify-center gap-2">
-        {activities.map(({ icon: Icon, label, time, anim }) => (
+        {activities.map(({ icon: Icon, label, time, anim, pill, iconTone, sweep }) => (
           <div
             key={label}
-            className={`${anim} flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/95 py-1.5 pl-2 pr-3 text-[0.625rem] shadow-sm dark:border-white/10 dark:bg-zinc-950`}
+            className={`${anim} ${pill} relative flex items-center gap-1.5 overflow-hidden rounded-full border py-1.5 pl-2 pr-3 text-[0.625rem] shadow-sm`}
           >
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-rose-50 text-red-700 dark:bg-rose-500/15 dark:text-rose-300">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+              style={{ '--sweep-delay': sweep } as CSSProperties}
+            />
+            <span className={`relative grid h-5 w-5 place-items-center rounded-full ${iconTone}`}>
               <Icon className="h-2.5 w-2.5" />
             </span>
-            <span className="font-bold text-slate-700 dark:text-white/85">{label}</span>
-            <span className="text-[0.5625rem] font-semibold text-slate-400 dark:text-white/40">{time}</span>
+            <span className="relative font-extrabold text-slate-800 dark:text-white/90">{label}</span>
+            <span className="relative text-[0.5625rem] font-semibold text-slate-500 dark:text-white/50">{time}</span>
           </div>
         ))}
       </div>
 
-      {/* Bottom Outcome Pill with traveling light sweep */}
-      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+      {/* Bottom Outcome Pill with soft emerald tint & traveling light sweep */}
+      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-emerald-200/90 bg-emerald-50/90 px-4 py-2 shadow-[0_10px_24px_-14px_rgba(16,185,129,0.24)] dark:border-emerald-500/30 dark:bg-emerald-500/15">
         <span
           aria-hidden="true"
-          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/40 to-transparent"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent"
           style={{ '--sweep-delay': '1.2s' } as CSSProperties}
         />
         <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
+        <span className="relative text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
           Full CRM updated with zero manual entry
         </span>
       </div>

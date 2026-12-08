@@ -1274,13 +1274,13 @@ export function QuoteBuilderVisual() {
   )
 }
 
-/* Open-canvas 3-step Invoice-to-Paid flow matching the sleek Automated Bookings
-   light-sweep aesthetic: Auto-Invoiced -> Tap-to-Pay Link -> Paid & Deposited. */
+/* Open-canvas 3-step Invoice-to-Paid flow: completes crisply in ~2.8s and
+   holds permanently at Paid & Settled without restarting. */
 export function InvoiceQuoteVisual() {
   return (
     <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3 px-2 py-3">
       {/* Step 1: Quote auto-converted to Invoice */}
-      <div className="relative flex w-full items-center gap-2.5 overflow-hidden rounded-full border border-rose-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
+      <div className="animate-invflow-1 relative flex w-full items-center gap-2.5 overflow-hidden rounded-full border border-rose-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
         <span
           aria-hidden="true"
           className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/45 to-transparent"
@@ -1302,7 +1302,7 @@ export function InvoiceQuoteVisual() {
         </span>
       </div>
 
-      {/* Live vertical track + Step 2: Pay Link Sent -> Customer Paid */}
+      {/* Live vertical track + Step 2: Pay Link Sent -> Customer Paid (holds) */}
       <div className="relative flex w-full flex-col gap-2.5 py-1">
         <span
           aria-hidden="true"
@@ -1315,7 +1315,7 @@ export function InvoiceQuoteVisual() {
         />
 
         {/* Pay link dispatched pill */}
-        <div className="relative flex items-center gap-2.5 overflow-hidden rounded-full border border-zinc-200/80 bg-white/90 py-2 pl-3 pr-4 text-xs shadow-sm dark:border-white/10 dark:bg-zinc-950/90">
+        <div className="animate-invflow-2 relative flex items-center gap-2.5 overflow-hidden rounded-full border border-zinc-200/80 bg-white/90 py-2 pl-3 pr-4 text-xs shadow-sm dark:border-white/10 dark:bg-zinc-950/90">
           <span
             aria-hidden="true"
             className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/40 to-transparent"
@@ -1330,13 +1330,13 @@ export function InvoiceQuoteVisual() {
           </span>
         </div>
 
-        {/* Animated Payment Status Slot: Awaiting Payment -> Paid $448.00 */}
+        {/* Fast One-Shot Payment Status Slot: Paying -> Paid $448.00 (stays locked at Paid) */}
         <div className="relative grid h-[3.25rem] w-full">
-          <div className="bookscene-slot-open col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-dashed border-rose-300 bg-white/95 px-4 shadow-sm dark:border-rose-500/40 dark:bg-zinc-950">
+          <div className="animate-invflow-open col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-dashed border-rose-300 bg-white/95 px-4 shadow-sm dark:border-rose-500/40 dark:bg-zinc-950">
             <span
               aria-hidden="true"
               className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/50 to-transparent"
-              style={{ '--sweep-delay': '1.3s' } as CSSProperties}
+              style={{ '--sweep-delay': '0.5s' } as CSSProperties}
             />
             <span className="relative flex items-center gap-2 text-xs font-extrabold text-red-700 dark:text-rose-300">
               <span className="call-dot h-2 w-2 rounded-full bg-rose-500" />
@@ -1345,11 +1345,11 @@ export function InvoiceQuoteVisual() {
             <span className="relative shrink-0 text-[0.625rem] font-bold text-slate-500">$448</span>
           </div>
 
-          <div className="bookscene-slot-locked col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-emerald-200 bg-emerald-50/95 px-4 shadow-[0_12px_28px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-500/30 dark:bg-emerald-500/15">
+          <div className="animate-invflow-paid col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-emerald-200 bg-emerald-50/95 px-4 shadow-[0_12px_28px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-500/30 dark:bg-emerald-500/15">
             <span
               aria-hidden="true"
               className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent"
-              style={{ '--sweep-delay': '1.8s' } as CSSProperties}
+              style={{ '--sweep-delay': '1.2s' } as CSSProperties}
             />
             <div className="relative flex min-w-0 items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -1364,12 +1364,12 @@ export function InvoiceQuoteVisual() {
         </div>
       </div>
 
-      {/* Step 3: Settled to Bank Pill */}
-      <div className="bookscene-sms relative flex items-center gap-2 overflow-hidden rounded-full border border-emerald-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-500/25 dark:bg-zinc-950">
+      {/* Step 3: Settled to Bank Pill (holds permanently) */}
+      <div className="animate-invflow-settled relative flex items-center gap-2 overflow-hidden rounded-full border border-emerald-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-500/25 dark:bg-zinc-950">
         <span
           aria-hidden="true"
           className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-200/45 to-transparent"
-          style={{ '--sweep-delay': '2.2s' } as CSSProperties}
+          style={{ '--sweep-delay': '1.8s' } as CSSProperties}
         />
         <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />
         <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
