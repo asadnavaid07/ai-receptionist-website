@@ -19,6 +19,7 @@ const staticRoutes = [
   "/case-studies/brown-bear-callacy",
   "/privacy-policy",
   "/terms",
+  "/zoom-integration",
   "/cookies",
   "/alternative/nexa",
   "/alternative/answerconnect",

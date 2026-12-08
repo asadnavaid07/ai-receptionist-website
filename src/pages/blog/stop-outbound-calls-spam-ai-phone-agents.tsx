@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { withReferral } from "@/lib/referral";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock, Users, TrendingUp, Shield, Phone, CheckCircle, AlertTriangle, Brain, Zap } from "lucide-react";
@@ -299,7 +300,7 @@ export default function StopOutboundCallsSpamBlog() {
                 className="px-4 py-3 rounded-lg text-gray-900 w-full sm:w-auto"
               />
               <button
-                onClick={() => { window.location.href = email ? `https://app.callacy.com/signup?email=${encodeURIComponent(email)}` : "https://app.callacy.com/signup"; }}
+                onClick={() => { window.location.href = withReferral(email ? `https://app.callacy.com/signup?email=${encodeURIComponent(email)}` : "https://app.callacy.com/signup"); }}
                 className="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
                 Get Started Free

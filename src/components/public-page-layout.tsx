@@ -24,18 +24,20 @@ export default function PublicPageLayout({ children, title, description, activeN
       el.setAttribute("content", content);
     };
 
-    const pageUrl = window.location.href;
+    const pageUrl = new URL(window.location.href);
+    pageUrl.searchParams.delete("ref");
+    pageUrl.searchParams.delete("_callacy_ref_handoff");
 
     setMeta("description", description);
     setMeta("og:title", fullTitle, true);
     setMeta("og:description", description, true);
-    setMeta("og:url", pageUrl, true);
+    setMeta("og:url", pageUrl.href, true);
     setMeta("twitter:title", fullTitle);
     setMeta("twitter:description", description);
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.setAttribute("rel", "canonical"); document.head.appendChild(canonical); }
-    canonical.setAttribute("href", pageUrl);
+    canonical.setAttribute("href", pageUrl.href);
   }, [title, description]);
 
   return (

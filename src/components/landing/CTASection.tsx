@@ -2,6 +2,7 @@ import { m } from "framer-motion";
 import { ArrowRight, Check, PhoneCall, CalendarCheck, FileText } from "lucide-react";
 import { getAnimation, fadeInUp } from "./animations";
 import { useShouldReduceAnimations } from "@/hooks/use-reduced-motion";
+import { withReferral } from "@/lib/referral";
 
 interface Props {
   isUS: boolean;
@@ -22,9 +23,9 @@ export default function CTASection({ isUS, isCA = false, email, setEmail }: Prop
   const shouldReduce = useShouldReduceAnimations();
 
   const go = () => {
-    window.location.href = email
+    window.location.href = withReferral(email
       ? `https://app.callacy.com/signup?email=${encodeURIComponent(email)}`
-      : "https://app.callacy.com/signup";
+      : "https://app.callacy.com/signup");
   };
 
   const headingLead = isCA
