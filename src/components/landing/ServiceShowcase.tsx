@@ -150,24 +150,21 @@ export default function ServiceShowcase() {
           viewport={{ once: true }}
           className="mx-auto max-w-6xl text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-gradient-to-r from-red-700/10 to-red-800/10 px-4 py-2 text-sm font-medium text-primary">
-            <Sparkles className="h-4 w-4" />
-            One platform, your entire business
+          <span className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-rose-50/90 px-4 py-1.5 text-sm font-semibold text-red-800 shadow-sm dark:border-rose-500/25 dark:bg-rose-500/15 dark:text-rose-200">
+            <Sparkles className="h-4 w-4 text-red-700 dark:text-rose-300" />
+            One platform. One subscription.
           </span>
-          <h2 className="mt-5 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-            See it working,{" "}
-            <span className="bg-gradient-to-r from-red-700 via-red-800 to-rose-700 bg-clip-text text-transparent">
-              workflow by workflow
+          <h2 className="mt-5 text-3xl font-extrabold tracking-tight leading-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
+            Start, run and{" "}
+            <span className="bg-gradient-to-r from-red-700 via-red-700 to-rose-700 bg-clip-text text-transparent">
+              grow your business
             </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
-            Pick a module to watch how Callacy runs your front office, growth, and operations automatically.
-          </p>
 
           {/* End-to-end business cycle strip */}
           <div
             aria-label="End-to-end business workflow"
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 text-xs font-semibold text-slate-800 sm:text-sm dark:text-slate-200"
+            className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 rounded-2xl border border-rose-200/65 bg-rose-50/45 px-5 py-2.5 text-xs font-semibold text-slate-800 shadow-[0_8px_24px_-16px_rgba(185,28,28,0.2)] sm:text-[0.875rem] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
           >
             {[
               { label: "Buy a domain", tab: "website-seo" },
@@ -183,14 +180,12 @@ export default function ServiceShowcase() {
                 <button
                   type="button"
                   onClick={() => setActive(tab)}
-                  className={`transition-colors hover:text-red-700 dark:hover:text-rose-400 ${
-                    active === tab ? "text-red-700 dark:text-rose-400" : ""
-                  }`}
+                  className="rounded-md px-1 py-0.5 text-slate-800 transition-colors hover:text-red-700 dark:text-slate-200 dark:hover:text-rose-300"
                 >
                   {label}
                 </button>
                 {i < arr.length - 1 && (
-                  <span aria-hidden="true" className="font-bold text-red-700/75 dark:text-rose-400/80">
+                  <span aria-hidden="true" className="font-bold text-red-600/85 dark:text-rose-400">
                     →
                   </span>
                 )}
