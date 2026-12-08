@@ -1175,9 +1175,9 @@ export function DashboardVisual() {
    press always lands after there is something to send. */
 export function QuoteBuilderVisual() {
   const lines = [
-    { label: 'Callout', amount: '$90', scene: 'animate-quotescene-row-1', align: 'self-start' },
-    { label: 'Labour · 2 hrs', amount: '$240', scene: 'animate-quotescene-row-2', align: 'self-end' },
-    { label: 'Parts', amount: '$118', scene: 'animate-quotescene-row-3', align: 'self-start' },
+    { label: 'Callout', amount: '$90', scene: 'animate-quotescene-row-1', align: 'self-start', sweep: '0.4s' },
+    { label: 'Labour · 2 hrs', amount: '$240', scene: 'animate-quotescene-row-2', align: 'self-end', sweep: '1.2s' },
+    { label: 'Parts', amount: '$118', scene: 'animate-quotescene-row-3', align: 'self-start', sweep: '2.0s' },
   ]
 
   return (
@@ -1188,39 +1188,59 @@ export function QuoteBuilderVisual() {
         className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-rose-200/20 blur-3xl dark:bg-rose-500/10"
       />
 
-      {/* Floating job header pill */}
-      <div className="flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/95 px-3.5 py-1.5 shadow-sm dark:border-white/10 dark:bg-zinc-950">
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+      {/* Floating job header pill with sleek light sweep */}
+      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-3.5 py-1.5 shadow-sm dark:border-white/10 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/45 to-transparent"
+          style={{ '--sweep-delay': '0s' } as CSSProperties}
+        />
+        <span className="relative grid h-6 w-6 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
           <FileText className="h-3.5 w-3.5" />
         </span>
-        <span className="text-xs font-extrabold text-slate-800 dark:text-white">Quote #Q-208</span>
-        <span className="text-[0.625rem] font-semibold text-slate-400 dark:text-white/45">On site</span>
+        <span className="relative text-xs font-extrabold text-slate-800 dark:text-white">Quote #Q-208</span>
+        <span className="relative text-[0.625rem] font-semibold text-slate-400 dark:text-white/45">On site</span>
       </div>
 
-      {/* Open-canvas staggered floating price chips connected by a vertical dashed thread */}
+      {/* Open-canvas staggered floating price chips connected by a live dashed thread */}
       <div className="relative flex w-full max-w-[20.5rem] flex-col gap-2.5 py-1">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute bottom-3 left-1/2 top-3 -z-10 w-px -translate-x-1/2 border-l border-dashed border-rose-300/60 dark:border-white/15"
         />
+        <span
+          aria-hidden="true"
+          className="animate-track-pulse-y pointer-events-none absolute left-1/2 top-3 -z-10 h-6 w-1 rounded-full bg-gradient-to-b from-transparent via-rose-500/80 to-emerald-400/80"
+          style={{ '--pulse-delay': '0.3s' } as CSSProperties}
+        />
 
-        {lines.map(({ label, amount, scene, align }) => (
+        {lines.map(({ label, amount, scene, align, sweep }) => (
           <div
             key={label}
-            className={`${scene} ${align} flex items-center gap-3 rounded-full border border-zinc-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950`}
+            className={`${scene} ${align} relative flex items-center gap-3 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.2)] dark:border-white/10 dark:bg-zinc-950`}
           >
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/40 to-transparent"
+              style={{ '--sweep-delay': sweep } as CSSProperties}
+            />
+            <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
               <Wrench className="h-3.5 w-3.5" />
             </span>
-            <span className="text-xs font-bold text-slate-700 dark:text-white/85">{label}</span>
-            <span className="font-display text-sm font-black text-slate-900 dark:text-white">{amount}</span>
+            <span className="relative text-xs font-bold text-slate-700 dark:text-white/85">{label}</span>
+            <span className="relative font-display text-sm font-black text-slate-900 dark:text-white">{amount}</span>
           </div>
         ))}
       </div>
 
-      {/* Floating Total + Send pill */}
-      <div className="animate-quotescene-total relative flex items-center gap-3 rounded-full border border-rose-200/80 bg-white py-2 pl-5 pr-2 shadow-[0_16px_34px_-18px_rgba(15,23,42,0.22)] dark:border-rose-500/30 dark:bg-zinc-950">
-        <div className="flex flex-col">
+      {/* Floating Total + Send pill with sleek light sweep */}
+      <div className="animate-quotescene-total relative flex items-center gap-3 overflow-hidden rounded-full border border-rose-200/80 bg-white py-2 pl-5 pr-2 shadow-[0_16px_34px_-18px_rgba(15,23,42,0.22)] dark:border-rose-500/30 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/45 to-transparent"
+          style={{ '--sweep-delay': '2.4s' } as CSSProperties}
+        />
+        <div className="relative flex flex-col">
           <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-slate-400 dark:text-white/45">
             Quote total
           </span>
@@ -1238,10 +1258,15 @@ export function QuoteBuilderVisual() {
         </div>
       </div>
 
-      {/* Floating customer acceptance pill */}
-      <div className="animate-quotescene-accepted flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-4 py-1.5 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15">
-        <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+      {/* Floating customer acceptance pill with sleek emerald light sweep */}
+      <div className="animate-quotescene-accepted relative flex items-center gap-2 overflow-hidden rounded-full border border-emerald-200/80 bg-emerald-50/90 px-4 py-1.5 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+          style={{ '--sweep-delay': '1.6s' } as CSSProperties}
+        />
+        <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <span className="relative text-xs font-bold text-emerald-800 dark:text-emerald-300">
           Accepted by customer in 6 min
         </span>
       </div>
@@ -1249,108 +1274,108 @@ export function QuoteBuilderVisual() {
   )
 }
 
-/* Open-canvas circular payment ring: quote converts into an invoice,
-   the payment ring fills smoothly around $448.00, and PAID lands cleanly in sync. */
+/* Open-canvas 3-step Invoice-to-Paid flow matching the sleek Automated Bookings
+   light-sweep aesthetic: Auto-Invoiced -> Tap-to-Pay Link -> Paid & Deposited. */
 export function InvoiceQuoteVisual() {
   return (
-    <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3.5 px-2 py-3">
-      {/* Synchronized 3-step open-canvas flow strip */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 text-[0.625rem] font-bold text-slate-600 dark:text-white/75">
-        <span className="animate-step-cycle-1 inline-flex items-center gap-1 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
-          <ReceiptText className="h-3 w-3 text-rose-700 dark:text-rose-400" />
-          Invoice #1042
+    <div className="relative mx-auto flex w-full max-w-[24rem] flex-col items-center gap-3 px-2 py-3">
+      {/* Step 1: Quote auto-converted to Invoice */}
+      <div className="relative flex w-full items-center gap-2.5 overflow-hidden rounded-full border border-rose-200/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_12px_26px_-16px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-zinc-950">
+        <span
+          aria-hidden="true"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/45 to-transparent"
+          style={{ '--sweep-delay': '0s' } as CSSProperties}
+        />
+        <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-rose-50 text-red-700 dark:bg-rose-500/15 dark:text-rose-300">
+          <ReceiptText className="h-4 w-4" />
         </span>
-        <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="animate-step-cycle-2 inline-flex items-center gap-1 rounded-full border border-zinc-200/80 bg-white/95 px-2.5 py-1 shadow-sm dark:border-white/10 dark:bg-zinc-950">
-          <Send className="h-3 w-3 text-rose-700 dark:text-rose-400" />
-          Pay Link Sent
-        </span>
-        <span className="text-slate-300 dark:text-white/25">→</span>
-        <span className="animate-step-cycle-3 inline-flex items-center gap-1 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-1 text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
-          <CheckCircle2 className="h-3 w-3" />
-          Settled
+        <div className="relative min-w-0 flex-1">
+          <span className="block truncate text-xs font-extrabold text-slate-900 dark:text-white">
+            Invoice #1042 Created
+          </span>
+          <span className="block truncate text-[0.625rem] font-semibold text-slate-500 dark:text-white/55">
+            Auto-converted from Quote #Q-208
+          </span>
+        </div>
+        <span className="relative shrink-0 font-display text-sm font-black text-slate-900 dark:text-white">
+          $448.00
         </span>
       </div>
 
-      {/* Sculptural open circular payment ring */}
-      <div className="relative grid h-[13.25rem] w-[13.25rem] place-items-center">
-        {/* Soft ambient aura */}
+      {/* Live vertical track + Step 2: Pay Link Sent -> Customer Paid */}
+      <div className="relative flex w-full flex-col gap-2.5 py-1">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-4 rounded-full bg-rose-100/45 blur-xl dark:bg-rose-500/10"
+          className="pointer-events-none absolute bottom-2 left-7 top-2 -z-10 w-px border-l border-dashed border-rose-300/65 dark:border-white/15"
         />
-
-        {/* Subtle rotating outer dashed orbit */}
         <span
           aria-hidden="true"
-          className="animate-slow-spin pointer-events-none absolute -inset-1.5 rounded-full border border-dashed border-rose-200/65 dark:border-white/10"
+          className="animate-track-pulse-y pointer-events-none absolute left-7 top-2 -z-10 h-6 w-1 rounded-full bg-gradient-to-b from-transparent via-rose-500/80 to-emerald-400/80"
+          style={{ '--pulse-delay': '0.4s' } as CSSProperties}
         />
 
-        <svg
-          viewBox="0 0 128 128"
-          className="h-full w-full -rotate-90 drop-shadow-[0_10px_24px_rgba(15,23,42,0.08)]"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="callacyPayRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#be123c" stopOpacity="0.88" />
-              <stop offset="60%" stopColor="#e11d48" stopOpacity="0.82" />
-              <stop offset="100%" stopColor="#059669" stopOpacity="0.92" />
-            </linearGradient>
-          </defs>
-          {/* Track */}
-          <circle
-            cx="64"
-            cy="64"
-            r="54"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="6.5"
-            className="text-rose-100/90 dark:text-white/10"
+        {/* Pay link dispatched pill */}
+        <div className="relative flex items-center gap-2.5 overflow-hidden rounded-full border border-zinc-200/80 bg-white/90 py-2 pl-3 pr-4 text-xs shadow-sm dark:border-white/10 dark:bg-zinc-950/90">
+          <span
+            aria-hidden="true"
+            className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/40 to-transparent"
+            style={{ '--sweep-delay': '0.9s' } as CSSProperties}
           />
-          {/* Animated payment progress ring (6.5s loop) */}
-          <circle
-            cx="64"
-            cy="64"
-            r="54"
-            fill="none"
-            stroke="url(#callacyPayRingGrad)"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-            className="animate-pay-ring"
-          />
-        </svg>
+          <Send className="relative h-3.5 w-3.5 shrink-0 text-red-700 dark:text-rose-400" />
+          <span className="relative min-w-0 flex-1 truncate text-[0.6875rem] font-bold text-slate-700 dark:text-white/85">
+            Tap-to-pay link sent via SMS &amp; Email
+          </span>
+          <span className="relative shrink-0 rounded-full bg-rose-50 px-2 py-0.5 text-[0.5625rem] font-extrabold text-red-700 dark:bg-rose-500/15 dark:text-rose-300">
+            1-Tap
+          </span>
+        </div>
 
-        {/* Open center dial with synced PAID badge */}
-        <div className="absolute inset-5 flex flex-col items-center justify-center rounded-full border border-zinc-200/75 bg-white/95 text-center shadow-[0_14px_30px_-18px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-zinc-950">
-          <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-slate-400 dark:text-white/45">
-            Invoice total
-          </span>
-          <span className="mt-0.5 font-display text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            $448.00
-          </span>
-          <div className="relative mt-1.5 grid h-6 place-items-center">
-            <span className="col-start-1 row-start-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wider text-slate-500 dark:bg-white/10 dark:text-white/55">
-              Processing
+        {/* Animated Payment Status Slot: Awaiting Payment -> Paid $448.00 */}
+        <div className="relative grid h-[3.25rem] w-full">
+          <div className="bookscene-slot-open col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-dashed border-rose-300 bg-white/95 px-4 shadow-sm dark:border-rose-500/40 dark:bg-zinc-950">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-rose-200/50 to-transparent"
+              style={{ '--sweep-delay': '1.3s' } as CSSProperties}
+            />
+            <span className="relative flex items-center gap-2 text-xs font-extrabold text-red-700 dark:text-rose-300">
+              <span className="call-dot h-2 w-2 rounded-full bg-rose-500" />
+              Customer paying via Card / Apple Pay…
             </span>
-            <span className="animate-inv-paid col-start-1 row-start-1 inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-emerald-700 shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300">
-              <CheckCircle2 className="h-3 w-3" />
+            <span className="relative shrink-0 text-[0.625rem] font-bold text-slate-500">$448</span>
+          </div>
+
+          <div className="bookscene-slot-locked col-start-1 row-start-1 relative flex items-center justify-between overflow-hidden rounded-full border border-emerald-200 bg-emerald-50/95 px-4 shadow-[0_12px_28px_-14px_rgba(16,185,129,0.28)] dark:border-emerald-500/30 dark:bg-emerald-500/15">
+            <span
+              aria-hidden="true"
+              className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent"
+              style={{ '--sweep-delay': '1.8s' } as CSSProperties}
+            />
+            <div className="relative flex min-w-0 items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <span className="truncate text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
+                $448.00 Paid · Receipt Sent
+              </span>
+            </div>
+            <span className="relative shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[0.5625rem] font-extrabold uppercase tracking-wider text-white">
               Paid
             </span>
           </div>
         </div>
       </div>
 
-      {/* Bottom floating settlement pill with gentle light sweep */}
-      <div className="relative flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-16px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-zinc-950">
+      {/* Step 3: Settled to Bank Pill */}
+      <div className="bookscene-sms relative flex items-center gap-2 overflow-hidden rounded-full border border-emerald-200/80 bg-white/95 px-4 py-2 shadow-[0_10px_24px_-14px_rgba(16,185,129,0.22)] dark:border-emerald-500/25 dark:bg-zinc-950">
         <span
           aria-hidden="true"
-          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-200/35 to-transparent"
+          className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-emerald-200/45 to-transparent"
+          style={{ '--sweep-delay': '2.2s' } as CSSProperties}
         />
         <BadgeCheck className="relative h-4 w-4 text-emerald-600 dark:text-emerald-400" />
         <span className="relative text-xs font-bold text-slate-700 dark:text-white/90">
-          Paid same day · Settled to bank
+          Paid same day · Settled straight to bank
         </span>
+        <CheckCheck className="relative h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
       </div>
     </div>
   )
