@@ -148,7 +148,7 @@ export default function ServiceShowcase() {
         <m.div
           {...getAnimation(shouldReduce, fadeInUp)}
           viewport={{ once: true }}
-          className="mx-auto max-w-5xl text-center"
+          className="mx-auto max-w-6xl text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-gradient-to-r from-red-700/10 to-red-800/10 px-4 py-2 text-sm font-medium text-primary">
             <Sparkles className="h-4 w-4" />
@@ -160,9 +160,43 @@ export default function ServiceShowcase() {
               workflow by workflow
             </span>
           </h2>
-          <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
             Pick a module to watch how Callacy runs your front office, growth, and operations automatically.
           </p>
+
+          {/* End-to-end business cycle strip */}
+          <div
+            aria-label="End-to-end business workflow"
+            className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 text-xs font-semibold text-slate-800 sm:text-sm dark:text-slate-200"
+          >
+            {[
+              { label: "Buy a domain", tab: "website-seo" },
+              { label: "Build your website", tab: "website-seo" },
+              { label: "Get found on Google", tab: "website-seo" },
+              { label: "Post on socials", tab: "leads-social" },
+              { label: "Find leads", tab: "leads-social" },
+              { label: "Book jobs", tab: "customers-bookings" },
+              { label: "Get paid", tab: "quotes-invoices" },
+              { label: "Track expenses", tab: "expenses-reports" },
+            ].map(({ label, tab }, i, arr) => (
+              <span key={label} className="inline-flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setActive(tab)}
+                  className={`transition-colors hover:text-red-700 dark:hover:text-rose-400 ${
+                    active === tab ? "text-red-700 dark:text-rose-400" : ""
+                  }`}
+                >
+                  {label}
+                </button>
+                {i < arr.length - 1 && (
+                  <span aria-hidden="true" className="font-bold text-red-700/75 dark:text-rose-400/80">
+                    →
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
         </m.div>
 
         <div className="relative mt-10">
