@@ -696,7 +696,7 @@ const handleMicClick = useCallback(async () => {
               {eyebrow
                 ? eyebrow.toUpperCase()
                 : countryConfig
-                  ? `Full Front Desk For Australian Businesses `
+                  ? `AUSTRALIAN-BUILT AI BUSINESS PLATFORM`
                   : "REVOLUTIONARY AI BREAKTHROUGH"}
             </span>
           </span>
@@ -737,8 +737,8 @@ const handleMicClick = useCallback(async () => {
 >
   {/* Same scale and the same two-line break as the US headline, so the two
       markets read identically rather than one running to three lines. */}
-  <span className="block">Your AI Front Desk</span>
-  <span className="block text-[#D21323]">for Aussie Businesses</span>
+  <span className="block">Start, Run &amp; Grow</span>
+  <span className="block text-[#D21323]">Your Business with AI.</span>
 </h1>
            
           </>
@@ -748,9 +748,8 @@ const handleMicClick = useCallback(async () => {
         <p className={`2xl:mt-3 text-[15px]  sm:text-[13px] ${description ? "md:text-[18px]" : "md:text-[19px]"} mt-1 leading-relaxed 2xl:${description?"text-[22px]":"text-[24px]"} text-black dark:text-white/90 w-full md:w-[100%] leading-7 sm:leading-8`}>
           {description ? description : (
             <>
-Answers calls, texts, emails & socials. Captures enquiries in Callacy CRM, creates and sends quotes & invoices.
-
-              <span className="font-bold text-[#D21323]">  All in one place.</span>
+              Build your website, find leads and manage socials. Let AI answer calls, book jobs, send quotes and invoice customers.
+              <span className="font-bold text-[#D21323]"> One subscription.</span>
             </>
           )}
          
