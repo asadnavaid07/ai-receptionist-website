@@ -3251,6 +3251,56 @@
   animation: viz-inv-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.6s 1 forwards;
 }
 
+/* ── Business Cycle Ribbon (Desktop Sequential Wave + Mobile Seamless Ticker) */
+@keyframes viz-cycle-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.animate-cycle-marquee {
+  display: flex;
+  width: max-content;
+  animation: viz-cycle-marquee 24s linear infinite;
+}
+.animate-cycle-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes viz-cycle-glow {
+  0%, 100% {
+    background-color: transparent;
+    color: inherit;
+  }
+  4%, 13% {
+    background-color: rgba(225, 29, 72, 0.1);
+    color: #9f1239;
+  }
+  18% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+.dark .animate-cycle-glow {
+  animation-name: viz-cycle-glow-dark;
+}
+@keyframes viz-cycle-glow-dark {
+  0%, 100% {
+    background-color: transparent;
+    color: inherit;
+  }
+  4%, 13% {
+    background-color: rgba(244, 63, 94, 0.2);
+    color: #fecdd3;
+  }
+  18% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+.animate-cycle-glow {
+  animation: viz-cycle-glow 12s ease-in-out infinite;
+  animation-delay: var(--step-delay, 0s);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-track-pulse-y,
   .animate-step-cycle-1,
@@ -3269,11 +3319,15 @@
   .animate-invflow-1,
   .animate-invflow-2,
   .animate-invflow-paid,
-  .animate-invflow-settled {
+  .animate-invflow-settled,
+  .animate-cycle-glow {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
+  }
+  .animate-cycle-marquee {
+    animation: none !important;
   }
   .animate-crm-stage-1,
   .animate-crm-stage-2,

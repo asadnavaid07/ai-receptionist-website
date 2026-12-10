@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import {
   BarChart3,
   CalendarCheck,
+  ChevronRight,
   Globe,
   Headphones,
   ReceiptText,
@@ -161,66 +162,90 @@ export default function ServiceShowcase() {
             </span>
           </h2>
 
-          {/* End-to-end business cycle: symmetrical 2x4 (mobile), 4x2 (tablet),
-              and single-row 8-step connected timeline on desktop (zero orphans). */}
-          <div
-            aria-label="End-to-end business workflow"
-            className="relative mx-auto mt-7 max-w-6xl"
-          >
-            {/* Continuous subtle connecting rail on desktop behind the numbered nodes */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[6.25%] right-[6.25%] top-[1.125rem] hidden h-[2px] rounded-full bg-gradient-to-r from-rose-200 via-red-400/70 to-emerald-400/70 lg:block dark:from-white/10 dark:via-rose-500/40 dark:to-emerald-500/40"
-            />
+          {/* Sleek unified frosted-glass lifecycle ribbon:
+              - Desktop (lg+): single unbroken horizontal capsule with sequential step highlight.
+              - Mobile/Tablet (<lg): slim seamless auto-gliding glass ribbon (no clunky button grid). */}
+          {(() => {
+            const cycleSteps = [
+              { label: "Buy a domain", tab: "website-seo" },
+              { label: "Build your website", tab: "website-seo" },
+              { label: "Get found on Google", tab: "website-seo" },
+              { label: "Post on socials", tab: "leads-social" },
+              { label: "Find leads", tab: "leads-social" },
+              { label: "Book jobs", tab: "customers-bookings" },
+              { label: "Get paid", tab: "quotes-invoices" },
+              { label: "Track expenses", tab: "expenses-reports" },
+            ];
 
-            <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-2">
-              {[
-                { step: "1", label: "Buy a domain", tab: "website-seo" },
-                { step: "2", label: "Build website", tab: "website-seo" },
-                { step: "3", label: "Rank on Google", tab: "website-seo" },
-                { step: "4", label: "Post on socials", tab: "leads-social" },
-                { step: "5", label: "Find leads", tab: "leads-social" },
-                { step: "6", label: "Book jobs", tab: "customers-bookings" },
-                { step: "7", label: "Get paid", tab: "quotes-invoices" },
-                { step: "8", label: "Track expenses", tab: "expenses-reports" },
-              ].map(({ step, label, tab }) => {
-                const isStepActive = active === tab;
-
-                return (
-                  <li key={label} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setActive(tab)}
-                      className={`group relative flex w-full items-center gap-2 overflow-hidden rounded-xl border px-3 py-2 text-left transition-all duration-200 lg:flex-col lg:items-center lg:gap-2 lg:border-transparent lg:bg-transparent lg:px-1 lg:py-0 lg:text-center lg:shadow-none ${
-                        isStepActive
-                          ? "border-red-300/90 bg-rose-50/90 shadow-sm dark:border-rose-500/40 dark:bg-rose-500/15 lg:dark:border-transparent lg:dark:bg-transparent"
-                          : "border-rose-200/70 bg-white/90 shadow-sm hover:border-red-300 hover:bg-rose-50/50 dark:border-white/10 dark:bg-zinc-900/70 dark:hover:border-rose-500/30 lg:hover:bg-transparent lg:dark:bg-transparent"
-                      }`}
-                    >
-                      <span
-                        className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black transition-all duration-200 lg:h-9 lg:w-9 ${
-                          isStepActive
-                            ? "bg-gradient-to-br from-red-700 to-rose-600 text-white shadow-[0_8px_20px_-6px_rgba(185,28,28,0.65)] ring-4 ring-rose-100 dark:ring-rose-500/20"
-                            : "border border-rose-200/90 bg-white text-red-800 shadow-sm group-hover:-translate-y-0.5 group-hover:border-red-400 group-hover:bg-rose-50 dark:border-white/15 dark:bg-zinc-900 dark:text-rose-300"
-                        }`}
-                      >
-                        {step}
-                      </span>
-                      <span
-                        className={`min-w-0 truncate text-xs font-bold leading-snug transition-colors lg:whitespace-nowrap lg:text-[0.75rem] ${
-                          isStepActive
-                            ? "text-red-800 dark:text-rose-300"
-                            : "text-slate-700 group-hover:text-red-700 dark:text-slate-200 dark:group-hover:text-rose-300"
-                        }`}
+            return (
+              <div aria-label="End-to-end business workflow" className="mt-6 flex justify-center">
+                {/* Desktop: single unbroken frosted-glass capsule */}
+                <div className="relative hidden items-center gap-1 overflow-hidden rounded-full border border-rose-200/80 bg-gradient-to-r from-white via-rose-50/45 to-white px-4 py-1.5 shadow-[0_12px_32px_-16px_rgba(185,28,28,0.25)] ring-1 ring-inset ring-white lg:inline-flex xl:gap-1.5 xl:px-5 dark:border-white/15 dark:from-zinc-900 dark:via-rose-950/25 dark:to-zinc-900 dark:ring-white/5">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/55 to-transparent"
+                  />
+                  {cycleSteps.map(({ label, tab }, i) => (
+                    <span key={label} className="inline-flex items-center gap-1 xl:gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setActive(tab)}
+                        style={{ "--step-delay": `${i * 1.5}s` } as CSSProperties}
+                        className="animate-cycle-glow whitespace-nowrap rounded-full px-2 py-1 text-[12px] font-semibold tracking-[-0.01em] text-slate-800 transition-colors hover:bg-rose-100/80 hover:text-red-800 xl:px-2.5 xl:text-[13px] dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-rose-200"
                       >
                         {label}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+                      </button>
+                      {i < cycleSteps.length - 1 && (
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 shrink-0 text-red-500/80 dark:text-rose-400/75"
+                          strokeWidth={2.4}
+                        />
+                      )}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Mobile & Tablet: slim seamless auto-gliding glass ribbon */}
+                <div className="relative w-full max-w-xl overflow-hidden rounded-full border border-rose-200/80 bg-gradient-to-r from-white via-rose-50/45 to-white py-2 shadow-[0_10px_28px_-16px_rgba(185,28,28,0.24)] ring-1 ring-inset ring-white lg:hidden dark:border-white/15 dark:from-zinc-900 dark:via-rose-950/25 dark:to-zinc-900 dark:ring-white/5">
+                  <div
+                    style={{
+                      maskImage: "linear-gradient(to right, transparent, black 9%, black 91%, transparent)",
+                      WebkitMaskImage: "linear-gradient(to right, transparent, black 9%, black 91%, transparent)",
+                    }}
+                  >
+                    <div className="animate-cycle-marquee items-center">
+                      {[0, 1].map((copy) => (
+                        <div
+                          key={copy}
+                          aria-hidden={copy === 1}
+                          className="flex shrink-0 items-center gap-2 pr-2"
+                        >
+                          {cycleSteps.map(({ label, tab }) => (
+                            <span key={`${copy}-${label}`} className="inline-flex items-center gap-2">
+                              <button
+                                type="button"
+                                tabIndex={copy === 1 ? -1 : 0}
+                                onClick={() => setActive(tab)}
+                                className="whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-slate-800 transition-colors hover:text-red-700 sm:text-[13px] dark:text-slate-200"
+                              >
+                                {label}
+                              </button>
+                              <ChevronRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 shrink-0 text-red-500/80 dark:text-rose-400/75"
+                                strokeWidth={2.4}
+                              />
+                            </span>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </m.div>
 
         <div className="relative mt-10">
