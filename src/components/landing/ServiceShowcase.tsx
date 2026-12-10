@@ -161,62 +161,65 @@ export default function ServiceShowcase() {
             </span>
           </h2>
 
-          {/* End-to-end business cycle strip */}
+          {/* End-to-end business cycle: symmetrical 2x4 (mobile), 4x2 (tablet),
+              and single-row 8-step connected timeline on desktop (zero orphans). */}
           <div
             aria-label="End-to-end business workflow"
-            className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-center gap-x-1.5 gap-y-2.5"
+            className="relative mx-auto mt-7 max-w-6xl"
           >
-            {[
-              { step: "1", label: "Buy a domain", tab: "website-seo" },
-              { step: "2", label: "Build your website", tab: "website-seo" },
-              { step: "3", label: "Get found on Google", tab: "website-seo" },
-              { step: "4", label: "Post on socials", tab: "leads-social" },
-              { step: "5", label: "Find leads", tab: "leads-social" },
-              { step: "6", label: "Book jobs", tab: "customers-bookings" },
-              { step: "7", label: "Get paid", tab: "quotes-invoices" },
-              { step: "8", label: "Track expenses", tab: "expenses-reports" },
-            ].map(({ step, label, tab }, i, arr) => {
-              const isStepActive = active === tab;
+            {/* Continuous subtle connecting rail on desktop behind the numbered nodes */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[6.25%] right-[6.25%] top-[1.125rem] hidden h-[2px] rounded-full bg-gradient-to-r from-rose-200 via-red-400/70 to-emerald-400/70 lg:block dark:from-white/10 dark:via-rose-500/40 dark:to-emerald-500/40"
+            />
 
-              return (
-                <span key={label} className="inline-flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setActive(tab)}
-                    className={`group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border px-2.5 py-1.5 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 sm:px-3 sm:text-[0.8125rem] ${
-                      isStepActive
-                        ? "border-red-300/90 bg-gradient-to-r from-rose-50 via-white to-rose-50 text-red-900 shadow-[0_8px_20px_-10px_rgba(185,28,28,0.45)] dark:border-rose-500/40 dark:from-rose-500/20 dark:via-zinc-900 dark:to-rose-500/20 dark:text-rose-200"
-                        : "border-rose-200/75 bg-white/95 text-slate-700 shadow-[0_6px_16px_-12px_rgba(15,23,42,0.2)] hover:border-red-300 hover:bg-rose-50/50 hover:text-red-800 dark:border-white/10 dark:bg-zinc-900/80 dark:text-slate-200 dark:hover:border-rose-500/30 dark:hover:text-rose-300"
-                    }`}
-                  >
-                    {isStepActive && (
-                      <span
-                        aria-hidden="true"
-                        className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-rose-200/50 to-transparent"
-                      />
-                    )}
-                    <span
-                      className={`relative grid h-4 w-4 shrink-0 place-items-center rounded-full text-[0.5625rem] font-black transition-colors ${
+            <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-2">
+              {[
+                { step: "1", label: "Buy a domain", tab: "website-seo" },
+                { step: "2", label: "Build website", tab: "website-seo" },
+                { step: "3", label: "Rank on Google", tab: "website-seo" },
+                { step: "4", label: "Post on socials", tab: "leads-social" },
+                { step: "5", label: "Find leads", tab: "leads-social" },
+                { step: "6", label: "Book jobs", tab: "customers-bookings" },
+                { step: "7", label: "Get paid", tab: "quotes-invoices" },
+                { step: "8", label: "Track expenses", tab: "expenses-reports" },
+              ].map(({ step, label, tab }) => {
+                const isStepActive = active === tab;
+
+                return (
+                  <li key={label} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setActive(tab)}
+                      className={`group relative flex w-full items-center gap-2 overflow-hidden rounded-xl border px-3 py-2 text-left transition-all duration-200 lg:flex-col lg:items-center lg:gap-2 lg:border-transparent lg:bg-transparent lg:px-1 lg:py-0 lg:text-center lg:shadow-none ${
                         isStepActive
-                          ? "bg-gradient-to-br from-red-700 to-rose-600 text-white shadow-sm"
-                          : "bg-rose-100 text-red-800 group-hover:bg-red-700 group-hover:text-white dark:bg-rose-500/20 dark:text-rose-300"
+                          ? "border-red-300/90 bg-rose-50/90 shadow-sm dark:border-rose-500/40 dark:bg-rose-500/15 lg:dark:border-transparent lg:dark:bg-transparent"
+                          : "border-rose-200/70 bg-white/90 shadow-sm hover:border-red-300 hover:bg-rose-50/50 dark:border-white/10 dark:bg-zinc-900/70 dark:hover:border-rose-500/30 lg:hover:bg-transparent lg:dark:bg-transparent"
                       }`}
                     >
-                      {step}
-                    </span>
-                    <span className="relative whitespace-nowrap">{label}</span>
-                  </button>
-                  {i < arr.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="text-xs font-extrabold text-rose-400/90 dark:text-rose-400/70"
-                    >
-                      →
-                    </span>
-                  )}
-                </span>
-              );
-            })}
+                      <span
+                        className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black transition-all duration-200 lg:h-9 lg:w-9 ${
+                          isStepActive
+                            ? "bg-gradient-to-br from-red-700 to-rose-600 text-white shadow-[0_8px_20px_-6px_rgba(185,28,28,0.65)] ring-4 ring-rose-100 dark:ring-rose-500/20"
+                            : "border border-rose-200/90 bg-white text-red-800 shadow-sm group-hover:-translate-y-0.5 group-hover:border-red-400 group-hover:bg-rose-50 dark:border-white/15 dark:bg-zinc-900 dark:text-rose-300"
+                        }`}
+                      >
+                        {step}
+                      </span>
+                      <span
+                        className={`min-w-0 truncate text-xs font-bold leading-snug transition-colors lg:whitespace-nowrap lg:text-[0.75rem] ${
+                          isStepActive
+                            ? "text-red-800 dark:text-rose-300"
+                            : "text-slate-700 group-hover:text-red-700 dark:text-slate-200 dark:group-hover:text-rose-300"
+                        }`}
+                      >
+                        {label}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </m.div>
 
