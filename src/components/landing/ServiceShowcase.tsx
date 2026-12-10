@@ -164,33 +164,59 @@ export default function ServiceShowcase() {
           {/* End-to-end business cycle strip */}
           <div
             aria-label="End-to-end business workflow"
-            className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 rounded-2xl border border-rose-200/65 bg-rose-50/45 px-5 py-2.5 text-xs font-semibold text-slate-800 shadow-[0_8px_24px_-16px_rgba(185,28,28,0.2)] sm:text-[0.875rem] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+            className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-center gap-x-1.5 gap-y-2.5"
           >
             {[
-              { label: "Buy a domain", tab: "website-seo" },
-              { label: "Build your website", tab: "website-seo" },
-              { label: "Get found on Google", tab: "website-seo" },
-              { label: "Post on socials", tab: "leads-social" },
-              { label: "Find leads", tab: "leads-social" },
-              { label: "Book jobs", tab: "customers-bookings" },
-              { label: "Get paid", tab: "quotes-invoices" },
-              { label: "Track expenses", tab: "expenses-reports" },
-            ].map(({ label, tab }, i, arr) => (
-              <span key={label} className="inline-flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setActive(tab)}
-                  className="rounded-md px-1 py-0.5 text-slate-800 transition-colors hover:text-red-700 dark:text-slate-200 dark:hover:text-rose-300"
-                >
-                  {label}
-                </button>
-                {i < arr.length - 1 && (
-                  <span aria-hidden="true" className="font-bold text-red-600/85 dark:text-rose-400">
-                    →
-                  </span>
-                )}
-              </span>
-            ))}
+              { step: "1", label: "Buy a domain", tab: "website-seo" },
+              { step: "2", label: "Build your website", tab: "website-seo" },
+              { step: "3", label: "Get found on Google", tab: "website-seo" },
+              { step: "4", label: "Post on socials", tab: "leads-social" },
+              { step: "5", label: "Find leads", tab: "leads-social" },
+              { step: "6", label: "Book jobs", tab: "customers-bookings" },
+              { step: "7", label: "Get paid", tab: "quotes-invoices" },
+              { step: "8", label: "Track expenses", tab: "expenses-reports" },
+            ].map(({ step, label, tab }, i, arr) => {
+              const isStepActive = active === tab;
+
+              return (
+                <span key={label} className="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setActive(tab)}
+                    className={`group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border px-2.5 py-1.5 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 sm:px-3 sm:text-[0.8125rem] ${
+                      isStepActive
+                        ? "border-red-300/90 bg-gradient-to-r from-rose-50 via-white to-rose-50 text-red-900 shadow-[0_8px_20px_-10px_rgba(185,28,28,0.45)] dark:border-rose-500/40 dark:from-rose-500/20 dark:via-zinc-900 dark:to-rose-500/20 dark:text-rose-200"
+                        : "border-rose-200/75 bg-white/95 text-slate-700 shadow-[0_6px_16px_-12px_rgba(15,23,42,0.2)] hover:border-red-300 hover:bg-rose-50/50 hover:text-red-800 dark:border-white/10 dark:bg-zinc-900/80 dark:text-slate-200 dark:hover:border-rose-500/30 dark:hover:text-rose-300"
+                    }`}
+                  >
+                    {isStepActive && (
+                      <span
+                        aria-hidden="true"
+                        className="animate-light-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-rose-200/50 to-transparent"
+                      />
+                    )}
+                    <span
+                      className={`relative grid h-4 w-4 shrink-0 place-items-center rounded-full text-[0.5625rem] font-black transition-colors ${
+                        isStepActive
+                          ? "bg-gradient-to-br from-red-700 to-rose-600 text-white shadow-sm"
+                          : "bg-rose-100 text-red-800 group-hover:bg-red-700 group-hover:text-white dark:bg-rose-500/20 dark:text-rose-300"
+                      }`}
+                    >
+                      {step}
+                    </span>
+                    <span className="relative whitespace-nowrap">{label}</span>
+                  </button>
+                  {i < arr.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="text-xs font-extrabold text-rose-400/90 dark:text-rose-400/70"
+                    >
+                      →
+                    </span>
+                  )}
+                </span>
+              );
+            })}
           </div>
         </m.div>
 
