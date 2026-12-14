@@ -206,42 +206,27 @@ export default function ServiceShowcase() {
                   ))}
                 </div>
 
-                {/* Mobile & Tablet: slim seamless auto-gliding glass ribbon */}
-                <div className="relative w-full max-w-xl overflow-hidden rounded-full border border-rose-200/80 bg-gradient-to-r from-white via-rose-50/45 to-white py-2 shadow-[0_10px_28px_-16px_rgba(185,28,28,0.24)] ring-1 ring-inset ring-white lg:hidden dark:border-white/15 dark:from-zinc-900 dark:via-rose-950/25 dark:to-zinc-900 dark:ring-white/5">
-                  <div
-                    style={{
-                      maskImage: "linear-gradient(to right, transparent, black 9%, black 91%, transparent)",
-                      WebkitMaskImage: "linear-gradient(to right, transparent, black 9%, black 91%, transparent)",
-                    }}
-                  >
-                    <div className="animate-cycle-marquee items-center">
-                      {[0, 1].map((copy) => (
-                        <div
-                          key={copy}
-                          aria-hidden={copy === 1}
-                          className="flex shrink-0 items-center gap-2 pr-2"
-                        >
-                          {cycleSteps.map(({ label, tab }) => (
-                            <span key={`${copy}-${label}`} className="inline-flex items-center gap-2">
-                              <button
-                                type="button"
-                                tabIndex={copy === 1 ? -1 : 0}
-                                onClick={() => setActive(tab)}
-                                className="whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-slate-800 transition-colors hover:text-red-700 sm:text-[13px] dark:text-slate-200"
-                              >
-                                {label}
-                              </button>
-                              <ChevronRight
-                                aria-hidden="true"
-                                className="h-3.5 w-3.5 shrink-0 text-red-500/80 dark:text-rose-400/75"
-                                strokeWidth={2.4}
-                              />
-                            </span>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                {/* Mobile & Tablet: stationary centered inline text with in-place step glow (no box, no sliding) */}
+                <div className="mx-auto flex max-w-md flex-wrap items-center justify-center gap-x-1 gap-y-1.5 px-1 text-center sm:max-w-2xl lg:hidden">
+                  {cycleSteps.map(({ label, tab }, i) => (
+                    <span key={label} className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setActive(tab)}
+                        style={{ "--step-delay": `${i * 1.5}s` } as CSSProperties}
+                        className="animate-cycle-glow whitespace-nowrap rounded-full px-2 py-0.5 text-[12.5px] font-semibold tracking-[-0.01em] text-slate-700 transition-colors hover:bg-rose-100/70 hover:text-red-800 sm:text-[13.5px] dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-rose-200"
+                      >
+                        {label}
+                      </button>
+                      {i < cycleSteps.length - 1 && (
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="h-3 w-3 shrink-0 text-red-500/75 dark:text-rose-400/75"
+                          strokeWidth={2.5}
+                        />
+                      )}
+                    </span>
+                  ))}
                 </div>
               </div>
             );
